@@ -1,0 +1,73 @@
+{
+ "accounting_violations": {},
+ "commit": "a3adecffef77693a5f7b96e7674002527a0661ee",
+ "engine_a_frozen_matches": true,
+ "engine_b_frozen_matches": true,
+ "engines": {
+  "A": "A-1.0",
+  "B": "B-1.1"
+ },
+ "fit_tune_features_match_reported": false,
+ "games": {
+  "2026_11_ARI_KC": {
+   "absent_listed": 129,
+   "injury_snapshot": "20261122T1551Z_w11.json.gz",
+   "kickoff_et": "2026-11-22 13:00"
+  },
+  "2026_11_BAL_CAR": {
+   "absent_listed": 129,
+   "injury_snapshot": "20261122T1551Z_w11.json.gz",
+   "kickoff_et": "2026-11-22 13:00"
+  },
+  "2026_11_IND_HOU": {
+   "absent_listed": 89,
+   "injury_snapshot": "20261119T2234Z_w11.json.gz",
+   "kickoff_et": "2026-11-19 20:15"
+  },
+  "2026_11_LV_DEN": {
+   "absent_listed": 193,
+   "injury_snapshot": "20261122T2000Z_w11.json.gz",
+   "kickoff_et": "2026-11-22 16:25"
+  },
+  "2026_11_MIA_BUF": {
+   "absent_listed": 129,
+   "injury_snapshot": "20261122T1551Z_w11.json.gz",
+   "kickoff_et": "2026-11-22 13:00"
+  },
+  "2026_11_NO_CHI": {
+   "absent_listed": 129,
+   "injury_snapshot": "20261122T1551Z_w11.json.gz",
+   "kickoff_et": "2026-11-22 13:00"
+  },
+  "2026_11_PIT_PHI": {
+   "absent_listed": 129,
+   "injury_snapshot": "20261122T1551Z_w11.json.gz",
+   "kickoff_et": "2026-11-22 13:00"
+  },
+  "2026_11_TB_DET": {
+   "absent_listed": 129,
+   "injury_snapshot": "20261122T1551Z_w11.json.gz",
+   "kickoff_et": "2026-11-22 13:00"
+  },
+  "2026_11_TEN_DAL": {
+   "absent_listed": 129,
+   "injury_snapshot": "20261122T1551Z_w11.json.gz",
+   "kickoff_et": "2026-11-22 13:00"
+  }
+ },
+ "games_without_snapshot": [],
+ "inputs_sha256": {
+  "depth": "a5908f9b33854723ada57e55169300f24822c4a2cb1e397d6c94b2c268af584f",
+  "pbp": "997fdc6da5638fd38eff86e07eebc2c4d9f62d27cbffbc34d4c6a2dc8b3883d8",
+  "rosters": "4fd29b44c415b55f3719152f550b6c97378b8b516d35b623a798873e69be34d3",
+  "sched": "685e2f8d4b3a60b37d1ba910c92b6e9f0835a5f73342b1238d65de915ad05551",
+  "snaps": "7f2a8044ed23fd2d62be90be1f57d4f2903c2da2f97ac1f77e70293174f55e41",
+  "stats": "df73b8bf31571b015c776dd1738ce2fa4929f2b93b15cd7f8a8272234f5284ee"
+ },
+ "player_games": 331,
+ "run_utc": "2026-11-25T01:32:54+00:00",
+ "season": 2026,
+ "sims": 4000,
+ "target_rows_sha256": "72455bce878bcdee286a35f945d12cdb59e2afa42bdde96c48b164b2c06d0848",
+ "week": 11
+}

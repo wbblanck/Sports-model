@@ -1,0 +1,18 @@
+{
+ "by_market": {
+  "pass_att": 26,
+  "pass_yds": 26,
+  "rec": 168,
+  "rec_yds": 171,
+  "rush_att": 41,
+  "rush_yds": 77
+ },
+ "drops": {
+  "prop: fails the price screens": 3,
+  "prop: player has no forecast (not on the projected list)": 6
+ },
+ "games_forecast": 13,
+ "player_games_forecast": 442,
+ "props_matched": 509,
+ "week": 11
+}

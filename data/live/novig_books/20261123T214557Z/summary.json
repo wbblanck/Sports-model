@@ -1,0 +1,33 @@
+{
+ "run_utc": "2026-11-23T21:45:57.229727+00:00",
+ "catalog_fetched_utc": "2026-11-23T21:45:57.923595+00:00",
+ "finished_utc": "2026-11-23T21:52:49.798036+00:00",
+ "events": 18,
+ "markets": 3967,
+ "markets_by_type": {
+  "RECEIVING_YARDS": 1006,
+  "RECEPTIONS": 484,
+  "SPREAD": 438,
+  "TOTAL": 436,
+  "RUSHING_YARDS": 417,
+  "TOUCHDOWNS": 291,
+  "PASSING_YARDS": 206,
+  "FIRST_TOUCHDOWN_SCORER": 159,
+  "LONGEST_RECEPTION": 113,
+  "PASSING_AND_RUSHING_YARDS": 88,
+  "RUSHING_AND_RECEIVING_YARDS": 87,
+  "TEAM_TOTAL": 64,
+  "PASSING_TOUCHDOWNS": 52,
+  "RUSHING_ATTEMPTS": 28,
+  "PASSING_ATTEMPTS": 24,
+  "LONGEST_RUSH": 19,
+  "PASSING_COMPLETIONS": 19,
+  "MONEY": 17,
+  "INTERCEPTIONS_THROWN": 11,
+  "LONGEST_COMPLETION": 8
+ },
+ "book_hours": 6.0,
+ "books_wanted": 664,
+ "books_saved": 664,
+ "book_errors": {}
+}

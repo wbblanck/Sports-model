@@ -1,0 +1,28 @@
+{
+ "generated_utc": "2026-11-25T00:01:52.453469+00:00",
+ "season": 2026,
+ "status": "INTERIM (descriptive only)",
+ "games_final": "163/272",
+ "rules": {
+  "R1_three_plus_books": {
+   "n": 0,
+   "pass": false
+  },
+  "R2_under_priced_below_-120": {
+   "n": 0,
+   "pass": false
+  },
+  "R3_high_line_at_BetRivers_or_BetMGM": {
+   "n": 0,
+   "pass": false
+  },
+  "P1_projection_under_dk_high_line": {
+   "n": 0,
+   "pass": false
+  },
+  "S1_all_four_signals_agree": {
+   "n": 0,
+   "pass": false
+  }
+ }
+}
