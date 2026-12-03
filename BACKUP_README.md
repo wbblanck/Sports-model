@@ -43,3 +43,10 @@ Names used by the workflows: `PINN_API`, `PARLAY_API_KEY`, `OPENMARKETS_API_KEY`
 - NFL_ATS has its own workflows and secrets (check its `.github/workflows`).
 
 No emails or keys are in these files (snapshot checked for email addresses).
+
+## Update 2026-12-03: automatic runs removed
+
+To avoid another GitHub block, every `schedule:` trigger was removed from the workflows, the `workflow_run` trigger on
+`pages.yml` was removed, and `scheduler.yml` (the 5-minute dispatcher) was deleted. Remaining triggers: manual
+`workflow_dispatch` on some workflows, `push` on non-main branches for probes (they never run from `main`), and CI on
+push/pull_request. Nothing runs by itself on `main`. Do not point cron-job.org or any external pinger at this repo.

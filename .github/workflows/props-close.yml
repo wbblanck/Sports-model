@@ -5,19 +5,6 @@ name: Props close snapshots
 # catches later windows; overlapping crons give a second chance and skip marks already taken. Kickoff times come from
 # the nflverse schedule, so a run with no window in range makes no API call.
 on:
-  schedule:
-    - cron: '0 15 * * 0'     # Sunday: 1 PM ET games
-    - cron: '30 17 * * 0'    # Sunday: 4:05 / 4:25 PM ET games
-    - cron: '30 22 * * 0'    # Sunday night
-    - cron: '30 22 * * 1'    # Monday night
-    - cron: '0 13 * * 4'     # Thursday daytime (Thanksgiving)
-    - cron: '30 17 * * 4'    # Thursday late afternoon (Thanksgiving)
-    - cron: '0 22 * * 4'     # Thursday night
-    - cron: '0 21 * * 3'     # Wednesday night (Christmas)
-    - cron: '0 15 * * 5'     # Friday daytime (Black Friday, Christmas)
-    - cron: '30 19 * * 5'    # Friday evening
-    - cron: '0 17 * * 6'     # Saturday afternoon (late season)
-    - cron: '30 21 * * 6'    # Saturday night (late season)
   workflow_dispatch:
     inputs:
       hours:

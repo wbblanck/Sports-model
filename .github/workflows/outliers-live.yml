@@ -7,8 +7,6 @@ name: Outliers live
 # No push trigger: every poll spends PINN_API quota, so this never runs from a branch push.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '7 */2 * * *'
 permissions:
   contents: write
 concurrency:

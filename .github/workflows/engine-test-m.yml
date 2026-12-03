@@ -5,8 +5,6 @@ name: Engine Test M
 # Scheduled runs fire from main only. A push to a branch that touches this machinery runs the week-10 dry run
 # (outside the sample, commits nothing) to check the frozen records still match on GitHub's machines.
 on:
-  schedule:
-    - cron: '23 15 * * 3'    # Wednesday: after Monday night's game and nflverse's overnight update
   workflow_dispatch:
   push:
     branches-ignore: [main]

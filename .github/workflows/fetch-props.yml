@@ -3,8 +3,6 @@ name: Fetch props
 # Weekly (Tuesday, after Monday night): refetch 2026 and regrade the four locked rules (interim until the
 # regular season is final). Scheduled runs only fire from the default branch.
 on:
-  schedule:
-    - cron: '17 15 * * 2'
   workflow_dispatch:
     inputs:
       season:

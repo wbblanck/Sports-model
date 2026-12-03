@@ -2,8 +2,6 @@ name: EndzoneAPI props spot check
 # Free tier: closing props, every book, for 4 seeded-random games of the latest completed week
 # (scripts/fetch/endzone_props.py). Weekly on Tuesday after Monday night; scheduled runs only fire from main.
 on:
-  schedule:
-    - cron: '41 15 * * 2'
   workflow_dispatch:
     inputs:
       week:

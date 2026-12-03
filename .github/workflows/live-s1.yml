@@ -3,28 +3,6 @@ name: S1 live
 # Times are UTC and chosen to stay before kickoff in both EDT and EST. Scheduled runs fire from main only and can
 # start late; every run scores all games of the week that have not started, so an earlier run is the fallback.
 on:
-  schedule:
-    # Earlier backups (added 2026-10-07): GitHub starts scheduled runs up to ~4 h late, so each window has a run ~3 h
-    # ahead of the main one. A run is cheap and idempotent; each game's official pick is the last run before kickoff.
-    - cron: '0 16 * * 4'     # Thursday, early (TNF)
-    - cron: '0 10 * * 6'     # Saturday, early
-    - cron: '30 9 * * 0'     # Sunday, early (London games)
-    - cron: '50 12 * * 0'    # Sunday, early (1 PM ET games)
-    - cron: '0 16 * * 0'     # Sunday, early (4 PM ET games)
-    - cron: '45 19 * * 0'    # Sunday, early (SNF)
-    - cron: '0 17 * * 1'     # Monday, early (MNF)
-    - cron: '0 20 * * 4'     # Thursday, before TNF
-    - cron: '0 14 * * 6'     # Saturday morning (late-season Saturday games)
-    - cron: '30 12 * * 0'    # Sunday, before London games
-    - cron: '50 15 * * 0'    # Sunday, before 1 PM ET
-    - cron: '0 19 * * 0'     # Sunday, before 4 PM ET
-    - cron: '45 22 * * 0'    # Sunday, before SNF
-    - cron: '0 21 * * 1'     # Monday, before MNF
-    - cron: '7 14 * * 1'     # Monday morning: grade Sunday's games
-    - cron: '33 15 * * 2'    # Tuesday: grade
-    - cron: '7 14 * * 3'     # Wednesday: grade Monday night
-    - cron: '0 17 * * 2'     # Tuesday noon ET: first look at next week's DK props (dashboard only; official = last run before kickoff)
-    - cron: '0 17 * * 3'     # Wednesday noon ET: same, after more props post
   workflow_dispatch:
     inputs:
       step:

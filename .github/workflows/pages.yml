@@ -4,14 +4,6 @@ name: pages
 # uses no secrets and no ParlayAPI requests. Pages source must be "GitHub Actions" (Settings > Pages).
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: ["S1 live", "Engine paper preview", "Engine Test M"]
-    types: [completed]
-  schedule:
-    # GitHub skips many scheduled runs (2026-11-19: none fired for 11 hours), so each run keeps going: it rebuilds
-    # every 30 minutes for about 5 hours (jobs below). A start every 2 hours is plenty; any trigger replaces the
-    # running loop with a fresh one (concurrency). Exchange prices are free, so this runs every day.
-    - cron: '17 */2 * * *'
 permissions:
   contents: read
   pages: write

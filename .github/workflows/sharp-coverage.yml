@@ -2,8 +2,6 @@ name: Sharp coverage snapshot
 # Weekly dated copy of Sharp Football's free team coverage page (scripts/fetch/sharp_coverage.py).
 # Tuesday after Monday night; scheduled runs only fire from main.
 on:
-  schedule:
-    - cron: '23 16 * * 2'
   workflow_dispatch:
   push:
     branches-ignore: [main]

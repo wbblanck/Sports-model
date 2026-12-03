@@ -1,9 +1,6 @@
 name: ESPN snapshot
 # Injuries + depth charts (current state). Scheduled runs fire from main only.
 on:
-  schedule:
-    - cron: '7 16 * * 6'    # Saturday, after Friday's final injury reports
-    - cron: '7 15 * * 0'    # Sunday morning, before the early games
   workflow_dispatch:
   push:
     branches-ignore: [main]
