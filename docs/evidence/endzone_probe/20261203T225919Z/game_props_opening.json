@@ -1,0 +1,5 @@
+{
+ "status": 429,
+ "credit_headers": {},
+ "body": "{\"error\":\"Rate limit exceeded. Please wait before making more requests.\"}"
+}
