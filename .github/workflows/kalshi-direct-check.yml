@@ -32,7 +32,7 @@ jobs:
         run: python scripts/audit/kalshi_direct_check.py
         env:
           PARLAY_DIR: ${{ runner.temp }}/parlay
-          OPENMARKETS_API_KEY: ${{ secrets.OPENMARKETS_API_KEY }}
+          OPENMARKETS_API_KEY: ${{ secrets.OPENMARKETS_API_KEY || secrets.OPENMARKET_API }}
       - name: Commit evidence
         if: always()
         run: |

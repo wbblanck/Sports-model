@@ -23,7 +23,7 @@ jobs:
       - name: Compare Novig with DraftKings and FanDuel (same run)
         run: python scripts/novig_compare.py
         env:
-          PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY }}
+          PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY || secrets.PARLAY_API }}
       - name: Commit evidence
         if: always()
         run: |
