@@ -71,7 +71,7 @@ def side_quote(book: dict, market: dict, c: K.Contract, side: str, size: int) ->
     other = c.under_id if side == "Over" else c.over_id
     orders = book.get("orders", {}).get(other) or []
     fill = pricing.take(orders, size) if orders else pricing.Fill(0, size, None, None, ())
-    fee = pricing.taker_fee(market.get("fee"), fill.cost, live=False) if fill.cost is not None else None
+    fee = pricing.taker_fee(market.get("fee"), fill.cost, live=False, at=_utc(book["fetched_utc"])) if fill.cost is not None else None
     return {"side": side, "size": size, "filled": fill.filled, "unfilled": fill.unfilled,
             "avg_cost": None if fill.cost is None else float(fill.cost), "worst_mills": fill.worst,
             "top_mills": fill.levels[0][0] if fill.levels else None,
