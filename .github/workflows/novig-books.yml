@@ -3,6 +3,12 @@ name: Novig books
 # Read-only public catalog, no key, places nothing. Every run saves the catalog with top of book; games starting
 # within 6 hours also get full-depth books. Times are UTC. Scheduled runs fire from main only and can start late.
 on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "full-depth books for games starting within this many hours"
+        required: true
+        default: "6"
   push:
     branches-ignore: [main]
     paths: ['scripts/fetch/novig_books.py', 'src/nflbet/engine/novig_capture.py', '.github/workflows/novig-books.yml']
