@@ -61,3 +61,36 @@ are consistent with nflverse data revisions since the original fit (not checked 
   2016-2020 fits; only the play-calling tables were refit. Refitting those is the obvious next step and needs its own pre-registration.
 - Timeouts, spikes and kneels are still about 15-30% under real counts; counts under 1 per game are within the pre-registered
   0.1-0.5 absolute tolerance only for onside tries.
+
+## After the full outcome refit (docs/gamesim_outcomes_preregistration.md)
+All tables refit on 2025 + 2026 weeks 1-12 (`data/backtests/gamesim_league_2025_26_full.json`; yard pools per yard line: completions
+66 minimum / 121 median plays, runs 127 / 187, scrambles 4 / 14, sacks 2,158, interceptions 645). Clock re-fitted: `clock_mult` 1.0722
+(`gamesim_rules_2025_26_full.json`). **Result: scoring got worse, not better.**
+
+| Per game (2025 / 2026 wk 1-12) | refit + rules (clock 1.08) | full refit + rules (clock 1.0722) | real |
+|---|---|---|---|
+| Points per team | 22.33 / 22.25 | 21.53 / 21.45 | 23.01 / 23.11 |
+| Snaps | 130.7 / 130.6 | 130.8 / 130.7 | 129.6 / 132.5 |
+| Punts | 7.56 / 7.58 | 7.69 / 7.70 | 7.11 / 7.64 |
+| Field goal attempts | 4.23 / 4.23 | 4.27 / 4.25 | 4.00 / 4.20 |
+| Overtime games % | 5.1 / 5.0 | 5.3 / 5.0 | 5.2 / 7.3 |
+
+Scoring diagnostic, 2025 league-average games (`scripts/gamesim_scoring_diag.py`, `scripts/gamesim_redzone_diag.py`, 60,000 games):
+
+| Per game | partial refit + rules | full refit + rules | real |
+|---|---|---|---|
+| Touchdowns | 4.92 | 4.60 | 5.13 |
+| Field goals made | 3.42 | 3.62 | 3.42 |
+| Interceptions | 1.55 | 1.45 | 1.40 |
+| Sacks | 4.50 | 4.84 | 4.73 |
+| Fumbles lost | 0.94 | 0.84 | 0.91 |
+| Completion % of throws (completions / (completions + incompletions + interceptions)) | 64.1 | 64.6 | 64.6 |
+| Third-down conversion % | 40.6 | 40.6 | 40.3 |
+| Red-zone entries | 6.70 | 6.55 | 6.40 |
+| Touchdown share of red-zone entries | 54.6% | 53.3% | 57.3% |
+
+Reading: completions, sacks, turnovers and third-down conversion are right; **the gap is touchdowns** (4.6 vs 5.1 per game) and the
+red-zone touchdown share (53-55% vs 57%), with field goals making up part of the difference. The full refit is not an improvement. Note
+the real red-zone numbers use nflverse's drive flags, the simulated ones count first entries per possession, so the red-zone comparison is
+approximate. Possible causes, none tested: thin goal-to-go yard pools (scrambles 4 plays at the thinnest yard line), how touchdown
+plays are coded in the pools, or how drives are counted. The engine still must not be used for totals or spreads. No betting claim.

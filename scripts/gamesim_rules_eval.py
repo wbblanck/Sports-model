@@ -66,11 +66,13 @@ def main(d, N=100000):
     old = E.Tables(json.loads((BT / "gamesim_league.json").read_text()))
     new = E.Tables(json.loads((BT / "gamesim_league_2025_26.json").read_text()))
     ext = RU.Ext(json.loads((BT / "gamesim_rules_2025_26.json").read_text()))
+    full = E.Tables(json.loads((BT / "gamesim_league_2025_26_full.json").read_text()))
+    ext_full = RU.Ext(json.loads((BT / "gamesim_rules_2025_26_full.json").read_text()))
     rows = []
     for s in (2025, 2026):
         p = load(d, s)
         rl = real(p)
-        for name, tb, e in (("old tables", old, None), ("refit 2025-26", new, None), ("refit + rules", new, ext)):
+        for name, tb, e in (("old tables", old, None), ("refit 2025-26", new, None), ("refit + rules", new, ext), ("full refit + rules", full, ext_full)):
             sm = simulate(tb, e, p, s, N)
             for k, v in sm.items():
                 rows.append((s, k, name, v))
@@ -81,11 +83,11 @@ def main(d, N=100000):
     for s, k, name, v in rows:
         out.setdefault(f"{s}|{k}", {})[name] = float(v)
     json.dump(out, open(BT / "gamesim_rules_eval.json", "w"), indent=1)
-    print(f"{'season | rate':36s}{'old':>9s}{'refit':>9s}{'refit+rules':>13s}{'real':>9s}")
+    print(f"{'season | rate':36s}{'old':>9s}{'refit':>9s}{'refit+rules':>13s}{'full refit':>12s}{'real':>9s}")
     for key, v in out.items():
         if key.split("|")[1].startswith("_"):
             continue
-        print(f"{key:36s}" + "".join(f"{v.get(n, float('nan')):>{w}.2f}" for n, w in (("old tables", 9), ("refit 2025-26", 9), ("refit + rules", 13), ("real", 9))))
+        print(f"{key:36s}" + "".join(f"{v.get(n, float('nan')):>{w}.2f}" for n, w in (("old tables", 9), ("refit 2025-26", 9), ("refit + rules", 13), ("full refit + rules", 12), ("real", 9))))
 
 
 if __name__ == "__main__":

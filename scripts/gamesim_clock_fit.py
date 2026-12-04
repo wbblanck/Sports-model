@@ -2,7 +2,7 @@
 simulated snaps per game equal the real games-weighted mean of 2025 + 2026 weeks 1-12. Writes `clock_mult` into
 data/backtests/gamesim_rules_2025_26.json.
 
-Usage: python scripts/gamesim_clock_fit.py <cache dir>"""
+Usage: python scripts/gamesim_clock_fit.py <cache dir> [league json name] [rules json name]"""
 from __future__ import annotations
 
 import json
@@ -29,8 +29,8 @@ def real_snaps(d):
     return n / g
 
 
-def main(d, N=40000):
-    tb = E.Tables(json.loads((BT / "gamesim_league_2025_26.json").read_text()))
+def main(d, league="gamesim_league_2025_26.json", rules="gamesim_rules_2025_26.json", N=40000):
+    tb = E.Tables(json.loads((BT / league).read_text()))
     T = json.loads((BT / "gamesim_rules_2025_26.json").read_text())
     p = pl.read_parquet(f"{d}/pbp_2025.parquet")
     kicks, xps = R.kick_pools(p)
@@ -54,9 +54,9 @@ def main(d, N=40000):
         lo, hi = (mid, hi) if s > target else (lo, mid)
     T["clock_mult"] = round((lo + hi) / 2, 4)
     T["clock_fit"] = {"target_snaps": target, "steps": log}
-    (BT / "gamesim_rules_2025_26.json").write_text(json.dumps(T))
+    (BT / rules).write_text(json.dumps(T))
     print("clock_mult", T["clock_mult"])
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:4])

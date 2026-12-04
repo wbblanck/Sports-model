@@ -3,78 +3,91 @@
   "old tables": 23.10592,
   "refit 2025-26": 23.53494,
   "refit + rules": 22.32904,
+  "full refit + rules": 21.526665,
   "real": 23.012867647058822
  },
  "2025|snaps": {
   "old tables": 137.31311,
   "refit 2025-26": 137.2045,
   "refit + rules": 130.68277,
+  "full refit + rules": 130.83767,
   "real": 129.5735294117647
  },
  "2025|punts": {
   "old tables": 8.98457,
   "refit 2025-26": 8.09888,
   "refit + rules": 7.55583,
+  "full refit + rules": 7.68645,
   "real": 7.106617647058823
  },
  "2025|fga": {
   "old tables": 4.3776,
   "refit 2025-26": 4.47295,
   "refit + rules": 4.22886,
+  "full refit + rules": 4.2675,
   "real": 4.0
  },
  "2025|timeouts": {
   "old tables": 0.0,
   "refit 2025-26": 0.0,
   "refit + rules": 6.29493,
+  "full refit + rules": 6.31544,
   "real": 7.4375
  },
  "2025|spikes": {
   "old tables": 0.0,
   "refit 2025-26": 0.0,
   "refit + rules": 0.17926,
+  "full refit + rules": 0.1816,
   "real": 0.29044117647058826
  },
  "2025|kneels": {
   "old tables": 0.0,
   "refit 2025-26": 0.0,
   "refit + rules": 1.13446,
+  "full refit + rules": 1.1369,
   "real": 1.5919117647058822
  },
  "2025|onside tries": {
   "old tables": 0.0,
   "refit 2025-26": 0.0,
   "refit + rules": 0.20832,
+  "full refit + rules": 0.20368,
   "real": 0.19117647058823528
  },
  "2025|onside recovered": {
   "old tables": 0.0,
   "refit 2025-26": 0.0,
   "refit + rules": 0.01725,
+  "full refit + rules": 0.0168,
   "real": 0.01838235294117647
  },
  "2025|OT %": {
   "old tables": 4.822,
   "refit 2025-26": 4.589,
   "refit + rules": 5.117,
+  "full refit + rules": 5.301,
   "real": 5.147058823529411
  },
  "2025|ties %": {
   "old tables": 0.318,
   "refit 2025-26": 0.326,
   "refit + rules": 0.361,
+  "full refit + rules": 0.45199999999999996,
   "real": 0.3676470588235294
  },
  "2025|OT decided margin 6 %": {
   "old tables": 2.4422735346358793,
   "refit 2025-26": 2.6038001407459537,
   "refit + rules": 39.19259882253995,
+  "full refit + rules": 35.45060837286038,
   "real": 15.384615384615385
  },
  "2025|OT decided margin 7 %": {
   "old tables": 48.756660746003554,
   "refit 2025-26": 50.36359371334741,
   "refit + rules": 13.730025231286797,
+  "full refit + rules": 13.34295731078573,
   "real": 7.6923076923076925
  },
  "2025|4th go %": {
@@ -93,78 +106,91 @@
   "old tables": 23.050765,
   "refit 2025-26": 23.464705,
   "refit + rules": 22.249395,
+  "full refit + rules": 21.45402,
   "real": 23.106145251396647
  },
  "2026|snaps": {
   "old tables": 137.33509,
   "refit 2025-26": 137.17436,
   "refit + rules": 130.64101,
+  "full refit + rules": 130.7289,
   "real": 132.49162011173183
  },
  "2026|punts": {
   "old tables": 9.01677,
   "refit 2025-26": 8.12278,
   "refit + rules": 7.57714,
+  "full refit + rules": 7.7023,
   "real": 7.636871508379889
  },
  "2026|fga": {
   "old tables": 4.36212,
   "refit 2025-26": 4.46258,
   "refit + rules": 4.23339,
+  "full refit + rules": 4.24941,
   "real": 4.201117318435754
  },
  "2026|timeouts": {
   "old tables": 0.0,
   "refit 2025-26": 0.0,
   "refit + rules": 6.29465,
+  "full refit + rules": 6.32239,
   "real": 7.430167597765363
  },
  "2026|spikes": {
   "old tables": 0.0,
   "refit 2025-26": 0.0,
   "refit + rules": 0.1813,
+  "full refit + rules": 0.17813,
   "real": 0.36312849162011174
  },
  "2026|kneels": {
   "old tables": 0.0,
   "refit 2025-26": 0.0,
   "refit + rules": 1.139,
+  "full refit + rules": 1.154,
   "real": 1.5363128491620113
  },
  "2026|onside tries": {
   "old tables": 0.0,
   "refit 2025-26": 0.0,
   "refit + rules": 0.20969,
+  "full refit + rules": 0.20142,
   "real": 0.1787709497206704
  },
  "2026|onside recovered": {
   "old tables": 0.0,
   "refit 2025-26": 0.0,
   "refit + rules": 0.01808,
+  "full refit + rules": 0.0166,
   "real": 0.0111731843575419
  },
  "2026|OT %": {
   "old tables": 4.843,
   "refit 2025-26": 4.629,
   "refit + rules": 4.971,
+  "full refit + rules": 4.971,
   "real": 7.262569832402235
  },
  "2026|ties %": {
   "old tables": 0.315,
   "refit 2025-26": 0.306,
   "refit + rules": 0.426,
+  "full refit + rules": 0.445,
   "real": 0.5586592178770949
  },
  "2026|OT decided margin 6 %": {
   "old tables": 3.0477031802120145,
   "refit 2025-26": 2.6601896830904463,
   "refit + rules": 39.031903190319035,
+  "full refit + rules": 35.06407423773752,
   "real": 8.333333333333332
  },
  "2026|OT decided margin 7 %": {
   "old tables": 48.851590106007066,
   "refit 2025-26": 48.924358084663425,
   "refit + rules": 13.575357535753577,
+  "full refit + rules": 14.295183384887316,
   "real": 25.0
  },
  "2026|4th go %": {

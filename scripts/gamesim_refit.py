@@ -17,6 +17,7 @@ from nflbet.gamesim import league as L
 KEYS = ("pass_prob", "pass_yl_shift", "fourth", "two_go", "two_success")
 BASE = config.ROOT / "data" / "backtests" / "gamesim_league.json"
 OUT = config.ROOT / "data" / "backtests" / "gamesim_league_2025_26.json"
+OUT_FULL = config.ROOT / "data" / "backtests" / "gamesim_league_2025_26_full.json"   # every table refit (docs/gamesim_outcomes_preregistration.md)
 
 
 def load(d, seasons, last_week_2026=12):
@@ -40,6 +41,11 @@ def main(d):
     f_old, f_new = np.asarray(base["fourth"]), np.asarray(new["fourth"])
     print("mean go / punt / fg share across 4th-down cells: old", f_old.mean(axis=(0, 1, 2)).round(3), "new", f_new.mean(axis=(0, 1, 2)).round(3))
     print("wrote", OUT)
+    OUT_FULL.write_text(json.dumps(new))
+    sizes = {k: [len(x) for x in new[k]] for k in ("comp_yards", "run_yards", "scr_yards")}
+    print("yard pool sizes by yard line (min, median):", {k: (min(v), int(np.median(v))) for k, v in sizes.items()}, "sack pool", len(new["sack_yards"]),
+          "int pool", len(new["int_net"]), "punt pools", [len(x) for x in new["punt_recv"]])
+    print("wrote", OUT_FULL)
 
 
 if __name__ == "__main__":
