@@ -1,0 +1,231 @@
+{
+ "stamp": "20261204T080537Z",
+ "kalshi_read_utc": "2026-12-04T08:05:44Z",
+ "parse": {
+  "open_markets": 2689,
+  "parsed": 2689,
+  "unparsed": 0,
+  "duplicate_keys": 0,
+  "by_series": {
+   "KXNFLREC": 614,
+   "KXNFLRECYDS": 1155,
+   "KXNFLRSHYDS": 482,
+   "KXNFLRSHATT": 93,
+   "KXNFLPASSYDS": 213,
+   "KXNFLPASSATT": 66,
+   "KXNFLPASSCOMP": 66
+  },
+  "fee": [
+   "quadratic|1"
+  ],
+  "floor_strike_mismatch": 0,
+  "floor_strike_examples": [],
+  "unparsed_examples": []
+ },
+ "openmarkets_read_utc": "2026-12-04T08:05:37Z",
+ "vs_openmarkets": {
+  "quotes": 5188,
+  "om_key_unparsed": 0,
+  "key_found": 5188,
+  "ticker_same": 5188,
+  "ticker_other": 0,
+  "ticker_not_in_direct": 0,
+  "price_same": 5174,
+  "size_same": 18,
+  "compared": 5188,
+  "misses": [],
+  "price_or_size_diffs": [
+   {
+    "ticker": "KXNFLRECYDS-26DEC06DETATL-DETASTBROWN14-100",
+    "side": "over",
+    "direct": [
+     0.29,
+     35.54
+    ],
+    "om": [
+     0.29,
+     10.31
+    ]
+   },
+   {
+    "ticker": "KXNFLRECYDS-26DEC06DETATL-DETASTBROWN14-80",
+    "side": "under",
+    "direct": [
+     0.55,
+     306.0
+    ],
+    "om": [
+     0.55,
+     168.3
+    ]
+   },
+   {
+    "ticker": "KXNFLRECYDS-26DEC06DETATL-ATLDLONDON5-40",
+    "side": "under",
+    "direct": [
+     0.12,
+     25.0
+    ],
+    "om": [
+     0.12,
+     3
+    ]
+   },
+   {
+    "ticker": "KXNFLRECYDS-26DEC06DETATL-DETJWILLIAMS1-130",
+    "side": "under",
+    "direct": [
+     0.96,
+     21.0
+    ],
+    "om": [
+     0.96,
+     20.16
+    ]
+   },
+   {
+    "ticker": "KXNFLRSHYDS-26DEC06DETATL-ATLMPENIX9-10",
+    "side": "under",
+    "direct": [
+     0.49,
+     219.0
+    ],
+    "om": [
+     0.49,
+     107.31
+    ]
+   },
+   {
+    "ticker": "KXNFLRSHYDS-26DEC06DETATL-ATLMPENIX9-25",
+    "side": "over",
+    "direct": [
+     0.17,
+     18.0
+    ],
+    "om": [
+     0.17,
+     3.06
+    ]
+   },
+   {
+    "ticker": "KXNFLRECYDS-26DEC06DETATL-ATLKPITTS8-60",
+    "side": "under",
+    "direct": [
+     0.78,
+     33.0
+    ],
+    "om": [
+     0.78,
+     25.74
+    ]
+   },
+   {
+    "ticker": "KXNFLRECYDS-26DEC06DETATL-DETSLAPORTA87-50",
+    "side": "under",
+    "direct": [
+     0.62,
+     615.0
+    ],
+    "om": [
+     0.62,
+     381.3
+    ]
+   },
+   {
+    "ticker": "KXNFLREC-26DEC06DETATL-DETJWILLIAMS1-4",
+    "side": "under",
+    "direct": [
+     0.49,
+     900.0
+    ],
+    "om": [
+     0.49,
+     441
+    ]
+   },
+   {
+    "ticker": "KXNFLRSHYDS-26DEC06DETATL-ATLBROBINSON7-100",
+    "side": "over",
+    "direct": [
+     0.42,
+     6.0
+    ],
+    "om": [
+     0.42,
+     2.52
+    ]
+   },
+   {
+    "ticker": "KXNFLREC-26DEC06DETATL-ATLDLONDON5-12",
+    "side": "under",
+    "direct": [
+     0.99,
+     25.0
+    ],
+    "om": [
+     0.99,
+     24.75
+    ]
+   },
+   {
+    "ticker": "KXNFLRSHYDS-26DEC06DETATL-DETJGIBBS0-170",
+    "side": "under",
+    "direct": [
+     0.93,
+     6.0
+    ],
+    "om": [
+     0.93,
+     5.58
+    ]
+   },
+   {
+    "ticker": "KXNFLREC-26DEC06DETATL-ATLBROBINSON7-7",
+    "side": "over",
+    "direct": [
+     0.11,
+     6.0
+    ],
+    "om": [
+     0.11,
+     0.66
+    ]
+   },
+   {
+    "ticker": "KXNFLREC-26DEC06DETATL-ATLBROBINSON7-9",
+    "side": "over",
+    "direct": [
+     0.04,
+     12.0
+    ],
+    "om": [
+     0.04,
+     0.48
+    ]
+   },
+   {
+    "ticker": "KXNFLRSHYDS-26DEC06DETATL-DETJGIBBS0-70",
+    "side": "over",
+    "direct": [
+     0.79,
+     521.69
+    ],
+    "om": [
+     0.79,
+     412.14
+    ]
+   }
+  ]
+ },
+ "vs_books": {
+  "snapshot": "20261203T2300Z_w13.json.gz",
+  "sides": 351,
+  "kalshi_cheapest": 181,
+  "edge_cents_vs_best_book": {
+   "median": 0.15,
+   "p10": -2.69,
+   "p90": 3.15,
+   "over_10c": 0
+  }
+ }
+}
