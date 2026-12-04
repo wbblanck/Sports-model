@@ -50,3 +50,10 @@ To avoid another GitHub block, every `schedule:` trigger was removed from the wo
 `pages.yml` was removed, and `scheduler.yml` (the 5-minute dispatcher) was deleted. Remaining triggers: manual
 `workflow_dispatch` on some workflows, `push` on non-main branches for probes (they never run from `main`), and CI on
 push/pull_request. Nothing runs by itself on `main`. Do not point cron-job.org or any external pinger at this repo.
+
+## Update 2026-12-04: scheduler retired, long jobs made one-shot
+
+`scripts/scheduler.py`, its test and `docs/scheduler.md` (now a short retirement note) are gone from use; the script
+still named the blocked repository. `props-close.yml` (was a 355-minute sleeping job) and `outliers-live.yml` (was a
+350-minute polling loop with a push every poll) now do one snapshot or one poll per manual dispatch and have a
+15-minute timeout.
