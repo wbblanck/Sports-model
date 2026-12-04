@@ -118,3 +118,14 @@ touching the live TabPFN forecast files or the frozen T-props-1 record.
 `scripts/props_bakeoff.py` (committed before it is run) writes `docs/props_bakeoff.md` and `data/backtests/props_bakeoff.json`; it refuses to run
 with uncommitted changes, refuses a second run if the result file exists, and reads 2010-2023 only. Results are reported in plain
 language alongside the tables.
+
+## Amendment 2026-12-04 (1): wording fixes, before any data is read or any arm is scored
+The 2010-2023 warehouse was built (ingest only, nothing scored) after the commit above. Three clarifications, none changes an arm, a sample or a statistic:
+- **Where the 1% floor applies.** The winner rule is the operative text: the floor applies to the head-to-head test against TabPFN (family H, condition 1). Condition 2
+  (versus B-1.1) is the same test as the earlier G2 gate and has no floor; whether the floor is also met there is reported next to it. The general sentence under "Practical floor" is read as
+  describing family H.
+- **Order of the run.** `scripts/props_bakeoff.py --stage placebo` (validation 3) runs first and writes its own result file; `--stage real` refuses to start unless that file exists and
+  shows no market where a shuffled-outcome arm beat the baseline, so no real score is read before validation passes. Validation 1 and 2 are `tests/test_props_bakeoff.py`
+  (12 tests, passing before the run).
+- **Reproduction sources.** T-props-1 and B-1.1 CRPS per market are compared with `data/backtests/props_ridge_tabpfn_explore.json`; B-1.1 also with
+  `data/backtests/engine_b_tune_B-1.1.json` (`engine_crps`). Intermediate per-market scores are cached in `data/cache/bakeoff/` (ignored by git) so an interrupted run resumes without changing any number.
