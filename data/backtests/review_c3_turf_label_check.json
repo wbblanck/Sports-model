@@ -1,0 +1,59 @@
+{
+ "mislabeled_by_season": {
+  "2023": 35,
+  "2021": 93,
+  "2022": 6
+ },
+ "res": {
+  "registered code": {
+   "turf_share": 0.4977890082122552,
+   "turf_missing_surface": 0,
+   "E:pass_yds": {
+    "e": -0.05,
+    "diff": 25.004640106342855,
+    "p": 0.6435,
+    "diff_centered": 46.3241775505762,
+    "share_X1_confirm": 0.5095669687814703
+   },
+   "E:rush_yds": {
+    "e": -0.05,
+    "diff": -8.37863224582038,
+    "p": 0.032,
+    "diff_centered": 2.6897910352813663,
+    "share_X1_confirm": 0.5015537600994406
+   },
+   "E:rec_yds": {
+    "e": -0.05,
+    "diff": -5.333698550270838,
+    "p": 0.059,
+    "diff_centered": 3.4995653926485324,
+    "share_X1_confirm": 0.5087719298245614
+   }
+  },
+  "registered definition": {
+   "turf_share": 0.4131396083385976,
+   "turf_missing_surface": 82,
+   "E:pass_yds": {
+    "e": -0.0,
+    "diff": 0.0,
+    "p": 1.0,
+    "diff_centered": 0.0,
+    "share_X1_confirm": 0.43605236656596175
+   },
+   "E:rush_yds": {
+    "e": -0.05,
+    "diff": -4.1237799083973545,
+    "p": 0.167,
+    "diff_centered": 4.560866932438368,
+    "share_X1_confirm": 0.42945929148539463
+   },
+   "E:rec_yds": {
+    "e": -0.05,
+    "diff": -4.342493453752545,
+    "p": 0.0875,
+    "diff_centered": 2.5299313748656003,
+    "share_X1_confirm": 0.4302422723475355
+   }
+  }
+ }
+}
