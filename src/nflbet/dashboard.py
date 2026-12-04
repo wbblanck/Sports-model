@@ -1300,6 +1300,27 @@ def meter(k: str, n: int, of: int) -> str:
             f'<i style="width:{min(n / of, 1) * 100:.0f}%"></i></div></div>')
 
 
+def evidence_note(n: int, weeks: int, ci: tuple[float, float] | None, pass_n: int = PASS_N, pass_weeks: int = PASS_WEEKS) -> str:
+    """One plain sentence on how much a tracker has shown. The comparison is ROI 0 at the prices taken (break-even),
+    never a 50% coin flip: a win rate means nothing until it is set against the price paid. Descriptive only; the
+    season test is judged once, by its pre-registration."""
+    if n == 0:
+        return "Nothing graded yet, so nothing to read."
+    need = []
+    if n < pass_n:
+        need.append(f"{pass_n - n} more graded bet{'s' if pass_n - n != 1 else ''}")
+    if weeks < pass_weeks:
+        need.append(f"{pass_weeks - weeks} more week{'s' if pass_weeks - weeks != 1 else ''} with a result")
+    short = ("Still needed for the season test: " + " and ".join(need) + ".") if need else "The size and week-count rules are met."
+    if ci is None:
+        state = "The interval needs results from 3 weeks."
+    elif ci[0] > 0:
+        state = f"The week-clustered interval is entirely above break-even ({fmt_pct(ci[0], 0, True)} to {fmt_pct(ci[1], 0, True)})."
+    else:
+        state = f"The week-clustered interval still includes break-even ({fmt_pct(ci[0], 0, True)} to {fmt_pct(ci[1], 0, True)}), so luck is not ruled out."
+    return f"{state} {short}"
+
+
 # ------------------------------------------------------------------------- props mix (docs/mix_live_rules.md)
 
 def mix_current(props: pl.DataFrame, runs: pl.DataFrame, rec: pl.DataFrame, best: pl.DataFrame | None = None) -> pl.DataFrame:
@@ -1935,7 +1956,8 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
         + stat("Units", fmt_units(tot["units"]) if tot["n"] else "–", "1 unit per pick")
         + stat("ROI", fmt_pct(tot["roi"], 1, True), f'95% {fmt_pct(ci[0], 0, True)} to {fmt_pct(ci[1], 0, True)}' if ci else "interval after 3 weeks")
         + '</div></div>'
-        f'<div class="meters">{meter("Bets graded", tot["n"], PASS_N)}{meter("Weeks with a result", weeks_graded, PASS_WEEKS)}</div></div>'
+        f'<div class="meters">{meter("Bets graded", tot["n"], PASS_N)}{meter("Weeks with a result", weeks_graded, PASS_WEEKS)}</div>'
+        f'<p class="note" style="margin-top:10px">{esc(evidence_note(tot["n"], weeks_graded, ci))}</p></div>'
         '<div class="side">'
         + ('<div><p class="eyebrow">S1 on ParlayAPI lines</p>'
            f'<div class="mid">{pat["W"]}-{pat["L"]}' + (f'-{pat["P"]}' if pat["P"] else "") + '</div>'

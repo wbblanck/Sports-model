@@ -16,6 +16,7 @@ import numpy as np
 import polars as pl
 
 from nflbet.props.player_proj import HALF_LIFE, SHRINK
+from nflbet.quant.stats import holm as _holm
 
 TEAM_FIX = {"OAK": "LV"}                       # PFR files label the 2018-2019 Raiders OAK; player stats use LV
 GRID = np.round(np.arange(-1.5, 1.51, 0.25), 2)
@@ -128,9 +129,5 @@ def boot_p(bs: np.ndarray) -> float:
 
 
 def holm(p: dict, alpha: float = 0.05) -> dict:
-    """Holm step-down: reject the k-th smallest p while p_(k) <= alpha / (m - k + 1); stop at the first failure."""
-    order, m, rej, going = sorted(p, key=p.get), len(p), {}, True
-    for k, key in enumerate(order):
-        going = going and p[key] <= alpha / (m - k)
-        rej[key] = going
-    return rej
+    """Holm step-down (nflbet.quant.stats.holm): reject the k-th smallest p while p_(k) <= alpha / (m - k + 1)."""
+    return _holm(p, alpha)

@@ -89,3 +89,14 @@ def test_expected_starter_rule():
     assert T.pick(g, 114, 2024, 3, "X", set(), "R") == "A"  # Questionable or healthy: keep the previous starter
     assert T.pick({107: {"A": 35}}, 114, 2024, 3, "X", {(2024, 3, "X", "A")}, "R") == "UNKNOWN"
     assert T.pick({}, 114, 2024, 1, "X", set(), "R") == "R"
+
+
+def test_expected_starter_tie_goes_to_smallest_id_whatever_the_row_order():
+    a = {"Q2": 30, "Q1": 30, "Q3": 5}
+    b = {"Q3": 5, "Q1": 30, "Q2": 30}
+    assert T.top_qb(a) == T.top_qb(b) == "Q1"
+    assert T.top_qb({"Q9": 31, "Q1": 30}) == "Q9"
+    # the same rule inside pick(), on the last game and on the fallback total
+    assert T.pick({100: a}, 114, 2024, 3, "X", set(), "R") == T.pick({100: b}, 114, 2024, 3, "X", set(), "R") == "Q1"
+    assert T.pick({100: a}, 114, 2024, 3, "X", {(2024, 3, "X", "Q1")}, "R") == "Q2"
+    assert T.top_qb({None: 3, "Q2": 3}) == T.top_qb({"Q2": 3, None: 3})      # a missing id does not raise, same either order

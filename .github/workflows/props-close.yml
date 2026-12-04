@@ -1,16 +1,11 @@
 name: Props close snapshots
-# Record only, unvalidated (docs/props_clv_rules.md): Pinnacle (PinnRadar) + ParlayAPI DK/FanDuel snapshots about 20 and
-# 6 minutes before each kickoff, for closing-line value on the props mix picks. Never feeds a pick: the trackers do not
-# read data/live/close. Each run sleeps to the kickoff marks inside its next 5.7 hours, so a cron that starts late still
-# catches later windows; overlapping crons give a second chance and skip marks already taken. Kickoff times come from
-# the nflverse schedule, so a run with no window in range makes no API call.
+# Record only, unvalidated (docs/props_clv_rules.md): one Pinnacle (PinnRadar) + ParlayAPI DK/FanDuel snapshot per
+# dispatch, for closing-line value on the props mix picks. Never feeds a pick: the trackers do not read data/live/close.
+# Manual and one-shot (2026-12-04): dispatch it about 20 minutes before a kickoff. It does not sleep or loop; a run
+# with no game kicking off within the next 60 minutes makes no API call. Heavy Actions use is the suspected cause of
+# the GitHub block on the old repository, so nothing here waits for kickoff.
 on:
   workflow_dispatch:
-    inputs:
-      hours:
-        description: "Hours ahead to watch for kickoff windows"
-        required: false
-        default: "5.7"
 permissions:
   contents: write
 concurrency:
@@ -19,22 +14,18 @@ concurrency:
 jobs:
   close:
     runs-on: ubuntu-latest
-    timeout-minutes: 355
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: pip install -e .
-      - name: Watch kickoff windows
+      - name: Snapshot now
         env:
           PINN_API: ${{ secrets.PINN_API }}
           PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY || secrets.PARLAY_API }}
-          HOURS: ${{ github.event.inputs.hours || '5.7' }}
-        run: |
-          git config user.name "nfl-betting-model"
-          git config user.email "nfl-betting-model@users.noreply.github.com"
-          python scripts/props_close.py watch --hours "$HOURS"
+        run: python scripts/props_close.py snapshot
       - name: CLV per pick
         if: always()
         continue-on-error: true
