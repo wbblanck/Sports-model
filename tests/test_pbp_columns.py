@@ -8,7 +8,7 @@ from nflbet.props import pbp_columns as B
 def pbp(rows):
     cols = {"season_type": "REG", "season": 2019, "week": 1, "posteam": "KC", "defteam": "DEN", "play_type": "pass", "down": 1, "qtr": 1,
             "score_differential": 0, "no_huddle": 0, "pass_length": None, "run_location": None, "qb_scramble": 0}
-    return pl.DataFrame([{**cols, **r} for r in rows], schema_overrides={"pass_length": pl.Utf8, "run_location": pl.Utf8})
+    return pl.DataFrame([{**cols, **r} for r in rows], schema_overrides={"pass_length": pl.Utf8, "run_location": pl.Utf8, "down": pl.Float64})
 
 
 def test_tempo_hand_case_only_neutral_snaps_count():

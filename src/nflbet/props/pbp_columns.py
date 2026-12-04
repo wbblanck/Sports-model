@@ -40,7 +40,7 @@ def _team_game(p: pl.DataFrame, num: pl.Expr, keep: pl.Expr) -> pl.DataFrame:
 
 def tempo_tg(p: pl.DataFrame) -> pl.DataFrame:
     """No-huddle share of neutral snaps: pass or run plays, downs 1-3, quarters 1-3, score within 8 points."""
-    keep = (pl.col("play_type").is_in(["pass", "run"]) & pl.col("down").is_in([1, 2, 3]) & (pl.col("qtr") <= 3)
+    keep = (pl.col("play_type").is_in(["pass", "run"]) & (pl.col("down") >= 1) & (pl.col("down") <= 3) & (pl.col("qtr") <= 3)
             & (pl.col("score_differential").abs() <= 8))
     return _team_game(p, pl.col("no_huddle").fill_null(0), keep)
 
