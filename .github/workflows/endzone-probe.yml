@@ -21,7 +21,7 @@ jobs:
           python-version: '3.11'
       - run: python scripts/audit/endzone_probe.py
         env:
-          ENDZONEAPI_API_KEY: ${{ secrets.ENDZONEAPI_API_KEY }}
+          ENDZONEAPI_API_KEY: ${{ secrets.ENDZONEAPI_API_KEY || secrets.ENDZONE_API }}
       - name: Commit evidence
         if: always()
         run: |

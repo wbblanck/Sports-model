@@ -23,7 +23,7 @@ jobs:
       - name: Probe Kalshi
         run: python scripts/audit/kalshi_probe.py
         env:
-          OPENMARKETS_API_KEY: ${{ secrets.OPENMARKETS_API_KEY }}
+          OPENMARKETS_API_KEY: ${{ secrets.OPENMARKETS_API_KEY || secrets.OPENMARKET_API }}
       - name: Commit evidence
         if: always()
         run: |

@@ -1,0 +1,136 @@
+{
+ "game": {
+  "tool": "get_player_props",
+  "args": {
+   "game_id": "2023_01_DET_KC"
+  },
+  "status": 200,
+  "credit_headers": {},
+  "body": {
+   "data": {
+    "estimate_only": true,
+    "tool": "get_player_props",
+    "credits": 20
+   }
+  }
+ },
+ "game_opening": {
+  "tool": "get_player_props",
+  "args": {
+   "game_id": "2023_01_DET_KC",
+   "snapshot_type": "opening"
+  },
+  "status": 200,
+  "credit_headers": {},
+  "body": {
+   "data": {
+    "estimate_only": true,
+    "tool": "get_player_props",
+    "credits": 20
+   }
+  }
+ },
+ "game_draftkings": {
+  "tool": "get_player_props",
+  "args": {
+   "game_id": "2023_01_DET_KC",
+   "bookmaker": "draftkings"
+  },
+  "status": 200,
+  "credit_headers": {},
+  "body": {
+   "data": {
+    "estimate_only": true,
+    "tool": "get_player_props",
+    "credits": 20
+   }
+  }
+ },
+ "game_rec_yds": {
+  "tool": "get_player_props",
+  "args": {
+   "game_id": "2023_01_DET_KC",
+   "market": "player_reception_yds"
+  },
+  "status": 200,
+  "credit_headers": {},
+  "body": {
+   "data": {
+    "estimate_only": true,
+    "tool": "get_player_props",
+    "credits": 20
+   }
+  }
+ },
+ "game_draftkings_rec_yds": {
+  "tool": "get_player_props",
+  "args": {
+   "game_id": "2023_01_DET_KC",
+   "bookmaker": "draftkings",
+   "market": "player_reception_yds"
+  },
+  "status": 200,
+  "credit_headers": {},
+  "body": {
+   "data": {
+    "estimate_only": true,
+    "tool": "get_player_props",
+    "credits": 20
+   }
+  }
+ },
+ "player_season_2023": {
+  "tool": "get_player_props",
+  "args": {
+   "player_id": "00-0033873",
+   "season": 2023
+  },
+  "status": 200,
+  "credit_headers": {},
+  "body": {
+   "data": {
+    "estimate_only": true,
+    "tool": "get_player_props",
+    "credits": 400
+   }
+  }
+ },
+ "player_season_2023_pass_yds": {
+  "tool": "get_player_props",
+  "args": {
+   "player_id": "00-0033873",
+   "season": 2023,
+   "market": "player_pass_yds"
+  },
+  "status": 200,
+  "credit_headers": {},
+  "body": {
+   "data": {
+    "estimate_only": true,
+    "tool": "get_player_props",
+    "credits": 400
+   }
+  }
+ },
+ "games_season_2023": {
+  "tool": "get_games",
+  "args": {
+   "season": 2023,
+   "limit": 500
+  },
+  "status": 429,
+  "credit_headers": {},
+  "body": "{\"error\":\"Rate limit exceeded. Please wait before making more requests.\"}"
+ },
+ "prop_history_mahomes_pass_yds": {
+  "tool": "get_prop_history",
+  "args": {
+   "player_id": "00-0033873",
+   "market": "player_pass_yds",
+   "limit": 200
+  },
+  "status": 429,
+  "credit_headers": {},
+  "body": "{\"error\":\"Rate limit exceeded. Please wait before making more requests.\"}"
+ }
+}

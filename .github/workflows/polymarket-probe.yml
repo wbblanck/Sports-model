@@ -24,7 +24,7 @@ jobs:
         if: always()
         run: python scripts/polymarket_compare.py --fetch
         env:
-          PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY }}
+          PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY || secrets.PARLAY_API }}
       - name: Commit evidence
         if: always()
         run: |

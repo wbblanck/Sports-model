@@ -28,7 +28,7 @@ jobs:
       - run: pip install -e .
       - run: python scripts/fetch/endzone_props.py $( [ -n "${{ github.event.inputs.week }}" ] && echo --week "${{ github.event.inputs.week }}" )
         env:
-          ENDZONEAPI_API_KEY: ${{ secrets.ENDZONEAPI_API_KEY }}
+          ENDZONEAPI_API_KEY: ${{ secrets.ENDZONEAPI_API_KEY || secrets.ENDZONE_API }}
       - name: Commit
         if: always()
         run: |

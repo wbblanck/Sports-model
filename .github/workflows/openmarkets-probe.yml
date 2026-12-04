@@ -18,7 +18,7 @@ jobs:
           python-version: '3.11'
       - run: python scripts/audit/openmarkets_props.py
         env:
-          OPENMARKETS_API_KEY: ${{ secrets.OPENMARKETS_API_KEY }}
+          OPENMARKETS_API_KEY: ${{ secrets.OPENMARKETS_API_KEY || secrets.OPENMARKET_API }}
       - name: Commit evidence
         if: always()
         run: |

@@ -927,8 +927,14 @@ def test_quotes_price_each_side_from_the_other_sides_orders():
     q = {(r["side"], r["size"]): r for r in rows}
     over = q[("Over", 1000)]                     # takes Under: 600 at 0.52, then 400 at 0.55
     assert (over["filled"], over["unfilled"], over["worst_mills"], over["top_mills"]) == (1000, 0, 550, 520)
-    assert over["avg_cost"] == pytest.approx((600 * 0.52 + 400 * 0.55) / 1000) and over["fee"] == 0      # pregame
-    assert over["all_in"] == over["avg_cost"]
+    assert over["avg_cost"] == pytest.approx((600 * 0.52 + 400 * 0.55) / 1000)
+    c = over["avg_cost"]                                                             # book fetched after 2026-12-01: pregame fee 0.03
+    assert over["fee"] == pytest.approx(0.03 * c * (1 - c)) and over["all_in"] == pytest.approx(c + over["fee"])
+    m = _mkt(fee={"coefficient": "0.06", "charged": "WHEN_LIVE"})
+    cn = contracts.match_novig(m, EV, registry.by_novig_type())[0]
+    for fetched, free in (("2026-11-20T07:55:00Z", True), ("2026-12-01T07:55:00Z", False)):
+        sq = NQ.side_quote(_book(fetched=fetched), m, cn, "Over", 1000)
+        assert (sq["fee"] == 0) is free
     assert (q[("Over", 10000)]["filled"], q[("Over", 10000)]["unfilled"]) == (2600, 7400)
     assert q[("Under", 1000)]["avg_cost"] == pytest.approx(0.53)                                         # takes Over at 0.47
     assert over["player_id"] == "00-1" and over["resolved_by"] == "name" and over["minutes_before_start"] == 5.0
@@ -1082,3 +1088,19 @@ def test_preview_merge_keeps_started_games_only():
     now = dt.datetime(2026, 11, 20, 12, tzinfo=dt.timezone.utc)                # g1 has started, g2 not
     m = EV.merge(old, new, games, now)
     assert sorted(zip(m["game_id"], m["run_utc"])) == [("g1", "old"), ("g2", "new")]
+
+
+def test_pregame_fee_from_dec_1():
+    import datetime as dt
+    from nflbet.sources import venues
+    wl = {"coefficient": "0.06", "charged": "WHEN_LIVE"}
+    before = dt.datetime(2026, 11, 30, 12, tzinfo=dt.timezone.utc)
+    after = dt.datetime(2026, 12, 3, 12, tzinfo=dt.timezone.utc)
+    assert pricing.taker_fee(wl, Fraction(1, 2), live=False, at=before) == 0
+    assert pricing.taker_fee(wl, Fraction(1, 2), live=False, at=after) == Fraction(75, 10000)   # 0.03 x 0.5 x 0.5
+    assert pricing.taker_fee(wl, Fraction(1, 2), live=False) == 0                                # no time: old behaviour
+    assert pricing.taker_fee(wl, Fraction(1, 2), live=True, at=after) == Fraction(15, 1000)      # live unchanged
+    assert pricing.taker_fee({"coefficient": "0.02", "charged": "WHEN_LIVE"}, Fraction(1, 2), live=False, at=after) == Fraction(5, 1000)
+    always = {"coefficient": "0.03", "charged": "ALWAYS"}
+    assert pricing.taker_fee(always, Fraction(3, 10), live=False, at=after) == Fraction(63, 10000)
+    assert pricing.PREGAME_FEE_FROM == venues.NV_PREGAME_FROM and float(pricing.PREGAME_FEE_COEF) == venues.NV_PREGAME_COEF

@@ -53,3 +53,12 @@ latest injury snapshot at or before the book's fetch time. It writes `data/live/
 dashboard's Engine tab shows it as **provisional**. It is not graded and changes nothing above: the official fills are
 still the last book before kickoff, computed and graded after the week by `scripts/engine_paper.py`. Because the
 recorder saves full books only within about 6 hours of a kickoff, a game's sides appear only from then.
+
+## Amendment 2026-12-03 (Will: "Fix the novig fee"): pregame fee from 2026-12-01
+Applies to books fetched on or after 2026-12-01 05:00 UTC (midnight US Eastern, the earlier reading of Novig's docs;
+docs/novig_pregame_fee.md). Before this, `pricing.taker_fee` read only the market's fee record, which has no pregame
+field, so fills priced Novig pregame at zero fee after Dec 1 (up to 0.0075 per $1 of payout, a quarter of the 0.03 bar).
+Now a WHEN_LIVE market also charges min(record coefficient, 0.03) x P x (1 - P) before the start for books fetched
+from that time, taken at the book's fetch time. ALWAYS markets, live pricing and every book fetched before the cutoff
+are unchanged, so weeks 11-12 stay as recorded. The 0.03 edge bar, sizes and everything else are unchanged. Made before
+any week-13 fill existed; first applies to week 13.
