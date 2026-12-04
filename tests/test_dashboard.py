@@ -357,3 +357,21 @@ def test_agreement_tab(tmp_path):
     assert "A +2.0% (n=3); O +2.0% (n=3)" in html
     for stale in ("every 15 minutes", "every 5 minutes", "hourly", "on a timer,"):
         assert stale not in html
+
+
+def test_navigation_layer_is_present_and_safe(tmp_path):
+    from nflbet.ui import fx as Fx
+    from nflbet.ui import nav as Nv
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    page = D.build(D.load(empty), NOW)
+    for needle in ('id="palette"', 'id="sheet"', 'id="searchbtn"', "window.fxFlip", "window.nflShowTab", "hashchange"):
+        assert needle in page, needle
+    # the search and sheet scripts read page text and write it back as text, never as markup
+    assert "innerHTML" not in Nv.JS + Nv.HELPERS and "outerHTML" not in Nv.JS + Nv.HELPERS
+    # every tab has an icon, and the animation helper is defined before the scripts that call it
+    tabs = set(__import__("re").findall(r'data-tab="([a-z0-9]+)" aria-selected', page))
+    assert tabs and tabs <= set(Fx.ICONS), tabs - set(Fx.ICONS)
+    assert page.index("window.fxFlip=") < page.index("fxFlip(document.getElementById('tab-mix')")
+    # phone-only collapsing never applies without the script's marker class, and warnings are exempt in the script
+    assert "html.sheet-on .pick>[data-x]" in Nv.CSS and ".chip.flag,.chip.warn" in Nv.JS
