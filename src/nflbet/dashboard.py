@@ -20,6 +20,7 @@ import polars as pl
 from nflbet import config
 from nflbet.ui import cards as Cd
 from nflbet.ui import fx as Fx
+from nflbet.ui import nav as Nv
 from nflbet.ui import trends as Tr
 from nflbet.quant.odds import implied as break_even
 from nflbet.sources.ids import TEAM_FIX
@@ -1276,17 +1277,32 @@ JS = """
     el.addEventListener('focus',function(){if(keyed(el))showAt(el)});
     el.addEventListener('blur',hideTip);
   });
-  // tabs (remembered per viewer; #ats deep-links)
+  // tabs (remembered per viewer; #mix, #engine ... open that tab, and any other #id opens the tab that holds it)
   var tabs=document.querySelectorAll('.tabs button');
-  function showTab(t){
+  var tabNames=[].map.call(tabs,function(b){return b.getAttribute('data-tab')});
+  function showTab(t,keepHash){
     hideTip();
-    tabs.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-tab')===t?'true':'false')});
+    var bar=document.querySelector('.tabs');
+    tabs.forEach(function(b){
+      var on=b.getAttribute('data-tab')===t;b.setAttribute('aria-selected',on?'true':'false');
+      if(on&&bar)bar.scrollLeft=Math.max(0,b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2);
+    });
     document.querySelectorAll('.tabpane').forEach(function(p){p.hidden=p.id!=='tab-'+t});
     try{localStorage.setItem('tab',t)}catch(e){}
+    if(!keepHash&&window.history&&history.replaceState){try{history.replaceState(null,'','#'+t)}catch(e){}}
+  }
+  window.nflShowTab=showTab;
+  function fromHash(){
+    var h='';try{h=decodeURIComponent((location.hash||'').slice(1))}catch(e){}
+    if(!h)return false;
+    var el=document.getElementById(h),pane=el&&el.closest?el.closest('.tabpane'):null;
+    if(tabNames.indexOf(h)>-1){showTab(h,true);if(pane)el.scrollIntoView();return true}
+    if(pane){showTab(pane.id.slice(4),true);el.scrollIntoView();return true}
+    return false;
   }
   tabs.forEach(function(b){b.addEventListener('click',function(){showTab(b.getAttribute('data-tab'))})});
-  var t0=(location.hash==='#ats')?'ats':'s1';try{if(location.hash!=='#ats'){t0=localStorage.getItem('tab')||'s1'}}catch(e){}
-  showTab(t0);
+  window.addEventListener('hashchange',fromHash);
+  if(!fromHash()){var t0='s1';try{t0=localStorage.getItem('tab')||'s1'}catch(e){}if(tabNames.indexOf(t0)<0)t0='s1';showTab(t0,true)}
   var tb=document.getElementById('themebtn');
   function curTheme(){var t=document.documentElement.getAttribute('data-theme');if(t)return t;return(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}
   try{var st=localStorage.getItem('theme');if(st)document.documentElement.setAttribute('data-theme',st)}catch(e){}
@@ -1707,6 +1723,7 @@ MIX_JS = """
   if(!document.querySelector('button[data-mix="sort"][data-val="'+st.sort+'"]'))st.sort='game';
   if(!document.querySelector('button[data-mix="nv"][data-val="'+st.nv+'"]'))st.nv='0';
   function apply(){
+    var done=window.fxFlip?fxFlip(document.getElementById('tab-mix'),'.pick'):null;
     bs.forEach(function(b){b.setAttribute('aria-pressed',st[b.getAttribute('data-mix')]===b.getAttribute('data-val')?'true':'false')});
     var g=document.getElementById('mixgames'),f=document.getElementById('mixflat');
     g.hidden=st.sort!=='game';f.hidden=st.sort==='game';
@@ -1726,6 +1743,7 @@ MIX_JS = """
     });
     g.querySelectorAll('.game').forEach(function(x){x.hidden=!!x.querySelector('.pick')&&!x.querySelector('.pick:not([hidden])')});
     var c=document.getElementById('mixcount');if(c)c.textContent=n+' pick'+(n===1?'':'s')+' shown';
+    if(done)done();
     try{localStorage.setItem('mix-filters',JSON.stringify(st))}catch(e){}
   }
   bs.forEach(function(b){b.addEventListener('click',function(){st[b.getAttribute('data-mix')]=b.getAttribute('data-val');apply()})});
@@ -2159,10 +2177,10 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
         '<title>S1 Live Tracker</title>'
         '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">'
-        f'<style>{CSS}{Tr.TABLE_CSS}{Tr.CSS}{Fx.css()}{Cd.CSS}</style>'
+        f'<style>{CSS}{Tr.TABLE_CSS}{Tr.CSS}{Fx.css()}{Cd.CSS}{Nv.CSS}</style>'
         '<div class="wrap">'
         f'<header class="top"><div><h1>S1 Live Tracker</h1><p class="sub">2026 NFL player props · rule S1, all four signals agree</p></div>'
-        f'<div class="stamp">{esc(stamp)} <button type="button" class="themebtn" id="themebtn" aria-label="Switch between dark and light theme">Theme</button></div></header>'
+        f'<div class="stamp">{esc(stamp)} {Nv.SEARCH_BUTTON}<button type="button" class="themebtn" id="themebtn" aria-label="Switch between dark and light theme">Theme</button></div></header>'
         '<div class="notice">Unvalidated rule. These are tracker records of what S1 selected, not recommendations.</div>'
         f'{pages_banner(data.get("pages"))}'
         '<nav class="tabs" role="tablist"><button type="button" role="tab" data-tab="s1" aria-selected="true">Player props (S1)</button>'
@@ -2181,7 +2199,7 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
         f'<div class="tabpane" id="tab-s1">{board}{week_html}{pa_section(pa_raw, rec, now, live, stats)}{charts}{breakdowns}{ops_html}'
         + ('<section class="block"><div class="sechead"><div><p class="eyebrow">Official S1</p><h2>Earlier weeks</h2></div></div><div class="games">' + "".join(old) + "</div></section>" if old else "")
         + '</div>'
-        + f'{foot}</div><script>{JS}{MIX_JS}{Tr.TABLE_JS}{Tr.JS}{Fx.JS}{Cd.JS}</script>')
+        + f'{foot}</div>{Nv.HTML}<script>{Nv.HELPERS}{JS}{MIX_JS}{Tr.TABLE_JS}{Tr.JS}{Fx.JS}{Cd.JS}{Nv.JS}</script>')
 
 
 def write(now: dt.datetime | None = None, out: Path | None = None) -> Path:

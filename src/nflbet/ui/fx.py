@@ -13,6 +13,7 @@ ICONS = {
     "engine": "M13 2L4 14h6l-1 8 9-12h-6z",
     "outliers": "M12 2a10 10 0 100 20 10 10 0 000-20zm0 4a6 6 0 110 12 6 6 0 010-12zm0 4a2 2 0 100 4 2 2 0 000-4z",
     "trends": "M3 18l6-7 4 4 8-10v3l-8 10-4-4-6 7z",
+    "tabpfn": "M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z",
 }
 
 CSS = """

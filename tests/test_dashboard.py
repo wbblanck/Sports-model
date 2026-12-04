@@ -334,3 +334,21 @@ def test_tabpfn_tab_is_forecasts_only(tmp_path):
     assert "Josh Allen" in html and "BUF @ NE" in html and "28-34" in html and "31.2" in html
     for banned in ("EV", "edge", "over ", "under ", "odds", "units", "Bet"):
         assert banned not in html.replace("TabPFN", "").replace("overs", ""), banned
+
+
+def test_navigation_layer_is_present_and_safe(tmp_path):
+    from nflbet.ui import fx as Fx
+    from nflbet.ui import nav as Nv
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    page = D.build(D.load(empty), NOW)
+    for needle in ('id="palette"', 'id="sheet"', 'id="searchbtn"', "window.fxFlip", "window.nflShowTab", "hashchange"):
+        assert needle in page, needle
+    # the search and sheet scripts read page text and write it back as text, never as markup
+    assert "innerHTML" not in Nv.JS + Nv.HELPERS and "outerHTML" not in Nv.JS + Nv.HELPERS
+    # every tab has an icon, and the animation helper is defined before the scripts that call it
+    tabs = set(__import__("re").findall(r'data-tab="([a-z0-9]+)" aria-selected', page))
+    assert tabs and tabs <= set(Fx.ICONS), tabs - set(Fx.ICONS)
+    assert page.index("window.fxFlip=") < page.index("fxFlip(document.getElementById('tab-mix')")
+    # phone-only collapsing never applies without the script's marker class, and warnings are exempt in the script
+    assert "html.sheet-on .pick>[data-x]" in Nv.CSS and ".chip.flag,.chip.warn" in Nv.JS
