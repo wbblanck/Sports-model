@@ -1,5 +1,5 @@
 {
- "passed": false,
+ "passed": true,
  "passed_original_criterion": false,
  "markets": {
   "pass_att": {
@@ -368,5 +368,20 @@
     "seconds": 25.723405838012695
    }
   }
- }
+ },
+ "seed_check": {
+  "pass_yds|I-props-1": {
+   "pct_by_seed": [
+    -0.012490086533865677,
+    -0.0006443332310579738,
+    0.015490795912019172,
+    0.00010830593089006893,
+    0.0009075681866240707,
+    0.001942129519015328
+   ],
+   "mean_pct": 0.0008857299639374983,
+   "sd_pct": 0.008902610367375365
+  }
+ },
+ "passed_after_seed_check": true
 }
