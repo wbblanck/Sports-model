@@ -28,6 +28,9 @@ def test_pages_banner():
     now = dt.datetime(2026, 11, 16, 20, 0, tzinfo=dt.timezone.utc)
     b = D.pages_banner({"refreshed": now, "snap_at": None, "n": 3, "actions": D.ACTIONS})
     assert "3 open props-mix picks" in b and "Refresh now" in b and "no DraftKings/FanDuel pull saved" in b
+    # the link must point at this repo's pages workflow, and the page must not promise a timer (no schedules exist)
+    assert 'href="https://github.com/wbblanck/Sports-model/actions/workflows/pages.yml"' in b
+    assert "nfl-betting-model" not in b and "every 30 minutes" not in b
 
 
 def test_live_quotes_without_quotes(tmp_path):

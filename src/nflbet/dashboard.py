@@ -31,7 +31,7 @@ from nflbet.props import market_ev as Mev
 ET = ZoneInfo("America/New_York")
 SEASON = 2026
 OUT = config.ROOT / "docs" / "s1_dashboard.html"
-REPO = "https://github.com/wbblanck/nfl-betting-model/blob/main/"
+REPO = "https://github.com/wbblanck/Sports-model/blob/main/"
 REF = {"w": 38, "l": 23, "roi": 0.052, "lo": -0.163, "hi": 0.269}      # 2025, docs/simulator_confirm.md
 PASS_N, PASS_WEEKS = 30, 10                                            # 2026 decision rule, same file
 MARKET = {"rec": "Receptions", "rec_yds": "Receiving yds", "rush_att": "Rush attempts", "rush_yds": "Rush yds",
@@ -1964,8 +1964,8 @@ def pages_banner(pg: dict | None) -> str:
     dk = f'DraftKings and FanDuel from the tracker pull at {when(pg["snap_at"])}' if pg.get("snap_at") else "no DraftKings/FanDuel pull saved"
     return (f'<div class="note pagesbar"><b>Live page.</b> Exchange prices (Novig, Polymarket US, Kalshi) fetched '
             f'{when(pg["refreshed"])} for {pg["n"]} open props-mix picks, shown as "Live now" under each pick; {esc(dk)}. '
-            'Refreshes about every 30 minutes. '
-            f'<a href="{esc(pg["actions"])}">Refresh now</a> (Run workflow, then reload in about 2 minutes). '
+            'Nothing refreshes it on a timer: it updates only when you click Refresh now. '
+            f'<a href="{esc(pg["actions"])}">Refresh now</a> (sign in to GitHub, press Run workflow, then reload this page in about 2 minutes). '
             'Records and grades use each pick\'s own run, not these prices.</div>')
 
 
@@ -2195,7 +2195,7 @@ def write(now: dt.datetime | None = None, out: Path | None = None) -> Path:
 # committed files under data/live/. This only re-prices this week's open props-mix picks at the venues right now, so
 # the public page can show a "Live now" line under each pick: Novig, Polymarket US and Kalshi are fetched at build time;
 # DraftKings and FanDuel come from the newest saved ParlayAPI snapshot (no new ParlayAPI request).
-ACTIONS = "https://github.com/wbblanck/nfl-betting-model/actions/workflows/pages.yml"
+ACTIONS = "https://github.com/wbblanck/Sports-model/actions/workflows/pages.yml"
 
 
 def snapshot_time(snap: Path | None) -> dt.datetime | None:
