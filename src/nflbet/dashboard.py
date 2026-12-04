@@ -74,6 +74,7 @@ def load(live: Path | None = None) -> dict:
             "engine_paper": _json(live / "engine_paper" / "summary.json"),
             "engine_fills": engine_fills(live / "engine_paper"),
             "engine_preview": engine_preview(live / "engine_paper"),
+            "tabpfn": tabpfn_forecasts(live / "tabpfn_forecasts"),
             "out_cur": _read(live / "outliers" / "current.csv"), "out_rec": _read(live / "outliers" / f"records_{SEASON}.csv"),
             "out_sum": _json(live / "outliers" / "summary.json")}
 
@@ -1859,6 +1860,44 @@ def outliers_section(data: dict, now: dt.datetime) -> str:
     return out + '</section>'
 
 
+def tabpfn_forecasts(folder: Path) -> tuple[pl.DataFrame, dict | None]:
+    """Newest week's T-props-1 forecasts (scripts/props_ml_forecast.py) and its run record; empty if none yet."""
+    dirs = sorted(d for d in folder.glob("*_w*") if (d / "forecasts.parquet").exists()) if folder.exists() else []
+    if not dirs:
+        return pl.DataFrame(), None
+    return pl.read_parquet(dirs[-1] / "forecasts.parquet").drop("cdf"), _json(dirs[-1] / "manifest.json")
+
+
+TABPFN_MARKETS = (("pass_att", "Pass attempts"), ("rush_att", "Rush attempts"))
+
+
+def tabpfn_section(data: dict) -> str:
+    """TabPFN tab: forecasts only. No line, price, side, edge or pick appears here (Will, 2026-12-04: 'Forecasts only, no picks')."""
+    fc, man = data.get("tabpfn") or (pl.DataFrame(), None)
+    head = ('<section class="block"><div class="sechead"><div><p class="eyebrow">TabPFN (T-props-1) · forecasts only · unvalidated</p>'
+            '<h2>Pass and rush attempts</h2></div></div>'
+            '<p class="lede">A tabular model that learned from 2022-2023 and was tested once on 2024-2025, where it beat the frozen '
+            'baseline on pass and rush attempts. Each row is a range, not a bet: the middle half of outcomes sits between the 25% and '
+            '75% marks. Nothing on this tab is a bet. Whether the model is more accurate than the sportsbooks\' own numbers is '
+            'judged on weeks 14-18 and later, in docs/props_tabpfn_price_preregistration.md. Backups appear with small expected '
+            'numbers because they may be asked to play; a game is listed once and its forecast is never rewritten.</p>')
+    if not man or not fc.height:
+        return head + '<p class="waiting">No forecasts saved yet. The first week is week 14.</p></section>'
+    wk = f'{man["season"]} week {man["week"]}'
+    out = head + f'<p class="note">{esc(wk)} · built from information known before each kickoff · forecast run {esc(man["run_utc"][:16].replace("T", " "))} UTC.</p>'
+    for key, label in TABPFN_MARKETS:
+        d = fc.filter(pl.col("market") == key).sort("game_id", "team", "mean", descending=[False, False, True])
+        rows = []
+        for r in d.iter_rows(named=True):
+            parts = r["game_id"].split("_")
+            game = f'{parts[2]} @ {parts[3]}' if len(parts) >= 4 else r["game_id"]
+            rows.append([esc(r["player_name"] or r["player_id"]), esc(r["team"]), esc(game), f'{r["mean"]:.1f}',
+                         f'{r["q25"]}-{r["q75"]}', f'{r["q10"]}-{r["q90"]}'])
+        out += (f'<div class="card"><h3>{esc(label)}</h3>'
+                + table(["Player", "Team", "Game", "Expected", "Middle half", "Middle 80%"], rows, "num") + '</div>')
+    return out + '</section>'
+
+
 def engine_section(data: dict) -> str:
     """Engine tab: Test M interim log loss (descriptive) and the paper fills at Novig (docs/engine/paper_rules.md)."""
     head = ('<section class="block"><div class="sechead"><div><p class="eyebrow">Player-prop engine · unvalidated, interim</p>'
@@ -2130,10 +2169,12 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
         '<button type="button" role="tab" data-tab="ats" aria-selected="false">Spreads (ATS)</button>'
         '<button type="button" role="tab" data-tab="mix" aria-selected="false">Props mix</button>'
         '<button type="button" role="tab" data-tab="engine" aria-selected="false">Engine</button>'
+        '<button type="button" role="tab" data-tab="tabpfn" aria-selected="false">TabPFN</button>'
         '<button type="button" role="tab" data-tab="outliers" aria-selected="false">Outliers</button>'
         '<button type="button" role="tab" data-tab="trends" aria-selected="false">Trends</button></nav>'
         f'<div class="tabpane" id="tab-trends" hidden>{Tr.section(data, now)}</div>'
         f'<div class="tabpane" id="tab-engine" hidden>{engine_section(data)}</div>'
+        f'<div class="tabpane" id="tab-tabpfn" hidden>{tabpfn_section(data)}</div>'
         f'<div class="tabpane" id="tab-outliers" hidden>{outliers_section(data, now)}</div>'
         f'<div class="tabpane" id="tab-mix" hidden>{mix_section(data, now)}</div>'
         f'<div class="tabpane" id="tab-ats" hidden>{ats_section(data.get("ats_runs", pl.DataFrame()), data.get("ats_rec", pl.DataFrame()), now, data.get("ats_yv"))}</div>'

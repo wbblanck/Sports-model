@@ -1,0 +1,35 @@
+{
+ "version": "T-props-1",
+ "markets": [
+  "pass_att",
+  "pass_yds",
+  "rush_att",
+  "rush_yds"
+ ],
+ "fit_seasons": [
+  2018,
+  2019,
+  2020,
+  2021
+ ],
+ "context_rows": 4000,
+ "context_seed": 1,
+ "context_sha256": {
+  "pass_att|X": "2c86dd8bc2ed5054f38ab2923214874fd492606d9a9fcac3c4434b97a9f09648",
+  "pass_att|y": "bfd86c6b3786dd87fbc4b345458a7b816eb615ea7b8051765460aae1f7cf2777",
+  "pass_yds|X": "2c86dd8bc2ed5054f38ab2923214874fd492606d9a9fcac3c4434b97a9f09648",
+  "pass_yds|y": "85a0748b53ef147327ace7d7ff23e8e0d89d850f11de45cf389f724bf0cce05a",
+  "rush_att|X": "5e2986f27aa9f2813b6697a16d2d06269eb4a6732ad6e6c56bff4ff8579e9f88",
+  "rush_att|y": "6d061752b1ab0114ed17a61c789ad17da37b7bccfeb7dbe7e7d4cf2814628c9f",
+  "rush_yds|X": "5e2986f27aa9f2813b6697a16d2d06269eb4a6732ad6e6c56bff4ff8579e9f88",
+  "rush_yds|y": "59684367e7ee06cf20529d26ced301126b4a3f3b7bc0b82ea84ae0c8174e6342"
+ },
+ "npz_sha256": "64e4aa8417ec996777b4e54cc1afe3a72523954cc2f3f0a97359e6971c51e208",
+ "weights_file": "tabpfn-v2-regressor.ckpt",
+ "weights_sha256": "2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736",
+ "tabpfn_version": "10.3.0",
+ "torch_version": "2.15.0",
+ "baselines_sha256": "8aad13ce106cb79b03296b89b82a99c7aec5eefe9504144d6ad5756b15f521ca",
+ "b11_params_sha256": "ff31851652f4ba634810f670bc4cb626c5ab5fa5cfa06dc1f78fe6710aba1ba9",
+ "features_sha256_fit": "bfe49d0f332c574d15e82586b4461dc76086ae385db32198f1c2ba678c04b918"
+}
