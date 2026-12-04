@@ -77,7 +77,8 @@ def load(live: Path | None = None) -> dict:
             "engine_preview": engine_preview(live / "engine_paper"),
             "tabpfn": tabpfn_forecasts(live / "tabpfn_forecasts"),
             "out_cur": _read(live / "outliers" / "current.csv"), "out_rec": _read(live / "outliers" / f"records_{SEASON}.csv"),
-            "out_sum": _json(live / "outliers" / "summary.json")}
+            "out_sum": _json(live / "outliers" / "summary.json"),
+            "agree_sum": _json(live / "agreement" / "summary.json"), "agree_cur": _read(live / "agreement" / "current.csv")}
 
 
 def _json(path: Path) -> dict | None:
@@ -1878,6 +1879,75 @@ def outliers_section(data: dict, now: dt.datetime) -> str:
     return out + '</section>'
 
 
+AGREE_STAT = {"rec": "receptions", "rec_yds": "receiving yards", "rush_yds": "rushing yards", "rush_att": "rush attempts",
+              "pass_att": "pass attempts", "pass_yds": "passing yards", "pass_cmp": "completions", "td": "touchdowns",
+              "int": "interceptions", "pass_td": "TD passes"}
+AGREE_FLAG = {"M": "props mix", "A": "Engine A", "B": "Engine B", "T": "TabPFN rule", "O": "outliers"}
+
+
+def agreement_section(data: dict) -> str:
+    """Agreement tab (docs/agreement_rules.md): which trackers flagged the same prop side, and how each group did against
+    Pinnacle's close. Record only, unvalidated; rebuilt only when someone starts the Agreement job."""
+    s = data.get("agree_sum")
+    out = ('<section class="block"><div class="sechead"><div><p class="eyebrow">Record only · unvalidated · not advice</p>'
+           '<h2>Where the trackers agree</h2></div></div>'
+           '<p class="lede">Each prop side that the props mix (M), Engine A (A), Engine B (B), the TabPFN rule (T) or the outliers tracker (O) '
+           'recorded is matched to the others on the exact player, stat, line and side. The label shows who flagged it, for example A+B+O. '
+           'Game lines are not here. Nothing on this tab is a new pick except the TabPFN rule (a forecast that beats the best DraftKings/FanDuel '
+           'price by 3%+, pass and rush attempts only). Engine sides are provisional until the week is run. The page is as old as the last '
+           'time someone started the Agreement job by hand.</p>')
+    if not s or not s.get("rows"):
+        return out + '<p class="waiting">No ledger yet.</p></section>'
+    cur = data.get("agree_cur")
+    out += f'<p class="note">Ledger built {esc(s["built_utc"])} UTC · {s["rows"]:,} sides · {s["unmatched_outliers"]:,} outlier players left out because no single roster match was found.</p>'
+    out += '<h3>Open sides flagged by two or more trackers</h3>'
+    if cur is None or not cur.height:
+        out += '<p class="empty">None at the last build.</p>'
+    else:
+        c = cur.with_columns(pl.col("n_src").cast(pl.Int64), pl.col("line").cast(pl.Float64))
+        c = c.with_columns(pl.col("srcs").str.contains("O").alias("_o")).sort(["_o", "n_src", "kickoff"], descending=[True, True, False])
+        n_o = int(c["_o"].sum())
+        out += f'<p class="note">{c.height:,} open sides, {n_o:,} of them also outliers (shown first).</p>'
+        rows = []
+        for r in c.head(150).to_dicts():
+            px = "; ".join(f'{f} {_am(float(r[f"cost_{f}"]))} {esc(r[f"venue_{f}"])}' for f in AGREE_FLAG if r.get(f"cost_{f}") not in (None, ""))
+            rows.append([esc(fmt_dt(r["kickoff"])), esc(r["game"].replace("|", " v ")), esc(r["player"]), esc(AGREE_STAT.get(r["market"], r["market"])),
+                         esc(f'{r["side"]} {r["line"]:g}'), f'<b>{esc(r["srcs"])}</b>', esc(px), esc(r.get("opp") or "")])
+        out += table(["Kickoff", "Game", "Player", "Stat", "Side", "Flagged by", "Entry prices", "Others took the other side"], rows)
+    out += '</section>'
+    for phase, title, note in (("sample", "Sample: games from Sunday, Dec 6 on", "Counted in the one look after week 18."),
+                               ("descriptive", "Descriptive: weeks 11-12 and Thursday of week 13", "Visible before the rules were written; never counted.")):
+        ph = s["phases"][phase]
+        out += (f'<section class="block"><div class="sechead"><div><p class="eyebrow">{"Descriptive until week 18" if phase == "sample" else "Descriptive only"}</p>'
+                f'<h2>{esc(title)}</h2></div></div><p class="lede">{esc(note)} CLV = Pinnacle closing no-vig chance (power) divided by that flag\'s own entry price, minus 1. '
+                'A side has a close only if the Pinnacle close job and the outliers job were started within 30 minutes before kickoff.</p>')
+        if not ph["rows"]:
+            out += '<p class="waiting">Nothing yet.</p></section>'
+            continue
+        out += f'<p class="note">{ph["rows"]:,} sides · {ph["with_close"]:,} with a close · weeks {", ".join(str(w) for w in ph["weeks"])}.</p>'
+        rows = []
+        for r in ph["labels"][:30]:
+            legs = "; ".join(f'{f} {fmt_pct(v["clv_mean"], 1, sign=True)} (n={v["clv_n"]})' for f, v in r["legs"].items() if v["clv_n"]) or "no close"
+            rows.append([f'<b>{esc(r["label"])}</b>', f'{r["n"]:,}', f'{r["win"]}-{r["loss"]}' + (f'-{r["push"]}' if r["push"] else ""),
+                         f'{r["void"]}', f'{r["pending"]}', esc(legs)])
+        out += table(["Flagged by", "Sides", "W-L", "Void", "Pending", "Mean CLV per flag (rows with a close)"], rows)
+        out += '</section>'
+    ol = s.get("one_look", {}).get("comparisons", {})
+    out += ('<section class="block"><div class="sechead"><div><p class="eyebrow">Judged once, after week 18</p><h2>Does agreement help?</h2></div></div>'
+            '<p class="lede">Each row compares one tracker\'s own price, CLV when another tracker agrees against CLV when it stands alone. A comparison is judged only '
+            'with 30+ rows with a close in each arm from 5+ sample weeks; the family is chosen from those counts. Until then these are counts and averages, with no verdict.</p>')
+    rows = []
+    for name, r in ol.items():
+        rows.append([esc(f'{AGREE_FLAG[r["ref"]]}: ' + ("with another model" if r["kind"] == "model" and r["ref"] != "O" else
+                                                          "with outliers" if r["kind"] == "O" else "with a model")),
+                     f'{r["agree_n"]:,}', f'{r["alone_n"]:,}', f'{r["agree_weeks"]}',
+                     fmt_pct(r["agree_clv"], 1, sign=True), fmt_pct(r["alone_clv"], 1, sign=True),
+                     "enough rows" if r["eligible"] else "too few rows so far"])
+    out += (table(["Comparison", "Agree rows", "Alone rows", "Weeks", "CLV agree", "CLV alone", "Row condition"], rows)
+            if rows else '<p class="waiting">Nothing yet.</p>')
+    return out + '</section>'
+
+
 def tabpfn_forecasts(folder: Path) -> tuple[pl.DataFrame, dict | None]:
     """Newest week's T-props-1 forecasts (scripts/props_ml_forecast.py) and its run record; empty if none yet."""
     dirs = sorted(d for d in folder.glob("*_w*") if (d / "forecasts.parquet").exists()) if folder.exists() else []
@@ -2189,11 +2259,13 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
         '<button type="button" role="tab" data-tab="engine" aria-selected="false">Engine</button>'
         '<button type="button" role="tab" data-tab="tabpfn" aria-selected="false">TabPFN</button>'
         '<button type="button" role="tab" data-tab="outliers" aria-selected="false">Outliers</button>'
+        '<button type="button" role="tab" data-tab="agreement" aria-selected="false">Agreement</button>'
         '<button type="button" role="tab" data-tab="trends" aria-selected="false">Trends</button></nav>'
         f'<div class="tabpane" id="tab-trends" hidden>{Tr.section(data, now)}</div>'
         f'<div class="tabpane" id="tab-engine" hidden>{engine_section(data)}</div>'
         f'<div class="tabpane" id="tab-tabpfn" hidden>{tabpfn_section(data)}</div>'
         f'<div class="tabpane" id="tab-outliers" hidden>{outliers_section(data, now)}</div>'
+        f'<div class="tabpane" id="tab-agreement" hidden>{agreement_section(data)}</div>'
         f'<div class="tabpane" id="tab-mix" hidden>{mix_section(data, now)}</div>'
         f'<div class="tabpane" id="tab-ats" hidden>{ats_section(data.get("ats_runs", pl.DataFrame()), data.get("ats_rec", pl.DataFrame()), now, data.get("ats_yv"))}</div>'
         f'<div class="tabpane" id="tab-s1">{board}{week_html}{pa_section(pa_raw, rec, now, live, stats)}{charts}{breakdowns}{ops_html}'

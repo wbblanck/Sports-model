@@ -12,8 +12,12 @@ Fifth exception (Will, 2026-11-18): engine paper fills at Novig (docs/engine/pap
 sides with a 0.03 edge against the recorded books, weeks 11-18 of 2026, labeled unvalidated, paper only (no orders),
 graded weekly and shown on the dashboard's Engine tab. Sixth exception (Will, 2026-11-20): the outliers tracker
 (docs/outliers_live_rules.md) records prop and game-line sides whose best price beats the next best by 5%+ with a 3%+ edge
-against Pinnacle no-vig, labeled unvalidated, graded on closing-line value, shown on the dashboard's Outliers tab. No other
-pick list.
+against Pinnacle no-vig, labeled unvalidated, graded on closing-line value, shown on the dashboard's Outliers tab. Seventh
+exception (Will, 2026-12-04): the agreement tracker (docs/agreement_rules.md) records which of the props mix, Engine A-1.0,
+Engine B-1.1, the outliers tracker and the TabPFN side rule flagged the same prop side, and grades each group on closing-line
+value, labeled unvalidated, record only (no orders, no stakes), for games from 2026-12-06 through week 18, shown on the
+dashboard's Agreement tab and judged once after week 18. It adds no pick of its own except the TabPFN side rule frozen in that
+file; every other side is already in another tracker's record. No other pick list.
 
 ## Standing rules
 - Never state a number that was not computed or looked up in the same session; recompute from committed files.

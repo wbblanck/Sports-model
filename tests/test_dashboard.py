@@ -336,6 +336,29 @@ def test_tabpfn_tab_is_forecasts_only(tmp_path):
         assert banned not in html.replace("TabPFN", "").replace("overs", ""), banned
 
 
+def test_agreement_tab(tmp_path):
+    assert "No ledger yet" in D.agreement_section({})
+    cur = pl.DataFrame({"kickoff": ["2026-12-06T21:25:00Z", "2026-12-06T18:00:00Z"], "game": ["BUF|NE", "CHI|JAX"],
+                        "player": ["Khalil Shakir", "Caleb Williams"], "market": ["rec_yds", "pass_att"], "side": ["Under", "Over"],
+                        "line": ["36.5", "31.5"], "srcs": ["A+B", "A+O"], "n_src": ["2", "2"], "opp": ["", ""],
+                        "cost_A": ["0.52", "0.5"], "venue_A": ["Novig", "Novig"], "cost_B": ["0.5", ""], "venue_B": ["Novig", ""],
+                        "cost_O": ["", "0.47"], "venue_O": ["", "Novig"], "cost_M": ["", ""], "venue_M": ["", ""],
+                        "cost_T": ["", ""], "venue_T": ["", ""]})
+    leg = {"clv_n": 3, "clv_mean": 0.02, "clv_pos": 0.6, "roi_n": 2, "roi": 0.1}
+    lab = {"label": "A+O", "n": 4, "n_src": 2, "win": 1, "loss": 2, "push": 0, "void": 1, "pending": 0, "legs": {"A": leg, "O": leg}}
+    summ = {"rows": 9, "unmatched_outliers": 2, "built_utc": "2026-12-05T12:00:00Z", "graded": True,
+            "phases": {"sample": {"rows": 5, "with_close": 1, "weeks": [13], "labels": [lab]},
+                       "descriptive": {"rows": 0, "with_close": 0, "weeks": [], "labels": []}},
+            "one_look": {"comparisons": {"A:O": {"ref": "A", "kind": "O", "agree_n": 3, "alone_n": 5, "agree_weeks": 1, "agree_clv": 0.02,
+                                                 "alone_clv": 0.0, "eligible": False}}, "family": [], "any_pass": False}}
+    html = D.agreement_section({"agree_sum": summ, "agree_cur": cur})
+    assert "A+O" in html and "Caleb Williams" in html and "also outliers" in html and "too few rows so far" in html
+    assert html.index("Caleb Williams") < html.index("Khalil Shakir")                 # outliers first
+    assert "A +2.0% (n=3); O +2.0% (n=3)" in html
+    for stale in ("every 15 minutes", "every 5 minutes", "hourly", "on a timer,"):
+        assert stale not in html
+
+
 def test_navigation_layer_is_present_and_safe(tmp_path):
     from nflbet.ui import fx as Fx
     from nflbet.ui import nav as Nv
