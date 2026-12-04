@@ -327,6 +327,7 @@ JS = r"""
   var cards=[].slice.call(grid.children),btns=document.querySelectorAll('button[data-og]'),sel=document.getElementById('osort'),cnt=document.getElementById('ocount');
   var group='all';
   function apply(){
+    var done=window.fxFlip?fxFlip(grid,'.ocard'):null;
     var n=0;cards.forEach(function(c){var ok=group==='all'||c.getAttribute('data-group')===group;c.hidden=!ok;if(ok)n++});
     var key=sel.value,list=cards.slice().sort(function(a,b){
       if(key==='start')return(a.getAttribute('data-start')||'').localeCompare(b.getAttribute('data-start')||'');
@@ -334,6 +335,7 @@ JS = r"""
     list.forEach(function(c){grid.appendChild(c)});
     btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-og')===group?'true':'false')});
     cnt.textContent=n+' of '+cards.length+' sides';
+    if(done)done();
   }
   btns.forEach(function(b){b.addEventListener('click',function(){group=b.getAttribute('data-og');apply()})});
   sel.addEventListener('change',apply);apply();
