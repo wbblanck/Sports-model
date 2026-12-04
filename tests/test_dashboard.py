@@ -319,3 +319,18 @@ def test_evidence_note_hand_cases():
     assert "entirely above break-even (+2% to +20%)" in t and "rules are met" in t
     assert "1 more graded bet and 7 more weeks" in evidence_note(29, 3, None)           # singular for one bet
     assert "bets" not in evidence_note(29, 10, (0.0, 0.1))
+
+
+def test_tabpfn_tab_is_forecasts_only(tmp_path):
+    empty = D.tabpfn_section({"tabpfn": D.tabpfn_forecasts(tmp_path / "none")})
+    assert "No forecasts saved yet" in empty
+    wk = tmp_path / "2026_w14"
+    wk.mkdir()
+    pl.DataFrame({"game_id": ["2026_14_BUF_NE"] * 2, "team": ["BUF", "NE"], "player_id": ["a", "b"], "player_name": ["Josh Allen", None],
+                  "position": ["QB", "RB"], "market": ["pass_att", "rush_att"], "mean": [31.2, 12.0], "q10": [24, 7], "q25": [28, 10],
+                  "q50": [31, 12], "q75": [34, 14], "q90": [38, 17], "cdf": [[0.1], [0.2]]}).write_parquet(wk / "forecasts.parquet")
+    (wk / "manifest.json").write_text(json.dumps({"season": 2026, "week": 14, "run_utc": "2026-12-10T12:00:00+00:00"}))
+    html = D.tabpfn_section({"tabpfn": D.tabpfn_forecasts(tmp_path)})
+    assert "Josh Allen" in html and "BUF @ NE" in html and "28-34" in html and "31.2" in html
+    for banned in ("EV", "edge", "over ", "under ", "odds", "units", "Bet"):
+        assert banned not in html.replace("TabPFN", "").replace("overs", ""), banned

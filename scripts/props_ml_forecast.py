@@ -31,7 +31,7 @@ from nflbet.sources import injuries as INJ
 from nflbet.propsml import arms as A
 
 MARKETS = ("pass_att", "rush_att")
-OUT = ROOT / "data" / "live" / "tabpfn_forecasts"
+OUT = Path(os.environ["PROPS_ML_OUT"]) if os.environ.get("PROPS_ML_OUT") else ROOT / "data" / "live" / "tabpfn_forecasts"
 QS = (0.1, 0.25, 0.5, 0.75, 0.9)
 
 
@@ -47,7 +47,8 @@ def main() -> int:
         print("REFUSED: frozen record does not match")
         return 1
     out = (Path(os.environ.get("PROPS_ML_DRY", "/tmp")) / "props_ml_dry" if dry else OUT) / f"{season}_w{week:02d}"
-    cur = FE.fetch_current(season, week, out / "inputs")
+    scratch = Path(os.environ.get("PROPS_ML_DRY", "/tmp")) / "props_ml_inputs" / f"{season}_w{week:02d}"   # inputs are hashed, not committed
+    cur = FE.fetch_current(season, week, scratch)
     raw = FE.raw_inputs(season, cur)
     players, sched = N.read("players"), raw["sched"]
     games_ = F.games(sched)
@@ -66,7 +67,19 @@ def main() -> int:
             absent[gid] = FO.absent_ids(INJ.parse(json.load(gzip.open(FE.INJURIES / name, "rt"))), ids)
             used[gid]["absent_listed"] = len(absent[gid])
     no_snap = [g for g, u in used.items() if u["injury_snapshot"] is None]
-    targets = targets.filter(~pl.col("game_id").is_in(no_snap))
+    # A game's forecast is saved once, before its kickoff, and never rewritten: later runs add only the games not yet saved.
+    old_fc, old_man = pl.DataFrame(), {}
+    if not dry and (out / "forecasts.parquet").exists():
+        old_fc, old_man = pl.read_parquet(out / "forecasts.parquet"), json.loads((out / "manifest.json").read_text())
+    now = dt.datetime.now(dt.timezone.utc)
+    saved = set(old_man.get("games", {}))
+    started = [g for g, u in used.items() if not dry and FO.kickoff_utc(u["kickoff_et"]) <= now]
+    skip = set(no_snap) | saved | set(started)
+    targets = targets.filter(~pl.col("game_id").is_in(list(skip)))
+    if targets.height == 0:
+        print(json.dumps({"nothing_new": True, "already_saved": sorted(saved), "kicked_off_unsaved": sorted(set(started) - saved),
+                          "no_injury_snapshot": no_snap}, indent=1))
+        return 0
     pw, _ = PW.build(raw["stats"], raw["snaps"], players)
     tg = F.team_game(raw["stats"], raw["pbp"], games_, F.scores(sched)).with_columns(pl.lit(True).alias("played"))
     tg_all = pl.concat([tg, targets], how="diagonal_relaxed")
@@ -94,11 +107,17 @@ def main() -> int:
             pl.lit(market).alias("market"), pl.Series("mean", mean), *[pl.Series(k, v) for k, v in q.items()],
             pl.Series("cdf", [[round(float(x), 5) for x in r] for r in F_])))
     fc = pl.concat(parts) if parts else pl.DataFrame()
+    stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    fresh = {g: used[g] | {"saved_utc": stamp} for g in targets["game_id"].unique().to_list()}
+    if old_fc.height:
+        fc = pl.concat([old_fc, fc], how="diagonal_relaxed")
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     man = {"season": season, "week": week, "version": FZ.VERSION, "run_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-           "commit": head, "frozen_record_matches": True, "games": used, "games_without_snapshot": no_snap, "player_games": rows.height,
-           "forecast_rows": fc.height, "target_rows_sha256": FE.sha(rows), "inputs_sha256": {n: FE.sha(df) for n, df in cur.items()},
-           "note": "built only from nflverse rows before the target week, the projected active list and the latest injury snapshot before each kickoff"}
+           "commit": head, "frozen_record_matches": True, "games": old_man.get("games", {}) | fresh, "games_without_snapshot": no_snap,
+           "player_games": rows.height + old_man.get("player_games", 0), "forecast_rows": fc.height,
+           "runs": old_man.get("runs", []) + [{"saved_utc": stamp, "commit": head, "games_added": sorted(fresh), "target_rows_sha256": FE.sha(rows),
+                                                "inputs_sha256": {n: FE.sha(df) for n, df in cur.items()}}],
+           "note": "each game is saved once, before its kickoff, and never rewritten; built only from nflverse rows before the target week, the projected active list and the latest injury snapshot before each kickoff"}
     out.mkdir(parents=True, exist_ok=True)
     fc.write_parquet(out / "forecasts.parquet")
     (out / "manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True) + "\n")

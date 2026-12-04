@@ -121,3 +121,25 @@ needs a new exception from Will and its own frozen rules file. A pass is grounds
 Changing a threshold, rule, market, weight or statistic after reading a Phase 1 or prospective result; recalibrating or
 blending for tests I, T1, O1 or TO; using any price as an input to T-props-1 itself; reading 2026 Test M data (frozen for
 the engines) for these tests beyond the prices the trackers already saved; any cron schedule or polling job.
+
+## Amendment (2026-12-04, committed before any week-14 forecast exists): how the prospective forecasts are saved
+No rule, threshold, market, statistic or sample above changes. This only fixes the procedure.
+- **Forecaster.** `scripts/props_ml_forecast.py YEAR WEEK` makes T-props-1's forecasts for pass_att and rush_att from the same
+  information as the engines' Test M forecasts (nflverse rows before the target week, the projected active list, the latest ESPN
+  injury snapshot in `data/live/injuries` stamped before kickoff and at most 72 hours earlier, the depth chart). It reads no price.
+  It refuses if the frozen record (`data/backtests/props_tabpfn_T-props-1_frozen.json`) no longer matches.
+- **Saved once, before kickoff.** Per game, the predictive CDF (P(Y <= k) for every integer k) and quantiles go to
+  `data/live/tabpfn_forecasts/YEAR_wWW/forecasts.parquet`, with `manifest.json` listing each game's injury snapshot and the UTC
+  time it was saved. A run adds only games that have not been saved and have not kicked off; a saved game is never rewritten.
+  A game with no injury snapshot in its 72-hour window gets no forecast and is not in the sample (counted as dropped).
+- **Prospective means** the game kicks off after the commit that holds its forecast, and a price for it was saved before
+  kickoff. The first sample week is 2026 week 14 (first kickoff Thursday 2026-12-10). Weeks 11-13 and earlier 2026 weeks are not
+  prospective for this test: their forecasts, if made, are Phase 1b descriptive only.
+- **Where it runs.** In the sandbox that made the freeze (tabpfn 10.3.0, torch 2.15.0, the same weights file), so the numbers match
+  the frozen record. There is no schedule: a person or a session triggers each run, and a game that kicks off before its forecast
+  is saved is dropped, not back-filled. Prices come from the existing manual tracker runs (ParlayAPI snapshots); a prop with a
+  forecast but no price saved before kickoff is dropped and counted, as in test I.
+- **Test A** still needs its stacking weights fitted on the Action Network 2024-2025 props, hashed and committed first. It is
+  judged only on games that kick off after that commit.
+- **Display.** The dashboard's TabPFN tab shows forecast ranges only, with no line, price, side or edge (Will, 2026-12-04:
+  "Forecasts only, no picks"). A live record of sides would need its own CLAUDE.md exception.
