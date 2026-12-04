@@ -467,13 +467,18 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             called = callA | callB
             xc["to"] += called.sum()
             cls = np.where(called & ~stopped, 2, np.where(stopped, 1, 0))
-            dt = ext.secs[cls, sit] * (0.75 + 0.5 * rng.random(N)) * clock_mult
+            dt = ext.secs[cls, sit] * (0.75 + 0.5 * rng.random(N)) * clock_mult * ext.clock_mult
             dt = np.where(spk, ext.spike_secs, dt)
             if kneel.any():                # the defense takes a timeout after a kneel while it has one and time remains
                 kto = kneel & (tos[ar, 1 - p] > 0) & (gsec > 3)
                 tos[ar[kto], 1 - p[kto]] -= 1
                 xc["kneel"] += kneel.sum()
                 dt = np.where(kneel, np.where(kto, 3.0, 40.0), dt)
+            for c_, nm in ((0, "0"), (1, "1"), (2, "2")):
+                mm = act & play & (cls == c_)
+                xc["n" + nm] = xc.get("n" + nm, 0.0) + mm.sum()
+                xc["dt" + nm] = xc.get("dt" + nm, 0.0) + dt[mm].sum()
+            xc["dt_other"] = xc.get("dt_other", 0.0) + dt[act & ~play].sum()
             rc = act & play & ~stopped & ~called
             rc_team = p.copy()
             xc["tos_min"], xc["tos_max"] = min(xc["tos_min"], int(tos.min())), max(xc["tos_max"], int(tos.max()))
@@ -493,5 +498,5 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
     if stats is not None:
         stats.update({k: v / N for k, v in st_.items()}); stats['poss'] = npos[0] / N; stats['rz'] = rzc[0] / N; stats['rztd'] = rzc[1] / N
         stats['ot'] = ot.copy()
-        stats['ext'] = {k: (v / N if k in ("to", "spike", "kneel", "ons", "ons_rec") else v) for k, v in xc.items()}
+        stats['ext'] = {k: (v if k in ("tos_min", "tos_max") else v / N) for k, v in xc.items()}
     return score[:, 0], score[:, 1]

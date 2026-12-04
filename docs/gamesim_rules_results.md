@@ -34,3 +34,30 @@ are consistent with nflverse data revisions since the original fit (not checked 
   measured). Not yet recalibrated. **Do not use `ext` for totals or spread backtests until the clock is recalibrated.**
 - Overtime touchdown fix works as intended (ending by 7 fell from ~49% to ~15%); the real sample is only 25 decided games.
 - Held-out check (2026 weeks 14-18) is still to be run once after week 18 with `scripts/gamesim_rules_eval.py`.
+
+## After clock calibration (docs/gamesim_clock_preregistration.md)
+`clock_mult` = 1.08 (bisection on 2025 pools, 40,000 games per step, target 130.73 snaps = games-weighted real mean of 2025 and
+2026 weeks 1-12; stored in `data/backtests/gamesim_rules_2025_26.json`, steps in `clock_fit`). Re-run on both seasons, 100,000 games each:
+
+| Per game (2025 / 2026 wk 1-12) | refit + rules, clock calibrated | real |
+|---|---|---|
+| Snaps | 130.7 / 130.6 | 129.6 / 132.5 |
+| Points per team | 22.33 / 22.25 | 23.01 / 23.11 |
+| Punts | 7.56 / 7.58 | 7.11 / 7.64 |
+| Field goal attempts | 4.23 / 4.23 | 4.00 / 4.20 |
+| Timeouts used | 6.29 / 6.29 | 7.44 / 7.43 |
+| Spikes | 0.18 / 0.18 | 0.29 / 0.36 |
+| Kneel-downs | 1.13 / 1.14 | 1.59 / 1.54 |
+| Onside tries | 0.21 / 0.21 | 0.19 / 0.18 |
+| Overtime games % | 5.1 / 5.0 | 5.2 / 7.3 |
+| Ties % | 0.36 / 0.43 | 0.37 / 0.56 |
+| Decided overtime games ending by 7 % | 13.7 / 13.6 | 7.7 / 25.0 (n = 13 / 12) |
+
+- Snaps now match by construction (the one thing tuned). **Points per team are now 0.7-0.9 below real** (22.3 vs 23.0-23.1), so the
+  pre-registered "within 0.5 of real" check would fail on this sample. A scalar on the clock cannot fix that: the engine now scores
+  about 0.342 points per snap against 0.355 real (2025). Per the pre-registration, the engine is NOT to be used for totals or
+  spreads until that gap is closed, and nothing else was tuned to close it.
+- Likely source (not tested): the per-play outcome tables (yards, completion, sacks, interceptions, fumbles) are still the
+  2016-2020 fits; only the play-calling tables were refit. Refitting those is the obvious next step and needs its own pre-registration.
+- Timeouts, spikes and kneels are still about 15-30% under real counts; counts under 1 per game are within the pre-registered
+  0.1-0.5 absolute tolerance only for onside tries.

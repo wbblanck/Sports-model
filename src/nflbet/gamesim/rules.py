@@ -190,6 +190,7 @@ class Ext:
 
     def __init__(self, T: dict):
         self.secs = np.array(T["secs_ext"])
+        self.clock_mult = float(T.get("clock_mult", 1.0))
         self.to_a, self.to_b = np.array(T["to_A"]), np.array(T["to_B"])
         self.spike, self.spike_secs = np.array(T["spike"]), float(T["spike_secs"])
         self.ons_p, self.ons_succ = np.array(T["ons_p"]), float(T["ons_succ"])
