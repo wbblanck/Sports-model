@@ -28,6 +28,9 @@ def test_pages_banner():
     now = dt.datetime(2026, 11, 16, 20, 0, tzinfo=dt.timezone.utc)
     b = D.pages_banner({"refreshed": now, "snap_at": None, "n": 3, "actions": D.ACTIONS})
     assert "3 open props-mix picks" in b and "Refresh now" in b and "no DraftKings/FanDuel pull saved" in b
+    # the link must point at this repo's pages workflow, and the page must not promise a timer (no schedules exist)
+    assert 'href="https://github.com/wbblanck/Sports-model/actions/workflows/pages.yml"' in b
+    assert "nfl-betting-model" not in b and "every 30 minutes" not in b
 
 
 def test_live_quotes_without_quotes(tmp_path):
@@ -46,3 +49,12 @@ def test_live_quotes_without_quotes(tmp_path):
 def test_page_is_a_document():
     h = D.page("<title>x</title><p>y</p>")
     assert h.startswith("<!doctype html>") and 'name="viewport"' in h and h.endswith("</body></html>")
+
+
+def test_banners_do_not_promise_timers():
+    """No schedules exist (all workflows are manual since 2026-12-04): banner text must not claim a timer or the old repo."""
+    from pathlib import Path
+    src = Path(D.__file__).read_text() + (Path(D.__file__).parent / "ui" / "trends.py").read_text()
+    for stale in ("polled hourly", "about 20 and 6 minutes", "the Wednesday after its games", "The first week is week 14",
+                  "scheduled S1 run", "S1 still picks from", "nfl-betting-model/", "Wednesday Test M run"):
+        assert stale not in src, stale

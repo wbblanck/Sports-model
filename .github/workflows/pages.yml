@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy_retry.outputs.page_url || steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,4 +33,8 @@ jobs:
         with:
           path: site
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true   # GitHub's deploy step sometimes answers "Deployment failed, try again later."
+      - id: deploy_retry          # one retry, only if the first attempt failed (no loop)
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4

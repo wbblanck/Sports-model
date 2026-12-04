@@ -231,8 +231,8 @@ def payload(data: dict, now: dt.datetime) -> dict:
                  f"bets in {km['weeks']['K']} week(s), Mo {km['n']['Mo']} in {km['weeks']['Mo']}. Descriptive until week 18."},
         {"id": "eng", "title": "Engine Test M: log loss by week vs DraftKings no-vig", "type": "line", "fmt": "ll", "unit": "log loss",
          "series": [S("DraftKings", eng["dk"]), S("Engine A", eng["A"]), S("Engine B", eng["B"])], "lower": True,
-         "note": "Lower is better. Interim and descriptive; the verdict is decided once after week 18. Appears after the first "
-                 "Wednesday Test M run grades week 11."},
+         "note": "Lower is better. Interim and descriptive; the verdict is decided once after week 18. Appears after the "
+                 "Test M job, started by hand, has graded a sample week."},
         {"id": "clv", "title": "Props CLV: mean closing-line value by week", "type": "bar", "fmt": "p", "unit": "EV points",
          "series": [S({"dk": "DraftKings close", "fd": "FanDuel close", "pinnacle": "Pinnacle close"}.get(k, k), clv[k])
                     for k in ("dk", "fd", "pinnacle") if k in clv], "zero": True,

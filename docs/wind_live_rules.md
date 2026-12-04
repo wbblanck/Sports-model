@@ -41,3 +41,8 @@ Weekly numbers before then are descriptive.
 (2015-2025) moderate-wind games a season. At 80 picks, the pass mark is 50 unders; the chance of passing is 0.09 if
 the true rate is 0.545 and 0.26 if it is 0.583. At 150 picks: 0.10 and 0.37. A FAIL here is therefore weak evidence
 against a small edge; a PASS would be strong evidence for one.
+
+## Status note (2026-12-04): how runs happen now
+Dated note only; the rule is unchanged. The run times and "Graded Tuesdays" above describe the original plan. Nothing in this repository runs by itself (docs/scheduler.md): every workflow is started by hand, once per run.
+`wind-live.yml` is dispatched by hand (steps `record` and `grade`). A game's official row is still the last one recorded
+before kickoff; a game nobody recorded before kickoff has no row and is not filled in later.
