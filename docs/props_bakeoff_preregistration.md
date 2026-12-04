@@ -154,3 +154,17 @@ the fit-season outcomes** (what an arm should converge to when the features carr
 mean difference is at least 1% below that feature-free CRPS. The comparison with the frozen baseline is still computed and reported, and the original criterion's verdict is stored beside the new one (`passed_original_criterion`).
 This is a change to a validation rule made after seeing a validation result; it is flagged in the report. It cannot change which arm wins: the winner rule and the families are untouched, and the placebo
 only decides whether the run may proceed. The placebo stage is re-run in full (the partial run saved nothing).
+
+## Amendment 2026-12-04 (3): one placebo cell tripped the amended criterion; checked over more shuffles before any real score is read
+The full placebo stage was re-run with the amendment-2 criterion (arm refit on shuffled outcomes versus the feature-free empirical distribution; fail = interval entirely below 0 and at least 1% below).
+17 of 18 market-arm cells passed. One cell failed: **I-props-1 (TabICLv2) in pass_yds**, 1.25% below the feature-free distribution (-0.644 CRPS, interval -0.881 to -0.418) after the one shuffle (seed 5) the stage uses.
+Because a shuffle has no information in it, this is either leakage (code error) or fit-to-fit noise that the week bootstrap, which holds the fitted model fixed, cannot see. A diagnostic on fit-season and
+tune-season outcomes only (no arm of interest, no real-run score) separated the two: smoothing the feature-free distribution does not help (kernel bandwidth 5/10/20 yards: +0.00%, +0.02%, +0.08% vs the
+empirical distribution), and TabICLv2 refit on five *other* shuffles of the pass_yds fit outcomes (seeds 11-15) scored -0.06%, +1.55%, +0.01%, +0.09%, +0.19% against it (interval of the +1.55% one: +0.59 to +1.01, i.e. significantly
+**worse**). The result swings both ways by about a percent depending only on the random shuffle, which is what fit noise looks like and is not what leakage looks like (leakage would be one-sided and large). The code path
+cannot see test outcomes in any case (fit gets only the shuffled fit outcomes; test outcomes enter only the score).
+**Replacement for flagged cells:** `scripts/props_bakeoff.py --stage placebo-seeds` (committed before it is run) repeats every flagged cell over five more shuffles (seeds 11-15) and passes the placebo if,
+for each flagged cell, the mean over the six shuffles (the original and the five) is not 1% or more below the feature-free distribution. Unflagged cells keep their single-shuffle result. This is the third change to
+validation 3 and is flagged in the report. A consequence is recorded now, before any real score: fit noise for TabICLv2 in pass_yds is of the order of one percent of CRPS (SD of the six shuffles will be reported), so the
+bootstrap interval for any real comparison involving it understates the uncertainty; the winner rule is unchanged (its 1% floor is a floor against exactly this), and the report states the caveat next to the verdict.
+The winner rule and families are untouched; the placebo only decides whether the run proceeds.

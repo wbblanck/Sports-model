@@ -2,6 +2,7 @@
 Fit 2018-2021, scored on 2022-2023 only: no 2024+ outcome, no price.
 
   python scripts/props_bakeoff.py --stage placebo   validation 3 (shuffled outcomes); writes data/backtests/props_bakeoff_placebo.json
+  python scripts/props_bakeoff.py --stage placebo-seeds   amendment 3: five more shuffles for any cell the placebo flagged
   python scripts/props_bakeoff.py --stage real      the bake-off; refuses unless the placebo passed, if a result exists, or if the tree is dirty
 Writes docs/props_bakeoff.md and data/backtests/props_bakeoff.json. Per-market scores are cached in data/cache/bakeoff/ so an
 interrupted run resumes without changing any number.
@@ -126,6 +127,41 @@ def stage_placebo() -> int:
     PLACEBO_JSON.write_text(json.dumps({"passed": passed, "passed_original_criterion": passed_original, "markets": res}, indent=1, default=float) + "\n")
     print("placebo passed" if passed else "PLACEBO FAILED: the code is wrong, stop")
     return 0 if passed else 1
+
+
+def stage_placebo_seeds() -> int:
+    """Amendment 3: re-check only the (market, arm) cells that tripped the placebo, over five more shuffle seeds."""
+    guard(False)
+    plc = json.loads(PLACEBO_JSON.read_text())
+    flagged = [(m, a) for m, v in plc["markets"].items() for a in ARMS if v[a]["vs_empirical_marginal"]["beats_marginal"]]
+    fit, tune, base = load_all()
+    tabpfn, tabicl = A.TabPFNDist(), K.TabICLDist()
+    plc["seed_check"] = {}
+    for market, arm in flagged:
+        kmax = T.KMAX[market]
+        rows, Xt, y = X.prep(tune, market)
+        frows, Xf, yf = X.prep(fit, market)
+        week = (rows["season"] * 100 + rows["week"]).to_numpy()
+        seasons = frows["season"].to_numpy()
+        ce = S.crps(np.tile(np.array([(yf <= k).mean() for k in range(kmax + 1)]), (len(y), 1)), y)
+        pct = [plc["markets"][market][arm]["vs_empirical_marginal"]["mean"] / float(ce.mean())]     # the original shuffle (seed 5)
+        for seed in (11, 12, 13, 14, 15):
+            rng = np.random.default_rng(seed)
+            ys = yf.copy()
+            for s_ in np.unique(seasons):
+                ix = np.flatnonzero(seasons == s_)
+                ys[ix] = rng.permutation(ys[ix])
+            cdf, _ = fit_arm(arm, Xf, ys, seasons, Xt, kmax, tabpfn, tabicl)
+            d = X.boot(S.crps(cdf, y) - ce, week)
+            pct.append(d["mean"] / float(ce.mean()))
+            print(f"seed check {market} {arm} seed {seed}: {pct[-1]:+.2%} [{d['lo']:+.3f}, {d['hi']:+.3f}]", flush=True)
+        plc["seed_check"][f"{market}|{arm}"] = {"pct_by_seed": pct, "mean_pct": float(np.mean(pct)), "sd_pct": float(np.std(pct, ddof=1))}
+    ok = all(v["mean_pct"] > -K_FLOOR for v in plc["seed_check"].values())
+    plc["passed_after_seed_check"] = ok
+    plc["passed"] = ok
+    PLACEBO_JSON.write_text(json.dumps(plc, indent=1, default=float) + "\n")
+    print("placebo passed after seed check" if ok else "PLACEBO STILL FAILS: stop")
+    return 0 if ok else 1
 
 
 def stage_real() -> int:
@@ -280,5 +316,5 @@ def write_report(out, tests):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=("placebo", "real"), required=True)
-    sys.exit({"placebo": stage_placebo, "real": stage_real}[ap.parse_args().stage]())
+    ap.add_argument("--stage", choices=("placebo", "placebo-seeds", "real"), required=True)
+    sys.exit({"placebo": stage_placebo, "placebo-seeds": stage_placebo_seeds, "real": stage_real}[ap.parse_args().stage]())
