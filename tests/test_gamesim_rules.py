@@ -60,3 +60,22 @@ def test_no_onside_when_kicker_leads_or_outside_fourth_quarter():
     assert (EXT.ons_p[0] == 0).all()                 # kicking team not trailing
     assert (EXT.ons_p[:, 4] == 0).all()              # not the fourth quarter
     assert RU.b_mb(np.array([-5, 0, 1, 8, 9, 16, 17])).tolist() == [0, 0, 1, 1, 2, 2, 3]
+
+
+def test_diagnostic_counters_do_not_change_results_and_add_up():
+    """docs/gamesim_td_diagnosis_preregistration.md: counters only observe; possessions equal the starts counted by type;
+    touchdowns equal the sum of their sources."""
+    N = 3000
+    z = {f: np.zeros((N, 2)) for f in E.FACTORS}
+    args = (TB, z, z, ([KS], np.zeros(N, int)), np.full(N, 0.94), np.full(N, 2024), 0.0)
+    h0, a0 = E.simulate(*args, seed=3, ext=EXT)
+    st = {}
+    h1, a1 = E.simulate(*args, seed=3, ext=EXT, stats=st)
+    assert np.array_equal(h0, h1) and np.array_equal(a0, a1)
+    d = st["dg"]
+    starts = sum(d[k] for k in d if k.startswith("start_") and k.endswith("_n"))
+    assert abs(st["poss"] - d["td_kr"] - starts) < 1e-9
+    src = d["td_scr"] + d["td_int"] + d["td_fum"] + d["td_kr"] + d["td_pr"]
+    assert abs(st["td"] - src) < 1e-9
+    g = d["g13_n"] + d["g46_n"] + d["g710_n"]
+    assert g > 0 and d["g13_td"] <= d["g13_n"] and d["d4_go"] + d["d4_punt"] + d["d4_fg"] <= d["d4_n"] + 1e-9

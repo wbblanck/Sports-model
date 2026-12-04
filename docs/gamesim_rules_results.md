@@ -94,3 +94,40 @@ red-zone touchdown share (53-55% vs 57%), with field goals making up part of the
 the real red-zone numbers use nflverse's drive flags, the simulated ones count first entries per possession, so the red-zone comparison is
 approximate. Possible causes, none tested: thin goal-to-go yard pools (scrambles 4 plays at the thinnest yard line), how touchdown
 plays are coded in the pools, or how drives are counted. The engine still must not be used for totals or spreads. No betting claim.
+
+## Touchdown-shortfall diagnosis (docs/gamesim_td_diagnosis_preregistration.md; `scripts/gamesim_td_diag.py`, `data/backtests/gamesim_td_diag.json`)
+Full-refit engine, league-average teams, 100,000 games, against real regular-season 2025 (272 games) and 2026 weeks 1-12. Descriptive,
+in-sample. Real-side counts check: 6 x touchdowns + 3 x field goals + 2 x safeties + extra points + 2 x two-point conversions reproduce the
+2025 final scores to 4 points of 12,519. Per game (both teams):
+
+| Measure | Simulated | Real 2025 | Real 2026 wk 1-12 |
+|---|---|---|---|
+| Touchdowns, all sources | 4.60 | 5.13 | 5.10 |
+| of which scrimmage (offense) | 4.41 | 4.86 | 4.93 |
+| interception returns / fumble returns | 0.09 / 0.06 | 0.10 / 0.06 | 0.07 / 0.05 |
+| kickoff returns / punt returns | 0.002 / 0.040 | 0.026 / 0.062 | 0.022 / 0.022 |
+| Possessions (drives with a scrimmage snap, plus kickoff-return touchdowns) | 20.94 | 20.32 | 21.27 |
+| All nflverse drives (includes drives with no scrimmage snap) | n/a | 22.08 | n/a |
+| Field goals made | 3.62 | 3.42 | 3.55 |
+
+- **H1 (fewer possessions): not supported.** The earlier "20.95 vs 22.08" compared the engine's possessions with all nflverse drives, which
+  include drives without a scrimmage snap. Like for like the engine has 20.94 against 20.32 (2025) and 21.27 (2026): above one sample, below the other.
+- **H2 (touchdown source): supported as a location.** 0.46 of the 0.53 touchdown gap in 2025 (0.53 of 0.50 in 2026) is scrimmage touchdowns.
+  Interception, fumble and return touchdowns are within 0.03 of real (kickoff returns 0.002 vs 0.026, punt returns in 2025 0.040 vs 0.062).
+- **H3 (drive start field position): not supported.** Mean start yard lines differ by under 1 yard in both directions (kickoffs 68.7 vs
+  69.3 / 69.7, punts 76.6 vs 76.0 / 75.7, turnovers 56.0 vs 55.8 / 55.4); using the real slope (-0.004 touchdowns per yard of start field position) the net is 0.00 touchdowns.
+- **H4 (goal-to-go conversion): not supported as a per-snap rate; a snap-count and mix gap appears.** Touchdowns per snap are within 2-4% of real
+  (yards 1-3: 0.453 vs 0.462; 4-6: 0.288 vs 0.299; 7-10: 0.181 vs 0.185), worth 0.07 touchdowns. But the engine has fewer snaps at yards 1-3
+  (2.79 vs 2.99 in 2025, 3.31 in 2026) and 4-6 in 2025 (2.33 vs 2.67; 2026 matches), and its run share is far above real: 81% vs 64% at yards 1-3 and 63% vs
+  50% at 4-6. Fourth down inside the 10: go-for-it 0.56 vs 0.58 per game, field goal 0.75 vs 0.65 (2026: 0.62).
+- **Flag rule result** (a gap over 5% of real and at least 0.1 per game in both samples, same sign): scrimmage touchdowns, all touchdowns,
+  kickoffs (the consequence of fewer scores), snaps and touchdowns at yards 1-3, run snaps at yards 4-6, 11-20 and 21-50. The pre-registered
+  hypotheses H1 and H3 explain none of the gap and H4's per-snap rate explains 13% (0.07 of 0.53): **the 70% criterion is not met; no cause is "supported".**
+
+Addendum (added after a 3,000-game smoke run showed the gap is in scrimmage touchdowns; not part of the flag rule). Scrimmage touchdowns
+by snap yard line, per game, gap = real 2025 minus simulated: yards 1-3 0.12, 4-6 0.13,
+7-10 0.01 (inside the 10: 0.26 of the gap); 11-20 0.04, 21-50 0.10, 51-99 0.08 (outside the 10: 0.22). Touchdowns per snap outside the 10: 11-20 0.092 vs 0.092,
+21-50 0.0218 vs 0.0240 (9% low), 51-99 0.0022 vs 0.0035 (37% low): long touchdown plays are too rare, and the engine has more snaps than real
+from 51-99 yards out (65.3 vs 62.8) and fewer from 11-50 (47.5 vs 48.9). Roughly half the gap is thus inside the 10 (fewer snaps, wrong run/pass
+mix) and half is long plays. Both are untested as causes of each other; each would need its own pre-registered check before any fix. 2025 and
+2026 differ in real punts (7.11 vs 7.64 per game), so single-sample gaps in punts and possessions should not be read as errors.

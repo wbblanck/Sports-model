@@ -100,6 +100,11 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
     rc = np.zeros(N, bool)                   # the last snap left the clock running (spikes need it)
     rc_team = np.zeros(N, int)
     xc = {"to": 0.0, "spike": 0.0, "kneel": 0.0, "ons": 0.0, "ons_rec": 0.0, "tos_min": 3, "tos_max": 3}
+    dg = {}                                  # diagnostic counters (only filled when stats is passed; no effect on the simulation)
+
+    def acc(k, v):
+        if stats is not None:
+            dg[k] = dg.get(k, 0.0) + float(v)
 
     ret_td = np.zeros(N, bool)
     npos = np.zeros(1)
@@ -127,12 +132,16 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
                 pos[rec] = kicker[rec]
                 yl[rec] = ext.ons_succ_pool[rng.integers(0, len(ext.ons_succ_pool), N)][rec]
                 yl[fail] = ext.ons_fail_pool[rng.integers(0, len(ext.ons_fail_pool), N)][fail]
+        if stats is not None:
+            ks = m & ~ret_td
+            acc("start_ko_n", ks.sum()); acc("start_ko_y", yl[ks].sum())
 
-    def change(m, new_yl):         # possession changes on elements m, new offense at new_yl
+    def change(m, new_yl, kind="to"):   # possession changes on elements m, new offense at new_yl
         pos[m] = 1 - pos[m]
         yl[m] = np.clip(new_yl[m], 1, 99)
         down[m] = 1
         togo[m] = np.minimum(10.0, yl[m])
+        acc("start_" + kind + "_n", m.sum()); acc("start_" + kind + "_y", yl[m].sum())
         ot_poss[m & ot] += 1
         npos[0] += m.sum(); rz[m] = False
 
@@ -219,10 +228,15 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
         stopped = np.zeros(N, bool)
         scored_td = np.zeros(N, bool)
         rtd = act & ret_td
+        acc("td_kr", rtd.sum())
         ret_td[:] = False
         if rtd.any():
             scored_td |= rtd
             ch = np.where(rtd, -1, ch)
+        if stats is not None:       # fourth-down decisions inside the 10
+            d4 = act & (down == 4) & (yl <= 10) & ~rtd & ~kneel
+            acc("d4_n", d4.sum()); acc("d4_go", (d4 & (ch == 0)).sum())
+            acc("d4_punt", (d4 & (ch == 1)).sum()); acc("d4_fg", (d4 & (ch == 2)).sum())
         if kneel.any():
             ch = np.where(kneel, -2, ch)
             yl[kneel] += 1
@@ -255,8 +269,9 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             changed |= good
             ot_poss[good & ot & ~done] += 1
             miss = fgm & ~make
+            acc("fg_good", good.sum()); acc("fg_miss", miss.sum())
             new_yl[miss] = np.minimum(80, 100 - (yl[miss] + 7))
-            change(miss, new_yl)
+            change(miss, new_yl, "miss")
             check_ot_change(miss)
             changed |= miss
         # ---- punts
@@ -265,8 +280,9 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             ptd = pm & (rng.random(N) < tb.punt_td)
             r = _draw(rng, tb.punt, np.searchsorted(L.PUNTYL, yl))
             normal = pm & ~ptd
+            acc("punts", pm.sum()); acc("td_pr", ptd.sum())
             new_yl[normal] = r[normal]
-            change(normal, new_yl)
+            change(normal, new_yl, "punt")
             check_ot_change(normal)
             changed |= pm
             stopped |= pm
@@ -296,6 +312,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             stopped |= pen
         play = sm & ~pen
         down_pre, togo_pre = down.copy(), togo.copy()
+        yl_pre = yl.copy()
         if play.any():
             dn = np.clip(down - 1, 0, 2)
             pp = tb.pass_prob[dn, L.b_togo(togo), L.b_sdiff(sdiff), tm]
@@ -375,6 +392,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
                 new_yl[normal] = ny[normal]
                 change(normal, new_yl)
                 check_ot_change(normal)
+                acc("to_int", intc.sum()); acc("td_int", pick6.sum())
                 if pick6.any():
                     pos[pick6] = 1 - pos[pick6]
                     ot_poss[pick6 & ot] += 1
@@ -390,8 +408,15 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
                 change(fm, new_yl)
                 check_ot_change(fm)
                 turnover |= fm
-                scored_td |= fm & ~done & (rng.random(N) < tb.fum_td)   # recovering team (now pos) returns it
+                ftd = fm & ~done & (rng.random(N) < tb.fum_td)
+                scored_td |= ftd   # recovering team (now pos) returns it
+                acc("to_fum", fm.sum()); acc("td_fum", ftd.sum())
             scored_td |= td
+            if stats is not None:
+                acc("td_scr", td.sum()); acc("safeties", safety.sum())
+                for nm, lo, hi in (("g13", 1, 3), ("g46", 4, 6), ("g710", 7, 10), ("x1120", 11, 20), ("x2150", 21, 50), ("x5199", 51, 99)):
+                    gm = play & (yl_pre >= lo) & (yl_pre <= hi)
+                    acc(nm + "_n", gm.sum()); acc(nm + "_td", (gm & td).sum()); acc(nm + "_run", (gm & (run | scr)).sum())
             if safety.any():
                 score[ar[safety], 1 - p[safety]] += 2
                 tdflag[:] = False
@@ -410,6 +435,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             tod = nf & (down > 4)
             if tod.any():
                 new_yl[tod] = 100 - yl[tod]
+                acc("to_downs", tod.sum())
                 change(tod, new_yl)
                 check_ot_change(tod)
                 turnover |= tod
@@ -498,5 +524,6 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
     if stats is not None:
         stats.update({k: v / N for k, v in st_.items()}); stats['poss'] = npos[0] / N; stats['rz'] = rzc[0] / N; stats['rztd'] = rzc[1] / N
         stats['ot'] = ot.copy()
+        stats['dg'] = {k: v / N for k, v in dg.items()}
         stats['ext'] = {k: (v if k in ("tos_min", "tos_max") else v / N) for k, v in xc.items()}
     return score[:, 0], score[:, 1]
