@@ -139,6 +139,9 @@ def venue_table(best: pl.DataFrame | None, min_size: float = 10.0) -> pl.DataFra
                 continue
             v = v.replace(" (ParlayAPI)", "")
             quotes[v] = min(float(c), quotes.get(v, 9.0))
+        px = json.loads(r["prophetx"]) if r.get("prophetx") else None       # ProphetX, 2% commission as expected fee (props/bestprice.py)
+        if px and px[0] is not None and float(px[0]) < 0.97 and (px[1] is None or float(px[1]) >= min_size):
+            quotes["ProphetX"] = float(px[0])
         quotes.setdefault("DraftKings", dk)
         lo = min(quotes.values())
         for v, c in quotes.items():
