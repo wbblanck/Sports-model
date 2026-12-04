@@ -15,7 +15,7 @@ import engine_b_tune as T
 from nflbet.config import ROOT
 from nflbet.engine import baselines as BL, scoring as S
 from nflbet.engine.challenger import model as M
-from nflbet.props import game_ridge as G
+from nflbet.gamesim import game_ridge as G
 from nflbet.quant.stats import holm
 
 SIMS, N_BOOT, MARKETS = T.SIMS, 10_000, list(BL.MARKETS)

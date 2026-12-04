@@ -4,7 +4,7 @@ import polars as pl
 
 from nflbet.engine import scoring as S
 from nflbet.engine.challenger import counts as C, design as D
-from nflbet.props import game_ridge as G
+from nflbet.gamesim import game_ridge as G
 
 
 def _fc():
