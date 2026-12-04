@@ -20,7 +20,7 @@ import polars as pl
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from nflbet import agreement as AG  # noqa: E402
+from nflbet.props import agreement as AG  # noqa: E402
 from nflbet.sources import parlay as P  # noqa: E402
 from nflbet.sources.ids import TEAMS, game_key, norm_name  # noqa: E402
 

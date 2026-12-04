@@ -5,7 +5,7 @@ import numpy as np
 import polars as pl
 import pytest
 
-from nflbet import agreement as AG
+from nflbet.props import agreement as AG
 
 NOW = dt.datetime(2026, 12, 20, tzinfo=dt.timezone.utc)
 
