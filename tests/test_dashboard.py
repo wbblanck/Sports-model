@@ -306,3 +306,16 @@ def test_engine_preview_section_provisional_and_escaped():
                        "book_fetched_utc": ["2026-11-19T22:00:00Z"]})
     h = D.preview_section((df, {"run_utc": "2026-11-19T22:05:00+00:00"}))
     assert "Provisional" in h and "&lt;y&gt;" in h and "1 sides" in h
+
+
+def test_evidence_note_hand_cases():
+    from nflbet.dashboard import evidence_note
+    assert evidence_note(0, 0, None) == "Nothing graded yet, so nothing to read."
+    t = evidence_note(12, 2, None)
+    assert "needs results from 3 weeks" in t and "18 more graded bets and 8 more weeks" in t
+    t = evidence_note(25, 5, (-0.08, 0.15))
+    assert "includes break-even (-8% to +15%)" in t and "luck is not ruled out" in t and "5 more graded bets and 5 more weeks" in t
+    t = evidence_note(40, 10, (0.02, 0.2))
+    assert "entirely above break-even (+2% to +20%)" in t and "rules are met" in t
+    assert "1 more graded bet and 7 more weeks" in evidence_note(29, 3, None)           # singular for one bet
+    assert "bets" not in evidence_note(29, 10, (0.0, 0.1))
