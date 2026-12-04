@@ -13,9 +13,12 @@ the line-move check below is run.
 - The mix's input stays DraftKings' no-vig price. Pinnacle is a display column and a CLV yardstick only.
 
 ## Close snapshot
-- Job `.github/workflows/props-close.yml`, script `scripts/props_close.py watch`. Kickoff times come from the nflverse
-  schedule (no API call). For each kickoff time the job takes a snapshot about 20 minutes and about 6 minutes before
-  kickoff: Pinnacle's NFL board with props (PinnRadar, 1 request of the free 100 a day) and ParlayAPI DraftKings +
+- Job `.github/workflows/props-close.yml`, script `scripts/props_close.py snapshot`. **Amendment 2026-12-04:** the job is
+  manual and one-shot (it used to sleep to kickoff marks for 5.7 hours); a snapshot is taken only when someone dispatches
+  it, so games with none near kickoff have no close (shown as missing, never filled). The snapshot covers games kicking
+  off within the next hour; dispatch about 20 minutes before a kickoff for a close that counts. The sampling is now much
+  sparser than the original plan of snapshots about 20 and 6 minutes before every kickoff, so CLV from it covers fewer
+  picks. Kickoff times come from the nflverse schedule (no API call). Each snapshot is: Pinnacle's NFL board with props (PinnRadar, 1 request of the free 100 a day) and ParlayAPI DraftKings +
   FanDuel (3 requests of 1,000 a month; skipped if the key reports fewer than 200 left, to protect the trackers).
 - Rows are saved with the snapshot time and minutes before kickoff (`data/live/close/pinnacle_2026.csv`,
   `data/live/close/books_2026.csv`, games kicking off within 60 minutes only).
