@@ -125,3 +125,14 @@ normal distribution from the inner split's residual SD. market-hawk contains no 
 - Code check done before this amendment: `tests/test_props_ml.py` (hand cases; planted signal found and noise not
   found for both arms). It caught one bug in the TabPFN CDF conversion (a grid built per row instead of one grid for
   all rows), fixed before any real outcome was scored.
+
+## Result of the exploration run (2026-12-04; `docs/props_ridge_tabpfn_explore.md`)
+The run was made once, by the script committed before it ran, with no change to any arm. Summary, all on 2022-2023:
+- Validation 3 (placebo): ridge on shuffled outcomes was worse than the baseline in all six markets; it passed no gate.
+- B-1.1 forecast from its saved frozen parameters on today's rebuilt warehouse reproduced its recorded tune-season CRPS
+  in all six markets (engine_b_tune_B-1.1.md), so the comparator is the frozen one.
+- G1 (vs baseline): R-props-1 rejects in 6 of 6; T-props-1 in 5 of 6 (not `rec`, where it is worse).
+- G2 (vs B-1.1): R-props-1 rejects in 0 of 6 (worse in all six); T-props-1 rejects in 4 of 6 (pass_att, pass_yds,
+  rush_att, rush_yds), is level on rec_yds and worse on rec.
+- Carried to a confirm run, if Will approves one: T-props-1 in pass_att, pass_yds, rush_att, rush_yds. Nothing has been
+  run on 2024-2025.
