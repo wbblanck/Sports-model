@@ -102,3 +102,26 @@ prospectively and only under a new pre-registration after 2026; neither arm ente
 Reading or fetching 2024-2025 or 2026 data for these models; any price as an input or a test; tuning on anything but
 2018-2021 (penalty, context seed) or 2022-2023 (nothing is tuned there; it is scored); adding a variant, feature or
 market after seeing a 2022-2023 result; any cron schedule or polling job; any new pick list.
+
+## Amendment 2026-12-04 (1): "ridge v3" identified (before any 2022-2023 outcome is scored)
+Will pointed to wbblanck/market-hawk. There, `ridge_v3` is a **game-level** model (`src/nfl_market/models/ridge_model.py`,
+`WeatherRidge`): ridge on point-in-time team features, plus nflverse EPA form and pre-game QB status (that is
+`ridge_v2`), plus five game-weather columns (outdoor, wind, wind above 10 mph, degrees below 40 F, rain/snow). It
+predicts a game's margin and total, with a median imputer with missing indicators, a StandardScaler, alpha from
+{1, 10, 100, 1000, 10000} chosen by an inner split (fit on earlier seasons, mean absolute error on the latest), and a
+normal distribution from the inner split's residual SD. market-hawk contains no TabPFN code or mention.
+- What carries over to R-props-1: the recipe (standardized features, ridge, penalty chosen out of sample, spread from
+  out-of-sample residuals). Differences, kept because they were registered above and nothing has been scored: the
+  penalty is chosen by leave-one-season-out squared error rather than the last-season split, the grid adds 0.1, and the
+  spread is a negative binomial rather than a normal, since props are non-negative counts and yards. Missing values are
+  handled by Engine B's own matrix (an explicit missing flag and a zero fill), not a median imputer.
+- What does not carry over: the game-level targets and team features (margin, total; EPA form), because Engine B's
+  matrix already carries team volume and points and the player is the unit here.
+- **Weather is not added.** It is the only thing that separates `ridge_v3` from `ridge_v2`, and wind has already been
+  tested on exactly this question: signal D (wind, pass_yds and rec_yds), trained 2019-2021 and confirmed on 2022-2023,
+  failed (`docs/signals_report.md`). 2022-2023 wind outcomes have therefore been seen, a weather arm would not be a
+  fresh test, and adding it now would be adding a variant because of what 2022-2023 showed. It stays out.
+- The arms, the family (2 x 6 = 12 comparisons per gate), the statistic and the rules above are unchanged.
+- Code check done before this amendment: `tests/test_props_ml.py` (hand cases; planted signal found and noise not
+  found for both arms). It caught one bug in the TabPFN CDF conversion (a grid built per row instead of one grid for
+  all rows), fixed before any real outcome was scored.
