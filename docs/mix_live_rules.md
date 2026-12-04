@@ -37,3 +37,7 @@ the same minimum size ($10 of payout) for an exchange price to count. The cheape
 (`units_best`). A pick with no priced venue keeps DraftKings' price. This changes no pick, no grade at DraftKings'
 price and not the log-loss judgment. The best-price ROI is descriptive. Exchange quotes are read a little after the
 snapshot was saved, so the two may not have been live at the same moment.
+
+## Status note (2026-12-04): how runs happen now
+Dated note only; the rule is unchanged. The mix is scored inside the S1 run, so it runs when `live-s1.yml` is dispatched by
+hand. Nothing in this repository runs by itself (docs/scheduler.md): every workflow is started by hand, once per run. A game with no run before kickoff has no official mix pick and is not filled in later.

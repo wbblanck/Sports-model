@@ -41,7 +41,7 @@ made before the week it first applies to, and the weeks before it are kept as th
 
 ## Where it lives
 `src/nflbet/engine/paper.py` (choice and grading), `scripts/engine_paper.py` (one week), records in
-`data/live/engine_paper/`, run by `.github/workflows/engine-test-m.yml` after each week, shown on the dashboard's
+`data/live/engine_paper/`, run by `.github/workflows/engine-test-m.yml` after each week (started by hand since 2026-12-04; no timer), shown on the dashboard's
 Engine tab beside the Test M interim numbers.
 
 ## Pre-game view (added 2026-11-18 at Will's request, before any week-11 game)
