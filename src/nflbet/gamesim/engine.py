@@ -9,6 +9,7 @@ from __future__ import annotations
 import numpy as np
 
 from . import league as L
+from . import rules as RU
 
 FACTORS = ("sack", "scr", "int", "comp", "ypc", "ypr", "proe")
 
@@ -59,7 +60,7 @@ def _draw(rng, pools, bucket):
 def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, season: np.ndarray, hfa: float,
              seed: int = 0, clock_mult: float = 1.0, max_steps: int = 600, stats: dict | None = None,
              counts: dict | None = None, roster: dict | None = None,
-             cover: dict | None = None):
+             cover: dict | None = None, ext=None):
     """off[f] / dfn[f]: arrays (N, 2) of log-odds shifts (sack, scr, int, comp, proe) or log yard scales (ypc, ypr)
     for each element's home (0) and away (1) team. kick: (pools, ids): kickoff start pools (yardline_100 of the
     receiving team) and each element's pool index; xp: (N,) extra-point rate. Returns home and away points, arrays (N,).
@@ -73,7 +74,11 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
 
     cover (optional, docs/gamesim_coverage_preregistration.md): m (N, 2) man rate of each side's defense, and
       sp (N, 2, 2, 4) each side's offense deviations [coverage man/zone][comp, int, sack, ypc]. Each dropback draws
-      man with the defense's rate and shifts the offense's pass factors by its split."""
+      man with the defense's rate and shifts the offense's pass factors by its split.
+
+    ext (optional, docs/gamesim_rules_preregistration.md, an `nflbet.gamesim.rules.Ext`): timeouts (3 per half, 2 in
+      overtime), spikes, rule-based kneel-downs, onside kicks, and no try after a game-ending overtime touchdown.
+      With ext=None the engine is exactly as before."""
     rng = np.random.default_rng(seed)
     N = len(xp)
     ar = np.arange(N)
@@ -91,6 +96,10 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
     togo = np.full(N, 10.0)
     ot_len = np.where(season <= 2016, 900.0, 600.0)
     both_poss = season >= 2025
+    tos = np.full((N, 2), 3)                 # timeouts left per side (used only with ext)
+    rc = np.zeros(N, bool)                   # the last snap left the clock running (spikes need it)
+    rc_team = np.zeros(N, int)
+    xc = {"to": 0.0, "spike": 0.0, "kneel": 0.0, "ons": 0.0, "ons_rec": 0.0, "tos_min": 3, "tos_max": 3}
 
     ret_td = np.zeros(N, bool)
     npos = np.zeros(1)
@@ -104,6 +113,20 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
         togo[m] = 10.0
         ret_td[m] = rng.random(m.sum()) < tb.kick_td
         npos[0] += m.sum(); rz[m] = False
+        if ext is not None:                # a trailing kicking team may try an onside kick (fourth quarter only)
+            rcv = np.asarray(to) if np.ndim(to) else np.full(N, to)
+            kicker = 1 - rcv
+            lead_r = score[ar, rcv] - score[ar, kicker]
+            tbo = RU.b_ons_t(np.where(~ot & (sec <= 900), 4, 1), sec)
+            go = m & ~ot & (rng.random(N) < ext.ons_p[RU.b_mb(lead_r), tbo])
+            if go.any():
+                rec = go & (rng.random(N) < ext.ons_succ)
+                fail = go & ~rec
+                xc["ons"] += go.sum(); xc["ons_rec"] += rec.sum()
+                ret_td[go] = False
+                pos[rec] = kicker[rec]
+                yl[rec] = ext.ons_succ_pool[rng.integers(0, len(ext.ons_succ_pool), N)][rec]
+                yl[fail] = ext.ons_fail_pool[rng.integers(0, len(ext.ons_fail_pool), N)][fail]
 
     def change(m, new_yl):         # possession changes on elements m, new offense at new_yl
         pos[m] = 1 - pos[m]
@@ -113,16 +136,18 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
         ot_poss[m & ot] += 1
         npos[0] += m.sum(); rz[m] = False
 
-    def check_ot(m_score, scorer):
-        """After a score on elements m_score in overtime: decide whether the game ends."""
-        m = m_score & ot & ~done
+    def ot_end(m, scorer, tdf):
+        """Elements of m whose overtime ends given the current score, possession count and whether it was a touchdown."""
         lead = score[ar, scorer] > score[ar, 1 - scorer]
         first = ot_poss == 1
-        end = m & ((~first & (score[:, 0] != score[:, 1]) & ~both_poss)
-                   | (first & ~both_poss & tdflag)
-                   | ((ot_poss == 2) & lead)
-                   | ((ot_poss >= 3) & (score[:, 0] != score[:, 1])))
-        done[end] = True
+        return m & ((~first & (score[:, 0] != score[:, 1]) & ~both_poss)
+                    | (first & ~both_poss & tdf)
+                    | ((ot_poss == 2) & lead)
+                    | ((ot_poss >= 3) & (score[:, 0] != score[:, 1])))
+
+    def check_ot(m_score, scorer):
+        """After a score on elements m_score in overtime: decide whether the game ends."""
+        done[ot_end(m_score & ot & ~done, scorer, tdflag)] = True
 
     def check_ot_change(m):
         """Possession just changed on m in overtime: second team's possession over with a lead decided -> end."""
@@ -147,6 +172,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
         h2 = act & ~ot & ~half2 & (sec <= 1800)
         if h2.any():
             half2[h2] = True
+            tos[h2] = 3
             kickoff(h2, 1 - recv1)
         endreg = act & ~ot & (sec <= 0)
         if endreg.any():
@@ -157,6 +183,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             ot[st] = True
             sec[st] = ot_len[st]
             ot_poss[st] = 1
+            tos[st] = 2
             kickoff(st, rng.integers(0, 2, N))
         endot = act & ot & (sec <= 0)
         done[endot] = True
@@ -185,7 +212,10 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
         last = act & (half_sec <= 20) & (yl <= 40) & (((qtr == 2) & ~ot) | ((qtr >= 4) & (sdiff >= -3) & (sdiff <= 0)))
         ch = np.where(last, 2, ch)
         # victory formation: leading in the last 2 minutes of the 4th quarter or overtime
-        kneel = act & (qtr >= 4) & (gsec <= 120) & (sdiff > 0) & (down < 4) & ~last
+        if ext is None:
+            kneel = act & (qtr >= 4) & (gsec <= 120) & (sdiff > 0) & (down < 4) & ~last
+        else:      # kneel when the downs left can run out the clock given the defense's timeouts
+            kneel = act & ~ot & (qtr >= 4) & (sdiff > 0) & (down < 4) & ~last & RU.kneel_ok(gsec, down, tos[ar, 1 - p])
         stopped = np.zeros(N, bool)
         scored_td = np.zeros(N, bool)
         rtd = act & ret_td
@@ -201,6 +231,14 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             if roster is not None:
                 P_["car"][ar[kneel], p[kneel], 0] += 1
                 P_["uyd"][ar[kneel], p[kneel], 0] -= 1
+        spk = np.zeros(N, bool)
+        if ext is not None:                # spike: clock running after the offense's last snap, offense not leading
+            spk = (act & rc & (rc_team == p) & (down <= 3) & (sdiff <= 0) & (ch == 0) & ~kneel & ~last & ~rtd
+                   & (rng.random(N) < ext.spike[RU.b_tb(qtr, half_sec, ot), np.clip(down - 1, 0, 2), (tos[ar, p] > 0).astype(int)]))
+            if spk.any():
+                ch = np.where(spk, -3, ch)
+                down[spk] += 1
+                xc["spike"] += spk.sum()
         changed = np.zeros(N, bool)
         new_yl = yl.copy()
         # ---- field goals
@@ -388,6 +426,9 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             go2 = rng.random(N) < tb.two_go[np.clip(after.astype(int), -15, 15) + 15, q4]
             ok = np.where(go2, rng.random(N) < tb.two_ok, rng.random(N) < xp)
             pts = np.where(go2, 2.0, 1.0) * ok
+            if ext is not None:             # no try when the six points end the overtime
+                tdflag[:] = scored_td
+                pts = np.where(ot_end(scored_td & ot & ~done, s_team, tdflag), 0.0, pts)
             score[ar[scored_td], s_team[scored_td]] += pts[scored_td]
             tdflag[:] = scored_td
             check_ot(scored_td, s_team)
@@ -404,8 +445,38 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
                 for k, v in (('int', intc), ('fum', fm), ('sack', sack), ('comp', comp), ('inc', inc), ('run', run), ('scr', scr), ('tod', nf & (down > 4))):
                     st_[k] += v.sum()
         sit = np.where((qtr == 2) & (half_sec <= 120), 3, np.where((qtr >= 4) & (gsec <= 300), np.where(sdiff < 0, 1, 2), 0))
-        dt = tb.secs[stopped.astype(int), sit] * (0.75 + 0.5 * rng.random(N)) * clock_mult
-        dt = np.where(kneel, 40.0, dt)
+        if ext is None:
+            dt = tb.secs[stopped.astype(int), sit] * (0.75 + 0.5 * rng.random(N)) * clock_mult
+            dt = np.where(kneel, 40.0, dt)
+        else:
+            stopped |= spk
+            # a timeout may follow any scrimmage snap that did not end in a score or turnover: first by the trailing team
+            # (offense if tied), then the other; after a snap that left the clock running it also stops the clock
+            callm = act & sm & ~scored_td & ~turnover
+            cc = np.where(sdiff < 0, 0, np.where(sdiff > 0, 1, 2))
+            tA = np.where(sdiff > 0, 1 - p, p)
+            tB = 1 - tA
+            tbc, sc1 = RU.b_tb(qtr, half_sec, ot), stopped.astype(int)
+            pa = ext.to_a[sc1, tbc, cc, tos[ar, tA]]
+            pb = ext.to_b[sc1, tbc, cc, tos[ar, tB]]
+            u = rng.random(N)
+            callA = callm & (u < pa)
+            callB = callm & ~callA & (u < pa + pb)
+            tos[ar[callA], tA[callA]] -= 1
+            tos[ar[callB], tB[callB]] -= 1
+            called = callA | callB
+            xc["to"] += called.sum()
+            cls = np.where(called & ~stopped, 2, np.where(stopped, 1, 0))
+            dt = ext.secs[cls, sit] * (0.75 + 0.5 * rng.random(N)) * clock_mult
+            dt = np.where(spk, ext.spike_secs, dt)
+            if kneel.any():                # the defense takes a timeout after a kneel while it has one and time remains
+                kto = kneel & (tos[ar, 1 - p] > 0) & (gsec > 3)
+                tos[ar[kto], 1 - p[kto]] -= 1
+                xc["kneel"] += kneel.sum()
+                dt = np.where(kneel, np.where(kto, 3.0, 40.0), dt)
+            rc = act & play & ~stopped & ~called
+            rc_team = p.copy()
+            xc["tos_min"], xc["tos_max"] = min(xc["tos_min"], int(tos.min())), max(xc["tos_max"], int(tos.max()))
         new = sec - np.where(act, dt, 0)
         for bnd, qi in ((2700.0, 0), (1800.0, 1), (900.0, 2)):
             qm = ~ot & (sec > bnd) & (new <= bnd)
@@ -421,4 +492,6 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
         counts['att'], counts['car'], counts['qscore'] = c_att, c_car, q_sc
     if stats is not None:
         stats.update({k: v / N for k, v in st_.items()}); stats['poss'] = npos[0] / N; stats['rz'] = rzc[0] / N; stats['rztd'] = rzc[1] / N
+        stats['ot'] = ot.copy()
+        stats['ext'] = {k: (v / N if k in ("to", "spike", "kneel", "ons", "ons_rec") else v) for k, v in xc.items()}
     return score[:, 0], score[:, 1]
