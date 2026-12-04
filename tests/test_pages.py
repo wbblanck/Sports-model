@@ -49,3 +49,12 @@ def test_live_quotes_without_quotes(tmp_path):
 def test_page_is_a_document():
     h = D.page("<title>x</title><p>y</p>")
     assert h.startswith("<!doctype html>") and 'name="viewport"' in h and h.endswith("</body></html>")
+
+
+def test_banners_do_not_promise_timers():
+    """No schedules exist (all workflows are manual since 2026-12-04): banner text must not claim a timer or the old repo."""
+    from pathlib import Path
+    src = Path(D.__file__).read_text() + (Path(D.__file__).parent / "ui" / "trends.py").read_text()
+    for stale in ("polled hourly", "about 20 and 6 minutes", "the Wednesday after its games", "The first week is week 14",
+                  "scheduled S1 run", "S1 still picks from", "nfl-betting-model/", "Wednesday Test M run"):
+        assert stale not in src, stale
