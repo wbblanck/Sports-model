@@ -193,3 +193,45 @@ def test_other_side_recorded_for_the_market_fair_price():
     fair, n = M.live_fair(r["venues"], r["venues_opp"], r["best_venue"])      # Novig best; its $9 over doesn't count anyway
     p = sorted([0.6 / (0.6 + 0.45455), 0.565217 / (0.565217 + 0.4878), 0.567201 / (0.567201 + 0.46 + 0.0695 * 0.46 * 0.54)])
     assert n == 3 and abs(fair - p[1]) < 1e-4
+
+
+def test_prophetx_fee_is_two_percent_expected_commission():
+    # 2% of net gains: 0.02 x (1 - c) if the side wins; priced at P(win) = c that is 0.02 x c x (1 - c)
+    assert abs(V.px_fee(0.5) - 0.005) < 1e-12 and abs(V.px_fee(0.3) - 0.0042) < 1e-12
+
+
+def test_prophetx_is_recorded_apart_and_never_changes_best():
+    import datetime as dt
+    row = {"venue": "prophetx", "game": "MIN|NO", "nkey": "aaron jones", "market": "rec", "line": 3.5,
+           "p_over": 0.40, "p_under": 0.45, "avail_over": 30.0, "avail_under": 80.0}
+    base = _rows()
+    px = Bp.best_rows(pl.DataFrame([PICK]), Bp.an_quotes(AN), None, {}, V.nv_index([NV_MARKET], NV_EVENTS), {"m1": NV_BOOK},
+                      PICK["run_utc"], px=({("MIN|NO", "aaron jones", "rec", 3.5): row}, "2026-10-18T15:00:00Z")).row(0, named=True)
+    c, size, asof = json.loads(px["prophetx"])
+    assert (c, size, asof) == (round(0.45 + 0.02 * 0.45 * 0.55, 5), 80.0, "2026-10-18T15:00:00Z")      # under side
+    for k in ("venues", "venues_opp", "best_venue", "best_cost", "best_odds", "best_size", "edge_cents", "n_venues"):
+        assert px[k] == base[k]                                    # frozen rules read these: unchanged
+    assert base["prophetx"] == ""
+
+
+def test_latest_prophetx_ignores_a_stale_snapshot(tmp_path):
+    import datetime as dt, gzip
+    om = pl.DataFrame([{"venue": "prophetx", "game": "MIN|NO", "nkey": "aaron jones", "player": "Aaron Jones", "market": "rec",
+                        "line": 3.5, "p_over": 0.4, "p_under": 0.45, "avail_over": 30.0, "avail_under": 80.0}])
+    with gzip.open(tmp_path / "20261018T1000Z_w6.csv.gz", "wb") as f:
+        om.write_csv(f)
+    utc = dt.timezone.utc
+    idx, asof = Bp.latest_prophetx(dt.datetime(2026, 10, 18, 12, tzinfo=utc), tmp_path)
+    assert asof == "2026-10-18T10:00:00Z" and ("MIN|NO", "aaron jones", "rec", 3.5) in idx
+    assert Bp.latest_prophetx(dt.datetime(2026, 10, 18, 19, tzinfo=utc), tmp_path) == ({}, None)      # 9 h old
+
+
+def test_venue_table_counts_prophetx_with_size_and_price_rules():
+    from nflbet.gamesim import mix_live as Mx
+    base = {"an_game_id": "g", "player_id": "p", "market": "rec", "side": "over", "start_time": "2026-10-18T17:00:00.000Z",
+            "run_utc": "2026-10-18T15:00:00Z", "dk_cost": "0.60", "venues": "{}"}
+    rows = [{**base, "prophetx": json.dumps([0.55, 50.0, "x"])},
+            {**base, "player_id": "q", "prophetx": json.dumps([0.50, 5.0, "x"])},      # under $10: not counted
+            {**base, "player_id": "r", "prophetx": ""}]
+    t = Mx.venue_table(pl.DataFrame(rows)).filter(pl.col("venue") == "ProphetX")
+    assert t.height == 1 and t["quoted"][0] == 1 and t["cheapest"][0] == 1 and abs(t["cents_vs_dk"][0] - 5.0) < 1e-9

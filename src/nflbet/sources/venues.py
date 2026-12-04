@@ -150,6 +150,19 @@ def pm_fee(p: float, coef: float = PM_FEE) -> float:
     return taker_fee(coef, p)
 
 
+# ProphetX: NFL straight contracts pay a commission of 2% of net gains per market (ProphetX "Fee Schedule for Straight
+# Contracts" v1.0, 2026-11-05, https://www.prophetx.co/t-c/trading-fees); only NHL events pay a per-contract maker/taker fee.
+# A $1-payout contract bought at price c nets 1 - c when it wins, so the fee is 0.02 x (1 - c) with probability P(win) and
+# 0 otherwise. Priced as an expected cost at P(win) = c, that is 0.02 x c x (1 - c): the same p(1-p) form as the other
+# exchanges, so it compares like for like. It is an expected fee, not a fee charged up front. Netting across several
+# trades in one market is not modelled.
+PX_FEE = 0.02
+
+
+def px_fee(p: float, coef: float = PX_FEE) -> float:
+    return taker_fee(coef, p)
+
+
 # ------------------------------------------------------------------------------------------------ Novig
 NV = "https://api.novig.com"
 NV_MAP = {"RECEPTIONS": "rec", "RECEIVING_YARDS": "rec_yds", "RUSHING_YARDS": "rush_yds", "RUSHING_ATTEMPTS": "rush_att",

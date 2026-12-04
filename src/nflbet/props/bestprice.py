@@ -13,6 +13,12 @@ all-in, and names the cheapest:
 - Kalshi, read directly (src/nflbet/sources/venues.py): the side's ask plus the taker fee M x 0.07 x p x (1 - p), M from the
   series, with the contracts at the ask as the size.
 
+ProphetX (added 2026-11-25, Will's choice: the existing OpenMarkets feed): its price comes from the newest archived
+OpenMarkets snapshot (data/live/openmarkets/, written by the S1 run a few times a day, so never fresher than that run) and
+carries ProphetX's 2% commission as an expected fee (venues.px_fee). It goes in its own `prophetx` column, NOT in `venues`,
+`best_*` or the market-EV consensus: the frozen props-mix rules are judged at the best price as it was recorded
+(docs/market_ev_preregistration.md), so adding a venue there would change them. Only the dashboard's venue table reads it.
+
 The OpenMarkets prices (Kalshi, ProphetX, BettorEdge) stay in `prefee`, listed but not eligible for "best": they reach
 us without fees. OpenMarkets' Kalshi price is a cross-check on the direct read. A Novig, Polymarket US or Kalshi price
 with less than MIN_SIZE dollars of payout behind it is listed but not eligible either: one stray resting order can make
@@ -24,7 +30,9 @@ Written to data/live/s1_bestprice_2026.csv by scripts/live_s1.py; one row per pi
 from __future__ import annotations
 
 import datetime as dt
+import gzip
 import json
+from pathlib import Path
 
 import polars as pl
 
@@ -35,11 +43,13 @@ from nflbet.sources.ids import NON_BOOKS, TEAM_FIX, game_key, norm_name
 AN_NAME = {"DK NJ": "DraftKings", "FanDuel NJ": "FanDuel", "BetMGM NJ": "BetMGM", "BetRivers NJ": "BetRivers",
            "Caesars NV": "Caesars"}
 PREFEE = {"om_kalshi_odds": "Kalshi", "om_prophetx_odds": "ProphetX", "om_bettoredge_odds": "BettorEdge"}
+PX_MAX_AGE_H = 8                # a ProphetX snapshot older than this at the run is not used
+OM_DIR = Path(__file__).resolve().parents[3] / "data" / "live" / "openmarkets"
 MIN_SIZE = 10.0                 # $ of payout at an exchange's best price (Novig, Polymarket US, Kalshi) for it to count as "best"
 CHECK_CENTS = 10.0              # an edge over DK larger than this is flagged: usually a stale or stray quote
 COLS = ["run_utc", "week", "an_game_id", "start_time", "home", "away", "player", "player_id", "market", "line", "side",
         "dk_odds", "dk_cost", "best_venue", "best_cost", "best_odds", "best_size", "edge_cents", "n_venues", "venues",
-        "prefee", "check", "venues_opp"]
+        "prefee", "check", "venues_opp", "prophetx"]
 
 
 def an_quotes(an: pl.DataFrame) -> dict[tuple, dict[str, tuple[float, float]]]:
@@ -52,6 +62,38 @@ def an_quotes(an: pl.DataFrame) -> dict[tuple, dict[str, tuple[float, float]]]:
         out.setdefault((str(r["an_game_id"]), norm_name(r["player"]), r["market"], float(r["line"])), {})[book] = (
             float(r["over_odds"]), float(r["under_odds"]))
     return out
+
+
+def latest_prophetx(now: dt.datetime, om_dir: Path = OM_DIR) -> tuple[dict, str | None]:
+    """({(game, nkey, market, line): quote row}, snapshot time) for ProphetX from the newest archived OpenMarkets snapshot
+    no more than PX_MAX_AGE_H before `now`; ({}, None) when there is none or it cannot be read."""
+    try:
+        files = sorted(om_dir.glob("*.csv.gz"))
+        if not files:
+            return {}, None
+        t = dt.datetime.strptime(files[-1].name.split("_")[0], "%Y%m%dT%H%MZ").replace(tzinfo=dt.timezone.utc)
+        if not dt.timedelta(0) <= now - t <= dt.timedelta(hours=PX_MAX_AGE_H):
+            return {}, None
+        with gzip.open(files[-1], "rb") as f:
+            om = pl.read_csv(f)
+        idx = {(r["game"], r["nkey"], r["market"], float(r["line"])): r
+               for r in om.filter(pl.col("venue") == "prophetx").iter_rows(named=True)}
+        return idx, t.strftime("%Y-%m-%dT%H:%M:%SZ")
+    except Exception as e:  # noqa: BLE001 - the price is a record only; never stops a run
+        print(f"best price: ProphetX snapshot unavailable: {type(e).__name__}: {e}")
+        return {}, None
+
+
+def px_quote(p: dict, px_idx: dict, asof: str | None) -> str:
+    """JSON [all-in cost per $1 of payout, $ available, snapshot time] for ProphetX on the pick's side and line, or ''."""
+    if not px_idx:
+        return ""
+    g = game_key(TEAM_FIX.get(p["home"], p["home"]), TEAM_FIX.get(p["away"], p["away"]))
+    r = px_idx.get((g, norm_name(p["player"]), p["market"], float(p["line"])))
+    if not r:
+        return ""
+    c = float(r["p_under"] if p["side"] == "under" else r["p_over"])
+    return json.dumps([round(c + V.px_fee(c), 5), float(r["avail_under"] if p["side"] == "under" else r["avail_over"]), asof])
 
 
 def venue_costs(p: dict, anq: dict, pa_idx: dict, pmq: dict, nv_idx: dict, nv_books: dict,
@@ -84,7 +126,7 @@ def venue_costs(p: dict, anq: dict, pa_idx: dict, pmq: dict, nv_idx: dict, nv_bo
 
 
 def best_rows(picks: pl.DataFrame, anq: dict, pa: pl.DataFrame | None, pmq: dict, nv_idx: dict, nv_books: dict,
-              run_utc: str, pm_size: dict | None = None, ksq: dict | None = None) -> pl.DataFrame:
+              run_utc: str, pm_size: dict | None = None, ksq: dict | None = None, px: tuple | None = None) -> pl.DataFrame:
     pa_idx = {(r["book"], r["game"], r["nkey"], r["market"]): r for r in pa.iter_rows(named=True)} if pa is not None else {}
     rows = []
     for p in picks.iter_rows(named=True):
@@ -105,7 +147,8 @@ def best_rows(picks: pl.DataFrame, anq: dict, pa: pl.DataFrame | None, pmq: dict
                      "venues": json.dumps({k: [round(c, 5), s] for k, (c, s) in sorted(vc.items(), key=lambda kv: kv[1][0])}),
                      "prefee": json.dumps({k: round(float(v)) for k, v in pre.items()}),
                      "check": "edge over 10 cents: check the quote" if best and (dk_cost - best[1][0]) * 100 > CHECK_CENTS else "",
-                     "venues_opp": json.dumps({k: [round(c, 5), s] for k, (c, s) in sorted(vo.items(), key=lambda kv: kv[1][0])})})
+                     "venues_opp": json.dumps({k: [round(c, 5), s] for k, (c, s) in sorted(vo.items(), key=lambda kv: kv[1][0])}),
+                     "prophetx": px_quote(p, *px) if px else ""})
     return pl.DataFrame(rows, schema={c: (pl.Float64 if c in ("line", "dk_odds", "dk_cost", "best_cost", "best_odds", "best_size", "edge_cents")
                                           else pl.Int64 if c == "n_venues" else pl.Utf8) for c in COLS})
 
@@ -160,4 +203,5 @@ def record(picks: pl.DataFrame, an_path, pa: pl.DataFrame | None, week: int, whe
         return None
     anq = an_quotes(pl.read_csv(an_path, infer_schema_length=0)) if an_path is not None else {}
     q = quotes if quotes is not None else fetch_quotes(picks, week, when)
-    return best_rows(picks, anq, pa, q["pmq"], q["nv_idx"], q["nv_books"], when.strftime("%Y-%m-%dT%H:%M:%SZ"), q["pm_size"], q["ksq"])
+    return best_rows(picks, anq, pa, q["pmq"], q["nv_idx"], q["nv_books"], when.strftime("%Y-%m-%dT%H:%M:%SZ"), q["pm_size"], q["ksq"],
+                     px=latest_prophetx(when))
