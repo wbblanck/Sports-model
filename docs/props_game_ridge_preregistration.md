@@ -120,3 +120,27 @@ own pre-registration.
 ## Feasibility to report with the results
 Whether the market-hawk pipeline and its nflverse inputs (play-by-play EPA, injury reports) could be fetched and run
 here; the number of games without a forecast; wall time and memory.
+
+## Result of the exploration run (2026-12-04; `docs/props_game_ridge_explore.md`)
+Run once by `scripts/props_game_ridge_explore.py`, committed before it ran, with no change to any arm. Nothing is
+carried to a confirm run.
+- Validation 1 (ridge reproduction): exact, differences about 1e-15 in all six seasons, margin and total. Validation 2
+  (point in time): scrambling every score from week 10 of 2020 changed no forecast up to week 10 and all 122 later ones;
+  an injury row dated after a game's prediction time changed nothing, one dated before changed the forecast. Validations
+  3 and 4 are `tests/test_props_game_ridge.py`. Validation 5 (placebo): no Holm rejection in the improvement direction.
+- B-1.1 refit reproduced its recorded tune-season CRPS to 0.00% in all six markets. No scored row lacked a forecast.
+- B-G minus B-1.1: no market passes Holm; gains between -0.07% and +0.11% of B-1.1's CRPS, none near the 1% floor. The
+  smallest difference detectable at 80% power was 0.03% to 0.45% of B-1.1's CRPS by market, so a gain of 1% would have been
+  seen; the planning figures above were too pessimistic (the paired standard errors for two near-identical models are
+  much smaller than for ridge-vs-B-1.1).
+
+Implementation notes (nothing here changes a rule above):
+- Forecasts are matched to feature rows by nflverse `game_id`, with relocated franchises mapped to the current code
+  (OAK to LV); a first attempt matching raw team codes left 445 rows of the 2018-2019 Raiders without a forecast, fixed
+  before any scoring.
+- nflverse `games.csv` is a single file that contains later seasons. It was cut to seasons through 2023 by the season
+  column before anything else read it; no 2024+ row was inspected, and the 2025 holdout was never loaded.
+- The pre-registered placebo rule said "no Holm rejection"; it is read as no rejection in the improvement direction (a
+  worsening from noise columns is not a code bug). No placebo market rejected in either direction.
+- The feature table for 2010-2023 was built by `scripts/props_game_ridge_build_features.py` (the same pipeline as
+  `engine_feature_check.py`, whose 2024-2025 seasons and leakage scramble were not run here).
