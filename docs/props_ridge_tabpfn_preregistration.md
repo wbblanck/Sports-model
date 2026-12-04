@@ -157,3 +157,11 @@ the "confirm step" above; nothing in the arms, features, sample or statistic cha
   dropped from it. A later version of T is a new test and divides the level again.
 - **Known difference from Test S.** B-1.1's features for 2024-2025 are rebuilt from today's nflverse tables, which are revised
   daily, so B-1.1 may score slightly differently from its recorded Test S numbers. Both are shown.
+
+## Result of the confirm run (2026-12-04; `docs/props_tabpfn_confirm.md`)
+Run once at commit `e3ee41dc6a` with the frozen T-props-1 and no change to the pre-registered procedure. Engine B-1.1's
+re-forecast reproduced its recorded Test S CRPS in all four markets (so the rebuilt warehouse did not move it).
+- pass_att and rush_att **PASS** (beat the frozen baseline and B-1.1, Holm, level 0.05).
+- pass_yds and rush_yds **FAIL** the B-1.1 comparison: both beat the frozen baseline, but the difference from B-1.1 is
+  not distinguishable from 0 (pass_yds -0.323, interval -0.795 to +0.145; rush_yds -0.116, interval -0.253 to +0.019).
+- So the price test (docs/props_tabpfn_price_preregistration.md) covers pass_att and rush_att only. Nothing else was read.
