@@ -7,6 +7,11 @@ name: Outliers live
 # No push trigger: every poll spends PINN_API quota, so this never runs from a branch push.
 on:
   workflow_dispatch:
+    inputs:
+      polls:
+        description: "number of polls (15 minutes apart); 1 = a single poll, 22 = the full 5.5-hour loop"
+        required: true
+        default: "22"
 permissions:
   contents: write
 concurrency:
@@ -30,7 +35,8 @@ jobs:
         run: |
           git config user.name "nfl-betting-model"
           git config user.email "nfl-betting-model@users.noreply.github.com"
-          for n in $(seq 1 22); do
+          POLLS="${{ github.event.inputs.polls || '22' }}"
+          for n in $(seq 1 "$POLLS"); do
             git pull --rebase --quiet origin main || true
             python scripts/outliers_live.py run || echo "run failed (continuing)"
             python scripts/outliers_live.py grade || echo "grade failed (continuing)"
@@ -38,5 +44,5 @@ jobs:
             if git commit -q -m "outliers live: poll"; then
               for i in 1 2 3 4; do git pull --rebase --quiet origin main && git push -q origin HEAD:main && break; sleep $((2**i)); done
             fi
-            if [ "$n" -lt 22 ]; then sleep 900; fi
+            if [ "$n" -lt "$POLLS" ]; then sleep 900; fi
           done
