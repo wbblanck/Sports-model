@@ -1,0 +1,111 @@
+{
+ "commit": "0562248d68febaffc10b592365c619d68d63f8e7",
+ "forecast_rows": 83,
+ "frozen_record_matches": true,
+ "games": {
+  "2026_13_BUF_NE": {
+   "absent_listed": 87,
+   "injury_snapshot": "20261203T2300Z_w13.json.gz",
+   "kickoff_et": "2026-12-06 16:25",
+   "saved_utc": "2026-12-04T21:17:05+00:00"
+  },
+  "2026_13_CAR_MIN": {
+   "absent_listed": 87,
+   "injury_snapshot": "20261203T2300Z_w13.json.gz",
+   "kickoff_et": "2026-12-06 16:25",
+   "saved_utc": "2026-12-04T21:17:05+00:00"
+  },
+  "2026_13_CIN_CLE": {
+   "absent_listed": 87,
+   "injury_snapshot": "20261203T2300Z_w13.json.gz",
+   "kickoff_et": "2026-12-06 13:00",
+   "saved_utc": "2026-12-04T21:17:05+00:00"
+  },
+  "2026_13_DET_ATL": {
+   "absent_listed": 87,
+   "injury_snapshot": "20261203T2300Z_w13.json.gz",
+   "kickoff_et": "2026-12-06 13:00",
+   "saved_utc": "2026-12-04T21:17:05+00:00"
+  },
+  "2026_13_GB_NO": {
+   "absent_listed": 87,
+   "injury_snapshot": "20261203T2300Z_w13.json.gz",
+   "kickoff_et": "2026-12-06 13:00",
+   "saved_utc": "2026-12-04T21:17:05+00:00"
+  },
+  "2026_13_JAX_CHI": {
+   "absent_listed": 87,
+   "injury_snapshot": "20261203T2300Z_w13.json.gz",
+   "kickoff_et": "2026-12-06 13:00",
+   "saved_utc": "2026-12-04T21:17:05+00:00"
+  },
+  "2026_13_LAC_TB": {
+   "absent_listed": 87,
+   "injury_snapshot": "20261203T2300Z_w13.json.gz",
+   "kickoff_et": "2026-12-06 13:00",
+   "saved_utc": "2026-12-04T21:17:05+00:00"
+  },
+  "2026_13_MIA_DEN": {
+   "absent_listed": 87,
+   "injury_snapshot": "20261203T2300Z_w13.json.gz",
+   "kickoff_et": "2026-12-06 16:05",
+   "saved_utc": "2026-12-04T21:17:05+00:00"
+  },
+  "2026_13_PHI_ARI": {
+   "absent_listed": 87,
+   "injury_snapshot": "20261203T2300Z_w13.json.gz",
+   "kickoff_et": "2026-12-06 16:05",
+   "saved_utc": "2026-12-04T21:17:05+00:00"
+  },
+  "2026_13_SF_NYG": {
+   "absent_listed": 87,
+   "injury_snapshot": "20261203T2300Z_w13.json.gz",
+   "kickoff_et": "2026-12-06 13:00",
+   "saved_utc": "2026-12-04T21:17:05+00:00"
+  },
+  "2026_13_WAS_TEN": {
+   "absent_listed": 87,
+   "injury_snapshot": "20261203T2300Z_w13.json.gz",
+   "kickoff_et": "2026-12-06 13:00",
+   "saved_utc": "2026-12-04T21:17:05+00:00"
+  }
+ },
+ "games_without_snapshot": [
+  "2026_13_HOU_PIT",
+  "2026_13_DAL_SEA"
+ ],
+ "note": "each game is saved once, before its kickoff, and never rewritten; built only from nflverse rows before the target week, the projected active list and the latest injury snapshot before each kickoff",
+ "player_games": 388,
+ "run_utc": "2026-12-04T21:17:05+00:00",
+ "runs": [
+  {
+   "commit": "0562248d68febaffc10b592365c619d68d63f8e7",
+   "games_added": [
+    "2026_13_BUF_NE",
+    "2026_13_CAR_MIN",
+    "2026_13_CIN_CLE",
+    "2026_13_DET_ATL",
+    "2026_13_GB_NO",
+    "2026_13_JAX_CHI",
+    "2026_13_LAC_TB",
+    "2026_13_MIA_DEN",
+    "2026_13_PHI_ARI",
+    "2026_13_SF_NYG",
+    "2026_13_WAS_TEN"
+   ],
+   "inputs_sha256": {
+    "depth": "10e5f901d2a604d4423e1955dfd8077695a06569483345dd33c46089305fc025",
+    "pbp": "f9bf17f6fc439f9b39277ac7f1cc7ccc603035cff18b968902c4dd864d35d371",
+    "rosters": "4a82951dc07ef70de0ed2ca604ae8b70050e01c1135ec5ec346d0b3f72ab0ec4",
+    "sched": "88e4aefe757e7e3d018f64566c0a02b78a48dc5af2c5e72348783931c8d51bb0",
+    "snaps": "03d8477cfdbea4d6e17cb03fcf76a18984e2f1f39f2a4c0d62bd47cb66667590",
+    "stats": "78f00912f810fadf561ced9e07500cb278faa8b60d11c5c39d1a05450e4ffcda"
+   },
+   "saved_utc": "2026-12-04T21:17:05+00:00",
+   "target_rows_sha256": "dbba020dbc7ed0e5cf1a2aae88cfe8427c62a18f5fbeb07e325688abe0146c9b"
+  }
+ ],
+ "season": 2026,
+ "version": "T-props-1",
+ "week": 13
+}
