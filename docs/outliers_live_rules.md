@@ -15,6 +15,9 @@ NFL 2026, from the first run after this file is on `main` through week 18. Weeks
   for the props CLV job and the tracker's board call.
 - **Cadence**: a poll every 15 minutes while any NFL game kicks off within 3 hours. Otherwise hourly, 6 AM-2 AM ET.
   No polls outside those hours. Each poll also reads Novig, Kalshi and Polymarket US (keyless).
+  **Amendment 2026-12-04:** the workflow is manual and one-shot (one poll, one grading pass, one commit per dispatch; it
+  used to loop for 5.5 hours). The script still skips a poll that comes too soon, but polls now happen only when someone
+  dispatches the job, so sides that qualified and moved between dispatches are missed. What qualifies is unchanged.
 - **Books**: DraftKings and FanDuel from the newest ParlayAPI snapshot the S1 tracker already saved
   (`data/live/parlay/`). This job makes no ParlayAPI requests. A book price counts only if its snapshot is at most
   60 minutes older than the poll.

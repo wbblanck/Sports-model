@@ -1,28 +1,14 @@
-# On-time scheduled runs (cron-job.org)
+# Scheduler: retired (2026-12-04)
 
-GitHub starts `schedule:` runs late, and on busy days not at all. On Thursday 2026-11-19 it skipped both Novig
-recordings, two S1 runs and the wind run before the Thursday game. So one outside job starts everything on time:
+This page described an outside job (cron-job.org) that started `.github/workflows/scheduler.yml` every 5 minutes, and
+`scripts/scheduler.py`, which read each workflow's `schedule:` times. Both are gone: the workflow was deleted on
+2026-12-03, and the script and its test were removed with this change. Nothing in this repository runs by itself.
+Do not point cron-job.org or any other pinger at it, and do not add `schedule:` triggers or workflows that sleep or
+poll for hours: heavy Actions use is the suspected cause of the GitHub block on the old repository (BACKUP_README.md).
 
-- **cron-job.org** calls GitHub every 5 minutes to start `.github/workflows/scheduler.yml`.
-- **`scripts/scheduler.py`** reads every workflow's own `schedule:` times. It starts each workflow whose time came
-  due in the last 30 minutes and that has not run on main since that time. A workflow's times are still set only in
-  its own file. Dispatched runs get the inputs the scheduled run would have used (S1 and wind grade or run, Novig
-  `hours`).
-- GitHub's own schedules stay on as a backup. If GitHub fires late after the dispatcher has already started a run,
-  that run happens twice. Once the dispatcher has worked for a week, the `schedule:` blocks can be turned off.
-
-## Setup (Will, once)
-1. GitHub token: Settings > Developer settings > Fine-grained tokens > Generate. Repository access: only
-   `wbblanck/nfl-betting-model`. Permissions: Actions, read and write. Pick an expiry and note it, because the job
-   stops when the token expires.
-2. cron-job.org: create a cronjob.
-   - URL: `https://api.github.com/repos/wbblanck/nfl-betting-model/actions/workflows/scheduler.yml/dispatches`
-   - Schedule: every 5 minutes.
-   - Advanced: request method POST. Headers: `Authorization: Bearer <token>`,
-     `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28`, `Content-Type: application/json`.
-     Request body: `{"ref":"main"}`.
-   - Success is HTTP 204. Turn on failure notifications.
-3. If you made the Novig-only job from docs/engine/NOVIG_INTEGRATION.md, delete it. The dispatcher covers it, and
-   it skips a time that has already run anyway.
-
-To see what would start today: `python scripts/scheduler.py --day`.
+Live trackers now run only when someone dispatches them by hand, once per run:
+- `props-close.yml`: one close snapshot for games kicking off within the next hour (`scripts/props_close.py snapshot`).
+- `outliers-live.yml`: one poll and one grading pass (`scripts/outliers_live.py run`, then `grade`).
+Dispatch from the Actions tab, or `gh workflow run props-close.yml` / `gh workflow run outliers-live.yml`.
+Games with no snapshot or poll near their kickoff have no close or no record; the tracker shows that as missing and
+never fills it in later.
