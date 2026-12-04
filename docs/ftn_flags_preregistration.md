@@ -101,3 +101,14 @@ Reading: the CB tests can reliably detect only large effects (|c| of about 1.5, 
 so a small c moves projections too little to detect. T1 is better placed (IW varies more). DR power of 1.00 comes from DR's wide spread
 (receivers with few targets have noisy, clipped factors), so even c = 0.25 shifts projections noticeably; it says nothing about whether the real
 effect is that large. Optimistic as stated above (c known, 2022 history shallower than later). This changes no rule; every test still runs once.
+
+## Result (2026-12-04, confirm run once on 2024-2025)
+`python scripts/ftn_flags_eval.py` -> `data/backtests/ftn_flags.json`, `docs/ftn_flags_report.md`. Verdicts by the rules above:
+**T1 PASS, T2 FAIL, T3 FAIL, T4 FAIL.**
+- **T1 `pass_int` (IW):** fitted c = -0.25; MSE 0.7272 -> 0.7186, difference -0.0086 (95% interval -0.0142 to -0.0030), p = 0.003, Holm rejects. Both seasons improve (-0.0080, -0.0092).
+  **The sign is opposite to the idea:** a QB with a higher interception-worthy rate had *fewer* interceptions than projected (correlation of log IW with the training residual -0.102). The pass rule does not require the sign (it was descriptive), so this is a pass by the registered rules and a failure of the stated idea. The cause is not known.
+- **T2 `pass_cmp` (CB):** c = +0.25, difference +0.330 (worse; +0.083 to +0.590), p = 0.008. Holm "rejects" that the difference is zero, but in the wrong direction, so FAIL.
+- **T3 `rec`:** the training fit chose c = d = 0 (no adjustment), so FAIL by rule; confirm difference exactly 0.
+- **T4 `rec_yds`:** c = +0.25, d = 0; difference +0.220 (-1.229 to +1.460), p = 0.74, FAIL.
+Per the Use section, a pass only means the flag makes the projection more accurate; it is not a betting rule, and any betting use needs its own pre-registration on a season not yet seen.
+The confirm seasons are spent for this question.
