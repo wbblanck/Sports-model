@@ -5,8 +5,7 @@
   python scripts/agreement_live.py build --no-grade the same without nflverse (no results; CLV still computed)
 
 Nothing here fetches a price, a forecast or a Pinnacle quote and nothing runs by itself: it joins files the other trackers
-already committed. The ledger is derived, so rerunning it on the same files gives the same rows; it is sealed with the
-other records (scripts/seal_records.py) so a later rewrite is visible.
+already committed. The ledger is derived, so rerunning it on the same files gives the same rows; each build is committed.
 """
 from __future__ import annotations
 

@@ -22,8 +22,10 @@ a player model. Each contract-side gets a label from the sources that flagged it
 A label is the flags joined by `+` in the order M, A, B, T, O, for example `A`, `A+B`, `A+O`, `M+A+B+O`. The ledger
 (`data/live/agreement/ledger_2026.csv`) has one row per contract-side with each flag's own entry price, venue and time.
 It is **derived**: rebuilt by `python scripts/agreement_live.py build` from files the other trackers committed before
-kickoff, so rerunning it adds nothing new and cannot be tuned after a result. It is sealed with the other records
-(`scripts/seal_records.py`) so a later rewrite shows.
+kickoff, so rerunning it adds nothing new and cannot be tuned after a result. Each build is committed, so git history shows any
+change. It is not in the seal ledger: it is rebuilt from scratch, and an engine side can move from the pre-game view to the
+official fill, so its rows are not append-only. The records it reads are protected where they already are (the mix records are
+sealed by `scripts/seal_records.py`; engine fills have their own ledger).
 
 Conventions:
 - **Week** comes from the kickoff (US Eastern date, weeks run Tuesday to Monday, week 11 began Tue 2026-11-17), not from

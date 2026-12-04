@@ -9,6 +9,8 @@ poll for hours: heavy Actions use is the suspected cause of the GitHub block on 
 Live trackers now run only when someone dispatches them by hand, once per run:
 - `props-close.yml`: one close snapshot for games kicking off within the next hour (`scripts/props_close.py snapshot`).
 - `outliers-live.yml`: one poll and one grading pass (`scripts/outliers_live.py run`, then `grade`).
+- `agreement-live.yml`: rebuild and grade the agreement ledger from the records on main (`scripts/agreement_live.py build`). It fetches
+  nothing; start it after the two jobs above have run around a kickoff window.
 Dispatch from the Actions tab, or `gh workflow run props-close.yml` / `gh workflow run outliers-live.yml`.
 Games with no snapshot or poll near their kickoff have no close or no record; the tracker shows that as missing and
 never fills it in later.

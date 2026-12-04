@@ -1,0 +1,35 @@
+name: Agreement live
+# Agreement tracker (docs/agreement_rules.md; CLAUDE.md seventh exception). Record only, unvalidated.
+# Manual and one-shot: each dispatch rebuilds the ledger from the tracker records already on main, grades it from nflverse,
+# commits data/live/agreement and ends. It fetches no price, forecast or Pinnacle quote, needs no secret, and has no
+# schedule or push trigger (nothing in this repo runs by itself; no outside pinger may be pointed at it).
+# Start it after the Pinnacle close job and the outliers job around each kickoff window, and once more after a week's games
+# are in nflverse.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: agreement-live
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -e .
+      - name: Rebuild, grade and commit once
+        run: |
+          git config user.name "nfl-betting-model"
+          git config user.email "nfl-betting-model@users.noreply.github.com"
+          python scripts/agreement_live.py build
+          git add data/live/agreement
+          if git commit -q -m "agreement live: rebuild ledger"; then
+            for i in 1 2 3 4; do git pull --rebase --quiet origin main && git push -q origin HEAD:main && break; sleep $((2**i)); done
+          fi
