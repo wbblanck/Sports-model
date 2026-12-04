@@ -82,3 +82,22 @@ A pass only means FTN process flags make projections more accurate. Any betting 
 on a season not yet seen (the remaining 2026 weeks or 2027). "Nothing passes" is a valid result. In-season use would also depend on
 the FTN release landing before kickoff (it updates about every six hours; its release timestamp was 2026-12-02 01:00 EST on
 2026-12-04; not checked against kickoff times). This adds no pick list.
+
+## Addendum 1 (2026-12-04): power analysis on 2022 weeks 5+, before training or confirm data were read
+`python scripts/ftn_flags_eval.py --power` -> `data/backtests/ftn_flags_power.json`. The first attempt stopped at the pbp-FTN join
+(play id types differed: pbp float, FTN integer) before any flag value was used; fixed in the next commit, no rule changed.
+14 week clusters (2022 weeks 5-18), z = 2.498 (Holm first step 0.05 / 4, two-sided), scaled to 36 confirm weeks. Power by true c:
+
+| Test | Factor | Rows | sd of log factor | c = -1 | c = -0.5 | c = -0.25 | c = 0.25 | c = 0.5 | c = 1 |
+|---|---|---|---|---|---|---|---|---|---|
+| T1 `pass_int` | IW | 374 | 0.223 | 0.71 | 0.15 | 0.04 | 0.04 | 0.13 | 0.65 |
+| T2 `pass_cmp` | CB | 374 | 0.043 | 0.45 | 0.08 | 0.03 | 0.03 | 0.10 | 0.49 |
+| T3 `rec` | CB | 1,817 | 0.040 | 0.58 | 0.12 | 0.04 | 0.03 | 0.13 | 0.52 |
+| T3 `rec` | DR | 1,817 | 0.459 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| T4 `rec_yds` | CB | 1,810 | 0.041 | 0.47 | 0.08 | 0.03 | 0.03 | 0.09 | 0.44 |
+| T4 `rec_yds` | DR | 1,810 | 0.462 | 1.00 | 1.00 | 1.00 | 0.99 | 1.00 | 1.00 |
+
+Reading: the CB tests can reliably detect only large effects (|c| of about 1.5, power 0.73 to 0.92); CB barely varies between teams (sd of log 0.04),
+so a small c moves projections too little to detect. T1 is better placed (IW varies more). DR power of 1.00 comes from DR's wide spread
+(receivers with few targets have noisy, clipped factors), so even c = 0.25 shifts projections noticeably; it says nothing about whether the real
+effect is that large. Optimistic as stated above (c known, 2022 history shallower than later). This changes no rule; every test still runs once.
