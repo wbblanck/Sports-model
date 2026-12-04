@@ -27,9 +27,11 @@ FLAGS = {"iw": "is_interception_worthy", "cb": "is_catchable_ball", "dr": "is_dr
 def plays(ftn: pl.DataFrame, pbp: pl.DataFrame) -> pl.DataFrame:
     """One row per regular-season pass attempt with a FTN row: season, week, team, passer_id, receiver_id, complete
     (1.0 / 0.0), iw, cb, dr, cr (1.0 / 0.0). Plays without an FTN row (or with a null flag) are dropped."""
+    # pbp play_id is a float in the nflverse file, FTN's an integer: join on Int64
     p = pbp.filter(pl.col("season_type") == "REG", pl.col("pass") == 1, pl.col("pass_attempt") == 1,
-                   pl.col("qb_spike").fill_null(0) == 0, pl.col("qb_kneel").fill_null(0) == 0)
-    f = ftn.select(pl.col("nflverse_game_id").alias("game_id"), pl.col("nflverse_play_id").alias("play_id"),
+                   pl.col("qb_spike").fill_null(0) == 0, pl.col("qb_kneel").fill_null(0) == 0) \
+        .with_columns(pl.col("play_id").cast(pl.Int64))
+    f = ftn.select(pl.col("nflverse_game_id").alias("game_id"), pl.col("nflverse_play_id").cast(pl.Int64).alias("play_id"),
                    *[pl.col(c).cast(pl.Float64).alias(k) for k, c in FLAGS.items()])
     return (p.join(f, on=["game_id", "play_id"], how="inner")
             .filter(pl.col("iw").is_not_null() & pl.col("cb").is_not_null() & pl.col("dr").is_not_null()

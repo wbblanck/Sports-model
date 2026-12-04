@@ -63,13 +63,14 @@ def test_attach_missing_is_one():
 
 def _pbp_ftn():
     pbp = pl.DataFrame({
-        "game_id": ["g"] * 6, "play_id": [1, 2, 3, 4, 5, 6], "season": [2022] * 6, "week": [1] * 6,
+        "game_id": ["g"] * 6, "play_id": [1.0, 2.0, 3.0, 4.0, 5.0, 6.0],
+        "season": [2022] * 6, "week": [1] * 6,   # play_id is a float, as in the nflverse pbp file
         "season_type": ["REG", "REG", "REG", "REG", "POST", "REG"], "posteam": ["AAA"] * 6,
         "pass": [1, 1, 1, 1, 1, 0], "pass_attempt": [1, 1, 1, 1, 1, 0], "qb_spike": [0, 0, 1, 0, 0, 0],
         "qb_kneel": [0, 0, 0, 0, 0, 0], "passer_id": ["Q"] * 6, "receiver_id": ["R", "R", "R", None, "R", "R"],
         "complete_pass": [1, 0, 0, 0, 1, 0]})
     ftn = pl.DataFrame({
-        "nflverse_game_id": ["g"] * 5, "nflverse_play_id": [1, 2, 3, 4, 5],     # play 6 has no FTN row
+        "nflverse_game_id": ["g"] * 5, "nflverse_play_id": pl.Series([1, 2, 3, 4, 5], dtype=pl.Int32),     # play 6 has no FTN row
         "is_interception_worthy": [False, True, False, False, False], "is_catchable_ball": [True, False, True, True, True],
         "is_drop": [False, False, False, False, False], "is_created_reception": [True, False, False, False, False]})
     return pbp, ftn
