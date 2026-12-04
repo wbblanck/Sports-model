@@ -51,3 +51,15 @@ Grid ends and k = 0; hand case (outcomes exactly 5% below projection give k = -0
 ## Use
 A pass only says a level factor makes the projection more accurate on 2026. Any betting use needs its own pre-registration against prices; the prop engine is unaffected
 (engines never import research layers). "Nothing passes" is a valid result.
+
+## Addendum 1 (2026-12-04, after Will's approval): power analysis on 2018, before any 2026 or 2024-2025 outcome was read
+`python scripts/props_calibration_eval.py --power` -> `data/backtests/props_calibration_power.json`. 2018 weeks 5+, standard error scaled to 15 clusters, Holm first-step level 0.05 / 3.
+
+| Market | Rows (2018 wk 5+) | Power at k = -0.075 | -0.05 | -0.03 | -0.015 | +0.03 | Label |
+|---|---|---|---|---|---|---|---|
+| pass_yds | 329 | 0.50 | 0.26 | 0.10 | 0.03 | 0.10 | underpowered |
+| rush_yds | 531 | 0.21 | 0.11 | 0.05 | 0.02 | 0.05 | underpowered |
+| rec_yds | 1,201 | 0.47 | 0.22 | 0.11 | 0.03 | 0.09 | underpowered |
+
+Reading: with 15 week clusters and three markets, a level correction of 5% is unlikely to reach Holm significance even if it is real (power 0.11 to 0.26). All three markets are therefore
+labeled **underpowered before 2026 is read**, and a FAIL on any of them means "cannot tell", not "no bias". A PASS would be informative. The registered run stays as written; no rule was changed.
