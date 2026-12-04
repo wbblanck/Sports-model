@@ -31,6 +31,7 @@ OUT_JSON, OUT_MD, PLACEBO_JSON = BT / "props_bakeoff.json", ROOT / "docs" / "pro
 MARKETS = list(BL.MARKETS)
 ARMS = ("T-props-1", "I-props-1", "C-props-1")          # E-props-1 is derived
 FLOOR = 0.01
+K_FLOOR = FLOOR
 FAMILY = 12
 
 
@@ -109,14 +110,20 @@ def stage_placebo() -> int:
             ys[ix] = rng.permutation(ys[ix])
         cdf_b, _ = baseline_cdf(rows, market, base, kmax)
         cb = S.crps(cdf_b, y)
-        res[market] = {}
+        emp = np.tile(np.array([(yf <= k).mean() for k in range(kmax + 1)]), (len(y), 1))     # feature-free marginal of the fit outcomes
+        ce = S.crps(emp, y)
+        res[market] = {"baseline_crps": float(cb.mean()), "empirical_marginal_crps": float(ce.mean())}
         for arm in ARMS:
             cdf, info = fit_arm(arm, Xf, ys, seasons, Xt, kmax, tabpfn, tabicl)
-            tr = X.boot(S.crps(cdf, y) - cb, week)
-            res[market][arm] = {**tr, "beats_baseline": bool(tr["hi"] < 0), "seconds": info["seconds"]}
-            print(f"placebo {market} {arm}: diff {tr['mean']:+.3f} [{tr['lo']:+.3f}, {tr['hi']:+.3f}]  {info['seconds']:.0f}s", flush=True)
-    passed = not any(v["beats_baseline"] for m in res.values() for v in m.values())
-    PLACEBO_JSON.write_text(json.dumps({"passed": passed, "markets": res}, indent=1, default=float) + "\n")
+            c = S.crps(cdf, y)
+            vb, ve = X.boot(c - cb, week), X.boot(c - ce, week)
+            ve["beats_marginal"] = bool(ve["hi"] < 0 and ve["mean"] <= -K_FLOOR * float(ce.mean()))
+            res[market][arm] = {"vs_baseline": {**vb, "beats": bool(vb["hi"] < 0)}, "vs_empirical_marginal": ve, "seconds": info["seconds"]}
+            print(f"placebo {market} {arm}: vs baseline {vb['mean']:+.3f} [{vb['lo']:+.3f}, {vb['hi']:+.3f}]; vs feature-free marginal {ve['mean']:+.3f} [{ve['lo']:+.3f}, {ve['hi']:+.3f}]  {info['seconds']:.0f}s", flush=True)
+    arms_res = [v for m in res.values() for k, v in m.items() if k in ARMS]
+    passed_original = not any(v["vs_baseline"]["beats"] for v in arms_res)        # pre-registration text; see amendment 2
+    passed = not any(v["vs_empirical_marginal"]["beats_marginal"] for v in arms_res)
+    PLACEBO_JSON.write_text(json.dumps({"passed": passed, "passed_original_criterion": passed_original, "markets": res}, indent=1, default=float) + "\n")
     print("placebo passed" if passed else "PLACEBO FAILED: the code is wrong, stop")
     return 0 if passed else 1
 

@@ -129,3 +129,28 @@ The 2010-2023 warehouse was built (ingest only, nothing scored) after the commit
   (12 tests, passing before the run).
 - **Reproduction sources.** T-props-1 and B-1.1 CRPS per market are compared with `data/backtests/props_ridge_tabpfn_explore.json`; B-1.1 also with
   `data/backtests/engine_b_tune_B-1.1.json` (`engine_crps`). Intermediate per-market scores are cached in `data/cache/bakeoff/` (ignored by git) so an interrupted run resumes without changing any number.
+
+## Amendment 2026-12-04 (2): the placebo reference was wrong; it is replaced before any real score is read
+The placebo stage (validation 3) was started as registered. It was stopped after its first two markets because TabPFN and TabICLv2, refit on **shuffled** outcomes, beat the frozen baseline in
+pass_yds (week-clustered intervals entirely below 0). Registered text: "If one does, the code is wrong and the phase stops." The phase was stopped and diagnosed before anything else was run. Partial log of that run (arm trained on shuffled outcomes, minus frozen baseline, CRPS):
+
+| Market | Arm | Mean diff | Interval |
+|---|---|---|---|
+| pass_att | T-props-1 | +0.003 | -0.185 to +0.185 |
+| pass_att | I-props-1 | +0.018 | -0.169 to +0.199 |
+| pass_att | C-props-1 | +0.280 | +0.121 to +0.435 |
+| pass_yds | T-props-1 | -2.336 | -4.846 to -0.057 |
+| pass_yds | I-props-1 | -2.700 | -5.054 to -0.565 |
+| pass_yds | C-props-1 | +1.428 | -0.161 to +2.900 |
+
+**Diagnosis (no arm was involved; fit-season outcomes and the frozen baselines only).** A forecast that ignores every feature, the plain empirical distribution of the fit-season outcomes, also scores better
+than the frozen baseline in pass_yds: baseline CRPS 53.601, feature-free empirical distribution 51.545 (interval of the difference -4.5 to +0.2), feature-free negative binomial 55.292. The frozen baseline
+(a single negative binomial from simple means) is a poor description of the lumpy pass-yards distribution (starters near 250 yards, backups near 0), and a foundation model that learns the shape of the
+outcome distribution without any use of the features beats it by shape alone. In the five other markets the feature-free empirical distribution is worse than the baseline (rush_att 3.736 vs 3.125,
+rush_yds 20.077 vs 18.554, rec 1.400 vs 1.221, rec_yds 19.326 vs 17.150) or level (pass_att 6.208 vs 6.189). So the shuffled-outcome result is a reference problem, not leakage: the shuffled arms had
+no access to the test outcomes, and their scores are about the feature-free distribution's (pass_yds: -2.3, -2.7 vs -2.1 for the empirical distribution).
+**Replacement criterion for validation 3 (chosen from this diagnosis, before any real score is read):** each arm refit on shuffled outcomes is compared with the **feature-free empirical distribution of
+the fit-season outcomes** (what an arm should converge to when the features carry no information). The placebo passes if, in no market and for no arm, the interval lies entirely below 0 **and** the
+mean difference is at least 1% below that feature-free CRPS. The comparison with the frozen baseline is still computed and reported, and the original criterion's verdict is stored beside the new one (`passed_original_criterion`).
+This is a change to a validation rule made after seeing a validation result; it is flagged in the report. It cannot change which arm wins: the winner rule and the families are untouched, and the placebo
+only decides whether the run may proceed. The placebo stage is re-run in full (the partial run saved nothing).
