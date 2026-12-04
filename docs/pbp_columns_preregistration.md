@@ -70,3 +70,23 @@ underpowered is likely and is not a reason to drop it.
 A pass only means the column makes that projection more accurate. Any betting use needs its own pre-registration on an unseen season (remaining 2026
 weeks or 2027), against prices. "Nothing passes" is a valid result. In-season use also needs the columns to arrive before kickoff (2026 schedule
 roof/surface fields were not checked; wind, temperature and referee are null from week 5 per the package audit).
+
+## Addendum 1 (2026-12-04): power analysis on 2018, before training or confirm data were read
+`python scripts/pbp_columns_eval.py --power` -> `data/backtests/pbp_columns_power.json`. 2018 weeks 5+; power at the Holm first-step level (0.05 / 12, two-sided), scaled to the 36 confirm weeks. Sanity: 32 teams in the play-by-play, no null surface in 2018, turf share of team-games 41%. Power at |c| = 0.5 (rate factors) and |e| = 0.1 (indicators):
+
+| Test | Rows | SD of factor (log D or X) | Power at -/+ effect | Label |
+|---|---|---|---|---|
+| T:pass_yds | 329 | 0.370 | {'-0.5': 1.0, '0.5': 1.0} | adequate |
+| T:rush_yds | 531 | 0.369 | {'-0.5': 0.97, '0.5': 0.99} | adequate |
+| T:rec_yds | 1201 | 0.372 | {'-0.5': 1.0, '0.5': 1.0} | adequate |
+| P:pass_yds | 329 | 0.103 | {'-0.5': 0.51, '0.5': 0.46} | adequate |
+| P:rec_yds | 1201 | 0.101 | {'-0.5': 0.41, '0.5': 0.36} | underpowered |
+| P:rush_yds | 531 | 0.099 | {'-0.5': 0.17, '0.5': 0.12} | underpowered |
+| E:pass_yds | 329 | 0.497 | {'-0.1': 0.54, '0.1': 0.81} | adequate |
+| E:rush_yds | 531 | 0.497 | {'-0.1': 0.2, '0.1': 0.42} | underpowered |
+| E:rec_yds | 1201 | 0.493 | {'-0.1': 0.6, '0.1': 0.69} | adequate |
+| C:pass_yds | 329 | 0.304 | {'-0.1': 0.12, '0.1': 0.24} | underpowered |
+| C:rush_yds | 531 | 0.279 | {'-0.1': 0.03, '0.1': 0.05} | underpowered |
+| C:rec_yds | 1201 | 0.297 | {'-0.1': 0.09, '0.1': 0.12} | underpowered |
+
+Reading: tempo and the turf indicator on passing and receiving yards can detect small effects; the deep-pass share on receiving yards, the outside-run share on rushing yards, turf on rushing yards and all three coach tests are labeled underpowered, so a FAIL there means "cannot tell". Coach changes flag about 8-10% of 2018 rows. Two mechanical fixes were made while running this step, neither changing a rule: the neutral-snap filter on `down` failed on the float column (polars `is_in` trap) and was rewritten as a range; the toy test now uses a float `down`.
