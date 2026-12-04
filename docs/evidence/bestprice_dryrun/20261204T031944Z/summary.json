@@ -1,0 +1,23 @@
+{
+ "run_utc": "2026-12-04T03:19:44Z",
+ "week": 13,
+ "source": "ParlayAPI DraftKings (Action Network has no props posted yet)",
+ "stand_in_picks": 1032,
+ "priced_by_venue": {
+  "DraftKings (ParlayAPI)": 1032,
+  "Novig": 940,
+  "FanDuel (ParlayAPI)": 420,
+  "Kalshi": 378,
+  "Polymarket US": 308
+ },
+ "cheapest_by_venue": {
+  "DraftKings (ParlayAPI)": 670,
+  "Novig": 171,
+  "Kalshi": 114,
+  "FanDuel (ParlayAPI)": 66,
+  "Polymarket US": 11
+ },
+ "beat_dk": 362,
+ "edge_cents_median_when_beat": 1.7650000000000001,
+ "edge_cents_mean_all": 0.8846317829457364
+}
