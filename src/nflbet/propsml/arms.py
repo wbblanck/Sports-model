@@ -100,3 +100,20 @@ class TabPFNDist:
             out = self.model.predict(X[i:i + chunk], output_type="full")
             parts.append(grid_cdf(out["criterion"], out["logits"], kmax))
         return np.vstack(parts)
+
+
+class FrozenT:
+    """T-props-1 as frozen: per market, the fixed context rows (features and outcomes) saved in an .npz. A forecast
+    refits TabPFN's in-context state on those rows only; nothing else is learned, so the context is the whole model."""
+
+    def __init__(self, path, device: str = "cpu"):
+        self.z = np.load(path, allow_pickle=False)
+        self.t = TabPFNDist(device)
+        self.t.ctx = None
+
+    def markets(self) -> list[str]:
+        return sorted({k.split("|")[0] for k in self.z.files if k.endswith("|X")})
+
+    def cdf(self, market: str, X: np.ndarray, kmax: int) -> np.ndarray:
+        self.t.model.fit(self.z[f"{market}|X"], self.z[f"{market}|y"])
+        return self.t.cdf(X, kmax)

@@ -87,3 +87,17 @@ def test_tabpfn_planted_signal_found_noise_not(signal):
         assert hi < 0
     else:
         assert hi > 0 or lo < 0 < hi or d > -0.01
+
+
+@pytest.mark.skipif(__import__("importlib").util.find_spec("tabpfn") is None, reason="tabpfn not installed")
+def test_frozen_context_roundtrip(tmp_path):
+    rng = np.random.default_rng(3)
+    X, y = synth(300, True, rng)
+    np.savez_compressed(tmp_path / "ctx.npz", **{"m|X": X, "m|y": y})
+    try:
+        f = A.FrozenT(tmp_path / "ctx.npz")
+    except Exception as e:
+        pytest.skip(f"weights unavailable: {e}")
+    assert f.markets() == ["m"]
+    F = f.cdf("m", synth(50, True, rng)[0], 20)
+    assert F.shape == (50, 21) and (np.diff(F, axis=1) >= -1e-12).all()

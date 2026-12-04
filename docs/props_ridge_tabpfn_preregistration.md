@@ -136,3 +136,24 @@ The run was made once, by the script committed before it ran, with no change to 
   rush_att, rush_yds), is level on rec_yds and worse on rec.
 - Carried to a confirm run, if Will approves one: T-props-1 in pass_att, pass_yds, rush_att, rush_yds. Nothing has been
   run on 2024-2025.
+
+## Amendment 2026-12-04 (2): confirm run procedure for T-props-1 (Will: "Run it", before any 2024-2025 data is fetched)
+Written and committed before the freeze, before 2024-2025 is fetched and before anything is scored on it. It makes concrete
+the "confirm step" above; nothing in the arms, features, sample or statistic changes.
+- **Version and freeze.** T-props-1 is its context: for each carried market (pass_att, pass_yds, rush_att, rush_yds), the
+  fixed random subsample (seed 1, at most 4,000 rows) of the 2018-2021 eligible rows, saved with their features and
+  outcomes in `data/backtests/props_tabpfn_T-props-1_context.npz`. `scripts/props_ml_freeze.py` writes it and
+  `..._frozen.json`, which records the context hashes, the TabPFN package version and the SHA-256 of the v2 weights file,
+  and the hashes of the baselines file and B-1.1's saved parameters. rec and rec_yds are not carried (rec: worse than the
+  baseline; rec_yds: level with B-1.1). The freeze reads fit seasons only.
+- **Run.** `scripts/props_ml_confirm.py --run-once`, committed before it is run, on 2024-2025 regular-season weeks 1-18
+  in the same sample as Test S. Per market the paired CRPS difference of T-props-1 against (G1) the frozen baseline and
+  (G2) Engine B-1.1 re-forecast from its saved parameters by the Test S procedure (4,000 joint runs, seed 7); week-
+  clustered bootstrap, 10,000 resamples, seed 0, two-sided p; Holm over the four markets within each comparison at level
+  0.05 divided by the number of versions of T tested (this is the first, so 0.05). A market passes when it rejects in
+  both comparisons with a negative difference. Reported: coverage, pinball loss, rows and weeks.
+- **Refusals.** The script refuses a second run, uncommitted changes, or a frozen record that no longer matches.
+- **After it.** Passing markets go to the price test (docs/props_tabpfn_price_preregistration.md); a market that fails is
+  dropped from it. A later version of T is a new test and divides the level again.
+- **Known difference from Test S.** B-1.1's features for 2024-2025 are rebuilt from today's nflverse tables, which are revised
+  daily, so B-1.1 may score slightly differently from its recorded Test S numbers. Both are shown.
