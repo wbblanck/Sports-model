@@ -114,3 +114,19 @@ class TabICLDist:
 def pool(cdfs: list[np.ndarray]) -> np.ndarray:
     """E-props-1: equal-weight average of CDFs (a linear pool). No fitted weights."""
     return np.mean(cdfs, axis=0)
+
+
+class FrozenI:
+    """I-props-1 as frozen (docs/props_tracking_rules.md): per market, the fixed context rows saved in an .npz; a forecast fits
+    TabICLv2's in-context state on those rows only (`random_state` 42, library defaults)."""
+
+    def __init__(self, path, device: str = "cpu"):
+        self.z = np.load(path, allow_pickle=False)
+        self.t = TabICLDist(device)
+
+    def markets(self) -> list[str]:
+        return sorted({k.split("|")[0] for k in self.z.files if k.endswith("|X")})
+
+    def cdf(self, market: str, X: np.ndarray, kmax: int) -> np.ndarray:
+        self.t.fit(self.z[f"{market}|X"], self.z[f"{market}|y"])
+        return self.t.cdf(X, kmax)

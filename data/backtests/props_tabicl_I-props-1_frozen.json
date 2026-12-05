@@ -1,0 +1,28 @@
+{
+ "version": "I-props-1",
+ "markets": [
+  "rec_yds"
+ ],
+ "fit_seasons": [
+  2018,
+  2019,
+  2020,
+  2021
+ ],
+ "random_state": 42,
+ "checkpoint": "tabicl-regressor-v2-20260212.ckpt",
+ "context_sha256": {
+  "rec_yds|X": "e895c451a186beedc96cb139d081add489d0a133e304562a38a87bc267b5bea9",
+  "rec_yds|y": "0a0ee87950a54c7270fb66da1e5650c5bb0cb38056500b1058669843063fa795"
+ },
+ "context_rows": {
+  "rec_yds": 9598
+ },
+ "npz_sha256": "5c11b70f97c996987f355f9d6f373f9471300da8a23f8aa41864127dfe9ce89c",
+ "checkpoint_sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+ "tabicl_version": "2.2.1",
+ "torch_version": "2.15.0",
+ "baselines_sha256": "8aad13ce106cb79b03296b89b82a99c7aec5eefe9504144d6ad5756b15f521ca",
+ "b11_params_sha256": "ff31851652f4ba634810f670bc4cb626c5ab5fa5cfa06dc1f78fe6710aba1ba9",
+ "features_sha256_fit": "bfe49d0f332c574d15e82586b4461dc76086ae385db32198f1c2ba678c04b918"
+}
