@@ -77,6 +77,7 @@ def load(live: Path | None = None) -> dict:
             "engine_fills": engine_fills(live / "engine_paper"),
             "engine_preview": engine_preview(live / "engine_paper"),
             "tabpfn": tabpfn_forecasts(live / "tabpfn_forecasts"),
+            "track": tabpfn_forecasts(live / "props_track_forecasts"),
             "out_cur": _read(live / "outliers" / "current.csv"), "out_rec": _read(live / "outliers" / f"records_{SEASON}.csv"),
             "out_sum": _json(live / "outliers" / "summary.json"),
             "agree_sum": _json(live / "agreement" / "summary.json"), "agree_cur": _read(live / "agreement" / "current.csv")}
@@ -1930,24 +1931,13 @@ def tabpfn_forecasts(folder: Path) -> tuple[pl.DataFrame, dict | None]:
     return pl.read_parquet(dirs[-1] / "forecasts.parquet").drop("cdf"), _json(dirs[-1] / "manifest.json")
 
 
-TABPFN_MARKETS = (("pass_att", "Pass attempts"), ("rush_att", "Rush attempts"))
+TABPFN_MARKETS = (("pass_att", "Pass attempts", "TabPFN"), ("rush_att", "Rush attempts", "TabPFN"))
+TRACK_MARKETS = (("pass_yds", "Passing yards", "TabPFN"), ("rush_yds", "Rushing yards", "TabPFN"), ("rec_yds", "Receiving yards", "TabICLv2"))
 
 
-def tabpfn_section(data: dict) -> str:
-    """TabPFN tab: forecasts only. No line, price, side, edge or pick appears here (Will, 2026-12-04: 'Forecasts only, no picks')."""
-    fc, man = data.get("tabpfn") or (pl.DataFrame(), None)
-    head = ('<section class="block"><div class="sechead"><div><p class="eyebrow">TabPFN (T-props-1) · forecasts only · unvalidated</p>'
-            '<h2>Pass and rush attempts</h2></div></div>'
-            '<p class="lede">A tabular model that learned from 2022-2023 and was tested once on 2024-2025, where it beat the frozen '
-            'baseline on pass and rush attempts. Each row is a range, not a bet: the middle half of outcomes sits between the 25% and '
-            '75% marks. Nothing on this tab is a bet. Whether the model is more accurate than the sportsbooks\' own numbers is '
-            'judged on weeks 13-18 and later, in docs/props_tabpfn_price_preregistration.md. There is no schedule: each run is started by hand, and a game is dropped, not back-filled, if it kicks off before its forecast is saved. Backups appear with small expected '
-            'numbers because they may be asked to play; a game is listed once and its forecast is never rewritten.</p>')
-    if not man or not fc.height:
-        return head + '<p class="waiting">No forecasts saved yet. The first sample week is week 13 (games that have not kicked off when their forecast is committed).</p></section>'
-    wk = f'{man["season"]} week {man["week"]}'
-    out = head + f'<p class="note">{esc(wk)} · built from information known before each kickoff · forecast run {esc(man["run_utc"][:16].replace("T", " "))} UTC.</p>'
-    for key, label in TABPFN_MARKETS:
+def _forecast_cards(fc: pl.DataFrame, markets) -> str:
+    out = ""
+    for key, label, model in markets:
         d = fc.filter(pl.col("market") == key).sort("game_id", "team", "mean", descending=[False, False, True])
         rows = []
         for r in d.iter_rows(named=True):
@@ -1955,8 +1945,37 @@ def tabpfn_section(data: dict) -> str:
             game = f'{parts[2]} @ {parts[3]}' if len(parts) >= 4 else r["game_id"]
             rows.append([esc(r["player_name"] or r["player_id"]), esc(r["team"]), esc(game), f'{r["mean"]:.1f}',
                          f'{r["q25"]}-{r["q75"]}', f'{r["q10"]}-{r["q90"]}'])
-        out += (f'<div class="card"><h3>{esc(label)}</h3>'
-                + table(["Player", "Team", "Game", "Expected", "Middle half", "Middle 80%"], rows, "num") + '</div>')
+        out += (f'<div class="card"><h3>{esc(label)} <span class="note">· {esc(model)}</span></h3>'
+                + (table(["Player", "Team", "Game", "Expected", "Middle half", "Middle 80%"], rows, "num") if rows else '<p class="waiting">No forecast saved yet for this market.</p>')
+                + '</div>')
+    return out
+
+
+def tabpfn_section(data: dict) -> str:
+    """Forecast tab: forecasts only. No line, price, side, edge or pick appears here (Will, 2026-12-04: 'Forecasts only, no picks').
+    Pass and rush attempts are the TabPFN price-test markets; the other markets are the tracked best model per market
+    (docs/props_tracking_rules.md, Will 2026-12-05)."""
+    fc, man = data.get("tabpfn") or (pl.DataFrame(), None)
+    tfc, tman = data.get("track") or (pl.DataFrame(), None)
+    head = ('<section class="block"><div class="sechead"><div><p class="eyebrow">Best model per market · forecasts only · unvalidated</p>'
+            '<h2>Pass, rush and receiving forecasts</h2></div></div>'
+            '<p class="lede">Each market shows the model that scored best on 2022-2023 (docs/props_bakeoff.md). Pass and rush attempts: TabPFN, which '
+            'also beat the frozen baseline on 2024-2025. Passing and rushing yards: TabPFN, but its 2024-2025 check could not separate it from the '
+            'current engine there. Receiving yards: TabICLv2, a three-way tie with TabPFN and Engine B-1.1, never tested on 2024-2025. '
+            'Receptions: Engine B-1.1, forecast every week on the Engine tab. Each row is a range, not a bet: the middle half of outcomes sits '
+            'between the 25% and 75% marks. Nothing on this tab is a bet. Accuracy is graded once, after week 18, in docs/props_tracking_rules.md; '
+            'TabPFN\'s price test on pass and rush attempts is separate (docs/props_tabpfn_price_preregistration.md). There is no schedule: each run is started by hand, and a game is dropped, '
+            'not back-filled, if it kicks off before its forecast is saved. Backups appear with small expected numbers because they may be '
+            'asked to play; a game is listed once and its forecast is never rewritten.</p>')
+    if (not man or not fc.height) and (not tman or not tfc.height):
+        return head + '<p class="waiting">No forecasts saved yet. The first sample week is week 13 for attempts and week 14 for the tracked markets (games that have not kicked off when their forecast is committed).</p></section>'
+    out = head
+    if man and fc.height:
+        out += f'<p class="note">Attempts: {esc(str(man["season"]) + " week " + str(man["week"]))} · forecast run {esc(man["run_utc"][:16].replace("T", " "))} UTC.</p>'
+        out += _forecast_cards(fc, TABPFN_MARKETS)
+    if tman and tfc.height:
+        out += f'<p class="note">Tracked markets: {esc(str(tman["season"]) + " week " + str(tman["week"]))} · forecast run {esc(tman["run_utc"][:16].replace("T", " "))} UTC.</p>'
+        out += _forecast_cards(tfc, TRACK_MARKETS)
     return out + '</section>'
 
 
