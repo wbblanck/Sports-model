@@ -131,3 +131,40 @@ by snap yard line, per game, gap = real 2025 minus simulated: yards 1-3 0.12, 4-
 from 51-99 yards out (65.3 vs 62.8) and fewer from 11-50 (47.5 vs 48.9). Roughly half the gap is thus inside the 10 (fewer snaps, wrong run/pass
 mix) and half is long plays. Both are untested as causes of each other; each would need its own pre-registered check before any fix. 2025 and
 2026 differ in real punts (7.11 vs 7.64 per game), so single-sample gaps in punts and possessions should not be read as errors.
+
+## Touchdown-gap localization (docs/gamesim_td_localize_preregistration.md, step A of docs/gamesim_plan.md; `scripts/gamesim_td_localize.py`, `data/backtests/gamesim_td_localize.json`, run 2026-12-05)
+Full-refit engine, league-average teams, 100,000 games, against real regular-season 2025 (272 games) and 2026 weeks 1-12 (179 games). Real standard errors are game-level.
+Descriptive, in-sample. Real scrimmage touchdowns match `gamesim_td_diag.json` (4.864 / 4.933 per game). Three amendments were written before any verdict (counter cap, a bin with
+no real touchdown, flag accounting read two ways); the first run also crashed on that zero before finishing.
+
+Scrimmage touchdown gap by distance from the goal (real minus engine, per game; exact split into a snap-count part and a rate part):
+
+| Yards from goal | Snaps real / engine (2025) | TD gap 2025 (snaps / rate) | Snaps real / engine (2026) | TD gap 2026 (snaps / rate) |
+|---|---|---|---|---|
+| 1-10 | 9.03 / 8.51 | +0.257 (+0.183 / +0.074) | 9.03 / 8.51 | +0.340 (+0.267 / +0.073) |
+| 11-40 | 33.87 / 32.38 | +0.112 (+0.075 / +0.037) | 33.57 / 32.38 | +0.083 (+0.066 / +0.017) |
+| 41-60 | 32.32 / 32.79 | +0.034 (-0.004 / +0.038) | 32.97 / 32.79 | +0.042 (+0.003 / +0.039) |
+| 61-99 | 45.42 / 47.68 | +0.075 (-0.006 / +0.081) | 46.78 / 47.68 | +0.082 (-0.003 / +0.085) |
+| Total | | +0.459 (+0.249 / +0.229) | | +0.528 (+0.333 / +0.214) |
+
+- **L1 inside the 10.** The engine runs far too often there: run share at yards 1, 2, 3, 4-5 is 88 / 76 / 77 / 66% against 75 / 55 / 57 / 48% real in 2025 (z 5.3, 5.6, 5.7, 8.0) and
+  against 74 / 58 / 59 / 58% in 2026 (z 5.1, 4.8, 4.0, 2.8); at yards 6-10 the shares match (48% vs 48% / 46%). By down the engine runs 81-90% on first and second down at yards 1-3
+  where real runs 55-78%. But touchdowns per snap are within 1-8% of real in every inside-10 bin (no bin flagged), so the run share is not what costs touchdowns directly. What costs them is
+  **snaps**: the engine has 6% fewer snaps inside the 10 (8.51 vs 9.03 per game; z -3.1 at the 4-5 bin in 2025 and at the 1-yard bin in 2026, not flagged in both). The 5-yard bucket structure
+  fits the run-share pattern (yards 1-3 and 4-5 cannot differ in the engine's field-position term except through yards to go) but why snaps are short there is not found.
+- **L2 long-play hazard: prediction consistent.** Engine / real touchdowns per snap by 10-yard bin: 51-60 0.98 (2025) and 0.82 (2026); 61-70 0.62 / 0.50; 71-80 0.29 / 0.32; 81-90 0.05 / 0.06; 91-99 0.01 /
+  undefined (no real touchdown). The ratio collapses beyond the 60, as the pooled-censoring lead predicts: a deep-pool gain of g yards can only come from a snap at least g yards out,
+  so the pooled share of gains reaching the goal is too small for far spots. Real touchdowns from 61+ yards out are 0.132 / 0.140 per game against 0.058 in the engine, worth **0.08 (2025) and 0.085
+  (2026) per game**, about 17% / 16% of the gap. Individually the bins are 1.6-2.2 z and not flagged in both samples. 40+ yard gains: real 1.125 / 1.307 per game, engine 1.195 (after the counter fix).
+- **L3 fumble cancellation:** 0.026 touchdowns per game are drawn and then cancelled by the independent fumble draw (real offensive touchdowns with a lost fumble: 0.004 / 0.000). About 5% of the gap.
+- **L4 snaps by field position:** the engine has fewer snaps from 11-40 yards out (32.4 vs 33.9 / 33.6) and more from 61-99 (47.7 vs 45.4 / 46.8): drives spend more time deep in their own half and less in
+  scoring territory. Individual bins are z -2.2 to +3.5 in 2025 and weaker in 2026.
+- **Side observation:** the engine's half-the-distance penalty can leave the ball at distance 0, which scores on the next snap: 0.033 snaps and 0.018 touchdowns per game come from a yard line
+  outside 1-99. That inflates the engine's touchdowns slightly, so the real gap is 0.018 per game larger than shown.
+
+**Pre-registered verdict.** Flagged in both samples (|z| >= 2, same sign): run share at yards 1, 2, 3, 4-5, 21-30, 81-90, 91-99 and 20+ yard gains at 91-99; **no bin is flagged on snaps or touchdowns per snap**.
+Literal reading (a bin flagged on any measure contributes both parts of its touchdown gap): 0.315 of 0.459 (69%) in 2025 and 0.388 of 0.528 (73%) in 2026; adding the fumble counter, 74% and 78%, which
+meets the 70% rule in both samples. **Part-specific reading: 0.000 in both samples.** The literal result is carried by bins picked out by the run-share flag, whose own touchdown rates match, so I do not call
+the gap explained. What the table supports: (1) the touchdown shortfall is real in every distance band and largest inside the 10 (0.26 / 0.34 per game), mostly in the number of snaps there, not in the conversion rate;
+(2) the long-play hazard from far out is clearly too low and the mechanism fits (0.08 per game); (3) the fumble draw costs 0.03; (4) the rest (about 0.35 per game) is spread over snap counts in the first 40
+yards and is not localized. No cause is proven. Nothing was changed; step B (a fix pre-registration) has two candidate targets with evidence: the far-out gain hazard and the inside-the-10 snap count.
