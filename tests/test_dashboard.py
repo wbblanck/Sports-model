@@ -352,9 +352,11 @@ def test_agreement_tab(tmp_path):
             "one_look": {"comparisons": {"A:O": {"ref": "A", "kind": "O", "agree_n": 3, "alone_n": 5, "agree_weeks": 1, "agree_clv": 0.02,
                                                  "alone_clv": 0.0, "eligible": False}}, "family": [], "any_pass": False}}
     html = D.agreement_section({"agree_sum": summ, "agree_cur": cur})
-    assert "A+O" in html and "Caleb Williams" in html and "also outliers" in html and "too few rows so far" in html
+    assert "Caleb Williams" in html and "Also outliers" in html and "too few rows" in html
     assert html.index("Caleb Williams") < html.index("Khalil Shakir")                 # outliers first
-    assert "A +2.0% (n=3); O +2.0% (n=3)" in html
+    assert 'class="fl fl-A bare"' in html and 'class="fl fl-O bare"' in html          # flag letters on the board rows
+    assert "+2.0%" in html and "n=3" in html                                          # per-flag CLV bar with its count
+    assert 'data-ag="o"' in html and 'id="agrid"' in html                             # filter chips and the card grid
     for stale in ("every 15 minutes", "every 5 minutes", "hourly", "on a timer,"):
         assert stale not in html
 
