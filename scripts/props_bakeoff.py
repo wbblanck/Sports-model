@@ -246,7 +246,7 @@ def stage_real() -> int:
     rec = json.loads((BT / "props_ridge_tabpfn_explore.json").read_text())["markets"]
     tune_rec = json.loads((BT / "engine_b_tune_B-1.1.json").read_text())
     repro = {m: {"T_now": mean(m, "T-props-1"), "T_recorded": rec[m]["crps"]["T-props-1"], "B_now": mean(m, "B-1.1"), "B_recorded": rec[m]["crps"]["B-1.1"],
-                 "B_tune_recorded": tune_rec[m]["engine_crps"], "baseline_now": mean(m, "baseline"), "baseline_recorded": rec[m]["crps"]["baseline"]} for m in MARKETS}
+                 "B_tune_recorded": tune_rec["markets"][m]["engine_crps"], "baseline_now": mean(m, "baseline"), "baseline_recorded": rec[m]["crps"]["baseline"]} for m in MARKETS}
     import glob
     from importlib.metadata import version
     ck = glob.glob(str(Path.home() / ".cache/huggingface/hub/models--jingang--TabICL/snapshots/*/" + K.TabICLDist.CKPT))
