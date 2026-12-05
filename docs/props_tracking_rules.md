@@ -1,0 +1,27 @@
+# Tracking the best model per market: forecasts only (rules, 2026-12-05)
+
+Will (2026-12-05), after seeing which model scored best in each market in the bake-off: "these should be tracked." This file is committed before any tracking code is written or any forecast is saved. It is **forecasts only**: no line, price, edge, side or pick appears anywhere, consistent with Will's 2026-12-04 choice for the TabPFN tab ("Forecasts only, no picks"). A picks list would need its own CLAUDE.md exception. TabPFN's price test (docs/props_tabpfn_price_preregistration.md) is untouched and still covers pass_att and rush_att only.
+
+## What is tracked
+| Market | Model tracked | Why (2022-23 CRPS, docs/props_bakeoff.md and docs/props_followup.md) | How strong the case is |
+|---|---|---|---|
+| pass_att | TabPFN, T-props-1 (frozen) | best of five (4.86 vs B-1.1 5.21) | passed its held-out 2024-25 check |
+| rush_att | TabPFN, T-props-1 | best (2.74 vs 2.84) | passed its held-out 2024-25 check |
+| pass_yds | TabPFN, T-props-1 | best (40.91 vs 42.04) | **failed** its 2024-25 check against B-1.1 (not distinguishable); the lead rests on 2022-23 |
+| rush_yds | TabPFN, T-props-1 | best (16.75 vs 17.01) | **failed** its 2024-25 check against B-1.1 (not distinguishable) |
+| rec | Engine B-1.1 (frozen) | best (1.194; TabICLv2 level at 1.196, TabPFN worst at 1.233) | already forecast every week for Test M |
+| rec_yds | TabICLv2, **I-props-1 (new, frozen here)** | nominal best (16.19) of three level models: TabPFN 16.22, B-1.1 16.22 | **a tie**, not a win; never tested on 2024-25 |
+"Best" means lowest error on seasons already used for exploration. For rec_yds it is a tie, tracked because Will asked for the best of each market, and a tie is the weakest of the six cases. Nothing here validates a model; it records what each would have said, forward, before kickoff.
+
+## Sample, saving and grading
+- **Sample:** regular-season games kicking off in weeks **14-18 of 2026**. Week 13 (already saved, pass_att and rush_att only) is shown as descriptive and is not in the graded sample. Only five weeks are left, so this is a first forward record, not a verdict.
+- **Saving:** same rule as the TabPFN forecasts. Each game is saved once, before kickoff, from information known then (ESPN injury snapshot at most 72 hours old, projected active list), and never rewritten; a game that kicks off before it is saved is dropped, not back-filled. Runs are started by hand (no schedules, no cron).
+- **Outputs:** for each player-game and market, the predictive distribution (CDF on the integer grid), its mean and quantiles, and the model name. Saved in `data/live/tabpfn_forecasts/` (TabPFN markets and rec_yds, with a `model` column) and `data/live/engine_forecasts/` (B-1.1, already produced by `scripts/engine_forecast.py`).
+- **Grading, once, after week 18** (`scripts/props_track_grade.py`, written and committed before it is used; refuses earlier except `--interim`, which is descriptive): per market, CRPS of the tracked model, of Engine B-1.1 and of the frozen baseline on the same player-games, with outcomes from nflverse (a player on the active list who has no stat row and no snaps is void, as the books do). Paired differences of the tracked model minus B-1.1 and minus the baseline, week-clustered bootstrap (10,000 resamples, seed 0), Holm over the six markets at 0.05 within each comparison, and the smallest difference detectable at 80% power per market. For rec the tracked model *is* B-1.1, so only the baseline comparison is made. Results are labelled unvalidated, descriptive and underpowered where they are; "no difference" is a valid result.
+- **Not a betting rule.** A good record here would justify a price pre-registration for that market, nothing more.
+
+## Freezing the one new model
+I-props-1 (rec_yds): TabICLv2 regressor, checkpoint `tabicl-regressor-v2-20260212.ckpt`, library defaults, `random_state=42`, CPU, context = **all** eligible 2018-2021 rec_yds rows (the same rows and features as in the bake-off), saved with their features and outcomes. `scripts/props_ml_freeze_i.py` writes the context file and a record of its hashes (rows, checkpoint, tabicl and torch versions, the baselines and B-1.1 parameter files, the fit-feature hash). The forecaster refuses if any hash no longer matches. Reads fit seasons only; no 2022+ outcome is read to build it.
+
+## Not allowed
+Changing the model for a market after seeing a 2026 result; adding a market or model to the table; saving or re-running a forecast after kickoff; any price, line or side on the tracking tab; a schedule.
