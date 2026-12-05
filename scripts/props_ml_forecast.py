@@ -124,6 +124,21 @@ def main() -> int:
             pl.lit(market).alias("market"), *([pl.lit(model_name).alias("model")] if track else []), pl.Series("mean", mean), *[pl.Series(k, v) for k, v in q.items()],
             pl.Series("cdf", [[round(float(x), 5) for x in r] for r in F_])))
     fc = pl.concat(parts) if parts else pl.DataFrame()
+    # The frozen baseline's mean for each eligible row, saved with the forecast so grading never rebuilds features after the games.
+    # The tracking run adds rec (tracked model: Engine B-1.1, saved by scripts/engine_forecast.py) so all six markets have one.
+    base = json.loads((ROOT / "data" / "backtests" / "engine_baselines.json").read_text())["markets"]
+    bparts = []
+    for market in [m for m, _ in specs] + (["rec"] if track else []):
+        sub = rows.filter(pl.Series(BL.eligible(rows, market).to_numpy()))
+        if sub.height:
+            b = base[market]
+            bparts.append(sub.select("game_id", "player_id").with_columns(
+                pl.lit(market).alias("market"), pl.lit(b["chosen"]).alias("baseline"), pl.lit(float(b["baselines"][b["chosen"]]["size"])).alias("size"),
+                pl.Series("base_mean", BL.means(sub, market, b["constants"])[b["chosen"]])))
+    bl = pl.concat(bparts) if bparts else pl.DataFrame()
+    old_bl = pl.read_parquet(out / "baselines.parquet") if (not dry and (out / "baselines.parquet").exists()) else pl.DataFrame()
+    if old_bl.height:
+        bl = pl.concat([old_bl, bl], how="diagonal_relaxed")
     stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     fresh = {g: used[g] | {"saved_utc": stamp} for g in targets["game_id"].unique().to_list()}
     if old_fc.height:
@@ -137,6 +152,7 @@ def main() -> int:
            "note": "each game is saved once, before its kickoff, and never rewritten; built only from nflverse rows before the target week, the projected active list and the latest injury snapshot before each kickoff"}
     out.mkdir(parents=True, exist_ok=True)
     fc.write_parquet(out / "forecasts.parquet")
+    bl.write_parquet(out / "baselines.parquet")
     (out / "manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True) + "\n")
     print(json.dumps({k: v for k, v in man.items() if k != "games"}, indent=1))
     return 0
