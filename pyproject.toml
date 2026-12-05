@@ -12,6 +12,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+ml = ["catboost>=1.2", "tabicl>=2.2", "tabpfn>=10"]   # props bake-off arms; tests skip when absent
 
 [tool.setuptools.packages.find]
 where = ["src"]
