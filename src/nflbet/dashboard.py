@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 import polars as pl
 
 from nflbet import config
+from nflbet.ui import agree as Ag
 from nflbet.ui import cards as Cd
 from nflbet.ui import fx as Fx
 from nflbet.ui import nav as Nv
@@ -1879,72 +1880,45 @@ def outliers_section(data: dict, now: dt.datetime) -> str:
     return out + '</section>'
 
 
-AGREE_STAT = {"rec": "receptions", "rec_yds": "receiving yards", "rush_yds": "rushing yards", "rush_att": "rush attempts",
-              "pass_att": "pass attempts", "pass_yds": "passing yards", "pass_cmp": "completions", "td": "touchdowns",
-              "int": "interceptions", "pass_td": "TD passes"}
-AGREE_FLAG = {"M": "props mix", "A": "Engine A", "B": "Engine B", "T": "TabPFN rule", "O": "outliers"}
-
-
 def agreement_section(data: dict) -> str:
     """Agreement tab (docs/agreement_rules.md): which trackers flagged the same prop side, and how each group did against
-    Pinnacle's close. Record only, unvalidated; rebuilt only when someone starts the Agreement job."""
+    Pinnacle's close. Record only, unvalidated; rebuilt only when someone starts the Agreement job. Visuals: ui/agree.py."""
     s = data.get("agree_sum")
     out = ('<section class="block"><div class="sechead"><div><p class="eyebrow">Record only · unvalidated · not advice</p>'
            '<h2>Where the trackers agree</h2></div></div>'
            '<p class="lede">Each prop side that the props mix (M), Engine A (A), Engine B (B), the TabPFN rule (T) or the outliers tracker (O) '
-           'recorded is matched to the others on the exact player, stat, line and side. The label shows who flagged it, for example A+B+O. '
+           'recorded is matched to the others on the exact player, stat, line and side. The letters on a card show who flagged it. '
            'Game lines are not here. Nothing on this tab is a new pick except the TabPFN rule (a forecast that beats the best DraftKings/FanDuel '
            'price by 3%+, pass and rush attempts only). Engine sides are provisional until the week is run. The page is as old as the last '
            'time someone started the Agreement job by hand.</p>')
     if not s or not s.get("rows"):
         return out + '<p class="waiting">No ledger yet.</p></section>'
     cur = data.get("agree_cur")
-    out += f'<p class="note">Ledger built {esc(s["built_utc"])} UTC · {s["rows"]:,} sides · {s["unmatched_outliers"]:,} outlier players left out because no single roster match was found.</p>'
-    out += '<h3>Open sides flagged by two or more trackers</h3>'
+    out += (f'<p class="note">Ledger built {esc(s["built_utc"])} UTC · {s["rows"]:,} sides · '
+            f'{s["unmatched_outliers"]:,} outlier players left out because no single roster match was found.</p>')
+    out += '<h3 class="subh">Open sides flagged by two or more trackers</h3>'
     if cur is None or not cur.height:
         out += '<p class="empty">None at the last build.</p>'
     else:
-        c = cur.with_columns(pl.col("n_src").cast(pl.Int64), pl.col("line").cast(pl.Float64))
-        c = c.with_columns(pl.col("srcs").str.contains("O").alias("_o")).sort(["_o", "n_src", "kickoff"], descending=[True, True, False])
-        n_o = int(c["_o"].sum())
-        out += f'<p class="note">{c.height:,} open sides, {n_o:,} of them also outliers (shown first).</p>'
-        rows = []
-        for r in c.head(150).to_dicts():
-            px = "; ".join(f'{f} {_am(float(r[f"cost_{f}"]))} {esc(r[f"venue_{f}"])}' for f in AGREE_FLAG if r.get(f"cost_{f}") not in (None, ""))
-            rows.append([esc(fmt_dt(r["kickoff"])), esc(r["game"].replace("|", " v ")), esc(r["player"]), esc(AGREE_STAT.get(r["market"], r["market"])),
-                         esc(f'{r["side"]} {r["line"]:g}'), f'<b>{esc(r["srcs"])}</b>', esc(px), esc(r.get("opp") or "")])
-        out += table(["Kickoff", "Game", "Player", "Stat", "Side", "Flagged by", "Entry prices", "Others took the other side"], rows)
+        out += Ag.overview(cur, fmt_dt)
     out += '</section>'
     for phase, title, note in (("sample", "Sample: games from Sunday, Dec 6 on", "Counted in the one look after week 18."),
                                ("descriptive", "Descriptive: weeks 11-12 and Thursday of week 13", "Visible before the rules were written; never counted.")):
         ph = s["phases"][phase]
         out += (f'<section class="block"><div class="sechead"><div><p class="eyebrow">{"Descriptive until week 18" if phase == "sample" else "Descriptive only"}</p>'
                 f'<h2>{esc(title)}</h2></div></div><p class="lede">{esc(note)} CLV = Pinnacle closing no-vig chance (power) divided by that flag\'s own entry price, minus 1. '
-                'A side has a close only if the Pinnacle close job and the outliers job were started within 30 minutes before kickoff.</p>')
+                'A side has a close only if the Pinnacle close job and the outliers job were started within 30 minutes before kickoff. '
+                'Bars fill to the right when the flag beat the close.</p>')
         if not ph["rows"]:
             out += '<p class="waiting">Nothing yet.</p></section>'
             continue
-        out += f'<p class="note">{ph["rows"]:,} sides · {ph["with_close"]:,} with a close · weeks {", ".join(str(w) for w in ph["weeks"])}.</p>'
-        rows = []
-        for r in ph["labels"][:30]:
-            legs = "; ".join(f'{f} {fmt_pct(v["clv_mean"], 1, sign=True)} (n={v["clv_n"]})' for f, v in r["legs"].items() if v["clv_n"]) or "no close"
-            rows.append([f'<b>{esc(r["label"])}</b>', f'{r["n"]:,}', f'{r["win"]}-{r["loss"]}' + (f'-{r["push"]}' if r["push"] else ""),
-                         f'{r["void"]}', f'{r["pending"]}', esc(legs)])
-        out += table(["Flagged by", "Sides", "W-L", "Void", "Pending", "Mean CLV per flag (rows with a close)"], rows)
-        out += '</section>'
+        out += (f'<p class="note">Weeks {", ".join(str(w) for w in ph["weeks"])}.</p>'
+                + Ag.label_board(ph["labels"], ph["with_close"], ph["rows"]) + '</section>')
     ol = s.get("one_look", {}).get("comparisons", {})
     out += ('<section class="block"><div class="sechead"><div><p class="eyebrow">Judged once, after week 18</p><h2>Does agreement help?</h2></div></div>'
-            '<p class="lede">Each row compares one tracker\'s own price, CLV when another tracker agrees against CLV when it stands alone. A comparison is judged only '
+            '<p class="lede">Each card compares one tracker\'s own price: CLV when another tracker agrees against CLV when it stands alone. A comparison is judged only '
             'with 30+ rows with a close in each arm from 5+ sample weeks; the family is chosen from those counts. Until then these are counts and averages, with no verdict.</p>')
-    rows = []
-    for name, r in ol.items():
-        rows.append([esc(f'{AGREE_FLAG[r["ref"]]}: ' + ("with another model" if r["kind"] == "model" and r["ref"] != "O" else
-                                                          "with outliers" if r["kind"] == "O" else "with a model")),
-                     f'{r["agree_n"]:,}', f'{r["alone_n"]:,}', f'{r["agree_weeks"]}',
-                     fmt_pct(r["agree_clv"], 1, sign=True), fmt_pct(r["alone_clv"], 1, sign=True),
-                     "enough rows" if r["eligible"] else "too few rows so far"])
-    out += (table(["Comparison", "Agree rows", "Alone rows", "Weeks", "CLV agree", "CLV alone", "Row condition"], rows)
-            if rows else '<p class="waiting">Nothing yet.</p>')
+    out += Ag.compare_cards(ol, 30, 5) if ol else '<p class="waiting">Nothing yet.</p>'
     return out + '</section>'
 
 
@@ -2247,7 +2221,7 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
         '<title>S1 Live Tracker</title>'
         '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">'
-        f'<style>{CSS}{Tr.TABLE_CSS}{Tr.CSS}{Fx.css()}{Cd.CSS}{Nv.CSS}</style>'
+        f'<style>{CSS}{Tr.TABLE_CSS}{Tr.CSS}{Fx.css()}{Cd.CSS}{Ag.CSS}{Nv.CSS}</style>'
         '<div class="wrap">'
         f'<header class="top"><div><h1>S1 Live Tracker</h1><p class="sub">2026 NFL player props · rule S1, all four signals agree</p></div>'
         f'<div class="stamp">{esc(stamp)} {Nv.SEARCH_BUTTON}<button type="button" class="themebtn" id="themebtn" aria-label="Switch between dark and light theme">Theme</button></div></header>'
@@ -2271,7 +2245,7 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
         f'<div class="tabpane" id="tab-s1">{board}{week_html}{pa_section(pa_raw, rec, now, live, stats)}{charts}{breakdowns}{ops_html}'
         + ('<section class="block"><div class="sechead"><div><p class="eyebrow">Official S1</p><h2>Earlier weeks</h2></div></div><div class="games">' + "".join(old) + "</div></section>" if old else "")
         + '</div>'
-        + f'{foot}</div>{Nv.HTML}<script>{Nv.HELPERS}{JS}{MIX_JS}{Tr.TABLE_JS}{Tr.JS}{Fx.JS}{Cd.JS}{Nv.JS}</script>')
+        + f'{foot}</div>{Nv.HTML}<script>{Nv.HELPERS}{JS}{MIX_JS}{Tr.TABLE_JS}{Tr.JS}{Fx.JS}{Cd.JS}{Ag.JS}{Nv.JS}</script>')
 
 
 def write(now: dt.datetime | None = None, out: Path | None = None) -> Path:
