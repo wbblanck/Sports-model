@@ -42,3 +42,10 @@ About 1.5-2 hours of CPU in the cloud sandbox (TabPFN and TabICLv2: four extra s
 
 ## Not allowed
 Reading 2024+ data; any price; tuning on 2022-2023; a second variant, extra market, extra arm or extra comparison after seeing a follow-up result; a blend weight fitted on 2022-2023; cron schedules; any new pick list; touching the live TabPFN forecast files or the frozen T-props-1 record.
+
+## Amendment 2026-12-05 (1): implementation readings, before any follow-up score is computed
+Written while building the code (tests/test_props_followup.py, 9 passing; src/nflbet/propsml/followup.py; scripts/props_followup.py). Nothing here changes an arm, the sample or a rule; it settles three ambiguities:
+- **C2 grid selection is done once, with seed 0,** per market, over loss x depth x trees x L2 (2 x 4 x 5 x 3 = 120 settings, by leave-one-season-out squared error within 2018-2021). The five seeds then refit that one chosen setting; the thirds of the predicted mean and the size in each third are refitted per seed from that seed's leave-one-season-out predictions.
+- **Seed-matched pairs for condition 3:** for seed s, T uses `random_state` s, TabICLv2 uses {42, 1, 2, 3, 4} for s = 0..4 (42 is its own default and the bake-off run), CatBoost uses `random_seed` s; TI seed s is the average of T seed s and I seed s. Condition 3 compares each contender's seed-s mean CRPS with TabPFN's seed-s mean CRPS and needs the contender lower in all five.
+- **C2 placebo:** shuffles of the fit outcomes within season with seeds 5, 11, 12 (grid selected per shuffle with seed 0), compared with the feature-free empirical distribution; the placebo fails if any of the 12 cells (4 markets x 3 shuffles) has an interval entirely below 0 with a mean at least 1% below it. There is no amendment path for this stage: a failure stops the follow-up.
+Seed 0 for TabPFN and seed 42 for TabICLv2 reuse the bake-off's cached CDFs unchanged (reproduction table in the report).

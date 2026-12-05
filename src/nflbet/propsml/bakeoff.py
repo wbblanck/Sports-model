@@ -96,9 +96,9 @@ class TabICLDist:
 
     CKPT = "tabicl-regressor-v2-20260212.ckpt"
 
-    def __init__(self, device: str = "cpu"):
+    def __init__(self, device: str = "cpu", random_state: int = 42):
         from tabicl import TabICLRegressor
-        self.model = TabICLRegressor(checkpoint_version=self.CKPT, device=device)
+        self.model = TabICLRegressor(checkpoint_version=self.CKPT, device=device, random_state=random_state)
 
     def fit(self, X: np.ndarray, y: np.ndarray) -> "TabICLDist":
         self.n_context = len(y)
