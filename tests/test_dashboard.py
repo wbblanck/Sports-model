@@ -357,6 +357,8 @@ def test_agreement_tab(tmp_path):
     assert 'class="fl fl-A bare"' in html and 'class="fl fl-O bare"' in html          # flag letters on the board rows
     assert "+2.0%" in html and "n=3" in html                                          # per-flag CLV bar with its count
     assert 'data-ag="o"' in html and 'id="agrid"' in html                             # filter chips and the card grid
+    assert all(f'data-fl="{f}"' in html for f in "ABMOT") and 'id="aclear"' in html   # one toggle per tracker, plus Clear
+    assert 'data-f="A O"' in html and 'data-f="A B"' in html                          # each card lists its flags for the filter
     for stale in ("every 15 minutes", "every 5 minutes", "hourly", "on a timer,"):
         assert stale not in html
 
