@@ -168,3 +168,10 @@ for each flagged cell, the mean over the six shuffles (the original and the five
 validation 3 and is flagged in the report. A consequence is recorded now, before any real score: fit noise for TabICLv2 in pass_yds is of the order of one percent of CRPS (SD of the six shuffles will be reported), so the
 bootstrap interval for any real comparison involving it understates the uncertainty; the winner rule is unchanged (its 1% floor is a floor against exactly this), and the report states the caveat next to the verdict.
 The winner rule and families are untouched; the placebo only decides whether the run proceeds.
+
+## Result of the run (2026-12-04; `docs/props_bakeoff.md`)
+Run once by `scripts/props_bakeoff.py --stage real` after the placebo passed (amendments 2 and 3). No change to any arm, sample or rule after the run started; the script was fixed twice for reporting-code crashes
+that happened after every score had been cached (a wrong key for B-1.1's tune record, a path expression), which changed no number. TabPFN and B-1.1 reproduced their recorded scores exactly in all six markets.
+Per-market verdict by the one winner rule: **TabPFN stands in all six markets; no contender qualified.** TabICLv2 was clearly worse than TabPFN in pass_yds, rush_att and rush_yds (Holm, at least 1%), not distinguishable in
+pass_att and rec_yds, and better in rec (-3.0%) without beating B-1.1 there. CatBoost (one spread number per market) was worse than TabPFN in five markets by 3-15%. The equal-weight average (descriptive) was no better than TabPFN
+in pass_att, pass_yds, rush_att, rush_yds. Nothing is proposed for a 2024-2025 confirm; the live TabPFN forecasts and price test are unchanged.
