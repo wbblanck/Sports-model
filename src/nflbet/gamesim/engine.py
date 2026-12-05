@@ -57,6 +57,10 @@ def _draw(rng, pools, bucket):
     return out
 
 
+# yard-line bins for the localization counters: 1, 2, 3, 4-5, 6-10, 11-20, 21-30, ..., 91-99 (docs/gamesim_td_localize_preregistration.md)
+LOC_EDGES = np.array([1, 2, 3, 4, 6, 11, 21, 31, 41, 51, 61, 71, 81, 91, 100])
+
+
 def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, season: np.ndarray, hfa: float,
              seed: int = 0, clock_mult: float = 1.0, max_steps: int = 600, stats: dict | None = None,
              counts: dict | None = None, roster: dict | None = None,
@@ -101,10 +105,16 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
     rc_team = np.zeros(N, int)
     xc = {"to": 0.0, "spike": 0.0, "kneel": 0.0, "ons": 0.0, "ons_rec": 0.0, "tos_min": 3, "tos_max": 3}
     dg = {}                                  # diagnostic counters (only filled when stats is passed; no effect on the simulation)
+    dgb = {}                                 # binned diagnostic counters
 
     def acc(k, v):
         if stats is not None:
             dg[k] = dg.get(k, 0.0) + float(v)
+
+    def dg_arr(k, two_d):          # binned counters by pre-snap yard line (and down), see LOC_EDGES
+        if k not in dgb:
+            dgb[k] = np.zeros((len(LOC_EDGES) - 1, 4) if two_d else len(LOC_EDGES) - 1)
+        return dgb[k]
 
     ret_td = np.zeros(N, bool)
     npos = np.zeros(1)
@@ -399,6 +409,20 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
                     scored_td |= pick6
                 turnover |= intc
             td = play & ~intc & ~inc & (yards >= yl) & ~fum
+            if stats is not None:       # localization counters (docs/gamesim_td_localize_preregistration.md); observe only
+                drawn = play & ~intc & ~inc & (yards >= yl)
+                acc("td_drawn", drawn.sum()); acc("td_fum_cancel", (drawn & fum).sum())
+                bi = np.searchsorted(LOC_EDGES, yl_pre, side="right") - 1
+                vb = (yl_pre >= 1) & (yl_pre < 100)
+                acc("n_out", (play & ~vb).sum()); acc("td_out", (td & ~vb).sum())     # snaps from a yard line outside 1-99
+                rs_ = run | scr
+                gn = play & vb & (comp | rs_)
+                for k, m_ in (("n", play & vb), ("run", play & vb & rs_), ("td", td & vb), ("g20", gn & (yards >= 20)), ("g40", gn & (yards >= 40))):
+                    dg_arr(k, 0)[:] += np.bincount(bi[m_], minlength=len(LOC_EDGES) - 1)
+                dn_ = np.clip(down_pre.astype(int), 1, 4) - 1
+                near = play & vb & (yl_pre <= 10)
+                for k, m_ in (("dn_n", near), ("dn_run", near & rs_)):
+                    np.add.at(dg_arr(k, 1), (bi[m_], dn_[m_]), 1)
             safety = play & ~intc & (yl - yards >= 100)
             # fumble: other team at the spot
             fm = fum & ~td & ~safety
@@ -525,5 +549,6 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
         stats.update({k: v / N for k, v in st_.items()}); stats['poss'] = npos[0] / N; stats['rz'] = rzc[0] / N; stats['rztd'] = rzc[1] / N
         stats['ot'] = ot.copy()
         stats['dg'] = {k: v / N for k, v in dg.items()}
+        stats['dgb'] = {k: v / N for k, v in dgb.items()}
         stats['ext'] = {k: (v if k in ("tos_min", "tos_max") else v / N) for k, v in xc.items()}
     return score[:, 0], score[:, 1]

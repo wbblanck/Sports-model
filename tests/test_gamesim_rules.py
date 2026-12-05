@@ -79,3 +79,20 @@ def test_diagnostic_counters_do_not_change_results_and_add_up():
     assert abs(st["td"] - src) < 1e-9
     g = d["g13_n"] + d["g46_n"] + d["g710_n"]
     assert g > 0 and d["g13_td"] <= d["g13_n"] and d["d4_go"] + d["d4_punt"] + d["d4_fg"] <= d["d4_n"] + 1e-9
+
+
+def test_localization_counters_add_up():
+    """docs/gamesim_td_localize_preregistration.md: binned counters sum to their totals; drawn touchdowns minus fumble-cancelled ones
+    equal scrimmage touchdowns; counters do not change results."""
+    N = 3000
+    z = {f: np.zeros((N, 2)) for f in E.FACTORS}
+    args = (TB, z, z, ([KS], np.zeros(N, int)), np.full(N, 0.94), np.full(N, 2024), 0.0)
+    h0, a0 = E.simulate(*args, seed=5, ext=EXT)
+    st = {}
+    h1, a1 = E.simulate(*args, seed=5, ext=EXT, stats=st)
+    assert np.array_equal(h0, h1) and np.array_equal(a0, a1)
+    d, b = st["dg"], st["dgb"]
+    assert abs(b["td"].sum() + d.get("td_out", 0.0) - d["td_scr"]) < 1e-9
+    assert abs(d["td_drawn"] - d["td_fum_cancel"] - d["td_scr"]) < 1e-9 and d["td_fum_cancel"] >= 0
+    assert abs(b["dn_n"].sum() - b["n"][:5].sum()) < 1e-9 and (b["dn_run"] <= b["dn_n"]).all()
+    assert (b["run"] <= b["n"]).all() and (b["g40"] <= b["g20"]).all() and (b["td"] <= b["n"]).all()
