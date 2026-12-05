@@ -15,6 +15,10 @@ def synth(n, signal, rng, p=30):
     return X, y
 
 
+def _need(mod):
+    return pytest.mark.skipif(importlib.util.find_spec(mod) is None, reason=f"{mod} not installed")
+
+
 # --- validation 1: hand cases -------------------------------------------------------------------------------------
 
 def test_quantile_cdf_toy_values():
@@ -45,6 +49,7 @@ def test_quantile_cdf_recovers_a_known_distribution():
     assert np.abs(F[0] - want).max() < 2e-3
 
 
+@_need("catboost")
 def test_catboost_recovers_noiseless_nonlinear_mean():
     rng = np.random.default_rng(0)
     X = rng.normal(size=(1200, 5))
@@ -57,6 +62,7 @@ def test_catboost_recovers_noiseless_nonlinear_mean():
     assert r2 > 0.95
 
 
+@_need("catboost")
 def test_catboost_poisson_prediction_is_a_mean_not_a_log_mean():
     rng = np.random.default_rng(1)
     X = rng.normal(size=(1200, 4))
@@ -91,6 +97,7 @@ def _check(F, yt, y, rng, signal):
         assert not hi < 0                                    # interval contains 0 or lies above
 
 
+@_need("catboost")
 @pytest.mark.parametrize("signal", [True, False])
 def test_catboost_planted_signal_found_noise_not(signal):
     rng = np.random.default_rng(7)
@@ -98,10 +105,6 @@ def test_catboost_planted_signal_found_noise_not(signal):
     Xt, yt = synth(1500, signal, rng)
     m = K.CatBoostNB(depths=(4,), trees=(150, 400)).fit(X, y, np.repeat([1, 2, 3, 4], 750))
     _check(m.cdf(Xt, 40), yt, y, rng, signal)
-
-
-def _need(mod):
-    return pytest.mark.skipif(importlib.util.find_spec(mod) is None, reason=f"{mod} not installed")
 
 
 @_need("tabicl")
