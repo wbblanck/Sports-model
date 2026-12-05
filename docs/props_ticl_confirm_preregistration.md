@@ -20,8 +20,11 @@ T-props-1 already had its 2024-25 confirm (pass_att, rush_att passed; pass_yds, 
 - A pass is not a betting rule and carries nothing into an engine.
 
 ## Validation before the run
-- The scoring and bootstrap code is the code already validated for the TabPFN confirm (planted signal found, noise not; tests/test_props_explore_boot and the bake-off tests).
+- The scoring and bootstrap code is the code already validated for the TabPFN confirm (the TabPFN confirm ran it; its pieces are covered by the known-answer tests in tests/test_props_ml.py and tests/test_props_bakeoff.py, and the tracking grader's planted-signal test in tests/test_props_track_grade.py exercises the same bootstrap and Holm code).
 - Known answer: before 2024-25 is read, `--check` reloads the frozen I-props-1, scores 300 rows of the 2022-23 rec_yds sample and requires the CDFs to match the cached bake-off CDFs for the same rows (max absolute difference <= 1e-6). If it does not match, the run does not go ahead.
 
 ## Guards
 The run script refuses with uncommitted changes, if the result file exists, if the frozen I-props-1 record no longer matches, or if `--check` has not passed on the same commit. It runs once.
+
+## Correction (2026-12-05, same day, before any 2024-25 read)
+The validation line first named a test file that does not exist; it now names the real ones. No rule changed.
