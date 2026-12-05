@@ -249,7 +249,7 @@ def stage_real() -> int:
                  "B_tune_recorded": tune_rec["markets"][m]["engine_crps"], "baseline_now": mean(m, "baseline"), "baseline_recorded": rec[m]["crps"]["baseline"]} for m in MARKETS}
     import glob
     from importlib.metadata import version
-    ck = glob.glob(str(Path.home() / ".cache/huggingface/hub/models--jingang--TabICL/snapshots/*/" + K.TabICLDist.CKPT))
+    ck = glob.glob(str(Path.home() / ".cache/huggingface/hub/models--jingang--TabICL/snapshots/*" / K.TabICLDist.CKPT))
     pw = Path.home() / ".cache/tabpfn/tabpfn-v2-regressor.ckpt"
     frozen = json.loads((BT / "props_tabpfn_T-props-1_frozen.json").read_text())
     feas = {"tabicl_version": version("tabicl"), "tabpfn_version": version("tabpfn"), "catboost_version": version("catboost"),
@@ -281,11 +281,11 @@ def write_report(out, tests):
     hdr = ["| Arm | Market | Mean diff (share of comparator CRPS) | 95% interval | p | Holm | Detectable diff at 80% power (share) |", "|---|---|---|---|---|---|---|"]
     for fam, title, arms in (("H", "Family H: contender minus TabPFN (Holm over 12; a win needs reject, negative sign and a 1% lower CRPS)", ("I-props-1", "C-props-1")),
                              ("B", "Family B: contender minus Engine B-1.1 (Holm over 12)", ("I-props-1", "C-props-1"))):
-        L += ["", f"## {title}", ""] + hdr
+        L += ["", f"## {title}", ""] + (hdr if fam != "B" else [hdr[0] + " 1% floor |", hdr[1] + "---|"])
         for a in arms:
             for m in MARKETS:
                 tr = tests[(fam, a, m)]
-                L.append(row(f"{a} | {m}", tr) + (f" 1% floor {'met' if tr['floor_met'] else 'not met'} |" if fam == "B" else ""))
+                L.append(row(f"{a} | {m}", tr) + (f" {'met' if tr['floor_met'] else 'not met'} |" if fam == "B" else ""))
     L += ["", "## Verdict per market (the one winner rule)", "", "| Market | Displaces TabPFN | Contenders that qualified | TabPFN clearly better than |", "|---|---|---|---|"]
     for m, w in out["winners"].items():
         L.append(f"| {m} | {w['displaces_tabpfn'] or 'no: TabPFN stands'} | {', '.join(w['qualifying']) or 'none'} | {', '.join(w['tabpfn_clearly_better_than']) or 'none'} |")
