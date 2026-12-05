@@ -1932,7 +1932,7 @@ def tabpfn_forecasts(folder: Path) -> tuple[pl.DataFrame, dict | None]:
 
 
 TABPFN_MARKETS = (("pass_att", "Pass attempts", "TabPFN"), ("rush_att", "Rush attempts", "TabPFN"))
-TRACK_MARKETS = (("pass_yds", "Passing yards", "TabPFN"), ("rush_yds", "Rushing yards", "TabPFN"), ("rec_yds", "Receiving yards", "TabICLv2"))
+TRACK_MARKETS = (("pass_yds", "Passing yards", "TabPFN"), ("rush_yds", "Rushing yards", "TabPFN"))
 
 
 def _forecast_cards(fc: pl.DataFrame, markets) -> str:
@@ -1961,8 +1961,8 @@ def tabpfn_section(data: dict) -> str:
             '<h2>Pass, rush and receiving forecasts</h2></div></div>'
             '<p class="lede">Each market shows the model that scored best on 2022-2023 (docs/props_bakeoff.md). Pass and rush attempts: TabPFN, which '
             'also beat the frozen baseline on 2024-2025. Passing and rushing yards: TabPFN, but its 2024-2025 check could not separate it from the '
-            'current engine there. Receiving yards: TabICLv2, a three-way tie with TabPFN and Engine B-1.1, never tested on 2024-2025. '
-            'Receptions: Engine B-1.1, forecast every week on the Engine tab. Each row is a range, not a bet: the middle half of outcomes sits '
+            'current engine there. Receptions and receiving yards: Engine B-1.1, forecast every week on the Engine tab (TabICLv2 was a tie on 2022-2023 and did not beat B-1.1 on 2024-2025). '
+            'Each row is a range, not a bet: the middle half of outcomes sits '
             'between the 25% and 75% marks. Nothing on this tab is a bet. Accuracy is graded once, after week 18, in docs/props_tracking_rules.md; '
             'TabPFN\'s price test on pass and rush attempts is separate (docs/props_tabpfn_price_preregistration.md). There is no schedule: each run is started by hand, and a game is dropped, '
             'not back-filled, if it kicks off before its forecast is saved. Backups appear with small expected numbers because they may be '

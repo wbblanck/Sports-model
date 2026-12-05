@@ -78,3 +78,7 @@ def test_crps_of_histogram_matches_samples_estimator():
     v, c = np.unique(x, return_counts=True)
     cdf = G.hist_cdf(v, c, 40)
     assert abs(S.crps(cdf[None, :], np.array([5.0]))[0] - S.crps_samples(x[None, :], np.array([5.0]))[0]) < 0.01
+
+
+def test_rec_yds_is_tracked_as_b11_after_the_confirm():
+    assert G.SOURCES["rec_yds"] == (None, "B-1.1") and set(G.B11_ONLY) == {"rec", "rec_yds"}

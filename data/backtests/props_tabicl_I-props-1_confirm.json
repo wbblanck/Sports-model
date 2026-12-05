@@ -1,0 +1,96 @@
+{
+ "commit": "680e3ced20935a68fa4c3740d0b962144920df1f",
+ "seasons": [
+  2024,
+  2025
+ ],
+ "market": "rec_yds",
+ "frozen_record": {
+  "version": "I-props-1",
+  "markets": [
+   "rec_yds"
+  ],
+  "fit_seasons": [
+   2018,
+   2019,
+   2020,
+   2021
+  ],
+  "random_state": 42,
+  "checkpoint": "tabicl-regressor-v2-20260212.ckpt",
+  "context_sha256": {
+   "rec_yds|X": "e895c451a186beedc96cb139d081add489d0a133e304562a38a87bc267b5bea9",
+   "rec_yds|y": "0a0ee87950a54c7270fb66da1e5650c5bb0cb38056500b1058669843063fa795"
+  },
+  "context_rows": {
+   "rec_yds": 9598
+  },
+  "npz_sha256": "5c11b70f97c996987f355f9d6f373f9471300da8a23f8aa41864127dfe9ce89c",
+  "checkpoint_sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+  "tabicl_version": "2.2.1",
+  "torch_version": "2.15.0",
+  "baselines_sha256": "8aad13ce106cb79b03296b89b82a99c7aec5eefe9504144d6ad5756b15f521ca",
+  "b11_params_sha256": "ff31851652f4ba634810f670bc4cb626c5ab5fa5cfa06dc1f78fe6710aba1ba9",
+  "features_sha256_fit": "bfe49d0f332c574d15e82586b4461dc76086ae385db32198f1c2ba678c04b918"
+ },
+ "check": {
+  "commit": "3ea11ebcdfcb651768cc09debd3a164723e918eb",
+  "rows": 300,
+  "max_abs_diff": 0.0,
+  "passed": true
+ },
+ "result": {
+  "n": 4637,
+  "weeks": 36,
+  "baseline": "B4",
+  "crps": {
+   "baseline": 16.989831546714203,
+   "B-1.1": 15.912064704348179,
+   "I": 15.894985481553698
+  },
+  "coverage": {
+   "0.5": 0.5313780461505283,
+   "0.8": 0.836963554021997,
+   "0.9": 0.9161095535906836
+  },
+  "coverage_if_right": {
+   "0.5": 0.5143411688591762,
+   "0.8": 0.8311408238084969,
+   "0.9": 0.9245201638990727
+  },
+  "pinball": {
+   "0.05": 1.9728703903385811,
+   "0.25": 7.755121846021134,
+   "0.5": 11.226655164977355,
+   "0.75": 10.138559413413844,
+   "0.95": 3.8848609014449025
+  },
+  "mean_bias": 0.5738248813574742,
+  "share_zero": [
+   0.06560431941416997,
+   0.09618287686003882
+  ]
+ },
+ "tests": {
+  "baseline": {
+   "mean": -1.0948460651605083,
+   "lo": -1.25377903545279,
+   "hi": -0.9391397646859396,
+   "se": 0.08006533134942136,
+   "p": 0.00019998000199980003,
+   "reject": true,
+   "mde_80": 0.22430984879185567
+  },
+  "B-1.1": {
+   "mean": -0.01707922279448181,
+   "lo": -0.09091333829742441,
+   "hi": 0.05159593703046926,
+   "se": 0.03625706704636087,
+   "p": 0.6383361663833617,
+   "reject": false,
+   "mde_80": 0.10157726308921541
+  }
+ },
+ "passed": false,
+ "wall_seconds": 697.1469793319702
+}

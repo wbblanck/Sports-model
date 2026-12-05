@@ -6,7 +6,7 @@
 Per market, CRPS (lower is better) of the tracked model, of Engine B-1.1 and of the frozen baseline on the same player-games of 2026
 weeks 14-18. Paired differences (tracked minus comparator), week-clustered bootstrap, Holm across markets inside each comparison, and
 the smallest difference detectable at 80% power. A player who has no stat row and no offensive snap is void and dropped everywhere.
-For rec the tracked model is Engine B-1.1, so only the baseline comparison exists. Five weeks is few clusters: read the intervals loosely.
+For rec and rec_yds the tracked model is Engine B-1.1, so only the baseline comparison exists. Five weeks is few clusters: read the intervals loosely.
 """
 import datetime as dt
 import json
@@ -26,7 +26,8 @@ SEASON, WEEKS = 2026, (14, 15, 16, 17, 18)
 LIVE = ROOT / "data" / "live"
 SOURCES = {"pass_att": ("tabpfn_forecasts", "T-props-1"), "rush_att": ("tabpfn_forecasts", "T-props-1"),
            "pass_yds": ("props_track_forecasts", "T-props-1"), "rush_yds": ("props_track_forecasts", "T-props-1"),
-           "rec_yds": ("props_track_forecasts", "I-props-1"), "rec": (None, "B-1.1")}
+           "rec_yds": (None, "B-1.1"), "rec": (None, "B-1.1")}
+B11_ONLY = tuple(m for m, (f, _) in SOURCES.items() if f is None)   # tracked model is Engine B-1.1 itself
 MARKETS = tuple(SOURCES)
 RESULT, REPORT = ROOT / "data" / "backtests" / "props_track_grade.json", ROOT / "docs" / "props_tracking_result.md"
 
@@ -75,11 +76,11 @@ def score_market(market: str, fc: pl.DataFrame, bl: pl.DataFrame, eng: pl.DataFr
     keys = ["game_id", "player_id"]
     played = pw.select(*keys, col).rename({col: "y"})
     hist = eng.group_by(keys, maintain_order=True).agg(pl.col("value"), pl.col("count"))
-    drops = {"B-1.1 player-games": hist.height, "baseline rows": bl.height, "tracked-model rows": fc.height if market != "rec" else hist.height}
+    drops = {"B-1.1 player-games": hist.height, "baseline rows": bl.height, "tracked-model rows": fc.height if market not in B11_ONLY else hist.height}
     if bl.height == 0:
         return None, drops | {"no baseline rows saved": 1}
     base = hist.join(bl, on=keys, how="inner")
-    if market != "rec":
+    if market not in B11_ONLY:
         base = base.join(fc, on=keys, how="inner")
     drops["covered by all"] = n0 = base.height
     base = base.join(played, on=keys, how="inner")
@@ -91,7 +92,7 @@ def score_market(market: str, fc: pl.DataFrame, bl: pl.DataFrame, eng: pl.DataFr
     cdf_base = S.nb_cdf(base["base_mean"].to_numpy(), base["size"].to_numpy(), kmax)
     res = base.select(*keys).with_columns(pl.Series("week", [week_of(g) for g in base["game_id"]]), pl.Series("y", y),
                                           pl.Series("b11", S.crps(cdf_b, y)), pl.Series("base", S.crps(cdf_base, y)))
-    model = res["b11"].to_numpy() if market == "rec" else S.crps(np.array(base["cdf"].to_list(), float), y)
+    model = res["b11"].to_numpy() if market in B11_ONLY else S.crps(np.array(base["cdf"].to_list(), float), y)
     return res.with_columns(pl.Series("model", model)), drops
 
 
@@ -100,7 +101,7 @@ def compare(frames: dict, level_markets: dict | None = None) -> dict:
     out = {}
     z = NormalDist().inv_cdf
     for comp in ("b11", "base"):
-        ms = [m for m in frames if frames[m] is not None and (comp == "base" or m != "rec")]
+        ms = [m for m in frames if frames[m] is not None and (comp == "base" or m not in B11_ONLY)]
         tests = {m: E.boot(frames[m]["model"].to_numpy() - frames[m][comp].to_numpy(), frames[m]["week"].to_numpy()) for m in ms}
         rej = E.holm({m: tests[m]["p"] for m in ms}, 0.05) if ms else {}
         alpha1 = 0.05 / max(len(ms), 1)
@@ -121,7 +122,7 @@ def run(weeks, players) -> tuple[dict, dict]:
     frames, drops, summary = {}, {}, {}
     for m in MARKETS:
         c = {k: (pl.concat(v) if v else pl.DataFrame()) for k, v in saved[m].items()}
-        if not c["eng"].height or (m != "rec" and not c["fc"].height):
+        if not c["eng"].height or (m not in B11_ONLY and not c["fc"].height):
             frames[m], drops[m] = None, {"no saved forecasts": 1}
             continue
         frames[m], drops[m] = score_market(m, c["fc"], c["bl"], c["eng"], pw)

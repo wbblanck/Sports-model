@@ -339,15 +339,15 @@ def test_tabpfn_tab_is_forecasts_only(tmp_path):
 def test_tabpfn_tab_shows_tracked_markets_separately(tmp_path):
     wk = tmp_path / "2026_w14"
     wk.mkdir()
-    pl.DataFrame({"game_id": ["2026_14_BUF_NE"] * 2, "team": ["BUF", "NE"], "player_id": ["a", "b"], "player_name": ["Josh Allen", "Khalil Shakir"],
-                  "position": ["QB", "WR"], "market": ["pass_yds", "rec_yds"], "mean": [251.0, 55.0], "q10": [160, 20], "q25": [210, 35],
+    pl.DataFrame({"game_id": ["2026_14_BUF_NE"] * 2, "team": ["BUF", "NE"], "player_id": ["a", "b"], "player_name": ["Josh Allen", "James Cook"],
+                  "position": ["QB", "RB"], "market": ["pass_yds", "rush_yds"], "mean": [251.0, 55.0], "q10": [160, 20], "q25": [210, 35],
                   "q50": [250, 52], "q75": [292, 72], "q90": [330, 95], "cdf": [[0.1], [0.2]],
-                  "model": ["T-props-1", "I-props-1"]}).write_parquet(wk / "forecasts.parquet")
+                  "model": ["T-props-1", "T-props-1"]}).write_parquet(wk / "forecasts.parquet")
     (wk / "manifest.json").write_text(json.dumps({"season": 2026, "week": 14, "run_utc": "2026-12-10T12:00:00+00:00"}))
     html = D.tabpfn_section({"tabpfn": D.tabpfn_forecasts(tmp_path / "none"), "track": D.tabpfn_forecasts(tmp_path)})
-    assert "Josh Allen" in html and "Khalil Shakir" in html and "Tracked markets: 2026 week 14" in html
+    assert "Josh Allen" in html and "James Cook" in html and "Tracked markets: 2026 week 14" in html
     assert "Attempts:" not in html                                                   # no attempts run saved here
-    assert "TabICLv2" in html and "Receiving yards" in html
+    assert "Rushing yards" in html and "Passing yards" in html
     for banned in ("EV", "edge", "odds", "units", "Bet "):
         assert banned not in html, banned
 
