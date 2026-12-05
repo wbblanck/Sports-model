@@ -115,3 +115,11 @@ Requested by Will on 2026-10-02: run rule S1 live for the 2026 season and track 
   - **The season-end test (docs/simulator_confirm.md) is not changed here.** It grades S1 on Action Network final lines,
     and `data/props/an_props_2026.csv` (fetched 2026-10-13) has 0 rows, so it cannot be computed as written. Any
     replacement test is a separate pre-registration for Will to decide.
+
+## Status note (2026-12-04): how runs happen now
+Dated note only; the rules above stand as registered and the older entries stay as history. The cron times, the Claude
+routines, the Monday/Wednesday grading crons, the outside pinger and the "run routines" that published the artifact
+described above are not how it runs today. Nothing in this repository runs by itself (docs/scheduler.md): every workflow is started by hand, once per run.
+`live-s1.yml` (steps `run` and `grade`) and `wind-live.yml` are dispatched by hand. The official pick for a game is still
+the last run that scored it before kickoff; a game with no run before kickoff has no official pick and is never filled in
+later. Grading and the weekly recap happen when someone dispatches the `grade` step, not on a Tuesday timer.

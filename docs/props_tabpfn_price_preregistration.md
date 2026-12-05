@@ -143,3 +143,13 @@ No rule, threshold, market, statistic or sample above changes. This only fixes t
   judged only on games that kick off after that commit.
 - **Display.** The dashboard's TabPFN tab shows forecast ranges only, with no line, price, side or edge (Will, 2026-12-04:
   "Forecasts only, no picks"). A live record of sides would need its own CLAUDE.md exception.
+
+## Amendment (2026-12-04, second, committed before any week-13 forecast exists): week 13 games count
+Will (2026-12-04, after the merge of the freeze): "I want this week included." The definition of prospective above is unchanged:
+a game counts if it kicks off after the commit that holds its forecast and a price was saved before kickoff. The earlier
+amendment said week 14 is the first sample week; that is replaced by this: **2026 week 13 games that have not kicked off when
+their forecast is committed are in the sample.** Games that had already kicked off (Thursday's) are not. No rule, threshold,
+market or statistic changes. This commit precedes the week-13 forecasts, which use the injury snapshot of 2026-12-03 23:00 UTC
+(the latest saved); injury news after it is not in them, as for the engines' Test M. Sunday and Monday games get that snapshot
+unless a later one is committed before the forecast is saved. The "8 or more prospective weeks" condition cannot be met
+within 2026 (weeks 13-18 are six); the verdict is judged when it is, in 2027, and weekly looks report counts only.

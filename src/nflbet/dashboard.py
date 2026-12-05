@@ -18,8 +18,10 @@ from zoneinfo import ZoneInfo
 import polars as pl
 
 from nflbet import config
+from nflbet.ui import agree as Ag
 from nflbet.ui import cards as Cd
 from nflbet.ui import fx as Fx
+from nflbet.ui import nav as Nv
 from nflbet.ui import trends as Tr
 from nflbet.quant.odds import implied as break_even
 from nflbet.sources.ids import TEAM_FIX
@@ -31,7 +33,7 @@ from nflbet.props import market_ev as Mev
 ET = ZoneInfo("America/New_York")
 SEASON = 2026
 OUT = config.ROOT / "docs" / "s1_dashboard.html"
-REPO = "https://github.com/wbblanck/nfl-betting-model/blob/main/"
+REPO = "https://github.com/wbblanck/Sports-model/blob/main/"
 REF = {"w": 38, "l": 23, "roi": 0.052, "lo": -0.163, "hi": 0.269}      # 2025, docs/simulator_confirm.md
 PASS_N, PASS_WEEKS = 30, 10                                            # 2026 decision rule, same file
 MARKET = {"rec": "Receptions", "rec_yds": "Receiving yds", "rush_att": "Rush attempts", "rush_yds": "Rush yds",
@@ -76,7 +78,8 @@ def load(live: Path | None = None) -> dict:
             "engine_preview": engine_preview(live / "engine_paper"),
             "tabpfn": tabpfn_forecasts(live / "tabpfn_forecasts"),
             "out_cur": _read(live / "outliers" / "current.csv"), "out_rec": _read(live / "outliers" / f"records_{SEASON}.csv"),
-            "out_sum": _json(live / "outliers" / "summary.json")}
+            "out_sum": _json(live / "outliers" / "summary.json"),
+            "agree_sum": _json(live / "agreement" / "summary.json"), "agree_cur": _read(live / "agreement" / "current.csv")}
 
 
 def _json(path: Path) -> dict | None:
@@ -362,7 +365,7 @@ def openmarkets_card(oc: pl.DataFrame) -> str:
              f'${float(r["median_avail"]):,.0f}' if r["median_avail"] not in (None, "") else "–"] for r in x.to_dicts()]
     return ('<div class="card"><h3>Prediction markets vs DraftKings</h3>' +
             table(["Venue", "DK props quoted at DK's line", "Mean no-vig gap", "Median $ available"], rows, "num") +
-            f'<p class="note">Run {esc(fmt_dt(last))} ET, from OpenMarkets (read-only). A record next to Action Network and ParlayAPI; '
+            f'<p class="note">Run {esc(fmt_dt(last))} ET, from OpenMarkets (read-only). A record next to the ParlayAPI lines; '
             'S1 does not use these prices. The gap is the mean absolute difference in no-vig P(over) at the same line.</p></div>')
 
 
@@ -388,7 +391,7 @@ def polymarket_card(pm: dict | None) -> str:
             'One snapshot, unvalidated. Polymarket US only; the best-price line on each pick also covers Kalshi and Novig.</p></div>')
 
 
-BEST_VENUES = ("DraftKings, FanDuel, BetMGM, BetRivers and Caesars (Action Network), DraftKings and FanDuel (ParlayAPI), "
+BEST_VENUES = ("DraftKings and FanDuel (ParlayAPI; BetMGM, BetRivers and Caesars from Action Network only through week 4, when it stopped serving props), "
                "Polymarket US (taker fee 0.0695 × p × (1 − p)), Kalshi (read directly; taker fee 0.07 × p × (1 − p) × the series' "
                "multiplier, 1 on these props) and Novig (taker fee 0.03 × p × (1 − p) before kickoff from December 1, none before that)")
 
@@ -425,10 +428,10 @@ def parlay_card(pc: pl.DataFrame) -> str:
              f'{int(r["same_line"]) / int(r["n_both"]):.0%}' if r["n_both"] not in (None, "", "0") else "–",
              f'{float(r["mean_p_gap_pts"]):.1f} pts' if r["mean_p_gap_pts"] not in (None, "") else "–"] for r in x.to_dicts()]
     left = x["credits_left"].drop_nulls()
-    return ('<div class="card"><h2>Second price source</h2>' +
+    return ('<div class="card"><h2>Line sources: ParlayAPI vs Action Network</h2>' +
             table(["Book", "ParlayAPI props", "Action Network props", "In both", "Same line", "P(over) gap at same line"], rows, "num") +
-            f'<p class="note">Run {esc(fmt_dt(last))} ET. ParlayAPI (DraftKings, FanDuel) is a record next to Action Network; S1 still picks from '
-            'Action Network, whose book set the rule was locked on. The gap is the mean absolute difference in de-vigged P(over) where both list the same line.'
+            f'<p class="note">Run {esc(fmt_dt(last))} ET. Official S1 is scored on ParlayAPI (DraftKings, FanDuel) from week 9; Action Network stopped serving props after week 4, '
+            'so its columns are empty after that. The gap is the mean absolute difference in de-vigged P(over) where both list the same line.'
             + (f' ParlayAPI requests left this month: {esc(left[-1])}.' if left.len() else "") + '</p></div>')
 
 
@@ -702,7 +705,7 @@ def ats_section(runs: pl.DataFrame, rec: pl.DataFrame, now: dt.datetime, yv: pl.
             'spreads (2022-2025 backtest); its case is closing-line value from opening lines (2008-2024). Labels follow the '
             'pre-registered rules; they are tracker records, not recommendations.</p>')
     if not runs.height:
-        return head + '<p class="empty">No ATS runs yet. The first scheduled S1 run records this week\'s games.</p></section>'
+        return head + '<p class="empty">No ATS runs yet. An S1 run, started by hand, records this week\'s games.</p></section>'
     wk = int(runs["week"].cast(pl.Int64).max())
     cur = runs.filter(pl.col("week").cast(pl.Int64) == wk)
     latest = cur.sort("run_utc", descending=True).unique("game_id", keep="first").sort(["start_time", "game_id"]).to_dicts()
@@ -783,7 +786,7 @@ def pa_section(pa: pl.DataFrame, rec: pl.DataFrame, now: dt.datetime, live: Path
         blocks.append(game_block(g, rows, now, body))
     return ('<section class="block" id="parlay"><div class="sechead"><div><p class="eyebrow">Separate record · not pooled</p>'
             f'<h2>Week {wk}, S1 on ParlayAPI lines: {cur.height} picks</h2></div></div>'
-            '<p class="lede">Same rule and model, scored on ParlayAPI\'s DraftKings and FanDuel lines, so it runs as soon as DraftKings posts. '
+            '<p class="lede">Same rule and model, scored on ParlayAPI\'s DraftKings and FanDuel lines, so it can run as soon as DraftKings posts, once an S1 run is started by hand. '
             'The books-disagree vote here compares DraftKings with FanDuel only, so this record is kept apart from official S1. Unvalidated, like S1.</p>'
             + (COLHEAD + f'<div class="games">{"".join(blocks)}</div>' if blocks else f'<p class="empty">No week {wk} props met all four signals.</p>')
             + '</section>')
@@ -828,7 +831,7 @@ def chart_edge(rows: list[dict]) -> str:
     """Dumbbell per open pick: break-even for the price (hollow ring) to the model's win probability (filled dot), with
     DraftKings' de-vigged market as a tick. Rows from both records, tagged."""
     if not rows:
-        return '<p class="empty">No open picks right now. Picks appear here after the next run and stay until kickoff.</p>'
+        return '<p class="empty">No open picks right now. Picks appear here after the next S1 run, which is started by hand, and stay until kickoff.</p>'
     rows = sorted(rows, key=lambda r: r["p_model"] - r["be"], reverse=True)
     lo, hi = 0.30, 1.0
     left, right, top, rh = 250, 24, 14, 34
@@ -1276,17 +1279,32 @@ JS = """
     el.addEventListener('focus',function(){if(keyed(el))showAt(el)});
     el.addEventListener('blur',hideTip);
   });
-  // tabs (remembered per viewer; #ats deep-links)
+  // tabs (remembered per viewer; #mix, #engine ... open that tab, and any other #id opens the tab that holds it)
   var tabs=document.querySelectorAll('.tabs button');
-  function showTab(t){
+  var tabNames=[].map.call(tabs,function(b){return b.getAttribute('data-tab')});
+  function showTab(t,keepHash){
     hideTip();
-    tabs.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-tab')===t?'true':'false')});
+    var bar=document.querySelector('.tabs');
+    tabs.forEach(function(b){
+      var on=b.getAttribute('data-tab')===t;b.setAttribute('aria-selected',on?'true':'false');
+      if(on&&bar)bar.scrollLeft=Math.max(0,b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2);
+    });
     document.querySelectorAll('.tabpane').forEach(function(p){p.hidden=p.id!=='tab-'+t});
     try{localStorage.setItem('tab',t)}catch(e){}
+    if(!keepHash&&window.history&&history.replaceState){try{history.replaceState(null,'','#'+t)}catch(e){}}
+  }
+  window.nflShowTab=showTab;
+  function fromHash(){
+    var h='';try{h=decodeURIComponent((location.hash||'').slice(1))}catch(e){}
+    if(!h)return false;
+    var el=document.getElementById(h),pane=el&&el.closest?el.closest('.tabpane'):null;
+    if(tabNames.indexOf(h)>-1){showTab(h,true);if(pane)el.scrollIntoView();return true}
+    if(pane){showTab(pane.id.slice(4),true);el.scrollIntoView();return true}
+    return false;
   }
   tabs.forEach(function(b){b.addEventListener('click',function(){showTab(b.getAttribute('data-tab'))})});
-  var t0=(location.hash==='#ats')?'ats':'s1';try{if(location.hash!=='#ats'){t0=localStorage.getItem('tab')||'s1'}}catch(e){}
-  showTab(t0);
+  window.addEventListener('hashchange',fromHash);
+  if(!fromHash()){var t0='s1';try{t0=localStorage.getItem('tab')||'s1'}catch(e){}if(tabNames.indexOf(t0)<0)t0='s1';showTab(t0,true)}
   var tb=document.getElementById('themebtn');
   function curTheme(){var t=document.documentElement.getAttribute('data-theme');if(t)return t;return(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}
   try{var st=localStorage.getItem('theme');if(st)document.documentElement.setAttribute('data-theme',st)}catch(e){}
@@ -1588,7 +1606,7 @@ def mix_section(data: dict, now: dt.datetime) -> str:
             'scale, with the tick at the fair probability.</p>'
             '<p class="note"><b>Pinnacle</b> chips show Pinnacle\'s no-vig chance of the pick\'s side (PinnRadar feed), for '
             'reference: Pinnacle takes small prop bets and is not a US venue. <b>CLV</b> chips appear once a close snapshot '
-            '(about 20 and 6 minutes before kickoff) exists: the pick\'s expected return at DraftKings\' price if that close is '
+            'exists (the props-close job is started by hand, about 20 minutes before a kickoff; nothing runs it on a timer, so a pick whose job nobody started has no CLV chip): the pick\'s expected return at DraftKings\' price if that close is '
             'the truth. Record only, unvalidated, and not part of any rule (<a href="' + REPO + 'docs/props_clv_rules.md">rules</a>).</p>')
     if not runs.height:
         return head.format(title="Props mix: first run pending") + '<p class="empty">No runs yet.</p></section>'
@@ -1707,6 +1725,7 @@ MIX_JS = """
   if(!document.querySelector('button[data-mix="sort"][data-val="'+st.sort+'"]'))st.sort='game';
   if(!document.querySelector('button[data-mix="nv"][data-val="'+st.nv+'"]'))st.nv='0';
   function apply(){
+    var done=window.fxFlip?fxFlip(document.getElementById('tab-mix'),'.pick'):null;
     bs.forEach(function(b){b.setAttribute('aria-pressed',st[b.getAttribute('data-mix')]===b.getAttribute('data-val')?'true':'false')});
     var g=document.getElementById('mixgames'),f=document.getElementById('mixflat');
     g.hidden=st.sort!=='game';f.hidden=st.sort==='game';
@@ -1726,6 +1745,7 @@ MIX_JS = """
     });
     g.querySelectorAll('.game').forEach(function(x){x.hidden=!!x.querySelector('.pick')&&!x.querySelector('.pick:not([hidden])')});
     var c=document.getElementById('mixcount');if(c)c.textContent=n+' pick'+(n===1?'':'s')+' shown';
+    if(done)done();
     try{localStorage.setItem('mix-filters',JSON.stringify(st))}catch(e){}
   }
   bs.forEach(function(b){b.addEventListener('click',function(){st[b.getAttribute('data-mix')]=b.getAttribute('data-val');apply()})});
@@ -1761,7 +1781,7 @@ def preview_section(pv: tuple[pl.DataFrame, dict | None] | None) -> str:
     head = ('<section class="block"><div class="sechead"><div><p class="eyebrow">Provisional · paper only · unvalidated</p>'
             '<h2>Engine sides before kickoff</h2></div></div>'
             '<p class="lede">Each engine\'s sides with an edge of 0.03 or more against the latest Novig book recorded so far, '
-            'refreshed after every recorder run. Books are saved only within about 6 hours of a kickoff, so a game\'s sides '
+            'refreshed after every Novig recorder run (the recorder is started by hand, not on a timer). Books are saved only within about 6 hours of a kickoff, so a game\'s sides '
             'appear from then. Sides can come and go as prices and injury news change; the official fills use the last book '
             'before kickoff and are graded after the week.</p>')
     df, run = pv if pv else (pl.DataFrame(), None)
@@ -1801,7 +1821,7 @@ def outliers_section(data: dict, now: dt.datetime) -> str:
            '<h2>Outliers right now</h2></div></div>'
            '<p class="lede">Sides whose best price (DraftKings, FanDuel, Novig, Kalshi or Polymarket US) is at least 5% better '
            'than the next best, Pinnacle included, and at least 3% better than Pinnacle\'s no-vig price under both de-vig '
-           'methods. Pinnacle is polled hourly, and every 15 minutes within 3 hours of a kickoff. Each side is recorded the '
+           'methods. Pinnacle is polled only when someone starts the Outliers job by hand, once per start (the job skips a start that is under 15 minutes after the last poll, and stops at 55 PinnRadar calls a day); nothing polls on a timer, so the table is as old as its poll time. Each side is recorded the '
            'first time it qualifies and graded on closing-line value against Pinnacle\'s last quote before kickoff.</p>')
     cur = data.get("out_cur")
     if cur is None or not cur.height:
@@ -1860,6 +1880,48 @@ def outliers_section(data: dict, now: dt.datetime) -> str:
     return out + '</section>'
 
 
+def agreement_section(data: dict) -> str:
+    """Agreement tab (docs/agreement_rules.md): which trackers flagged the same prop side, and how each group did against
+    Pinnacle's close. Record only, unvalidated; rebuilt only when someone starts the Agreement job. Visuals: ui/agree.py."""
+    s = data.get("agree_sum")
+    out = ('<section class="block"><div class="sechead"><div><p class="eyebrow">Record only · unvalidated · not advice</p>'
+           '<h2>Where the trackers agree</h2></div></div>'
+           '<p class="lede">Each prop side that the props mix (M), Engine A (A), Engine B (B), the TabPFN rule (T) or the outliers tracker (O) '
+           'recorded is matched to the others on the exact player, stat, line and side. The letters on a card show who flagged it. '
+           'Game lines are not here. Nothing on this tab is a new pick except the TabPFN rule (a forecast that beats the best DraftKings/FanDuel '
+           'price by 3%+, pass and rush attempts only). Engine sides are provisional until the week is run. The page is as old as the last '
+           'time someone started the Agreement job by hand.</p>')
+    if not s or not s.get("rows"):
+        return out + '<p class="waiting">No ledger yet.</p></section>'
+    cur = data.get("agree_cur")
+    out += (f'<p class="note">Ledger built {esc(s["built_utc"])} UTC · {s["rows"]:,} sides · '
+            f'{s["unmatched_outliers"]:,} outlier players left out because no single roster match was found.</p>')
+    out += '<h3 class="subh">Open sides flagged by two or more trackers</h3>'
+    if cur is None or not cur.height:
+        out += '<p class="empty">None at the last build.</p>'
+    else:
+        out += Ag.overview(cur, fmt_dt)
+    out += '</section>'
+    for phase, title, note in (("sample", "Sample: games from Sunday, Dec 6 on", "Counted in the one look after week 18."),
+                               ("descriptive", "Descriptive: weeks 11-12 and Thursday of week 13", "Visible before the rules were written; never counted.")):
+        ph = s["phases"][phase]
+        out += (f'<section class="block"><div class="sechead"><div><p class="eyebrow">{"Descriptive until week 18" if phase == "sample" else "Descriptive only"}</p>'
+                f'<h2>{esc(title)}</h2></div></div><p class="lede">{esc(note)} CLV = Pinnacle closing no-vig chance (power) divided by that flag\'s own entry price, minus 1. '
+                'A side has a close only if the Pinnacle close job and the outliers job were started within 30 minutes before kickoff. '
+                'Bars fill to the right when the flag beat the close.</p>')
+        if not ph["rows"]:
+            out += '<p class="waiting">Nothing yet.</p></section>'
+            continue
+        out += (f'<p class="note">Weeks {", ".join(str(w) for w in ph["weeks"])}.</p>'
+                + Ag.label_board(ph["labels"], ph["with_close"], ph["rows"]) + '</section>')
+    ol = s.get("one_look", {}).get("comparisons", {})
+    out += ('<section class="block"><div class="sechead"><div><p class="eyebrow">Judged once, after week 18</p><h2>Does agreement help?</h2></div></div>'
+            '<p class="lede">Each card compares one tracker\'s own price: CLV when another tracker agrees against CLV when it stands alone. A comparison is judged only '
+            'with 30+ rows with a close in each arm from 5+ sample weeks; the family is chosen from those counts. Until then these are counts and averages, with no verdict.</p>')
+    out += Ag.compare_cards(ol, 30, 5) if ol else '<p class="waiting">Nothing yet.</p>'
+    return out + '</section>'
+
+
 def tabpfn_forecasts(folder: Path) -> tuple[pl.DataFrame, dict | None]:
     """Newest week's T-props-1 forecasts (scripts/props_ml_forecast.py) and its run record; empty if none yet."""
     dirs = sorted(d for d in folder.glob("*_w*") if (d / "forecasts.parquet").exists()) if folder.exists() else []
@@ -1879,10 +1941,10 @@ def tabpfn_section(data: dict) -> str:
             '<p class="lede">A tabular model that learned from 2022-2023 and was tested once on 2024-2025, where it beat the frozen '
             'baseline on pass and rush attempts. Each row is a range, not a bet: the middle half of outcomes sits between the 25% and '
             '75% marks. Nothing on this tab is a bet. Whether the model is more accurate than the sportsbooks\' own numbers is '
-            'judged on weeks 14-18 and later, in docs/props_tabpfn_price_preregistration.md. Backups appear with small expected '
+            'judged on weeks 13-18 and later, in docs/props_tabpfn_price_preregistration.md. There is no schedule: each run is started by hand, and a game is dropped, not back-filled, if it kicks off before its forecast is saved. Backups appear with small expected '
             'numbers because they may be asked to play; a game is listed once and its forecast is never rewritten.</p>')
     if not man or not fc.height:
-        return head + '<p class="waiting">No forecasts saved yet. The first week is week 14.</p></section>'
+        return head + '<p class="waiting">No forecasts saved yet. The first sample week is week 13 (games that have not kicked off when their forecast is committed).</p></section>'
     wk = f'{man["season"]} week {man["week"]}'
     out = head + f'<p class="note">{esc(wk)} · built from information known before each kickoff · forecast run {esc(man["run_utc"][:16].replace("T", " "))} UTC.</p>'
     for key, label in TABPFN_MARKETS:
@@ -1907,7 +1969,7 @@ def engine_section(data: dict) -> str:
             'descriptive numbers; the pass or fail is decided once, after week 18, on all eight weeks.</p>')
     tm = data.get("engine_interim")
     if not tm:
-        body = '<p class="waiting">No sample week graded yet. Week 11 is graded the Wednesday after its games.</p>'
+        body = '<p class="waiting">No sample week graded yet. A sample week is graded when the Engine Test M job is started by hand after its games; nothing runs it on a timer.</p>'
     else:
         wk = tm.get("weeks_in", [])
         span = f"week {wk[0]}" if len(wk) == 1 else f"weeks {wk[0]}-{wk[-1]}"
@@ -1932,7 +1994,7 @@ def engine_section(data: dict) -> str:
             'who did not play is void. Each engine is scored on its own.</p>')
     ps = data.get("engine_paper")
     if not ps or not any(r["fills"] for r in ps["engines"].values()):
-        return out + '<p class="waiting">No paper fills yet. The first are recorded for week 11.</p></section>'
+        return out + '<p class="waiting">No paper fills yet. They are recorded when the Engine Test M job is started by hand after a sample week (weeks 11-18).</p></section>'
     rows = []
     for e, r in ps["engines"].items():
         roi = "–" if r["roi"] is None else fmt_pct(r["roi"], 1, sign=True)
@@ -1964,8 +2026,8 @@ def pages_banner(pg: dict | None) -> str:
     dk = f'DraftKings and FanDuel from the tracker pull at {when(pg["snap_at"])}' if pg.get("snap_at") else "no DraftKings/FanDuel pull saved"
     return (f'<div class="note pagesbar"><b>Live page.</b> Exchange prices (Novig, Polymarket US, Kalshi) fetched '
             f'{when(pg["refreshed"])} for {pg["n"]} open props-mix picks, shown as "Live now" under each pick; {esc(dk)}. '
-            'Refreshes about every 30 minutes. '
-            f'<a href="{esc(pg["actions"])}">Refresh now</a> (Run workflow, then reload in about 2 minutes). '
+            'Nothing refreshes it on a timer: it updates only when you click Refresh now. '
+            f'<a href="{esc(pg["actions"])}">Refresh now</a> (sign in to GitHub, press Run workflow, then reload this page in about 2 minutes). '
             'Records and grades use each pick\'s own run, not these prices.</div>')
 
 
@@ -2151,7 +2213,7 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
         f'<a href="{REPO}docs/s1_live_rules.md">tracker rules</a> · <a href="{REPO}docs/simulator_confirm.md">season test</a>.</li>'
         f'<li>Season test: pass only if at least {PASS_N} bets in at least {PASS_WEEKS} weeks and the week-clustered ROI interval has its lower end above 0. This page does not decide that.</li>'
         f'<li>Weekly recaps (why each pick landed where it did): <a href="{REPO}docs/recaps/">docs/recaps</a>, written after each week is graded.</li>'
-        '<li>The official pick for a game is the last run before kickoff. Nothing is edited after kickoff. A player who does not play is void.</li>'
+        '<li>The official pick for a game is the last run before kickoff. Runs are started by hand, so a game with no run before kickoff has no official pick, and a missed week is not filled in later. Nothing is edited after kickoff. A player who does not play is void.</li>'
         '<li>Results come from nflverse player stats and snap counts, which can lag a game by hours. Injury news is ESPN at the time of each run, saved in <code>data/live/injuries</code>.</li>'
         '</ul></footer>')
 
@@ -2159,10 +2221,10 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
         '<title>S1 Live Tracker</title>'
         '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">'
-        f'<style>{CSS}{Tr.TABLE_CSS}{Tr.CSS}{Fx.css()}{Cd.CSS}</style>'
+        f'<style>{CSS}{Tr.TABLE_CSS}{Tr.CSS}{Fx.css()}{Cd.CSS}{Ag.CSS}{Nv.CSS}</style>'
         '<div class="wrap">'
         f'<header class="top"><div><h1>S1 Live Tracker</h1><p class="sub">2026 NFL player props · rule S1, all four signals agree</p></div>'
-        f'<div class="stamp">{esc(stamp)} <button type="button" class="themebtn" id="themebtn" aria-label="Switch between dark and light theme">Theme</button></div></header>'
+        f'<div class="stamp">{esc(stamp)} {Nv.SEARCH_BUTTON}<button type="button" class="themebtn" id="themebtn" aria-label="Switch between dark and light theme">Theme</button></div></header>'
         '<div class="notice">Unvalidated rule. These are tracker records of what S1 selected, not recommendations.</div>'
         f'{pages_banner(data.get("pages"))}'
         '<nav class="tabs" role="tablist"><button type="button" role="tab" data-tab="s1" aria-selected="true">Player props (S1)</button>'
@@ -2171,17 +2233,19 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
         '<button type="button" role="tab" data-tab="engine" aria-selected="false">Engine</button>'
         '<button type="button" role="tab" data-tab="tabpfn" aria-selected="false">TabPFN</button>'
         '<button type="button" role="tab" data-tab="outliers" aria-selected="false">Outliers</button>'
+        '<button type="button" role="tab" data-tab="agreement" aria-selected="false">Agreement</button>'
         '<button type="button" role="tab" data-tab="trends" aria-selected="false">Trends</button></nav>'
         f'<div class="tabpane" id="tab-trends" hidden>{Tr.section(data, now)}</div>'
         f'<div class="tabpane" id="tab-engine" hidden>{engine_section(data)}</div>'
         f'<div class="tabpane" id="tab-tabpfn" hidden>{tabpfn_section(data)}</div>'
         f'<div class="tabpane" id="tab-outliers" hidden>{outliers_section(data, now)}</div>'
+        f'<div class="tabpane" id="tab-agreement" hidden>{agreement_section(data)}</div>'
         f'<div class="tabpane" id="tab-mix" hidden>{mix_section(data, now)}</div>'
         f'<div class="tabpane" id="tab-ats" hidden>{ats_section(data.get("ats_runs", pl.DataFrame()), data.get("ats_rec", pl.DataFrame()), now, data.get("ats_yv"))}</div>'
         f'<div class="tabpane" id="tab-s1">{board}{week_html}{pa_section(pa_raw, rec, now, live, stats)}{charts}{breakdowns}{ops_html}'
         + ('<section class="block"><div class="sechead"><div><p class="eyebrow">Official S1</p><h2>Earlier weeks</h2></div></div><div class="games">' + "".join(old) + "</div></section>" if old else "")
         + '</div>'
-        + f'{foot}</div><script>{JS}{MIX_JS}{Tr.TABLE_JS}{Tr.JS}{Fx.JS}{Cd.JS}</script>')
+        + f'{foot}</div>{Nv.HTML}<script>{Nv.HELPERS}{JS}{MIX_JS}{Tr.TABLE_JS}{Tr.JS}{Fx.JS}{Cd.JS}{Ag.JS}{Nv.JS}</script>')
 
 
 def write(now: dt.datetime | None = None, out: Path | None = None) -> Path:
@@ -2195,7 +2259,7 @@ def write(now: dt.datetime | None = None, out: Path | None = None) -> Path:
 # committed files under data/live/. This only re-prices this week's open props-mix picks at the venues right now, so
 # the public page can show a "Live now" line under each pick: Novig, Polymarket US and Kalshi are fetched at build time;
 # DraftKings and FanDuel come from the newest saved ParlayAPI snapshot (no new ParlayAPI request).
-ACTIONS = "https://github.com/wbblanck/nfl-betting-model/actions/workflows/pages.yml"
+ACTIONS = "https://github.com/wbblanck/Sports-model/actions/workflows/pages.yml"
 
 
 def snapshot_time(snap: Path | None) -> dt.datetime | None:

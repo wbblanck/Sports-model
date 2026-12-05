@@ -18,7 +18,7 @@ pick lists.
 | D1 P1 on DK/FD only; D2 higher line's under below −120 (replace R1-R3, P1 after the Action Network outage) | test 2026 wk 9-18 | pending (`docs/dkfd_rules_preregistration.md`) |
 | E1-E2 exchange (Kalshi / BettorEdge) 3+ points from DK's no-vig price | explore 2026 wk 5-8, confirm wk 9-18 | pending, judged after week 18 (`docs/sharp_soft_confirm.md`) |
 
-Interim 2026 numbers (descriptive only): `docs/grade_2026.md`, refreshed every Tuesday by `fetch-props.yml`.
+Interim 2026 numbers (descriptive only): `docs/grade_2026.md`, refreshed when someone dispatches `fetch-props.yml` (no timer runs it; docs/scheduler.md).
 
 ## Layout
 
