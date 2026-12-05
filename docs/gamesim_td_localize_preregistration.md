@@ -54,3 +54,12 @@ Yard-line bins: 1, 2, 3, 4-5, 6-10, 11-20, 21-30, 31-40, 41-50, 51-60, 61-70, 71
 `scripts/gamesim_td_localize.py` writes `data/backtests/gamesim_td_localize.json` and prints the tables; results go in a new section of
 `docs/gamesim_rules_results.md`. Nothing here changes a table or rule. The engine stays unusable for totals and spreads; the held-out check (2026
 weeks 14-18, once, on or after 2027-01-13) is unchanged. No betting claim.
+
+## Amendments (2026-12-05, written after the first run printed its tables and before any verdict; the first run crashed on a zero before finishing)
+1. **Counter fix.** The first run showed the engine with gains of 40+ yards from 21-40 yards out (0.15-0.18 per game), which cannot exist in real data: real
+   touchdown gains equal the distance, the engine's raw gain is not capped. The gains 20+/40+ counters now use `min(yards, pre-snap yard line)`. Observation only, no change to the simulation.
+2. **Zero real touchdowns.** In 2026 weeks 1-12 the 91-99 bin has no real touchdown, so its engine/real ratio and z are undefined (z set to 0 = no information). The L2
+   prediction is judged on the bins with a defined ratio (81-90 in 2026; 81-90 and 91-99 in 2025).
+3. **Flag accounting read two ways.** "Flagged bins' touchdown gaps" is ambiguous: the *literal* reading takes both parts (snap and rate) of any bin flagged on any
+   measure in both samples; the *part-specific* reading takes the snap part if snaps are flagged and the rate part if touchdowns per snap are flagged. Both are reported;
+   the 70% rule is judged on the literal reading, the part-specific one is the cautious bound.

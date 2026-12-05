@@ -94,8 +94,8 @@ def main():
             tr, tr_se = ratio_se(a["td"][:, b], a["n"][:, b]); ts = sb["td"][b] / n_s
             g20r, g20se = mean_se(a["g20"][:, b]); g20s = sb["g20"][b]
             g40r, g40se = mean_se(a["g40"][:, b]); g40s = sb["g40"][b]
-            zs = {"n": (n_s - n_r) / n_se, "run": (rs - rr) / rr_se, "td": (ts - tr) / tr_se,
-                  "g20": (g20s - g20r) / g20se if g20se > 0 else 0.0, "g40": (g40s - g40r) / g40se if g40se > 0 else 0.0}
+            zf = lambda d_, se_: float(d_ / se_) if se_ > 0 else 0.0   # no real variation (e.g. no real touchdown in the bin): no information  # noqa: E731
+            zs = {"n": zf(n_s - n_r, n_se), "run": zf(rs - rr, rr_se), "td": zf(ts - tr, tr_se), "g20": zf(g20s - g20r, g20se), "g40": zf(g40s - g40r, g40se)}
             dn_ = (n_r - n_s) * tr
             dr_ = (tr - ts) * n_s
             o["bins"][NAMES[b]] = {"n_real": n_r, "n_sim": float(n_s), "run_real": rr, "run_sim": float(rs), "td_rate_real": tr, "td_rate_sim": float(ts),
@@ -126,10 +126,12 @@ def main():
         print("L3 fumble cancellation: engine drawn TD %.3f, cancelled %.3f per game; real offensive TD with a lost fumble %.3f per game" % (
             sd["td_drawn"], sd["td_fum_cancel"], fl.mean()))
         o["l3"] = {"drawn": float(sd["td_drawn"]), "cancelled": float(sd["td_fum_cancel"]), "real_td_with_fumble_lost": float(fl.mean())}
-        ratio = {NAMES[b]: o["bins"][NAMES[b]]["td_rate_sim"] / o["bins"][NAMES[b]]["td_rate_real"] for b in range(NB)}
-        print("L2 engine/real TD-per-snap ratio:", {k: round(v, 2) for k, v in ratio.items()})
+        ratio = {NAMES[b]: (o["bins"][NAMES[b]]["td_rate_sim"] / o["bins"][NAMES[b]]["td_rate_real"]) if o["bins"][NAMES[b]]["td_rate_real"] > 0 else None
+                 for b in range(NB)}
+        print("L2 engine/real TD-per-snap ratio (None: no real touchdown in the bin):", {k: (None if v is None else round(v, 2)) for k, v in ratio.items()})
         o["l2_ratio"] = ratio
-        o["l2_consistent"] = bool(ratio["81-90"] <= ratio["51-60"] - 0.15 and ratio["91-99"] <= ratio["51-60"] - 0.15)
+        chk = [b for b in ("81-90", "91-99") if ratio[b] is not None]           # amendment 2: undefined ratios are left out
+        o["l2_consistent"] = bool(chk and all(ratio[b] <= ratio["51-60"] - 0.15 for b in chk))
         print("L2 prediction (ratios at 81-90 and 91-99 at least 0.15 below 51-60):", "consistent" if o["l2_consistent"] else "not consistent")
         out[nm] = o
         flags[nm] = {b: {m: abs(o["bins"][b]["z"][m]) >= 2 for m in ("n", "run", "td", "g20", "g40")} for b in NAMES}
@@ -148,18 +150,23 @@ def main():
     # touchdown gap held by flagged bins (snap part counts if the snap-count or run-share is flagged, rate part if the rate is flagged)
     tot = {}
     for nm in samples:
-        inside = outside = 0.0
-        for i, b in enumerate(NAMES):
-            x = out[nm]["bins"][b]
-            part = (x["td_gap_snaps"] if both[b]["n"] else 0.0) + (x["td_gap_rate"] if both[b]["td"] else 0.0)
-            if i < INSIDE:
-                inside += part
-            else:
-                outside += part
-        tot[nm] = {"inside_10": inside, "outside_10": outside, "all_flagged": inside + outside, "gap": out[nm]["td_gap"]["direct"],
-                   "l3_cancel": out[nm]["l3"]["cancelled"]}
-        print(nm, "TD gap in flagged bins: inside %.3f outside %.3f total %.3f of gap %.3f; L3 cancelled %.3f" % (
-            inside, outside, inside + outside, out[nm]["td_gap"]["direct"], out[nm]["l3"]["cancelled"]))
+        res_ = {"gap": out[nm]["td_gap"]["direct"], "l3_cancel": out[nm]["l3"]["cancelled"]}
+        for kind in ("literal", "part_specific"):       # literal: any measure flags the bin -> both parts; part_specific: snap part if n flagged, rate part if td flagged
+            inside = outside = 0.0
+            for i, b in enumerate(NAMES):
+                x = out[nm]["bins"][b]
+                if kind == "literal":
+                    part = (x["td_gap_snaps"] + x["td_gap_rate"]) if any(both[b].values()) else 0.0
+                else:
+                    part = (x["td_gap_snaps"] if both[b]["n"] else 0.0) + (x["td_gap_rate"] if both[b]["td"] else 0.0)
+                if i < INSIDE:
+                    inside += part
+                else:
+                    outside += part
+            res_[kind] = {"inside_10": inside, "outside_10": outside, "total": inside + outside}
+            print(nm, kind, "TD gap in flagged bins: inside %.3f outside %.3f total %.3f of gap %.3f; L3 cancelled %.3f" % (
+                inside, outside, inside + outside, res_["gap"], res_["l3_cancel"]))
+        tot[nm] = res_
     out["flagged_td"] = tot
     out["sim_counters"]["td_out"] = float(sd.get("td_out", 0.0))
     json.dump(out, open(BT / "gamesim_td_localize.json", "w"), indent=1, default=float)

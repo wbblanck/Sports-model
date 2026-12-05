@@ -417,7 +417,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
                 acc("n_out", (play & ~vb).sum()); acc("td_out", (td & ~vb).sum())     # snaps from a yard line outside 1-99
                 rs_ = run | scr
                 gn = play & vb & (comp | rs_)
-                for k, m_ in (("n", play & vb), ("run", play & vb & rs_), ("td", td & vb), ("g20", gn & (yards >= 20)), ("g40", gn & (yards >= 40))):
+                for k, m_ in (("n", play & vb), ("run", play & vb & rs_), ("td", td & vb), ("g20", gn & (np.minimum(yards, yl_pre) >= 20)), ("g40", gn & (np.minimum(yards, yl_pre) >= 40))):
                     dg_arr(k, 0)[:] += np.bincount(bi[m_], minlength=len(LOC_EDGES) - 1)
                 dn_ = np.clip(down_pre.astype(int), 1, 4) - 1
                 near = play & vb & (yl_pre <= 10)
