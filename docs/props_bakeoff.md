@@ -54,8 +54,8 @@ only (already exploration seasons: everything here is a hypothesis, not a confir
 | pass_yds | no: TabPFN stands | none | I-props-1, C-props-1 |
 | rush_att | no: TabPFN stands | none | I-props-1, C-props-1 |
 | rush_yds | no: TabPFN stands | none | I-props-1, C-props-1 |
-| rec | no: TabPFN stands | none | none |
-| rec_yds | no: TabPFN stands | none | C-props-1 |
+| rec | no contender qualified (TabPFN is not a candidate in rec; B-1.1 stands) | none | none |
+| rec_yds | no contender qualified (TabPFN is not a candidate in rec_yds; level with B-1.1) | none | C-props-1 |
 
 ## Reported: each arm minus the frozen baseline (Holm over 18)
 
@@ -161,9 +161,9 @@ Scoring took about 55 minutes in total over three passes (the first two stopped 
 
 ## Plain-language reading (written after the run; does not change any rule or verdict)
 
-**Result: nobody beat TabPFN in any of the six markets.** TabPFN stands. TabICLv2 is a close second, CatBoost is clearly behind.
+**Result: nobody beat TabPFN in the four markets where TabPFN is the candidate (pass_att, pass_yds, rush_att, rush_yds); in rec and rec_yds TabPFN is not a candidate and nobody beat Engine B-1.1.** TabICLv2 is a close second, CatBoost is clearly behind.
 
-- **TabICLv2** came within about 1-2% of TabPFN's forecast error in the passing and rushing markets, but was a little worse in pass yards, rush attempts and rush yards (1.4%, 1.6%, 1.7% higher error; each clearly more than chance after the multiple-test correction). In receptions it was better than TabPFN (3.0% lower), but TabPFN is the weak model in that market (it is worse than Engine B-1.1 there, as found before), and TabICLv2 is only level with B-1.1 (0.1% worse), so that is not a win over what we already run. In receiving yards TabPFN, TabICLv2 and B-1.1 are all level.
+- **TabICLv2** came within about 1-2% of TabPFN's forecast error in the passing and rushing markets, but was a little worse in pass yards, rush attempts and rush yards (1.4%, 1.6%, 1.7% higher error; each passes the registered multiple-test correction, but see the fit-noise caveat below: these gaps are only about 1.5 to 2 times TabICLv2's own refit noise, so read them as 'worse in this run', not as proven). In receptions it was better than TabPFN (3.0% lower), but TabPFN is the weak model in that market (it is worse than Engine B-1.1 there, as found before), and TabICLv2 is only level with B-1.1 (0.1% worse), so that is not a win over what we already run. In receiving yards TabPFN, TabICLv2 and B-1.1 are all level.
 - **CatBoost** was worse than TabPFN in five of six markets, by 3% to 15%, and level with or worse than B-1.1 everywhere. In receptions it beat TabPFN (2.3%) but again not B-1.1. Remember what this CatBoost was: it predicts the average, and the spread comes from one fixed number per market, the same recipe as the ridge model. A CatBoost that predicts its own spread was not tested; this result says "CatBoost with one spread number loses", not that no CatBoost could win.
 - **The three-way average** (the combination in the model list you pasted) was no better than TabPFN alone in the four markets TabPFN is being carried in, and clearly worse in pass yards and rush yards. It only helped in receptions, which is the market where TabPFN is weak. It is reported only; it could never have been the winner under the registered rules.
 - **What this does to the live plan: nothing.** TabPFN's week-14 forecasts and the price test on pass attempts and rush attempts go ahead unchanged. No new model is proposed for a 2024-25 confirm, so 2024-25 stays untouched.
@@ -173,3 +173,10 @@ Scoring took about 55 minutes in total over three passes (the first two stopped 
 **Housekeeping to be upfront about.** The placebo check (models fitted on scrambled answers should not beat a no-information forecast) needed two amendments before any real score was read, both written down with their evidence in the pre-registration: the first reference (the frozen baseline) was itself worse than a no-information forecast in pass yards, so it was replaced; then one cell (TabICLv2, pass yards) tripped by chance on a single shuffle and was re-checked over five more shuffles, which swung both ways around zero. Neither change touches the winner rule.
 
 **Claims in the pasted model list that were checked.** TabICLv2 (Inria, 2026, regression, open BSD-3 weights) and CatBoost (Apache-2.0) are real and were licence-checked. Mitra, TabDPT, TabFM, LimiX, MotherNet and TabR were not verified or tested. "Your existing XGBoost model" is only partly right: Engine B-1.1 uses XGBoost for the three yardage markets and other models for counts.
+
+## Reading notes added 2026-12-05 after a devil's-advocate review (the registered verdicts and numbers above are unchanged)
+- **Verdict table, rec and rec_yds:** the script's label "TabPFN stands" is wrong for these two markets, because TabPFN was never carried there (rec: worse than B-1.1; rec_yds: level with it). The rows now read as above. In rec, TabICLv2's interval coverage (64.8 / 88.4 / 95.3%) matches a perfect forecast (64.3 / 88.6 / 95.4%) and TabPFN's does not (53.6 / 78.9 / 87.1%).
+- **"Worse" is not "proven worse".** TabPFN was chosen as the exploration winner on these same seasons and TabICLv2 got no such selection; TabPFN's pass_yds and rush_yds edge over B-1.1 did not hold on 2024-25 (docs/props_tabpfn_confirm.md); and one shuffle moved TabICLv2's pass_yds score by 1.55% in the wrong direction (SD about 0.9% over six shuffles). Single-fit gaps of 1.4-1.7% are therefore within about two standard deviations of fit noise, which the week bootstrap does not include.
+- **CatBoost caveat:** all six markets chose the smallest setting offered (depth 4, 150 trees), so the grid was cut off at its low end, and the arm had one spread number per market. Its losses are not a verdict on tree models.
+- **The three-way average included CatBoost,** a clearly weaker member; a TabPFN plus TabICLv2 average was not tested.
+- **CRPS is not a price result.** A 1-2% CRPS difference says little about betting value; only the prospective price test does.
