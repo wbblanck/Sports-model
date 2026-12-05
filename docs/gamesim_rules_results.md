@@ -148,7 +148,7 @@ Scrimmage touchdown gap by distance from the goal (real minus engine, per game; 
 | Total | | +0.459 (+0.249 / +0.229) | | +0.528 (+0.333 / +0.214) |
 
 - **L1 inside the 10.** The engine runs far too often there: run share at yards 1, 2, 3, 4-5 is 88 / 76 / 77 / 66% against 75 / 55 / 57 / 48% real in 2025 (z 5.3, 5.6, 5.7, 8.0) and
-  against 74 / 58 / 59 / 58% in 2026 (z 5.1, 4.8, 4.0, 2.8); at yards 6-10 the shares match (48% vs 48% / 46%). By down the engine runs 81-90% on first and second down at yards 1-3
+  against 74 / 58 / 59 / 58% in 2026 (z 5.1, 4.8, 4.0, 2.8); at yards 6-10 the shares match (48% vs 48% / 46%). By down the engine runs 81-87% on first and second down at yards 1-3
   where real runs 55-78%. But touchdowns per snap are within 1-8% of real in every inside-10 bin (no bin flagged), so the run share is not what costs touchdowns directly. What costs them is
   **snaps**: the engine has 6% fewer snaps inside the 10 (8.51 vs 9.03 per game; z -3.1 at the 4-5 bin in 2025 and at the 1-yard bin in 2026, not flagged in both). The 5-yard bucket structure
   fits the run-share pattern (yards 1-3 and 4-5 cannot differ in the engine's field-position term except through yards to go) but why snaps are short there is not found.
