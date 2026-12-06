@@ -56,7 +56,7 @@ file; every other side is already in another tracker's record. No other pick lis
 - **PinnRadar (Pinnacle) free key** (secret `PINN_API`): 100 requests a day in total, 429 until UTC midnight. One
   `prematch/fixtures?sport_id=5&include_specials=1` call returns every NFL prop; no price history. Props show max_risk 250.
   Used only for the record-only props CLV (docs/props_clv_rules.md) and a dashboard chip, never as a pick input.
-- Sandbox cannot reach Action Network or ESPN; fetch in GitHub Actions. Scheduled workflows run only from `main`.
+- Sandbox cannot reach Action Network. ESPN's API hosts (`site.api.espn.com`, `site.web.api.espn.com`, `sports.core.api.espn.com`) are open in Will's "API's" cloud environment (added 2026-12-06), so a session on it can read ESPN directly; on any other environment they are blocked, so fetch in GitHub Actions. Scheduled workflows run only from `main`.
 
 ## Player-prop engine (Will's blueprint, 2026-11-12; docs/engine/README.md)
 - `src/nflbet/engine/`: Engine A (`replication/`) and Engine B (`challenger/`) never import each other, a price, a line
