@@ -1,0 +1,33 @@
+# Live wind-and/or-rain unders C1 (unvalidated)
+
+Rules: docs/wind_rain_rules.md. **Not validated.** The rule comes from market-hawk's own look at 2018-2024, which is exploratory. This page records it on games after the rules were committed and grades final scores.
+Updated 2026-12-06T23:00Z.
+
+## Record (official picks: forecast wind >= 15 mph or rain/snow >= 1.0 mm)
+
+No graded picks yet.
+
+## By trigger (descriptive)
+
+| trigger | W | L | P | units |
+|---|---|---|---|---|
+| wind | 0 | 0 | 0 | +0.00 |
+| rain | 0 | 0 | 0 | +0.00 |
+| both | 0 | 0 | 0 | +0.00 |
+
+## By week
+
+| week | W | L | P | units |
+|---|---|---|---|---|
+
+## Every official pick
+
+| week | game | kickoff (UTC) | wind mph | rain mm | trigger | also in 8-15 kn wind tracker | line | under price | points | result | units |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+
+## Descriptive: every recorded outdoor game, flagged or not (not picks)
+
+| group | graded | unders | pushes |
+|---|---|---|---|
+| flagged | 0 | 0 | 0 |
+| not flagged | 0 | 0 | 0 |
