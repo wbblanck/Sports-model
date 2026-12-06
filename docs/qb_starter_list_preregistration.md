@@ -13,19 +13,21 @@ nothing else was read. This test asks whether listing only the depth-chart start
 
 ## The change under test (only the list, never the model)
 Frozen B-1.1 parameters (hash-checked, `data/backtests/engine_B-1.1_params.pkl.gz`), unchanged features, unchanged design.
-Two arms differ only in which quarterbacks are on a team-game's list (the `active` table passed to `features.build`):
-- **Full arm:** the list as the engines were built and tuned on it (weekly roster status ACT, as in `facts.active`).
-- **Starter arm:** from the full list, quarterbacks are kept only if (a) the team-game's depth-chart rank is 1, or (b) the
-  rank-1 quarterback is listed Out or Doubtful on the nflverse injury report for that game and this quarterback is the
-  lowest-numbered rank among the remaining listed quarterbacks. A team-game with no ranked quarterback keeps its full list.
+Both arms are built the way a live forecast is built (`engine.forecast`, as `scripts/engine_forecast.py` does): one week at a
+time, every fact of that week and later removed, the week's games added as unplayed team-games, and **rows only for players
+on the list** (nobody who played but was not listed), because a live forecast has no played rows. The arms differ only in the
+quarterbacks on the list:
+- **Full arm:** `forecast.projected_active` as live: the latest weekly roster row before the game's week with status ACT or
+  INA at QB/RB/WR/TE, minus anyone the nflverse injury report for that game's week lists Out or Doubtful (stand-in for the
+  ESPN statuses the live run uses). No depth-chart snapshot adjustment (2023 charts are weekly, not dated).
+- **Starter arm:** from the full-arm list, the quarterbacks are cut to one: the one with the lowest depth-chart rank on the
+  list (rank from the game's week chart, `facts.depth_rank`). An Out or Doubtful rank-1 quarterback is already off the list,
+  so the next-ranked one becomes the starter. A team-game with no ranked quarterback on the list keeps its full list.
   Running backs, receivers and tight ends are untouched.
-
-Clarification written before any outcome was read: if the team-game's rank-1 quarterback is not on the full list at all, he
-is treated like an Out quarterback (rule b applies to the lowest-numbered remaining rank).
 
 ## Sample and outcome
 - 2023 regular season, weeks 4-18 (a tune season of the engines; fit 2018-2021, tune 2022-2023; **2024 and 2025 are not read**).
-- Rows: quarterback rows present in both arms and B-1.1-eligible (`baselines.eligible(rows, "pass_att")`, decided from earlier
+- Rows: quarterback rows present in both arms (the starter) and B-1.1-eligible (`baselines.eligible(rows, "pass_att")`, decided from earlier
   games) in the full arm. A player who did not play has an outcome of 0 attempts and stays in.
 - Outcome: the player's actual pass attempts in that game. Features come from earlier games only (as in Test S).
 
@@ -53,6 +55,11 @@ is treated like an Out quarterback (rule b applies to the lowest-numbered remain
 Changing the rule, the cutoff, the sample or the pass criterion after reading any outcome; using 2024-2025; applying a pass
 to the live engines or TabPFN without a separate dated amendment to `docs/engine_preregistration.md`, which Will approves
 and which applies only to games from week 14 on.
+
+## Amendments
+- 2026-12-06 (before any 2023 outcome was read): the arms were first written as the training-style list (roster ACT, with
+  played rows). A live forecast has no played rows, so the arms were rewritten to follow the live recipe above. The sample,
+  statistics, pass criterion and validation are unchanged.
 
 ## Disclosure
 The week-13 diagnosis above was read before this file. No 2023 outcome (quarterback attempts) had been compared before it.
