@@ -17,7 +17,10 @@ exception (Will, 2026-12-04): the agreement tracker (docs/agreement_rules.md) re
 Engine B-1.1, the outliers tracker and the TabPFN side rule flagged the same prop side, and grades each group on closing-line
 value, labeled unvalidated, record only (no orders, no stakes), for games from 2026-12-06 through week 18, shown on the
 dashboard's Agreement tab and judged once after week 18. It adds no pick of its own except the TabPFN side rule frozen in that
-file; every other side is already in another tracker's record. No other pick list.
+file; every other side is already in another tracker's record. Eighth exception (Will, 2026-12-06): the wind-and/or-rain
+tracker C1 (docs/wind_rain_rules.md) records unders on outdoor games whose forecast wind is 15+ mph or rain/snow 1.0+ mm,
+labeled unvalidated (market-hawk's exploratory look, no confirm), from games kicking off 2026-12-08 on, graded on final
+scores, judged once after the 2027 regular season; the 8-15 knot wind tracker stays frozen and separate. No other pick list.
 
 ## Standing rules
 - Never state a number that was not computed or looked up in the same session; recompute from committed files.

@@ -1,0 +1,44 @@
+name: Wind and rain live
+# Live wind-and/or-rain unders tracker C1 (docs/wind_rain_rules.md): record forecast wind, rain and the DraftKings total
+# before each game window, grade after. Manual start only; there is no schedule (docs/scheduler.md). Each record run
+# covers every eligible game kicking off in the next 30 hours; a game's official row is the last one before kickoff.
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "record (before kickoff) or grade"
+        required: true
+        default: "record"
+  push:
+    branches-ignore: [main]
+    paths: ['scripts/wind_rain_live.py', 'src/nflbet/execution/windrain.py', '.github/workflows/wind-rain-live.yml']
+permissions:
+  contents: write
+concurrency:
+  group: wind-rain-live-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -e .
+      - name: Record or grade
+        run: |
+          STEP="${{ github.event.inputs.step }}"; STEP="${STEP:-record}"
+          python scripts/wind_rain_live.py "$STEP"
+          [ "$STEP" = record ] && python scripts/wind_rain_live.py grade || true
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "nfl-betting-model"
+          git config user.email "nfl-betting-model@users.noreply.github.com"
+          git add data/live/windrain docs/wind_rain_live.md || exit 0
+          git commit -m "wind rain live: records" || exit 0
+          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((2**i)); done
