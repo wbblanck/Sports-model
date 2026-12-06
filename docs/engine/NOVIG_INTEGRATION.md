@@ -11,6 +11,10 @@ and the reader in `src/nflbet/sources/venues.py`. Everything is read-only throug
   - `books.jsonl.gz`: for open prop markets with a bid whose game starts within 6 hours, the book at depth 20
     (Novig's maximum), one per line with the time it was fetched and Novig's `seq`.
   - `summary.json`: counts by type, books wanted and saved, errors by kind.
+- Every run first takes a fresh ESPN injury list (`scripts/fetch/injury_snapshot.py`, one request, saved under
+  `data/live/injuries/`, a failure there never stops the books). The forecasts and paper fills read the latest list
+  before each book, so before 2026-12-06 they were using the S1 run's list, up to 2.5 days old on game day, and the
+  72-hour rule left late games (week 13 SNF and MNF) with no Test M forecast. `injury-snapshot.yml` takes one by hand.
 - The run goes red if the catalog cannot be read, returns no markets, or more than half the wanted books fail.
 - Scheduled runs fire only from `main`, and GitHub starts them late. The first two (Thursday 2026-11-12, set for
   21:40 and 23:10 UTC) started at 02:08 and 03:23, after kickoff, and saved no books; that night's books exist only
