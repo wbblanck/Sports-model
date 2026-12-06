@@ -80,5 +80,6 @@ def test_crps_of_histogram_matches_samples_estimator():
     assert abs(S.crps(cdf[None, :], np.array([5.0]))[0] - S.crps_samples(x[None, :], np.array([5.0]))[0]) < 0.01
 
 
-def test_rec_yds_is_tracked_as_b11_after_the_confirm():
-    assert G.SOURCES["rec_yds"] == (None, "B-1.1") and set(G.B11_ONLY) == {"rec", "rec_yds"}
+def test_four_markets_are_tracked_as_b11_and_two_as_tabpfn():
+    assert set(G.B11_ONLY) == {"pass_yds", "rush_yds", "rec", "rec_yds"}
+    assert G.SOURCES["pass_att"] == G.SOURCES["rush_att"] == ("tabpfn_forecasts", "T-props-1")

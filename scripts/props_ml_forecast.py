@@ -4,10 +4,9 @@ what was known before each kickoff. Reads no price. Markets: pass_att and rush_a
 
   python scripts/props_ml_forecast.py 2026 13              writes data/live/tabpfn_forecasts/2026_w13/
   python scripts/props_ml_forecast.py 2026 12 --dry-run    the same, to $PROPS_ML_DRY (default /tmp), for checks
-  python scripts/props_ml_forecast.py 2026 14 --track      the tracking run (docs/props_tracking_rules.md): pass_yds and rush_yds
-                                                           from T-props-1 (rec_yds is tracked as Engine B-1.1 after the I-props-1 confirm, amendment 2), written to data/live/props_track_forecasts/.
-                                                           The default run is unchanged: pass_att and rush_att only, to data/live/tabpfn_forecasts/
-                                                           (the price test and the agreement tracker read only that folder).
+
+The run also saves baselines.parquet: the frozen baseline's mean for every eligible player-game in all six markets (docs/props_tracking_rules.md,
+amendments 1-3), so the tracked models can be graded without rebuilding features after the games.
 
 Per player and market it saves the predictive CDF on the integer grid (P(Y <= k)), so a probability at any line can be read
 later, plus quantiles. Refuses if the frozen record (context rows, weights, package) no longer matches.
@@ -35,16 +34,13 @@ from nflbet.sources import injuries as INJ
 from nflbet.propsml import arms as A
 
 MARKETS = ("pass_att", "rush_att")
-TRACK = (("pass_yds", "T-props-1"), ("rush_yds", "T-props-1"))      # the tracking run's markets and the model for each
 OUT = Path(os.environ["PROPS_ML_OUT"]) if os.environ.get("PROPS_ML_OUT") else ROOT / "data" / "live" / "tabpfn_forecasts"
-OUT_TRACK = Path(os.environ["PROPS_ML_OUT"]) if os.environ.get("PROPS_ML_OUT") else ROOT / "data" / "live" / "props_track_forecasts"
 QS = (0.1, 0.25, 0.5, 0.75, 0.9)
 
 
 def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     dry = "--dry-run" in sys.argv
-    track = "--track" in sys.argv
     if len(args) != 2:
         print(__doc__)
         return 2
@@ -53,7 +49,7 @@ def main() -> int:
     if FZ.record_of(FZ.NPZ) != {k: v for k, v in frozen.items() if k != "features_sha256_fit"}:
         print("REFUSED: frozen record does not match")
         return 1
-    out = (Path(os.environ.get("PROPS_ML_DRY", "/tmp")) / ("props_track_dry" if track else "props_ml_dry") if dry else (OUT_TRACK if track else OUT)) / f"{season}_w{week:02d}"
+    out = (Path(os.environ.get("PROPS_ML_DRY", "/tmp")) / "props_ml_dry" if dry else OUT) / f"{season}_w{week:02d}"
     scratch = Path(os.environ.get("PROPS_ML_DRY", "/tmp")) / "props_ml_inputs" / f"{season}_w{week:02d}"   # inputs are hashed, not committed
     cur = FE.fetch_current(season, week, scratch)
     raw = FE.raw_inputs(season, cur)
@@ -96,7 +92,7 @@ def main() -> int:
     rows = feats.filter(pl.col("game_id").is_in(targets["game_id"].unique().to_list())).sort("game_id", "team", "player_id")
     assert rows.height == act_proj.height and not rows["played"].any()
 
-    specs = TRACK if track else tuple((m, "T-props-1") for m in MARKETS)
+    specs = tuple((m, "T-props-1") for m in MARKETS)
     models = {"T-props-1": A.FrozenT(FZ.NPZ)}
     parts = []
     for market, model_name in specs:
@@ -113,14 +109,14 @@ def main() -> int:
         mean = (pmf * np.arange(kmax + 1)).sum(axis=1)
         q = {f"q{int(p * 100):02d}": (F_ < p).sum(axis=1).clip(max=kmax) for p in QS}
         parts.append(sub.select("game_id", "team", "player_id", "position").join(names, on="player_id", how="left").with_columns(
-            pl.lit(market).alias("market"), *([pl.lit(model_name).alias("model")] if track else []), pl.Series("mean", mean), *[pl.Series(k, v) for k, v in q.items()],
+            pl.lit(market).alias("market"), pl.Series("mean", mean), *[pl.Series(k, v) for k, v in q.items()],
             pl.Series("cdf", [[round(float(x), 5) for x in r] for r in F_])))
     fc = pl.concat(parts) if parts else pl.DataFrame()
     # The frozen baseline's mean for each eligible row, saved with the forecast so grading never rebuilds features after the games.
-    # The tracking run adds rec and rec_yds (tracked model: Engine B-1.1, saved by scripts/engine_forecast.py) so all six markets have one.
+    # All six markets, because pass_yds, rush_yds, rec and rec_yds are tracked as Engine B-1.1 (saved by scripts/engine_forecast.py).
     base = json.loads((ROOT / "data" / "backtests" / "engine_baselines.json").read_text())["markets"]
     bparts = []
-    for market in [m for m, _ in specs] + (["rec", "rec_yds"] if track else []):
+    for market in BL.MARKETS:
         sub = rows.filter(pl.Series(BL.eligible(rows, market).to_numpy()))
         if sub.height:
             b = base[market]
@@ -136,7 +132,7 @@ def main() -> int:
     if old_fc.height:
         fc = pl.concat([old_fc, fc], how="diagonal_relaxed")
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
-    man = {"season": season, "week": week, "version": ("T-props-1 (tracking)" if track else FZ.VERSION), "run_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+    man = {"season": season, "week": week, "version": FZ.VERSION, "run_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
            "commit": head, "frozen_record_matches": True, "games": old_man.get("games", {}) | fresh, "games_without_snapshot": no_snap,
            "player_games": rows.height + old_man.get("player_games", 0), "forecast_rows": fc.height,
            "runs": old_man.get("runs", []) + [{"saved_utc": stamp, "commit": head, "games_added": sorted(fresh), "target_rows_sha256": FE.sha(rows),

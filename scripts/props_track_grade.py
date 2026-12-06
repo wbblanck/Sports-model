@@ -6,7 +6,7 @@
 Per market, CRPS (lower is better) of the tracked model, of Engine B-1.1 and of the frozen baseline on the same player-games of 2026
 weeks 14-18. Paired differences (tracked minus comparator), week-clustered bootstrap, Holm across markets inside each comparison, and
 the smallest difference detectable at 80% power. A player who has no stat row and no offensive snap is void and dropped everywhere.
-For rec and rec_yds the tracked model is Engine B-1.1, so only the baseline comparison exists. Five weeks is few clusters: read the intervals loosely.
+For pass_yds, rush_yds, rec and rec_yds the tracked model is Engine B-1.1, so only the baseline comparison exists. Five weeks is few clusters: read the intervals loosely.
 """
 import datetime as dt
 import json
@@ -25,8 +25,7 @@ from nflbet.engine import forecast as FO, scoring as S
 SEASON, WEEKS = 2026, (14, 15, 16, 17, 18)
 LIVE = ROOT / "data" / "live"
 SOURCES = {"pass_att": ("tabpfn_forecasts", "T-props-1"), "rush_att": ("tabpfn_forecasts", "T-props-1"),
-           "pass_yds": ("props_track_forecasts", "T-props-1"), "rush_yds": ("props_track_forecasts", "T-props-1"),
-           "rec_yds": (None, "B-1.1"), "rec": (None, "B-1.1")}
+           "pass_yds": (None, "B-1.1"), "rush_yds": (None, "B-1.1"), "rec_yds": (None, "B-1.1"), "rec": (None, "B-1.1")}
 B11_ONLY = tuple(m for m, (f, _) in SOURCES.items() if f is None)   # tracked model is Engine B-1.1 itself
 MARKETS = tuple(SOURCES)
 RESULT, REPORT = ROOT / "data" / "backtests" / "props_track_grade.json", ROOT / "docs" / "props_tracking_result.md"
@@ -54,12 +53,11 @@ def load_saved(weeks) -> dict:
                 if (d / "forecasts.parquet").exists():
                     f = pl.read_parquet(d / "forecasts.parquet").filter(pl.col("market") == m)
                     out[m]["fc"].append(f.select("game_id", "player_id", "cdf"))
-        for folder in ("tabpfn_forecasts", "props_track_forecasts"):
-            d = LIVE / folder / f"{SEASON}_w{w:02d}"
-            if (d / "baselines.parquet").exists():
-                b = pl.read_parquet(d / "baselines.parquet")
-                for m in MARKETS:
-                    out[m]["bl"].append(b.filter(pl.col("market") == m).select("game_id", "player_id", "size", "base_mean"))
+        d = LIVE / "tabpfn_forecasts" / f"{SEASON}_w{w:02d}"
+        if (d / "baselines.parquet").exists():
+            b = pl.read_parquet(d / "baselines.parquet")
+            for m in MARKETS:
+                out[m]["bl"].append(b.filter(pl.col("market") == m).select("game_id", "player_id", "size", "base_mean"))
         d = LIVE / "engine_forecasts" / f"{SEASON}_w{w:02d}"
         if (d / "forecasts.parquet").exists():
             e = pl.read_parquet(d / "forecasts.parquet").filter(pl.col("engine") == "B")
