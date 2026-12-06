@@ -9,6 +9,8 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import sys
+import time
+import urllib.error
 import urllib.parse
 from pathlib import Path
 
@@ -37,7 +39,15 @@ def forecast_hourly(lat: float, lon: float, day: dt.date) -> dict[str, tuple[flo
                                 "hourly": "wind_speed_10m,precipitation", "wind_speed_unit": "mph",
                                 "precipitation_unit": "mm", "timezone": "UTC", "start_date": day.isoformat(),
                                 "end_date": (day + dt.timedelta(days=1)).isoformat()})
-    h = get_json(f"{FORECAST}?{q}", {"User-Agent": RESEARCH_UA}, timeout=60, pace=0.5, retries_429=4, backoff=15)["hourly"]
+    for attempt in range(4):       # the first live run (2026-12-06) hit an HTTP error while Wind live ran beside it
+        try:
+            h = get_json(f"{FORECAST}?{q}", {"User-Agent": RESEARCH_UA}, timeout=60, pace=0.5, retries_429=4,
+                         backoff=15)["hourly"]
+            break
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError):
+            if attempt == 3:
+                raise
+            time.sleep(30 * (attempt + 1))
     return {t: (w, p) for t, w, p in zip(h["time"], h["wind_speed_10m"], h["precipitation"])}
 
 
@@ -66,7 +76,7 @@ def record() -> None:
                     t = C.trigger(*wr)
                     row.update(wind_mph=round(wr[0], 2), precip_mm=round(wr[1], 2), trigger=t, pick="under" if t else "")
             except Exception as e:  # noqa: BLE001 - a failed fetch is recorded, never guessed
-                notes.append(f"forecast error: {type(e).__name__}")
+                notes.append(f"forecast error: {type(e).__name__} {getattr(e, 'code', '')}".strip())
         else:
             notes.append("no stadium coordinates")
         if g.get("espn"):
