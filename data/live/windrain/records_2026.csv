@@ -1,2 +1,3 @@
 run_utc,game_id,week,kickoff_utc,away_team,home_team,stadium_id,roof,wind_mph,precip_mm,trigger,pick,book,dk_total,over_price,under_price,nflverse_total,note
 2026-12-06T22:56Z,2026_13_DAL_SEA,13,2026-12-08T01:15Z,DAL,SEA,SEA00,outdoors,,,,,DraftKings,51.5,-112.0,-107.0,51.5,forecast error: HTTPError
+2026-12-06T23:01Z,2026_13_DAL_SEA,13,2026-12-08T01:15Z,DAL,SEA,SEA00,outdoors,11.75,0.0,,,DraftKings,51.5,-112.0,-107.0,51.5,
