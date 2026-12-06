@@ -20,6 +20,9 @@ Two arms differ only in which quarterbacks are on a team-game's list (the `activ
   lowest-numbered rank among the remaining listed quarterbacks. A team-game with no ranked quarterback keeps its full list.
   Running backs, receivers and tight ends are untouched.
 
+Clarification written before any outcome was read: if the team-game's rank-1 quarterback is not on the full list at all, he
+is treated like an Out quarterback (rule b applies to the lowest-numbered remaining rank).
+
 ## Sample and outcome
 - 2023 regular season, weeks 4-18 (a tune season of the engines; fit 2018-2021, tune 2022-2023; **2024 and 2025 are not read**).
 - Rows: quarterback rows present in both arms and B-1.1-eligible (`baselines.eligible(rows, "pass_att")`, decided from earlier
