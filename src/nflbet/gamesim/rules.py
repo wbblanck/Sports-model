@@ -188,7 +188,8 @@ def fit(pbp: pl.DataFrame) -> dict:
 class Ext:
     """Fitted rule tables as numpy arrays for the engine."""
 
-    def __init__(self, T: dict):
+    def __init__(self, T: dict, fix=None):
+        self.fix = fix                         # nflbet.gamesim.fix.Fix or None (docs/gamesim_fix_preregistration.md)
         self.secs = np.array(T["secs_ext"])
         self.clock_mult = float(T.get("clock_mult", 1.0))
         self.to_a, self.to_b = np.array(T["to_A"]), np.array(T["to_B"])

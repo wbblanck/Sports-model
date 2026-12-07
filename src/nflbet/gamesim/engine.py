@@ -9,6 +9,7 @@ from __future__ import annotations
 import numpy as np
 
 from . import league as L
+from . import fix as FX
 from . import rules as RU
 
 FACTORS = ("sack", "scr", "int", "comp", "ypc", "ypr", "proe")
@@ -326,7 +327,11 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
         if play.any():
             dn = np.clip(down - 1, 0, 2)
             pp = tb.pass_prob[dn, L.b_togo(togo), L.b_sdiff(sdiff), tm]
-            isp = play & (rng.random(N) < _sig(_logit(pp) + tb.pass_yl[dn, L.b_yard(yl)] + o["proe"]))
+            fx = None if ext is None else ext.fix
+            ysh = tb.pass_yl[dn, L.b_yard(yl)]
+            if fx is not None and fx.pshift_on:       # exact-yard-line residual shift inside the 10
+                ysh = np.where(yl <= 10, fx.pshift[dn, np.clip(yl.astype(int) - 1, 0, 9)], ysh)
+            isp = play & (rng.random(N) < _sig(_logit(pp) + ysh + o["proe"]))
             run = play & ~isp
             yb = L.b_yard(yl)
             base = tb.db[yb]
@@ -362,6 +367,14 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             cy = _draw(rng, tb.comp_y, pb_)
             sy = _draw(rng, tb.scr_y, pb_)
             ry = _draw(rng, tb.run_y, pb_)
+            farm = np.zeros(N, bool)
+            if fx is not None and fx.far:             # own-bin yard pools for snaps 21+ yards out
+                farm = yl >= 21
+                if farm.any():
+                    fb = FX.far_bin(yl)
+                    cy = np.where(farm, _draw(rng, fx.comp_far, fb), cy)
+                    sy = np.where(farm, _draw(rng, fx.scr_far, fb), sy)
+                    ry = np.where(farm, _draw(rng, fx.run_far, fb), ry)
             ky = _draw(rng, [tb.sack_y], np.zeros(N, int))
             sc_c = np.exp(o["ypc"] + dv[:, 3]) * yscale
             sc_r = np.exp(o["ypr"]) * yscale
@@ -377,7 +390,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
                      np.where(run, np.where(ry > 0, np.round(ry * sc_d), ry),
                      np.where(sack, ky, 0.0))))
             yards = np.where(play & ~intc & ~inc, yards, 0.0)
-            yards = np.where(coded, yl, np.where((pb_ < 20) & (yards >= yl) & ~sack, yl - 1, yards))
+            yards = np.where(coded, yl, np.where(((pb_ < 20) | farm) & (yards >= yl) & ~sack, yl - 1, yards))
             if roster is not None:
                 yi = yards.astype(np.int16)
                 for m_, k_, slot in ((thr, "tgt", ri), (comp, "rec", ri)):
@@ -408,7 +421,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
                     ot_poss[pick6 & ot] += 1
                     scored_td |= pick6
                 turnover |= intc
-            td = play & ~intc & ~inc & (yards >= yl) & ~fum
+            td = play & ~intc & ~inc & (yards >= yl) & (~fum | (fx is not None and fx.fumble))
             if stats is not None:       # localization counters (docs/gamesim_td_localize_preregistration.md); observe only
                 drawn = play & ~intc & ~inc & (yards >= yl)
                 acc("td_drawn", drawn.sum()); acc("td_fum_cancel", (drawn & fum).sum())
