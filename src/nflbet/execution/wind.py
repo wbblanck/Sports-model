@@ -31,15 +31,15 @@ def eligible(game: dict, now: dt.datetime, kickoff: dt.datetime, horizon_h: floa
             and (game.get("roof") or "") in ROOFS and now < kickoff <= now + dt.timedelta(hours=horizon_h))
 
 
-def official(rows: list[dict]) -> list[dict]:
+def official(rows: list[dict], key: str = "forecast_kn") -> list[dict]:
     """rows: recorded rows with ISO 'run_utc' and 'kickoff_utc'. Keep, per game_id, the latest run before kickoff
-    that has a forecast; a row whose forecast fetch failed counts only when no run before kickoff has one."""
+    that has a forecast (column `key`); a row whose forecast fetch failed counts only when no run before kickoff has one."""
     best: dict[str, dict] = {}
     for r in rows:
         if r["run_utc"] >= r["kickoff_utc"]:
             continue
         b = best.get(r["game_id"])
-        has, bhas = r.get("forecast_kn", "x") not in ("", None), b is not None and b.get("forecast_kn", "x") not in ("", None)
+        has, bhas = r.get(key, "x") not in ("", None), b is not None and b.get(key, "x") not in ("", None)
         if b is None or (has, r["run_utc"]) > (bhas, b["run_utc"]):
             best[r["game_id"]] = r
     return sorted(best.values(), key=lambda r: (r["kickoff_utc"], r["game_id"]))

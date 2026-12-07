@@ -21,6 +21,7 @@ from nflbet import config
 from nflbet.ui import agree as Ag
 from nflbet.ui import cards as Cd
 from nflbet.ui import fx as Fx
+from nflbet.ui import mainline as ML
 from nflbet.ui import nav as Nv
 from nflbet.ui import trends as Tr
 from nflbet.quant.odds import implied as break_even
@@ -75,7 +76,7 @@ def load(live: Path | None = None) -> dict:
             "engine_interim": _json(live / "engine_forecasts" / "interim.json"),
             "engine_paper": _json(live / "engine_paper" / "summary.json"),
             "engine_fills": engine_fills(live / "engine_paper"),
-            "engine_preview": engine_preview(live / "engine_paper"),
+            "engine_preview": engine_preview(live / "engine_paper", live / "novig_books"),
             "tabpfn": tabpfn_forecasts(live / "tabpfn_forecasts"),
             "out_cur": _read(live / "outliers" / "current.csv"), "out_rec": _read(live / "outliers" / f"records_{SEASON}.csv"),
             "out_sum": _json(live / "outliers" / "summary.json"),
@@ -943,9 +944,10 @@ def chart_weeks(d: pl.DataFrame) -> str:
     return "".join(out)
 
 
-def table(head: list[str], rows: list[list[str]], cls: str = "") -> str:
+def table(head: list[str], rows: list[list[str]], cls: str = "", row_cls: list[str] | None = None) -> str:
     th = "".join(f'<th scope="col">{h}</th>' for h in head)
-    tr = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    tr = "".join((f'<tr class="{row_cls[i]}">' if row_cls and row_cls[i] else "<tr>") + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
+                 for i, r in enumerate(rows))
     return f'<div class="tablewrap"><table class="{cls}"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
 
@@ -1766,13 +1768,17 @@ def engine_fills(folder: Path) -> pl.DataFrame:
     return pl.concat(frames, how="diagonal_relaxed") if frames else pl.DataFrame()
 
 
-def engine_preview(folder: Path) -> tuple[pl.DataFrame, dict | None]:
-    """The newest week's pre-game view (scripts/engine_preview.py) and its run record; empty if none yet."""
+def engine_preview(folder: Path, books: Path | None = None) -> tuple[pl.DataFrame, dict | None]:
+    """The newest week's pre-game view (scripts/engine_preview.py) and its run record; empty if none yet.
+    With the Novig books folder, a boolean `main` column marks sides on a player's main line (ui/mainline.py)."""
     files = sorted(folder.glob("2026_w*/preview.csv")) if folder.exists() else []
     if not files:
         return pl.DataFrame(), None
     f = files[-1]
     df = pl.read_csv(f, infer_schema_length=0) if f.stat().st_size else pl.DataFrame()
+    if books is not None and df.height and {"market_id", "book_stamp"} <= set(df.columns):
+        ids = ML.main_ids_for_snapshots([books / st for st in sorted(df["book_stamp"].drop_nulls().unique().to_list())])
+        df = df.with_columns(pl.col("market_id").is_in(list(ids)).alias("main"))
     return df, _json(f.parent / "preview_run.json")
 
 
@@ -1793,15 +1799,34 @@ def preview_section(pv: tuple[pl.DataFrame, dict | None] | None) -> str:
     out = head + (f'<p class="note">Week {wk}. Last run {esc(fmt_dt(run["run_utc"].replace("+00:00", "Z")))} ET.</p>' if run else "")
     out += Cd.engine_overview(df, ENGINE_NAMES, MARKET)
     both = Cd.both_keys(df)
+    has_main = "main" in df.columns
+    heads = ["Kickoff (ET)", "Player", "Market", "Line", "Side", "Chance", "All-in", "Edge", "Book (ET)"]
+
+    def row(r: dict, main: bool) -> list[str]:
+        chip = '<span class="mainchip" title="The line closest to 50/50 on Novig for this player and stat">main</span>' if main else ""
+        return [esc(r["kickoff_et"]), esc(r["player"]), esc(MARKET.get(r["market"], r["market"])), esc(r["line"]) + chip,
+                esc(r["side"]) + ('<span class="bothchip" title="The other engine has this side too">both</span>'
+                                  if (r[Cd.side_key_col(df)], r["market"], r["line"], r["side"]) in both else ""),
+                Cd.bar_cell(float(r["p"]), 0, 1, r["p"]), esc(r["all_in"]),
+                Cd.bar_cell(r["edge"], 0, 0.15, f'{r["edge"]:.3f}'), esc(fmt_dt(r["book_fetched_utc"]))]
+
     for e in sorted(df["engine"].unique().to_list()):
         d = df.filter(pl.col("engine") == e).sort(["kickoff_et", "edge"], descending=[False, True])
-        rows = [[esc(r["kickoff_et"]), esc(r["player"]), esc(MARKET.get(r["market"], r["market"])), esc(r["line"]),
-                 esc(r["side"]) + ('<span class="bothchip" title="The other engine has this side too">both</span>'
-                                   if (r[Cd.side_key_col(df)], r["market"], r["line"], r["side"]) in both else ""),
-                 Cd.bar_cell(float(r["p"]), 0, 1, r["p"]), esc(r["all_in"]),
-                 Cd.bar_cell(r["edge"], 0, 0.15, f'{r["edge"]:.3f}'), esc(fmt_dt(r["book_fetched_utc"]))] for r in d.head(120).to_dicts()]
-        out += (f'<h3>{esc(ENGINE_NAMES.get(e, e))}: {d.height:,} sides' + (" (first 120 by kickoff, then edge)" if d.height > 120 else "") + '</h3>'
-                + table(["Kickoff (ET)", "Player", "Market", "Line", "Side", "Chance", "All-in", "Edge", "Book (ET)"], rows))
+        nm = esc(ENGINE_NAMES.get(e, e))
+        if not has_main:
+            out += (f'<h3>{nm}: {d.height:,} sides' + (" (first 120 by kickoff, then edge)" if d.height > 120 else "") + '</h3>'
+                    + table(heads, [row(r, False) for r in d.head(120).to_dicts()]))
+            continue
+        m, o = d.filter(pl.col("main")), d.filter(~pl.col("main"))
+        out += (f'<h3>{nm}: {d.height:,} sides, {m.height:,} on main lines</h3>'
+                '<p class="note">Main line = the line closest to 50/50 on Novig for that player and stat. Main-line sides come first and are '
+                'highlighted; the other lines of the same stats are underneath.</p>')
+        out += (table(heads, [row(r, True) for r in m.to_dicts()], "mainlines", ["mainrow"] * m.height) if m.height
+                else '<p class="empty">No main-line sides in this run.</p>')
+        if o.height:
+            out += (f'<details class="tview"><summary>Other lines: {o.height:,} sides'
+                    + (" (first 120 by kickoff, then edge)" if o.height > 120 else "") + '</summary>'
+                    + table(heads, [row(r, False) for r in o.head(120).to_dicts()]) + '</details>')
     return out + '</section>'
 
 

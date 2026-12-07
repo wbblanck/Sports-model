@@ -306,6 +306,11 @@ CSS = """
 .ct i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--c3))}.cv{font:13px var(--mono);min-width:44px;text-align:right}
 .bothchip{margin-left:6px;font:600 10.5px var(--display);letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:999px;
   background:color-mix(in srgb,var(--c3) 20%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--c3) 60%,var(--line))}
+.mainchip{margin-left:6px;font:600 10.5px var(--display);letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:999px;
+  background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--accent) 65%,var(--line))}
+tr.mainrow td{font-weight:600;background:color-mix(in srgb,var(--accent) 9%,transparent)}
+tr.mainrow td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+details.tview{margin-top:12px}
 .waiting{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:16px 18px;color:var(--ink2)}
 .waiting::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--accent);flex:none}
 details.tview{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px}

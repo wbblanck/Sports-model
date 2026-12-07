@@ -28,6 +28,11 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -e .
+      # A fresh ESPN injury list before the books, so the engine forecasts and paper fills built on this run's books
+      # use news from the same hour, not the last S1 run's (on 2026-12-06 they used a snapshot 2.5 days old). A failure
+      # here never stops the books.
+      - name: Injury snapshot
+        run: python scripts/fetch/injury_snapshot.py || echo "injury snapshot failed; the books are still recorded"
       - name: Record Novig books
         env:
           HOURS: ${{ github.event.inputs.hours || '6' }}
@@ -37,7 +42,7 @@ jobs:
         run: |
           git config user.name "nfl-betting-model"
           git config user.email "nfl-betting-model@users.noreply.github.com"
-          git add data/live/novig_books || true
+          git add data/live/novig_books data/live/injuries || true
           git commit -m "novig books: snapshot" || exit 0
           for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep $((2**i)); done
           exit 1
