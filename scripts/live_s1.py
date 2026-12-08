@@ -338,40 +338,19 @@ def news(r: dict) -> str:
     return "; ".join(x for x in (inj, dep) if x)
 
 
-def official_mixed(picks: pl.DataFrame, runs: pl.DataFrame, coverage_guard: float | None,
-                   guard_prefix: str | None) -> pl.DataFrame:
-    """Lv.official, with the coverage guard limited to games whose id starts with guard_prefix (None: all games)."""
-    if guard_prefix is None or coverage_guard is None:
-        return Lv.official(picks, runs, coverage_guard)
-    is_g = pl.col("an_game_id").str.starts_with(guard_prefix)
-    return pl.concat([Lv.official(picks.filter(~is_g), runs.filter(~is_g)),
-                      Lv.official(picks.filter(is_g), runs.filter(is_g), coverage_guard)], how="diagonal_relaxed")
+official_mixed = Lv.official_mixed   # moved to nflbet.props.live so the dashboard's page-build grading shares it
 
 
 def settle_record(picks_path, runs_path, out_path, coverage_guard: float | None = None,
                   guard_prefix: str | None = None) -> pl.DataFrame | None:
     """Official picks (last run before kickoff) settled against nflverse; written to out_path. With guard_prefix, the
     thin-feed guard applies only to games whose an_game_id starts with it (official S1: the ParlayAPI weeks)."""
-    import nflreadpy as nfl
-
     if not picks_path.exists() or not picks_path.stat().st_size:
         return None
     picks = pl.read_csv(picks_path, infer_schema_length=0)
     runs = pl.read_csv(runs_path, infer_schema_length=0)
     off = official_mixed(picks, runs, coverage_guard, guard_prefix)
-    sched = nfl.load_schedules(seasons=[SEASON]).filter(pl.col("game_type") == "REG")
-    fix = lambda c: pl.col(c).replace(P.TEAM_FIX)  # noqa: E731
-    final = sched.filter(pl.col("result").is_not_null()).select("week", "home_team", "away_team")
-    g = runs.select("an_game_id", pl.col("week").cast(pl.Int32), fix("home").alias("home_team"), fix("away").alias("away_team")).unique()
-    st = P.load_stats(SEASON)
-    final_games = Lv.gradable(g, final, set(zip(st["week"].cast(pl.Int32).to_list(), st["team"].to_list())))
-    long = st.unpivot(index=["player_id", "week"], on=list(P.STAT), variable_name="market", value_name="actual") \
-        .with_columns(pl.col("week").cast(pl.Int64), pl.col("actual").cast(pl.Float64))
-    sn = P.load_snaps(SEASON)
-    snap_keys = {(w, t, P.norm_name(n)) for w, t, n in zip(sn["week"], sn["team"], sn["player"])}
-    played = {(r["player_id"], int(r["week"])) for r in off.iter_rows(named=True)
-              if (int(r["week"]), P.TEAM_FIX.get(r["team"], r["team"]), P.norm_name(r["player"])) in snap_keys}
-    d = Lv.settle(off, long, played, final_games).sort("start_time", "player")
+    d = Lv.settle_official(off, runs, SEASON).sort("start_time", "player")
     d.write_csv(out_path)
     return d
 

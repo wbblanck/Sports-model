@@ -119,7 +119,7 @@ def test_pa_section_marks_overlap_with_official():
                        dict(base, player="Aaron Jones", player_id="b", market="rec", side="under", away="MIN", home="NO")])
     rec = pl.DataFrame({"player_id": ["a"], "market": ["rec"], "side": ["under"]})
     html = D.pa_section(pa, rec, dt.datetime(2026, 10, 8, tzinfo=dt.timezone.utc))
-    assert "2 picks" in html and html.count("Also official S1") == 1 and "Open" in html
+    assert "2 picks" in html and html.count("Also official S1") == 1 and "Upcoming" in html
     assert D.pa_section(pl.DataFrame(), rec, dt.datetime(2026, 10, 8, tzinfo=dt.timezone.utc)) == ""
 
 
