@@ -55,3 +55,10 @@ and would be read as in-sample fit until the held-out weeks say otherwise.
 ## Use
 Nothing here is a betting claim. The engine stays unusable for totals and spreads until the held-out check passes the same targets; any use then needs its own pre-registration against
 closing lines on unseen data.
+
+## Addendum (2026-12-08, written after the run, before this file's results were read into any decision)
+- **Mechanical bug:** `gamesim_fix_eval.py` called `load(d, s)` with an integer season where the loader wants a list; the first launch crashed at line 54 before computing anything. Fixed to `load(d, [s])`
+  and rerun. No rule changed.
+- **Flaw in my own fumble keep check.** The pre-registered check "the engine's cancelled touchdowns are 0" reads the counter `td_fum_cancel`, which counts drawn touchdowns that also drew a fumble **whether or not the
+  switch lets the fumble cancel them**; it can never be 0. So the fumble switch failed its check mechanically although it worked (scrimmage touchdowns rose by 0.02 per game when it was on). The rule was applied as written, so
+  the final configuration is **far only**; the cumulative table below shows what pshift and fumble would have added, and the verdict (targets not met) is the same either way.

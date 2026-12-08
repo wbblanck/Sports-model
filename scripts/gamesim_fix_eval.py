@@ -51,7 +51,7 @@ def main(d, N=100000):
     diag = json.loads((BT / "gamesim_td_diag.json").read_text())
     evalj = json.loads((BT / "gamesim_rules_eval.json").read_text())
     ref = real_refs(loc, diag, evalj)
-    pbp = {nm: load(d, s) for nm, s in SAMPLES.items()}
+    pbp = {nm: load(d, [s]) for nm, s in SAMPLES.items()}
     cfg = [("baseline", None), ("+far", FX.Fix(F, far=True, pshift=False, fumble=False)),
            ("+far+pshift", FX.Fix(F, far=True, pshift=True, fumble=False)), ("+far+pshift+fumble", FX.Fix(F, far=True, pshift=True, fumble=True))]
     res = {}

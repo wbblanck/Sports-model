@@ -168,3 +168,28 @@ meets the 70% rule in both samples. **Part-specific reading: 0.000 in both sampl
 the gap explained. What the table supports: (1) the touchdown shortfall is real in every distance band and largest inside the 10 (0.26 / 0.34 per game), mostly in the number of snaps there, not in the conversion rate;
 (2) the long-play hazard from far out is clearly too low and the mechanism fits (0.08 per game); (3) the fumble draw costs 0.03; (4) the rest (about 0.35 per game) is spread over snap counts in the first 40
 yards and is not localized. No cause is proven. Nothing was changed; step B (a fix pre-registration) has two candidate targets with evidence: the far-out gain hazard and the inside-the-10 snap count.
+
+## Touchdown-shortfall fix: fit and evaluation (docs/gamesim_fix_preregistration.md, step C; `scripts/gamesim_fix_fit.py`, `scripts/gamesim_fix_eval.py`, `data/backtests/gamesim_fix_eval.json`, run 2026-12-08)
+Fit on 2025 + 2026 weeks 1-12, evaluated in the same samples (reproduction, not validation), league-average teams, 100,000 games per cell, committed clock multiplier 1.0722 for the increments.
+Far pools hold 22 to 3,428 plays per bin and kind (thinnest: scrambles and the 91-99 completions, 22 and 368 plays; no pool empty). Cumulative increments (per game, 2025 / 2026 weeks 1-12):
+
+| Configuration | Points per team | Touchdowns, all | TD from 61-99 yds out | TD from 1-10 yds out | Snaps inside the 10 | Run share yds 1-3 / 4-5 |
+|---|---|---|---|---|---|---|
+| Baseline (full refit + rules) | 21.53 / 21.45 | 4.59 / 4.58 | 0.056 / 0.056 | 2.54 / 2.54 | 8.49 / 8.48 | 81% / 66% |
+| + far | 21.83 / 21.75 | 4.69 / 4.68 | 0.139 / 0.138 | 2.48 / 2.47 | 8.16 / 8.14 | 82% / 66% |
+| + far + pshift | 21.89 / 21.79 | 4.70 / 4.68 | 0.142 / 0.140 | 2.48 / 2.47 | 8.07 / 8.05 | 66% / 52% |
+| + far + pshift + fumble | 21.95 / 21.90 | 4.72 / 4.71 | 0.140 / 0.142 | 2.49 / 2.48 | 8.07 / 8.05 | 66% / 52% |
+| Real | 23.01 / 23.11 | 5.13 / 5.10 | 0.132 / 0.140 | 2.81 / 2.89 | 9.03 / 9.03 | 64% / 48% (2025), 66% / 58% (2026) |
+
+- **far worked as designed** (touchdowns from 61+ yards out 0.056 to 0.139 against 0.132 / 0.140 real): +0.10 touchdowns and +0.30 points per team. It also lowered snaps inside the 10 (8.49 to 8.16), because fewer drives
+  reach the red zone, so the inside-10 gap grew slightly.
+- **pshift did what it was fitted to do** on the call mix (run share at yards 1-3 from 81% to 66%, real 64% / 66%; at 4-5 from 66% to 52%, real 48% / 58%) but added only +0.06 points: the run/pass mix inside the 10 was not what costs touchdowns, as step A's per-snap rates suggested.
+- **fumble** adds +0.02 touchdowns per game.
+- **Keep rule as pre-registered:** far kept; pshift **not kept** (run share at yards 4-5 is 6.4 points from the 2026 real value, over the 5-point limit; the other three comparisons pass); fumble **not kept** because the check I wrote cannot pass (counter defect, addendum in the pre-registration). **Final configuration: far only.**
+- Clock re-fit on that configuration: 1.0722 (unchanged to 4 digits; snaps 130.86 / 130.85 against 129.57 / 132.49 real).
+
+**Targets for the final configuration: NOT MET.** Points per team 21.83 / 21.75 against 23.01 / 23.11 (gaps -1.18 / -1.36; target within 0.5); touchdowns 4.69 / 4.68 against 5.13 / 5.10 (gaps -0.44 / -0.42; target within 0.15); snaps within 1.0% / 1.2% (target 3%, met).
+With all three switches on, the gaps would still be -1.07 / -1.21 points and -0.41 / -0.39 touchdowns, so the verdict does not depend on the two mechanical keep-rule outcomes. As predicted before running, the targets are missed.
+
+What remains: about 0.4 touchdowns per game, most of it inside the 10 (real 2.81 / 2.89 against 2.48 touchdowns, with snaps there 8.1 against 9.0) and in snap counts over the first 40 yards, which none of the three changes addressed. Per the plan, tuning stops here (step C); nothing further is changed.
+The engine is still not usable for totals or spreads. The held-out check (2026 weeks 14-18, once, on or after 2027-01-13) runs on this final configuration (`gamesim_league_2025_26_full.json` + `gamesim_rules_2025_26_fix.json` + far pools in `gamesim_fix_2025_26.json`, far on, pshift and fumble off).
