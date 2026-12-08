@@ -351,7 +351,7 @@ def test_agreement_tab(tmp_path):
                        "descriptive": {"rows": 0, "with_close": 0, "weeks": [], "labels": []}},
             "one_look": {"comparisons": {"A:O": {"ref": "A", "kind": "O", "agree_n": 3, "alone_n": 5, "agree_weeks": 1, "agree_clv": 0.02,
                                                  "alone_clv": 0.0, "eligible": False}}, "family": [], "any_pass": False}}
-    html = D.agreement_section({"agree_sum": summ, "agree_cur": cur})
+    html = D.agreement_section({"agree_sum": summ, "agree_cur": cur}, dt.datetime(2026, 12, 5, tzinfo=dt.timezone.utc))
     assert "Caleb Williams" in html and "Also outliers" in html and "too few rows" in html
     assert html.index("Caleb Williams") < html.index("Khalil Shakir")                 # outliers first
     assert 'class="fl fl-A bare"' in html and 'class="fl fl-O bare"' in html          # flag letters on the board rows

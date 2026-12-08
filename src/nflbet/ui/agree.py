@@ -43,7 +43,22 @@ def price_tiles(r: dict) -> str:
     return f'<div class="ptiles">{out}</div>'
 
 
-def agree_card(r: dict, fmt_dt: Callable[[str], str]) -> str:
+RES = {"win": ("win", "✓ win", "Correct: the side won"), "loss": ("loss", "✗ loss", "Incorrect: the side lost"),
+       "push": ("idle", "– push", "The stat landed on the line"), "void": ("idle", "∅ void", "The player did not play")}
+
+
+def status_chip(r: dict, upcoming: bool) -> str:
+    """Upcoming (not kicked off), the graded result (check mark for a winning side, X for a losing one), or Awaiting stats."""
+    if upcoming:
+        return '<span class="chip idle" title="The game has not kicked off">Upcoming</span>'
+    k = r.get("result")
+    if k in RES:
+        cls, text, tip = RES[k]
+        return f'<span class="chip {cls}" title="{esc(tip)}">{text}</span>'
+    return '<span class="chip idle" title="Kicked off; graded once nflverse posts the player stats">Awaiting stats</span>'
+
+
+def agree_card(r: dict, fmt_dt: Callable[[str], str], upcoming: bool = True) -> str:
     n = int(r["n_src"])
     flags = [f for f in FLAGS if _f(r.get(f"cost_{f}")) is not None]
     stat = STAT.get(r["market"], r["market"])
@@ -54,13 +69,16 @@ def agree_card(r: dict, fmt_dt: Callable[[str], str]) -> str:
     ko = str(r["kickoff"])
     return (
         f'<article class="ocard acard{" has-o" if "O" in flags else ""}" data-o="{1 if "O" in flags else 0}" data-n="{n}" '
-        f'data-opp="{1 if opp else 0}" data-mm="{1 if "O" not in flags else 0}" data-f="{" ".join(flags)}" data-start="{esc(ko)}">'
-        f'<header><span class="kind">{esc(stat)}</span>{pips(n)}</header>'
+        f'data-opp="{1 if opp else 0}" data-mm="{1 if "O" not in flags else 0}" data-f="{" ".join(flags)}" data-start="{esc(ko)}" '
+        f'data-up="{1 if upcoming else 0}">'
+        f'<header><span class="kind">{esc(stat)}</span>{status_chip(r, upcoming)}{pips(n)}</header>'
         f'<h4>{esc(r["player"])}</h4>'
         f'<p class="ogame"><b class="aside {"ov" if r["side"] == "Over" else "un"}">{esc(r["side"])} {_f(r["line"]):g}</b> · {esc(str(r["game"]).replace("|", " v "))}</p>'
         f'<div class="aflags">{"".join(chip(f, " " + NAME[f]) for f in flags)}</div>'
         + price_tiles(r) + warn +
-        f'<footer><span>Kickoff {esc(fmt_dt(ko))} ET</span><span>entry spread {spread:.1f}c</span></footer></article>')
+        f'<footer><span>Kickoff {esc(fmt_dt(ko))} ET</span>'
+        + (f'<span>actual {_f(r.get("y")):g}</span>' if not upcoming and _f(r.get("y")) is not None else f'<span>entry spread {spread:.1f}c</span>')
+        + '</footer></article>')
 
 
 def overlap(rows: list[dict]) -> str:
@@ -87,32 +105,44 @@ def overlap(rows: list[dict]) -> str:
             '<p class="note">Diagonal: sides that tracker flagged. Darker cell: more open sides flagged by both.</p></div>')
 
 
-def overview(cur: pl.DataFrame, fmt_dt: Callable[[str], str]) -> str:
-    rows = cur.with_columns(pl.col("n_src").cast(pl.Int64), pl.col("line").cast(pl.Float64)).to_dicts()
-    if not rows:
+def overview(cur: pl.DataFrame, fmt_dt: Callable[[str], str], fin: pl.DataFrame | None = None) -> str:
+    """Cards for the upcoming sides (`cur`, kickoff still ahead) and the finished ones (`fin`, graded or awaiting stats), with the
+    tiles and overlap grid for the upcoming sides."""
+    def typed(d):
+        return d.with_columns(pl.col("n_src").cast(pl.Int64), pl.col("line").cast(pl.Float64)).to_dicts() if d is not None and d.height else []
+    rows, frows = typed(cur), typed(fin)
+    if not rows and not frows:
         return ""
     rows.sort(key=lambda r: (0 if _f(r.get("cost_O")) is not None else 1, -r["n_src"], r["kickoff"]))
-    n_o = sum(1 for r in rows if _f(r.get("cost_O")) is not None)
-    n3 = sum(1 for r in rows if r["n_src"] >= 3)
-    n_opp = sum(1 for r in rows if r.get("opp"))
-    tiles = ('<div class="otiles">'
-             f'<div class="otile"><span class="k">Open sides, 2+ flags</span><span class="v">{len(rows):,}</span></div>'
-             f'<div class="otile glow"><span class="k">Also outliers</span><span class="v">{n_o:,}</span></div>'
-             f'<div class="otile"><span class="k">3+ flags</span><span class="v">{n3:,}</span></div>'
-             f'<div class="otile"><span class="k">Other side taken too</span><span class="v">{n_opp:,}</span></div></div>')
+    frows.sort(key=lambda r: (0 if _f(r.get("cost_O")) is not None else 1, -r["n_src"], r["kickoff"]))
+    tiles = ""
+    if rows:
+        n_o = sum(1 for r in rows if _f(r.get("cost_O")) is not None)
+        n3 = sum(1 for r in rows if r["n_src"] >= 3)
+        n_opp = sum(1 for r in rows if r.get("opp"))
+        tiles = ('<div class="otiles">'
+                 f'<div class="otile"><span class="k">Upcoming sides, 2+ flags</span><span class="v">{len(rows):,}</span></div>'
+                 f'<div class="otile glow"><span class="k">Also outliers</span><span class="v">{n_o:,}</span></div>'
+                 f'<div class="otile"><span class="k">3+ flags</span><span class="v">{n3:,}</span></div>'
+                 f'<div class="otile"><span class="k">Other side taken too</span><span class="v">{n_opp:,}</span></div></div>') + overlap(rows)
     flt = [("all", "All"), ("o", "Also outlier"), ("mm", "Models only"), ("n3", "3+ flags"), ("opp", "Other side taken")]
     chips = ('<div class="filters" role="group" aria-label="Agreement filter">'
              + "".join(f'<button type="button" data-ag="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t}</button>' for k, t in flt) + "</div>")
+    games = ('<div class="filters" role="group" aria-label="Game status"><span class="aflt-l">Games</span>'
+             + "".join(f'<button type="button" data-agup="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t}</button>'
+                       for k, t in (("all", "All"), ("up", "Upcoming only"), ("fin", "Finished only"))) + "</div>")
     tog = ('<div class="filters aflt" role="group" aria-label="Show sides flagged by every selected tracker">'
            '<span class="aflt-l">Trackers</span>'
            + "".join(f'<button type="button" class="fl fl-{f}" data-fl="{f}" aria-pressed="false" title="{esc(NAME[f])}"><b>{f}</b>{esc(NAME[f])}</button>' for f in FLAGS)
            + '<button type="button" id="aclear" class="aclear" hidden>Clear</button></div>')
     sorter = ('<label class="osort">Sort <select id="asort"><option value="rank">Outliers first</option><option value="n">Most flags</option>'
               '<option value="start">Kickoff</option></select></label>')
-    shown = rows[:CAP]
-    cards = "".join(agree_card(r, fmt_dt) for r in shown)
-    note = f'<p class="note">Showing {len(shown):,} of {len(rows):,} sides.</p>' if len(rows) > CAP else ""
-    return (tiles + overlap(rows) + f'<div class="octl">{chips}{sorter}<span class="tcount" id="acount" aria-live="polite"></span></div>{tog}'
+    shown, fshown = rows[:CAP], frows[:CAP]
+    cards = "".join(agree_card(r, fmt_dt) for r in shown) + "".join(agree_card(r, fmt_dt, upcoming=False) for r in fshown)
+    bits = ([f"{len(shown):,} of {len(rows):,} upcoming sides"] if len(rows) > CAP else []) \
+        + ([f"{len(fshown):,} of {len(frows):,} finished sides (most flags first)"] if len(frows) > CAP else [])
+    note = f'<p class="note">Showing {"; ".join(bits)}.</p>' if bits else ""
+    return (tiles + f'<div class="octl">{chips}{sorter}<span class="tcount" id="acount" aria-live="polite"></span></div>{games}{tog}'
             f'<div class="ogrid" id="agrid">{cards}</div>{note}')
 
 
@@ -248,10 +278,12 @@ JS = r"""
 (function(){
   var grid=document.getElementById('agrid');if(!grid)return;
   var cards=[].slice.call(grid.children),btns=document.querySelectorAll('button[data-ag]'),sel=document.getElementById('asort'),cnt=document.getElementById('acount');
-  var mode='all',rank=cards.slice(),picked=[],tb=document.querySelectorAll('button[data-fl]'),clr=document.getElementById('aclear');
+  var mode='all',up='all',upb=document.querySelectorAll('button[data-agup]'),rank=cards.slice(),picked=[],tb=document.querySelectorAll('button[data-fl]'),clr=document.getElementById('aclear');
   function has(c){var f=(c.getAttribute('data-f')||'').split(' ');return picked.every(function(x){return f.indexOf(x)>-1})}
   function keep(c){
     if(!has(c))return false;
+    if(up==='up'&&c.getAttribute('data-up')!=='1')return false;
+    if(up==='fin'&&c.getAttribute('data-up')!=='0')return false;
     if(mode==='o')return c.getAttribute('data-o')==='1';
     if(mode==='mm')return c.getAttribute('data-mm')==='1';
     if(mode==='n3')return parseInt(c.getAttribute('data-n'),10)>=3;
@@ -265,12 +297,14 @@ JS = r"""
     if(key==='start')list.sort(function(a,b){return(a.getAttribute('data-start')||'').localeCompare(b.getAttribute('data-start')||'')});
     list.forEach(function(c){grid.appendChild(c)});
     btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-ag')===mode?'true':'false')});
+    upb.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-agup')===up?'true':'false')});
     tb.forEach(function(b){b.setAttribute('aria-pressed',picked.indexOf(b.getAttribute('data-fl'))>-1?'true':'false')});
     if(clr)clr.hidden=!picked.length;
     cnt.textContent=n+' of '+cards.length+' sides'+(picked.length?' flagged by '+picked.join(' + '):'');
     if(done)done();
   }
   btns.forEach(function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-ag');apply()})});
+  upb.forEach(function(b){b.addEventListener('click',function(){up=b.getAttribute('data-agup');apply()})});
   tb.forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-fl'),i=picked.indexOf(f);if(i>-1)picked.splice(i,1);else picked.push(f);apply()})});
   if(clr)clr.addEventListener('click',function(){picked=[];apply()});
   sel.addEventListener('change',apply);apply();
