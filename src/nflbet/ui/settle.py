@@ -14,8 +14,11 @@ Rules kept on purpose:
 """
 from __future__ import annotations
 
+import datetime as dt
+
 import polars as pl
 
+from nflbet.props import agreement as AG
 from nflbet.props import live as Lv
 
 KEYS = ["an_game_id", "player_id", "market"]
@@ -73,15 +76,49 @@ def display_grades(data: dict, season: int, tables: dict | None = None) -> dict:
     return out
 
 
-def apply(data: dict, season: int, tables: dict | None = None) -> dict:
-    """Run `display_grades` and put its records into `data` (the build's copy, never the files). Returns a summary for the
-    page banner: {"ok", "newly", "error"}. Any failure leaves `data` as loaded."""
+def agreement_grades(data: dict, now: dt.datetime, tables: dict | None = None) -> dict:
+    """Agreement tab: grade the saved ledger's pending sides against nflverse (same rules as the Agreement job, shared code in
+    props.agreement) and rebuild the tab's summary tables from it. Returns {"agree_led", "agree_sum", "newly"}.
+    `tables["pw"]`: the nflverse player-week table for tests (default: fetched)."""
+    led = data.get("agree_led")
+    old = data.get("agree_sum")
+    if led is None or not led.height or not old:
+        return {"newly": 0}
+    pw = (tables or {}).get("pw")
+    if pw is None:
+        import nflreadpy as nr
+        from nflbet.engine.data import player_week as PW
+
+        pw, _ = PW.build(nr.load_player_stats([2026]), nr.load_snap_counts([2026]), nr.load_players())
+    led2, n = AG.grade_pending(led, pw, now)
+    if not n:
+        return {"newly": 0}
+    summ = AG.summarize(led2, old.get("unmatched_outliers", 0))
+    summ["built_utc"], summ["graded"] = old.get("built_utc"), True
+    return {"agree_led": led2, "agree_sum": summ, "newly": n}
+
+
+def apply(data: dict, season: int, tables: dict | None = None, now: dt.datetime | None = None) -> dict:
+    """Run the grading and put its records into `data` (the build's copy, never the files). Returns a summary for the page
+    banner: {"ok", "newly", "agree", "error"}. A failure leaves that part of `data` as loaded; the props records and the
+    Agreement ledger are graded independently, so one failing does not stop the other."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    out: dict = {"ok": True, "newly": 0, "agree": 0, "error": None}
     try:
         res = display_grades(data, season, tables)
+        for k in ("mix_rec", "rec", "pa_rec"):
+            if k in res:
+                data[k] = res[k]
+        data["final_ids"] = res["final_ids"]
+        out["newly"] = sum(res["newly"].values())
     except Exception as e:  # noqa: BLE001 - nflverse unreachable or changed: the page still builds from the saved record
-        return {"ok": False, "newly": 0, "error": f"{type(e).__name__}: {e}"}
-    for k in ("mix_rec", "rec", "pa_rec"):
-        if k in res:
-            data[k] = res[k]
-    data["final_ids"] = res["final_ids"]
-    return {"ok": True, "newly": sum(res["newly"].values()), "error": None}
+        out.update(ok=False, error=f"{type(e).__name__}: {e}")
+    try:
+        ag = agreement_grades(data, now, tables)
+        for k in ("agree_led", "agree_sum"):
+            if k in ag:
+                data[k] = ag[k]
+        out["agree"] = ag["newly"]
+    except Exception as e:  # noqa: BLE001
+        out.update(ok=False, error=(out["error"] + "; " if out["error"] else "") + f"Agreement: {type(e).__name__}: {e}")
+    return out

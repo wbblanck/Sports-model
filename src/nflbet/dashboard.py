@@ -81,7 +81,15 @@ def load(live: Path | None = None) -> dict:
             "tabpfn": tabpfn_forecasts(live / "tabpfn_forecasts"),
             "out_cur": _read(live / "outliers" / "current.csv"), "out_rec": _read(live / "outliers" / f"records_{SEASON}.csv"),
             "out_sum": _json(live / "outliers" / "summary.json"),
-            "agree_sum": _json(live / "agreement" / "summary.json"), "agree_cur": _read(live / "agreement" / "current.csv")}
+            "agree_sum": _json(live / "agreement" / "summary.json"), "agree_cur": _read(live / "agreement" / "current.csv"), "agree_led": agreement_ledger(live)}
+
+
+def agreement_ledger(live: Path) -> pl.DataFrame:
+    """The Agreement tab's saved ledger, typed as the Agreement job wrote it (empty if none)."""
+    p = live / "agreement" / f"ledger_{SEASON}.csv"
+    if not p.exists() or not p.stat().st_size:
+        return pl.DataFrame()
+    return pl.read_csv(p, infer_schema_length=None, schema_overrides={"clv_T": pl.Float64, "profit_T": pl.Float64})
 
 
 def _json(path: Path) -> dict | None:
@@ -1954,7 +1962,7 @@ def outliers_section(data: dict, now: dt.datetime) -> str:
     return out + '</section>'
 
 
-def agreement_section(data: dict) -> str:
+def agreement_section(data: dict, now: dt.datetime | None = None) -> str:
     """Agreement tab (docs/agreement_rules.md): which trackers flagged the same prop side, and how each group did against
     Pinnacle's close. Record only, unvalidated; rebuilt only when someone starts the Agreement job. Visuals: ui/agree.py."""
     s = data.get("agree_sum")
@@ -1967,14 +1975,26 @@ def agreement_section(data: dict) -> str:
            'time someone started the Agreement job by hand.</p>')
     if not s or not s.get("rows"):
         return out + '<p class="waiting">No ledger yet.</p></section>'
-    cur = data.get("agree_cur")
+    now = now or Lv.now_utc()
+    led = data.get("agree_led")
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    if led is not None and led.height:      # upcoming = kickoff still ahead of this page's build time; the rest are finished
+        multi = led.filter(pl.col("n_src") >= 2)
+        cur = multi.filter(pl.col("kickoff") > stamp)
+        fin = multi.filter(pl.col("kickoff") <= stamp, pl.col("phase") == "sample")
+    else:                                    # no ledger file: the job's own list, minus games that have kicked off since
+        cur = data.get("agree_cur")
+        cur = cur.filter(pl.col("kickoff") > stamp) if cur is not None and cur.height else cur
+        fin = None
     out += (f'<p class="note">Ledger built {esc(s["built_utc"])} UTC · {s["rows"]:,} sides · '
             f'{s["unmatched_outliers"]:,} outlier players left out because no single roster match was found.</p>')
-    out += '<h3 class="subh">Open sides flagged by two or more trackers</h3>'
-    if cur is None or not cur.height:
+    out += '<h3 class="subh">Sides flagged by two or more trackers</h3>'
+    if (cur is None or not cur.height) and (fin is None or not fin.height):
         out += '<p class="empty">None at the last build.</p>'
     else:
-        out += Ag.overview(cur, fmt_dt)
+        out += ('<p class="note">Upcoming sides are games that have not kicked off. Finished sides (sample games from Dec 6 on) show '
+                'the result: ✓ when the side won, ✗ when it lost, once nflverse has the player stats.</p>')
+        out += Ag.overview(cur if cur is not None else pl.DataFrame(), fmt_dt, fin)
     out += '</section>'
     for phase, title, note in (("sample", "Sample: games from Sunday, Dec 6 on", "Counted in the one look after week 18."),
                                ("descriptive", "Descriptive: weeks 11-12 and Thursday of week 13", "Visible before the rules were written; never counted.")):
@@ -2108,10 +2128,11 @@ def settle_note(st: dict | None) -> str:
     if not st["ok"]:
         return ("<b>Results not refreshed:</b> nflverse could not be read when this page was built, so picks show the saved record only "
                 f"({esc(st['error'])}).")
-    n = st["newly"]
-    if not n:
+    n, a = st["newly"], st.get("agree", 0)
+    if not n and not a:
         return "Results: no finished game had picks still ungraded."
-    return (f"<b>Results:</b> {n} pick{'s' if n != 1 else ''} in finished games graded when this page was built from nflverse "
+    parts = ([f"{n} pick{'s' if n != 1 else ''}"] if n else []) + ([f"{a:,} Agreement-tab side{'s' if a != 1 else ''}"] if a else [])
+    return (f"<b>Results:</b> {' and '.join(parts)} in finished games graded when this page was built from nflverse "
             "(✓ correct, ✗ incorrect). The saved record catches up when the grade job is run; a pick already graded there is never changed here.")
 
 
@@ -2337,7 +2358,7 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
         f'<div class="tabpane" id="tab-engine" hidden>{engine_section(data)}</div>'
         f'<div class="tabpane" id="tab-tabpfn" hidden>{tabpfn_section(data)}</div>'
         f'<div class="tabpane" id="tab-outliers" hidden>{outliers_section(data, now)}</div>'
-        f'<div class="tabpane" id="tab-agreement" hidden>{agreement_section(data)}</div>'
+        f'<div class="tabpane" id="tab-agreement" hidden>{agreement_section(data, now)}</div>'
         f'<div class="tabpane" id="tab-mix" hidden>{mix_section(data, now)}</div>'
         f'<div class="tabpane" id="tab-ats" hidden>{ats_section(data.get("ats_runs", pl.DataFrame()), data.get("ats_rec", pl.DataFrame()), now, data.get("ats_yv"))}</div>'
         f'<div class="tabpane" id="tab-s1">{board}{week_html}{pa_section(pa_raw, rec, now, live, stats, final)}{charts}{breakdowns}{ops_html}'
@@ -2405,7 +2426,7 @@ def build_site(out_dir: Path, now: dt.datetime | None = None, fetch: bool = True
     data = load()
     rows, snap_at, settled = pl.DataFrame(), None, None
     if fetch:
-        settled = Sl.apply(data, SEASON)         # grade finished games' pending picks in memory (display only)
+        settled = Sl.apply(data, SEASON, now=now)         # grade finished games' pending picks in memory (display only)
         if not settled["ok"]:
             print(f"grading at build unavailable: {settled['error']}")
         try:
