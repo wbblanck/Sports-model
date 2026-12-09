@@ -2,9 +2,9 @@
 
 Rule S1: bet only props where all four signals agree (docs/simulator_confirm.md). NOT validated: in 2025 it
 went 38-23 (+5.2%) on 61 bets, an interval of -16% to +27%. Official pick = the last run before kickoff.
-Updated 2026-12-03 23:01 UTC.
+Updated 2026-12-09 18:15 UTC.
 
-**Season: 13-8, 61.9% wins, +0.74 units, ROI +3.5%** (pending 3, void 1)
+**Season: 15-9, 62.5% wins, +0.88 units, ROI +3.7%** (pending 1, void 1)
 
 | Week | W-L-P | Win % | Units | ROI |
 |---|---|---|---|---|
@@ -13,19 +13,21 @@ Updated 2026-12-03 23:01 UTC.
 | 10 | 0-1-0 | 0.0% | -1.00 | -100.0% |
 | 11 | 1-0-0 | 100.0% | +0.70 | +70.4% |
 | 12 | 3-0-0 | 100.0% | +1.99 | +66.4% |
+| 13 | 2-1-0 | 66.7% | +0.14 | +4.7% |
 
 News flags (descriptive; S1 unchanged), from ESPN at the pick's run. **Injury against** = an under whose teammate at the same position is Out / Doubtful / IR, or an over whose player is himself listed (from 2026-10-03). **Depth chart against** = the team's listed QB / RB starter differs from its recent usage leader, and the pick is an under on the new starter or an over on the old leader (from 2026-10-03).
 - Injury against: 5-2-0, +1.44 units (pending 0)
 - Depth chart against: 0-0-0 (pending 0)
-- Neither flag against: 8-6-0, -0.70 units (pending 3)
+- Neither flag against: 10-7-0, -0.56 units (pending 1)
 
 ## Picks
 
 | Week | Game | Player | Prop | Side | Line | Odds | News at pick | Result |
 |---|---|---|---|---|---|---|---|---|
-| 13 | KC@LA | Xavier Worthy | rec | over | 1.5 | -173 |  | pending |
-| 13 | CIN@CLE | Ja'Marr Chase | rec | under | 7.5 | -150 |  | pending |
-| 13 | LAC@TB | Ted Hurst | rec | under | 2.5 | -178 |  | pending |
+| 14 | TB@BAL | Rashod Bateman | rec | under | 2.5 | -149 |  | pending |
+| 13 | KC@LA | Xavier Worthy | rec | over | 1.5 | -173 |  | W |
+| 13 | CIN@CLE | Ja'Marr Chase | rec | under | 7.5 | -150 |  | L |
+| 13 | LAC@TB | Ted Hurst | rec | under | 2.5 | -178 |  | W |
 | 12 | GB@LA | Tucker Kraft | rec | under | 4.5 | -160 |  | W |
 | 12 | CHI@DET | Amon-Ra St. Brown | rec | under | 7.5 | -128 |  | W |
 | 12 | PHI@DAL | Makai Lemon | rec | over | 2.5 | -171 |  | W |
