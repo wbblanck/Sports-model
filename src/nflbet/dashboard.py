@@ -23,6 +23,7 @@ from nflbet.ui import cards as Cd
 from nflbet.ui import fx as Fx
 from nflbet.ui import mainline as ML
 from nflbet.ui import nav as Nv
+from nflbet.ui import proptypes as Pt
 from nflbet.ui import settle as Sl
 from nflbet.ui import trends as Tr
 from nflbet.quant.odds import implied as break_even
@@ -2340,7 +2341,7 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
         '<title>S1 Live Tracker</title>'
         '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">'
-        f'<style>{CSS}{Tr.TABLE_CSS}{Tr.CSS}{Fx.css()}{Cd.CSS}{Ag.CSS}{Nv.CSS}</style>'
+        f'<style>{CSS}{Tr.TABLE_CSS}{Tr.CSS}{Fx.css()}{Cd.CSS}{Ag.CSS}{Pt.CSS}{Nv.CSS}</style>'
         '<div class="wrap">'
         f'<header class="top"><div><h1>S1 Live Tracker</h1><p class="sub">2026 NFL player props · rule S1, all four signals agree</p></div>'
         f'<div class="stamp">{esc(stamp)} {Nv.SEARCH_BUTTON}<button type="button" class="themebtn" id="themebtn" aria-label="Switch between dark and light theme">Theme</button></div></header>'
@@ -2353,12 +2354,14 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
         '<button type="button" role="tab" data-tab="tabpfn" aria-selected="false">TabPFN</button>'
         '<button type="button" role="tab" data-tab="outliers" aria-selected="false">Outliers</button>'
         '<button type="button" role="tab" data-tab="agreement" aria-selected="false">Agreement</button>'
+        '<button type="button" role="tab" data-tab="proptypes" aria-selected="false">Prop types</button>'
         '<button type="button" role="tab" data-tab="trends" aria-selected="false">Trends</button></nav>'
         f'<div class="tabpane" id="tab-trends" hidden>{Tr.section(data, now)}</div>'
         f'<div class="tabpane" id="tab-engine" hidden>{engine_section(data)}</div>'
         f'<div class="tabpane" id="tab-tabpfn" hidden>{tabpfn_section(data)}</div>'
         f'<div class="tabpane" id="tab-outliers" hidden>{outliers_section(data, now)}</div>'
         f'<div class="tabpane" id="tab-agreement" hidden>{agreement_section(data, now)}</div>'
+        f'<div class="tabpane" id="tab-proptypes" hidden>{Pt.section(data)}</div>'
         f'<div class="tabpane" id="tab-mix" hidden>{mix_section(data, now)}</div>'
         f'<div class="tabpane" id="tab-ats" hidden>{ats_section(data.get("ats_runs", pl.DataFrame()), data.get("ats_rec", pl.DataFrame()), now, data.get("ats_yv"))}</div>'
         f'<div class="tabpane" id="tab-s1">{board}{week_html}{pa_section(pa_raw, rec, now, live, stats, final)}{charts}{breakdowns}{ops_html}'
