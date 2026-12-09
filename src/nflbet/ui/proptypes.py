@@ -40,7 +40,10 @@ TRACKERS = {
     "S1": ("S1 on Action Network lines", "units", "1 unit per pick (s1_record_2026.csv), weeks 1-4 only: Action Network stopped serving props."),
     "A": ("Engine A paper fills at Novig", "$", "Profit in dollars per fill on a $10 payout, ROI on the cost (engine_paper/*/fills.csv, weeks 11+). "
                                                 "Closing-line value at the fill's own cost, from the Agreement ledger."),
+    "A_main": ("Engine A, main lines only", "$", "The same fills, kept only where the fill is the player's main line for that stat: the Novig line "
+                                                 "closest to 50/50 (the Engine tab's definition). Closing-line value as above."),
     "B": ("Engine B paper fills at Novig", "$", "Same as Engine A."),
+    "B_main": ("Engine B, main lines only", "$", "The same fills, main lines only (see Engine A, main lines only)."),
     "T": ("TabPFN rule", "units", "Prop sides the TabPFN rule flagged (pass and rush attempts only), 1 unit at the recorded cost, from the "
                                   "Agreement ledger. TabPFN's forecasts themselves are not bets: see the note below."),
     "O": ("Outliers (props only)", "units", "Prop sides the outliers tracker recorded, 1 unit at the recorded cost, from the Agreement ledger "
@@ -180,8 +183,13 @@ def ledger_rows(led: pl.DataFrame | None, src: str) -> list[dict]:
 def tracker_rows(data: dict) -> dict[str, list[dict]]:
     led = data.get("agree_led")
     fills = fill_rows(data.get("engine_fills"), led)
+    ef = data.get("engine_fills")
+    if ef is not None and ef.height and "main" in ef.columns:                 # main-line rows sit next to their engine's all-lines row
+        fm = fill_rows(ef.filter(pl.col("main")), led)
+    else:
+        fm = {"A": [], "B": []}
     return {"M": mix_rows(data.get("mix_rec"), data.get("mix_clv")), "S1PA": s1_rows(data.get("pa_rec")), "S1": s1_rows(data.get("rec")),
-            "A": fills["A"], "B": fills["B"], "T": ledger_rows(led, "T"), "O": ledger_rows(led, "O")}
+            "A": fills["A"], "A_main": fm["A"], "B": fills["B"], "B_main": fm["B"], "T": ledger_rows(led, "T"), "O": ledger_rows(led, "O")}
 
 
 def breakdown(rows: list[dict]) -> dict:
@@ -316,7 +324,8 @@ def section(data: dict) -> str:
            'of the bet count (about 14 points at 50 bets), and with this many cells a few will look good by luck. '
            'Read the range, not the dot: a prop is only worth a second look when its whole range sits on one side of zero. '
            'This tab changes no rule and no record; dropping or adding a prop for any tracker would be a new rule with its own pre-registration. '
-           'Trackers are not independent: the same prop side can sit in several of them.</p>'
+           'Trackers are not independent: the same prop side can sit in several of them. Each engine also has a main-lines-only row: most of its fills are '
+           'alternate lines of the same player and stat, which are close to the same bet repeated.</p>'
            + matrix(per) + '</section><section class="block"><div class="sechead"><div><p class="eyebrow">Detail</p><h2>Per tracker, per prop</h2></div></div>'
            '<div class="stack">')
     for k, b in per.items():

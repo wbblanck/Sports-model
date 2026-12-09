@@ -77,7 +77,7 @@ def load(live: Path | None = None) -> dict:
             "pinn_runs": _read(live / "close" / f"pinnacle_runs_{SEASON}.csv"), "mix_clv": _read(live / f"mix_clv_{SEASON}.csv"),
             "engine_interim": _json(live / "engine_forecasts" / "interim.json"),
             "engine_paper": _json(live / "engine_paper" / "summary.json"),
-            "engine_fills": engine_fills(live / "engine_paper"),
+            "engine_fills": engine_fills_main(engine_fills(live / "engine_paper"), live / "novig_books"),
             "engine_preview": engine_preview(live / "engine_paper", live / "novig_books"),
             "tabpfn": tabpfn_forecasts(live / "tabpfn_forecasts"),
             "out_cur": _read(live / "outliers" / "current.csv"), "out_rec": _read(live / "outliers" / f"records_{SEASON}.csv"),
@@ -1824,6 +1824,18 @@ def engine_fills(folder: Path) -> pl.DataFrame:
     frames = [pl.read_csv(f, infer_schema_length=0) for f in files if f.stat().st_size]
     frames = [f for f in frames if f.height]
     return pl.concat(frames, how="diagonal_relaxed") if frames else pl.DataFrame()
+
+
+def engine_fills_main(fills: pl.DataFrame, books: Path | None) -> pl.DataFrame:
+    """The fills with a boolean `main` column: the fill's market is the player's main line for that stat (ui/mainline.py), judged
+    over the Novig snapshots its week's fills were made from. Display only; without the books folder the column is absent."""
+    if books is None or not fills.height or not {"market_id", "book_stamp", "week"} <= set(fills.columns):
+        return fills
+    ids: set[str] = set()
+    for wk in fills["week"].drop_nulls().unique().to_list():
+        stamps = sorted(fills.filter(pl.col("week") == wk)["book_stamp"].drop_nulls().unique().to_list())
+        ids |= ML.main_ids_for_snapshots([books / st for st in stamps])
+    return fills.with_columns(pl.col("market_id").is_in(list(ids)).alias("main"))
 
 
 def engine_preview(folder: Path, books: Path | None = None) -> tuple[pl.DataFrame, dict | None]:
