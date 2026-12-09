@@ -193,3 +193,43 @@ With all three switches on, the gaps would still be -1.07 / -1.21 points and -0.
 
 What remains: about 0.4 touchdowns per game, most of it inside the 10 (real 2.81 / 2.89 against 2.48 touchdowns, with snaps there 8.1 against 9.0) and in snap counts over the first 40 yards, which none of the three changes addressed. Per the plan, tuning stops here (step C); nothing further is changed.
 The engine is still not usable for totals or spreads. The held-out check (2026 weeks 14-18, once, on or after 2027-01-13) runs on this final configuration (`gamesim_league_2025_26_full.json` + `gamesim_rules_2025_26_fix.json` + far pools in `gamesim_fix_2025_26.json`, far on, pshift and fumble off).
+
+## Inside-the-10 snap shortfall (docs/gamesim_in10_preregistration.md; `scripts/gamesim_in10_diag.py`, `data/backtests/gamesim_in10_diag.json`, run 2026-12-09)
+Engine as step C left it (full-refit tables, clock 1.0722, far pools on), league-average teams, 100,000 games, against real regular-season 2025 (272 games) and 2026 weeks 1-12 (179 games). Descriptive, in-sample.
+Zone = ball 1-10 yards out; an entry is a drive's first zone state. Real zone snaps equal step A's (9.026 / 9.028 per game); engine 8.146.
+**Amendment 1 (written after the first run, disclosed in the pre-registration):** the first run counted engine outcomes only when the ending event happened at a zone state, while the real outcome is for the whole drive, so
+the engine showed 8.7% "other" outcomes against 0.7% real (`gamesim_in10_diag_run1_state_level.json`); that was a counting mismatch. Outcomes are now counted for any drive that entered the zone; snap-side results did not change.
+
+| Per game or per entry (2025 / 2026 weeks 1-12) | Real | Engine | z (2025 / 2026) |
+|---|---|---|---|
+| Zone entries per game | 4.22 / 4.33 | 3.96 | -2.5 / -2.6 |
+| Zone snaps per entry | 2.14 / 2.09 | 2.06 | -2.4 / -0.7 |
+| Zone states per entry | 2.46 / 2.46 | 2.42 | -1.1 / -1.1 |
+| Field-goal tries per entry (from inside the 10) | 0.159 / 0.159 | 0.201 | +3.8 / +3.7 |
+| Penalty steps per entry | 0.165 / 0.221 | 0.159 | -0.4 / -3.7 |
+| Entries ending in a touchdown | 68.2% / 68.7% | 64.6% | -2.5 / -2.5 |
+| Entries ending in a field goal | 21.1% / 21.2% | 24.1% | +2.5 / +2.2 |
+| Turnover / downs / other | 3.5 / 6.0 / 0.7% (2026: 3.6 / 5.3 / 0.7%) | 3.3 / 6.2 / 0.9% | within 1.4 |
+| Entries starting at yards 4-6 | 1.10 / 1.17 | 0.94 | -2.7 / -3.0 |
+| Entries starting at yards 1-3 / 7-10 | 0.75 / 0.88 and 2.37 / 2.28 | 0.77 and 2.26 | within 1.5 |
+
+Exact decomposition of the gap (real minus engine, per game):
+
+| | 2025 | 2026 weeks 1-12 |
+|---|---|---|
+| Snaps inside the 10: gap | 0.879 | 0.882 |
+| from fewer entries | 0.558 (63%) | 0.764 (87%) |
+| from fewer snaps per entry | 0.321 (37%) | 0.117 (13%) |
+| Touchdowns from zone drives: gap (drive level) | 0.320 | 0.414 |
+| from fewer entries | 0.178 (56%) | 0.252 (61%) |
+| from a lower touchdown share per entry | 0.142 (44%) | 0.162 (39%) |
+
+- **Pre-registered verdict: not localized to one part.** Flagged in both samples: entries per game, entries starting at 4-6, field-goal tries per entry, touchdown share, field-goal share. On the cautious reading no part
+  reaches 70% of the gap in both samples (entries part: 63% of the snap gap in 2025, 87% in 2026; 56% and 61% of the touchdown gap). **My prediction (the length part is the larger snap part) was wrong** in both samples:
+  the larger part is getting to the 10.
+- Reading: the engine's drives reach the 10 about 6-8% less often (3.96 against 4.22 / 4.33 per game), mostly at yards 4-6; and once there it kicks a field goal 3 points more often (24.1% against 21%) instead of scoring a touchdown
+  (64.6% against 68%), with 0.20 field-goal tries per entry against 0.16. Step A saw the same on fourth down inside the 10: 1.31 states against 1.23 / 1.12, field goal 0.75 against 0.65 / 0.63 per game, go-for-it about equal.
+  The first of these (fewer drives reaching the 10) fits step A's finding that the engine spends more snaps deep in its own half and fewer from 11-40 yards out; this check does not show why.
+- Not found: the 4th-down table's own go / field-goal split inside the 10 is not clearly off (go-for-it about equal, field goals more because of more fourth-down states); penalties per entry differ only in 2026.
+- Nothing was changed. Candidate for the next check (not yet pre-registered): drive progress by yard line, i.e. the share of drives that reach each 10-yard band from the band before, real against engine, to find where in the field the engine's drives stall.
+  The held-out check (2026 weeks 14-18, once, on or after 2027-01-13) is unchanged.

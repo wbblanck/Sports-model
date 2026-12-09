@@ -47,3 +47,11 @@ bin-1-to-5 real snaps (9.03 per game, 2025 and 2026 weeks 1-12).
 ## Output and use
 `scripts/gamesim_in10_diag.py` writes `data/backtests/gamesim_in10_diag.json` and a section in `docs/gamesim_rules_results.md`. Nothing is tuned and no fix is proposed here: any fix needs its own
 pre-registration. The held-out check (2026 weeks 14-18, once, on or after 2027-01-13) is unchanged and runs on the engine as step C left it unless a later pre-registered change is made before then. No betting claim.
+
+## Amendment 1 (2026-12-09, written after the first run printed its tables, before any verdict was drawn from them)
+The first run (saved as `data/backtests/gamesim_in10_diag_run1_state_level.json`) showed a measurement mismatch, not a model difference: the engine's "other" outcome was 8.7% of entries
+against 0.7% real. Cause: I counted the engine's outcomes only when the ending event happened at a zone state (ball 1-10 out), but the real outcome (`fixed_drive_result`) is for the whole drive, so a drive that
+entered, was pushed back past the 10 (sack, penalty) and then scored or kicked from farther out was a real touchdown or field goal and an engine "other". The pre-registered definition said the real and engine outcomes
+are comparable; they were not. **Change:** the engine's outcome counters (touchdown, field goal made / missed, turnover, downs) now count the ending event of any drive that has entered the zone, at any yard line.
+States, snaps, field-goal tries and penalty steps stay state-level on both sides (they matched). Nothing else changes, including the flag and verdict rules. The corrected counters are used for E3, E4's touchdown part and the verdict;
+the first-run outcome shares are reported only as the mismatch. Snap-side results (E1, E2, E4 snaps, E5) are identical in both runs.
