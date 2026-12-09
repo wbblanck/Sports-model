@@ -10,7 +10,7 @@ need its own CLAUDE.md exception (a ninth) and its own pre-registration.
   (14,471 of 25,292 over-lines, 57%) and how many legs would meet the rule below (counts in "Sample"). No stat, result or grade was read.
 - Underdog's payout table was read from its help center (2026-12-09). The same-line check earlier in this thread (0.4% of legs clear
   the 3-pick break-even) compared Underdog's line to books at the **same** line against de-vigged book probabilities, and used no outcomes.
-- Because the hypothesis comes from an outside article and is fixed here before outcomes are read, T1 is a single pre-registered test, not
+- Because the hypothesis comes from an outside article and is fixed here before outcomes are read, the pooled test is a single pre-registered test, not
   an exploration result. There is no earlier season of Underdog lines to explore on.
 
 ## Claim being tested
@@ -36,29 +36,33 @@ nothing at Underdog's own per-pick price. (Nothing = break-even at the price the
   game in the snapshot. A leg is one row per (game, player, market, side): later snapshots replace earlier ones; none after kickoff is used.
 
 ## Sample
-- **T1 (retrospective):** all committed ParlayAPI snapshots of 2026 regular-season games through week 13 that carry both Underdog and DK/FanDuel rows.
-  Early snapshots (from week 5) hold DK and FanDuel only; Underdog rows start part-way through week 8, so T1 covers weeks 8-13. Approximate counts,
-  made with "latest snapshot of any time" instead of the before-kickoff rule below: 6,223 legs with a unanimous book line, 490 of them with a favourable
-  gap of 5% or more (week 8: 157, week 9: 65, week 10: 112, week 11: 124, week 12: 22, week 13: 10). The final count under the rule will be a little lower.
-- **T2 (prospective confirm):** the same rule on games of weeks 14-18 of 2026, from snapshots the manual S1 and mix runs save before kickoff
-  (no schedule or cron is added for it). Games with no pre-kickoff snapshot are dropped, not back-filled. Run once, after week 18.
+- **One pooled test, weeks 8-18 of 2026:** every committed ParlayAPI snapshot of a 2026 regular-season game with Underdog rows (they start part-way
+  through week 8; earlier snapshots hold DK and FanDuel only), through the last week-18 game. Weeks 14-18 snapshots come from the manual S1 and mix runs
+  already made before kickoff (no schedule or cron is added for them). A game with no pre-kickoff snapshot is dropped, not back-filled.
+- **Counts under the rule so far** (`scripts/pickem_gap_test.py --counts`, no outcome read): 8,242 Underdog legs in weeks 8-13, 5,538 of them with a unanimous
+  DK/FanDuel line, **291 with a favourable gap of 5% or more**. So the sample is small now and grows only as weeks 14-18 are saved.
+- **Design change, made before any outcome was read:** this file first had two separate tests (T1 on weeks 8-13, T2 on weeks 14-18). The counts above showed
+  T1 alone could not reach its own 300-leg minimum and would be nearly blind to anything but a very large edge, so the test was pooled instead of spending
+  a one-shot on it. Any look before the end is descriptive (`--interim`), as CLAUDE.md requires of interim looks.
+- The test is run **once, after the last week-18 kickoff**, and the runner refuses earlier, with uncommitted changes, or a second time.
 
 ## Outcome
 nflverse player stats via `props.core.load_stats`, matching players with `props.core.join`: a matched player with no stat row but offensive snaps is graded 0; no
 snaps = void (as books and Underdog do); an ambiguous or unmatched name is excluded and counted in the report. Pushes return 0 and stay in the sample.
 
 ## Test
-- **Statistic:** mean return per leg over eligible, graded legs (T1 and T2 separately).
-- **Pass (each of T1 and T2):** mean return above 0 with a one-sided p < 0.05, at least 300 legs and at least 4 weeks present. p from a
-  game-clustered bootstrap, 10,000 resamples, seed 0 (resample games, keep each game's legs together; p = share of resamples with mean <= 0).
-- **Verdict:** T1 passing is a screen only. A tab or any entry list needs T2 to pass as well, and then its own exception and pre-registration.
-  If T1 fails, the 3-pick-tab idea based on this article is closed for 2026. "Cannot tell" is a valid result.
-- **Multiplicity:** one primary rule (5%). T1 and T2 are separate samples; both must pass, which is stricter than Holm over two.
+- **Statistic:** mean return per leg over eligible, graded legs with a favourable gap of 5% or more.
+- **Pass:** mean return above 0 with a one-sided p < 0.05, at least 300 such graded legs and at least 4 weeks present. p from a game-clustered
+  bootstrap, 10,000 resamples, seed 0 (resample games, keep each game's legs together; p = share of resamples with mean <= 0).
+- **Verdict:** a pass is a screen. A tab or any entry list would still need its own CLAUDE.md exception and pre-registration, ideally on lines saved after
+  this result. A fail, or too few legs, means the idea cannot be shown from this sample; the 3-pick-tab idea based on this article is then closed for 2026.
+  "Cannot tell" is a valid result.
+- **Multiplicity:** one primary rule, so no Holm adjustment is needed.
 
 ## Power (stated before the result)
-Return per leg has a standard deviation near 0.93 (a win of about +0.87 against a loss of -1 at a 55% hit rate). With the 490 T1 legs the standard
-error is about 0.042, so the smallest true mean return T1 can detect with 80% power at one-sided 0.05 is about **+10%** per leg. T2 will be smaller. A
-true edge of +3% to +5% would not be seen. A fail therefore means "no large edge", not "no edge".
+Return per leg has a standard deviation near 0.93 (a win of about +0.87 against a loss of -1 at a 55% hit rate). With 291 legs the standard error is about
+0.055, so the smallest true mean return the test can detect with 80% power at one-sided 0.05 is about **+14%** per leg; with 600 legs about +10%. A true edge
+of +3% to +5% would not be seen. A fail therefore means "no large edge", not "no edge".
 
 ## Descriptive only (reported, not tested, no pass or fail)
 - Mean return and hit rate in gap bins (any favourable gap, 3%, 8%, 10%, 15%), by market, and by week.
@@ -73,4 +77,4 @@ favourable-gap legs is found, a planted zero edge is not (the false-positive sha
 
 ## Not allowed
 Changing the 5% rule, the cost rule or the sample after seeing a result; adding thresholds, markets or venues as tested hypotheses because a descriptive
-bin looks good; using PrizePicks or Sleeper (not priced per leg here); running T1 or T2 more than once; any schedule.
+bin looks good; using PrizePicks or Sleeper (not priced per leg here); running the primary test more than once; any schedule.
