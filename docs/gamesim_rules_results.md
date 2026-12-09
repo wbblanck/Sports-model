@@ -233,3 +233,30 @@ Exact decomposition of the gap (real minus engine, per game):
 - Not found: the 4th-down table's own go / field-goal split inside the 10 is not clearly off (go-for-it about equal, field goals more because of more fourth-down states); penalties per entry differ only in 2026.
 - Nothing was changed. Candidate for the next check (not yet pre-registered): drive progress by yard line, i.e. the share of drives that reach each 10-yard band from the band before, real against engine, to find where in the field the engine's drives stall.
   The held-out check (2026 weeks 14-18, once, on or after 2027-01-13) is unchanged.
+
+## Drive progress by yard line (2026-12-09, pre-registered in `docs/gamesim_progress_preregistration.md`, a77d47e; results `data/backtests/gamesim_progress_diag.json`)
+
+Descriptive, in-sample (fit sample 2025 and 2026 weeks 1-12, 100,000 engine games with league-average teams, step-C configuration). R_L = drives per game that get to within L yards of the goal line (a drive counts if
+one of its states, pass / run / field-goal / punt / penalty step, has the ball L yards out or closer); P_L = R_(L-10) / R_L. The log gap ln(real/engine) at the 10 splits exactly into R_100 and P_100 ... P_20. Flag rule: |z| >= 2 in both samples with the same sign.
+
+| Line | R real 2025 / 2026 | R engine | P real 2025 / 2026 | P engine | z for P (2025 / 2026) |
+|---|---|---|---|---|---|
+| 100 (drives with a state) | 20.31 / 21.26 | 21.70 | 0.989 / 0.988 | 0.988 | -0.3 / 0.2 |
+| 90 | 20.08 / 21.01 | 21.44 | 0.962 / 0.959 | 0.959 | -1.3 / 0.1 |
+| 80 | 19.31 / 20.13 | 20.56 | 0.911 / 0.898 | 0.896 | -3.7 / -0.4 |
+| 70 | 17.59 / 18.08 | 18.42 | 0.842 / 0.842 | 0.825 | -3.3 / -2.6 |
+| 60 | 14.80 / 15.22 | 15.18 | 0.838 / 0.838 | 0.823 | -2.7 / -2.3 |
+| 50 | 12.41 / 12.76 | 12.49 | 0.846 / 0.831 | 0.826 | -3.6 / -0.6 |
+| 40 | 10.50 / 10.60 | 10.31 | 0.814 / 0.815 | 0.803 | -1.5 / -1.2 |
+| 30 | 8.55 / 8.64 | 8.28 | 0.770 / 0.754 | 0.757 | -1.4 / 0.2 |
+| 20 | 6.58 / 6.51 | 6.26 | 0.642 / 0.665 | 0.633 | -0.9 / -2.2 |
+| 10 (zone entries) | 4.224 / 4.330 | 3.963 | | | |
+
+Check passed: real R_10 equals the real zone entries (4.2243 / 4.3296) and the engine's equals its entries counter (3.963). Log gap at the 10: 0.064 (2025), 0.089 (2026).
+
+- **Pre-registered verdict: does not localize.** Flagged in both samples: P_70 and P_60 (the stretch from 50 to 70 yards out). They hold 62% (2025) and 45% (2026) of the log gap, short of the 70% rule in both. Flagged in neither sample alone: the rest.
+- **Written prediction (the 11-40 yard stretch holds more than half of the log gap in both samples): consistent.** P_40, P_30, P_20 together hold 72% and 68%; the opening 50 yards (R_100 and P_100 to P_50) hold 28% and 32%. This stretch was a pre-registered report item, not the flag rule, so it is a pointer and not a "localized" finding.
+- Reading: the engine's drives lose a little more ground at every 10-yard band from the 80 to the 20 (each engine P is below the real one in nearly every band in both samples, by 0.001 to 0.03). No single band carries the gap; the sum of small shortfalls does. At the same time the engine has more drives with a state than real (21.70 against 20.31 and 21.26; z = 7.9 in 2025, 1.8 in 2026), so fewer drives are lost at the start than gained there, which makes the entries shortfall larger than the progress factors alone suggest (R_100 share is negative in 2025).
+- **Disclosure (counter definition):** the engine's `poss` counter omits the opening drive (no `kickoff()` call), so the earlier engine possession count was one per game too low (21.13 here against 22.1 with the opening drive). The earlier idea that the engine has fewer possessions than real was already ruled out as a definition artifact; with this correction the engine has more drives than real, not fewer. This changes no verdict anywhere (H1 stays "not supported").
+- Not found: a single yard band where drives stall. Consistent with step A (more snaps deep in the engine's own half, fewer from 11 to 40 yards out), but this check does not say why the engine's per-band conversion is slightly low everywhere (candidates untested: yards per play by field position, the 3rd/4th-down tables in the middle of the field, punt and field-goal decisions, field-position-dependent turnover rates).
+- Nothing was changed. The held-out check (2026 weeks 14-18, once, on or after 2027-01-13, step-C configuration) is unchanged. The engine is still unusable for totals and spreads.

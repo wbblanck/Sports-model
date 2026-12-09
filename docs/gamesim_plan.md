@@ -19,3 +19,6 @@ If a step finds nothing, it is reported as nothing and the plan moves on.
 Step C ended with the targets not met, and Will asked to keep working on the inside-the-10 shortfall. Done: inside-the-10 diagnosis (`docs/gamesim_in10_preregistration.md`, results in `docs/gamesim_rules_results.md`, 3ef7a7c):
 the engine's drives reach the 10 about 6-8% less often and end in a field goal more often; neither part alone reaches 70%. Next, if Will agrees: drive progress by yard line (where drives stall), pre-registered first.
 The held-out check (step E, on or after 2027-01-13) still runs once on the step-C configuration unless a later pre-registered change is made before then.
+
+## Addendum (2026-12-09, later): drive progress by yard line done
+Will said "yes check". Pre-registered (a77d47e) and run the same day; results in `docs/gamesim_rules_results.md`. Not localized to one band (flagged P_70 and P_60 hold 62% / 45%); the 11-40 stretch holds 72% / 68% (prediction consistent); the engine has more drives than real, not fewer (the `poss` counter missed the opening drive). Nothing changed; the held-out check on 2027-01-13 is unchanged. The 2026-12-10 reminder for this check is no longer needed.
