@@ -14,3 +14,8 @@ Nothing here uses a repo cron or pinger (they stay off). Each dated step is a re
 
 Standing limits: 2025 is in the fit, so no 2025 number is a confirmation. The engine stays unusable for totals and spreads until E passes.
 If a step finds nothing, it is reported as nothing and the plan moves on.
+
+## Addendum (2026-12-09, Will: "yes keep working on inside the 10 shortfall")
+Step C ended with the targets not met, and Will asked to keep working on the inside-the-10 shortfall. Done: inside-the-10 diagnosis (`docs/gamesim_in10_preregistration.md`, results in `docs/gamesim_rules_results.md`, 3ef7a7c):
+the engine's drives reach the 10 about 6-8% less often and end in a field goal more often; neither part alone reaches 70%. Next, if Will agrees: drive progress by yard line (where drives stall), pre-registered first.
+The held-out check (step E, on or after 2027-01-13) still runs once on the step-C configuration unless a later pre-registered change is made before then.

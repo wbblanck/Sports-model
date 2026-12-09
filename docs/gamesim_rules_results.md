@@ -227,7 +227,7 @@ Exact decomposition of the gap (real minus engine, per game):
 - **Pre-registered verdict: not localized to one part.** Flagged in both samples: entries per game, entries starting at 4-6, field-goal tries per entry, touchdown share, field-goal share. On the cautious reading no part
   reaches 70% of the gap in both samples (entries part: 63% of the snap gap in 2025, 87% in 2026; 56% and 61% of the touchdown gap). **My prediction (the length part is the larger snap part) was wrong** in both samples:
   the larger part is getting to the 10.
-- Reading: the engine's drives reach the 10 about 6-8% less often (3.96 against 4.22 / 4.33 per game), mostly at yards 4-6; and once there it kicks a field goal 3 points more often (24.1% against 21%) instead of scoring a touchdown
+- Reading: the engine's drives reach the 10 about 6-8% less often (3.96 against 4.22 / 4.33 per game), mostly at yards 4-6; and once there it ends in a field goal about 3 percentage points more often (24.1% against 21%) instead of scoring a touchdown
   (64.6% against 68%), with 0.20 field-goal tries per entry against 0.16. Step A saw the same on fourth down inside the 10: 1.31 states against 1.23 / 1.12, field goal 0.75 against 0.65 / 0.63 per game, go-for-it about equal.
   The first of these (fewer drives reaching the 10) fits step A's finding that the engine spends more snaps deep in its own half and fewer from 11-40 yards out; this check does not show why.
 - Not found: the 4th-down table's own go / field-goal split inside the 10 is not clearly off (go-for-it about equal, field goals more because of more fourth-down states); penalties per entry differ only in 2026.
