@@ -14,6 +14,12 @@ for a tracker would be a new rule with its own pre-registration; a per-prop cut 
   from the Agreement ledger (props only; includes weeks 11-12, which the Agreement tab treats as descriptive). Closing-line value
   is against Pinnacle's close wherever one was saved (the mix's own CLV file for the mix, the ledger for the rest).
 
+- Main lines (2026-12-09, Will asked): each engine also has a "main lines only" row, the same fills kept only where the fill's Novig
+  market is the player's main line for that stat (the market closest to 50/50, `src/nflbet/ui/mainline.py`, judged over the snapshots
+  that week's fills used; `dashboard.engine_fills_main`). About 85% of players had fills at several lines, so most fills are alternate
+  lines of one bet. Week 11 only so far: main lines A +3.9% on 386 fills (range -6.5% to +14.5%), B -1.1% on 223 (-12.9% to +12.8%).
+  Log loss (Test M) is not line-specific, so the log-loss column stays on the all-lines rows only.
+
 ## Method
 - ROI = profit / money staked, at the price each tracker recorded. Pushes, voids and open bets take nothing.
 - Range: game-clustered bootstrap (4,000 resamples of whole games, fixed seed 11), because props in one game are correlated.

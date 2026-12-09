@@ -96,3 +96,34 @@ def test_section_builds_from_empty_and_from_records():
     html = P.section({"mix_rec": rec})
     assert "Props mix" in html and "Receptions" in html and "5-3" in html and "too few" in html
     assert "<script" not in html
+
+
+def _fills(rows):
+    cols = ["engine", "week", "game_id", "player_id", "player", "market", "line", "side", "p", "all_in", "edge", "cost", "market_id",
+            "book_stamp", "result", "profit", "main"]
+    return pl.DataFrame(rows, schema=cols, orient="row")
+
+
+def test_main_line_rows_are_a_subset_of_the_engine_rows():
+    rows = [["A", "11", "g1", "p1", "P One", "rec", "5.5", "Over", "0.6", "0.5", "0.1", "5.0", "m1", "s", "win", "5.0", True],
+            ["A", "11", "g1", "p1", "P One", "rec", "6.5", "Over", "0.5", "0.4", "0.1", "4.0", "m2", "s", "loss", "-4.0", False],
+            ["B", "11", "g2", "p2", "P Two", "rush_yds", "40.5", "Under", "0.6", "0.5", "0.1", "5.0", "m3", "s", "loss", "-5.0", True]]
+    out = P.tracker_rows({"engine_fills": _fills(rows)})
+    assert [r["market"] for r in out["A"]] == ["rec", "rec"] and [r["market"] for r in out["A_main"]] == ["rec"]
+    assert out["A_main"][0]["profit"] == 5.0 and out["A_main"][0]["stake"] == 5.0
+    assert len(out["B"]) == 1 and len(out["B_main"]) == 1
+    assert P.cell(out["A"])["n"] == 2 and P.cell(out["A_main"])["n"] == 1
+
+
+def test_no_main_column_means_no_main_rows():
+    rows = [["A", "11", "g1", "p1", "P One", "rec", "5.5", "Over", "0.6", "0.5", "0.1", "5.0", "m1", "s", "win", "5.0", True]]
+    out = P.tracker_rows({"engine_fills": _fills(rows).drop("main")})
+    assert out["A"] and out["A_main"] == []
+
+
+def test_engine_fills_main_marks_by_market_id(monkeypatch, tmp_path):
+    fills = pl.DataFrame({"week": ["11", "11"], "book_stamp": ["s1", "s1"], "market_id": ["m1", "m2"]})
+    monkeypatch.setattr(D.ML, "main_ids_for_snapshots", lambda folders: {"m1"})
+    out = D.engine_fills_main(fills, tmp_path)
+    assert out["main"].to_list() == [True, False]
+    assert D.engine_fills_main(fills, None).columns == fills.columns         # no books folder: unchanged
