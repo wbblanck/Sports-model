@@ -1,0 +1,62 @@
+# Refresh all (manual, one button)
+
+`.github/workflows/refresh-all.yml` (Actions tab > "Refresh all" > Run workflow) runs every dashboard feed that can run on
+GitHub Actions, in order, then rebuilds and deploys the page. Manual only: its only trigger is `workflow_dispatch`. There is no
+schedule, no push trigger, no loop and no wait, and nothing outside GitHub may be pointed at it (docs/scheduler.md).
+The logic is `src/nflbet/execution/refresh.py` (started by `scripts/refresh_all.py`); the workflow only sets up Python, commits and deploys.
+It changes no tracker rule and no saved record: each feed is the same script, run the same way, as its own workflow.
+
+## What runs, in order
+
+| Stage | Feed | Tab it feeds | Source and cost |
+|---|---|---|---|
+| 1 main | S1 run (also ATS spreads and best prices) | Player props, Spreads | ParlayAPI (about 3 of 1,000 monthly requests), OpenMarkets, ESPN injuries, exchange prices (free) |
+| | S1 + ATS grading | Player props, Spreads | nflverse (free) |
+| | Props mix scoring | Props mix | the snapshot S1 just saved, no new request |
+| | Props mix grading | Props mix | nflverse |
+| | Pinnacle board | Props mix, Player props | PinnRadar, 1 call |
+| | Close snapshot | Props mix (CLV) | PinnRadar 1 call + ParlayAPI about 3 requests, only if a game kicks off within 60 minutes |
+| | Props CLV per pick | Props mix (CLV) | saved files |
+| | Outliers poll and grading | Outliers | PinnRadar 1 call, own cadence rule and 55-call daily cap |
+| | Wind-unders tracker, wind/rain tracker C1 | Trends | Open-Meteo, ESPN, nflverse (free) |
+| | Weekly recap (tick "recap") | Player props | saved files |
+| | Agreement ledger | Agreement | saved records only, no fetch |
+| | Dashboard HTML file | Player props | saved files |
+| 2 engine | ESPN injury snapshot | Engine | free |
+| | Novig books | Engine | Novig public catalog, no key |
+| | Engine paper pre-game view | Engine | saved books and nflverse; runs only if the Novig step ran |
+| 3 pages | Rebuild and deploy | all tabs | live exchange prices (free), no secrets |
+
+Not in it: TabPFN forecasts (need a Claude session with tabpfn 10.3.0 and torch 2.15.0), the engine Test M weekly job and the
+other after-week jobs, and all probe/test workflows.
+
+## Guards
+
+* A feed that finished OK less than 15 minutes ago is skipped. A feed that spends a quota (ParlayAPI, PinnRadar) is also
+  skipped 15 minutes after a failed attempt, because the calls were spent. The newest saved ParlayAPI snapshot counts as a
+  ParlayAPI run, even one made by another workflow. The close snapshot's guard is 10 minutes (its two marks are 14 minutes apart).
+* PinnRadar: optional calls (board, close snapshot) stop at 90 calls in the UTC day, counted from the saved files of all jobs.
+  The outliers tracker keeps its own 55-call cap and cadence, and a poll it declines shows as skipped.
+* The close snapshot makes no call unless a game kicks off within 60 minutes (the script's own rule); click about 20 minutes
+  before kickoff for the T-20 mark and again about 6 minutes before for T-6.
+* A missing secret skips the feed and says so. A feed that needs another (props mix needs the S1 run; the engine preview needs
+  the Novig books) is skipped if that one did not run.
+* **force** removes the 15-minute guards only. It never lifts the PinnRadar daily cap, a missing secret or a dependency.
+* **plan_only** prints what would run or skip and spends nothing, commits nothing and deploys nothing.
+
+## Failures and reporting
+
+Each feed is run on its own; a failure never stops the next one. A feed counts as failed if it exits non-zero, writes the S1
+alert file, or prints `::error::` or one of its known "unavailable" lines. The stage then ends red (GitHub emails) after
+the commit and the page deploy still happen. Each stage writes a table (feed, tab, ran / skipped / FAILED, note) to the run's
+summary page. Runs are logged in `data/live/refresh/ledger.csv` (feed, time, ok/fail); that file only drives the guards.
+
+The repository and its Actions logs are public, so the runner hides usage lines ("requests left", rate-limit headers) and
+e-mail addresses from everything it prints. It never prints account output.
+
+## Timing, honestly
+
+One button does not remove the need to click at the right time. Closing prices, the Outliers poll and the 30-hour wind
+records are only useful near kickoff; a game with no snapshot or poll near its kickoff has none, as in docs/scheduler.md.
+Suggested clicks: Thursday/Sunday/Monday about 20 minutes before each kickoff window (props close), once a day for the rest
+(lines and grading), Tuesday after Monday night with "recap" ticked.
