@@ -505,6 +505,27 @@ def test_baseline_means_and_fallbacks_by_hand():
     assert [m[b][1] for b in ("B1", "B2", "B3", "B4", "B5")] == [1.0] * 5   # nothing on record: every baseline ends at B5
 
 
+def test_list_share_counts_the_list_not_who_played_and_is_unchanged_by_dropping_rows():
+    """B-1.2: the share is built from listed, eligible rows of the whole team-game; a row that did not play still counts, a row
+    that is not on the list does not, and dropping rows afterwards cannot move it (B-1.1 dropped first)."""
+    import polars as pl
+    from nflbet.engine.challenger import design as D
+
+    def qb(pid, att, listed, played, w3=45):          # last 3 games: 3 played, att pass attempts a game
+        return {"game_id": "g", "team": "TB", "player_id": pid, "position": "QB", "listed": listed, "played": played,
+                "p_n_w3": 3, "p_attempts_w3": w3, "p_attempts_w8": att, "o_team_att_w8": 240, "o_n_w8": 8,
+                "p_carries_w3": 0, "p_carries_w8": 0, "p_targets_w3": 0, "p_targets_w8": 0,
+                "o_team_carries_w8": 200, "o_team_targets_w8": 240}
+    rows = [qb("a", 200, 1.0, True), qb("b", 100, 1.0, False), qb("c", 50, 1.0, False, w3=6), qb("d", 90, 0.0, True)]
+    df = D.list_share(pl.DataFrame(rows))
+    # 240 team attempts / 8 games x 8 = 240. a and b are listed and eligible (15+ a game over 3 games); c is listed but not
+    # eligible (2 a game); d played but is not on the list. Share = (200 + 100) / 240 = 1.25, the same on every row of the game.
+    assert df["list_share_attempts"].to_list() == pytest.approx([1.25] * 4)
+    kept = D.list_share(pl.DataFrame(rows)).filter(pl.col("player_id") == "a")["list_share_attempts"][0]
+    assert kept == pytest.approx(1.25)                                 # filtering to the one who played afterwards moves nothing
+    assert pl.DataFrame(rows).filter(pl.col("played")).height == 2     # (B-1.1 would have summed a and d: (200 + 90) / 240)
+
+
 # ------------------------------------------------------------------------------------------------ Engine A
 def test_dirichlet_multinomial_recovers_planted_concentration_and_keeps_totals():
     from nflbet.engine.replication import opportunity as O

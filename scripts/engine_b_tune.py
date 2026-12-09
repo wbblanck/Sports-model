@@ -16,12 +16,13 @@ FIT, TUNE, SIMS = (2018, 2019, 2020, 2021), (2022, 2023), 4000
 KMAX = {"pass_att": 90, "pass_yds": 700, "rush_att": 60, "rush_yds": 350, "rec": 30, "rec_yds": 350}
 _SUF = "" if M.VERSION == "B-1.0" else f"_{M.VERSION}"
 OUT_MD, OUT_JSON = ROOT / "docs" / "engine" / f"engine_b_tune{_SUF}.md", ROOT / "data" / "backtests" / f"engine_b_tune{_SUF}.json"
+FEATURES = "player_game_b12.parquet" if M.LIST_SHARE else "player_game.parquet"      # B-1.2: engine_b12_features.py
 OUTCOMES = ["attempts", "completions", "passing_yards", "carries", "rushing_yards", "targets", "receptions", "receiving_yards"]
 
 
 def load(seasons) -> pl.DataFrame:
     """Feature rows of the seasons with that game's outcomes joined on (zeros for an active player who did not play)."""
-    feats = pl.read_parquet(N.DIR / "features" / "player_game.parquet").filter(pl.col("season").is_in(list(seasons)))
+    feats = pl.read_parquet(N.DIR / "features" / FEATURES).filter(pl.col("season").is_in(list(seasons)))
     pw, _ = PW.build(N.read("player_stats", list(seasons)), N.read("snap_counts", list(seasons)), N.read("players"))
     df = feats.join(pw.select("player_id", "game_id", *OUTCOMES), on=["player_id", "game_id"], how="left")
     assert df.filter(pl.col("played"))[OUTCOMES[0]].null_count() == 0
@@ -30,7 +31,7 @@ def load(seasons) -> pl.DataFrame:
 
 def masks(frame: pl.DataFrame) -> dict:
     """The Test S sample per market: eligible and played."""
-    return {m: BL.eligible(frame, m).to_numpy() & frame["played"].to_numpy() for m in BL.MARKETS}
+    return {m: M.sample(frame, m) for m in BL.MARKETS}
 
 
 def outcomes(frame: pl.DataFrame) -> dict:
@@ -54,7 +55,7 @@ def score(P: dict, frame: pl.DataFrame, base: dict, sims: int, level: float = 0.
     for i, (market, (ycol, _, _)) in enumerate(BL.MARKETS.items()):
         if markets is not None and market not in markets:
             continue
-        m = BL.eligible(frame, market).to_numpy() & frame["played"].to_numpy()
+        m = M.sample(frame, market)
         rows, y = frame.filter(pl.Series(m)), frame[ycol].to_numpy()[m]
         b = base["markets"][market]
         chosen = b["chosen"]

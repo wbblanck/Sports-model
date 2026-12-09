@@ -31,7 +31,7 @@ import engine_test_s as SA
 import engine_test_s_b as SB
 from nflbet.config import ROOT
 from nflbet.engine import accounting, baselines as BL, forecast as FO
-from nflbet.engine.challenger import joint as J
+from nflbet.engine.challenger import design as D, joint as J
 from nflbet.engine.data import nflverse as N, player_week as PW
 from nflbet.engine.features import build as B, facts as F
 from nflbet.engine.replication import model as MA
@@ -136,6 +136,8 @@ def main() -> int:
     feats = B.build(pw, tg_all, F.on_field(raw["part"], raw["pbp"]), active, F.depth_rank(raw["depth_weekly"], raw["depth_dated"], tg_all))
     rows = feats.filter(pl.col("game_id").is_in(targets["game_id"].unique().to_list())).sort("game_id", "team", "player_id")
     assert rows.height == act_proj.height and not rows["played"].any()
+    if SB.M.LIST_SHARE:           # B-1.2: the list share is built on the whole list before any row is dropped (design.list_share)
+        rows = D.list_share(rows.with_columns(pl.lit(1.0).alias("listed")))
 
     # Frozen engines: the parameters saved at the freeze (scripts/engine_save_params.py), loaded only if the files
     # hash as recorded, then checked against the frozen records. The 2018-2023 feature hash is reported, not gating:

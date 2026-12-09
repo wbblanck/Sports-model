@@ -1,0 +1,19 @@
+{
+ "version": "B-1.2",
+ "fit_seasons": [
+  2018,
+  2019,
+  2020,
+  2021
+ ],
+ "tune_seasons": [
+  2022,
+  2023
+ ],
+ "sims": 4000,
+ "seed": 7,
+ "params_sha256": "bdf77130cd5b6f441a6d77e2ec421dc93ad8741a7024855ba03fe90c452150d7",
+ "boosters_sha256": "770b193a40b2f3dae807b50da4c7049dedd5e901f5130c9445bbf73f11a3ef53",
+ "baselines_sha256": "8aad13ce106cb79b03296b89b82a99c7aec5eefe9504144d6ad5756b15f521ca",
+ "features_sha256_fit_tune": "9f324933cd061bd993f49c4f78d098061fe904cb03750007ef39a73843545764"
+}
