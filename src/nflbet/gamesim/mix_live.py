@@ -97,6 +97,12 @@ def snapshot_books(snap: Path) -> pl.DataFrame:
         return Pa.parse(json.load(f))
 
 
+def snapshot_pickem(snap: Path) -> pl.DataFrame:
+    """Underdog and PrizePicks per-pick costs of a saved ParlayAPI snapshot, for the best-price record's `pickem` column."""
+    with gzip.open(snap, "rt") as f:
+        return Pa.parse_pickem(json.load(f))
+
+
 def with_best(rec: pl.DataFrame, best: pl.DataFrame | None) -> pl.DataFrame:
     """Graded official picks plus the cheapest all-in price recorded at the pick's own run, line and side
     (src/nflbet/props/bestprice.py), and the units at that price. Record only: `units` stays at DraftKings' price.
@@ -142,6 +148,9 @@ def venue_table(best: pl.DataFrame | None, min_size: float = 10.0) -> pl.DataFra
         px = json.loads(r["prophetx"]) if r.get("prophetx") else None       # ProphetX, 2% commission as expected fee (props/bestprice.py)
         if px and px[0] is not None and float(px[0]) < 0.97 and (px[1] is None or float(px[1]) >= min_size):
             quotes["ProphetX"] = float(px[0])
+        for v, c in json.loads(r.get("pickem") or "{}").items():           # Underdog, PrizePicks: per pick in a 2-pick entry
+            if c is not None and float(c) < 0.97:
+                quotes[v] = float(c)
         quotes.setdefault("DraftKings", dk)
         lo = min(quotes.values())
         for v, c in quotes.items():

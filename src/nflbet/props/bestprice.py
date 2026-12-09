@@ -19,6 +19,12 @@ carries ProphetX's 2% commission as an expected fee (venues.px_fee). It goes in 
 `best_*` or the market-EV consensus: the frozen props-mix rules are judged at the best price as it was recorded
 (docs/market_ev_preregistration.md), so adding a venue there would change them. Only the dashboard's venue table reads it.
 
+Pick'em apps (added 2026-12-09, Will's choice): Underdog and PrizePicks (standard lines) per-pick cost in a 2-pick entry, from ParlayAPI
+(src/nflbet/sources/parlay.py parse_pickem; docs/pickem_best_price.md). A 2-pick entry paying X times costs 1/sqrt(X) per pick (Underdog 3.5x
+times the pick's own multiplier, PrizePicks 3x), and a real entry needs two picks, so this is a break-even per pick, not a price you can
+take alone. Like ProphetX it goes in its own `pickem` column, NOT in `venues`, `best_*` or the market-EV consensus (frozen rules); only the
+dashboard's venue table reads it. Sleeper is left out: its payout is pool-based and ParlayAPI's numbers for it are conversions.
+
 The OpenMarkets prices (Kalshi, ProphetX, BettorEdge) stay in `prefee`, listed but not eligible for "best": they reach
 us without fees. OpenMarkets' Kalshi price is a cross-check on the direct read. A Novig, Polymarket US or Kalshi price
 with less than MIN_SIZE dollars of payout behind it is listed but not eligible either: one stray resting order can make
@@ -49,7 +55,7 @@ MIN_SIZE = 10.0                 # $ of payout at an exchange's best price (Novig
 CHECK_CENTS = 10.0              # an edge over DK larger than this is flagged: usually a stale or stray quote
 COLS = ["run_utc", "week", "an_game_id", "start_time", "home", "away", "player", "player_id", "market", "line", "side",
         "dk_odds", "dk_cost", "best_venue", "best_cost", "best_odds", "best_size", "edge_cents", "n_venues", "venues",
-        "prefee", "check", "venues_opp", "prophetx"]
+        "prefee", "check", "venues_opp", "prophetx", "pickem"]
 
 
 def an_quotes(an: pl.DataFrame) -> dict[tuple, dict[str, tuple[float, float]]]:
@@ -96,6 +102,20 @@ def px_quote(p: dict, px_idx: dict, asof: str | None) -> str:
     return json.dumps([round(c + V.px_fee(c), 5), float(r["avail_under"] if p["side"] == "under" else r["avail_over"]), asof])
 
 
+PICKEM_VENUES = ("Underdog", "PrizePicks")      # Sleeper excluded (docs/pickem_best_price.md)
+
+
+def pickem_quote(p: dict, pickem: pl.DataFrame | None) -> str:
+    """JSON {venue: per-pick cost in a 2-pick entry} for Underdog and PrizePicks at the pick's exact line and side, or ''."""
+    if pickem is None or not pickem.height:
+        return ""
+    g = game_key(TEAM_FIX.get(p["home"], p["home"]), TEAM_FIX.get(p["away"], p["away"]))
+    x = pickem.filter(pl.col("game") == g, pl.col("nkey") == norm_name(p["player"]), pl.col("market") == p["market"],
+                      pl.col("side") == p["side"], pl.col("line") == float(p["line"]), pl.col("venue").is_in(PICKEM_VENUES))
+    out = {r["venue"]: round(float(r["cost"]), 5) for r in x.iter_rows(named=True)}
+    return json.dumps(out) if out else ""
+
+
 def venue_costs(p: dict, anq: dict, pa_idx: dict, pmq: dict, nv_idx: dict, nv_books: dict,
                 pm_size: dict | None = None, ksq: dict | None = None) -> dict[str, tuple[float, float | None]]:
     """{venue: (all-in cost per $1 of payout, $ available or None)} at the pick's line and side."""
@@ -126,7 +146,8 @@ def venue_costs(p: dict, anq: dict, pa_idx: dict, pmq: dict, nv_idx: dict, nv_bo
 
 
 def best_rows(picks: pl.DataFrame, anq: dict, pa: pl.DataFrame | None, pmq: dict, nv_idx: dict, nv_books: dict,
-              run_utc: str, pm_size: dict | None = None, ksq: dict | None = None, px: tuple | None = None) -> pl.DataFrame:
+              run_utc: str, pm_size: dict | None = None, ksq: dict | None = None, px: tuple | None = None,
+              pickem: pl.DataFrame | None = None) -> pl.DataFrame:
     pa_idx = {(r["book"], r["game"], r["nkey"], r["market"]): r for r in pa.iter_rows(named=True)} if pa is not None else {}
     rows = []
     for p in picks.iter_rows(named=True):
@@ -148,7 +169,7 @@ def best_rows(picks: pl.DataFrame, anq: dict, pa: pl.DataFrame | None, pmq: dict
                      "prefee": json.dumps({k: round(float(v)) for k, v in pre.items()}),
                      "check": "edge over 10 cents: check the quote" if best and (dk_cost - best[1][0]) * 100 > CHECK_CENTS else "",
                      "venues_opp": json.dumps({k: [round(c, 5), s] for k, (c, s) in sorted(vo.items(), key=lambda kv: kv[1][0])}),
-                     "prophetx": px_quote(p, *px) if px else ""})
+                     "prophetx": px_quote(p, *px) if px else "", "pickem": pickem_quote(p, pickem)})
     return pl.DataFrame(rows, schema={c: (pl.Float64 if c in ("line", "dk_odds", "dk_cost", "best_cost", "best_odds", "best_size", "edge_cents")
                                           else pl.Int64 if c == "n_venues" else pl.Utf8) for c in COLS})
 
@@ -197,11 +218,11 @@ def fetch_quotes(picks: pl.DataFrame, week: int, when: dt.datetime, extra_lines:
 
 
 def record(picks: pl.DataFrame, an_path, pa: pl.DataFrame | None, week: int, when: dt.datetime,
-           quotes: dict | None = None) -> pl.DataFrame | None:
+           quotes: dict | None = None, pickem: pl.DataFrame | None = None) -> pl.DataFrame | None:
     """Price every pick at its line (quotes from fetch_quotes, fetched here if not given); the caller appends the rows."""
     if picks is None or not picks.height:
         return None
     anq = an_quotes(pl.read_csv(an_path, infer_schema_length=0)) if an_path is not None else {}
     q = quotes if quotes is not None else fetch_quotes(picks, week, when)
     return best_rows(picks, anq, pa, q["pmq"], q["nv_idx"], q["nv_books"], when.strftime("%Y-%m-%dT%H:%M:%SZ"), q["pm_size"], q["ksq"],
-                     px=latest_prophetx(when))
+                     px=latest_prophetx(when), pickem=pickem)

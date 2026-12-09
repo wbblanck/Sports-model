@@ -46,7 +46,8 @@ def best_record(pk: pl.DataFrame, snap, week: int, when) -> None:
     if not pk.height:
         return
     try:
-        rows = Bp.record(pk.with_columns(pl.col("week").cast(pl.Utf8)), None, M.snapshot_books(snap), week, when)
+        rows = Bp.record(pk.with_columns(pl.col("week").cast(pl.Utf8)), None, M.snapshot_books(snap), week, when,
+                         pickem=M.snapshot_pickem(snap))
         if rows is None or not rows.height:
             return
         Lv.append(rows, M.BEST)
