@@ -1744,7 +1744,9 @@ def mix_section(data: dict, now: dt.datetime) -> str:
         venues = ('<details class="old"><summary>Who has the best price? Season to date, ' + str(n) + ' picks</summary>'
                   '<p class="note">Each pick at its last run before kickoff, at the pick\'s own line and side, fees included. '
                   'An exchange counts only with $10+ behind its price. ProphetX is priced from the latest S1 run\'s OpenMarkets snapshot (not live) '
-                  'with its 2% commission counted as an expected fee, and does not enter the recorded best price or any frozen rule. Cents vs DK is the venue\'s average price minus '
+                  'with its 2% commission counted as an expected fee, and does not enter the recorded best price or any frozen rule. Underdog and PrizePicks (standard lines) show the break-even per pick in a 2-pick entry, '
+                  'from ParlayAPI, at the pick\'s exact line (Underdog: 3.5x with the pick\'s own multiplier; PrizePicks: 3x). They are not a price you can take alone, since an entry needs two picks, '
+                  'and they also stay out of the recorded best price and every frozen rule. Cents vs DK is the venue\'s average price minus '
                   'DraftKings\' on the picks it quoted, per $1 of payout: positive means cheaper than DraftKings.</p>'
                   '<div class="tablewrap"><table class="num"><thead><tr><th>Venue</th><th>Quoted</th><th>Cheapest or tied</th>'
                   f'<th>Cents vs DK</th></tr></thead><tbody>{trs}</tbody></table></div></details>')

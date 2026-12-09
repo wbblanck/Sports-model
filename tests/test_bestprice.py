@@ -235,3 +235,51 @@ def test_venue_table_counts_prophetx_with_size_and_price_rules():
             {**base, "player_id": "r", "prophetx": ""}]
     t = Mx.venue_table(pl.DataFrame(rows)).filter(pl.col("venue") == "ProphetX")
     assert t.height == 1 and t["quoted"][0] == 1 and t["cheapest"][0] == 1 and abs(t["cents_vs_dk"][0] - 5.0) < 1e-9
+
+
+# ------------------------------------------------------------------------------------------------ pick'em column
+def _pk_rows():
+    import math
+    base = {"home_team": "New Orleans Saints", "away_team": "Minnesota Vikings", "player": "Aaron Jones", "period": "FULL",
+            "market_key": "player_receptions", "line": 3.5, "last_update": "t"}
+    def ud(line, m_over, m_under):
+        d = lambda m: round(math.sqrt(3.5) * m, 2)
+        return {**base, "bookmaker": "underdog", "market_key": "player_receptions", "line": line, "available_sides": ["over", "under"],
+                "selection_by_side": {"over": {"payout_multiplier": m_over}, "under": {"payout_multiplier": m_under}},
+                "product_quotes": {"over": {"products": {"fantasy": {"decimal": d(m_over)}}},
+                                   "under": {"products": {"fantasy": {"decimal": d(m_under)}}}}}
+    return [ud(3.5, 1.0, 0.91), ud(4.5, 1.1, 0.85),
+            {**base, "bookmaker": "prizepicks", "odds_type": "standard", "over_price": 100, "under_price": -100},
+            {**base, "bookmaker": "prizepicks", "odds_type": "goblin", "line": 2.5, "over_price": 100, "under_price": -100},
+            {**base, "bookmaker": "sleeper", "over_price": -128, "under_price": -128}]
+
+
+def test_pickem_quote_exact_line_underdog_and_prizepicks_standard_only():
+    from nflbet.sources import parlay as Pa
+    pk = Pa.parse_pickem(_pk_rows())
+    q = json.loads(Bp.pickem_quote(PICK, pk))                                  # under 3.5
+    assert set(q) == {"Underdog", "PrizePicks"}                                # Sleeper left out, other lines and goblin ignored
+    assert q["Underdog"] == round(1 / (3.5 ** 0.5 * 0.91), 5) and q["PrizePicks"] == round(1 / 3 ** 0.5, 5)
+    assert json.loads(Bp.pickem_quote({**PICK, "side": "over"}, pk))["Underdog"] == round(1 / 3.5 ** 0.5, 5)
+    assert Bp.pickem_quote({**PICK, "line": 9.5}, pk) == "" and Bp.pickem_quote(PICK, None) == ""
+
+
+def test_pickem_column_never_changes_best_or_frozen_columns():
+    from nflbet.sources import parlay as Pa
+    base = _rows()
+    r = Bp.best_rows(pl.DataFrame([PICK]), Bp.an_quotes(AN), None, {}, V.nv_index([NV_MARKET], NV_EVENTS), {"m1": NV_BOOK},
+                     PICK["run_utc"], pickem=Pa.parse_pickem(_pk_rows())).row(0, named=True)
+    assert r["pickem"] and base["pickem"] == ""
+    for k in ("venues", "venues_opp", "best_venue", "best_cost", "best_odds", "best_size", "edge_cents", "n_venues", "check"):
+        assert r[k] == base[k]
+
+
+def test_venue_table_counts_pickem_quotes():
+    from nflbet.gamesim import mix_live as Mx
+    base = {"an_game_id": "g", "player_id": "p", "market": "rec", "side": "under", "start_time": "2026-10-18T17:00:00.000Z",
+            "run_utc": "2026-10-18T15:00:00Z", "dk_cost": "0.55", "venues": "{}", "prophetx": ""}
+    rows = [{**base, "pickem": json.dumps({"Underdog": 0.5345, "PrizePicks": 0.5774})},
+            {**base, "player_id": "q", "pickem": ""}]                           # no quote: not counted
+    t = {r["venue"]: r for r in Mx.venue_table(pl.DataFrame(rows)).iter_rows(named=True)}
+    assert t["Underdog"]["quoted"] == 1 and t["Underdog"]["cheapest"] == 1 and abs(t["Underdog"]["cents_vs_dk"] - 1.55) < 1e-9
+    assert t["PrizePicks"]["quoted"] == 1 and t["PrizePicks"]["cheapest"] == 0 and abs(t["PrizePicks"]["cents_vs_dk"] + 2.74) < 1e-9
