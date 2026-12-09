@@ -96,3 +96,22 @@ def test_localization_counters_add_up():
     assert abs(d["td_drawn"] - d["td_fum_cancel"] - d["td_scr"]) < 1e-9 and d["td_fum_cancel"] >= 0
     assert abs(b["dn_n"].sum() - b["n"][:5].sum()) < 1e-9 and (b["dn_run"] <= b["dn_n"]).all()
     assert (b["run"] <= b["n"]).all() and (b["g40"] <= b["g20"]).all() and (b["td"] <= b["n"]).all()
+
+
+def test_zone_counters_add_up_and_kickoff_at_the_six():
+    """docs/gamesim_in10_preregistration.md: counters only observe; entries sum over entry bins; outcomes do not exceed entries; zone snaps equal
+    the step-A bins for yards 1-10; with every kickoff at the 6 the first drive of each half enters in the 4-6 bin."""
+    N = 3000
+    z = {f: np.zeros((N, 2)) for f in E.FACTORS}
+    args = (TB, z, z, ([np.full(200, 6.0)], np.zeros(N, int)), np.full(N, 0.94), np.full(N, 2024), 0.0)
+    h0, a0 = E.simulate(*args, seed=8, ext=EXT)
+    st = {}
+    h1, a1 = E.simulate(*args, seed=8, ext=EXT, stats=st)
+    assert np.array_equal(h0, h1) and np.array_equal(a0, a1)
+    d, b = st["dg"], st["dgb"]
+    assert abs(d["z_entries"] - d["z_e0"] - d["z_e1"] - d["z_e2"]) < 1e-9
+    assert d["z_e1"] >= 2.0 - 1e-9                              # at least the opening drive of each half starts at the 6
+    assert abs(d["z_snaps"] - b["n"][:5].sum()) < 1e-9          # same snaps as the step-A bins 1, 2, 3, 4-5, 6-10
+    assert abs(d["z_snaps"] - d["z_s0"] - d["z_s1"] - d["z_s2"]) < 1e-9
+    outcomes = d["z_td"] + d["z_fg"] + d["z_fgmiss"] + d["z_toi"] + d.get("z_tof", 0.0) + d.get("z_downs", 0.0)
+    assert outcomes <= d["z_entries"] + 1e-9 and d["z_states"] >= d["z_snaps"] + d["z_fgtry"] + d["z_pen"] - 1e-9

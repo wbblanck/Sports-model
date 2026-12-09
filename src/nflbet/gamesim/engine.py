@@ -107,6 +107,9 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
     xc = {"to": 0.0, "spike": 0.0, "kneel": 0.0, "ons": 0.0, "ons_rec": 0.0, "tos_min": 3, "tos_max": 3}
     dg = {}                                  # diagnostic counters (only filled when stats is passed; no effect on the simulation)
     dgb = {}                                 # binned diagnostic counters
+    zf = np.zeros(N, bool)                   # drive has entered the zone (ball 1-10 out); zone counters only, docs/gamesim_in10_preregistration.md
+    zb = np.zeros(N, int)                    # entry yard-line bin: 0 = 1-3, 1 = 4-6, 2 = 7-10
+    zin = np.zeros(N, bool)
 
     def acc(k, v):
         if stats is not None:
@@ -128,7 +131,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
         down[m] = 1
         togo[m] = 10.0
         ret_td[m] = rng.random(m.sum()) < tb.kick_td
-        npos[0] += m.sum(); rz[m] = False
+        npos[0] += m.sum(); rz[m] = False; zf[m] = False
         if ext is not None:                # a trailing kicking team may try an onside kick (fourth quarter only)
             rcv = np.asarray(to) if np.ndim(to) else np.full(N, to)
             kicker = 1 - rcv
@@ -154,7 +157,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
         togo[m] = np.minimum(10.0, yl[m])
         acc("start_" + kind + "_n", m.sum()); acc("start_" + kind + "_y", yl[m].sum())
         ot_poss[m & ot] += 1
-        npos[0] += m.sum(); rz[m] = False
+        npos[0] += m.sum(); rz[m] = False; zf[m] = False
 
     def ot_end(m, scorer, tdf):
         """Elements of m whose overtime ends given the current score, possession count and whether it was a touchdown."""
@@ -264,6 +267,16 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
                 ch = np.where(spk, -3, ch)
                 down[spk] += 1
                 xc["spike"] += spk.sum()
+        zs = np.zeros(N, bool)
+        if stats is not None:       # zone states and entries (ball 1-10 out at the start of a pass, run, field goal, punt or penalty step)
+            zs = act & (yl >= 1) & (yl <= 10) & ~rtd & ~kneel & ~spk
+            newz = zs & ~zf
+            zb[newz] = np.where(yl[newz] <= 3, 0, np.where(yl[newz] <= 6, 1, 2))
+            zf |= zs
+            zin = zf & zs
+            acc("z_entries", newz.sum()); acc("z_states", zs.sum())
+            for k in range(3):
+                acc(f"z_e{k}", (newz & (zb == k)).sum())
         changed = np.zeros(N, bool)
         new_yl = yl.copy()
         # ---- field goals
@@ -281,6 +294,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             ot_poss[good & ot & ~done] += 1
             miss = fgm & ~make
             acc("fg_good", good.sum()); acc("fg_miss", miss.sum())
+            acc("z_fg", (good & zin).sum()); acc("z_fgmiss", (miss & zin).sum()); acc("z_fgtry", (fgm & zin).sum())
             new_yl[miss] = np.minimum(80, 100 - (yl[miss] + 7))
             change(miss, new_yl, "miss")
             check_ot_change(miss)
@@ -322,6 +336,11 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             togo[opn] += oy[opn]
             stopped |= pen
         play = sm & ~pen
+        if stats is not None:
+            acc("z_pen", (pen & zin).sum())
+            for k in range(3):
+                acc(f"z_s{k}", (play & zin & (zb == k)).sum())
+            acc("z_snaps", (play & zin).sum())
         down_pre, togo_pre = down.copy(), togo.copy()
         yl_pre = yl.copy()
         if play.any():
@@ -425,6 +444,9 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             if stats is not None:       # localization counters (docs/gamesim_td_localize_preregistration.md); observe only
                 drawn = play & ~intc & ~inc & (yards >= yl)
                 acc("td_drawn", drawn.sum()); acc("td_fum_cancel", (drawn & fum).sum())
+                acc("z_td", (td & zin).sum()); acc("z_toi", (intc & zin).sum())
+                for k in range(3):
+                    acc(f"z_td{k}", (td & zin & (zb == k)).sum())
                 bi = np.searchsorted(LOC_EDGES, yl_pre, side="right") - 1
                 vb = (yl_pre >= 1) & (yl_pre < 100)
                 acc("n_out", (play & ~vb).sum()); acc("td_out", (td & ~vb).sum())     # snaps from a yard line outside 1-99
@@ -439,6 +461,8 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             safety = play & ~intc & (yl - yards >= 100)
             # fumble: other team at the spot
             fm = fum & ~td & ~safety
+            if stats is not None:
+                acc("z_tof", (fm & zin).sum())
             if fm.any():
                 spot = np.clip(yl - yards, 1, 99)
                 new_yl[fm] = 100 - spot[fm]
@@ -472,7 +496,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             tod = nf & (down > 4)
             if tod.any():
                 new_yl[tod] = 100 - yl[tod]
-                acc("to_downs", tod.sum())
+                acc("to_downs", tod.sum()); acc("z_downs", (tod & zin).sum())
                 change(tod, new_yl)
                 check_ot_change(tod)
                 turnover |= tod
