@@ -115,3 +115,24 @@ def test_zone_counters_add_up_and_kickoff_at_the_six():
     assert abs(d["z_snaps"] - d["z_s0"] - d["z_s1"] - d["z_s2"]) < 1e-9
     outcomes = d["z_td"] + d["z_fg"] + d["z_fgmiss"] + d["z_toi"] + d.get("z_tof", 0.0) + d.get("z_downs", 0.0)
     assert outcomes <= d["z_entries"] + 1e-9 and d["z_states"] >= d["z_snaps"] + d["z_fgtry"] + d["z_pen"] - 1e-9
+
+
+def test_progress_counters_nest_and_match_zone_entries():
+    """docs/gamesim_progress_preregistration.md: reaching counts are nested, R_10 equals the zone entries, R_100 <= possessions + 1 (the opening drive), kickoffs at the 6 give R_10 >= 2."""
+    N = 3000
+    z = {f: np.zeros((N, 2)) for f in E.FACTORS}
+    for kick, season in ((np.full(200, 6.0), 2024), (KS, 2025)):
+        args = (TB, z, z, ([kick], np.zeros(N, int)), np.full(N, 0.94), np.full(N, season), 0.0)
+        h0, a0 = E.simulate(*args, seed=11, ext=EXT)
+        st = {}
+        h1, a1 = E.simulate(*args, seed=11, ext=EXT, stats=st)
+        assert np.array_equal(h0, h1) and np.array_equal(a0, a1)
+        d = st["dg"]
+        r = [d[f"p_r{L}"] for L in range(100, 0, -10)]
+        assert all(r[i] >= r[i + 1] - 1e-9 for i in range(len(r) - 1))
+        assert abs(r[-1] - d["z_entries"]) < 1e-9 and r[0] <= st["poss"] + 1.0 + 1e-9      # the opening drive of each game starts without a kickoff() call, so `poss` omits it
+    assert r[-1] > 0
+    z6 = np.full(200, 6.0)
+    st = {}
+    E.simulate(TB, z, z, ([z6], np.zeros(N, int)), np.full(N, 0.94), np.full(N, 2024), 0.0, seed=2, stats=st, ext=EXT)
+    assert st["dg"]["p_r10"] >= 2.0 - 1e-9

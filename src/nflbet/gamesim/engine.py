@@ -110,6 +110,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
     zf = np.zeros(N, bool)                   # drive has entered the zone (ball 1-10 out); zone counters only, docs/gamesim_in10_preregistration.md
     zb = np.zeros(N, int)                    # entry yard-line bin: 0 = 1-3, 1 = 4-6, 2 = 7-10
     zin = np.zeros(N, bool)
+    dmin = np.full(N, 1000.0)                # closest the ball has been to the goal at a state start in this drive (progress counters, docs/gamesim_progress_preregistration.md)
     zfs = np.zeros(N, bool)                  # drive-level: the drive has entered the zone (outcome counters; amendment 1 of docs/gamesim_in10_preregistration.md)
 
     def acc(k, v):
@@ -132,7 +133,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
         down[m] = 1
         togo[m] = 10.0
         ret_td[m] = rng.random(m.sum()) < tb.kick_td
-        npos[0] += m.sum(); rz[m] = False; zf[m] = False
+        npos[0] += m.sum(); rz[m] = False; zf[m] = False; dmin[m] = 1000.0
         if ext is not None:                # a trailing kicking team may try an onside kick (fourth quarter only)
             rcv = np.asarray(to) if np.ndim(to) else np.full(N, to)
             kicker = 1 - rcv
@@ -158,7 +159,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
         togo[m] = np.minimum(10.0, yl[m])
         acc("start_" + kind + "_n", m.sum()); acc("start_" + kind + "_y", yl[m].sum())
         ot_poss[m & ot] += 1
-        npos[0] += m.sum(); rz[m] = False; zf[m] = False
+        npos[0] += m.sum(); rz[m] = False; zf[m] = False; dmin[m] = 1000.0
 
     def ot_end(m, scorer, tdf):
         """Elements of m whose overtime ends given the current score, possession count and whether it was a touchdown."""
@@ -269,6 +270,12 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
                 down[spk] += 1
                 xc["spike"] += spk.sum()
         zs = np.zeros(N, bool)
+        if stats is not None:       # progress counters: drives reaching each 10-yard line
+            sa = act & ~rtd & ~kneel & ~spk & (yl >= 1) & (yl <= 99)
+            nmin = np.where(sa, np.minimum(dmin, yl), dmin)
+            for ln in range(100, 0, -10):
+                acc(f"p_r{ln}", (sa & (dmin > ln) & (nmin <= ln)).sum())
+            dmin = nmin
         if stats is not None:       # zone states and entries (ball 1-10 out at the start of a pass, run, field goal, punt or penalty step)
             zs = act & (yl >= 1) & (yl <= 10) & ~rtd & ~kneel & ~spk
             newz = zs & ~zf
