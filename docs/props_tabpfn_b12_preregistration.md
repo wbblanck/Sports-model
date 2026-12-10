@@ -101,3 +101,25 @@ descriptive 2026 comparison, so those seasons' outcomes were seen for B-1.2 and 
 divided by 2); T-props-1's confirm result (`docs/props_tabpfn_confirm.md`). In this sandbox nflverse 2010-2023 raw tables were
 fetched and the B-1.2 feature table for 2010-2023 was built (`scripts/props_tb12_ingest.py`) shortly before this file was
 committed; no outcome was scored. Nothing from 2024 or later was fetched here.
+
+## Result of the exploration run (2026-12-10; `docs/props_tabpfn_b12_explore.md`)
+Run once by `scripts/props_tb12_explore.py --placebo`, committed before it ran, no change to the arm. 2022-2023 weeks 2-18.
+- Validation 2 (leak check): the stored list share equals the list-only rebuild and does not move without the `played`
+  column, on 16,806 rows per volume, difference 0. Validation 3 (placebo, TabPFN on shuffled outcomes): rejects G1 in no
+  market (pass_yds is the closest, p = 0.052 before any Holm step; the other five are worse than the baseline). B-1.2
+  reproduced its recorded tune-season CRPS (pass_att 5.362, baseline 6.151).
+- G1 (vs frozen baseline): rejects in 5 of 6 (not `rec`, where T-props-2 is worse).
+- G2 (vs B-1.2): rejects in pass_att (-0.219), rush_att (-0.080), rush_yds (-0.167); not pass_yds (-0.558, p 0.033, above the
+  Holm threshold), not rec_yds (level), and `rec` is worse (+0.051).
+- **Carried to the confirm: pass_att, rush_att, rush_yds.**
+
+## Amendment 2026-12-10 (before 2024-2025 is fetched): freeze and confirm procedure
+Makes concrete the "Freeze" and "Confirm" sections above; the arm, sample, statistic and levels are unchanged.
+- The freeze saves the context rows (the seed-1 subsample of the 2018-2021 sample, with its features and outcomes) for **all
+  six** markets, so that the reported-not-gated comparison with B-1.2 exists for every prop type on 2024-2025; the **gate**
+  applies to the three carried markets only (Holm over 3 within each comparison, level 0.05 / 2). Contexts use fit seasons only.
+- `scripts/props_tb12_freeze.py` writes `data/backtests/props_tabpfn_T-props-2_context.npz` and `..._frozen.json`;
+  `scripts/props_tb12_confirm.py --run-once` runs the confirm and refuses a second run, a dirty tree or a record mismatch.
+- B-1.2 is re-forecast from its saved parameters on the 2024-2025 rows rebuilt from today's nflverse tables (as for T-props-1);
+  its recorded Test S numbers are shown beside it.
+- 2024-2025 raw tables are fetched only after the freeze commit is pushed.
