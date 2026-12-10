@@ -2,8 +2,10 @@
 
     python scripts/engine_calibration_check.py        # exploration on the TUNE seasons 2022-2023 only; no verdict, no test
 
-Frozen B-1.1 parameters (hash-checked), simulated marginals for the Test S sample of 2022-2023, mean of the runs as the forecast.
-Nothing after 2023 is loaded. Writes data/backtests/engine_calibration_check.json and docs/engine_calibration_check.md.
+Frozen parameters of the engine version in the code tree (B-1.1 on main; B-1.2 on branch claude/project-thread-yi59u6, run from a
+checkout of it with this script and src/nflbet/props/recalibrate.py copied in), hash-checked; simulated marginals for the Test S
+sample of 2022-2023, mean of the runs as the forecast. Nothing after 2023 is loaded.
+Writes data/backtests/engine_calibration_check_<version>.json and docs/engine_calibration_check_<version>.md.
 Lives in scripts/ and imports the research recalibration helper; the engine package itself imports nothing from it."""
 from __future__ import annotations
 
@@ -23,7 +25,6 @@ from nflbet.props import recalibrate as R
 TUNE, SIMS, SEED = (2022, 2023), 1000, 7
 MIN_REL_GAIN, MAX_SLOPE = 0.01, 0.95          # the registered decision rule
 ROOT = config.ROOT
-OUT_JSON, OUT_MD = ROOT / "data" / "backtests" / "engine_calibration_check.json", ROOT / "docs" / "engine_calibration_check.md"
 
 
 def summarize(d: pl.DataFrame, seasons=TUNE) -> dict:
@@ -61,15 +62,20 @@ def load_params() -> dict:
         return pickle.load(f)["P"]          # the repo's own committed file, hash-checked above
 
 
-def tune_frame() -> pl.DataFrame:
-    """Features and outcomes of the tune seasons, rebuilt in memory from raw data of 2010-2023 only."""
+def tune_frame(list_share: bool = False) -> pl.DataFrame:
+    """Features and outcomes of the tune seasons, rebuilt in memory from raw data of 2010-2023 only. B-1.2 (`list_share`) reads
+    the list-share table its own script builds (scripts/engine_b12_features.py, branch claude/project-thread-yi59u6)."""
     sys.path.insert(0, str(ROOT / "scripts"))
     import engine_feature_check as C
     from nflbet.engine.data import nflverse as N, player_week as PW
     from nflbet.engine.features import facts as F
 
     seasons = list(range(2010, TUNE[1] + 1))
-    base, _ = C.features(C.load(seasons), N.read("players"), F.games(N.read("schedules")))
+    if list_share:
+        import engine_b12_features as B12
+        base = B12.build(seasons)
+    else:
+        base, _ = C.features(C.load(seasons), N.read("players"), F.games(N.read("schedules")))
     feats = base.filter(pl.col("season").is_in(list(TUNE)))
     outcomes = ["attempts", "completions", "passing_yards", "carries", "rushing_yards", "targets", "receptions", "receiving_yards"]
     pw, _ = PW.build(N.read("player_stats", list(TUNE)), N.read("snap_counts", list(TUNE)), N.read("players"))
@@ -81,17 +87,20 @@ def main() -> None:
     from nflbet.engine import baselines as BL
     from nflbet.engine.challenger import model as M
 
-    P, frame = load_params(), tune_frame()
+    P, frame = load_params(), tune_frame(bool(getattr(M, "LIST_SHARE", False)))
+    out_json = ROOT / "data" / "backtests" / f"engine_calibration_check_{M.VERSION}.json"
+    out_md = ROOT / "docs" / f"engine_calibration_check_{M.VERSION}.md"
     assert set(frame["season"].unique().to_list()) <= set(TUNE)
     res = {}
     for i, (market, (ycol, _, _)) in enumerate(BL.MARKETS.items()):
-        keep = BL.eligible(frame, market).to_numpy() & frame["played"].to_numpy()
+        keep = (M.sample(frame, market) if hasattr(M, "sample")           # B-1.2: eligible, played and on the list, weeks 2-18
+                else BL.eligible(frame, market).to_numpy() & frame["played"].to_numpy())
         rows = frame.filter(pl.Series(keep))
         x = M.simulate(P, rows, market, SIMS, np.random.default_rng([SEED, i]))
         d = rows.select("season", "position", pl.col(ycol).cast(pl.Float64).alias("actual")).with_columns(
             pl.Series("pred", x.mean(axis=1).astype(float)))
         res[market] = summarize(d)
-    OUT_JSON.write_text(json.dumps({"tune": TUNE, "sims": SIMS, "engine": M.VERSION, "markets": res}, indent=1))
+    out_json.write_text(json.dumps({"tune": TUNE, "sims": SIMS, "engine": M.VERSION, "markets": res}, indent=1))
     L = [f"# Engine {M.VERSION} mean-forecast calibration on the tune seasons {TUNE[0]}-{TUNE[1]} (exploration)", "",
          "Pre-registration: docs/engine_calibration_check_preregistration.md. No verdict, no test. Flag = cross-validated relative gain >= "
          f"{MIN_REL_GAIN:.0%} in both folds and pooled slope < {MAX_SLOPE}.", "",
@@ -99,7 +108,7 @@ def main() -> None:
     for m, r in res.items():
         L.append(f"| {m} | {r['n']:,} | {r['mean_actual']:.3f} | {r['mean_pred']:.3f} | {r['slope']:.3f} | {r['cv_rel_gain']:+.2%} | "
                  f"{'**yes**' if r['flag'] else 'no'} |")
-    OUT_MD.write_text("\n".join(L) + "\n")
+    out_md.write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 

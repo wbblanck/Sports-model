@@ -29,7 +29,7 @@ A calibrated forecast (slope 1) is not flagged; an over-spread one (slope 0.5 wi
 Analysis only: no price, no pick list, no order code. The engines never import research layers; this script sits in `scripts/`, outside the engine package.
 
 ## Result (2026-12-10, run once after Will's "Run")
-`python scripts/engine_calibration_check.py` -> `data/backtests/engine_calibration_check.json`, `docs/engine_calibration_check.md`. Engine B-1.1 (frozen parameters, hash-checked), tune seasons 2022-2023, Test S sample, 1,000 marginal runs per row.
+`python scripts/engine_calibration_check.py` -> `data/backtests/engine_calibration_check_B-1.1.json`, `docs/engine_calibration_check_B-1.1.md`. Engine B-1.1 (frozen parameters, hash-checked), tune seasons 2022-2023, Test S sample, 1,000 marginal runs per row.
 **No market is flagged.**
 
 | Market | Rows | Mean actual | Mean forecast | Slope | CV relative gain |
@@ -44,3 +44,7 @@ Analysis only: no price, no pick list, no order code. The engines never import r
 Reading: the engine's mean forecasts are about as spread out as the outcomes (slopes 0.94 to 1.11, none meaningfully below 1), so the over-reaction found in the research projection is not present in Engine B-1.1 on these seasons. The forecast mean is 0.8% to 3.1% above the actual mean in all six markets
 (a small level excess, the same direction as the research projection's), but a linear recalibration gains at most 0.47% cross-validated, under the 1% rule. Limits: tune seasons only (the engine's tail scales were tuned on them), marginal means without the copula or box rule, B-1.1 only; Engine A, B-1.0 and B-1.2 are not checked.
 No engine change is proposed. Exploration only; no 2024 onward data were loaded.
+
+## Amendment 2026-12-10 (before any B-1.2 run): also Engine B-1.2
+Will asked (2026-12-10, "This needs to be tested with b 1.2") for the same check on Engine B-1.2 (branch `claude/project-thread-yi59u6`: frozen `data/backtests/engine_B-1.2_params.pkl.gz`, hash in its `engine_params_sha256.json`, list-share input built by `scripts/engine_b12_features.py`).
+Same design and decision rule as above, unchanged: tune seasons 2022-2023 only, no 2024 onward data loaded, 1,000 marginal runs per row, flag if CV relative gain >= 1.0% in both folds and pooled slope < 0.95. The sample is B-1.2's own Test S sample (`model.sample`: eligible, played, listed, week >= 2). Nothing about B-1.2 has been run. Outputs: `data/backtests/engine_calibration_check_B-1.2.json`, `docs/engine_calibration_check_B-1.2.md`. The script takes its version from the engine module it imports; the B-1.1 outputs were renamed to carry the version. Still exploration with no verdict; engine code is not changed.
