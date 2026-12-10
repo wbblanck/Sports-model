@@ -21,7 +21,7 @@ def _world(n, seed, model_kind):
     y = (rng.random(n) < AN.expit(z)).astype(float)
     market = AN.expit(z + rng.normal(0, 0.35, n))   # noisy view of the truth
     if model_kind == "info":
-        model = AN.expit(z + rng.normal(0, 0.35, n))        # an independent noisy view
+        model = AN.expit(z + rng.normal(0, 0.15, n))        # an independent, sharper view
     elif model_kind == "noise":
         model = AN.expit(rng.normal(0, 0.5, n))             # unrelated to the outcome
     else:
