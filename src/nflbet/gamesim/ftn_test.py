@@ -115,3 +115,13 @@ def cluster_interval(score: np.ndarray, clusters: np.ndarray, weight: np.ndarray
     idx = rng.integers(0, len(cl), (reps, len(cl)))
     est = cs[idx].sum(1) / cw[idx].sum(1)
     return float(cs.sum() / cw.sum()), float(np.quantile(est, tail)), float(np.quantile(est, 1 - tail))
+
+
+# ---- play-action input for the simulator (docs/ftn_pa_preregistration.md); off unless a caller passes the shift to the engine inputs
+PA_COEF = 5.446181607864076        # yards per completion per unit of centered play-action rate, T3 fit on 2022-23 (data/backtests/ftn_sim_test_confirm.json)
+
+
+def pa_shift(pa_pre: pl.DataFrame, ypc_league: float, coef: float = PA_COEF) -> dict:
+    """{(game_id, team): {"ypc": shift}}: log yards-per-completion shift = coef x centered pre-game play-action rate / league yards per completion.
+    pa_pre has game_id, team and pa_off (pre-game rate minus the frozen 2022-23 league rate). Same format as the personnel shifts (`run.chunk_inputs`)."""
+    return {(r["game_id"], r["team"]): {"ypc": coef * r["pa_off"] / ypc_league} for r in pa_pre.iter_rows(named=True)}

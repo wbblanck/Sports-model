@@ -67,3 +67,10 @@ def test_planted_signal_found_and_noise_not():
     assert lo > 0 and est > 0
     fp = sum(_plant(0.0, s)[1] > 0 for s in range(40))
     assert fp <= 2                                                          # Bonferroni-level interval: almost never "passes" on noise
+
+
+def test_pa_shift_hand_case_and_format():
+    pre = pl.DataFrame({"game_id": ["g1", "g1"], "team": ["A", "B"], "pa_off": [0.05, -0.02]})
+    s = F.pa_shift(pre, 10.0, coef=5.0)
+    assert abs(s[("g1", "A")]["ypc"] - 5.0 * 0.05 / 10.0) < 1e-12 and abs(s[("g1", "B")]["ypc"] + 5.0 * 0.02 / 10.0) < 1e-12
+    assert set(s[("g1", "A")]) == {"ypc"}                      # touches only the offense's yards-per-completion scale
