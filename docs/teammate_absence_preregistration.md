@@ -80,3 +80,9 @@ Made after Will asked whether an expert sports analyst would change anything. Fi
 4. **Report completeness check in step 0:** nflverse injury reports have lagged before (CLAUDE.md). For each season, report the share of team-weeks with any Out/Doubtful row; a season with an obviously thin report is flagged and not pooled.
 5. **Next-man-up split (descriptive):** among affected props, residual for the player with the largest recent usage among those left versus the other pool players, since volume should go mostly to the next man.
 Nothing else changes.
+
+## Amendment 2 (2026-12-10, before Will's approval and before any data is read)
+Made after Will asked how a team of sportsbook analysts would change the design. Two additions, both descriptive and neither changes the pass rule:
+1. **Game-line control:** report the affected-minus-unaffected over residual again after adjusting for the game's closing spread and total (and wind where the file has it), because books price a player prop off the game line; if the spread or total already moved with the absence, the prop has too.
+2. **Sharper-book benchmark:** where Pinnacle prop prices exist for the same prop (2024-25 archive files noted in project memory, their licence limits use to checking, not to the test), report the over residual against Pinnacle's de-vigged price as well as DraftKings'.
+Not added: closing-line value as the primary measure. A book's analysts would prefer it (it converges much faster than win and loss), but it needs timestamped prices, which the Action Network files lack. A timestamped, record-only collection for 2027 is a separate decision for Will and would need its own pre-registration.
