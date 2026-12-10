@@ -16,7 +16,7 @@ from nflbet.gamesim import ftn_test as F, league as L, teams as TM
 BT = config.ROOT / "data" / "backtests"
 C = "/tmp/claude-0/-home-user/c497331a-1bfb-55f2-8348-ec943f86bf46/scratchpad/cache"
 MODE = sys.argv[1] if len(sys.argv) > 1 else "dry"
-assert MODE in ("dry", "confirm")
+assert MODE in ("dry", "confirm", "context")   # context: prints scale numbers for the confirm verdict, writes nothing
 FIT, EVAL = ([2022], [2023]) if MODE == "dry" else ([2022, 2023], [2024, 2025])
 MAXS = max(EVAL)
 OUT = BT / f"ftn_sim_test_{MODE}.json"
@@ -93,9 +93,32 @@ def run_test(name, spec, fit, ev):
             "pass": bool(lo > 0 and np.sign(c_fit) == np.sign(c_ev)), "ftn_term_sd": float(e[extra].std())}
 
 
+def context(d):
+    fit, ev = d.filter(pl.col("season").is_in(FIT)), d.filter(pl.col("season").is_in(EVAL))
+    for name, spec in F.TESTS.items():
+        kind, ycol, ncol, offc, defc, extra, _ = spec
+        f, e = fit.filter(pl.col(ncol) > 0), ev.filter(pl.col(ncol) > 0)
+        Xb, _ = F.design(f, offc, defc, extra)
+        Eb, _ = F.design(e, offc, defc, extra)
+        ne = e[ncol].to_numpy().astype(float)
+        if kind == "wls":
+            bb = F.fit_wls(Xb, f[ycol].to_numpy() / f[ncol].to_numpy(), f[ncol].to_numpy().astype(float))
+            ye = e[ycol].to_numpy() / ne
+            mse = float((ne * (ye - Eb @ bb) ** 2).sum() / ne.sum())
+            print(f"{name}: baseline weighted MSE per completion {mse:.2f} (RMSE {mse ** 0.5:.2f} yards); eval completions {ne.sum():.0f}")
+        else:
+            yf, nf = f[ycol].to_numpy().astype(float), f[ncol].to_numpy().astype(float)
+            bb = F.fit_logit(Xb, yf, nf)
+            ye = e[ycol].to_numpy().astype(float)
+            ll = float(F.loglik(Eb, bb, ye, ne).sum() / ne.sum())
+            print(f"{name}: baseline eval log-likelihood per trial (no constant) {ll:.5f}; trials {ne.sum():.0f}; observed rate {ye.sum() / ne.sum():.4f}")
+
+
 def main():
     gs, fac, pre = build()
     d = frame(gs, fac, pre)
+    if MODE == "context":
+        return context(d)
     fit, ev = d.filter(pl.col("season").is_in(FIT)), d.filter(pl.col("season").is_in(EVAL))
     out = {"mode": MODE, "fit": FIT, "eval": EVAL, "league": {k: v[1] for k, v in pre.items()}, "tests": {}}
     for name, spec in F.TESTS.items():
