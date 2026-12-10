@@ -123,3 +123,13 @@ Makes concrete the "Freeze" and "Confirm" sections above; the arm, sample, stati
 - B-1.2 is re-forecast from its saved parameters on the 2024-2025 rows rebuilt from today's nflverse tables (as for T-props-1);
   its recorded Test S numbers are shown beside it.
 - 2024-2025 raw tables are fetched only after the freeze commit is pushed.
+
+## Result of the confirm run (2026-12-10; `docs/props_tabpfn_b12_confirm.md`)
+Run once at commit `6f7c4d30d8` with the frozen T-props-2, no change to the procedure, 2024-2025 weeks 2-18, level 0.05 / 2,
+Holm over the three carried markets. B-1.2 re-forecast from its saved parameters (2024-2025 rebuilt from today's nflverse).
+- **pass_att PASSES**: beats the frozen baseline (-1.072, interval -1.332 to -0.827) and B-1.2 (-0.189, -0.272 to -0.106).
+- **rush_att FAILS** the B-1.2 comparison (level: +0.000, -0.031 to +0.032); **rush_yds FAILS** (-0.032, -0.182 to +0.111). Both
+  beat the baseline.
+- Reported, not gated: pass_yds T slightly better than B-1.2 but not distinguishable (-0.535, -1.123 to +0.032); rec_yds level
+  (-0.004); rec B-1.2 better (+0.047, +0.039 to +0.056).
+- Nothing else was read. T-props-2 is a candidate for pass_att only; any use for forecasts (per-prop tracking) needs Will's approval.
