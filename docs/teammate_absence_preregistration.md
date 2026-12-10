@@ -1,0 +1,73 @@
+# Teammate absence and the prop price: pre-registration (2026-12-10)
+
+Requested by Will (2026-12-10, "go with your recommendation", after a third-party list of 2026 role changes). Written and committed
+**before any 2024-2025 prop line, injury report or player stat is read for this question**. Nothing here changes any live record,
+tracker or engine. No pick list; this is an analysis test (CLAUDE.md).
+
+## What is already known (so this does not repeat it)
+`docs/injury_redist_report.md` (train 2019-21, confirm 2022-23, PR #7) tested whether handing a listed-out teammate's usage to the
+players left makes the *projection* more accurate. It failed: for receiving markets training chose alpha = 0 (the projection already runs
+slightly high for players whose teammate is out); rushing carries leaned positive on 137 rows with an interval spanning 0.
+`docs/` / PR #35 found no systematic backup shortfall and no gain from a next-man-up rule. **The accuracy question is closed and is not re-run.**
+The third-party examples (Smith, Corum, Wallace, Tate, Charbonnet and others) were a hand-picked list of spikes; the 2026 weeks 1-12 spot
+check reproduced two of nine numbers. They are hypotheses, not evidence.
+
+## The new question (one question, price only)
+**When a pool teammate is listed Out or Doubtful on the final pre-game report, is the DraftKings over price too low for the players left?**
+That is: do overs on affected players hit more often than the de-vigged DraftKings probability says? If the book already prices the
+absence, the answer is no, whatever the usage change was.
+
+## Definitions (fixed now)
+- **Affected prop:** a DraftKings (NJ) two-sided player prop in market m, on a player of the pool for m (receiving markets `rec`, `rec_yds`,
+  `rush_rec_yds`: RB, WR, TE; rushing markets `rush_att`, `rush_yds`: RB), whose team has at least one *recent* pool teammate listed Out or
+  Doubtful for that game (same recent-player and status definitions as `src/nflbet/props/injury_redist.py`, window 4 weeks, nflverse injury
+  report `report_status`). The listed teammate's share of the pool's recent usage must be **at least 10%** (q >= 0.10; q as defined there), so a
+  third-string tight end out does not count. Both thresholds are fixed here and not tuned.
+- **Unaffected prop:** the same markets and pools with q = 0.
+- **Over residual:** (1 if the over won, 0 if the under won) minus the DK de-vigged P(over). Pushes dropped. Junk-quote screen as in
+  CLAUDE.md (P(over) 0.35-0.65, hold < 10%), same `props.confirm.screened`.
+- **Bet:** one unit on the over at the DraftKings over price, every affected prop. Profit per unit from the posted price.
+- **Baseline** for the model comparison is the book itself (de-vigged price), and for the usage rule the proportional-share rule
+  (`injury_redist` alpha = 1). The usage-rule accuracy question is not re-tested; the proportional rule is reported only as a descriptive
+  comparison of the sign of the predicted shift.
+
+## Step 0: count before any outcome (descriptive, no results read)
+Using only the injury reports and the lines files (which props exist, their markets and seasons, never the results), report for 2022-2023 and
+2024-2025: number of affected and unaffected props by market and week, and the share of affected props whose line file has a timestamp (known
+trap: Action Network lines have none). **Run condition:** a market is tested only if the pooled 2024-25 confirm sample has **at least 400
+affected props**; with 400 props a hit rate has a standard error of about 2.5 points, so the smallest real shortfall in the price it can detect is
+about 5 points. Below 400 the market is reported "underpowered, not tested", which is a valid result. If 2022-23 prop lines are not
+available in the repo, say so and use 2024 as exploration and 2025 as the confirm season instead (rule below).
+
+## Seasons and roles
+- **Explore (descriptive only, no rule is tuned): 2022-2023** (lines loader of PR #9). Report the same table as the confirm, nothing is chosen from it.
+- **Confirm once: 2024-2025** (Action Network files). Disclosure: these seasons were used for other props questions (R1-R3, mix, engine tuning in
+  places); none of them examined prices against teammate absences. No new hypothesis may be added from either sample.
+- The 2026 weeks 14-18 live sample is not used for this test (no timestamps in the earlier files; a live timestamped follow-up would need its
+  own pre-registration).
+
+## Test (family: the markets that pass the run condition; Holm across them, two-sided alpha 0.05, one-sided direction fixed to the over)
+Primary: for each market, mean over residual on affected props, with a clustered (season-week) bootstrap interval, 4,000 resamples, seed 7.
+Also the profit per unit of betting every affected over, same interval.
+**A market passes only if** (a) the Holm-adjusted lower limit of the mean over residual is above 0, **and** (b) the affected set has at least 30
+bets in at least 5 distinct weeks and the profit interval lower limit is above 0 (the repo's standing bet-pass rule). Report hit rate with a
+Wilson interval and the break-even hit rate from the average price (52.4% at -110 each side); a hit-rate figure alone is never a pass.
+Descriptive, not tested: affected minus unaffected residual difference; residual by q bucket (0.10-0.25, 0.25+) and by position; opportunity
+versus production (targets or carries versus yards per target or per carry) for the players left; whether the bigger role lasted the next
+game after the teammate returned.
+
+## Timing limit, stated up front
+Action Network lines carry no timestamp, so a positive result cannot tell whether DraftKings had already moved after the final report. A pass would
+mean only "affected overs beat the posted price in this file". It would **not** be a bet signal. Any live use needs a separate timestamped,
+pre-registered test (ParlayAPI snapshots with times, compared with the report time).
+
+## Known answers first (`tests/test_teammate_absence.py`, before any real read)
+- Hand case: three props, known over results and de-vigged prices; the residual, bootstrap input and profit match hand values.
+- Planted signal: synthetic props where affected overs hit 7 points above the de-vigged price; the test passes at the run-condition sample size.
+  Noise: no planted shift; the test does not pass in at least 95% of 1,000 plants.
+- Point in time: an injury listing dated after kickoff is never used; Out/Doubtful only, "Questionable" never counts.
+- Pushes and screened quotes are dropped before any rate is computed.
+
+## Use and independent check
+A pass changes nothing live. It would justify only the timestamped follow-up above. "Nothing passes" and "underpowered" are valid results and are
+reported as such. Before any result is used, an independent session reruns the test from the raw injury and line files without this session's code.
