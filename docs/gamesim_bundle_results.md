@@ -8,12 +8,12 @@ Gap = engine minus real, 2026 weeks 1-12 (the cells and clock were not fit on th
 | configuration | points per team | touchdowns per game | snaps per game | drives reaching the 10 |
 |---|---|---|---|---|
 | step C (far only), clock refit to 2025 | -1.591 | -0.468 | -3.05 | -0.409 |
-| bundle (far + pshift + fumble + 23 cells), clock 1.0873 | -1.532 | -0.467 | -3.11 | -0.438 |
+| bundle (far + pshift + fumble + 23 cells (2025 only)), clock 1.0873 | -1.532 | -0.467 | -3.11 | -0.438 |
 
 By the declared rule the bundle's points gap is smaller, so the cell part stays. The difference is 0.06 points per team; I would not call that a gain. (The sim's own noise at 100,000 games is about 0.02; the real-games noise is far larger.)
 
 ## Final fit (2025 + 2026 weeks 1-12, in-sample, descriptive)
-Clock multiplier 1.0764 (step C: 1.0722). 23 of 48 cells had 300+ real snaps and were calibrated; multipliers ranged about 0.84-1.13.
+Clock multiplier 1.0764 (step C: 1.0722). 29 of 48 cells had 300+ real snaps and were calibrated; multipliers ranged 0.83-1.11. (The split fit on 2025 alone calibrated 23 cells.)
 
 | sample | points per team (real) | step C | bundle | touchdowns (real) | step C | bundle | drives reaching 10 (real) | step C | bundle |
 |---|---|---|---|---|---|---|---|---|---|
