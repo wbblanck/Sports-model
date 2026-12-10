@@ -19,7 +19,7 @@ Not in the bundle: the play-action input (input-side, stays a separate switch re
 
 ## Fit and held-out samples
 - **Fit:** 2025 and 2026 weeks 1-12 (the same sample as every step so far; in-sample results are descriptive).
-- **Held-out, judged once:** 2026 weeks 14-18, on or after 2027-01-13 and after confirming week 18 is complete (week 13 is not used by anyone: skipped by the earlier plan).
+- **Held-out, judged once:** 2026 weeks 14-18, on or after 2027-01-13 and after confirming week 18 is complete (week 13 is in neither the fit nor the held-out sample).
 
 ## Verdict (held-out, one evaluation, both configurations on the same weeks)
 Compare **bundle** against **step C** (far only, the existing frozen configuration). Four metrics: points per team, touchdowns per game, snaps per game, drives reaching the 10 per game (real vs engine, in the held-out weeks, league-average teams, 100,000 games).
