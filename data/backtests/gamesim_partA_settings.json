@@ -1,0 +1,41 @@
+{
+ "source": "A4 selections from data/backtests/gamesim_inputs_a_explore.json (explore 2017-2021), confirmed once on 2022-2025 (docs/gamesim_inputs_confirm.md)",
+ "settings": {
+  "sack": [
+   4,
+   16,
+   0.7
+  ],
+  "scr": [
+   8,
+   8,
+   0.7
+  ],
+  "int": [
+   2,
+   16,
+   0.7
+  ],
+  "comp": [
+   4,
+   8,
+   0.5
+  ],
+  "ypc": [
+   4,
+   8,
+   0.5
+  ],
+  "ypr": [
+   8,
+   16,
+   0.7
+  ],
+  "proe": [
+   8,
+   4,
+   0.7
+  ]
+ },
+ "sha256_of_settings": "8e987bddcc5d0e775e1baad6790a9be4db2c57c00964c53e4187906a29f2e5e9"
+}

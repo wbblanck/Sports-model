@@ -74,3 +74,17 @@ def test_combine_windows_of_identical_runs_is_that_run():
     f = TM.factors(gs, LG, 8.0, 8.0, 0.7)
     c = IT.combine_windows([f, f, f])
     assert np.allclose(c["osack"].to_numpy(), f["osack"].to_numpy())
+
+
+def test_factors_by_target_matches_single_runs():
+    gs = synth(0.05, seed=6)
+    cfg_same = {t: (8, 8, 0.7) for t in TM.TARGET_COLS}
+    a = TM.factors_by_target(gs, LG, cfg_same)
+    b = TM.factors(gs, LG, 8.0, 8.0, 0.7)
+    assert all(np.allclose(a[c].to_numpy(), b[c].to_numpy()) for c in b.columns if c[0] in "od" and c not in ("opp",))
+    cfg = dict(cfg_same)
+    cfg["sack"] = (2, 16, 0.5)
+    m = TM.factors_by_target(gs, LG, cfg)
+    s = TM.factors(gs, LG, 2.0, 16.0, 0.5)
+    assert np.allclose(m["osack"].to_numpy(), s["osack"].to_numpy()) and np.allclose(m["dsack"].to_numpy(), s["dsack"].to_numpy())
+    assert np.allclose(m["ocomp"].to_numpy(), b["ocomp"].to_numpy())
