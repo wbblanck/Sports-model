@@ -63,3 +63,13 @@ any price as an input; changing the criterion after the exploration run; any cro
 ## Disclosure
 Read before this file: `docs/props_ticl_confirm.md` (I-props-1 on 2024-2025, rec_yds), the T-props-2 results (rec_yds: T-props-2 level with
 B-1.2 on 2024-2025, -0.004), the bake-off on 2022-2023 (`docs/props_bakeoff.md`). No I-props-2 probability has been scored on any season.
+
+## Result of the exploration run (2026-12-10; `docs/props_tabicl_b12_explore.md`)
+Run once by `scripts/props_ti2.py explore --placebo`, committed before it ran, no change to the arm. 2022-2023 weeks 2-18, 4,396 rows, 34 weeks.
+- Leak check: stored list share equals the list-only rebuild, difference 0 on 16,806 rows per volume. Placebo (shuffled outcomes): worse than the
+  baseline (+2.016), passes no gate.
+- G1 (vs baseline): I-props-2 16.303 against 17.257, -0.953 (-1.098 to -0.800): **rejects**.
+- G2 (vs B-1.2): 16.303 against 16.332, -0.029 (-0.098 to +0.042), p 0.42: **does not reject**. The smallest difference detectable at 80% power was 0.101
+  (11% of B-1.2's gain over the baseline), so a difference as large as 0.1 yards would have been seen; the model is level with B-1.2, not underpowered for a meaningful gap.
+- **Not carried to the confirm.** Per the rule above this ends the line: no freeze, no 2024-2025 run for I-props-2, and `scripts/props_ti2.py freeze|check|confirm` stay unused.
+  rec_yds stays with B-1.2 (or B-1.1 as tracked until Will decides).
