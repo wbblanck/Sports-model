@@ -27,3 +27,20 @@ A calibrated forecast (slope 1) is not flagged; an over-spread one (slope 0.5 wi
 
 ## Use
 Analysis only: no price, no pick list, no order code. The engines never import research layers; this script sits in `scripts/`, outside the engine package.
+
+## Result (2026-12-10, run once after Will's "Run")
+`python scripts/engine_calibration_check.py` -> `data/backtests/engine_calibration_check.json`, `docs/engine_calibration_check.md`. Engine B-1.1 (frozen parameters, hash-checked), tune seasons 2022-2023, Test S sample, 1,000 marginal runs per row.
+**No market is flagged.**
+
+| Market | Rows | Mean actual | Mean forecast | Slope | CV relative gain |
+|---|---|---|---|---|---|
+| `pass_att` | 1,089 | 30.35 | 30.59 | 0.99 | -0.04% |
+| `pass_yds` | 1,089 | 215.5 | 219.4 | 1.11 | +0.36% |
+| `rush_att` | 2,029 | 10.63 | 10.75 | 0.94 | -0.10% |
+| `rush_yds` | 2,029 | 46.68 | 47.66 | 1.04 | -0.68% |
+| `rec` | 4,738 | 3.471 | 3.569 | 1.05 | -0.14% |
+| `rec_yds` | 4,738 | 39.76 | 40.99 | 1.10 | +0.47% |
+
+Reading: the engine's mean forecasts are about as spread out as the outcomes (slopes 0.94 to 1.11, none meaningfully below 1), so the over-reaction found in the research projection is not present in Engine B-1.1 on these seasons. The forecast mean is 0.8% to 3.1% above the actual mean in all six markets
+(a small level excess, the same direction as the research projection's), but a linear recalibration gains at most 0.47% cross-validated, under the 1% rule. Limits: tune seasons only (the engine's tail scales were tuned on them), marginal means without the copula or box rule, B-1.1 only; Engine A, B-1.0 and B-1.2 are not checked.
+No engine change is proposed. Exploration only; no 2024 onward data were loaded.
