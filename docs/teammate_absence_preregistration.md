@@ -8,7 +8,7 @@ tracker or engine. No pick list; this is an analysis test (CLAUDE.md).
 `docs/injury_redist_report.md` (train 2019-21, confirm 2022-23, PR #7) tested whether handing a listed-out teammate's usage to the
 players left makes the *projection* more accurate. It failed: for receiving markets training chose alpha = 0 (the projection already runs
 slightly high for players whose teammate is out); rushing carries leaned positive on 137 rows with an interval spanning 0.
-`docs/` / PR #35 found no systematic backup shortfall and no gain from a next-man-up rule. **The accuracy question is closed and is not re-run.**
+A separate check on 2022-23 (PR #35 in the earlier, now blocked, repository; per project notes, not re-read here) reported no systematic backup shortfall and no gain from a next-man-up rule. **The accuracy question is closed and is not re-run.**
 The third-party examples (Smith, Corum, Wallace, Tate, Charbonnet and others) were a hand-picked list of spikes; the 2026 weeks 1-12 spot
 check reproduced two of nine numbers. They are hypotheses, not evidence.
 
