@@ -38,7 +38,7 @@ Compare **bundle** against **step C** (far only, the existing frozen configurati
 - Items 2 and 3 failed their own earlier keep rules; they are included here by Will's decision to judge the bundle, not because they were found to be significant.
 - The held-out weeks are 14-18 and about 80 games; the verdict may well be "indistinguishable".
 
-## Amendment 1 (2026-12-10, written before any cell fit was run; Will approved the pre-registration above)
+## Amendment 1 (2026-12-10, written after a 5,000-game smoke run of the script (disclosed in item 4) and before any full fit; Will approved the pre-registration above)
 Two points where the literal text was not precise enough to code; both are fixed here before a fit result exists.
 1. **Fit rule.** "Update by `w x ln(real/engine)`" is implemented as a shrunk target plus damped steps: the target mean for a cell is the engine's own starting mean moved toward the real mean by `w = n/(n+400)` in log space (`cell.targets`); then 3 iterations, each a fresh simulation, move the multiplier by `ln(target) - ln(engine mean now)` and clip it to 0.8-1.25 (`cell.update`). Cells with under 300 real snaps are not calibrated (multiplier 1). 23 of 48 cells have 300 or more real 2025 snaps.
 2. **Where it acts.** The multiplier scales the yards of non-sack snaps whose drawn yards are not a coded touchdown (a coded touchdown already goes to the goal line). Real and engine yards are both capped at the goal line.
