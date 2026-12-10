@@ -48,3 +48,31 @@ a grid of only the current half-life changes nothing.
 ## Use
 A pass only means these quantities are more accurate to predict this way. Neither part is a betting rule; any betting use needs its own pre-registration against prices on a season not yet seen. The prop engines never import the research projection and are unaffected.
 Anything that reads `player_proj` would need its own check. "Nothing passes" is a valid result. This adds no pick list.
+
+## Addendum 1 (2026-12-10): power analyses, before any confirm data were read
+`python scripts/int_repeatability_eval.py --power` (loads 2022 only; `--power` first loaded 2022-2025 in the committed draft, changed to 2022 before it was run) -> `data/backtests/int_repeatability_power.json`;
+`python scripts/props_memory_ladder_eval.py --power` (loads 2018 only) -> `data/backtests/props_memory_ladder_power.json`. "Moderate effect" for the underpowered label is fixed here: omega = 0.5 (part A, test B), true half-life 16 (part B).
+One code change in part B before its first run: the rows are the half-life-4 floor rows that every half-life on the grid can score (the first power run stopped on a row-count mismatch of one row, 339 against 338; no outcome was inspected). It changes no rule.
+
+**Part A** (101 QB-season clusters in 2022, 13,464 attempts; confirm assumed at 202 clusters; z = 2.39):
+
+| Test | Planted truth | Power |
+|---|---|---|
+| A: M1 vs M0 | M1 with m = 400 | 0.32 |
+| B: M3 vs M1 | omega 0.25 / 0.5 / 1.0 | 0.15 / 0.22 / 0.28 |
+| C: M2 vs M1 | M2 with mw = 400 | 0.21 |
+
+**Part B** (z = 2.64; power by true half-life against the current 4):
+
+| Market | Rows (2018 wk 5+) | 8 | 16 | 32 |
+|---|---|---|---|---|
+| `pass_yds` | 337 | 0.07 | 0.37 | 0.39 |
+| `pass_att` | 337 | 0.08 | 0.20 | 0.30 |
+| `pass_int` | 337 | 0.09 | 0.21 | 0.37 |
+| `rush_yds` | 522 | 0.16 | 0.46 | 0.50 |
+| `rec` | 1,541 | 0.48 | 0.91 | 0.96 |
+| `rec_yds` | 1,606 | 0.57 | 0.85 | 0.95 |
+
+Reading: **all three part A tests are labeled underpowered** (A 0.32; B 0.22 at omega 0.5; C 0.21), and so are `pass_yds`, `pass_att`, `pass_int` and `rush_yds` in part B (power under 0.5 at half-life 16). A FAIL there means "cannot tell",
+not "no effect"; a PASS would be informative. `rec` and `rec_yds` can reliably find a half-life of 16 or more. Optimistic as stated (the planted effect is known to the test). The simulated planted truths use the 2022 QB mix with 400-attempt shrinkage, so they are illustrative, not a forecast.
+This changes no rule beyond the one above; each confirm still runs once.

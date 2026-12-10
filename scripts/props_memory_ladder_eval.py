@@ -38,7 +38,7 @@ def _recal():
 
 
 def collect(st: pl.DataFrame, imp: pl.DataFrame, grid: list[float] = HL_GRID) -> dict[float, dict[str, pl.DataFrame]]:
-    """Rows per half-life and market, restricted to the rows the current half-life (4) selects, sorted alike."""
+    """Rows per half-life and market, restricted to the rows the current half-life (4) selects that every half-life on the grid can score, sorted alike."""
     rc = _recal()
     saved, out = M.HALF_LIFE, {}
     try:
@@ -47,10 +47,12 @@ def collect(st: pl.DataFrame, imp: pl.DataFrame, grid: list[float] = HL_GRID) ->
             out[h] = rc.build_rows(st, imp)
     finally:
         M.HALF_LIFE = saved
-    for h in grid:
-        for m, x in out[h].items():
-            keys = out[CURRENT][m].select(KEY)
-            out[h][m] = x.join(keys, on=KEY, how="inner").sort(KEY)
+    for m in out[CURRENT]:                                         # rows every half-life can score (the current one's floors, minus rare nulls)
+        keys = out[CURRENT][m].select(KEY)
+        for h in grid:
+            keys = keys.join(out[h][m].select(KEY), on=KEY, how="inner")
+        for h in grid:
+            out[h][m] = out[h][m].join(keys, on=KEY, how="inner").sort(KEY)
     return out
 
 

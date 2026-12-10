@@ -21,10 +21,10 @@ ALPHA = 0.05
 BT = config.ROOT / "data" / "backtests"
 
 
-def load() -> pl.DataFrame:
+def load(seasons: list[int] | None = None) -> pl.DataFrame:
     import nflreadpy as nfl
 
-    seasons = [*FIT, *CONFIRM]
+    seasons = [*FIT, *CONFIRM] if seasons is None else seasons
     ftn = nfl.load_ftn_charting(seasons=seasons)
     pbp = nfl.load_pbp(seasons=seasons).select("game_id", "play_id", "season", "week", "season_type", "pass", "pass_attempt",
                                                "qb_spike", "qb_kneel", "passer_id", "interception")
@@ -32,7 +32,7 @@ def load() -> pl.DataFrame:
 
 
 def power(att: pl.DataFrame | None = None) -> dict:
-    att = load() if att is None else att
+    att = load([2022]) if att is None else att           # the power step loads 2022 only
     d = Rp.with_priors(att).filter(pl.col("season") == 2022)
     z = NormalDist().inv_cdf(1 - ALPHA / 3 / 2)
     cl = Rp.cluster_ids(d)
