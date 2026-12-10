@@ -1,0 +1,50 @@
+# Interception repeatability and tuned memory for prop projections: Pre-registration (2026-12-10)
+
+Requested by Will (2026-12-10, "Yes" to drafting the two checks an expert review suggested). Committed with its code (`src/nflbet/props/repeatability.py`,
+`scripts/int_repeatability_eval.py`, `scripts/props_memory_ladder_eval.py`, `tests/test_repeatability.py`, `tests/test_props_memory_ladder.py`)
+**before any outcome of the confirm seasons below is read for these questions.** Only synthetic-data unit tests have been run. Nothing here changes a live tracker, rule or engine.
+
+## Why, and what is already known
+`docs/ftn_flags_t1_diagnosis.md` (exploratory, 2022-2023): the `pass_int` projection had a slope of actual on projection of -0.05 and a constant beat it; the FTN
+interception-worthy (IW) rate added nothing once the projection was shrunk. Two gaps an expert review named: (A) the repeatability of interceptions and of IW was never tested
+directly, at the level where the data are plentiful (pass attempts, not QB-games); (B) the projection's memory (half-life 4 games) was never tuned per market, so "projection too spread out"
+may be fixed at the source rather than patched. **Already seen (disclosed):** the 2022-2023 `pass_int` diagnosis; the FTN T1 confirm run (2024-2025) used IW flags and printed squared error on
+2024-2025 `pass_int` rows, but no repeatability statistic. Part B also overlaps `docs/props_recalibration_preregistration.md` (same markets and confirm seasons, committed, confirm not yet run): the two are
+separate families, each with its own Holm correction, and part B reports the linear-recalibration error next to the tuned-memory error as a descriptive column.
+
+## Part A: attempt-level repeatability of QB interceptions
+- **Data:** regular-season pass attempts of 2022-2025 with a complete FTN row (no spikes or kneels), joined on `(game_id, play_id)` as in the FTN tests. Per attempt: interception (0/1) and IW (0/1).
+- **Models (all pre-game: a QB's strictly earlier games, the league's strictly earlier weeks, any season from 2022):**
+  M0 league interception rate; M1 `(xi + m lam) / (n + m)`; M2 `lam x ((xw + mw lamw) / (n + mw)) / lamw`; M3 `(1 - omega) M1 + omega M2`.
+  n, xi, xw = the QB's earlier attempts, interceptions, IW throws; lam, lamw = league pooled rates. m, mw in {50, 100, 200, 400, 800, 1600, 3200, infinity}, omega in {0, 0.1, ..., 1}.
+  m, mw, omega minimise log loss on the fit seasons (ties: more shrinkage). Rows need at least 5,000 earlier league attempts (the first weeks of 2022 are history only).
+- **Seasons:** power analysis on 2022; **fit 2022-2023; confirm once on 2024-2025 pooled.** 2026 is not loaded (kept for the FTN T1 replication and later price tests).
+- **Tests (family of 3, Holm at 0.05), metric = mean per-attempt log loss, challenger minus null (negative = challenger better), bootstrap over QB-season clusters (4,000 resamples, seed 7):**
+  - **A:** M1 vs M0. Passes if the fitted m is finite, the difference is below 0 and Holm rejects. (Does a QB's interception history help at all?)
+  - **B:** M3 vs M1. Passes if the fitted omega is above 0, the difference is below 0 and Holm rejects. (Does IW add to interceptions?)
+  - **C:** M2 vs M1. Passes if the difference is below 0 and Holm rejects. (Is IW alone a better predictor than interceptions alone?)
+  The direction is part of each pass rule (the FTN T1 pass rule lacked it).
+- **Descriptive only:** mean log loss of each model; predicted versus actual interceptions in the confirm sample; difference by confirm season; fitted m, mw, omega.
+
+## Part B: tuned memory (half-life) for the six prop markets
+- Same six markets, positions, usage floors and rows as `docs/props_recalibration_preregistration.md` (floors set with the half-life of 4 games; every half-life is scored on those same rows).
+- The projection defines one `HALF_LIFE` for the player's usage and for the opponent allowance; both change together. Half-life in {2, 4, 8, 16, 32, 64, 1000} games per market, chosen by squared error on the fit seasons with (a, b) refitted for each (ties: closest to 4).
+- **Seasons:** power on 2018 weeks 5+; **fit 2019-2023; confirm once on 2024-2025 pooled.**
+- **Test (family of 6, Holm at 0.05):** mean of (tuned - actual)^2 minus (current - actual)^2 on confirm rows; week-clustered bootstrap (4,000, seed 7). A market passes if the tuned half-life is not 4, the difference is below 0 and Holm rejects.
+- **Descriptive only:** squared error of a constant per position group and of the current projection with the linear recalibration; both fitted on the fit seasons.
+
+## Power analysis (step 1, before the confirm data are read)
+Reported as a dated addendum; changes no rule. Low power is reported and a test still runs once; a market or test with power under 0.5 at its moderate planted effect is labeled underpowered and a FAIL there reads "cannot tell".
+- **A:** plant outcomes drawn from M1 (m = 400) on 2022 attempts, null M0. **B:** plant M3 (m = mw = 400, omega 0.25, 0.5, 1), null M1. **C:** plant M2 (mw = 400), null M1. 20 simulated outcome sets each; standard error from the QB-season bootstrap, scaled to an assumed 2x the 2022 number of QB-seasons for the two confirm seasons. Power = P(z > 2.39), Holm first step 0.05 / 3.
+- **Part B:** on 2018 weeks 5+, plant the projection of half-life 8, 16 or 32 plus permuted residuals of that projection, null = half-life 4; standard error scaled to 36 confirm weeks; z = 2.64 (0.05 / 6).
+Both are optimistic (the planted effect is known to the test).
+
+## Known answers first (run before real data)
+`tests/test_repeatability.py`: priors use strictly earlier games and weeks (a game's own count cannot move its priors); burn-in rows dropped; hand case of M1, M2, M3 and log loss; planted repeatable skill gives a finite m
+and test A passes, no skill gives heavy shrinkage and test A does not pass; the script's power step runs on synthetic data; the registered seasons exclude 2026.
+`tests/test_props_memory_ladder.py`: the half-life is restored after collection and rows are identical across half-lives; persistent player levels pick long memory, a random walk picks short memory;
+a grid of only the current half-life changes nothing.
+
+## Use
+A pass only means these quantities are more accurate to predict this way. Neither part is a betting rule; any betting use needs its own pre-registration against prices on a season not yet seen. The prop engines never import the research projection and are unaffected.
+Anything that reads `player_proj` would need its own check. "Nothing passes" is a valid result. This adds no pick list.
