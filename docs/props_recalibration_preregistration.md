@@ -88,5 +88,5 @@ Optimistic as stated above (beta known). Descriptive only: the in-sample 2018 sl
 
 Descriptive: every fitted beta is below 1; both confirm seasons improve in every market except `rush_yds` 2024 (+13.6, 2025 -27.4). `pass_int`: the projection's lowest tercile ran 0.34 projected against 0.56 actual and the highest 0.95 against 0.65; the constant per group
 (squared error 0.6821 on `pass_int` in the part B table) beat the current projection (0.7330 on that table's rows). The recalibration beat the level-only correction in `pass_int`, `rec`, `rec_yds` and `pass_yds` but not `pass_att` or `rush_yds` (`beats_level_only` in the JSON).
-The three FAILs have the same sign and similar size as the passes (0.6% gain) but with 18 or fewer than 36 weeks of power at those slopes (power was 0.4 to 0.7 at beta 0.75, below 0.1 at 0.9); they read "cannot tell", not "calibrated".
+The three FAILs show a smaller gain (0.6%) in the same direction, but the tests could not separate it from chance (power analysis, addendum 1: 0.43 to 0.70 at a true slope of 0.75 and 0.07 to 0.13 at 0.9); they read "cannot tell", not "calibrated".
 A pass only means a linear recalibration makes the research projection more accurate. Not a betting rule; any betting use needs its own pre-registration against prices. The confirm seasons are spent for this question.
