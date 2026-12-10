@@ -47,12 +47,12 @@ available in the repo, say so and use 2024 as exploration and 2025 as the confir
   own pre-registration).
 
 ## Test (family: the markets that pass the run condition; Holm across them, two-sided alpha 0.05, one-sided direction fixed to the over)
-Primary: for each market, mean over residual on affected props, with a clustered (season-week) bootstrap interval, 4,000 resamples, seed 7.
-Also the profit per unit of betting every affected over, same interval.
-**A market passes only if** (a) the Holm-adjusted lower limit of the mean over residual is above 0, **and** (b) the affected set has at least 30
+Primary: for each market, the **difference** in mean over residual, affected props minus unaffected props (so a book-wide lean toward or against overs cancels),
+with a clustered (season-week) bootstrap interval, 4,000 resamples, seed 7. Also the profit per unit of betting every affected over, same interval.
+**A market passes only if** (a) the Holm-adjusted lower limit of the affected-minus-unaffected over residual is above 0, **and** (b) the affected set has at least 30
 bets in at least 5 distinct weeks and the profit interval lower limit is above 0 (the repo's standing bet-pass rule). Report hit rate with a
 Wilson interval and the break-even hit rate from the average price (52.4% at -110 each side); a hit-rate figure alone is never a pass.
-Descriptive, not tested: affected minus unaffected residual difference; residual by q bucket (0.10-0.25, 0.25+) and by position; opportunity
+Descriptive, not tested: the affected-only mean residual; residual by q bucket (0.10-0.25, 0.25+) and by position; opportunity
 versus production (targets or carries versus yards per target or per carry) for the players left; whether the bigger role lasted the next
 game after the teammate returned.
 
@@ -71,3 +71,12 @@ pre-registered test (ParlayAPI snapshots with times, compared with the report ti
 ## Use and independent check
 A pass changes nothing live. It would justify only the timestamped follow-up above. "Nothing passes" and "underpowered" are valid results and are
 reported as such. Before any result is used, an independent session reruns the test from the raw injury and line files without this session's code.
+
+## Amendment 1 (2026-12-10, before Will's approval and before any data is read)
+Made after Will asked whether an expert sports analyst would change anything. Five changes:
+1. **Primary statistic** is the affected-minus-unaffected over residual, not the affected residual alone, because a book-wide lean toward or against overs would otherwise count as an absence effect (text above changed).
+2. **Quarterback exclusion:** team-games are dropped from both groups when a QB who took at least half of the team's dropbacks in its previous 4 games is listed Out or Doubtful, since a QB change moves every receiving line at once and is a different question.
+3. **Effective sample:** props on one team in one game move together, so the 400-prop run condition is checked as **at least 150 distinct team-games** as well, and the minimum detectable gap is reported from the clustered bootstrap, not the simple binomial figure.
+4. **Report completeness check in step 0:** nflverse injury reports have lagged before (CLAUDE.md). For each season, report the share of team-weeks with any Out/Doubtful row; a season with an obviously thin report is flagged and not pooled.
+5. **Next-man-up split (descriptive):** among affected props, residual for the player with the largest recent usage among those left versus the other pool players, since volume should go mostly to the next man.
+Nothing else changes.
