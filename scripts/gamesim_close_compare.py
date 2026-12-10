@@ -16,7 +16,8 @@ from nflbet.gamesim import closing as CL, engine as E, fix as FX, personnel as P
 
 BT = config.ROOT / "data" / "backtests"
 SEASONS = [2022, 2023, 2024, 2025]
-ROWS = {1: "G2", 2: "G2 + Part A", 3: "G3", 4: "G3 + Part A", 5: "Step C engine", 6: "Step C engine + Part A"}
+ROWS = {1: "G2", 2: "G2 + Part A", 3: "G3", 4: "G3 + Part A", 5: "Step C engine", 6: "Step C engine + Part A",
+        7: "Step C engine, factors centered on 2025", 8: "Step C engine + Part A, factors centered on 2025"}
 SIMS = 1000
 
 
@@ -31,7 +32,7 @@ def sim(k, d):
     pbp = pl.concat([pl.read_parquet(f"{d}/pbp_{s}.parquet") for s in range(2015, 2026)], how="diagonal_relaxed")
     kicks, xps = R.kick_pools(pbp)
     games = games_frame(d)
-    part_a = k in (2, 4, 6)
+    part_a = k in (2, 4, 6, 8)
     if k <= 4:
         T = json.loads((BT / "gamesim_league.json").read_text())
     else:
@@ -39,7 +40,8 @@ def sim(k, d):
     tb = E.Tables(T)
     T_orig = json.loads((BT / "gamesim_league.json").read_text())
     gs = TM.game_stats(pbp, T_orig)                                  # factor inputs as in the registered confirm
-    fac = TM.factors_by_target(gs, kk["league"], TM.part_a_settings()) if part_a else TM.factors(gs, kk["league"], kk["h"], kk["k"], kk["r"])
+    lg = TM.league_rates(gs.filter(pl.col("season") == 2025)) if k in (7, 8) else kk["league"]     # rows 7-8: amendment 1
+    fac = TM.factors_by_target(gs, lg, TM.part_a_settings()) if part_a else TM.factors(gs, lg, kk["h"], kk["k"], kk["r"])
     shift = ext = None
     if k in (3, 4):
         sched = pl.read_parquet(f"{d}/schedules.parquet")
@@ -50,7 +52,7 @@ def sim(k, d):
         inj = P.injury_loss(pl.read_parquet(f"{d}/injuries.parquet"), pl.read_parquet(f"{d}/snaps.parquet"), pl.read_parquet(f"{d}/players.parquet"), sched)
         inp = P.inputs(qbd, inj, sched).filter(pl.col("game_id").is_in(games["game_id"].implode()))
         shift = P.shifts(inp, pk["coefs"])
-    if k in (5, 6):
+    if k in (5, 6, 7, 8):
         rules = json.loads((BT / "gamesim_rules_2025_26_fix.json").read_text())
         F = json.loads((BT / "gamesim_fix_2025_26.json").read_text())
         ext = RU.Ext(rules, fix=FX.Fix(F, far=True, pshift=False, fumble=False))
@@ -68,7 +70,7 @@ def report(d):
         for s in SEASONS:
             y = x.filter(pl.col("season") == s)
             r[f"total_{s}"] = {"n": y.height, "mean_sim": float(y["sim_total"].mean()), "mean_actual": float(y["total"].mean()), "mean_close": float(y["total_line"].mean())}
-        if k in (5, 6):
+        if k in (5, 6, 7, 8):
             r["spread_2022_24"] = CL.spread_metrics(x.filter(pl.col("season") <= 2024))
             r["total_2022_24"] = CL.total_metrics(x.filter(pl.col("season") <= 2024))
         res[name] = r

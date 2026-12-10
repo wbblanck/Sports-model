@@ -34,3 +34,6 @@ Kick pools and extra-point rates as in the registered confirm. Factors for all r
 
 ## Output
 `docs/gamesim_close_compare.md` with every table above for every row, no editorial beyond the pre-registered definitions, and no betting claim.
+
+## Amendment 1 (2026-12-10, after rows 1 and 5 had finished simulating; I had seen their printed mean simulated total and spread MAE, nothing else)
+Row 5 (step C engine) printed a mean simulated total of 41.1 against 43.4 for row 1. The step C engine's league tables are fitted on 2025-26, but rows 5 and 6 as registered build team factors relative to the frozen 2016-2020 league rates, which mis-centers them for that engine (the earlier independent review noted this, `sim-and-column-review-2026-12-04`; `scripts/gamesim_examples.py` and `scripts/ftn_pa_effect.py` center on the 2025 league). Two rows are added, **7: step C engine and 8: step C engine + Part A, with factors centered on the 2025 league rates** (`TM.league_rates` on 2025 play-by-play, h = 8, k = 8, r = 0.7 or the Part A settings). **Rows 5 and 6 are kept exactly as registered and reported alongside.** Everything else (games, simulations, seed, metrics) is unchanged. In-sample note: 2025 games are in the fit sample of the engine tables, reported separately as for rows 5 and 6.
