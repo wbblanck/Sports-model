@@ -64,3 +64,15 @@ recalibration of DraftKings. Added, fixed before any real number exists:
   lies entirely below 0 **and** the interval for **anchored minus comparator M** lies entirely below 0 (the model adds something beyond
   re-scaling the market), **and** the step-2 mean of anchored minus M is below 0. Reported: M minus DraftKings, so a recalibration-only gain is visible.
 - Validation 2 now also requires: with an unrelated model, anchored minus M is about 0 although anchored minus the market is negative.
+
+## Result (2026-12-10; `docs/props_anchored_results.md`)
+Run once by `scripts/props_anchor.py`, committed before it ran; no change to the form, arms or rule.
+- **Neither model adds information on top of the price.** Step 1 (fit 2024, score 2025): the weight on the model is c = 0.002 for T-props-2
+  (95% interval -0.13 to +0.13) and 0.023 for B-1.2 (-0.11 to +0.14). Anchored minus market-only is +0.0000 for both (intervals include 0). Step 2 (fit 2024-2025,
+  score 2026 weeks 5-13): c = -0.012 and +0.012; anchored minus market-only +0.0001 and -0.0000. **Neither arm is carried.**
+- Anchored minus DraftKings itself is -0.0020 (-0.0029 to -0.0012) in both arms on 2025 and -0.0027/-0.0028 on 2026, but the market-only re-scaling
+  gives the same gain (-0.0020 and -0.0028): the whole gain is DraftKings' own probabilities re-scaled (a = -0.075, b = 1.197 on 2024; b above 1 means
+  stretching them away from 50/50, a below 0 means fewer overs than priced), not anything from the models.
+- Not a test and not pursued: the re-scaling gain was found in this data after the run was registered, so it is a hypothesis only. It would need its own
+  pre-registration and a prospective test, and it is a statement about DraftKings' prices, not about the models.
+- The frozen weight set (2024-2025 fit) is saved in `data/backtests/props_anchor_weights_2024_25.json` per step 3; nothing prospective is scored with it.
