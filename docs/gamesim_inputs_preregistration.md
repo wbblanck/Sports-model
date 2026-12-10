@@ -65,3 +65,10 @@ From the explore seasons: the standard deviation of per-week differences for eac
 - Definitions of the terms in B (rest cap, bye threshold, divisional and early-season as scale terms, K = 32, weeks 2-4) are my choices made before any data was read; they are not tuned.
 - The confirm seasons were used once before (second look).
 - NoPunt gives no formulas for its terms; these are our own versions of the ideas, not replications.
+
+## Amendment 1 (2026-12-10, still before any outcome data for these tests was read; only schedule column names and counts were read in Step 0)
+Writing the code showed four places where the text above was not precise enough. Fixed here, before any loss was computed:
+1. **"13 factors" in Part A means 7 prediction targets.** The simulator has 13 team numbers (7 offense, 6 defense), but each prediction combines an offense number and the opponent's defense number, so the targets are: sack, scr, int, comp, ypc, ypr (each offense + opponent defense) and proe (offense only; the defense proe number is 0 as built). Each target gets one setting (h, then r and k), used for both its offense and defense numbers. The primary Part A statistic is the mean over these 7 targets.
+2. **Yard-target floor.** The observed mean yards per unit in a game is floored at 0.5 before taking the log (a game's run yards per carry can be zero or negative). Loss weights are the number of units (completions or runs).
+3. **A3 alone vs inside A4.** A3 as a single piece selects (r, k) at the baseline half-life h = 8. Inside A4 the (r, k) selection is made at each target's A1 half-life.
+4. **Games for Part A:** every regular-season team-game in weeks 2-18 with at least one trial for the target (proe: at least one first-to-third-down pass-or-run snap in the expected-pass model).
