@@ -1,1 +1,2 @@
 week,game,player_id,market,line,side,player,kickoff,srcs,n_src,cost_M,cost_A,cost_B,cost_T,cost_O,venue_M,venue_A,venue_B,venue_T,venue_O,utc_M,utc_A,utc_B,utc_T,utc_O,opp,phase,close_utc,close_over_dec,close_under_dec,clv_M,clv_A,clv_B,clv_T,clv_O,y,result,profit_M,profit_A,profit_B,profit_T,profit_O
+14,MIN|NE,00-0036875,rush_att,14.5,Under,Rhamondre Stevenson,2026-12-11T01:15:00Z,M+T,2,0.5025,,,0.5348837209302325,,Novig,,,DraftKings,,2026-12-10T23:16:10Z,,,2026-12-10T23:14:00Z,,"",sample,,,,,,,,,,pending,,,,,

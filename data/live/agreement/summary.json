@@ -1,9 +1,9 @@
 {
- "rows": 7584,
+ "rows": 7589,
  "unmatched_outliers": 0,
  "phases": {
   "sample": {
-   "rows": 3404,
+   "rows": 3409,
    "with_close": 0,
    "weeks": [
     13,
@@ -274,13 +274,13 @@
     },
     {
      "label": "M+T",
-     "n": 2,
+     "n": 3,
      "n_src": 2,
      "win": 1,
      "loss": 1,
      "push": 0,
      "void": 0,
-     "pending": 0,
+     "pending": 1,
      "legs": {
       "M": {
        "clv_n": 0,
@@ -376,13 +376,13 @@
     },
     {
      "label": "T",
-     "n": 5,
+     "n": 9,
      "n_src": 1,
      "win": 2,
      "loss": 2,
      "push": 0,
      "void": 1,
-     "pending": 0,
+     "pending": 4,
      "legs": {
       "T": {
        "clv_n": 0,
@@ -883,6 +883,6 @@
   "family": [],
   "any_pass": false
  },
- "built_utc": "2026-12-10T01:11:48Z",
+ "built_utc": "2026-12-10T23:18:40Z",
  "graded": true
 }
