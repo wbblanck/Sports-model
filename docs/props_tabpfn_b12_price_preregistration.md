@@ -70,3 +70,16 @@ polling job.
 ## Disclosure
 Read before this file: everything in `docs/props_tabpfn_b12_preregistration.md` and its results; the T-props-1 price pre-registration;
 the B-1.2 vs DraftKings numbers named above. No Action Network or ParlayAPI price has been compared with any T-props-2 probability.
+
+## Result of phase 1 (2026-12-10; `docs/props_tabpfn_b12_price_phase1.md`)
+Run once by `scripts/props_tb12_price.py`, committed before it ran; no change to a model, screen or statistic. Descriptive, no verdict.
+- **Both models lose to DraftKings in every market in both phases.** Pooled log loss (DraftKings / T-props-2 / B-1.2): 2024-25 Action Network
+  0.6900 / 0.7281 / 0.7153 (12,483 props); 2026 weeks 5-13 ParlayAPI 0.6888 / 0.7194 / 0.7137 (2,538 props). Every pooled interval for
+  "model minus DraftKings" is above 0.
+- T-props-2 minus B-1.2: T better in pass_att on 2024-25 (-0.024, interval -0.045 to -0.007); B-1.2 better in rec (+0.037) and rec_yds (+0.007)
+  on 2024-25; elsewhere level or mixed between the two phases.
+- Both are over-confident: the model's lowest-probability bin (mean P(over) 0.25-0.30) saw overs 43-44% of the time, DraftKings' lowest bin
+  (0.45) saw 40%.
+- Disagreement buckets show no reliable rise of ROI with model EV (2024-25 slopes +0.006 and +0.014; 2026 +0.032 with interval +0.008 to +0.062
+  for T-props-2 on 9 weeks and a few hundred bets in the middle buckets). Not a result to act on; the verdict is prospective only.
+- Dropped as "not in the model sample" (unlisted, ineligible, did not play): 4,625 of the 2024-25 props and 1,089 of the 2026 props.
