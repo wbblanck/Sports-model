@@ -19,7 +19,7 @@ Nothing here changes any live tracker or rule, and no engine is touched.
   **Inconclusive:** fewer than 400 rows or fewer than 15 weeks of rows; then it is reported as such and not counted as pass or fail.
 - Direction is not re-tested against the idea; the wrong-way sign stays on record as an unexplained finding either way.
 - Descriptive only: MAE both ways, the projection's mean (actual - projection), the difference in weeks 1-9 and 10-18, the correlation of log IW with the
-  projection's residual (2024-2025 training-style comparison: -0.102 on the training seasons).
+  projection's residual (it was -0.102 on the 2022-2023 training seasons).
 
 ## Not before week 18
 Run once, after 2026 week 18 is in nflverse player stats, play-by-play and FTN. Interim looks at weeks 1-17 would be descriptive at best and are not made.
@@ -36,14 +36,17 @@ is about 0.0040 (assuming equal weeks and rows per week). Power at the 0.05 two-
 | Power | 0.57 | 0.36 | 0.19 | 0.08 |
 
 A found effect is usually larger than the true one (selection), so the real power is probably lower than the first column. **A fail on one season is weak
-evidence against the effect; a pass is stronger than a fail is informative.** It is registered as one season because 2026 is the only unseen season; 2027
+evidence against the effect.** It is registered as one season because 2026 is the only unseen season; 2027
 would be the next. If 2026 is inconclusive or fails, the finding stays "passed once, wrong sign, unreplicated", and no betting use follows.
 
 ## Data caveats
-- nflverse and FTN files are revised after release; 2022-2025 flag history is read when the run happens, and the row counts and each source's release
-  timestamp are saved with the result. A material revision is reported, not corrected.
+- nflverse and FTN files are revised after release; 2022-2025 flag history is read when the run happens, and the row count and FTN games per week are saved
+  with the result. A material revision is reported, not corrected.
 - 2026 lines, prices and schedules are not used. A pass means only that the process flag makes the projection more accurate; any betting use needs its own pre-registration.
 
 ## Known answers first (tests/test_ftn_flags_replicate.py)
 Frozen constants equal the stored training result; planted signal (outcomes follow the adjusted projection) passes and pure noise fails; other seasons and
 weeks after 18 are ignored; fewer than 400 rows is inconclusive; the guard refuses with data through week 12 or 17, accepts a full season, and refuses when a week has too few FTN games.
+
+## Note (2026-12-10)
+`docs/ftn_flags_t1_diagnosis.md` (exploratory, 2022-2023 only) finds the T1 pass is probably explained by a baseline that over-reacts to recent interceptions, not by flag information. This document's rules are unchanged; a proposed extra arm is awaiting Will.
