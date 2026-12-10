@@ -18,3 +18,20 @@ Fit 2022-23, confirm once on 2024-25 (1,088 team-games). Each test adds one pre-
 ## What it means for the simulator
 Do not add FTN team rates to the engine on this evidence. The screen split (league-wide, structural) and box counts were not tested here; the scan found them descriptively large, but they are engine changes with their own pre-registration. FTN's team blitz, play-action and catchable rates are stable but do not predict outcomes better than the simulator's own recency-weighted numbers.
 Held-out check of the engine (2027-01-13) is unchanged. No betting claim.
+
+## Play action added (2026-12-10, Will: "Add play action"; pre-registered in `docs/ftn_pa_preregistration.md`, b011bc5)
+Added as an off-by-default input shift on the offense's yards-per-completion scale (coefficient 5.446 from the 2022-23 T3 fit, frozen; no engine code change). It was added at Will's request although T3 was underpowered and not a pass. Descriptive effect on the 272 games of 2025, 4,000 runs per game, identical random numbers with and without (`scripts/ftn_pa_effect.py`, `data/backtests/ftn_pa_effect.json`):
+
+| | Without | With |
+|---|---|---|
+| Mean simulated total | 43.57 | 43.74 (real 46.03) |
+| Correlation of simulated and real margin | 0.371 | 0.382 |
+| Mean absolute error of margin | 10.33 | 10.28 |
+| Correlation of simulated and real total | 0.242 | 0.245 |
+| Mean absolute error of total | 10.80 | 10.75 |
+
+- Size of the shift across 2025 team-games: standard deviation 1.3% of yards per completion, range -2.1% to +5.1%, mean +0.6%. The 2025 teams' pre-game play-action rates sit slightly above the 2022-23 league rate, so the average total rises by 0.18 points a game. That is under the 0.2-point recentering line in the pre-registration, so **no recentering was applied**.
+- The average game's simulated total moves 0.38 points and its margin 0.34 points. The correlations and errors change by 0.003-0.011 and 0.05, which is smaller than the earlier confirm's interval, so it is **not evidence of better prediction**.
+- It does not touch the scoring shortfall: the average total is still about 2.3 points under real.
+- The held-out check (2027-01-13) keeps its step-C configuration as primary; the play-action variant is reported alongside.
+- Usage: pass `shift=ftn_test.pa_shift(pa_pre, ypc_league)` into the run inputs (`run.chunk_inputs`); `shift=None` is the engine as before.
