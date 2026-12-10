@@ -406,6 +406,11 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             ky = _draw(rng, [tb.sack_y], np.zeros(N, int))
             sc_c = np.exp(o["ypc"] + dv[:, 3]) * yscale
             sc_r = np.exp(o["ypr"]) * yscale
+            cellx = FX.cell_flat(down_pre, togo_pre, yl_pre)
+            if fx is not None and fx.cell is not None:       # cell calibration: yard-scale multiplier by snap situation (off unless the Fix carries one)
+                cm = fx.cell[cellx]
+                sc_c = sc_c * cm
+                sc_r = sc_r * cm
             sc_d = sc_r
             if roster is not None:
                 sc_c = sc_c * roster["yscale"][ar, p, ri]
@@ -419,6 +424,12 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
                      np.where(sack, ky, 0.0))))
             yards = np.where(play & ~intc & ~inc, yards, 0.0)
             yards = np.where(coded, yl, np.where(((pb_ < 20) | farm) & (yards >= yl) & ~sack, yl - 1, yards))
+            if stats is not None:       # cell counters (observation only): snaps, yards (capped at the goal line) and first downs by snap situation
+                mc = play & ~sack
+                for k_, v_ in (("cell_n", np.ones(N)), ("cell_y", np.minimum(yards, yl_pre)), ("cell_fd", (yards >= togo_pre).astype(float))):
+                    if k_ not in dgb:
+                        dgb[k_] = np.zeros(FX.NCELL)
+                    dgb[k_] += np.bincount(cellx[mc], weights=v_[mc], minlength=FX.NCELL)
             if roster is not None:
                 yi = yards.astype(np.int16)
                 for m_, k_, slot in ((thr, "tgt", ri), (comp, "rec", ri)):

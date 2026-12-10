@@ -17,6 +17,17 @@ NFAR = 8                    # bins 21-30, 31-40, ..., 91-99
 PRIOR = 20.0                # pseudo-plays shrinking the exact-yard-line shift toward 0
 
 
+NCELL = 48          # down 1-4 x yards to go (<=3, 4-7, 8+) x yards from goal (1-10, 11-30, 31-60, 61-99)
+
+
+def cell_flat(down, togo, yl):
+    """Snap situation -> cell 0..47 (down-major). Same definition for the engine's pre-snap state and for real play-by-play."""
+    d = np.clip(np.asarray(down).astype(int), 1, 4) - 1
+    tg = np.searchsorted(np.array([3.0, 7.0]), np.asarray(togo, float), side="left")
+    band = np.searchsorted(np.array([10.0, 30.0, 60.0]), np.asarray(yl, float), side="left")
+    return d * 12 + tg * 4 + band
+
+
 def far_bin(yl):
     return np.clip((np.asarray(yl).astype(int) - 21) // 10, 0, NFAR - 1)
 
@@ -85,8 +96,10 @@ def fit(pbp: pl.DataFrame, T: dict) -> dict:
 class Fix:
     """Engine view of the fix tables. Each switch is independent; a switch off leaves the engine's own behavior."""
 
-    def __init__(self, F: dict, far=True, pshift=True, fumble=True):
+    def __init__(self, F: dict, far=True, pshift=True, fumble=True, cell=None):
         self.far, self.pshift_on, self.fumble = bool(far), bool(pshift), bool(fumble)
+        # cell calibration (docs/gamesim_bundle_preregistration.md): (NCELL,) yard-scale multipliers by snap situation, None = off
+        self.cell = None if cell is None else np.asarray(cell, float)
         self.comp_far = [np.array(x, float) for x in F["far"]["comp"]]
         self.scr_far = [np.array(x, float) for x in F["far"]["scr"]]
         self.run_far = [np.array(x, float) for x in F["far"]["run"]]
