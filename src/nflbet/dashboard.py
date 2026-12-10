@@ -21,7 +21,10 @@ from nflbet import config
 from nflbet.ui import agree as Ag
 from nflbet.ui import cards as Cd
 from nflbet.ui import fx as Fx
+from nflbet.ui import mainline as ML
 from nflbet.ui import nav as Nv
+from nflbet.ui import proptypes as Pt
+from nflbet.ui import settle as Sl
 from nflbet.ui import trends as Tr
 from nflbet.quant.odds import implied as break_even
 from nflbet.sources.ids import TEAM_FIX
@@ -41,7 +44,7 @@ MARKET = {"rec": "Receptions", "rec_yds": "Receiving yds", "rush_att": "Rush att
           "pass_yds": "Passing yds", "pass_rush_yds": "Pass + rush yds"}
 EMPTY_TEXT = ["start_time", "home", "away", "an_game_id", "player", "team", "market", "side", "result", "actual",
               "inj_self", "inj_teammates", "inj_against", "depth_note", "depth_against"]
-RESULT_ICON = {"W": "✓", "L": "✕", "P": "–", "void": "∅", "pending": "…"}
+RESULT_ICON = {"W": "✓", "L": "✗", "P": "–", "void": "∅", "pending": "…"}
 
 
 # ------------------------------------------------------------------------------------------------ loading
@@ -74,12 +77,20 @@ def load(live: Path | None = None) -> dict:
             "pinn_runs": _read(live / "close" / f"pinnacle_runs_{SEASON}.csv"), "mix_clv": _read(live / f"mix_clv_{SEASON}.csv"),
             "engine_interim": _json(live / "engine_forecasts" / "interim.json"),
             "engine_paper": _json(live / "engine_paper" / "summary.json"),
-            "engine_fills": engine_fills(live / "engine_paper"),
-            "engine_preview": engine_preview(live / "engine_paper"),
+            "engine_fills": engine_fills_main(engine_fills(live / "engine_paper"), live / "novig_books"),
+            "engine_preview": engine_preview(live / "engine_paper", live / "novig_books"),
             "tabpfn": tabpfn_forecasts(live / "tabpfn_forecasts"),
             "out_cur": _read(live / "outliers" / "current.csv"), "out_rec": _read(live / "outliers" / f"records_{SEASON}.csv"),
             "out_sum": _json(live / "outliers" / "summary.json"),
-            "agree_sum": _json(live / "agreement" / "summary.json"), "agree_cur": _read(live / "agreement" / "current.csv")}
+            "agree_sum": _json(live / "agreement" / "summary.json"), "agree_cur": _read(live / "agreement" / "current.csv"), "agree_led": agreement_ledger(live)}
+
+
+def agreement_ledger(live: Path) -> pl.DataFrame:
+    """The Agreement tab's saved ledger, typed as the Agreement job wrote it (empty if none)."""
+    p = live / "agreement" / f"ledger_{SEASON}.csv"
+    if not p.exists() or not p.stat().st_size:
+        return pl.DataFrame()
+    return pl.read_csv(p, infer_schema_length=None, schema_overrides={"clv_T": pl.Float64, "profit_T": pl.Float64})
 
 
 def _json(path: Path) -> dict | None:
@@ -242,6 +253,22 @@ def chip(kind: str, text: str, title: str = "") -> str:
     return f'<span class="chip {kind}"' + (f' title="{esc(title)}"' if title else "") + f">{esc(text)}</span>"
 
 
+RESULT_TIP = {"W": "Correct pick", "L": "Incorrect pick", "P": "Push: the stat landed on the line", "void": "Void: the player did not play"}
+
+
+def result_chip(r: dict, locked: bool) -> str:
+    """The pick's result pill: a check mark for a correct pick, an X for an incorrect one. A pick without a result says what
+    it is waiting for: kickoff (Upcoming), the game's end (Locked), or nflverse's player stats (Awaiting stats, the game is final)."""
+    res = r["result"]
+    if res != "pending":
+        return chip({"W": "win", "L": "loss"}.get(res, "idle"), f"{RESULT_ICON.get(res, res)} {res}", RESULT_TIP.get(res, ""))
+    if not locked:
+        return chip("idle", "Upcoming", "The game has not kicked off")
+    if r.get("_final"):
+        return chip("idle", "Awaiting stats", "The game is final; the pick is graded once nflverse posts the player stats")
+    return chip("idle", "Locked", "Kicked off; graded after the game, when nflverse posts the player stats")
+
+
 def pick_row(r: dict, locked: bool, tag: str = "") -> str:
     flags = [chip("tag", tag)] if tag else []
     if r.get("inj_against") == "true":
@@ -253,17 +280,15 @@ def pick_row(r: dict, locked: bool, tag: str = "") -> str:
     if r.get("inj_self") == "fetch failed" or r.get("depth_note") == "fetch failed":
         flags.append(chip("warn", "Flag fetch failed"))
     against = "1" if r.get("inj_against") == "true" or r.get("depth_against") == "true" else "0"
-    res = r["result"]
-    rc = {"W": "win", "L": "loss"}.get(res, "idle")
     return (
-        f'<li class="pick" data-against="{against}">'
+        f'<li class="pick" data-against="{against}" data-up="{"0" if locked else "1"}">'
         f'<div class="who"><span class="name">{esc(r["player"])}</span><span class="team">{esc(r["team"])}</span></div>'
         f'<div class="bet"><span class="side-pill {esc(r["side"])}">{esc(r["side"])}</span> '
         f'<span class="line">{r["line"]:g}</span> <span class="mkt">{esc(MARKET.get(r["market"], r["market"]))}</span></div>'
         f'<div class="price">{r["odds"]:+.0f}</div>'
         f'<div class="probs" title="Break-even for this price, DraftKings de-vigged, model">'
         f'<span>{fmt_pct(r["be"])}</span><span>{fmt_pct(r["p_mkt"])}</span><span>{fmt_pct(r["p_model"])}</span></div>'
-        f'<div class="res">{chip(rc, (RESULT_ICON.get(res, res) + " " + res) if res != "pending" else ("Locked" if locked else "Open"), "")}'
+        f'<div class="res">{result_chip(r, locked)}'
         + (f'<span class="actual">actual {float(r["actual"]):g}</span>' if r.get("actual") not in (None, "") else "")
         + "</div>"
         + (f'<div class="news">{"".join(flags)}<span class="detail">{esc(detail)}</span></div>' if flags or detail else "")
@@ -767,7 +792,7 @@ def ats_section(runs: pl.DataFrame, rec: pl.DataFrame, now: dt.datetime, yv: pl.
 
 
 def pa_section(pa: pl.DataFrame, rec: pl.DataFrame, now: dt.datetime, live: Path | None = None,
-               stats: pl.DataFrame | None = None) -> str:
+               stats: pl.DataFrame | None = None, final: set | frozenset = frozenset()) -> str:
     """S1 on ParlayAPI: the same rule on ParlayAPI's DK and FanDuel lines (books-disagree = DK vs FanDuel only).
     A separate record from the official one; never pooled."""
     if not pa.height:
@@ -779,13 +804,14 @@ def pa_section(pa: pl.DataFrame, rec: pl.DataFrame, now: dt.datetime, live: Path
     blocks = []
     for _, x in sorted(cur.group_by("away", "home"), key=lambda kv: kv[1]["start_time"].min()):
         rows = with_why(x.sort("player").to_dicts(), live, "parlay", stats) if live is not None else x.sort("player").to_dicts()
-        g = {"start_time": rows[0]["start_time"], "home": rows[0]["home"], "away": rows[0]["away"]}
+        g = {"start_time": rows[0]["start_time"], "home": rows[0]["home"], "away": rows[0]["away"], "an_game_id": rows[0].get("an_game_id")}
         locked = Lv.parse_ts(g["start_time"]) <= now
-        body = "".join(pick_row(r, locked, "Also official S1" if (r["player_id"], r["market"], r["side"]) in official else "")
+        body = "".join(pick_row(dict(r, _final=g["an_game_id"] in final), locked,
+                                "Also official S1" if (r["player_id"], r["market"], r["side"]) in official else "")
                        for r in rows)
-        blocks.append(game_block(g, rows, now, body))
+        blocks.append(game_block(g, rows, now, body, final))
     return ('<section class="block" id="parlay"><div class="sechead"><div><p class="eyebrow">Separate record · not pooled</p>'
-            f'<h2>Week {wk}, S1 on ParlayAPI lines: {cur.height} picks</h2></div></div>'
+            f'<h2>Week {wk}, S1 on ParlayAPI lines: {cur.height} picks</h2></div>{up_button("parlay")}</div>'
             '<p class="lede">Same rule and model, scored on ParlayAPI\'s DraftKings and FanDuel lines, so it can run as soon as DraftKings posts, once an S1 run is started by hand. '
             'The books-disagree vote here compares DraftKings with FanDuel only, so this record is kept apart from official S1. Unvalidated, like S1.</p>'
             + (COLHEAD + f'<div class="games">{"".join(blocks)}</div>' if blocks else f'<p class="empty">No week {wk} props met all four signals.</p>')
@@ -804,18 +830,27 @@ def prep(d: pl.DataFrame) -> pl.DataFrame:
                                      pl.col("units").cast(pl.Float64)))
 
 
-def game_block(g: dict, rows: list[dict], now: dt.datetime, body: str | None = None) -> str:
-    start = Lv.parse_ts(g["start_time"])
-    locked = start <= now
+def game_state(g: dict, rows: list[dict], now: dt.datetime, final: set | frozenset = frozenset()) -> tuple[str, bool, bool]:
+    """(state, locked, is_final) of one game. open = not kicked off ("Upcoming"); final = every pick graded, or nflverse's
+    schedule shows a final score (`final`: an_game_id set); locked = kicked off, not known to be over."""
+    locked = Lv.parse_ts(g["start_time"]) <= now
     graded = [r for r in rows if r["result"] in ("W", "L", "P", "void")]
-    state = ("final" if rows and len(graded) == len(rows) else "locked") if locked else "open"
-    label = {"open": "Open", "locked": "Kicked off", "final": "Final"}[state]
-    if locked and not rows:
+    is_final = locked and (bool(rows) and len(graded) == len(rows) or g.get("an_game_id") in final)
+    return ("final" if is_final else "locked") if locked else "open", locked, is_final
+
+
+def game_block(g: dict, rows: list[dict], now: dt.datetime, body: str | None = None, final: set | frozenset = frozenset()) -> str:
+    state, locked, is_final = game_state(g, rows, now, final)
+    graded = [r for r in rows if r["result"] in ("W", "L", "P", "void")]
+    label = {"open": "Upcoming", "locked": "Kicked off", "final": "Final"}[state]
+    if locked and not rows and state != "final":
         label = "Kicked off, no picks"
+    tip = {"open": "Not kicked off: picks can still change until the last run before kickoff",
+           "final": "" if rows and len(graded) == len(rows) else "Final score is in; picks are graded once nflverse posts the player stats"}.get(state, "")
     if body is None:
-        body = "".join(pick_row(r, locked) for r in rows) if rows else '<li class="none">No pick met all four signals at the deciding run.</li>'
-    return (f'<section class="game {state}"><header><h3>{esc(g["away"])} <span class="at">at</span> {esc(g["home"])}</h3>'
-            f'<span class="ko">{fmt_dt(g["start_time"])} ET</span>{chip("state " + state, label, "Open games can still change their picks until kickoff" if state == "open" else "")}</header>'
+        body = "".join(pick_row(dict(r, _final=is_final), locked) for r in rows) if rows else '<li class="none">No pick met all four signals at the deciding run.</li>'
+    return (f'<section class="game {state}" data-up="{"1" if state == "open" else "0"}"><header><h3>{esc(g["away"])} <span class="at">at</span> {esc(g["home"])}</h3>'
+            f'<span class="ko">{fmt_dt(g["start_time"])} ET</span>{chip("state " + state, label, tip)}</header>'
             f'<ul class="picks">{body}</ul></section>')
 
 
@@ -943,9 +978,10 @@ def chart_weeks(d: pl.DataFrame) -> str:
     return "".join(out)
 
 
-def table(head: list[str], rows: list[list[str]], cls: str = "") -> str:
+def table(head: list[str], rows: list[list[str]], cls: str = "", row_cls: list[str] | None = None) -> str:
     th = "".join(f'<th scope="col">{h}</th>' for h in head)
-    tr = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    tr = "".join((f'<tr class="{row_cls[i]}">' if row_cls and row_cls[i] else "<tr>") + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
+                 for i, r in enumerate(rows))
     return f'<div class="tablewrap"><table class="{cls}"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
 
@@ -1050,6 +1086,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[data-tip]:focus-visi
 .filters{display:flex;gap:6px;flex-wrap:wrap}
 .filters button{font:600 13px var(--display);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);
   background:var(--surface);color:var(--ink2);padding:5px 12px;border-radius:5px;cursor:pointer}
+.upx .game[data-up="0"],.upx .pick[data-up="0"]{display:none}
 .filters button:hover{border-color:var(--accent);color:var(--accent)}
 .filters button[aria-pressed="true"]{background:var(--accent-btn);border-color:var(--accent-btn);color:#fff}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
@@ -1530,8 +1567,6 @@ def live_line(r: dict, p_mkt: float) -> str:
 
 
 def mix_row(r: dict, locked: bool, matchup: str = "") -> str:
-    res = r["result"]
-    rc = {"W": "win", "L": "loss"}.get(res, "idle")
     be = break_even(float(r["odds"]))
     p_mkt = float(r["p_over_dk"]) if r["side"] == "over" else 1 - float(r["p_over_dk"])
     p = float(r["p_side"])
@@ -1561,7 +1596,7 @@ def mix_row(r: dict, locked: bool, matchup: str = "") -> str:
              f'aria-label="Market EV {mev * 100:+.1f}%">Mkt {mev * 100:+.1f}%</span>')
     return (
         f'<li class="pick mixp" data-edge="{edge:.4f}" data-edgeb="{edge_b:.4f}" data-ev="{ev_b:.4f}" data-mev="{mev:.4f}" '
-        f'data-nv="{nv}" data-book="{esc(book)}">'
+        f'data-nv="{nv}" data-book="{esc(book)}" data-up="{"0" if locked else "1"}">'
         f'<div class="who"><span class="name">{esc(r["player"])}</span><span class="team">{esc(r["team"] or "")}</span>'
         + (f'<span class="team">{esc(matchup)}</span>' if matchup else "") + '</div>'
         f'<div class="bet"><span class="side-pill {esc(r["side"])}">{esc(r["side"])}</span> '
@@ -1574,7 +1609,7 @@ def mix_row(r: dict, locked: bool, matchup: str = "") -> str:
         + '</div>'
         f'<div class="probs" title="Break-even for DraftKings\' price, DraftKings de-vigged, mix">'
         f'<span>{fmt_pct(be)}</span><span>{fmt_pct(p_mkt)}</span><span>{fmt_pct(p)}</span></div>'
-        f'<div class="res">{chip(rc, (RESULT_ICON.get(res, res) + " " + res) if res != "pending" else ("Locked" if locked else "Open"), "")}'
+        f'<div class="res">{result_chip(r, locked)}'
         + (f'<span class="actual">actual {float(r["actual"]):g}</span>' if r.get("actual") not in (None, "") else "")
         + '</div>'
         f'<div class="evc">{ev_pill(ev_b, where)}{mpill}</div>'
@@ -1652,19 +1687,21 @@ def mix_section(data: dict, now: dt.datetime) -> str:
         cur = cur.join(ln.unique(["an_game_id", "player_id", "market", "side"], keep="last"),
                        on=["an_game_id", "player_id", "market", "side"], how="left")
     wk = int(runs["week"].cast(pl.Int64).max())
+    final = data.get("final_ids") or set()
     games = runs.filter(pl.col("week") == str(wk)).sort("run_utc", descending=True).unique("an_game_id", keep="first").sort("start_time").to_dicts()
     blocks = []
     for g in games:
         rows = cur.filter(pl.col("an_game_id") == g["an_game_id"]).sort("edge", descending=True).to_dicts() if cur.height else []
         locked = Lv.parse_ts(g["start_time"]) <= now
-        body = "".join(mix_row(x, locked) for x in rows) if rows else '<li class="none">No side at 55% or more.</li>'
-        blocks.append(game_block(g, rows, now, body))
+        fin = g["an_game_id"] in final
+        body = "".join(mix_row(dict(x, _final=fin), locked) for x in rows) if rows else '<li class="none">No side at 55% or more.</li>'
+        blocks.append(game_block(g, rows, now, body, final))
     colhead = ('<div class="colhead mixh" aria-hidden="true"><span>Player</span><span>Bet</span><span class="r">Best price</span>'
                '<span class="p"><span title="Break-even for DraftKings\' price">BE</span><span title="DraftKings, de-vigged">Mkt</span>'
                '<span title="Market + simulator mix">Mix</span></span><span class="r">Result</span><span class="r">Model EV</span></div>')
     allrows = cur.sort("edge", descending=True).to_dicts() if cur.height else []
     gi = {g["an_game_id"]: g for g in games}
-    flat = "".join(mix_row(x, Lv.parse_ts(gi[x["an_game_id"]]["start_time"]) <= now if x["an_game_id"] in gi else True,
+    flat = "".join(mix_row(dict(x, _final=x["an_game_id"] in final), Lv.parse_ts(gi[x["an_game_id"]]["start_time"]) <= now if x["an_game_id"] in gi else True,
                            f'{gi[x["an_game_id"]]["away"]} at {gi[x["an_game_id"]]["home"]}' if x["an_game_id"] in gi else "")
                    for x in allrows)
     books = sorted({mix_book(x)[0] for x in allrows}, key=lambda b: (b != "DraftKings", b))
@@ -1684,6 +1721,7 @@ def mix_section(data: dict, now: dt.datetime) -> str:
                 + "".join(f'<button type="button" data-mix="{name}" data-val="{esc(v)}" aria-pressed="{"true" if i == 0 else "false"}">{esc(t)}</button>'
                           for i, (v, t) in enumerate(opts)) + '</div>')
     controls = ('<div class="mixctl" style="display:flex;flex-direction:column;gap:8px">'
+                + grp("up", "Games", [("all", "All games"), ("up", "Upcoming only")])
                 + grp("edge", "Edge", [("all", "All"), ("dk", "+ at DK"), ("best", "+ at best price")])
                 + grp("book", "Best price at", [("all", "All")] + [(b, b) for b in books])
                 + grp("min", "Min edge", [("0", "Any"), ("1", "1+ pts"), ("2", "2+ pts"), ("3", "3+ pts"), ("4", "4+ pts")])
@@ -1715,15 +1753,36 @@ def mix_section(data: dict, now: dt.datetime) -> str:
             + colhead + f'<div class="games" id="mixgames">{"".join(blocks)}</div>{flatview}</section>')
 
 
+UP_JS = """
+(function(){
+  document.querySelectorAll('button[data-uponly]').forEach(function(b){
+    var box=document.getElementById(b.getAttribute('data-uponly'));if(!box)return;
+    var key='up-'+b.getAttribute('data-uponly');
+    function set(on){box.classList.toggle('upx',on);b.setAttribute('aria-pressed',on?'true':'false');try{localStorage.setItem(key,on?'1':'0')}catch(e){}}
+    var on=false;try{on=localStorage.getItem(key)==='1'}catch(e){}
+    set(on);
+    b.addEventListener('click',function(){set(b.getAttribute('aria-pressed')!=='true')});
+  });
+})();
+"""
+
+
+def up_button(box: str) -> str:
+    """"Upcoming only" toggle for a section whose games carry data-up (1 = not kicked off yet); UP_JS wires it."""
+    return (f'<div class="filters" role="group" aria-label="Game status"><button type="button" data-uponly="{box}" '
+            'aria-pressed="false" title="Hide games that have kicked off">Upcoming only</button></div>')
+
+
 MIX_JS = """
 (function(){
-  var st={edge:'all',book:'all',min:'0',sort:'game',mev:'all',nv:'0'};
+  var st={edge:'all',book:'all',min:'0',sort:'game',mev:'all',nv:'0',up:'all'};
   try{var s=JSON.parse(localStorage.getItem('mix-filters')||'{}');for(var k in s)if(k in st)st[k]=s[k]}catch(e){}
   var bs=document.querySelectorAll('button[data-mix]');if(!bs.length)return;
   if(!document.querySelector('button[data-mix="book"][data-val="'+st.book+'"]'))st.book='all';
   if(!document.querySelector('button[data-mix="min"][data-val="'+st.min+'"]'))st.min='0';
   if(!document.querySelector('button[data-mix="sort"][data-val="'+st.sort+'"]'))st.sort='game';
   if(!document.querySelector('button[data-mix="nv"][data-val="'+st.nv+'"]'))st.nv='0';
+  if(!document.querySelector('button[data-mix="up"][data-val="'+st.up+'"]'))st.up='all';
   function apply(){
     var done=window.fxFlip?fxFlip(document.getElementById('tab-mix'),'.pick'):null;
     bs.forEach(function(b){b.setAttribute('aria-pressed',st[b.getAttribute('data-mix')]===b.getAttribute('data-val')?'true':'false')});
@@ -1740,10 +1799,11 @@ MIX_JS = """
       var e=parseFloat(p.getAttribute(st.edge==='dk'?'data-edge':'data-edgeb'));
       var e0=parseFloat(p.getAttribute(st.edge==='best'?'data-edgeb':'data-edge'));
       var ok=(st.edge==='all'||e0>0)&&(min<=0||e>=min-1e-9)&&(st.book==='all'||p.getAttribute('data-book')===st.book)
-        &&(st.mev==='all'||parseFloat(p.getAttribute('data-mev'))>0)&&(parseInt(p.getAttribute('data-nv')||'1')>=parseInt(st.nv));
+        &&(st.mev==='all'||parseFloat(p.getAttribute('data-mev'))>0)&&(parseInt(p.getAttribute('data-nv')||'1')>=parseInt(st.nv))
+        &&(st.up==='all'||p.getAttribute('data-up')==='1');
       p.hidden=!ok;if(ok&&box.contains(p))n++;
     });
-    g.querySelectorAll('.game').forEach(function(x){x.hidden=!!x.querySelector('.pick')&&!x.querySelector('.pick:not([hidden])')});
+    g.querySelectorAll('.game').forEach(function(x){x.hidden=(st.up==='up'&&x.getAttribute('data-up')==='0')||(!!x.querySelector('.pick')&&!x.querySelector('.pick:not([hidden])'))});
     var c=document.getElementById('mixcount');if(c)c.textContent=n+' pick'+(n===1?'':'s')+' shown';
     if(done)done();
     try{localStorage.setItem('mix-filters',JSON.stringify(st))}catch(e){}
@@ -1766,13 +1826,29 @@ def engine_fills(folder: Path) -> pl.DataFrame:
     return pl.concat(frames, how="diagonal_relaxed") if frames else pl.DataFrame()
 
 
-def engine_preview(folder: Path) -> tuple[pl.DataFrame, dict | None]:
-    """The newest week's pre-game view (scripts/engine_preview.py) and its run record; empty if none yet."""
+def engine_fills_main(fills: pl.DataFrame, books: Path | None) -> pl.DataFrame:
+    """The fills with a boolean `main` column: the fill's market is the player's main line for that stat (ui/mainline.py), judged
+    over the Novig snapshots its week's fills were made from. Display only; without the books folder the column is absent."""
+    if books is None or not fills.height or not {"market_id", "book_stamp", "week"} <= set(fills.columns):
+        return fills
+    ids: set[str] = set()
+    for wk in fills["week"].drop_nulls().unique().to_list():
+        stamps = sorted(fills.filter(pl.col("week") == wk)["book_stamp"].drop_nulls().unique().to_list())
+        ids |= ML.main_ids_for_snapshots([books / st for st in stamps])
+    return fills.with_columns(pl.col("market_id").is_in(list(ids)).alias("main"))
+
+
+def engine_preview(folder: Path, books: Path | None = None) -> tuple[pl.DataFrame, dict | None]:
+    """The newest week's pre-game view (scripts/engine_preview.py) and its run record; empty if none yet.
+    With the Novig books folder, a boolean `main` column marks sides on a player's main line (ui/mainline.py)."""
     files = sorted(folder.glob("2026_w*/preview.csv")) if folder.exists() else []
     if not files:
         return pl.DataFrame(), None
     f = files[-1]
     df = pl.read_csv(f, infer_schema_length=0) if f.stat().st_size else pl.DataFrame()
+    if books is not None and df.height and {"market_id", "book_stamp"} <= set(df.columns):
+        ids = ML.main_ids_for_snapshots([books / st for st in sorted(df["book_stamp"].drop_nulls().unique().to_list())])
+        df = df.with_columns(pl.col("market_id").is_in(list(ids)).alias("main"))
     return df, _json(f.parent / "preview_run.json")
 
 
@@ -1793,15 +1869,34 @@ def preview_section(pv: tuple[pl.DataFrame, dict | None] | None) -> str:
     out = head + (f'<p class="note">Week {wk}. Last run {esc(fmt_dt(run["run_utc"].replace("+00:00", "Z")))} ET.</p>' if run else "")
     out += Cd.engine_overview(df, ENGINE_NAMES, MARKET)
     both = Cd.both_keys(df)
+    has_main = "main" in df.columns
+    heads = ["Kickoff (ET)", "Player", "Market", "Line", "Side", "Chance", "All-in", "Edge", "Book (ET)"]
+
+    def row(r: dict, main: bool) -> list[str]:
+        chip = '<span class="mainchip" title="The line closest to 50/50 on Novig for this player and stat">main</span>' if main else ""
+        return [esc(r["kickoff_et"]), esc(r["player"]), esc(MARKET.get(r["market"], r["market"])), esc(r["line"]) + chip,
+                esc(r["side"]) + ('<span class="bothchip" title="The other engine has this side too">both</span>'
+                                  if (r[Cd.side_key_col(df)], r["market"], r["line"], r["side"]) in both else ""),
+                Cd.bar_cell(float(r["p"]), 0, 1, r["p"]), esc(r["all_in"]),
+                Cd.bar_cell(r["edge"], 0, 0.15, f'{r["edge"]:.3f}'), esc(fmt_dt(r["book_fetched_utc"]))]
+
     for e in sorted(df["engine"].unique().to_list()):
         d = df.filter(pl.col("engine") == e).sort(["kickoff_et", "edge"], descending=[False, True])
-        rows = [[esc(r["kickoff_et"]), esc(r["player"]), esc(MARKET.get(r["market"], r["market"])), esc(r["line"]),
-                 esc(r["side"]) + ('<span class="bothchip" title="The other engine has this side too">both</span>'
-                                   if (r[Cd.side_key_col(df)], r["market"], r["line"], r["side"]) in both else ""),
-                 Cd.bar_cell(float(r["p"]), 0, 1, r["p"]), esc(r["all_in"]),
-                 Cd.bar_cell(r["edge"], 0, 0.15, f'{r["edge"]:.3f}'), esc(fmt_dt(r["book_fetched_utc"]))] for r in d.head(120).to_dicts()]
-        out += (f'<h3>{esc(ENGINE_NAMES.get(e, e))}: {d.height:,} sides' + (" (first 120 by kickoff, then edge)" if d.height > 120 else "") + '</h3>'
-                + table(["Kickoff (ET)", "Player", "Market", "Line", "Side", "Chance", "All-in", "Edge", "Book (ET)"], rows))
+        nm = esc(ENGINE_NAMES.get(e, e))
+        if not has_main:
+            out += (f'<h3>{nm}: {d.height:,} sides' + (" (first 120 by kickoff, then edge)" if d.height > 120 else "") + '</h3>'
+                    + table(heads, [row(r, False) for r in d.head(120).to_dicts()]))
+            continue
+        m, o = d.filter(pl.col("main")), d.filter(~pl.col("main"))
+        out += (f'<h3>{nm}: {d.height:,} sides, {m.height:,} on main lines</h3>'
+                '<p class="note">Main line = the line closest to 50/50 on Novig for that player and stat. Main-line sides come first and are '
+                'highlighted; the other lines of the same stats are underneath.</p>')
+        out += (table(heads, [row(r, True) for r in m.to_dicts()], "mainlines", ["mainrow"] * m.height) if m.height
+                else '<p class="empty">No main-line sides in this run.</p>')
+        if o.height:
+            out += (f'<details class="tview"><summary>Other lines: {o.height:,} sides'
+                    + (" (first 120 by kickoff, then edge)" if o.height > 120 else "") + '</summary>'
+                    + table(heads, [row(r, False) for r in o.head(120).to_dicts()]) + '</details>')
     return out + '</section>'
 
 
@@ -1880,7 +1975,7 @@ def outliers_section(data: dict, now: dt.datetime) -> str:
     return out + '</section>'
 
 
-def agreement_section(data: dict) -> str:
+def agreement_section(data: dict, now: dt.datetime | None = None) -> str:
     """Agreement tab (docs/agreement_rules.md): which trackers flagged the same prop side, and how each group did against
     Pinnacle's close. Record only, unvalidated; rebuilt only when someone starts the Agreement job. Visuals: ui/agree.py."""
     s = data.get("agree_sum")
@@ -1893,14 +1988,26 @@ def agreement_section(data: dict) -> str:
            'time someone started the Agreement job by hand.</p>')
     if not s or not s.get("rows"):
         return out + '<p class="waiting">No ledger yet.</p></section>'
-    cur = data.get("agree_cur")
+    now = now or Lv.now_utc()
+    led = data.get("agree_led")
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    if led is not None and led.height:      # upcoming = kickoff still ahead of this page's build time; the rest are finished
+        multi = led.filter(pl.col("n_src") >= 2)
+        cur = multi.filter(pl.col("kickoff") > stamp)
+        fin = multi.filter(pl.col("kickoff") <= stamp, pl.col("phase") == "sample")
+    else:                                    # no ledger file: the job's own list, minus games that have kicked off since
+        cur = data.get("agree_cur")
+        cur = cur.filter(pl.col("kickoff") > stamp) if cur is not None and cur.height else cur
+        fin = None
     out += (f'<p class="note">Ledger built {esc(s["built_utc"])} UTC · {s["rows"]:,} sides · '
             f'{s["unmatched_outliers"]:,} outlier players left out because no single roster match was found.</p>')
-    out += '<h3 class="subh">Open sides flagged by two or more trackers</h3>'
-    if cur is None or not cur.height:
+    out += '<h3 class="subh">Sides flagged by two or more trackers</h3>'
+    if (cur is None or not cur.height) and (fin is None or not fin.height):
         out += '<p class="empty">None at the last build.</p>'
     else:
-        out += Ag.overview(cur, fmt_dt)
+        out += ('<p class="note">Upcoming sides are games that have not kicked off. Finished sides (sample games from Dec 6 on) show '
+                'the result: ✓ when the side won, ✗ when it lost, once nflverse has the player stats.</p>')
+        out += Ag.overview(cur if cur is not None else pl.DataFrame(), fmt_dt, fin)
     out += '</section>'
     for phase, title, note in (("sample", "Sample: games from Sunday, Dec 6 on", "Counted in the one look after week 18."),
                                ("descriptive", "Descriptive: weeks 11-12 and Thursday of week 13", "Visible before the rules were written; never counted.")):
@@ -2027,6 +2134,21 @@ def stat(k: str, v: str, s: str = "") -> str:
     return f'<div class="stat"><div class="k">{esc(k)}</div><div class="v">{v}</div>' + (f'<div class="s">{esc(s)}</div>' if s else "") + '</div>'
 
 
+def settle_note(st: dict | None) -> str:
+    """What the page-build grading did (src/nflbet/ui/settle.py), in one sentence for the banner."""
+    if not st:
+        return ""
+    if not st["ok"]:
+        return ("<b>Results not refreshed:</b> nflverse could not be read when this page was built, so picks show the saved record only "
+                f"({esc(st['error'])}).")
+    n, a = st["newly"], st.get("agree", 0)
+    if not n and not a:
+        return "Results: no finished game had picks still ungraded."
+    parts = ([f"{n} pick{'s' if n != 1 else ''}"] if n else []) + ([f"{a:,} Agreement-tab side{'s' if a != 1 else ''}"] if a else [])
+    return (f"<b>Results:</b> {' and '.join(parts)} in finished games graded when this page was built from nflverse "
+            "(✓ correct, ✗ incorrect). The saved record catches up when the grade job is run; a pick already graded there is never changed here.")
+
+
 def pages_banner(pg: dict | None) -> str:
     """GitHub Pages copy only: when the venue prices were fetched and how old the DraftKings/FanDuel pull is."""
     if not pg:
@@ -2037,7 +2159,7 @@ def pages_banner(pg: dict | None) -> str:
             f'{when(pg["refreshed"])} for {pg["n"]} open props-mix picks, shown as "Live now" under each pick; {esc(dk)}. '
             'Nothing refreshes it on a timer: it updates only when you click Refresh now. '
             f'<a href="{esc(pg["actions"])}">Refresh now</a> (sign in to GitHub, press Run workflow, then reload this page in about 2 minutes). '
-            'Records and grades use each pick\'s own run, not these prices.</div>')
+            'Records and grades use each pick\'s own run, not these prices. ' + settle_note(pg.get("settle")) + '</div>')
 
 
 def build(data: dict, now: dt.datetime | None = None) -> str:
@@ -2049,6 +2171,7 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
     weeks_graded = rec.filter(pl.col("result").is_in(["W", "L"])).select(pl.col("week").n_unique()).item() if n_all else 0
     ci = week_ci(rec) if n_all else None
     cur_week = int(runs["week"].cast(pl.Int64).max()) if runs.height else None
+    final = data.get("final_ids") or set()      # games nflverse's schedule shows final (set when the page was built live)
     pa_raw = data.get("pa_rec", pl.DataFrame())
     pa = prep(pa_raw) if pa_raw.height else pa_raw
     if pa.height:                                  # the ParlayAPI record can reach a week before Action Network posts
@@ -2088,7 +2211,7 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
     for g in games:
         rows = cur.filter(pl.col("an_game_id") == g["an_game_id"]).sort("player").to_dicts() if cur.height else []
         rows = with_yv(with_best(with_why(rows, live, "an", stats), data.get("best")), data.get("s1_yv"))
-        (blocks.append(game_block(g, rows, now)) if rows else quiet.append(g))
+        (blocks.append(game_block(g, rows, now, final=final)) if rows else quiet.append(g))
     if quiet:
         blocks.append('<section class="game quiet"><header><h3>No picks</h3></header><ul class="nopick">' + "".join(
             f'<li><span>{esc(g["away"])} at {esc(g["home"])}</span><span class="ko">{fmt_dt(g["start_time"])} ET</span></li>' for g in quiet) +
@@ -2123,7 +2246,7 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
             f'<div class="filters" role="group" aria-label="Filter picks">'
             f'<button type="button" data-mode="all" aria-pressed="true">All</button>'
             f'<button type="button" data-mode="flagged" aria-pressed="false">News against ({n_flag})</button>'
-            f'<button type="button" data-mode="clear" aria-pressed="false">No news against</button></div></div>'
+            f'<button type="button" data-mode="clear" aria-pressed="false">No news against</button></div>{up_button("week")}</div>'
             f'<p class="lede">{n_open} of {len(games)} games have not kicked off; their picks can change until the last run before kickoff. '
             'BE is the break-even for the price, Mkt is DraftKings de-vigged, Model is the simulator.</p>'
             f'{COLHEAD}<div class="games">{"".join(blocks)}</div></section>')
@@ -2230,7 +2353,7 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
         '<title>S1 Live Tracker</title>'
         '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">'
-        f'<style>{CSS}{Tr.TABLE_CSS}{Tr.CSS}{Fx.css()}{Cd.CSS}{Ag.CSS}{Nv.CSS}</style>'
+        f'<style>{CSS}{Tr.TABLE_CSS}{Tr.CSS}{Fx.css()}{Cd.CSS}{Ag.CSS}{Pt.CSS}{Nv.CSS}</style>'
         '<div class="wrap">'
         f'<header class="top"><div><h1>S1 Live Tracker</h1><p class="sub">2026 NFL player props · rule S1, all four signals agree</p></div>'
         f'<div class="stamp">{esc(stamp)} {Nv.SEARCH_BUTTON}<button type="button" class="themebtn" id="themebtn" aria-label="Switch between dark and light theme">Theme</button></div></header>'
@@ -2243,18 +2366,20 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
         '<button type="button" role="tab" data-tab="tabpfn" aria-selected="false">TabPFN</button>'
         '<button type="button" role="tab" data-tab="outliers" aria-selected="false">Outliers</button>'
         '<button type="button" role="tab" data-tab="agreement" aria-selected="false">Agreement</button>'
+        '<button type="button" role="tab" data-tab="proptypes" aria-selected="false">Prop types</button>'
         '<button type="button" role="tab" data-tab="trends" aria-selected="false">Trends</button></nav>'
         f'<div class="tabpane" id="tab-trends" hidden>{Tr.section(data, now)}</div>'
         f'<div class="tabpane" id="tab-engine" hidden>{engine_section(data)}</div>'
         f'<div class="tabpane" id="tab-tabpfn" hidden>{tabpfn_section(data)}</div>'
         f'<div class="tabpane" id="tab-outliers" hidden>{outliers_section(data, now)}</div>'
-        f'<div class="tabpane" id="tab-agreement" hidden>{agreement_section(data)}</div>'
+        f'<div class="tabpane" id="tab-agreement" hidden>{agreement_section(data, now)}</div>'
+        f'<div class="tabpane" id="tab-proptypes" hidden>{Pt.section(data)}</div>'
         f'<div class="tabpane" id="tab-mix" hidden>{mix_section(data, now)}</div>'
         f'<div class="tabpane" id="tab-ats" hidden>{ats_section(data.get("ats_runs", pl.DataFrame()), data.get("ats_rec", pl.DataFrame()), now, data.get("ats_yv"))}</div>'
-        f'<div class="tabpane" id="tab-s1">{board}{week_html}{pa_section(pa_raw, rec, now, live, stats)}{charts}{breakdowns}{ops_html}'
+        f'<div class="tabpane" id="tab-s1">{board}{week_html}{pa_section(pa_raw, rec, now, live, stats, final)}{charts}{breakdowns}{ops_html}'
         + ('<section class="block"><div class="sechead"><div><p class="eyebrow">Official S1</p><h2>Earlier weeks</h2></div></div><div class="games">' + "".join(old) + "</div></section>" if old else "")
         + '</div>'
-        + f'{foot}</div>{Nv.HTML}<script>{Nv.HELPERS}{JS}{MIX_JS}{Tr.TABLE_JS}{Tr.JS}{Fx.JS}{Cd.JS}{Ag.JS}{Nv.JS}</script>')
+        + f'{foot}</div>{Nv.HTML}<script>{Nv.HELPERS}{JS}{UP_JS}{MIX_JS}{Tr.TABLE_JS}{Tr.JS}{Fx.JS}{Cd.JS}{Ag.JS}{Nv.JS}</script>')
 
 
 def write(now: dt.datetime | None = None, out: Path | None = None) -> Path:
@@ -2314,14 +2439,17 @@ def page(body: str) -> str:
 def build_site(out_dir: Path, now: dt.datetime | None = None, fetch: bool = True) -> Path:
     now = now or Lv.now_utc()
     data = load()
-    rows, snap_at = pl.DataFrame(), None
+    rows, snap_at, settled = pl.DataFrame(), None, None
     if fetch:
+        settled = Sl.apply(data, SEASON, now=now)         # grade finished games' pending picks in memory (display only)
+        if not settled["ok"]:
+            print(f"grading at build unavailable: {settled['error']}")
         try:
             rows, snap_at = live_quotes(data, now)
         except Exception as e:  # noqa: BLE001 - the page still builds from the records
             print(f"live prices unavailable: {type(e).__name__}: {e}")
     data["mix_now"] = rows
-    data["pages"] = {"refreshed": now, "snap_at": snap_at, "n": rows.height, "actions": ACTIONS}
+    data["pages"] = {"refreshed": now, "snap_at": snap_at, "n": rows.height, "actions": ACTIONS, "settle": settled}
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / "index.html"
     out.write_text(page(build(data, now)))

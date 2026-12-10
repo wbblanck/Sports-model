@@ -131,6 +131,16 @@ def official(picks: pl.DataFrame, runs: pl.DataFrame, coverage_guard: float | No
     return picks.join(last, on=["an_game_id", "run_utc"], how="inner")
 
 
+def official_mixed(picks: pl.DataFrame, runs: pl.DataFrame, coverage_guard: float | None,
+                   guard_prefix: str | None) -> pl.DataFrame:
+    """`official`, with the coverage guard limited to games whose id starts with guard_prefix (None: all games)."""
+    if guard_prefix is None or coverage_guard is None:
+        return official(picks, runs, coverage_guard)
+    is_g = pl.col("an_game_id").str.starts_with(guard_prefix)
+    return pl.concat([official(picks.filter(~is_g), runs.filter(~is_g)),
+                      official(picks.filter(is_g), runs.filter(is_g), coverage_guard)], how="diagonal_relaxed")
+
+
 def settle(off: pl.DataFrame, stats: pl.DataFrame, played: set, final_games: set) -> pl.DataFrame:
     """W / L / P / void / pending per official pick. `stats`: player_id, week, market, actual (long);
     `played`: (player_id, week) with offensive snaps; `final_games`: an_game_id whose game is final."""
@@ -154,6 +164,42 @@ def settle(off: pl.DataFrame, stats: pl.DataFrame, played: set, final_games: set
     units = [0.0 if x in ("P", "void", "pending") else (P.american_to_decimal(o) - 1 if x == "W" else -1.0)
              for x, o in zip(d["result"].to_list(), d["odds"].to_list())]
     return d.with_columns(pl.Series("units", units))
+
+
+def finished_games(runs: pl.DataFrame, season: int, sched: pl.DataFrame | None = None) -> set:
+    """an_game_id of the runs' games that nflverse's schedule already shows with a final score. That is earlier than
+    `gradable`: the player stats that grading needs can arrive hours after the score. `sched`: schedule rows for tests."""
+    import nflreadpy as nfl
+
+    sched = sched if sched is not None else nfl.load_schedules(seasons=[season])
+    final = sched.filter(pl.col("game_type") == "REG", pl.col("result").is_not_null()).select("week", "home_team", "away_team")
+    fix = lambda c: pl.col(c).replace(P.TEAM_FIX)  # noqa: E731
+    g = runs.select("an_game_id", pl.col("week").cast(pl.Int32), fix("home").alias("home_team"), fix("away").alias("away_team")).unique()
+    return set(g.join(final.with_columns(pl.col("week").cast(pl.Int32)), on=["week", "home_team", "away_team"])["an_game_id"].to_list())
+
+
+def settle_official(off: pl.DataFrame, runs: pl.DataFrame, season: int, sched: pl.DataFrame | None = None,
+                    stats: pl.DataFrame | None = None, snaps: pl.DataFrame | None = None) -> pl.DataFrame:
+    """Official picks `off` settled against nflverse (final score in the schedule AND player stats published; a pick whose
+    player has no stat row but has snaps counts 0, none of either is void). `sched`, `stats`, `snaps` are the nflverse
+    tables, passed only by tests; by default they are fetched. Shared by the S1 and props-mix grade jobs and by the
+    dashboard's page-build grading, so all three settle a pick the same way."""
+    import nflreadpy as nfl
+
+    sched = sched if sched is not None else nfl.load_schedules(seasons=[season])
+    st = stats if stats is not None else P.load_stats(season)
+    sn = snaps if snaps is not None else P.load_snaps(season)
+    fix = lambda c: pl.col(c).replace(P.TEAM_FIX)  # noqa: E731
+    final = sched.filter(pl.col("game_type") == "REG", pl.col("result").is_not_null()).select("week", "home_team", "away_team")
+    g = runs.select("an_game_id", pl.col("week").cast(pl.Int32), fix("home").alias("home_team"), fix("away").alias("away_team")).unique()
+    final_games = gradable(g, final.with_columns(pl.col("week").cast(pl.Int32)),
+                           set(zip(st["week"].cast(pl.Int32).to_list(), st["team"].to_list())))
+    long = st.unpivot(index=["player_id", "week"], on=list(P.STAT), variable_name="market", value_name="actual") \
+        .with_columns(pl.col("week").cast(pl.Int64), pl.col("actual").cast(pl.Float64))
+    snap_keys = {(w, t, P.norm_name(n)) for w, t, n in zip(sn["week"], sn["team"], sn["player"])}
+    played = {(r["player_id"], int(r["week"])) for r in off.iter_rows(named=True)
+              if (int(r["week"]), P.TEAM_FIX.get(r["team"] or "", r["team"] or ""), P.norm_name(r["player"])) in snap_keys}
+    return settle(off, long, played, final_games)
 
 
 def gradable(games: pl.DataFrame, final: pl.DataFrame, published: set) -> set:

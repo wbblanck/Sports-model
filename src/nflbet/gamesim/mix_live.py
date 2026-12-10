@@ -266,26 +266,14 @@ def official_props(props: pl.DataFrame, runs: pl.DataFrame) -> pl.DataFrame:
     return Lv.official(props, runs, coverage_guard=0.5)
 
 
-def grade(props: pl.DataFrame, runs: pl.DataFrame, season: int = SEASON) -> pl.DataFrame:
-    """Official picks settled against nflverse (same rules as S1). Also carries every official prop's outcome."""
-    import nflreadpy as nfl
-
+def grade(props: pl.DataFrame, runs: pl.DataFrame, season: int = SEASON, sched: pl.DataFrame | None = None,
+          stats: pl.DataFrame | None = None, snaps: pl.DataFrame | None = None) -> pl.DataFrame:
+    """Official picks settled against nflverse (same rules as S1). Also carries every official prop's outcome.
+    `sched`, `stats`, `snaps`: the nflverse tables, passed only by tests (default: fetched)."""
     off = official_props(props, runs)
-    sched = nfl.load_schedules(seasons=[season]).filter(pl.col("game_type") == "REG")
-    fix = lambda c: pl.col(c).replace(P.TEAM_FIX)  # noqa: E731
-    final = sched.filter(pl.col("result").is_not_null()).select("week", "home_team", "away_team")
-    g = runs.select("an_game_id", pl.col("week").cast(pl.Int32), fix("home").alias("home_team"), fix("away").alias("away_team")).unique()
-    st = P.load_stats(season)
-    final_games = Lv.gradable(g, final, set(zip(st["week"].cast(pl.Int32).to_list(), st["team"].to_list())))
-    long = st.unpivot(index=["player_id", "week"], on=list(P.STAT), variable_name="market", value_name="actual") \
-        .with_columns(pl.col("week").cast(pl.Int64), pl.col("actual").cast(pl.Float64))
-    sn = P.load_snaps(season)
-    snap_keys = {(w, t, P.norm_name(n)) for w, t, n in zip(sn["week"], sn["team"], sn["player"])}
     typed = off.with_columns(*[pl.col(c).cast(pl.Float64) for c in ("line", "over_odds", "under_odds", "p_over_dk", "p_sim", "p_mix")])
     pk = picks_from(typed)
-    played = {(r["player_id"], int(r["week"])) for r in pk.iter_rows(named=True)
-              if (int(r["week"]), P.TEAM_FIX.get(r["team"] or "", r["team"] or ""), P.norm_name(r["player"])) in snap_keys}
-    return Lv.settle(pk, long, played, final_games).sort("start_time", "player")
+    return Lv.settle_official(pk, runs, season, sched, stats, snaps).sort("start_time", "player")
 
 
 def judge(props: pl.DataFrame, runs: pl.DataFrame, season: int = SEASON) -> dict:

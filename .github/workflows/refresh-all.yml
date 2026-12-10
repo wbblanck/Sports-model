@@ -1,0 +1,136 @@
+name: Refresh all
+# One manual button for every dashboard feed that can run on GitHub Actions (docs/refresh_all.md).
+# MANUAL ONLY: workflow_dispatch is the single trigger. There is no schedule, no push trigger and no loop or wait, and no
+# outside pinger may be pointed at it (docs/scheduler.md: heavy Actions use is the suspected cause of the old block).
+# Stage 1 (main): S1/ATS/best prices, props mix, Pinnacle, outliers, weather trackers, agreement, dashboard file.
+# Stage 2 (engine): ESPN injuries, Novig books, engine paper preview (Python 3.13 and pinned packages).
+# Stage 3 (pages): rebuild and deploy the public dashboard, always last. Each feed skips itself if it ran in the last 15
+# minutes (tick "force" to override) and one failing feed never stops the others. TabPFN forecasts are not here: they
+# need a Claude session.
+on:
+  workflow_dispatch:
+    inputs:
+      plan_only:
+        description: "Plan only: list what would run or skip; spend nothing, commit nothing, deploy nothing"
+        type: boolean
+        default: false
+      force:
+        description: "Ignore the 15-minute skip guards (never lifts the PinnRadar daily cap)"
+        type: boolean
+        default: false
+      recap:
+        description: "Also write the weekly recap (Tuesday, after Monday night)"
+        type: boolean
+        default: false
+      engine:
+        description: "Run the engine stage (injuries, Novig books, paper preview)"
+        type: boolean
+        default: true
+      novig_hours:
+        description: "Novig full-depth books for games starting within this many hours"
+        default: "6"
+      pages:
+        description: "Rebuild and deploy the public dashboard at the end"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: refresh-all
+  cancel-in-progress: false
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -e .
+      - name: Refresh feeds
+        env:
+          PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY || secrets.PARLAY_API }}
+          OPENMARKETS_API_KEY: ${{ secrets.OPENMARKETS_API_KEY || secrets.OPENMARKET_API }}
+          PINN_API: ${{ secrets.PINN_API }}
+          PLAN: ${{ inputs.plan_only && '--plan' || '' }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+          RECAP: ${{ inputs.recap && '--recap' || '' }}
+        run: python scripts/refresh_all.py main $PLAN $FORCE $RECAP
+      - name: Commit
+        if: ${{ always() && !inputs.plan_only }}
+        run: |
+          git config user.name "nfl-betting-model"
+          git config user.email "nfl-betting-model@users.noreply.github.com"
+          git add -A data/live
+          for f in docs/s1_live.md docs/mix_live.md docs/props_clv.md docs/wind_live.md docs/wind_rain_live.md docs/s1_dashboard.html; do
+            [ -f "$f" ] && git add "$f"
+          done
+          [ -d docs/recaps ] && git add docs/recaps
+          git commit -m "Refresh all: main stage" || exit 0
+          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep $((2**i)); done
+          exit 1
+  engine:
+    needs: main
+    if: ${{ !cancelled() && inputs.engine }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      # The frozen engine records were made with these versions; others can move the fitted numbers and the run refuses.
+      - run: pip install -e . "polars==2.1.0" "numpy==2.5.3" "scipy==1.18.1" "xgboost==3.4.1" "nflreadpy==0.1.5" "pyarrow==26.0.1"
+      - uses: actions/cache@v4
+        with:
+          path: data/cache/engine
+          key: engine-warehouse-2010-2025-v1
+      - name: Refresh feeds
+        env:
+          PLAN: ${{ inputs.plan_only && '--plan' || '' }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+          HOURS: ${{ inputs.novig_hours }}
+        run: python scripts/refresh_all.py engine $PLAN $FORCE --hours "$HOURS"
+      - name: Commit
+        if: ${{ always() && !inputs.plan_only }}
+        run: |
+          git config user.name "nfl-betting-model"
+          git config user.email "nfl-betting-model@users.noreply.github.com"
+          git add -A data/live/novig_books data/live/injuries data/live/engine_paper data/live/refresh
+          git commit -m "Refresh all: engine stage" || exit 0
+          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep $((2**i)); done
+          exit 1
+  pages:
+    needs: [main, engine]
+    if: ${{ !cancelled() && inputs.pages && !inputs.plan_only }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy_retry.outputs.page_url || steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -e .
+      - run: python scripts/pages_build.py site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true   # GitHub's deploy step sometimes answers "Deployment failed, try again later."
+      - id: deploy_retry          # one retry, only if the first attempt failed (no loop)
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4

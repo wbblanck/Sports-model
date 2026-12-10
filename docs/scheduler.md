@@ -14,3 +14,6 @@ Live trackers now run only when someone dispatches them by hand, once per run:
 Dispatch from the Actions tab, or `gh workflow run props-close.yml` / `gh workflow run outliers-live.yml`.
 Games with no snapshot or poll near their kickoff have no close or no record; the tracker shows that as missing and
 never fills it in later.
+
+One button for all of these (and the other feeds): `.github/workflows/refresh-all.yml`, see docs/refresh_all.md. It is manual
+only too.

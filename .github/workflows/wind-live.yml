@@ -1,8 +1,14 @@
 name: Wind live
 # Live wind-unders tracker (docs/wind_live_rules.md): record forecast wind + DraftKings total before each game
-# window, grade after. Times are UTC. Scheduled runs fire from main only and can start late; each run records every
+# window, grade after. Manual start (workflow_dispatch) since the schedules were removed on 2026-12-04. Times are UTC. Scheduled runs fire from main only and can start late; each run records every
 # eligible game kicking off in the next 30 hours, and a game's official row is the last one recorded before kickoff.
 on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "record (before kickoff) or grade"
+        required: true
+        default: "record"
   push:
     branches-ignore: [main]
     paths: ['scripts/wind_live.py', 'src/nflbet/execution/wind.py', '.github/workflows/wind-live.yml']

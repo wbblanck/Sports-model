@@ -119,7 +119,7 @@ def test_pa_section_marks_overlap_with_official():
                        dict(base, player="Aaron Jones", player_id="b", market="rec", side="under", away="MIN", home="NO")])
     rec = pl.DataFrame({"player_id": ["a"], "market": ["rec"], "side": ["under"]})
     html = D.pa_section(pa, rec, dt.datetime(2026, 10, 8, tzinfo=dt.timezone.utc))
-    assert "2 picks" in html and html.count("Also official S1") == 1 and "Open" in html
+    assert "2 picks" in html and html.count("Also official S1") == 1 and "Upcoming" in html
     assert D.pa_section(pl.DataFrame(), rec, dt.datetime(2026, 10, 8, tzinfo=dt.timezone.utc)) == ""
 
 
@@ -351,7 +351,7 @@ def test_agreement_tab(tmp_path):
                        "descriptive": {"rows": 0, "with_close": 0, "weeks": [], "labels": []}},
             "one_look": {"comparisons": {"A:O": {"ref": "A", "kind": "O", "agree_n": 3, "alone_n": 5, "agree_weeks": 1, "agree_clv": 0.02,
                                                  "alone_clv": 0.0, "eligible": False}}, "family": [], "any_pass": False}}
-    html = D.agreement_section({"agree_sum": summ, "agree_cur": cur})
+    html = D.agreement_section({"agree_sum": summ, "agree_cur": cur}, dt.datetime(2026, 12, 5, tzinfo=dt.timezone.utc))
     assert "Caleb Williams" in html and "Also outliers" in html and "too few rows" in html
     assert html.index("Caleb Williams") < html.index("Khalil Shakir")                 # outliers first
     assert 'class="fl fl-A bare"' in html and 'class="fl fl-O bare"' in html          # flag letters on the board rows

@@ -416,6 +416,48 @@ def one_look(led: pl.DataFrame, phase: str = "sample") -> dict:
 
 # ------------------------------------------------------------------------------------------------ enrichment and tables
 
+def played_index(pw: pl.DataFrame | None) -> tuple[set, dict]:
+    """(done, stat) from the nflverse player-week table: done = {(week, team)} with any row; stat = {(player_id, week): row}."""
+    if pw is None or not pw.height:
+        return set(), {}
+    done = {(int(w), t) for w, t in pw.select("week", "team").unique().iter_rows()}
+    return done, {(r["player_id"], int(r["week"])): r for r in pw.iter_rows(named=True)}
+
+
+def result_of(r: dict, done: set, stat: dict, now: dt.datetime) -> tuple[float | None, str]:
+    """(y, result) of one ledger row. A game counts as played when the table has a row for either team that week; then a player
+    with no row is a void (no stat row, no offensive snap). Before kickoff or before the game is in the table: pending."""
+    a, h = r["game"].split("|")
+    played = (r["week"], a) in done or (r["week"], h) in done
+    cols = MARKET_COLS.get(r["market"])
+    if utc(r["kickoff"]) > now or not played or cols is None:
+        return None, "pending"
+    row = stat.get((r["player_id"], r["week"]))
+    y = None if row is None else float(sum(row[c] for c in cols))
+    return y, settle(r["side"], r["line"], y)
+
+
+def grade_pending(led: pl.DataFrame, pw: pl.DataFrame | None, now: dt.datetime, only_pending: bool = True) -> tuple[pl.DataFrame, int]:
+    """The ledger with its pending rows graded against the nflverse table `pw` (same rules as `enrich`). A row already graded is
+    kept exactly as saved. Returns (ledger, rows newly graded). only_pending=False regrades every row (used by tests to check that
+    the rules reproduce a saved ledger)."""
+    if not led.height or pw is None or not pw.height:
+        return led, 0
+    done, stat = played_index(pw)
+    rows, n = [], 0
+    for r in led.iter_rows(named=True):
+        if r["result"] == "pending" or not only_pending:
+            y, res = result_of(r, done, stat, now)
+            if res != "pending" and r["result"] == "pending":
+                n += 1
+            r["y"], r["result"] = y, res
+            for s in SOURCES:
+                r[f"profit_{s}"] = profit_unit(res, r[f"cost_{s}"])
+        rows.append(r)
+    return pl.DataFrame(rows, schema=led.schema), n
+
+
+
 def enrich(led: pl.DataFrame, pin: pl.DataFrame, pw: pl.DataFrame | None, now: dt.datetime) -> pl.DataFrame:
     """Add the Pinnacle close, each source's CLV, the result and each source's profit per unit.
     pw: nflverse player-week table (engine.data.player_week.build) with player_id, week, team and the stat columns, or
@@ -423,13 +465,7 @@ def enrich(led: pl.DataFrame, pin: pl.DataFrame, pw: pl.DataFrame | None, now: d
     no row is a void (no stat row, no offensive snap). Before kickoff or before the game is in pw: pending."""
     if not led.height:
         return led
-    done = set()
-    if pw is not None and pw.height:
-        done = {(int(w), t) for w, t in pw.select("week", "team").unique().iter_rows()}
-    stat = {}
-    if pw is not None and pw.height:
-        for r in pw.iter_rows(named=True):
-            stat[(r["player_id"], int(r["week"]))] = r
+    done, stat = played_index(pw)
     rows = []
     for r in led.iter_rows(named=True):
         close = find_close(pin, r["game"], r["kickoff"], r["player"], r["market"], r["line"]) if pin.height else None
@@ -437,15 +473,7 @@ def enrich(led: pl.DataFrame, pin: pl.DataFrame, pw: pl.DataFrame | None, now: d
         r["close_over_dec"], r["close_under_dec"] = (close["over_dec"], close["under_dec"]) if close else (None, None)
         for s in SOURCES:
             r[f"clv_{s}"] = clv(r["side"], r[f"cost_{s}"], close)
-        a, h = r["game"].split("|")
-        played = (r["week"], a) in done or (r["week"], h) in done
-        cols = MARKET_COLS.get(r["market"])
-        if utc(r["kickoff"]) > now or not played or cols is None:
-            r["result"], r["y"] = "pending", None
-        else:
-            row = stat.get((r["player_id"], r["week"]))
-            y = None if row is None else float(sum(row[c] for c in cols))
-            r["y"], r["result"] = y, settle(r["side"], r["line"], y)
+        r["y"], r["result"] = result_of(r, done, stat, now)
         for s in SOURCES:
             r[f"profit_{s}"] = profit_unit(r["result"], r[f"cost_{s}"])
         rows.append(r)

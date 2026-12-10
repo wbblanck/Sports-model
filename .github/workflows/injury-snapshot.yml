@@ -1,0 +1,30 @@
+name: Injury snapshot
+# One request to ESPN's injury list, saved under data/live/injuries (scripts/fetch/injury_snapshot.py). Free, about
+# 30 seconds. Manual only: there is no schedule (docs/scheduler.md). The Novig books workflow takes one of these first
+# on every run, so this is for an extra look, for example right before a late game.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: injury-snapshot
+  cancel-in-progress: false
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -e .
+      - run: python scripts/fetch/injury_snapshot.py
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "nfl-betting-model"
+          git config user.email "nfl-betting-model@users.noreply.github.com"
+          git add data/live/injuries || exit 0
+          git commit -m "injuries: snapshot" || exit 0
+          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((2**i)); done
