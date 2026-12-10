@@ -22,6 +22,7 @@ from nflbet.engine.challenger import counts as C, design as D, yardage as Y
 
 VERSION = "B-1.2"
 ROUTE_SHARE = False     # B-1.0 had True; parameters saved without the key are B-1.0 and read it as True
+FIRST_WEEK = 2          # B-1.2 is not used in week 1: season-to-date team features are 0 there, a value the fit never saw (docs/engine/b12_pass_att_diagnosis.md)
 LIST_SHARE = True       # B-1.2 builds the list share before any row is dropped (design.list_share); parameters saved without
                         # the key are B-1.0/B-1.1 and read it as False (active_share over eligible players who played)
 VOLUME = {"pass_att": "attempts", "rush_att": "carries", "rec": "targets",
@@ -38,7 +39,7 @@ def sample(df: pl.DataFrame, market: str, list_share: bool | None = None) -> np.
     """The fit and Test S sample: eligible rows that played; from B-1.2 also only players on the list a live forecast has."""
     m = BL.eligible(df, market).to_numpy() & df["played"].to_numpy()
     if (LIST_SHARE if list_share is None else list_share) and "listed" in df.columns:
-        m &= df["listed"].to_numpy().astype(bool)
+        m &= df["listed"].to_numpy().astype(bool) & (df["week"].to_numpy() >= FIRST_WEEK)   # amendment 2026-12-09 (2): no week 1
     return m
 
 

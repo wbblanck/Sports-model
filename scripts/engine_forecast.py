@@ -106,6 +106,9 @@ def main() -> int:
     raw = raw_inputs(season, cur)
     players, sched = N.read("players"), raw["sched"]
     games_ = F.games(sched)
+    if week < SB.M.FIRST_WEEK and SB.M.LIST_SHARE:      # amendment 2026-12-09 (2): B-1.2 is not forecast for week 1
+        print(f"Engine B {SB.M.VERSION} is not forecast for week {week} (first week {SB.M.FIRST_WEEK})")
+        return 1
     targets = FO.target_games(games_, season, week)
     if targets.height == 0:
         print(f"no regular-season games in {season} week {week}")

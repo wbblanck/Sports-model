@@ -66,3 +66,11 @@ by the unchanged tuning procedure: pass_att, rush_att, rec hurdle; pass_yds, rus
 `bdf77130cd5b6f44`, boosters `770b193a40b2f3dae807b50da4c7049`, baselines `8aad13ce106cb79b`, fit+tune features
 `9f324933cd061bd9`); parameters saved in `engine_B-1.2_params.pkl.gz` (SHA-256 in `engine_params_sha256.json`); saving refitted from
 scratch and reproduced the frozen record. `scripts/engine_test_s_b.py --run-once` runs Test S once from a clean tree.
+
+## Amendment 2026-12-09 (2): week 1 is skipped (Will's instruction, after Test S)
+Test S for B-1.2 was run once and failed pass_att at the registered level; that verdict stands. A descriptive check found that the one week
+that broke it, 2025 week 1 (30 rows, CRPS +9.0 over the baseline), has team season-to-date features of 0 (a value the fit never saw: no
+fit or tune season has a listed week-1 row) and is in the sample only because the 2025 dated depth chart supplies a week-1 list
+(`docs/engine/b12_pass_att_diagnosis.md`). Will asked that week 1 be skipped for B-1.2. Change: `model.FIRST_WEEK = 2`, `model.sample`
+keeps weeks 2 and later, and `engine_forecast.py` makes no B-1.2 forecast for week 1. The fit and tune samples have no week-1 rows, so
+the frozen parameters, hashes and the Test S result as recorded are unchanged. The result without week 1 is descriptive, not a new test.
