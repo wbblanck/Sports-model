@@ -62,3 +62,8 @@ Now a WHEN_LIVE market also charges min(record coefficient, 0.03) x P x (1 - P) 
 from that time, taken at the book's fetch time. ALWAYS markets, live pricing and every book fetched before the cutoff
 are unchanged, so weeks 11-12 stay as recorded. The 0.03 edge bar, sizes and everything else are unchanged. Made before
 any week-13 fill existed; first applies to week 13.
+
+## Record note 2026-12-10: week 12 has no fills; week 13 graded
+No Novig order book was recorded between 2026-11-24 11:13 UTC (that run saved none) and 2026-12-03 23:25 UTC, so week 12
+(Nov 25-30) has no pre-kickoff book for any contract and therefore no fills; it is not backfilled. Week 13 was graded with
+the rules above unchanged. Descriptive tally: docs/engine/paper_tally_2026-12-10.md.
