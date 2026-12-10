@@ -46,3 +46,10 @@ later pre-registration. 2025 and 2026 weeks 1-12 are in the fit sample, so every
 reported either way. "No single gap explains it" is a valid result and would mean the shortfall is spread over several small gaps. The
 engine stays unusable for totals and spreads until a fix passes its own pre-registration; the held-out check (2026 weeks 14-18,
 judged once after week 18) is unchanged. No betting claim.
+
+## Disclosure (2026-12-10, from the independent review of 2026-12-04)
+The "planted pool where every snap is a touchdown" hand case listed under Known answers first was not written as such. The counters were
+checked by accounting tests instead (`tests/test_gamesim_rules.py`: counters do not change results, binned counters add up, zone and progress
+counters nest), plus the identity test with `ext=None`. The real-side counts were checked against nflverse team totals (the review found scrimmage
+touchdowns 4.857 against 4.864 here). Later steps carry their own planted-signal tests (`tests/test_gamesim_fix.py`). No verdict depended on the missing case; it is
+still not written, and a planted all-touchdown counter test would be the first addition if the counters are reused.
