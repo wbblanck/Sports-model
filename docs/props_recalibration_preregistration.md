@@ -56,3 +56,20 @@ the registered seasons exclude 2026.
 A pass only means a linear recalibration makes the research projection `nflbet.props.player_proj` more accurate. The prop engines never import it and are unaffected.
 Any betting use needs its own pre-registration against prices on a season not yet seen. Anything that reads `player_proj` for these markets would need its own check.
 "Nothing passes" is a valid result. This adds no pick list.
+
+## Addendum 1 (2026-12-10): power analysis on 2018 weeks 5+, before fit or confirm data were read
+`python scripts/props_recalibration_eval.py --power` -> `data/backtests/props_recalibration_power.json`. Only 2018 was loaded for this step (the script loads 2018-2025 stats for
+history, but the power step reads 2018 rows only). 36 confirm weeks, z = 2.638 (Holm first step 0.05 / 6, two-sided). Power by true beta:
+
+| Market | Rows (2018 wk 5+) | Beta fitted on 2018 | beta = 0.25 | 0.5 | 0.75 | 0.9 |
+|---|---|---|---|---|---|---|
+| `pass_yds` | 339 | QB 0.70 | 1.00 | 0.98 | 0.56 | 0.09 |
+| `pass_att` | 339 | QB 0.53 | 1.00 | 0.97 | 0.43 | 0.07 |
+| `pass_int` | 339 | QB 0.17 | 0.96 | 0.75 | 0.23 | 0.03 |
+| `rush_yds` | 531 | RB 0.77 | 1.00 | 0.99 | 0.70 | 0.13 |
+| `rec` | 1,594 | RB 0.73, TE 0.90, WR 0.74 | 1.00 | 1.00 | 1.00 | 0.40 |
+| `rec_yds` | 1,673 | RB 0.71, TE 0.87, WR 0.71 | 1.00 | 1.00 | 1.00 | 0.52 |
+
+Reading: no market is labeled underpowered by the rule (power at beta = 0.5 is at least 0.75 everywhere). The tests can find a slope of 0.5 or lower in every market, and a slope of 0.75 reliably only
+in the receiving markets and, less so, `rush_yds` and `pass_yds`. A true slope near 0.9 would usually be missed in all six. A FAIL therefore means "no large over-reaction", not "calibrated".
+Optimistic as stated above (beta known). Descriptive only: the in-sample 2018 slopes are all below 1, which is the hypothesis, not evidence for it. This changes no rule; the confirm run still happens once.
