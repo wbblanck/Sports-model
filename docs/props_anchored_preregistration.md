@@ -54,3 +54,13 @@ Read before this file: the phase 1 tables (`docs/props_tabpfn_b12_price_phase1.m
 2024-2025 and 2026 data now used to fit and score. So 2025 is not a clean unseen season for the raw models, but the anchored fit has not been
 seen; the information-timing caveat stands (Action Network lines have no timestamps; DraftKings' near-close lines carry late injury news the models
 cannot see), and a pass here would not remove it.
+
+## Amendment 2026-12-10 (before any real fit): a market-only comparator
+While validating on planted data, a noisy "market" plus an unrelated "model" still showed the anchored model beating the market, because
+the fit re-scaled the market's own over-confidence (b below 1). So "anchored beats DraftKings" alone could credit the model for what is only a
+recalibration of DraftKings. Added, fixed before any real number exists:
+- **Comparator M:** `logit P_M = a + b * logit(P_DK)` (the same fit with c held at 0), fitted on the same rows.
+- **Decision rule (replaces the one above):** an arm "adds information" if, at level 0.05 / 2, the step-1 interval for **anchored minus DraftKings**
+  lies entirely below 0 **and** the interval for **anchored minus comparator M** lies entirely below 0 (the model adds something beyond
+  re-scaling the market), **and** the step-2 mean of anchored minus M is below 0. Reported: M minus DraftKings, so a recalibration-only gain is visible.
+- Validation 2 now also requires: with an unrelated model, anchored minus M is about 0 although anchored minus the market is negative.
