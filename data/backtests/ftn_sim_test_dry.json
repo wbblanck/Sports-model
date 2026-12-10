@@ -1,0 +1,84 @@
+{
+ "mode": "dry",
+ "fit": [
+  2022
+ ],
+ "eval": [
+  2023
+ ],
+ "league": {
+  "blitz_def": 0.25575141187687944,
+  "pa_off": 0.20705082756766008,
+  "catch_off": 0.7651602159182267
+ },
+ "tests": {
+  "T1_sack_blitz": {
+   "kind": "logit",
+   "n_fit_rows": 542,
+   "n_eval_rows": 544,
+   "eval_trials": 20693.0,
+   "coef_ftn_fit": -1.4400018788241087,
+   "coef_ftn_refit_eval": -0.39576083355584685,
+   "same_sign": true,
+   "improvement_per_trial": -3.2528692953760404e-05,
+   "interval": [
+    -0.0002812507912038919,
+    0.00026853526686598594
+   ],
+   "bonferroni_lower_above_zero": false,
+   "pass": false,
+   "ftn_term_sd": 0.03803472047448321
+  },
+  "T2_comp_blitz": {
+   "kind": "logit",
+   "n_fit_rows": 542,
+   "n_eval_rows": 544,
+   "eval_trials": 17818.0,
+   "coef_ftn_fit": 0.012070662521750214,
+   "coef_ftn_refit_eval": 0.06201297538010318,
+   "same_sign": true,
+   "improvement_per_trial": 5.483122192516977e-07,
+   "interval": [
+    -1.8044198122433135e-06,
+    3.4068038995823152e-06
+   ],
+   "bonferroni_lower_above_zero": false,
+   "pass": false,
+   "ftn_term_sd": 0.03803472047448321
+  },
+  "T3_ypc_playaction": {
+   "kind": "wls",
+   "n_fit_rows": 542,
+   "n_eval_rows": 544,
+   "eval_trials": 11808.0,
+   "coef_ftn_fit": 3.0491315512414388,
+   "coef_ftn_refit_eval": 8.789137344074707,
+   "same_sign": true,
+   "improvement_per_trial": 0.02144218937085024,
+   "interval": [
+    -0.006565745063596712,
+    0.051521793472664036
+   ],
+   "bonferroni_lower_above_zero": false,
+   "pass": false,
+   "ftn_term_sd": 0.025827547582860627
+  },
+  "T4_comp_catchable": {
+   "kind": "logit",
+   "n_fit_rows": 542,
+   "n_eval_rows": 544,
+   "eval_trials": 17818.0,
+   "coef_ftn_fit": 2.011973603995163,
+   "coef_ftn_refit_eval": 1.9203921314007832,
+   "same_sign": true,
+   "improvement_per_trial": -2.249472924370358e-05,
+   "interval": [
+    -0.0004613724402392433,
+    0.00040264643163907273
+   ],
+   "bonferroni_lower_above_zero": false,
+   "pass": false,
+   "ftn_term_sd": 0.019873060642092714
+  }
+ }
+}
