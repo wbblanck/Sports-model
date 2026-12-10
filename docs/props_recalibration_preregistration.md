@@ -73,3 +73,20 @@ history, but the power step reads 2018 rows only). 36 confirm weeks, z = 2.638 (
 Reading: no market is labeled underpowered by the rule (power at beta = 0.5 is at least 0.75 everywhere). The tests can find a slope of 0.5 or lower in every market, and a slope of 0.75 reliably only
 in the receiving markets and, less so, `rush_yds` and `pass_yds`. A true slope near 0.9 would usually be missed in all six. A FAIL therefore means "no large over-reaction", not "calibrated".
 Optimistic as stated above (beta known). Descriptive only: the in-sample 2018 slopes are all below 1, which is the hypothesis, not evidence for it. This changes no rule; the confirm run still happens once.
+
+## Result (2026-12-10, confirm run once on 2024-2025, after Will's "Run now")
+`python scripts/props_recalibration_eval.py` -> `data/backtests/props_recalibration.json`, `docs/props_recalibration_report.md`. Fit 2019-2023. Verdicts by the rules above: **PASS `pass_int`, `rec`, `rec_yds`; FAIL `pass_yds`, `pass_att`, `rush_yds`.**
+
+| Market | Rows | beta (fit) | MSE current -> adjusted | Difference (95% interval) | p | Relative gain | Verdict |
+|---|---|---|---|---|---|---|---|
+| `pass_int` | 1,061 | QB 0.09 | 0.7217 -> 0.6730 | -0.0488 (-0.0772 to -0.0199) | 0.0005 | 6.8% | **PASS** |
+| `rec` | 4,756 | RB 0.77, TE 0.86, WR 0.89 | 4.6262 -> 4.5593 | -0.0669 (-0.1061 to -0.0291) | 0.0003 | 1.4% | **PASS** |
+| `rec_yds` | 4,663 | RB 0.72, TE 0.80, WR 0.83 | 945.12 -> 926.30 | -18.83 (-28.91 to -8.64) | 0.0003 | 2.0% | **PASS** |
+| `pass_yds` | 1,061 | QB 0.83 | 7191.4 -> 7145.3 | -46.1 (-136.3 to +45.8) | 0.32 | 0.6% | FAIL (Holm keep) |
+| `pass_att` | 1,061 | QB 0.79 | 109.49 -> 108.81 | -0.68 (-2.01 to +0.70) | 0.33 | 0.6% | FAIL (Holm keep) |
+| `rush_yds` | 1,596 | RB 0.83 | 1147.7 -> 1140.4 | -7.3 (-26.4 to +11.3) | 0.45 | 0.6% | FAIL (Holm keep) |
+
+Descriptive: every fitted beta is below 1; both confirm seasons improve in every market except `rush_yds` 2024 (+13.6, 2025 -27.4). `pass_int`: the projection's lowest tercile ran 0.34 projected against 0.56 actual and the highest 0.95 against 0.65; the constant per group
+(squared error 0.6821 on `pass_int` in the part B table) beat the current projection (0.7330 on that table's rows). The recalibration beat the level-only correction in `pass_int`, `rec`, `rec_yds` and `pass_yds` but not `pass_att` or `rush_yds` (`beats_level_only` in the JSON).
+The three FAILs have the same sign and similar size as the passes (0.6% gain) but with 18 or fewer than 36 weeks of power at those slopes (power was 0.4 to 0.7 at beta 0.75, below 0.1 at 0.9); they read "cannot tell", not "calibrated".
+A pass only means a linear recalibration makes the research projection more accurate. Not a betting rule; any betting use needs its own pre-registration against prices. The confirm seasons are spent for this question.

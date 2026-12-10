@@ -24,3 +24,7 @@ No registered rule changes; the 2024-2025 verdicts stand as reported.
 ## Suggested next steps (not done)
 1. Add a second, pre-registered arm to the 2026 replication, before week 18 and before any 2026 data are read: frozen training-mean constant vs the projection, and IW on top of the constant. This tests the miscalibration and the "flags add nothing" reading on an unseen season.
 2. Check whether anything that uses `player_proj` for `pass_int` inherits the over-reaction. Not checked here.
+
+## Update (2026-12-10): confirmed and refined on 2024-2025
+Registered tests (docs/props_recalibration_preregistration.md, docs/props_repeatability_preregistration.md) confirmed the over-reaction for `pass_int` (recalibration PASS, beta 0.09, 6.8% lower squared error; tuned memory PASS, half-life 32) and for `rec` and `rec_yds`.
+They also found a small repeatable signal in the interception-worthy rate at the attempt level (log loss -0.000179 per attempt against the league rate, with interception history alone giving none). So the flag is not useless; the game-level T1 pass was still driven mostly by the baseline, as described above.

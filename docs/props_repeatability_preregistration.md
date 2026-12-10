@@ -76,3 +76,27 @@ One code change in part B before its first run: the rows are the half-life-4 flo
 Reading: **all three part A tests are labeled underpowered** (A 0.32; B 0.22 at omega 0.5; C 0.21), and so are `pass_yds`, `pass_att`, `pass_int` and `rush_yds` in part B (power under 0.5 at half-life 16). A FAIL there means "cannot tell",
 not "no effect"; a PASS would be informative. `rec` and `rec_yds` can reliably find a half-life of 16 or more. Optimistic as stated (the planted effect is known to the test). The simulated planted truths use the 2022 QB mix with 400-attempt shrinkage, so they are illustrative, not a forecast.
 This changes no rule beyond the one above; each confirm still runs once.
+
+## Result (2026-12-10, confirm run once on 2024-2025, after Will's "Run now")
+`python scripts/int_repeatability_eval.py` -> `data/backtests/int_repeatability.json`, `docs/int_repeatability_report.md`;
+`python scripts/props_memory_ladder_eval.py` -> `data/backtests/props_memory_ladder.json`, `docs/props_memory_ladder_report.md`.
+
+**Part A (37,895 confirm attempts, 211 QB-season clusters; fit 2022-2023: m = infinity, mw = 1600, omega = 1.0).** Verdicts: **A FAIL, B PASS, C PASS.**
+- **A (interception history beats the league rate): FAIL.** The fit chose infinite shrinkage, so M1 equals the league rate and the difference is zero up to rounding (the printed p = 0.007 is a rounding artifact; the rule needs a finite m). A QB's past interceptions carried no repeatable information at the attempt level in 2022-2023.
+- **B and C pass, and are the same comparison here:** omega = 1 makes M3 equal to M2 and M1 equals M0, so both compare the shrunk interception-worthy rate with the league rate. Log loss -0.000179 per attempt (95% interval -0.000303 to -0.000059), p = 0.002; 2024 -0.000209, 2025 -0.000149. Mean log loss 0.09901 -> 0.09883.
+- **Descriptive checks (made after the result, on the spent confirm seasons):** the league interception-worthy flag rate fell from 4.90% (2022) to 3.11% (2024) and 2.98% (2025) while the interception rate fell from 2.15% predicted to 2.02% actual, so part of the gain could be level drift. Rescaling each model's predictions per season to the actual total leaves a gain of -0.000157 (95% interval -0.000271 to -0.000042, p = 0.006), so most of it is not level drift.
+- Read plainly: the interception-worthy rate has a small repeatable between-QB signal (about 0.2% of log loss); interception history has none. This reverses part of the game-level reading in `docs/ftn_flags_t1_diagnosis.md`, which was made with a miscalibrated baseline at the QB-game level.
+
+**Part B (rows common to all half-lives, 1,007 to 4,009 per market).** Verdicts: **PASS `pass_int`, `rec_yds`; FAIL `pass_yds`, `pass_att`, `rush_yds`, `rec`.**
+
+| Market | Tuned half-life | MSE current -> tuned | Difference (95% interval) | p | Verdict |
+|---|---|---|---|---|---|
+| `pass_int` | 32 | 0.7330 -> 0.6937 | -0.0393 (-0.0589 to -0.0189) | 0.002 | **PASS** |
+| `rec_yds` | 8 | 1030.4 -> 1018.8 | -11.7 (-19.6 to -4.1) | 0.0015 | **PASS** |
+| `rec` | 8 | 4.8495 -> 4.8475 | -0.0019 (-0.0531 to +0.0479) | 0.98 | FAIL |
+| `pass_yds` | 8 | 6972.0 -> 7035.3 | +63.2 (-68.7 to +194.9) | 0.35 | FAIL (worse) |
+| `pass_att` | 8 | 103.51 -> 104.76 | +1.25 (-0.17 to +2.70) | 0.08 | FAIL (worse) |
+| `rush_yds` | 4 | 1203.5 -> 1203.5 | 0 | 1.0 | FAIL (no change) |
+
+Descriptive: the linear recalibration of the current projection had lower squared error than the tuned-memory projection in every market (`pass_int` 0.6801 against 0.6937, `rec_yds` 1008.3 against 1018.8, `pass_yds` 6901.9 against 7035.3), and a constant per position group (0.6821) was close to the recalibrated `pass_int` projection. These comparisons were not tested.
+The fit-season errors by half-life are in the JSON. A pass only means better accuracy; not a betting rule. The confirm seasons are spent for these questions.
