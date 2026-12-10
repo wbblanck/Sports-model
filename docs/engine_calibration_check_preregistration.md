@@ -1,0 +1,29 @@
+# Does Engine B-1.1's mean forecast spread out more than outcomes? Pre-registration (2026-12-10)
+
+Requested by Will (2026-12-10, "Yes" to checking the engines for the over-reaction found in the research projection). Committed with its script
+(`scripts/engine_calibration_check.py`, `tests/test_engine_calibration_check.py`) **before any engine forecast for the tune seasons is compared with an outcome for this question.**
+Only synthetic-data unit tests have been run. Nothing here changes an engine, a tracker or a rule.
+
+## Why, and what is not covered
+`docs/props_recalibration_preregistration.md` (confirm on 2024-2025): the research projection `nflbet.props.player_proj` spreads out more than outcomes do (fitted slopes 0.72 to 0.89 in the passing markets; 0.09 for interceptions).
+The engines are different models (boosted trees and fitted distributions, `docs/engine/MODEL_SPECIFICATION.md`), so nothing says they share the flaw. **Engine B forecasts six markets: `pass_att`, `pass_yds`, `rush_att`, `rush_yds`, `rec`, `rec_yds`; it has no interceptions market,
+so this cannot check interceptions** (I wrongly listed interceptions when I offered this check). Engine A, B-1.0 and the pending B-1.2 are not checked.
+
+## Design (exploration on the declared tune seasons; no test, no verdict)
+- **Season role:** 2022-2023 are the engine's tune seasons, "anything may be chosen here" (`docs/engine_preregistration.md`). Engine B-1.1's boosters are fitted on 2018-2021, so 2022-2023 forecasts are out of sample for them; its tail scales were tuned on 2022-2023.
+  **Nothing after 2023 is loaded** (the script rebuilds features from 2010-2023 raw data only). 2024-2025 (Test S, spent for B-1.1) and 2026 (Test M, prospective) are not touched.
+- **Forecast:** the frozen B-1.1 parameters, loaded only if the file hashes as recorded; for every row of the Test S sample (eligible and played) of 2022-2023, the mean of 1,000 simulated marginal runs (seed 7). The copula and the box rule are not applied, so a forecast mean can differ slightly from the live engine's in the yardage markets.
+- **Statistics per market:** pooled slope and intercept of actual on forecast mean; mean actual against mean forecast; terciles of forecast; and the cross-validated squared-error change of a per-position linear recalibration (`nflbet.props.recalibrate.fit_linear`), fitted on one tune season and scored on the other, in both directions.
+- **Decision rule (registered):** a market is **flagged** if the cross-validated relative gain is at least 1.0% of squared error, both folds improve, and the pooled slope is below 0.95. Otherwise: leave the engine alone for that market.
+- **Power analysis:** none. This is exploration with no test statistic and no pass or fail; the decision rule only decides whether a next step is worth proposing.
+
+## What happens next
+- Nothing is flagged: report it and stop. The engines stay as frozen.
+- A market is flagged: that is a hypothesis from the tune seasons. Acting on it would be a **new engine version with a recalibration layer** (alpha and beta fitted on 2022-2023), frozen and tested once on 2024-2025 under `docs/engine_preregistration.md` (version count and Holm level increase by one), after Will's decision.
+  It must be coordinated with the pending Engine B-1.2 switch decision. I will not change any engine, parameter or live forecast myself.
+
+## Known answers first (tests/test_engine_calibration_check.py)
+A calibrated forecast (slope 1) is not flagged; an over-spread one (slope 0.5 with an intercept) is flagged with both folds improving; a slope of 0.93 with a gain under 1% is not flagged; the registered seasons exclude 2024 onward and the thresholds are 1.0% and 0.95.
+
+## Use
+Analysis only: no price, no pick list, no order code. The engines never import research layers; this script sits in `scripts/`, outside the engine package.
