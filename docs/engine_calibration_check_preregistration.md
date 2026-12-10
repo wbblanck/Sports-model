@@ -48,3 +48,18 @@ No engine change is proposed. Exploration only; no 2024 onward data were loaded.
 ## Amendment 2026-12-10 (before any B-1.2 run): also Engine B-1.2
 Will asked (2026-12-10, "This needs to be tested with b 1.2") for the same check on Engine B-1.2 (branch `claude/project-thread-yi59u6`: frozen `data/backtests/engine_B-1.2_params.pkl.gz`, hash in its `engine_params_sha256.json`, list-share input built by `scripts/engine_b12_features.py`).
 Same design and decision rule as above, unchanged: tune seasons 2022-2023 only, no 2024 onward data loaded, 1,000 marginal runs per row, flag if CV relative gain >= 1.0% in both folds and pooled slope < 0.95. The sample is B-1.2's own Test S sample (`model.sample`: eligible, played, listed, week >= 2). Nothing about B-1.2 has been run. Outputs: `data/backtests/engine_calibration_check_B-1.2.json`, `docs/engine_calibration_check_B-1.2.md`. The script takes its version from the engine module it imports; the B-1.1 outputs were renamed to carry the version. Still exploration with no verdict; engine code is not changed.
+
+## Result, Engine B-1.2 (2026-12-10, run once, per the amendment above)
+Run from a checkout of the B-1.2 branch (frozen parameters hash-checked, list-share inputs, B-1.2 Test S sample, tune seasons 2022-2023, 1,000 marginal runs per row). `data/backtests/engine_calibration_check_B-1.2.json`, `docs/engine_calibration_check_B-1.2.md`.
+**No market is flagged.**
+
+| Market | Rows | Mean actual | Mean forecast | Slope | CV relative gain |
+|---|---|---|---|---|---|
+| `pass_att` | 1,022 | 30.30 | 30.52 | 0.948 | +0.08% |
+| `pass_yds` | 1,022 | 216.0 | 218.6 | 1.109 | -0.40% |
+| `rush_att` | 1,872 | 10.75 | 10.79 | 0.952 | -0.55% |
+| `rush_yds` | 1,872 | 47.18 | 48.16 | 1.031 | -0.29% |
+| `rec` | 4,396 | 3.514 | 3.593 | 1.046 | -0.22% |
+| `rec_yds` | 4,396 | 40.29 | 41.24 | 1.100 | +0.29% |
+
+Reading: same as B-1.1. Slopes are 0.95 to 1.11, so the forecasts are about as spread as the outcomes; the over-reaction of the research projection is not present. `pass_att` has a slope of 0.948, just under the 0.95 line, but a linear recalibration gains only 0.08%, so it is not flagged (the rule needs both). Forecast means sit 0.4% to 2.1% above actual means in all six markets, a small level excess, not corrected by slope. Limits as for B-1.1: tune seasons only, marginal means, B-1.2 and B-1.1 only; Engine A and B-1.0 not checked. No engine change is proposed; nothing about 2024 onward was read.
