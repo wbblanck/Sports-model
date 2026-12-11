@@ -47,7 +47,7 @@ TRACKERS = {
     "B12": ("Engine B-1.2 paper fills at Novig", "$", "Separate paper record for Engine B-1.2 (engine_paper_b12t2/*/fills.csv, from MIN at NE on 2026-12-10), "
                                                       "rules in docs/engine/paper_rules_b12_t2.md. Same $10 fills and 0.03 edge bar as Engine B above, on the same games. Closing-line value against Pinnacle's close, as on the Agreement tab, where a close exists."),
     "B12_main": ("Engine B-1.2, main lines only", "$", "The same B-1.2 fills, main lines only."),
-    "T2": ("T-props-2 (TabPFN on B-1.2 inputs) paper fills at Novig", "$", "Separate paper record for T-props-2, all six markets, same rules and games as B-1.2 above "
+    "T2": ("T-props-2 paper fills at Novig", "$", "Separate paper record for T-props-2 (TabPFN on B-1.2 inputs), all six markets, same rules and games as B-1.2 above "
                                                                             "(docs/engine/paper_rules_b12_t2.md). Closing-line value against Pinnacle's close, as on the Agreement tab, where a close exists."),
     "T2_main": ("T-props-2, main lines only", "$", "The same T-props-2 fills, main lines only."),
     "T": ("TabPFN rule", "units", "Prop sides the TabPFN rule flagged (pass and rush attempts only), 1 unit at the recorded cost, from the "
