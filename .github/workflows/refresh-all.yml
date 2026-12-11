@@ -73,8 +73,7 @@ jobs:
           done
           [ -d docs/recaps ] && git add docs/recaps
           git commit -m "Refresh all: main stage" || exit 0
-          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep $((2**i)); done
-          exit 1
+          bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"
   engine:
     needs: main
     if: ${{ !cancelled() && inputs.engine }}
@@ -106,8 +105,7 @@ jobs:
           git config user.email "nfl-betting-model@users.noreply.github.com"
           git add -A data/live/novig_books data/live/injuries data/live/engine_paper data/live/refresh
           git commit -m "Refresh all: engine stage" || exit 0
-          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep $((2**i)); done
-          exit 1
+          bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"
   agreement:
     needs: [main, engine]
     if: ${{ !cancelled() }}
@@ -133,8 +131,7 @@ jobs:
           git config user.email "nfl-betting-model@users.noreply.github.com"
           git add -A data/live/agreement data/live/refresh
           git commit -m "Refresh all: agreement stage" || exit 0
-          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep $((2**i)); done
-          exit 1
+          bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"
   pages:
     needs: [main, engine, agreement]
     if: ${{ !cancelled() && inputs.pages && !inputs.plan_only }}
