@@ -52,7 +52,7 @@ latest injury snapshot at or before the book's fetch time. It writes `data/live/
 (the current view; a started game keeps its last pre-game rows) and appends every run to `preview_log.csv`. The
 dashboard's Engine tab shows it as **provisional**. It is not graded and changes nothing above: the official fills are
 still the last book before kickoff, computed and graded after the week by `scripts/engine_paper.py`. Because the
-recorder saves full books only within about 6 hours of a kickoff, a game's sides appear only from then.
+recorder saves full books only within the hours it was started with (6 by default; 120 for an early look at the weekend, six engine markets only), a game's sides appear only from then. The official fills still use the last book before kickoff.
 
 ## Amendment 2026-12-03 (Will: "Fix the novig fee"): pregame fee from 2026-12-01
 Applies to books fetched on or after 2026-12-01 05:00 UTC (midnight US Eastern, the earlier reading of Novig's docs;

@@ -8,7 +8,7 @@ and the reader in `src/nflbet/sources/venues.py`. Everything is read-only throug
   - `events.json.gz`, `markets.json.gz`: this week's NFL events and every market of the registry's Novig types plus
     MONEY, SPREAD, TOTAL and TEAM_TOTAL, exactly as returned. A market row carries each outcome's best resting bid
     and quantity, its fee record, void rule, status, volume and open interest.
-  - `books.jsonl.gz`: for open prop markets with a bid whose game starts within 6 hours, the book at depth 20
+  - `books.jsonl.gz`: for open prop markets with a bid whose game starts within 6 hours (`--hours`; with `--other-hours 6`, as Refresh all passes, only the six engine markets use `--hours` and the other types stay at 6), the book at depth 20
     (Novig's maximum), one per line with the time it was fetched and Novig's `seq`.
   - `summary.json`: counts by type, books wanted and saved, errors by kind.
 - Every run first takes a fresh ESPN injury list (`scripts/fetch/injury_snapshot.py`, one request, saved under

@@ -28,7 +28,7 @@ on:
         type: boolean
         default: true
       novig_hours:
-        description: "Novig full-depth books for games starting within this many hours"
+        description: "Novig books for the six engine markets, games starting within this many hours (6 on game day; 120 for an early look at the weekend, about 50 minutes)"
         default: "6"
       pages:
         description: "Rebuild and deploy the public dashboard at the end"
