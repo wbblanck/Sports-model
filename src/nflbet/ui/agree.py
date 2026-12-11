@@ -114,7 +114,10 @@ def overview(cur: pl.DataFrame, fmt_dt: Callable[[str], str], fin: pl.DataFrame 
     if not rows and not frows:
         return ""
     rows.sort(key=lambda r: (0 if _f(r.get("cost_O")) is not None else 1, -r["n_src"], r["kickoff"]))
-    frows.sort(key=lambda r: (0 if _f(r.get("cost_O")) is not None else 1, -r["n_src"], r["kickoff"]))
+    # finished sides: newest game first (the page keeps only CAP cards, and oldest-first dropped the current week's engine sides),
+    # then outliers first and most flags within a game. Two stable passes: flags first, then kickoff newest first.
+    frows.sort(key=lambda r: (0 if _f(r.get("cost_O")) is not None else 1, -r["n_src"]))
+    frows.sort(key=lambda r: r["kickoff"], reverse=True)
     tiles = ""
     if rows:
         n_o = sum(1 for r in rows if _f(r.get("cost_O")) is not None)
@@ -140,7 +143,7 @@ def overview(cur: pl.DataFrame, fmt_dt: Callable[[str], str], fin: pl.DataFrame 
     shown, fshown = rows[:CAP], frows[:CAP]
     cards = "".join(agree_card(r, fmt_dt) for r in shown) + "".join(agree_card(r, fmt_dt, upcoming=False) for r in fshown)
     bits = ([f"{len(shown):,} of {len(rows):,} upcoming sides"] if len(rows) > CAP else []) \
-        + ([f"{len(fshown):,} of {len(frows):,} finished sides (most flags first)"] if len(frows) > CAP else [])
+        + ([f"{len(fshown):,} of {len(frows):,} finished sides (newest games first)"] if len(frows) > CAP else [])
     note = f'<p class="note">Showing {"; ".join(bits)}.</p>' if bits else ""
     return (tiles + f'<div class="octl">{chips}{sorter}<span class="tcount" id="acount" aria-live="polite"></span></div>{games}{tog}'
             f'<div class="ogrid" id="agrid">{cards}</div>{note}')
