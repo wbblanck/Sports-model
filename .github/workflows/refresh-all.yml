@@ -2,9 +2,10 @@ name: Refresh all
 # One manual button for every dashboard feed that can run on GitHub Actions (docs/refresh_all.md).
 # MANUAL ONLY: workflow_dispatch is the single trigger. There is no schedule, no push trigger and no loop or wait, and no
 # outside pinger may be pointed at it (docs/scheduler.md: heavy Actions use is the suspected cause of the old block).
-# Stage 1 (main): S1/ATS/best prices, props mix, Pinnacle, outliers, weather trackers, agreement, dashboard file.
+# Stage 1 (main): S1/ATS/best prices, props mix, Pinnacle, outliers, weather trackers, dashboard file.
 # Stage 2 (engine): ESPN injuries, Novig books, engine paper preview (Python 3.13 and pinned packages).
-# Stage 3 (pages): rebuild and deploy the public dashboard, always last. Each feed skips itself if it ran in the last 15
+# Stage 3 (agreement): the Agreement ledger, after stages 1 and 2 so it sees their new records.
+# Stage 4 (pages): rebuild and deploy the public dashboard, always last. Each feed skips itself if it ran in the last 15
 # minutes (tick "force" to override) and one failing feed never stops the others. TabPFN forecasts are not here: they
 # need a Claude session.
 on:
@@ -107,8 +108,35 @@ jobs:
           git commit -m "Refresh all: engine stage" || exit 0
           for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep $((2**i)); done
           exit 1
-  pages:
+  agreement:
     needs: [main, engine]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -e .
+      - name: Rebuild ledger
+        env:
+          PLAN: ${{ inputs.plan_only && '--plan' || '' }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: python scripts/refresh_all.py agreement $PLAN $FORCE
+      - name: Commit
+        if: ${{ always() && !inputs.plan_only }}
+        run: |
+          git config user.name "nfl-betting-model"
+          git config user.email "nfl-betting-model@users.noreply.github.com"
+          git add -A data/live/agreement data/live/refresh
+          git commit -m "Refresh all: agreement stage" || exit 0
+          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep $((2**i)); done
+          exit 1
+  pages:
+    needs: [main, engine, agreement]
     if: ${{ !cancelled() && inputs.pages && !inputs.plan_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 15

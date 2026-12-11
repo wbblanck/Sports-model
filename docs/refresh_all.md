@@ -20,12 +20,12 @@ It changes no tracker rule and no saved record: each feed is the same script, ru
 | | Outliers poll and grading | Outliers | PinnRadar 1 call, own cadence rule and 55-call daily cap |
 | | Wind-unders tracker, wind/rain tracker C1 | Trends | Open-Meteo, ESPN, nflverse (free) |
 | | Weekly recap (tick "recap") | Player props | saved files |
-| | Agreement ledger | Agreement | saved records only, no fetch |
 | | Dashboard HTML file | Player props | saved files |
 | 2 engine | ESPN injury snapshot | Engine | free |
 | | Novig books | Engine | Novig public catalog, no key |
 | | Engine paper pre-game view | Engine | saved books and nflverse; runs only if the Novig step ran |
-| 3 pages | Rebuild and deploy | all tabs | live exchange prices (free), no secrets |
+| 3 agreement | Agreement ledger (after stages 1 and 2, so it sees the engine preview) | Agreement | saved records only, no fetch |
+| 4 pages | Rebuild and deploy | all tabs | live exchange prices (free), no secrets |
 
 Not in it: TabPFN forecasts (need a Claude session with tabpfn 10.3.0 and torch 2.15.0), the engine Test M weekly job and the
 other after-week jobs, and all probe/test workflows.
