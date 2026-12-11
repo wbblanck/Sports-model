@@ -1868,7 +1868,7 @@ def preview_section(pv: tuple[pl.DataFrame, dict | None] | None, names: dict | N
             f'<p class="lede">Each {unit}\'s sides with an edge of 0.03 or more against the latest Novig book recorded so far, '
             + ('refreshed when someone runs the shadow preview after a Novig recorder run (T-props-2 needs a Claude session, so this is not refreshed by Refresh all). '
                if shadow else 'refreshed after every Novig recorder run (the recorder is started by hand, not on a timer). ')
-            + 'Books are saved only within about 6 hours of a kickoff, so a game\'s sides '
+            + 'Books are saved only within the hours the recorder was started with (6 by default, or up to 120 for an early look), so a game\'s sides '
             'appear from then. Sides can come and go as prices and injury news change; the official fills use the last book '
             'before kickoff and are graded after the week.</p>')
     df, run = pv if pv else (pl.DataFrame(), None)

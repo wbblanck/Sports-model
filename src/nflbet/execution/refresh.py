@@ -305,8 +305,8 @@ def engine_feeds(hours: str) -> list[Feed]:
     """Stage 2 (Python 3.13, pinned packages): ESPN injuries, Novig books, engine paper preview."""
     return [
         Feed("injuries", "ESPN injury snapshot (free)", "Engine", [_py("scripts/fetch/injury_snapshot.py")]),
-        Feed("novig", f"Novig books (full depth for games within {hours} h)", "Engine, Props mix prices",
-             [_py("scripts/fetch/novig_books.py", "--hours", hours)]),
+        Feed("novig", f"Novig books (full depth: the six engine markets within {hours} h, other types within 6 h)", "Engine, Props mix prices",
+             [_py("scripts/fetch/novig_books.py", "--hours", hours, "--other-hours", "6")]),
         Feed("engine_preview", "Engine paper pre-game view (reads the books just saved)", "Engine",
              [_py("scripts/engine_ingest.py", "2010-2025"), _py("scripts/engine_preview.py")], gap=False,
              needs=("novig",), env={"PYTHONPATH": "scripts"}),

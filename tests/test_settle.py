@@ -212,3 +212,14 @@ def test_agreement_tab_shows_finished_sides_with_marks_and_drops_kicked_off_from
 def test_agreement_settle_note_counts_both():
     assert "4 picks and 1,678 Agreement-tab sides" in D.settle_note({"ok": True, "newly": 4, "agree": 1678, "error": None})
     assert "1 Agreement-tab side in" in D.settle_note({"ok": True, "newly": 0, "agree": 1, "error": None})
+
+
+def test_agreement_finished_list_keeps_the_newest_games_when_it_is_cut():
+    # More finished sides than CAP: the page must keep the newest game's sides, not the oldest game's (a real case: week 13's
+    # many 3-flag sides pushed Thursday's week-14 Engine A and B sides off the page when the order was most-flags-first).
+    old = [dict(player_id=f"o{i}", player=f"Old{i}", kickoff="2026-12-06T18:00:00Z", n_src=3, srcs="M+A+B") for i in range(Ag.CAP)]
+    new = [dict(player_id="n1", player="Newplayer", kickoff="2026-12-11T01:15:00Z", week=14, game="CCC|DDD", n_src=2, srcs="A+B")]
+    led = ledger(*old, *new)
+    html = Ag.overview(pl.DataFrame(), lambda s: s, led)
+    assert "Newplayer" in html and "newest games first" in html
+    assert html.count('class="ocard acard') == Ag.CAP
