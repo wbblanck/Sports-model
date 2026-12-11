@@ -14,26 +14,41 @@ correlated uniforms and leave each one exactly as it is here.
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 import polars as pl
 
 from nflbet.engine import baselines as BL
 from nflbet.engine.challenger import counts as C, design as D, yardage as Y
 
-VERSION = "B-1.1"
+# Which Engine B version this process runs. LIVE IS B-1.1: the default stays B-1.1 until Will decides the switch. The shadow paper fills
+# (docs/engine/paper_rules_b12_t2.md) and the B-1.2 research scripts set ENGINE_B_VERSION=B-1.2 before importing this module.
+VERSION = os.environ.get("ENGINE_B_VERSION", "B-1.1")
+assert VERSION in ("B-1.1", "B-1.2"), f"unknown ENGINE_B_VERSION {VERSION!r}"
 ROUTE_SHARE = False     # B-1.0 had True; parameters saved without the key are B-1.0 and read it as True
+LIST_SHARE = VERSION == "B-1.2"   # B-1.2 builds the list share before any row is dropped (design.list_share); parameters saved without
+                        # the key are B-1.0/B-1.1 and read it as False (active_share over eligible players who played)
+FIRST_WEEK = 2 if LIST_SHARE else 1   # B-1.2 is not used in week 1: season-to-date team features are 0 there, a value the fit never saw (docs/engine/b12_pass_att_diagnosis.md)
 VOLUME = {"pass_att": "attempts", "rush_att": "carries", "rec": "targets",
           "pass_yds": "attempts", "rush_yds": "carries", "rec_yds": "targets"}
 ELIG = {"attempts": "pass_att", "carries": "rush_att", "targets": "rec"}      # which market's sample fits a volume model
 # Family per market, chosen on the tune seasons (spec 3.5): "nb" or "hurdle" for counts (rec follows targets),
 # "quantile" or "quantile+zero" for yardage. Chosen by scripts/engine_b_tune.py (docs/engine/engine_b_tune.md).
-FAMILY = {"pass_att": "hurdle", "rush_att": "hurdle", "rec": "hurdle", "pass_yds": "quantile", "rush_yds": "quantile+zero",
-          "rec_yds": "quantile+zero"}
+FAMILY = {"pass_att": "hurdle", "rush_att": "hurdle", "rec": "hurdle", "pass_yds": "quantile+zero" if LIST_SHARE else "quantile",
+          "rush_yds": "quantile+zero", "rec_yds": "quantile+zero"}
 OUTCOME = {"attempts": "attempts", "carries": "carries", "targets": "targets"}
 
 
-def _mask(df: pl.DataFrame, market: str) -> np.ndarray:
-    return BL.eligible(df, market).to_numpy() & df["played"].to_numpy()
+def sample(df: pl.DataFrame, market: str, list_share: bool | None = None) -> np.ndarray:
+    """The fit and Test S sample: eligible rows that played; from B-1.2 also only players on the list a live forecast has."""
+    m = BL.eligible(df, market).to_numpy() & df["played"].to_numpy()
+    if (LIST_SHARE if list_share is None else list_share) and "listed" in df.columns:
+        m &= df["listed"].to_numpy().astype(bool) & (df["week"].to_numpy() >= FIRST_WEEK)   # amendment 2026-12-09 (2): no week 1
+    return m
+
+
+_mask = sample
 
 
 def _hist_catch(df: pl.DataFrame) -> tuple[np.ndarray, np.ndarray]:
@@ -43,7 +58,7 @@ def _hist_catch(df: pl.DataFrame) -> tuple[np.ndarray, np.ndarray]:
 
 
 def _count_inputs(P: dict, df: pl.DataFrame, vol: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    X, _ = D.matrix(df, vol, P.get("route_share", True))
+    X, _ = D.matrix(df, vol, P.get("route_share", True), P.get("list_share", False))
     return P["scaler"][vol](X), df["position"].to_numpy(), D.instability(df, vol)
 
 
@@ -56,10 +71,10 @@ def _yard_inputs(P: dict, df: pl.DataFrame, vol: str) -> np.ndarray:
 def fit(df: pl.DataFrame, seed: int = 0) -> dict:
     """df: fit-season feature rows with outcome columns joined on. Returns the fitted parameters (tails not set)."""
     P = {"version": VERSION, "scaler": {}, "count": {}, "hurdle": {}, "yards": {}, "yards_nz": {}, "zero": {}, "names": {},
-         "family": dict(FAMILY), "route_share": ROUTE_SHARE}
+         "family": dict(FAMILY), "route_share": ROUTE_SHARE, "list_share": LIST_SHARE}
     for vol, market in ELIG.items():
         rows = df.filter(pl.Series(_mask(df, market)))
-        X, names = D.matrix(rows, vol, ROUTE_SHARE)
+        X, names = D.matrix(rows, vol, ROUTE_SHARE, LIST_SHARE)
         P["scaler"][vol] = D.Scaler(X)
         P["names"][vol] = names
         Xs, y, pos, inst = P["scaler"][vol](X), rows[OUTCOME[vol]].to_numpy(), rows["position"].to_numpy(), D.instability(rows, vol)

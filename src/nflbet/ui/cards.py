@@ -216,7 +216,7 @@ def market_mix(df: pl.DataFrame, names: dict[str, str], labels: dict[str, str]) 
     return f'<div class="card"><h3>What they are betting on</h3>{rows}<div class="vleg">{leg}</div></div>'
 
 
-def engine_overview(df: pl.DataFrame, names: dict[str, str], labels: dict[str, str], run_label: str = "") -> str:
+def engine_overview(df: pl.DataFrame, names: dict[str, str], labels: dict[str, str], run_label: str = "", unit: str = "engine") -> str:
     """Tiles per engine, both-engine agreement, edge histogram and market mix for the pre-game view."""
     if not df.height:
         return ""
@@ -229,7 +229,7 @@ def engine_overview(df: pl.DataFrame, names: dict[str, str], labels: dict[str, s
         tiles += (f'<div class="otile eng"><span class="k">{esc(names.get(e, e))}</span><span class="v">{x.height:,}</span>'
                   f'<span class="s">sides · mean edge {x["edge"].mean():.3f} · top {x["edge"].max():.3f}</span></div>')
     if len(engines) > 1:
-        tiles += (f'<div class="otile glow"><span class="k">Both engines agree</span><span class="v">{len(both):,}</span>'
+        tiles += (f'<div class="otile glow"><span class="k">Both {unit}s agree</span><span class="v">{len(both):,}</span>'
                   '<span class="s">same player, market, line and side</span></div>')
     edges = {e: d.filter(pl.col("engine") == e)["edge"].to_list() for e in engines}
     return (f'<div class="otiles">{tiles}</div><div class="grid2">{histogram(edges, names)}{market_mix(d, names, labels)}</div>')

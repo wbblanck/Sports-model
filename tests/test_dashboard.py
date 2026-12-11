@@ -379,3 +379,18 @@ def test_navigation_layer_is_present_and_safe(tmp_path):
     assert page.index("window.fxFlip=") < page.index("fxFlip(document.getElementById('tab-mix')")
     # phone-only collapsing never applies without the script's marker class, and warnings are exempt in the script
     assert "html.sheet-on .pick>[data-x]" in Nv.CSS and ".chip.flag,.chip.warn" in Nv.JS
+
+
+def test_shadow_preview_is_worded_for_models_and_leaves_the_engine_view_alone():
+    rows = [["B12", "14", "g1", "2026-12-10 20:15", "p1", "P One", "pass_att", 30.5, "Over", 0.6, 0.5, 0.1, 5.0, "m1", "s", "2026-12-10T23:19:29+00:00"],
+            ["T2", "14", "g1", "2026-12-10 20:15", "p1", "P One", "pass_att", 30.5, "Over", 0.7, 0.5, 0.2, 5.0, "m1", "s", "2026-12-10T23:19:29+00:00"]]
+    cols = ["engine", "week", "game_id", "kickoff_et", "player_id", "player", "market", "line", "side", "p", "all_in", "edge", "cost",
+            "market_id", "book_stamp", "book_fetched_utc"]
+    df = pl.DataFrame(rows, schema=cols, orient="row")
+    run = {"run_utc": "2026-12-11T00:41:00+00:00"}
+    h = D.preview_section((df, run), D.SHADOW_NAMES, True)
+    assert "B-1.2 and T-props-2 sides before kickoff" in h and "Both models agree" in h and "Engine B-1.2 (shadow)" in h
+    assert "needs a Claude session" in h or "not refreshed by Refresh all" in h
+    e = D.preview_section((df.with_columns(pl.col("engine").replace({"B12": "A", "T2": "B"})), run))
+    assert "Both engines agree" in e and "Engine sides before kickoff" in e and "Both models" not in e
+    assert "No model sides yet" in D.preview_section((pl.DataFrame(), None), D.SHADOW_NAMES, True)

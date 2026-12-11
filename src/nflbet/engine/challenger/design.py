@@ -33,7 +33,28 @@ def active_share(df: pl.DataFrame, vol: str) -> np.ndarray:
     return np.where(team > 0, tot / np.maximum(team, 1e-9), np.nan)
 
 
-def matrix(df: pl.DataFrame, vol: str, route_share: bool = True) -> tuple[np.ndarray, list[str]]:
+LIST_MARKET = {"attempts": "pass_att", "carries": "rush_att", "targets": "rec"}      # whose eligibility counts a listed player
+
+
+def list_share(df: pl.DataFrame) -> pl.DataFrame:
+    """Adds list_share_<vol> (B-1.2): the share of the team's last-8-game volume held by the players on the list that are
+    eligible for that volume's market, as a live forecast sees the list. Built on the whole team-game BEFORE any row is
+    dropped. `listed` (1 or 0 per row, 1 when the column is absent) marks the list; who went on to play is never read.
+    B-1.1 built active_share after keeping only eligible players who played, which is not what a forecast has."""
+    from nflbet.engine import baselines as BL
+    key = (df["game_id"] + "|" + df["team"]).to_numpy()
+    _, inv = np.unique(key, return_inverse=True)
+    listed = df["listed"].to_numpy().astype(float) if "listed" in df.columns else np.ones(df.height)
+    out = []
+    for vol, market in LIST_MARKET.items():
+        own = df[f"p_{vol}_w8"].to_numpy().astype(float) * listed * BL.eligible(df, market).to_numpy()
+        tot = np.bincount(inv, weights=own)[inv]
+        team = df[f"o_{TEAM[vol]}_w8"].to_numpy().astype(float) / np.maximum(df["o_n_w8"].to_numpy(), 1) * 8
+        out.append(pl.Series(f"list_share_{vol}", np.where(team > 0, tot / np.maximum(team, 1e-9), np.nan)))
+    return df.with_columns(out)
+
+
+def matrix(df: pl.DataFrame, vol: str, route_share: bool = True, use_list_share: bool = False) -> tuple[np.ndarray, list[str]]:
     """Raw (unstandardized) features for a player's volume `vol` (attempts, carries or targets) and its yardage.
     route_share False (B-1.1 on) leaves out db_share_w3: nflverse publishes no participation for the current season,
     and B-1.0 read its absence as a fringe player (docs/engine_preregistration.md, amendment 2026-11-18 (3))."""
@@ -55,7 +76,7 @@ def matrix(df: pl.DataFrame, vol: str, route_share: bool = True) -> tuple[np.nda
     ypu = (df[f"p_{YARDS[vol]}_w8"].to_numpy() + df[f"p_{YARDS[vol]}_prev"].to_numpy())
     vu = (df[f"p_{vol}_w8"].to_numpy() + df[f"p_{vol}_prev"].to_numpy())
     add("yards_per_unit", (ypu + 30.0 * {"attempts": 7.0, "carries": 4.2, "targets": 7.5}[vol]) / (vu + 30.0))
-    act = active_share(df, vol)
+    act = df[f"list_share_{vol}"].to_numpy().astype(float) if use_list_share else active_share(df, vol)
     add("active_share", np.clip(act, 0, 2), flag=True)
     share8 = _rate(df, f"p_{vol}_w8", f"p_{TEAM[vol]}_w8")
     team_pg = _rate(df, f"o_{TEAM[vol]}_w8", "o_n_w8")

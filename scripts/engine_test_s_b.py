@@ -75,7 +75,7 @@ def main() -> int:
         return 2
     fp, P = fingerprint()
     if mode == "--freeze":
-        fp["features_sha256_fit_tune"] = B.snapshot_hash(pl.read_parquet(N.DIR / "features" / "player_game.parquet")
+        fp["features_sha256_fit_tune"] = B.snapshot_hash(pl.read_parquet(N.DIR / "features" / T.FEATURES)
                                                        .filter(pl.col("season").is_in([*T.FIT, *T.TUNE])))
         FROZEN.write_text(json.dumps(fp, indent=1) + "\n")
         print(json.dumps(fp, indent=1))

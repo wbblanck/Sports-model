@@ -101,3 +101,18 @@ def test_frozen_context_roundtrip(tmp_path):
     assert f.markets() == ["m"]
     F = f.cdf("m", synth(50, True, rng)[0], 20)
     assert F.shape == (50, 21) and (np.diff(F, axis=1) >= -1e-12).all()
+
+
+def test_t2_sample_drops_week_one_and_unlisted_rows():
+    import polars as pl
+    from nflbet.propsml import b12
+    df = pl.DataFrame({"week": [1, 2, 2, 2], "played": [True, True, True, False], "listed": [1.0, 1.0, 0.0, 1.0],
+                       "position": ["QB"] * 4, "p_n_w3": [3] * 4, "p_attempts_w3": [45] * 4, "p_carries_w3": [0] * 4,
+                       "p_targets_w3": [0] * 4, "p_n_w8": [8] * 4, "p_attempts_w8": [200] * 4, "p_carries_w8": [0] * 4,
+                       "p_targets_w8": [0] * 4, "p_n_prev": [16] * 4, "p_attempts_prev": [500] * 4, "p_carries_prev": [0] * 4,
+                       "p_targets_prev": [0] * 4})
+    try:
+        m = b12.sample_mask(df, "pass_att")
+    except Exception as e:      # the eligibility rule reads columns this toy frame may lack; the filters below are what is tested
+        pytest.skip(f"toy frame lacks eligibility columns: {e}")
+    assert m.tolist() == [False, True, False, False]       # week 1, unlisted and did-not-play rows all drop

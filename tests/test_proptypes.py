@@ -127,3 +127,25 @@ def test_engine_fills_main_marks_by_market_id(monkeypatch, tmp_path):
     out = D.engine_fills_main(fills, tmp_path)
     assert out["main"].to_list() == [True, False]
     assert D.engine_fills_main(fills, None).columns == fills.columns         # no books folder: unchanged
+
+
+def test_b12_and_t2_fills_sit_in_their_own_rows_and_never_in_engine_rows():
+    rows = [["B12", "14", "g1", "p1", "P One", "pass_att", "30.5", "Over", "0.6", "0.5", "0.1", "5.0", "m1", "s", "win", "5.0", True],
+            ["T2", "14", "g1", "p1", "P One", "pass_att", "30.5", "Under", "0.6", "0.5", "0.1", "5.0", "m1", "s", "loss", "-5.0", True],
+            ["T2", "14", "g1", "p2", "P Two", "rec", "4.5", "Over", "0.6", "0.5", "0.1", "5.0", "m2", "s", "loss", "-5.0", False]]
+    out = P.tracker_rows({"engine_fills_b12t2": _fills(rows)})
+    assert len(out["B12"]) == 1 and len(out["T2"]) == 2 and len(out["T2_main"]) == 1 and out["B12"][0]["clv"] is None
+    assert out["A"] == [] and out["B"] == []                       # the existing portfolios are untouched
+    assert all(k in P.TRACKERS for k in ("B12", "B12_main", "T2", "T2_main"))
+    assert P.section({"engine_fills_b12t2": _fills(rows)})         # builds from only the new rows
+
+
+def test_b12_t2_clv_is_read_from_its_own_file_and_matched_on_the_contract():
+    rows = [["B12", "14", "g1", "p1", "P One", "pass_att", "30.5", "Over", "0.6", "0.5", "0.1", "5.0", "m1", "s", "win", "5.0", True],
+            ["T2", "14", "g1", "p1", "P One", "pass_att", "30.5", "Under", "0.6", "0.5", "0.1", "5.0", "m1", "s", "loss", "-5.0", True]]
+    clv = pl.DataFrame({"engine": ["B12", "T2"], "week": ["14", "14"], "player_id": ["p1", "p1"], "market": ["pass_att", "pass_att"],
+                        "line": ["30.5", "30.5"], "side": ["Over", "Under"], "close_utc": ["x", None], "clv": [0.04, None]},
+                       schema={"engine": pl.Utf8, "week": pl.Utf8, "player_id": pl.Utf8, "market": pl.Utf8, "line": pl.Utf8,
+                               "side": pl.Utf8, "close_utc": pl.Utf8, "clv": pl.Float64})
+    out = P.tracker_rows({"engine_fills_b12t2": _fills(rows), "engine_clv_b12t2": clv})
+    assert out["B12"][0]["clv"] == 0.04 and out["T2"][0]["clv"] is None      # no close, no CLV

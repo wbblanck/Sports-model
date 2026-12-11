@@ -1,0 +1,19 @@
+{
+ "fit": "Action Network DK NJ 2024-2025 weeks 2-18, pooled over six markets",
+ "csv_sha256": "a284ebf2538b7a8fb16d5389bce71fcc28128afaa573bf18acf6287c4d2b9b29",
+ "market_only": [
+  -0.1098620619342798,
+  1.1435785070131803
+ ],
+ "T-props-2": [
+  -0.11281590831600455,
+  1.1555809169227456,
+  -0.011731774902657411
+ ],
+ "B-1.2": [
+  -0.10755597065600613,
+  1.133792172035574,
+  0.012183666978389605
+ ],
+ "form": "logit P = a + b logit(P_DK) + c logit(P_model); market_only has no c"
+}
