@@ -32,6 +32,8 @@ def _gz(path, obj) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--hours", type=float, default=6.0, help="pull full depth for games starting within this many hours")
+    ap.add_argument("--other-hours", type=float, default=None,
+                    help="if set, only the six engine markets use --hours; the other prop types use min(--hours, this)")
     ap.add_argument("--max-books", type=int, default=5000)   # about 50 minutes of calls; soonest games first if a window has more
     a = ap.parse_args()
     now = _utc()
@@ -55,7 +57,7 @@ def main() -> int:
         return 1
     fetched = _utc()
     by_id = {e["eventId"]: e for e in events}
-    targets = C.book_targets(markets, by_id, now, a.hours, a.max_books)
+    targets = C.book_targets(markets, by_id, now, a.hours, a.max_books, a.other_hours)
     d = OUT / now.strftime("%Y%m%dT%H%M%SZ")
     d.mkdir(parents=True, exist_ok=True)
     _gz(d / "events.json.gz", events)
@@ -73,7 +75,7 @@ def main() -> int:
     summary = {"run_utc": now.isoformat(), "catalog_fetched_utc": fetched.isoformat(), "finished_utc": _utc().isoformat(),
                "events": len(events), "markets": len(markets),
                "markets_by_type": dict(collections.Counter(m.get("marketType") for m in markets).most_common()),
-               "book_hours": a.hours, "books_wanted": len(targets), "books_saved": ok, "book_errors": dict(errors)}
+               "book_hours": a.hours, "book_hours_other_types": a.other_hours, "books_wanted": len(targets), "books_saved": ok, "book_errors": dict(errors)}
     (d / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps(summary, indent=1))
     if not markets:

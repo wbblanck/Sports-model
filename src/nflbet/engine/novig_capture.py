@@ -23,16 +23,26 @@ def window_ms(now: dt.datetime) -> tuple[int, int]:
     return int((now - dt.timedelta(hours=6)).timestamp() * 1000), int((now + dt.timedelta(days=8)).timestamp() * 1000)
 
 
-def book_targets(markets: list[dict], events: dict[str, dict], now: dt.datetime, hours: float, cap: int) -> list[dict]:
+ENGINE_KEYS = ("pass_att", "pass_yds", "rush_att", "rush_yds", "rec", "rec_yds")   # the six markets the paper fills price
+
+
+def book_targets(markets: list[dict], events: dict[str, dict], now: dt.datetime, hours: float, cap: int,
+                 other_hours: float | None = None) -> list[dict]:
     """Prop markets to pull full depth for: open, a registry type, at least one resting bid, game not started and
-    starting within `hours`. Soonest game first, then market ID, cut at `cap` so one run stays inside the rate limit."""
+    starting within `hours`. Soonest game first, then market ID, cut at `cap` so one run stays inside the rate limit.
+    With `other_hours`, only the six engine markets use the long `hours` window; the other registry types (read only by
+    the descriptive quote report) use min(hours, other_hours), so a days-ahead run stays under the cap."""
     props, now_ms = registry.by_novig_type(), int(now.timestamp() * 1000)
     out = []
     for m in markets:
         ev = events.get(m.get("eventId"))
         start = (ev or {}).get("startsTs") or m.get("startsTs")
-        if (m.get("marketType") in props and m.get("status") == "OPEN" and start
-                and now_ms < start <= now_ms + hours * 3_600_000
+        mkt = props.get(m.get("marketType"))
+        window = hours
+        if other_hours is not None and mkt is not None and mkt.key not in ENGINE_KEYS:
+            window = min(hours, other_hours)
+        if (mkt is not None and m.get("status") == "OPEN" and start
+                and now_ms < start <= now_ms + window * 3_600_000
                 and any((o.get("bid") or {}).get("price") for o in m.get("outcomes") or [])):
             out.append((start, m["marketId"], m))
     return [m for _, _, m in sorted(out, key=lambda t: t[:2])][:cap]
