@@ -231,6 +231,23 @@ def test_book_targets_window_order_and_cap():
     assert {"SPREAD", "RECEPTIONS", "TOUCHDOWNS"} <= set(novig_capture.market_types())
 
 
+def test_book_targets_long_window_only_for_the_six_engine_markets():
+    now = dt.datetime(2026, 11, 15, 16, 0, tzinfo=dt.timezone.utc)
+    t = int(now.timestamp() * 1000)
+    day = 24 * 3_600_000
+    def m(i, typ, start):
+        return {"marketId": i, "eventId": "e", "marketType": typ, "status": "OPEN", "startsTs": start,
+                "outcomes": [{"bid": {"price": "0.5", "qty": 1}}, {}]}
+    ms = [m("rec_far", "RECEPTIONS", t + 3 * day), m("td_far", "TOUCHDOWNS", t + 3 * day), m("td_near", "TOUCHDOWNS", t + 2 * 3_600_000),
+          m("rec_near", "RECEPTIONS", t + 3_600_000)]
+    both = [x["marketId"] for x in novig_capture.book_targets(ms, {}, now, 120, 100)]
+    assert set(both) == {"rec_far", "td_far", "td_near", "rec_near"}                       # old behaviour: one window for all
+    eng = [x["marketId"] for x in novig_capture.book_targets(ms, {}, now, 120, 100, other_hours=6)]
+    assert eng == ["rec_near", "td_near", "rec_far"]                                       # far touchdowns dropped, near ones kept
+    short = [x["marketId"] for x in novig_capture.book_targets(ms, {}, now, 1.5, 100, other_hours=6)]
+    assert short == ["rec_near"]                                                           # other types never get a longer window
+
+
 def test_saved_novig_spread_snapshot_prices_with_take():
     """Real saved book: buying one outcome costs 1 - the other outcome's best resting price (nflbet.sources.venues)."""
     d = sorted((ROOT / "docs/evidence/novig_spread_probe").iterdir())[-1]
