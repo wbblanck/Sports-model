@@ -1,2 +1,1 @@
 week,game,player_id,market,line,side,player,kickoff,srcs,n_src,cost_M,cost_A,cost_B,cost_T,cost_O,venue_M,venue_A,venue_B,venue_T,venue_O,utc_M,utc_A,utc_B,utc_T,utc_O,opp,phase,close_utc,close_over_dec,close_under_dec,clv_M,clv_A,clv_B,clv_T,clv_O,y,result,profit_M,profit_A,profit_B,profit_T,profit_O
-14,LA|SF,00-0026498,rush_yds,0.5,Under,Matthew Stafford,2026-12-13T21:25:00Z,M+O,2,0.51923,,,,0.5192307692307693,FanDuel,,,,FanDuel,2026-12-11T03:07:57Z,,,,2026-12-11T03:09:53Z,"",sample,,,,,,,,,,pending,,,,,
