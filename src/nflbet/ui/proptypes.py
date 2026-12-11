@@ -44,6 +44,12 @@ TRACKERS = {
                                                  "closest to 50/50 (the Engine tab's definition). Closing-line value as above."),
     "B": ("Engine B paper fills at Novig", "$", "Same as Engine A."),
     "B_main": ("Engine B, main lines only", "$", "The same fills, main lines only (see Engine A, main lines only)."),
+    "B12": ("Engine B-1.2 paper fills at Novig", "$", "Separate paper record for Engine B-1.2 (engine_paper_b12t2/*/fills.csv, from MIN at NE on 2026-12-10), "
+                                                      "rules in docs/engine/paper_rules_b12_t2.md. Same $10 fills and 0.03 edge bar as Engine B above, on the same games. No closing-line value yet."),
+    "B12_main": ("Engine B-1.2, main lines only", "$", "The same B-1.2 fills, main lines only."),
+    "T2": ("T-props-2 (TabPFN on B-1.2 inputs) paper fills at Novig", "$", "Separate paper record for T-props-2, all six markets, same rules and games as B-1.2 above "
+                                                                            "(docs/engine/paper_rules_b12_t2.md). No closing-line value yet."),
+    "T2_main": ("T-props-2, main lines only", "$", "The same T-props-2 fills, main lines only."),
     "T": ("TabPFN rule", "units", "Prop sides the TabPFN rule flagged (pass and rush attempts only), 1 unit at the recorded cost, from the "
                                   "Agreement ledger. TabPFN's forecasts themselves are not bets: see the note below."),
     "O": ("Outliers (props only)", "units", "Prop sides the outliers tracker recorded, 1 unit at the recorded cost, from the Agreement ledger "
@@ -146,14 +152,14 @@ def s1_rows(rec: pl.DataFrame) -> list[dict]:
              "stake": 1.0, "clv": None, "week": r.get("week")} for r in rec.iter_rows(named=True)]
 
 
-def fill_rows(fills: pl.DataFrame | None, led: pl.DataFrame | None) -> dict[str, list[dict]]:
-    """Engine paper fills, per engine. ROI is profit over cost; CLV comes from the Agreement ledger's own leg."""
-    out = {"A": [], "B": []}
+def fill_rows(fills: pl.DataFrame | None, led: pl.DataFrame | None, engines: tuple = ("A", "B")) -> dict[str, list[dict]]:
+    """Engine paper fills, per engine. ROI is profit over cost; CLV comes from the Agreement ledger's own leg (engines it has none for show no CLV)."""
+    out = {e: [] for e in engines}
     if fills is None or not fills.height:
         return out
-    clv: dict[str, dict[tuple, float]] = {"A": {}, "B": {}}
+    clv: dict[str, dict[tuple, float]] = {e: {} for e in engines}
     if led is not None and led.height:
-        for e in ("A", "B"):
+        for e in engines:
             col = f"clv_{e}"
             if col in led.columns:
                 for r in led.filter(pl.col(col).is_not_null()).iter_rows(named=True):
@@ -188,8 +194,13 @@ def tracker_rows(data: dict) -> dict[str, list[dict]]:
         fm = fill_rows(ef.filter(pl.col("main")), led)
     else:
         fm = {"A": [], "B": []}
+    new = ("B12", "T2")                                                       # separate paper record (docs/engine/paper_rules_b12_t2.md)
+    nf = data.get("engine_fills_b12t2")
+    nfill = fill_rows(nf, led, new)
+    nmain = fill_rows(nf.filter(pl.col("main")), led, new) if nf is not None and nf.height and "main" in nf.columns else {e: [] for e in new}
     return {"M": mix_rows(data.get("mix_rec"), data.get("mix_clv")), "S1PA": s1_rows(data.get("pa_rec")), "S1": s1_rows(data.get("rec")),
-            "A": fills["A"], "A_main": fm["A"], "B": fills["B"], "B_main": fm["B"], "T": ledger_rows(led, "T"), "O": ledger_rows(led, "O")}
+            "A": fills["A"], "A_main": fm["A"], "B": fills["B"], "B_main": fm["B"],
+            "B12": nfill["B12"], "B12_main": nmain["B12"], "T2": nfill["T2"], "T2_main": nmain["T2"], "T": ledger_rows(led, "T"), "O": ledger_rows(led, "O")}
 
 
 def breakdown(rows: list[dict]) -> dict:
