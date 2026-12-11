@@ -3,6 +3,7 @@ Saves each market's TabPFN context rows (the fixed random subsample of the fit s
 
   python scripts/props_tb12_freeze.py     writes data/backtests/props_tabpfn_T-props-2_context.npz and ..._frozen.json
 """
+import os as _os; _os.environ.setdefault("ENGINE_B_VERSION", "B-1.2")   # shadow/research: B-1.2 (live default is B-1.1, model.py)
 import hashlib
 import json
 import os

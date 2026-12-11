@@ -1,5 +1,6 @@
 """Descriptive: DraftKings-line log loss per prop market, 2026 weeks 11 and 13 (the weeks with saved live forecasts), for
 DraftKings, Engine A-1.0 (saved), Engine B-1.1 (saved live), and B-1.2 (reconstructed, as engine_b12_2026.py). Same props for all four."""
+import os as _os; _os.environ.setdefault("ENGINE_B_VERSION", "B-1.2")   # shadow/research: B-1.2 (live default is B-1.1, model.py)
 import json
 import numpy as np
 import polars as pl

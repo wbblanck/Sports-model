@@ -3,6 +3,7 @@ then fit on 2024-2025 and score on 2026 weeks 5-13 (ParlayAPI DK). Reads data/ba
 
   python scripts/props_anchor.py
 """
+import os as _os; _os.environ.setdefault("ENGINE_B_VERSION", "B-1.2")   # shadow/research: B-1.2 (live default is B-1.1, model.py)
 import hashlib
 import json
 import sys

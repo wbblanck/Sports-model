@@ -5,6 +5,7 @@ whole list before rows are dropped, which is what a live forecast gives it. Both
 played, listed; 2024-2025 weeks 2-18) with the same seeds; the paired CRPS difference B-1.2 minus B-1.1 per market, week-clustered
 bootstrap, 95%. Descriptive: no pass or fail. Writes docs/engine/b12_vs_b11_live.md.
 """
+import os as _os; _os.environ.setdefault("ENGINE_B_VERSION", "B-1.2")   # shadow/research: B-1.2 (live default is B-1.1, model.py)
 import gzip
 import hashlib
 import json

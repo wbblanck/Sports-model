@@ -1,4 +1,5 @@
 """Descriptive diagnosis after Test S (not a test): B-1.2 pass_att CRPS minus the frozen baseline by week on 2024-2025, and without 2025 week 1."""
+import os as _os; _os.environ.setdefault("ENGINE_B_VERSION", "B-1.2")   # shadow/research: B-1.2 (live default is B-1.1, model.py)
 import sys, json
 sys.path.insert(0, "/home/user/Sports-model/scripts")
 import numpy as np, polars as pl

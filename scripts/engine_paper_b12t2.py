@@ -8,6 +8,7 @@ docs/engine/paper_rules.md (scripts/engine_paper.py); only the forecasts differ.
 The week's nflverse inputs (cut to games before the week) are saved once under 2026_wNN/inputs and reused. Forecasts come from
 scripts/engine_forecast.py --book-cutoffs --no-a --t2, one run per set of injury snapshots the books need.
 """
+import os as _os; _os.environ.setdefault("ENGINE_B_VERSION", "B-1.2")   # shadow/research: B-1.2 (live default is B-1.1, model.py)
 import collections
 import datetime as dt
 import json

@@ -5,6 +5,7 @@
   python scripts/props_ti2.py check                 known answer: the frozen context reproduces the exploration CDFs for the first rows
   python scripts/props_ti2.py confirm --run-once    the one confirm run on 2024-2025 weeks 2-18
 """
+import os as _os; _os.environ.setdefault("ENGINE_B_VERSION", "B-1.2")   # shadow/research: B-1.2 (live default is B-1.1, model.py)
 import glob
 import hashlib
 import json

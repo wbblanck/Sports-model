@@ -3,6 +3,7 @@ the fit and tune seasons) and build the B-1.2 feature table for those seasons. N
 
   python scripts/props_tb12_ingest.py [last season, default 2023]
 """
+import os as _os; _os.environ.setdefault("ENGINE_B_VERSION", "B-1.2")   # shadow/research: B-1.2 (live default is B-1.1, model.py)
 import json
 import sys
 from pathlib import Path

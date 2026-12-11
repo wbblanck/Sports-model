@@ -7,6 +7,7 @@ reads no 2024-2025 table. Needs the 2022-2023 tables in data/cache/engine (nflbe
 
     python scripts/qb_starter_backtest.py [--out PATH] [--weeks 4-18]
 """
+import os as _os; _os.environ.setdefault("ENGINE_B_VERSION", "B-1.2")   # shadow/research: B-1.2 (live default is B-1.1, model.py)
 from __future__ import annotations
 
 import gzip

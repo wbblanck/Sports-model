@@ -4,6 +4,7 @@ snapshots 2026 weeks 5-13. Writes docs/props_tabpfn_b12_price_phase1.md and data
 
   python scripts/props_tb12_price.py
 """
+import os as _os; _os.environ.setdefault("ENGINE_B_VERSION", "B-1.2")   # shadow/research: B-1.2 (live default is B-1.1, model.py)
 import gzip
 import json
 import sys

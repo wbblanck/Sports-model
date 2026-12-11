@@ -9,6 +9,7 @@ earlier-games sums the feature builder already makes.
 
     python scripts/engine_b12_features.py [first_season last_season]    # default 2010 2025; writes features/player_game_b12.parquet
 """
+import os as _os; _os.environ.setdefault("ENGINE_B_VERSION", "B-1.2")   # shadow/research: B-1.2 (live default is B-1.1, model.py)
 from __future__ import annotations
 
 import sys

@@ -4,6 +4,7 @@ price. Writes docs/props_tabpfn_b12_explore.md and data/backtests/props_tabpfn_b
 
   python scripts/props_tb12_explore.py [--placebo]
 """
+import os as _os; _os.environ.setdefault("ENGINE_B_VERSION", "B-1.2")   # shadow/research: B-1.2 (live default is B-1.1, model.py)
 import gzip
 import hashlib
 import json

@@ -1,3 +1,4 @@
+import os as _os; _os.environ.setdefault("ENGINE_B_VERSION", "B-1.2")   # shadow/research: B-1.2 (live default is B-1.1, model.py)
 import sys; sys.path.insert(0,"/home/user/Sports-model/scripts")
 import numpy as np, polars as pl
 import engine_b_tune as T, engine_b12_2026 as X

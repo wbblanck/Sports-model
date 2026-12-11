@@ -6,6 +6,7 @@ Arms: B-1.2 (frozen parameters) and B-1.1 as it runs live (frozen parameters, li
   props:    DraftKings props of weeks 11-13 (engine_test_m screens and matching), log loss of P(over) vs DraftKings' de-vigged P(over);
             B-1.1's saved live forecasts (weeks 11, 13) as a third arm where they exist.
 """
+import os as _os; _os.environ.setdefault("ENGINE_B_VERSION", "B-1.2")   # shadow/research: B-1.2 (live default is B-1.1, model.py)
 import json
 import sys
 
