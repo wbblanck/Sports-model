@@ -60,3 +60,11 @@ One button does not remove the need to click at the right time. Closing prices, 
 records are only useful near kickoff; a game with no snapshot or poll near its kickoff has none, as in docs/scheduler.md.
 Suggested clicks: Thursday/Sunday/Monday about 20 minutes before each kickoff window (props close), once a day for the rest
 (lines and grading), Tuesday after Monday night with "recap" ticked.
+
+## Commit step and same-minute snapshots (2026-12-11)
+On 2026-12-11 (run 48865412578) the main stage's commit step failed and the stage's data was lost: another job had pushed an ESPN injury snapshot
+with the same name (`data/live/injuries/20261211T2008Z_w14.json.gz`, stamped to the minute) a few seconds earlier, which is an add/add conflict that
+`git pull --rebase` cannot resolve. All three commit steps now call `scripts/ci_commit_push.sh`: on a conflict only in snapshot folders
+(`injuries`, `novig_books`, `novig_quotes`, `depth`) it keeps the copy already on the branch and continues; a conflict in any other file still
+fails the step. Checked on a scratch repository: a same-name snapshot collision pushes the rest of the commit and keeps the upstream snapshot;
+a conflict in a records file still exits 1 and leaves the clone clean.
