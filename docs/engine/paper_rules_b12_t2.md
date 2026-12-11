@@ -55,3 +55,13 @@ B-1.2 and T-props-2 (docs/props_tabpfn_b12_price_preregistration.md) is separate
   closing fair price (power de-vig) of the side over the fill's all-in cost, minus 1, with the Agreement tab's own close rules
   (`agreement.find_close`: last quote within 30 minutes of kickoff, same line, hold under 10%). No close, no CLV. It is shown on the
   new Prop types rows. The Agreement ledger and its seventh exception are untouched: B12 and T2 are not flags in it.
+
+## Amendment 2026-12-11 (2) (Will: "Go" on the pre-game view), made before the view was first run
+Pre-game view, as in `docs/engine/paper_rules.md` ("Pre-game view"): `scripts/engine_preview_b12t2.py` applies the rules above to the
+**latest** Novig book recorded so far for every game not yet started, with forecasts rebuilt from nflverse fetched at that run and the
+latest injury snapshot at or before the book's fetch time, for B12 and T2. It writes `data/live/engine_paper_b12t2/2026_wNN/preview.csv`
+(the current view; a started game keeps its last pre-game rows), `preview_log.csv` (every run) and `preview_run.json`, and the dashboard's
+Engine tab shows it under the existing pre-game view as **provisional**. It is not graded and changes nothing above: the official fills still
+use the last book before kickoff and are computed and graded after the games by `scripts/engine_paper_b12t2.py`. T-props-2 needs the TabPFN
+setup, so the view is refreshed by running the script in a Claude session after a Novig recorder run (Refresh all does not run it). No
+order is placed. Books are saved only within `novig_hours` of a kickoff (Refresh all input, default 6), so a game's sides appear from then.

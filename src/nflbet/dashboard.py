@@ -81,6 +81,7 @@ def load(live: Path | None = None) -> dict:
             "engine_fills_b12t2": engine_fills_main(engine_fills(live / "engine_paper_b12t2"), live / "novig_books"),
             "engine_clv_b12t2": _read(live / "engine_paper_b12t2" / "clv.csv"),
             "engine_preview": engine_preview(live / "engine_paper", live / "novig_books"),
+            "engine_preview_b12t2": engine_preview(live / "engine_paper_b12t2", live / "novig_books"),
             "tabpfn": tabpfn_forecasts(live / "tabpfn_forecasts"),
             "out_cur": _read(live / "outliers" / "current.csv"), "out_rec": _read(live / "outliers" / f"records_{SEASON}.csv"),
             "out_sum": _json(live / "outliers" / "summary.json"),
@@ -1854,22 +1855,30 @@ def engine_preview(folder: Path, books: Path | None = None) -> tuple[pl.DataFram
     return df, _json(f.parent / "preview_run.json")
 
 
-def preview_section(pv: tuple[pl.DataFrame, dict | None] | None) -> str:
-    """Pre-game view: each engine's sides with a 0.03+ edge at the latest recorded Novig book. Provisional."""
+SHADOW_NAMES = {"B12": "Engine B-1.2 (shadow)", "T2": "T-props-2 (TabPFN on B-1.2 inputs)"}
+
+
+def preview_section(pv: tuple[pl.DataFrame, dict | None] | None, names: dict | None = None, shadow: bool = False) -> str:
+    """Pre-game view: each engine's sides with a 0.03+ edge at the latest recorded Novig book. Provisional.
+    shadow=True is the B-1.2 / T-props-2 view (docs/engine/paper_rules_b12_t2.md): same layout, worded for models."""
+    names = names or ENGINE_NAMES
+    unit = "model" if shadow else "engine"
     head = ('<section class="block"><div class="sechead"><div><p class="eyebrow">Provisional · paper only · unvalidated</p>'
-            '<h2>Engine sides before kickoff</h2></div></div>'
-            '<p class="lede">Each engine\'s sides with an edge of 0.03 or more against the latest Novig book recorded so far, '
-            'refreshed after every Novig recorder run (the recorder is started by hand, not on a timer). Books are saved only within about 6 hours of a kickoff, so a game\'s sides '
+            f'<h2>{"B-1.2 and T-props-2 sides before kickoff" if shadow else "Engine sides before kickoff"}</h2></div></div>'
+            f'<p class="lede">Each {unit}\'s sides with an edge of 0.03 or more against the latest Novig book recorded so far, '
+            + ('refreshed when someone runs the shadow preview after a Novig recorder run (T-props-2 needs a Claude session, so this is not refreshed by Refresh all). '
+               if shadow else 'refreshed after every Novig recorder run (the recorder is started by hand, not on a timer). ')
+            + 'Books are saved only within about 6 hours of a kickoff, so a game\'s sides '
             'appear from then. Sides can come and go as prices and injury news change; the official fills use the last book '
             'before kickoff and are graded after the week.</p>')
     df, run = pv if pv else (pl.DataFrame(), None)
     if not df.height:
         when = f' Last run {esc(fmt_dt(run["run_utc"].replace("+00:00", "Z")))} ET.' if run else ""
-        return head + f'<p class="waiting">No engine sides yet this week.{when}</p></section>'
+        return head + f'<p class="waiting">No {unit} sides yet this week.{when}</p></section>'
     df = df.with_columns(pl.col("edge").cast(pl.Float64))
     wk = int(df["week"].cast(pl.Int64).max())
     out = head + (f'<p class="note">Week {wk}. Last run {esc(fmt_dt(run["run_utc"].replace("+00:00", "Z")))} ET.</p>' if run else "")
-    out += Cd.engine_overview(df, ENGINE_NAMES, MARKET)
+    out += Cd.engine_overview(df, names, MARKET, unit=unit)
     both = Cd.both_keys(df)
     has_main = "main" in df.columns
     heads = ["Kickoff (ET)", "Player", "Market", "Line", "Side", "Chance", "All-in", "Edge", "Book (ET)"]
@@ -1877,14 +1886,14 @@ def preview_section(pv: tuple[pl.DataFrame, dict | None] | None) -> str:
     def row(r: dict, main: bool) -> list[str]:
         chip = '<span class="mainchip" title="The line closest to 50/50 on Novig for this player and stat">main</span>' if main else ""
         return [esc(r["kickoff_et"]), esc(r["player"]), esc(MARKET.get(r["market"], r["market"])), esc(r["line"]) + chip,
-                esc(r["side"]) + ('<span class="bothchip" title="The other engine has this side too">both</span>'
+                esc(r["side"]) + ('<span class="bothchip" title="The other ' + unit + ' has this side too">both</span>'
                                   if (r[Cd.side_key_col(df)], r["market"], r["line"], r["side"]) in both else ""),
                 Cd.bar_cell(float(r["p"]), 0, 1, r["p"]), esc(r["all_in"]),
                 Cd.bar_cell(r["edge"], 0, 0.15, f'{r["edge"]:.3f}'), esc(fmt_dt(r["book_fetched_utc"]))]
 
     for e in sorted(df["engine"].unique().to_list()):
         d = df.filter(pl.col("engine") == e).sort(["kickoff_et", "edge"], descending=[False, True])
-        nm = esc(ENGINE_NAMES.get(e, e))
+        nm = esc(names.get(e, e))
         if not has_main:
             out += (f'<h3>{nm}: {d.height:,} sides' + (" (first 120 by kickoff, then edge)" if d.height > 120 else "") + '</h3>'
                     + table(heads, [row(r, False) for r in d.head(120).to_dicts()]))
@@ -2103,7 +2112,8 @@ def engine_section(data: dict) -> str:
                         [[esc(w), f'{r["n"]:,}', _ll(r["dk"]), _ll(r.get("A")), _ll(r.get("B"))] for w, r in tm.get("by_week", {}).items()])
                 + table(["Market", "Props", "DraftKings", "A", "B"],
                         [[esc(m), f'{r["n"]:,}', _ll(r["dk"]), _ll(r.get("A")), _ll(r.get("B"))] for m, r in tm.get("by_market", {}).items()]))
-    out = preview_section(data.get("engine_preview")) + head + body + '</section>'
+    out = (preview_section(data.get("engine_preview")) + preview_section(data.get("engine_preview_b12t2"), SHADOW_NAMES, True)
+           + head + body + '</section>')
 
     out += ('<section class="block"><div class="sechead"><div><p class="eyebrow">Paper only · no orders · unvalidated</p>'
             '<h2>Paper fills at Novig</h2></div></div>'
