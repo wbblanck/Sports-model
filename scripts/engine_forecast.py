@@ -167,7 +167,8 @@ def main() -> int:
     for (gid,), game in rows.group_by(["game_id"], maintain_order=True):
         sides = [r for _, r in game.group_by(["team"], maintain_order=True)]
         seed = int.from_bytes(str(gid).encode(), "little") % (2 ** 32)
-        for side_rows, (box, s) in zip(sides, MA.simulate_game(PA, tab, sides, SIMS, np.random.default_rng([0, seed]))):
+        for side_rows, (box, s) in ([] if "--no-a" in sys.argv else
+                                    zip(sides, MA.simulate_game(PA, tab, sides, SIMS, np.random.default_rng([0, seed])))):
             for k, v in accounting.violations(box).items():
                 broke[k] = broke.get(k, 0) + v
             for market, col in FO.MARKETS.items():
@@ -181,6 +182,22 @@ def main() -> int:
             if rows_b[market].any():
                 hists.append(FO.histogram("B", game.filter(pl.Series(rows_b[market])), market, runs[market]))
     fc = pl.concat(hists)
+    if "--t2" in sys.argv:       # paper fills for T-props-2 (docs/engine/paper_rules_b12_t2.md): its CDFs on the B-1.2 rows
+        import engine_b_tune as TUNE
+        from nflbet.engine.challenger import model as CM
+        from nflbet.propsml import arms as ARMS, b12 as B12
+        t2 = ARMS.FrozenT(ROOT / "data" / "backtests" / "props_tabpfn_T-props-2_context.npz")
+        parts = []
+        for market in FO.MARKETS:
+            sub = rows.filter(pl.Series(BL.eligible(rows, market).to_numpy()))
+            if sub.height == 0:
+                continue
+            X, _ = D.matrix(sub, CM.VOLUME[market], False, True)
+            F_ = t2.cdf(market, X, TUNE.KMAX[market])
+            parts.append(pl.DataFrame({"game_id": sub["game_id"], "player_id": sub["player_id"],
+                                       "market": [market] * sub.height,
+                                       "cdf": [[round(float(x), 6) for x in r] for r in F_]}))
+        t2_out = pl.concat(parts)
 
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     man = {"season": season, "week": week, "run_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -191,6 +208,8 @@ def main() -> int:
            "inputs_sha256": {n: sha(df) for n, df in cur.items()}}
     out.mkdir(parents=True, exist_ok=True)
     fc.write_parquet(out / "forecasts.parquet")
+    if "--t2" in sys.argv:
+        t2_out.write_parquet(out / "forecasts_t2.parquet")
     (out / "manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True) + "\n")
     print(json.dumps({k: v for k, v in man.items() if k != "games"}, indent=1))
     ok = all(checks.values()) and not broke

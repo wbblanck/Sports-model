@@ -1,0 +1,33 @@
+{
+ "accounting_violations": {},
+ "commit": "5579ee44ce499bf9fb03f8bb4798f33c615d0bec",
+ "engine_a_frozen_matches": true,
+ "engine_b_frozen_matches": true,
+ "engines": {
+  "A": "A-1.0",
+  "B": "B-1.2"
+ },
+ "fit_tune_features_match_reported": false,
+ "games": {
+  "2026_14_MIN_NE": {
+   "absent_listed": 80,
+   "injury_snapshot": "20261210T2319Z_w14.json.gz",
+   "kickoff_et": "2026-12-10 20:15"
+  }
+ },
+ "games_without_snapshot": [],
+ "inputs_sha256": {
+  "depth": "438aac0a30c76fe04687fb097907ca75b93cb0a79ef327c589c0988270498361",
+  "pbp": "a02c083d8a772057ac2c3d4097cb5b0457261262fb2f0d3be95f90821e126d77",
+  "rosters": "881cede68cd29eba3c7cda9dcb5aa7a3a2eadb306579b7b33124a0e0354cde1b",
+  "sched": "e81adcfe3c9166a6653f464e7b1a197468a98170e5b92f5741f0dfd10fe95a7e",
+  "snaps": "78e654f99667fe1526051ecc2c8fb5b4736db66557e3a12a7b606df95afabfbf",
+  "stats": "e1931b88b279296a812f617aebebc087f026f3aba6f0b3db21de11834b456957"
+ },
+ "player_games": 36,
+ "run_utc": "2026-12-11T00:40:45+00:00",
+ "season": 2026,
+ "sims": 4000,
+ "target_rows_sha256": "d123f26c4034d4e39a5f9371dd1815e49ba02eda016e4471f89b82fb5a0ab201",
+ "week": 14
+}
