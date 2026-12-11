@@ -1,6 +1,6 @@
 {
  "accounting_violations": {},
- "commit": "5579ee44ce499bf9fb03f8bb4798f33c615d0bec",
+ "commit": "acef2f1cc7a6b2af2e90f8fb629700aa4ce0424a",
  "engine_a_frozen_matches": true,
  "engine_b_frozen_matches": true,
  "engines": {
@@ -25,7 +25,7 @@
   "stats": "e1931b88b279296a812f617aebebc087f026f3aba6f0b3db21de11834b456957"
  },
  "player_games": 36,
- "run_utc": "2026-12-11T00:40:45+00:00",
+ "run_utc": "2026-12-11T03:14:47+00:00",
  "season": 2026,
  "sims": 4000,
  "target_rows_sha256": "d123f26c4034d4e39a5f9371dd1815e49ba02eda016e4471f89b82fb5a0ab201",

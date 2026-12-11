@@ -79,6 +79,7 @@ def load(live: Path | None = None) -> dict:
             "engine_paper": _json(live / "engine_paper" / "summary.json"),
             "engine_fills": engine_fills_main(engine_fills(live / "engine_paper"), live / "novig_books"),
             "engine_fills_b12t2": engine_fills_main(engine_fills(live / "engine_paper_b12t2"), live / "novig_books"),
+            "engine_clv_b12t2": _read(live / "engine_paper_b12t2" / "clv.csv"),
             "engine_preview": engine_preview(live / "engine_paper", live / "novig_books"),
             "tabpfn": tabpfn_forecasts(live / "tabpfn_forecasts"),
             "out_cur": _read(live / "outliers" / "current.csv"), "out_rec": _read(live / "outliers" / f"records_{SEASON}.csv"),

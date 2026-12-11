@@ -44,3 +44,14 @@ Nothing here is expected or predicted; the tables are shown as recorded.
 It does not replace B-1.1 in Test M or the paper fills, it does not regenerate any saved forecast, and it does not
 decide the B-1.2 switch (docs/engine/best_model_by_market.md; Will decides). The prospective DraftKings price test for
 B-1.2 and T-props-2 (docs/props_tabpfn_b12_price_preregistration.md) is separate and unchanged.
+
+## Amendment 2026-12-11 (Will: "I agree" to shadow mode and closing-line value), made before any fill of these portfolios was graded
+- **Shadow mode.** `ENGINE_B_VERSION` (src/nflbet/engine/challenger/model.py) selects the Engine B version in a process. The default is
+  **B-1.1, the live version**: Test M, the weekly job, the preview and Refresh all are unchanged, and the frozen record and parameter
+  hash checks pass for B-1.1 (and for B-1.2 when the variable is set). This paper script and the B-1.2 research scripts set B-1.2 at the
+  top. It changes no rule above and no forecast already saved (the week-14 B-1.2 and T-props-2 run reproduced the same 161 and 177
+  candidate fills as before the switch).
+- **Closing-line value.** `scripts/engine_paper_b12t2_clv.py` writes `data/live/engine_paper_b12t2/clv.csv`: for each fill, Pinnacle's
+  closing fair price (power de-vig) of the side over the fill's all-in cost, minus 1, with the Agreement tab's own close rules
+  (`agreement.find_close`: last quote within 30 minutes of kickoff, same line, hold under 10%). No close, no CLV. It is shown on the
+  new Prop types rows. The Agreement ledger and its seventh exception are untouched: B12 and T2 are not flags in it.
