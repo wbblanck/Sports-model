@@ -2,9 +2,9 @@
 
 Rule S1: bet only props where all four signals agree (docs/simulator_confirm.md). NOT validated: in 2025 it
 went 38-23 (+5.2%) on 61 bets, an interval of -16% to +27%. Official pick = the last run before kickoff.
-Updated 2026-12-11 03:07 UTC.
+Updated 2026-12-11 21:42 UTC.
 
-**Season: 15-9, 62.5% wins, +0.88 units, ROI +3.7%** (pending 3, void 1)
+**Season: 15-9, 62.5% wins, +0.88 units, ROI +3.7%** (pending 4, void 1)
 
 | Week | W-L-P | Win % | Units | ROI |
 |---|---|---|---|---|
@@ -18,15 +18,16 @@ Updated 2026-12-11 03:07 UTC.
 News flags (descriptive; S1 unchanged), from ESPN at the pick's run. **Injury against** = an under whose teammate at the same position is Out / Doubtful / IR, or an over whose player is himself listed (from 2026-10-03). **Depth chart against** = the team's listed QB / RB starter differs from its recent usage leader, and the pick is an under on the new starter or an over on the old leader (from 2026-10-03).
 - Injury against: 5-2-0, +1.44 units (pending 0)
 - Depth chart against: 0-0-0 (pending 0)
-- Neither flag against: 10-7-0, -0.56 units (pending 3)
+- Neither flag against: 10-7-0, -0.56 units (pending 4)
 
 ## Picks
 
 | Week | Game | Player | Prop | Side | Line | Odds | News at pick | Result |
 |---|---|---|---|---|---|---|---|---|
-| 14 | DEN@NYJ | Mason Taylor | rec | over | 1.5 | -192 |  | pending |
-| 14 | HOU@WAS | Nico Collins | rec | under | 5.5 | -158 |  | pending |
-| 14 | BUF@GB | Ty Johnson | rec | over | 1.5 | -188 |  | pending |
+| 14 | DEN@NYJ | Geno Smith | rush_yds | under | 4.5 | -121 |  | pending |
+| 14 | HOU@WAS | Nico Collins | rec | under | 5.5 | -154 |  | pending |
+| 14 | TB@BAL | Zay Flowers | rec | under | 6.5 | -150 |  | pending |
+| 14 | BUF@GB | Ty Johnson | rec | over | 1.5 | -181 |  | pending |
 | 13 | KC@LA | Xavier Worthy | rec | over | 1.5 | -173 |  | W |
 | 13 | CIN@CLE | Ja'Marr Chase | rec | under | 7.5 | -150 |  | L |
 | 13 | LAC@TB | Ted Hurst | rec | under | 2.5 | -178 |  | W |

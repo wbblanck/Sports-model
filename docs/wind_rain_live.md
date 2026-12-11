@@ -1,7 +1,7 @@
 # Live wind-and/or-rain unders C1 (unvalidated)
 
 Rules: docs/wind_rain_rules.md. **Not validated.** The rule comes from market-hawk's own look at 2018-2024, which is exploratory. This page records it on games after the rules were committed and grades final scores.
-Updated 2026-12-11T03:10Z.
+Updated 2026-12-11T21:45Z.
 
 ## Record (official picks: forecast wind >= 15 mph or rain/snow >= 1.0 mm)
 
@@ -30,4 +30,4 @@ No graded picks yet.
 | group | graded | unders | pushes |
 |---|---|---|---|
 | flagged | 0 | 0 | 0 |
-| not flagged | 1 | 1 | 0 |
+| not flagged | 2 | 2 | 0 |
