@@ -141,10 +141,11 @@ def test_plan_mode_runs_nothing_and_writes_nothing(tmp_path):
 
 def test_feed_lists_are_ordered_and_consistent():
     keys = [f.key for f in R.main_feeds()]
-    assert keys.index("s1_run") < keys.index("mix_run") < keys.index("agreement") < keys.index("dashboard_file")
-    assert keys.index("s1_grade") > keys.index("s1_run") and keys[-2] == "agreement"
+    assert keys.index("s1_run") < keys.index("mix_run") < keys.index("dashboard_file")
+    assert keys.index("s1_grade") > keys.index("s1_run")
+    assert "agreement" not in keys and [f.key for f in R.agreement_feeds()] == ["agreement"]   # runs after the engine stage
     assert [f.key for f in R.engine_feeds("6")] == ["injuries", "novig", "engine_preview"]
-    for f in R.main_feeds() + R.engine_feeds("6"):
+    for f in R.main_feeds() + R.engine_feeds("6") + R.agreement_feeds():
         for need in f.needs:
             assert need in keys or need == "novig"
         for cmd in f.cmds:
@@ -153,7 +154,7 @@ def test_feed_lists_are_ordered_and_consistent():
 
 def test_nothing_in_the_feed_lists_is_scheduled_or_unfrozen():
     # every command is an existing script run once: no loops (`watch`), no pinger
-    for f in R.main_feeds() + R.engine_feeds("6"):
+    for f in R.main_feeds() + R.engine_feeds("6") + R.agreement_feeds():
         for cmd in f.cmds:
             assert "watch" not in cmd and "--hours" not in cmd[2:3] or f.key == "novig"
 
@@ -165,5 +166,6 @@ def test_workflow_is_manual_only():
     assert list(wf[True]) == ["workflow_dispatch"]                      # no schedule, no push, no workflow_run
     text = (R.ROOT / ".github" / "workflows" / "refresh-all.yml").read_text()
     assert "schedule:" not in text.replace("# ", "#").split("on:")[1].split("jobs:")[0]
-    assert set(wf["jobs"]) == {"main", "engine", "pages"}
-    assert wf["jobs"]["engine"]["needs"] == "main" and wf["jobs"]["pages"]["needs"] == ["main", "engine"]
+    assert set(wf["jobs"]) == {"main", "engine", "agreement", "pages"}
+    assert wf["jobs"]["engine"]["needs"] == "main" and wf["jobs"]["agreement"]["needs"] == ["main", "engine"]
+    assert wf["jobs"]["pages"]["needs"] == ["main", "engine", "agreement"]
