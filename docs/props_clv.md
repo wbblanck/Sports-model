@@ -1,7 +1,7 @@
 # Props mix closing-line value, 2026
 
 Rules: docs/props_clv_rules.md. **Record only, unvalidated**; not part of any pick rule or of PR #27's test.
-Updated 2026-12-09 18:17 UTC. Close = last snapshot 30 minutes or less before kickoff.
+Updated 2026-12-10 23:18 UTC. Close = last snapshot 30 minutes or less before kickoff.
 
 CLV = the pick's expected return at DraftKings' price if the close's no-vig chance is the truth.
 

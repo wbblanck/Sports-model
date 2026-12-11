@@ -1,0 +1,53 @@
+{
+ "commit": "7d98166fecd0cf17b9562387b1d422a46e1157d5",
+ "forecast_rows": 9,
+ "frozen_record_matches": true,
+ "games": {
+  "2026_14_MIN_NE": {
+   "absent_listed": 76,
+   "injury_snapshot": "20261210T0112Z_w14.json.gz",
+   "kickoff_et": "2026-12-10 20:15",
+   "saved_utc": "2026-12-10T19:03:40+00:00"
+  }
+ },
+ "games_without_snapshot": [
+  "2026_14_ATL_CLE",
+  "2026_14_CHI_MIA",
+  "2026_14_DEN_NYJ",
+  "2026_14_HOU_WAS",
+  "2026_14_IND_PHI",
+  "2026_14_KC_CIN",
+  "2026_14_NO_CAR",
+  "2026_14_TB_BAL",
+  "2026_14_TEN_DET",
+  "2026_14_LAC_LV",
+  "2026_14_LA_SF",
+  "2026_14_NYG_SEA",
+  "2026_14_BUF_GB",
+  "2026_14_PIT_JAX"
+ ],
+ "note": "each game is saved once, before its kickoff, and never rewritten; built only from nflverse rows before the target week, the projected active list and the latest injury snapshot before each kickoff",
+ "player_games": 36,
+ "run_utc": "2026-12-10T19:03:40+00:00",
+ "runs": [
+  {
+   "commit": "7d98166fecd0cf17b9562387b1d422a46e1157d5",
+   "games_added": [
+    "2026_14_MIN_NE"
+   ],
+   "inputs_sha256": {
+    "depth": "438aac0a30c76fe04687fb097907ca75b93cb0a79ef327c589c0988270498361",
+    "pbp": "a02c083d8a772057ac2c3d4097cb5b0457261262fb2f0d3be95f90821e126d77",
+    "rosters": "881cede68cd29eba3c7cda9dcb5aa7a3a2eadb306579b7b33124a0e0354cde1b",
+    "sched": "325293ae6cd3c2862e345b3d33d30387574f7118c0198b8a005af14a235bb6cd",
+    "snaps": "78e654f99667fe1526051ecc2c8fb5b4736db66557e3a12a7b606df95afabfbf",
+    "stats": "e1931b88b279296a812f617aebebc087f026f3aba6f0b3db21de11834b456957"
+   },
+   "saved_utc": "2026-12-10T19:03:40+00:00",
+   "target_rows_sha256": "00c312586d64cf4e1f378bd77d6768ca8dbdbf1829d28ee3a72fe70035149b9c"
+  }
+ ],
+ "season": 2026,
+ "version": "T-props-1",
+ "week": 14
+}
