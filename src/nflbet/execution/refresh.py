@@ -272,7 +272,7 @@ def _py(*a: str) -> list[str]:
 
 
 def main_feeds() -> list[Feed]:
-    """Stage 1 (Python 3.11): lines, picks, grading, Pinnacle, outliers, weather trackers, agreement, dashboard file."""
+    """Stage 1 (Python 3.11): lines, picks, grading, Pinnacle, outliers, weather trackers, dashboard file."""
     return [
         Feed("s1_run", "S1 + ATS + best prices (ParlayAPI DK/FD/PrizePicks/Underdog/Sleeper, exchanges)",
              "Player props, Spreads", [_py("scripts/live_s1.py", "run")], quota=True, parlay=True,
@@ -297,8 +297,6 @@ def main_feeds() -> list[Feed]:
              [_py("scripts/wind_rain_live.py", "record"), _py("scripts/wind_rain_live.py", "grade")]),
         Feed("recap", "Weekly recap (tick 'recap' on Tuesday after Monday night)", "Player props",
              [_py("scripts/recap.py")], gap=False, optional_flag="recap"),
-        Feed("agreement", "Agreement ledger rebuild and grading (reads the records above)", "Agreement",
-             [_py("scripts/agreement_live.py", "build")], gap=False),
         Feed("dashboard_file", "Dashboard HTML file in docs/", "Player props", [_py("scripts/dashboard.py")], gap=False),
     ]
 
@@ -315,7 +313,18 @@ def engine_feeds(hours: str) -> list[Feed]:
     ]
 
 
-GROUPS: dict[str, Callable] = {"main": lambda ctx: main_feeds(), "engine": lambda ctx: engine_feeds(ctx.hours)}
+def agreement_feeds() -> list[Feed]:
+    """Stage 3 (Python 3.11): the Agreement ledger. It joins the records of the props mix, the engines, the outliers tracker
+    and TabPFN, so it must run after stages 1 and 2 have committed theirs (it once ran before the engine preview and showed no
+    Engine A or B sides for the new week)."""
+    return [
+        Feed("agreement", "Agreement ledger rebuild and grading (reads the records from stages 1 and 2)", "Agreement",
+             [_py("scripts/agreement_live.py", "build")], gap=False),
+    ]
+
+
+GROUPS: dict[str, Callable] = {"main": lambda ctx: main_feeds(), "engine": lambda ctx: engine_feeds(ctx.hours),
+                               "agreement": lambda ctx: agreement_feeds()}
 
 
 def main(argv: list[str]) -> int:

@@ -1986,8 +1986,8 @@ def agreement_section(data: dict, now: dt.datetime | None = None) -> str:
            '<p class="lede">Each prop side that the props mix (M), Engine A (A), Engine B (B), the TabPFN rule (T) or the outliers tracker (O) '
            'recorded is matched to the others on the exact player, stat, line and side. The letters on a card show who flagged it. '
            'Game lines are not here. Nothing on this tab is a new pick except the TabPFN rule (a forecast that beats the best DraftKings/FanDuel '
-           'price by 3%+, pass and rush attempts only). Engine sides are provisional until the week is run. The page is as old as the last '
-           'time someone started the Agreement job by hand.</p>')
+           'price by 3%+, pass and rush attempts only). Engine sides are provisional until the week is run. The list is as old as the last '
+           'time someone started the Agreement job or Refresh all by hand (the ledger time is shown below).</p>')
     if not s or not s.get("rows"):
         return out + '<p class="waiting">No ledger yet.</p></section>'
     now = now or Lv.now_utc()
