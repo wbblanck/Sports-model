@@ -1,7 +1,7 @@
 # Live wind-and/or-rain unders C1 (unvalidated)
 
 Rules: docs/wind_rain_rules.md. **Not validated.** The rule comes from market-hawk's own look at 2018-2024, which is exploratory. This page records it on games after the rules were committed and grades final scores.
-Updated 2026-12-12T10:08Z.
+Updated 2026-12-12T15:17Z.
 
 ## Record (official picks: forecast wind >= 15 mph or rain/snow >= 1.0 mm)
 
@@ -24,6 +24,8 @@ No graded picks yet.
 
 | week | game | kickoff (UTC) | wind mph | rain mm | trigger | also in 8-15 kn wind tracker | line | under price | points | result | units |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 14 | KC @ CIN | 2026-12-13T18:00Z | 4.0 | 7.5 | rain | no | 48.5 | -113.0 |  | pending |  |
+| 14 | NO @ CAR | 2026-12-13T18:00Z | 2.75 | 1.1 | rain | no | 45.5 | -112.0 |  | pending |  |
 
 ## Descriptive: every recorded outdoor game, flagged or not (not picks)
 
