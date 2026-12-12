@@ -1,9 +1,9 @@
 {
- "rows": 7955,
+ "rows": 7961,
  "unmatched_outliers": 0,
  "phases": {
   "sample": {
-   "rows": 3775,
+   "rows": 3781,
    "with_close": 0,
    "weeks": [
     13,
@@ -371,13 +371,13 @@
     },
     {
      "label": "M",
-     "n": 173,
+     "n": 179,
      "n_src": 1,
      "win": 31,
      "loss": 20,
      "push": 0,
      "void": 3,
-     "pending": 119,
+     "pending": 125,
      "legs": {
       "M": {
        "clv_n": 0,
@@ -916,6 +916,6 @@
   "family": [],
   "any_pass": false
  },
- "built_utc": "2026-12-11T21:46:57Z",
+ "built_utc": "2026-12-12T09:49:48Z",
  "graded": true
 }
