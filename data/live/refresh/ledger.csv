@@ -99,3 +99,6 @@ run_utc,feed,status,seconds,note
 2026-12-12T15:11:38Z,wind,ok,68.6,
 2026-12-12T15:11:38Z,wind_rain,ok,8.1,
 2026-12-12T15:11:38Z,dashboard_file,ok,4.8,
+2026-12-12T15:18:12Z,injuries,ok,2.2,
+2026-12-12T15:18:12Z,novig,ok,3031.3,
+2026-12-12T15:18:12Z,engine_preview,fail,18.1,exit 1: FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/Sports-model/Sports-model/data/live/novig_books/20261212T100935Z/summary.json'
