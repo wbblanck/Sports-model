@@ -1142,3 +1142,19 @@ def test_pregame_fee_from_dec_1():
     always = {"coefficient": "0.03", "charged": "ALWAYS"}
     assert pricing.taker_fee(always, Fraction(3, 10), live=False, at=after) == Fraction(63, 10000)
     assert pricing.PREGAME_FEE_FROM == venues.NV_PREGAME_FROM and float(pricing.PREGAME_FEE_COEF) == venues.NV_PREGAME_COEF
+
+
+def test_preview_skips_a_book_folder_from_a_run_that_was_cut_off(tmp_path, monkeypatch):
+    # 2026-12-12: a run killed at its time limit left books.jsonl.gz but no summary.json, and the preview crashed on it.
+    import datetime as dt
+    import json
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import engine_preview as EV
+    (tmp_path / "20261212T100935Z").mkdir()                                    # cut off: no summary.json
+    done = tmp_path / "20261212T151814Z"
+    done.mkdir()
+    (done / "summary.json").write_text(json.dumps({"books_saved": 0}))        # finished, nothing saved: skipped by the old rule
+    monkeypatch.setattr(EV.EP, "BOOKS", tmp_path)
+    now = dt.datetime(2026, 12, 12, 18, tzinfo=dt.timezone.utc)
+    assert EV.latest_books({"g": ("A|B", "2026-12-13 13:00")}, now).height == 0
