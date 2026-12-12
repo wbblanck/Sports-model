@@ -2,7 +2,7 @@
 
 Rule S1: bet only props where all four signals agree (docs/simulator_confirm.md). NOT validated: in 2025 it
 went 38-23 (+5.2%) on 61 bets, an interval of -16% to +27%. Official pick = the last run before kickoff.
-Updated 2026-12-11 21:42 UTC.
+Updated 2026-12-12 09:46 UTC.
 
 **Season: 15-9, 62.5% wins, +0.88 units, ROI +3.7%** (pending 4, void 1)
 
@@ -24,9 +24,9 @@ News flags (descriptive; S1 unchanged), from ESPN at the pick's run. **Injury ag
 
 | Week | Game | Player | Prop | Side | Line | Odds | News at pick | Result |
 |---|---|---|---|---|---|---|---|---|
-| 14 | DEN@NYJ | Geno Smith | rush_yds | under | 4.5 | -121 |  | pending |
-| 14 | HOU@WAS | Nico Collins | rec | under | 5.5 | -154 |  | pending |
-| 14 | TB@BAL | Zay Flowers | rec | under | 6.5 | -150 |  | pending |
+| 14 | TEN@DET | Jameson Williams | rec | under | 4.5 | -166 |  | pending |
+| 14 | HOU@WAS | Nico Collins | rec | under | 5.5 | -149 |  | pending |
+| 14 | TB@BAL | Zay Flowers | rec | under | 6.5 | -140 |  | pending |
 | 14 | BUF@GB | Ty Johnson | rec | over | 1.5 | -181 |  | pending |
 | 13 | KC@LA | Xavier Worthy | rec | over | 1.5 | -173 |  | W |
 | 13 | CIN@CLE | Ja'Marr Chase | rec | under | 7.5 | -150 |  | L |
