@@ -53,7 +53,7 @@ def latest_books(games: dict, now: dt.datetime) -> pl.DataFrame:
     """Quote rows at SIZE for games not started, keeping per contract the latest fresh book."""
     keys = {k: g for g, (k, ko) in games.items() if FO.kickoff_utc(ko) > now}
     rows = []
-    for stamp in sorted(p.name for p in EP.BOOKS.iterdir() if p.is_dir()):
+    for stamp in sorted(p.name for p in EP.BOOKS.iterdir() if p.is_dir() and (p / "summary.json").exists()):   # a run with no summary.json (stopped early) is skipped
         summ = json.loads((EP.BOOKS / stamp / "summary.json").read_text())
         if summ.get("books_saved", 0) == 0:
             continue

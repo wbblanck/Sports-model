@@ -67,7 +67,7 @@ def med(x):
 
 
 def main() -> int:
-    stamps = sorted(p.name for p in SNAPS.iterdir() if p.is_dir() and json.loads((p / "summary.json").read_text()).get("books_saved", 0) > 0)
+    stamps = sorted(p.name for p in SNAPS.iterdir() if p.is_dir() and (p / "summary.json").exists() and json.loads((p / "summary.json").read_text()).get("books_saved", 0) > 0)
     all_rows, report, checked, mismatched, lost = [], [], 0, 0, collections.Counter()
     for stamp in stamps:
         snap = Q.load(SNAPS / stamp)

@@ -48,7 +48,7 @@ def last_books(week: int) -> pl.DataFrame:
     games = game_ids(week)
     keys = {k: g for g, (k, _) in games.items()}
     rows = []
-    for stamp in sorted(p.name for p in BOOKS.iterdir() if p.is_dir()):
+    for stamp in sorted(p.name for p in BOOKS.iterdir() if p.is_dir() and (p / "summary.json").exists()):   # a run with no summary.json (stopped early) is skipped
         summ = json.loads((BOOKS / stamp / "summary.json").read_text())
         if summ.get("books_saved", 0) == 0:
             continue
