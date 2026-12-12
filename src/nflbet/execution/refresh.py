@@ -94,6 +94,7 @@ class Feed:
     alert_file: str | None = None                          # a file the script writes to say it could not do its job
     skip_marker: str | None = None                         # output text meaning "the script's own guard skipped"
     optional_flag: str | None = None                       # Ctx attribute that must be true for this feed to run
+    timeout: int = 1500                                    # seconds each command may run (the Novig books step needs about 50 minutes for a 120 h window)
     env: dict = dc.field(default_factory=dict)
 
 
@@ -197,7 +198,8 @@ def skip_reason(feed: Feed, ctx: Ctx) -> str | None:
 
 # ------------------------------------------------------------------------------------------ running
 
-def run_feed(feed: Feed, ctx: Ctx, timeout: int = 1500) -> Result:
+def run_feed(feed: Feed, ctx: Ctx, timeout: int | None = None) -> Result:
+    timeout = feed.timeout if timeout is None else timeout
     reason = skip_reason(feed, ctx)
     if reason:
         return Result(feed.key, "skipped", reason)
@@ -301,12 +303,18 @@ def main_feeds() -> list[Feed]:
     ]
 
 
+# About 0.6 s a book and at most 5,000 books is about 50 minutes; the 25-minute limit every other step has cut a 120 h run off at
+# 2,418 books (2026-12-12). Stays under both the engine job's 90 minutes and the 60-minute rule for how old a book may be.
+NOVIG_TIMEOUT = 3300
+
+
 def engine_feeds(hours: str) -> list[Feed]:
     """Stage 2 (Python 3.13, pinned packages): ESPN injuries, Novig books, engine paper preview."""
     return [
         Feed("injuries", "ESPN injury snapshot (free)", "Engine", [_py("scripts/fetch/injury_snapshot.py")]),
         Feed("novig", f"Novig books (full depth: the six engine markets within {hours} h, other types within 6 h)", "Engine, Props mix prices",
-             [_py("scripts/fetch/novig_books.py", "--hours", hours, "--other-hours", "6")]),
+             [_py("scripts/fetch/novig_books.py", "--hours", hours, "--other-hours", "6")],
+             timeout=NOVIG_TIMEOUT),
         Feed("engine_preview", "Engine paper pre-game view (reads the books just saved)", "Engine",
              [_py("scripts/engine_ingest.py", "2010-2025"), _py("scripts/engine_preview.py")], gap=False,
              needs=("novig",), env={"PYTHONPATH": "scripts"}),
