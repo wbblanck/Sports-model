@@ -89,6 +89,9 @@ def main() -> int:
     games = games_of(week, inputs)
     EP.game_ids = lambda w: games                       # books are matched to this week's games, with no Test M manifest
     books = EP.last_books(week)
+    now = dt.datetime.now(dt.timezone.utc)                  # a game that has not kicked off has no final book and no result: leave it out
+    played = [g for g, (_, ko) in games.items() if FO.kickoff_utc(ko) <= now]
+    books = books.filter(pl.col("game_id").is_in(played)) if books.height else books
     fills = []
     if books.height:
         paths = forecasts_for(games, books, out / "forecasts", inputs, week)
