@@ -169,3 +169,10 @@ def test_workflow_is_manual_only():
     assert set(wf["jobs"]) == {"main", "engine", "agreement", "pages"}
     assert wf["jobs"]["engine"]["needs"] == "main" and wf["jobs"]["agreement"]["needs"] == ["main", "engine"]
     assert wf["jobs"]["pages"]["needs"] == ["main", "engine", "agreement"]
+
+
+def test_novig_books_step_gets_more_than_the_default_time_limit():
+    feeds = {f.key: f for f in R.engine_feeds("120")}
+    assert feeds["novig"].timeout == R.NOVIG_TIMEOUT >= 50 * 60       # 5,000 books at ~0.6 s each; 25 min cut a 120 h run off at 2,418
+    assert feeds["novig"].timeout < 60 * 60                           # books older than 60 min after the catalog read are rejected
+    assert feeds["injuries"].timeout == 1500
