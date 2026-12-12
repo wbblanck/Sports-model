@@ -28,8 +28,8 @@ on:
         type: boolean
         default: true
       novig_hours:
-        description: "Novig books for the six engine markets, games starting within this many hours (6 on game day; 120 for an early look at the weekend, about 50 minutes)"
-        default: "6"
+        description: "Novig books for the six engine markets, games starting within this many hours. 120 (default): the whole slate, soonest games first, about 50 minutes. Use 6 for a quick run on game day. Untick engine to skip books entirely."
+        default: "120"
       pages:
         description: "Rebuild and deploy the public dashboard at the end"
         type: boolean
