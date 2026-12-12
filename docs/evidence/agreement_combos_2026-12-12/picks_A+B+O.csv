@@ -1,0 +1,21 @@
+week,game,player,market,line,side,srcs,cost_M,cost_A,cost_B,cost_T,cost_O,res,y_new,phase
+11,ARI|KC,Patrick Mahomes,pass_att,30.5,Over,A+B+O,,0.51,0.51,,0.505,win,39.0,descriptive
+11,ARI|KC,Tyler Allgeier,rush_att,9.5,Under,A+B+O,,0.5122,0.5122,,0.49,win,7.0,descriptive
+11,BAL|CAR,Jalen Coker,rec,3.5,Under,A+B+O,,0.46,0.46,,0.4599999999999999,loss,4.0,descriptive
+11,BAL|CAR,Jalen Coker,rec_yds,43.5,Under,A+B+O,,0.51,0.51,,0.485,loss,47.0,descriptive
+11,BAL|CAR,Mark Andrews,rec_yds,33.5,Under,A+B+O,,0.5,0.5,,0.47,win,14.0,descriptive
+11,BAL|CAR,Mark Andrews,rec_yds,34.5,Under,A+B+O,,0.53,0.53,,0.495,win,14.0,descriptive
+11,BUF|MIA,Caleb Douglas,rec_yds,48.5,Under,A+B+O,,0.51,0.51,,0.48,win,30.0,descriptive
+11,BUF|MIA,Kevin Coleman,rec_yds,4.5,Over,A+B+O,,0.485,0.485,,0.485,loss,0.0,descriptive
+11,CHI|NO,Luther Burden,rec_yds,59.5,Under,A+B+O,,0.49,0.49,,0.505,win,10.0,descriptive
+11,DAL|TEN,Cam Ward,pass_att,35.5,Under,A+B+O,,0.46,0.46,,0.475,win,30.0,descriptive
+11,DET|TB,Baker Mayfield,pass_yds,211.5,Under,A+B+O,,0.505,0.505,,0.495,win,187.0,descriptive
+11,DET|TB,Kenneth Gainwell,rush_yds,17.5,Over,A+B+O,,0.485,0.485,,0.485,loss,16.0,descriptive
+11,LAC|NYJ,Omarion Hampton,rush_att,15.5,Under,A+B+O,,0.475,0.475,,0.47,win,14.0,descriptive
+11,DEN|LV,Jaylen Waddle,rec,3.5,Under,A+B+O,,0.45,0.45,,0.4399999999999999,win,3.0,descriptive
+11,DEN|LV,Jonah Coleman,rush_att,16.5,Under,M+A+B+O,0.53,0.53,0.53,,0.53,loss,24.0,descriptive
+11,JAX|NYG,Parker Washington,rec_yds,64.5,Under,A+B+O,,0.5,0.5,,0.4599999999999999,loss,103.0,descriptive
+11,MIN|SF,Jordan Mason,rush_yds,38.5,Under,A+B+O,,0.495,0.495,,0.485,win,38.0,descriptive
+11,CIN|WAS,Austin Ekeler,rush_yds,12.5,Over,A+B+O,,0.49,0.49,,0.4649999999999999,win,41.0,descriptive
+11,CIN|WAS,Chig Okonkwo,rec_yds,43.5,Under,A+B+O,,0.555,0.555,,0.5,loss,66.0,descriptive
+14,MIN|NE,Tommy DeVito,pass_att,29.5,Over,A+B+O,,0.3921,0.3921,,0.457248,win,33.0,sample

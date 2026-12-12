@@ -1,0 +1,6 @@
+week,game,player_id,market,line,side,player,kickoff,srcs,n_src,cost_M,cost_A,cost_B,cost_T,cost_O,venue_M,venue_A,venue_B,venue_T,venue_O,utc_M,utc_A,utc_B,utc_T,utc_O,opp,phase,close_utc,close_over_dec,close_under_dec,clv_M,clv_A,clv_B,clv_T,clv_O,y,result,profit_M,profit_A,profit_B,profit_T,profit_O,ledger_result,res,y_new
+11,JAX|NYG,00-0040718,rec,0.5,Under,Travis Hunter,2026-11-22T21:25:00Z,A,1,,0.3834,,,,,Novig,,,,,2026-11-22T20:54:00Z,,,,,descriptive,,,,,,,,,0.0,win,,1.6082420448617631,,,,win,loss,1.0
+13,NYG|SF,00-0029892,rec_yds,2.5,Under,Kyle Juszczyk,2026-12-06T17:59:57Z,A,1,,0.5624,,,,,Novig,,,,,2026-12-06T15:08:15Z,,,,,sample,,,,,,,,,,void,,0.0,,,,void,win,0.0
+13,NYG|SF,00-0029892,rec_yds,9.5,Under,Kyle Juszczyk,2026-12-06T17:59:58Z,A,1,,0.7112,,,,,Novig,,,,,2026-12-06T15:08:16Z,,,,,sample,,,,,,,,,,void,,0.0,,,,void,win,0.0
+13,NYG|SF,00-0029892,rec,0.5,Under,Kyle Juszczyk,2026-12-06T18:00:00Z,A,1,,0.4624,,,,,Novig,,,,,2026-12-06T15:07:48Z,,,,,sample,,,,,,,,,,void,,0.0,,,,void,win,0.0
+13,NYG|SF,00-0029892,rec_yds,3.5,Under,Kyle Juszczyk,2026-12-06T18:00:01Z,A,1,,0.5075,,,,,Novig,,,,,2026-12-06T15:07:49Z,,,,,sample,,,,,,,,,,void,,0.0,,,,void,win,0.0

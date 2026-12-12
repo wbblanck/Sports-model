@@ -1,0 +1,35 @@
+week,game,player,market,line,side,srcs,cost_M,cost_A,cost_B,cost_T,cost_O,res,y_new,phase
+13,ATL|DET,Jahmyr Gibbs,rush_att,20.5,Over,B+T,,,0.5125,0.504950495049505,,loss,17.0,sample
+13,ATL|DET,Jared Goff,pass_att,31.5,Over,A+B+T,,0.5125,0.5125,0.5098039215686274,,loss,29.0,sample
+13,CHI|JAX,D'Andre Swift,rush_att,12.5,Under,A+B+T,,0.5425,0.5425,0.5238095238095238,,win,12.0,sample
+13,CHI|JAX,Kyle Monangai,rush_att,8.5,Over,B+T,,,0.5225,0.5073891625615764,,win,12.0,sample
+13,CIN|CLE,Quinshon Judkins,rush_att,13.5,Under,A+B+T,,0.4675,0.4675,0.4975124378109453,,win,12.0,sample
+13,CIN|CLE,Samaje Perine,rush_att,8.5,Under,B+T,,,0.4223,0.4975124378109453,,win,7.0,sample
+13,GB|NO,Josh Jacobs,rush_att,15.5,Under,M+A+B+T,0.55357,0.6221,0.6221,0.5535714285714286,,loss,18.0,sample
+13,GB|NO,Travis Etienne,rush_att,12.5,Under,A+B+T,,0.4875,0.4875,0.495049504950495,,loss,17.0,sample
+13,LAC|TB,Baker Mayfield,pass_att,28.5,Under,B+T,,,0.5674,0.54337899543379,,win,27.0,sample
+13,NYG|SF,Brock Purdy,pass_att,30.5,Over,A+B+T,,0.4725,0.4725,0.5515695067264574,,win,34.0,sample
+13,NYG|SF,Kaelon Black,rush_att,7.5,Under,A+B+T,,0.4624,0.4624,0.5169082125603864,,win,6.0,sample
+13,TEN|WAS,Cam Ward,pass_att,31.5,Over,A+B+T,,0.4273,0.4273,0.5024875621890548,,loss,25.0,sample
+13,TEN|WAS,Jacory Croskey-Merritt,rush_att,14.5,Under,M+A+B+T,0.54338,0.5524,0.5524,0.54337899543379,,win,14.0,sample
+13,TEN|WAS,Jayden Daniels,pass_att,27.5,Over,A+B+T,,0.5774,0.5774,0.5555555555555556,,loss,4.0,sample
+13,TEN|WAS,Jayden Daniels,rush_att,5.5,Under,A+B+T,,0.4323,0.4323,0.4739336492890995,,win,1.0,sample
+13,TEN|WAS,Tony Pollard,rush_att,20.5,Under,A+B+T,,0.5275,0.5275,0.5348837209302325,,loss,37.0,sample
+13,ARI|PHI,Joe Milton III,pass_att,30.5,Under,B+T,,,0.5275,0.5098039215686274,,win,28.0,sample
+13,ARI|PHI,Joe Milton III,rush_att,5.5,Under,A+B+T,,0.4775,0.4775,0.4629629629629629,,win,5.0,sample
+13,ARI|PHI,Saquon Barkley,rush_att,14.5,Under,M+A+B+T,0.52153,0.5325,0.5325,0.5215311004784688,,win,13.0,sample
+13,ARI|PHI,Tyler Allgeier,rush_att,17.5,Under,M+A+B+T,0.53488,0.4825,0.4825,0.5348837209302325,,loss,29.0,sample
+13,DEN|MIA,Bo Nix,pass_att,31.5,Under,B+T,,,0.6072,0.5370370370370371,,win,27.0,sample
+13,DEN|MIA,Jonah Coleman,rush_att,19.5,Under,A+B+T,,0.5325,0.5325,0.5192307692307693,,win,18.0,sample
+13,DEN|MIA,Ollie Gordon II,rush_att,15.5,Under,A+B+T,,0.5275,0.5275,0.5475113122171946,,win,7.0,sample
+13,BUF|NE,Josh Allen,pass_att,27.5,Over,A+B+T,,0.5275,0.5275,0.5073891625615764,,win,31.0,sample
+13,BUF|NE,Rhamondre Stevenson,rush_att,13.5,Under,M+A+B+T,0.53704,0.5325,0.5325,0.5370370370370371,,loss,17.0,sample
+13,CAR|MIN,Aaron Jones,rush_att,9.5,Under,A+B+T,,0.5175,0.5175,0.5145631067961165,,loss,11.0,sample
+13,CAR|MIN,Chuba Hubbard,rush_att,17.5,Over,A+B+T,,0.4925,0.4925,0.5121951219512195,,loss,11.0,sample
+13,CAR|MIN,Jordan Mason,rush_att,13.5,Under,A+B+T,,0.5624,0.5624,0.5412844036697247,,loss,14.0,sample
+13,CAR|MIN,Kirk Cousins,pass_att,33.5,Under,B+T,,,0.5325,0.5348837209302325,,loss,42.0,sample
+14,MIN|NE,Aaron Jones,rush_att,9.5,Under,A+B+T,,0.5225,0.5225,0.5145631067961165,,loss,10.0,sample
+14,MIN|NE,Corey Kiner,rush_att,5.5,Over,A+B+T,,0.5375,0.5375,0.5495495495495496,,loss,5.0,sample
+14,MIN|NE,Jordan Mason,rush_att,12.5,Under,A+B+T,,0.5325,0.5325,0.5348837209302325,,win,12.0,sample
+14,MIN|NE,Kirk Cousins,pass_att,32.5,Under,B+T,,,0.5025,0.5098039215686274,,loss,38.0,sample
+14,MIN|NE,Rhamondre Stevenson,rush_att,14.5,Under,M+A+B+T,0.5025,0.5025,0.5025,0.5348837209302325,,win,13.0,sample
