@@ -1,7 +1,7 @@
 # Props mix live tracker, 2026
 
 Rules: docs/mix_live_rules.md. **Unvalidated.** A pick is a side the M1 mix gives 55% or more, at DraftKings' price.
-Updated 2026-12-12 09:48 UTC.
+Updated 2026-12-12 09:53 UTC.
 
 **Picks: 342-251, -21.91 units, ROI -3.7%** (125 pending, 7 void).
 
