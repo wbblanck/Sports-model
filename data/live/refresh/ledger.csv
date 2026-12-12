@@ -88,3 +88,4 @@ run_utc,feed,status,seconds,note
 2026-12-12T10:04:24Z,dashboard_file,ok,4.5,
 2026-12-12T10:09:31Z,injuries,ok,3.6,
 2026-12-12T10:09:31Z,novig,fail,1500.1,timed out after 25 min
+2026-12-12T10:35:11Z,agreement,ok,4.9,
