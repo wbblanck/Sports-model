@@ -1,9 +1,9 @@
 {
- "rows": 10995,
+ "rows": 10967,
  "unmatched_outliers": 0,
  "phases": {
   "sample": {
-   "rows": 6815,
+   "rows": 6787,
    "with_close": 0,
    "weeks": [
     13,
@@ -118,13 +118,13 @@
     },
     {
      "label": "M+A+B",
-     "n": 32,
+     "n": 29,
      "n_src": 3,
      "win": 4,
      "loss": 5,
      "push": 0,
      "void": 0,
-     "pending": 23,
+     "pending": 20,
      "legs": {
       "M": {
        "clv_n": 0,
@@ -184,13 +184,13 @@
     },
     {
      "label": "A+B",
-     "n": 2131,
+     "n": 2113,
      "n_src": 2,
      "win": 530,
      "loss": 701,
      "push": 0,
      "void": 0,
-     "pending": 900,
+     "pending": 882,
      "legs": {
       "A": {
        "clv_n": 0,
@@ -210,13 +210,13 @@
     },
     {
      "label": "A+O",
-     "n": 5,
+     "n": 6,
      "n_src": 2,
      "win": 0,
      "loss": 2,
      "push": 0,
      "void": 0,
-     "pending": 3,
+     "pending": 4,
      "legs": {
       "A": {
        "clv_n": 0,
@@ -314,13 +314,13 @@
     },
     {
      "label": "M+B",
-     "n": 14,
+     "n": 15,
      "n_src": 2,
      "win": 6,
      "loss": 3,
      "push": 0,
      "void": 0,
-     "pending": 5,
+     "pending": 6,
      "legs": {
       "M": {
        "clv_n": 0,
@@ -366,13 +366,13 @@
     },
     {
      "label": "A",
-     "n": 3043,
+     "n": 3045,
      "n_src": 1,
      "win": 753,
      "loss": 841,
      "push": 0,
      "void": 12,
-     "pending": 1437,
+     "pending": 1439,
      "legs": {
       "A": {
        "clv_n": 0,
@@ -385,13 +385,13 @@
     },
     {
      "label": "B",
-     "n": 1342,
+     "n": 1332,
      "n_src": 1,
      "win": 280,
      "loss": 380,
      "push": 0,
      "void": 6,
-     "pending": 676,
+     "pending": 666,
      "legs": {
       "B": {
        "clv_n": 0,
@@ -423,13 +423,13 @@
     },
     {
      "label": "O",
-     "n": 8,
+     "n": 7,
      "n_src": 1,
      "win": 0,
      "loss": 1,
      "push": 0,
      "void": 0,
-     "pending": 7,
+     "pending": 6,
      "legs": {
       "O": {
        "clv_n": 0,
@@ -949,6 +949,6 @@
   "family": [],
   "any_pass": false
  },
- "built_utc": "2026-12-13T16:12:20Z",
+ "built_utc": "2026-12-13T17:18:22Z",
  "graded": true
 }
