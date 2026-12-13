@@ -1,0 +1,1109 @@
+kickoff_et,game,player,market,line,side,flags,main,cost_M,cost_A,cost_B,cost_T,cost_O,groups,n_groups
+13:00,ATL|CLE,Andy Dalton,rush_yds,9.5,Over,A,False,,0.2505,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,ATL|CLE,Andy Dalton,rush_yds,14.5,Over,A,False,,0.1589,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,ATL|CLE,Andy Dalton,rush_yds,19.5,Over,A,False,,0.0976,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,ATL|CLE,Denzel Boston,rec,1.5,Over,B,False,,,0.7359,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,ATL|CLE,Denzel Boston,rec,2.5,Over,B,True,,,0.5075,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+13:00,ATL|CLE,Denzel Boston,rec,3.5,Over,B,False,,,0.3012,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,ATL|CLE,Denzel Boston,rec,4.5,Over,B,False,,,0.1691,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,ATL|CLE,Denzel Boston,rec,5.5,Over,B,False,,,0.0822,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,ATL|CLE,Denzel Boston,rec,6.5,Over,B,False,,,0.0566,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,ATL|CLE,Drake London,rec,2.5,Over,B,False,,,0.8342,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,ATL|CLE,Drake London,rec,3.5,Over,B,False,,,0.6766,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,ATL|CLE,Drake London,rec,4.5,Over,B,True,,,0.5075,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+13:00,ATL|CLE,Drake London,rec,5.5,Over,B,False,,,0.3568,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,ATL|CLE,Drake London,rec,6.5,Over,A+B,False,,0.2302,0.2302,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,ATL|CLE,Drake London,rec,7.5,Over,A+B,False,,0.1385,0.1385,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,ATL|CLE,Drake London,rec,8.5,Over,A+B,False,,0.0873,0.0873,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,ATL|CLE,Drake London,rec,9.5,Over,B,False,,,0.0668,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,ATL|CLE,Drake London,rec_yds,59.5,Over,A+B,False,,0.4675,0.4675,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Drake London,rec_yds,69.5,Over,A+B,False,,0.3921,0.3921,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Drake London,rec_yds,79.5,Over,A+B,False,,0.3164,0.3164,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Drake London,rec_yds,89.5,Over,A+B,False,,0.2302,0.2302,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Drake London,rec_yds,99.5,Over,A+B,False,,0.1691,0.1691,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Drake London,rec_yds,109.5,Over,A+B,False,,0.1181,0.1181,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Drake London,rec_yds,119.5,Over,A+B,False,,0.0873,0.0873,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Dylan Sampson,rec,2.5,Under,B,True,,,0.4323,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+13:00,ATL|CLE,Dylan Sampson,rush_att,12.5,Under,M+A,True,0.55752,0.5873,,,,"rush_att M contains (47 picks 30-17, +16.3%)",1
+13:00,ATL|CLE,Dylan Sampson,rush_yds,49.5,Under,A,False,,0.6122,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,ATL|CLE,Harold Fannin Jr.,rec,2.5,Over,B,False,,,0.726,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,ATL|CLE,Harold Fannin Jr.,rec,3.5,Over,B,True,,,0.5574,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+13:00,ATL|CLE,Harold Fannin Jr.,rec,4.5,Over,B,False,,,0.3669,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,ATL|CLE,Harold Fannin Jr.,rec,5.5,Over,A+B,False,,0.2353,0.2353,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,ATL|CLE,Harold Fannin Jr.,rec,6.5,Over,A+B,False,,0.1385,0.1385,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,ATL|CLE,Jahan Dotson,rec,0.5,Over,B,False,,,0.8293,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,ATL|CLE,Jahan Dotson,rec,1.5,Over,A+B,True,,0.4926,0.4926,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,ATL|CLE,Jahan Dotson,rec,2.5,Over,A+B,False,,0.2607,0.2607,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,ATL|CLE,Jahan Dotson,rec,3.5,Over,A+B,False,,0.1181,0.1181,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,ATL|CLE,Jahan Dotson,rec_yds,18.5,Over,A+B,True,,0.5175,0.5175,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,ATL|CLE,Jahan Dotson,rec_yds,19.5,Over,A+B,False,,0.5075,0.5075,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Jahan Dotson,rec_yds,20.5,Over,A+B,False,,0.4825,0.4825,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Jahan Dotson,rec_yds,21.5,Over,A+B,False,,0.4775,0.4775,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Jerry Jeudy,rec,1.5,Over,A+B,True,,0.4273,0.4273,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,ATL|CLE,Kevin Concepcion,rec,3.5,Over,B,True,,,0.4925,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+13:00,ATL|CLE,Kevin Concepcion,rec,4.5,Over,B,False,,,0.3265,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,ATL|CLE,Kyle Pitts,rec,1.5,Over,B,False,,,0.7901,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,ATL|CLE,Kyle Pitts,rec,2.5,Over,A+B,True,,0.5325,0.5325,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,ATL|CLE,Kyle Pitts,rec,3.5,Over,A+B,False,,0.3417,0.3417,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,ATL|CLE,Kyle Pitts,rec,4.5,Over,A+B,False,,0.1895,0.1895,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,ATL|CLE,Kyle Pitts,rec,5.5,Over,A+B,False,,0.1181,0.1181,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,ATL|CLE,Kyle Pitts,rec_yds,9.5,Over,A+B,False,,0.7655,0.7655,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Kyle Pitts,rec_yds,14.5,Over,A+B,False,,0.6667,0.6667,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Kyle Pitts,rec_yds,19.5,Over,A+B,False,,0.5674,0.5674,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Kyle Pitts,rec_yds,20.5,Over,A+B,False,,0.5674,0.5674,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Kyle Pitts,rec_yds,21.5,Over,A+B,True,,0.5314,0.5314,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,ATL|CLE,Kyle Pitts,rec_yds,22.5,Over,A+B,False,,0.525,0.525,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Kyle Pitts,rec_yds,23.5,Over,A+B,False,,0.5225,0.5225,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Kyle Pitts,rec_yds,24.5,Over,A+B,False,,0.4725,0.4725,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Kyle Pitts,rec_yds,25.5,Over,A+B,False,,0.4775,0.4775,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Kyle Pitts,rec_yds,29.5,Over,A+B,False,,0.3871,0.3871,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Kyle Pitts,rec_yds,39.5,Over,A+B,False,,0.2455,0.2455,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Kyle Pitts,rec_yds,49.5,Over,A+B,False,,0.1487,0.1487,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Kyle Pitts,rec_yds,59.5,Over,A+B,False,,0.0873,0.0873,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Kyle Pitts,rec_yds,69.5,Over,A+B,False,,0.0668,0.0668,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,ATL|CLE,Raheim Sanders,rush_att,8.5,Under,M+A,True,0.53248,0.5275,,,,"rush_att M contains (47 picks 30-17, +16.3%)",1
+13:00,ATL|CLE,Raheim Sanders,rush_yds,24.5,Under,A,False,,0.4323,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,ATL|CLE,Raheim Sanders,rush_yds,26.5,Under,A,False,,0.4424,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,ATL|CLE,Raheim Sanders,rush_yds,27.5,Under,A,False,,0.4825,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,ATL|CLE,Raheim Sanders,rush_yds,28.5,Under,A,False,,0.5194,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,ATL|CLE,Raheim Sanders,rush_yds,29.5,Under,A,True,,0.4975,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,ATL|CLE,Shedeur Sanders,pass_att,28.5,Under,B,True,,,0.5225,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_att,29.5,Under,B,False,,,0.5574,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_att,30.5,Under,B,False,,,0.731,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,124.5,Under,B,False,,,0.215,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,149.5,Under,B,False,,,0.3316,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,174.5,Under,B,False,,,0.4624,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,178.5,Under,B,False,,,0.5275,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,179.5,Under,B,False,,,0.4875,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,180.5,Under,B,False,,,0.4975,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,181.5,Under,B,True,,,0.5475,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,182.5,Under,B,False,,,0.6865,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,183.5,Under,B,False,,,0.6915,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,184.5,Under,B,False,,,0.5175,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,185.5,Under,B,False,,,0.5475,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,186.5,Under,B,False,,,0.7014,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,187.5,Under,B,False,,,0.642,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,188.5,Under,B,False,,,0.7211,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,189.5,Under,B,False,,,0.642,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,191.5,Under,B,False,,,0.642,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,192.5,Under,B,False,,,0.642,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,195.5,Under,B,False,,,0.642,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,196.5,Under,B,False,,,0.7704,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,197.5,Under,B,False,,,0.7802,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,198.5,Under,B,False,,,0.7655,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,199.5,Under,B,False,,,0.6171,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,200.5,Under,B,False,,,0.7655,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,224.5,Under,B,False,,,0.7458,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,249.5,Under,B,False,,,0.8342,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,274.5,Under,B,False,,,0.9222,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,pass_yds,299.5,Under,B,False,,,0.9368,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,ATL|CLE,Shedeur Sanders,rush_yds,39.5,Over,A,False,,0.3366,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,ATL|CLE,Shedeur Sanders,rush_yds,49.5,Over,A,False,,0.215,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,ATL|CLE,Shedeur Sanders,rush_yds,59.5,Over,A,False,,0.1334,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,ATL|CLE,Shedeur Sanders,rush_yds,69.5,Over,A,False,,0.0925,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,BAL|TB,Baker Mayfield,pass_att,29.5,Under,B,True,,,0.5574,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+13:00,BAL|TB,Baker Mayfield,pass_yds,149.5,Under,B,False,,,0.2201,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Baker Mayfield,pass_yds,174.5,Under,B,False,,,0.3467,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Baker Mayfield,pass_yds,199.5,Under,B,False,,,0.4675,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Baker Mayfield,pass_yds,203.5,Under,B,False,,,0.6519,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Baker Mayfield,pass_yds,204.5,Under,B,False,,,0.5125,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Baker Mayfield,pass_yds,205.5,Under,B,True,,,0.5674,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Baker Mayfield,pass_yds,206.5,Under,B,False,,,0.5475,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Baker Mayfield,pass_yds,207.5,Under,B,False,,,0.6568,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Baker Mayfield,pass_yds,208.5,Under,B,False,,,0.6667,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Baker Mayfield,pass_yds,209.5,Under,B,False,,,0.6568,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Baker Mayfield,pass_yds,224.5,Under,B,False,,,0.637,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Baker Mayfield,pass_yds,249.5,Under,B,False,,,0.7596,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Baker Mayfield,pass_yds,274.5,Under,B,False,,,0.8636,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Baker Mayfield,rush_att,3.5,Over,B,True,,,0.4624,,,"main rush_att B contains (59 picks 32-27, +6.8%)",1
+13:00,BAL|TB,Baker Mayfield,rush_att,3.5,Under,M,False,0.57082,,,,,"rush_att M contains (47 picks 30-17, +16.3%)",1
+13:00,BAL|TB,Baker Mayfield,rush_yds,9.5,Under,A,False,,0.3669,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,BAL|TB,Baker Mayfield,rush_yds,14.5,Under,A,False,,0.4925,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,BAL|TB,Baker Mayfield,rush_yds,15.5,Under,A,True,,0.5125,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,BAL|TB,Bucky Irving,rec,1.5,Under,A+B,False,,0.1997,0.1997,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,BAL|TB,Bucky Irving,rec,2.5,Under,A+B,False,,0.3871,0.3871,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,BAL|TB,Bucky Irving,rec,3.5,Under,A+B,True,,0.5624,0.5624,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,BAL|TB,Bucky Irving,rec,4.5,Under,A+B,False,,0.7655,0.7655,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,BAL|TB,Bucky Irving,rec,5.5,Under,A+B,False,,0.8734,0.8734,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,BAL|TB,Bucky Irving,rec_yds,9.5,Under,A+B,False,,0.2962,0.2962,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Bucky Irving,rec_yds,14.5,Under,A+B,False,,0.4072,0.4072,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Bucky Irving,rec_yds,19.5,Under,A+B,True,,0.5275,0.5275,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,BAL|TB,Bucky Irving,rec_yds,20.5,Under,A+B,False,,0.5375,0.5375,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Bucky Irving,rec_yds,24.5,Under,A+B,False,,0.6221,0.6221,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Bucky Irving,rec_yds,29.5,Under,A+B,False,,0.7063,0.7063,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Bucky Irving,rush_att,20.5,Under,A+B,True,,0.5225,0.5225,,,"main rush_att A+B exact (26 picks 15-11, +11.8%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+13:00,BAL|TB,Chris Godwin,rec,2.5,Over,B,True,,,0.4975,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+13:00,BAL|TB,Chris Godwin,rec,3.5,Over,B,False,,,0.2962,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,BAL|TB,Chris Godwin,rec_yds,19.5,Over,A+B,True,,0.5275,0.5275,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,BAL|TB,Derrick Henry,rec,0.5,Under,B,False,,,0.1997,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,BAL|TB,Derrick Henry,rec,1.5,Under,B,True,,,0.4122,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+13:00,BAL|TB,Derrick Henry,rec,2.5,Under,M+B,False,0.63699,,0.637,,,"rec B contains (668 picks 316-352, +10.4%) | rec M+B contains (40 picks 25-15, +9.2%)",2
+13:00,BAL|TB,Derrick Henry,rec_yds,19.5,Over,A+B,False,,0.286,0.286,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Derrick Henry,rec_yds,24.5,Over,A+B,False,,0.215,0.215,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Derrick Henry,rec_yds,29.5,Over,A+B,False,,0.1589,0.1589,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Emeka Egbuka,rec,2.5,Under,A+B,False,,0.2708,0.2708,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,BAL|TB,Emeka Egbuka,rec,3.5,Under,A+B,True,,0.4474,0.4474,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,BAL|TB,Emeka Egbuka,rec,4.5,Under,B,False,,,0.6519,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,BAL|TB,Ja'Kobi Lane,rec,0.5,Under,A+B,False,,0.1691,0.1691,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,BAL|TB,Ja'Kobi Lane,rec,1.5,Under,A+B,False,,0.3619,0.3619,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,BAL|TB,Ja'Kobi Lane,rec,3.5,Under,A+B,False,,0.7851,0.7851,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,BAL|TB,Ja'Kobi Lane,rec_yds,9.5,Under,A+B,False,,0.286,0.286,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ja'Kobi Lane,rec_yds,14.5,Under,A+B,False,,0.377,0.377,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ja'Kobi Lane,rec_yds,15.5,Under,A+B,False,,0.4122,0.4122,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ja'Kobi Lane,rec_yds,16.5,Under,A+B,False,,0.4524,0.4524,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ja'Kobi Lane,rec_yds,17.5,Under,A+B,False,,0.4675,0.4675,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ja'Kobi Lane,rec_yds,19.5,Under,A+B,False,,0.4424,0.4424,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ja'Kobi Lane,rec_yds,24.5,Under,A+B,True,,0.5225,0.5225,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,BAL|TB,Ja'Kobi Lane,rec_yds,27.5,Under,A+B,False,,0.6281,0.6281,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ja'Kobi Lane,rec_yds,28.5,Under,A+B,False,,0.632,0.632,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ja'Kobi Lane,rec_yds,29.5,Under,A+B,False,,0.6072,0.6072,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ja'Kobi Lane,rec_yds,39.5,Under,A+B,False,,0.726,0.726,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Jacoby Brissett,pass_att,36.5,Under,B,False,,,0.7458,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+13:00,BAL|TB,Jacoby Brissett,pass_yds,243.5,Under,B,False,,,0.6072,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Jacoby Brissett,pass_yds,244.5,Under,B,False,,,0.6022,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Jacoby Brissett,pass_yds,245.5,Under,B,False,,,0.6618,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Jacoby Brissett,pass_yds,246.5,Under,B,False,,,0.6072,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Jacoby Brissett,pass_yds,250.5,Under,B,False,,,0.6816,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Jacoby Brissett,pass_yds,251.5,Under,B,False,,,0.6865,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Jacoby Brissett,pass_yds,252.5,Under,B,False,,,0.6964,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Jacoby Brissett,pass_yds,253.5,Under,B,False,,,0.7014,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Jacoby Brissett,pass_yds,254.5,Under,B,False,,,0.7112,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Jacoby Brissett,pass_yds,299.5,Under,B,False,,,0.8146,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,BAL|TB,Jacoby Brissett,rush_yds,3.5,Over,A,False,,0.5724,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,BAL|TB,Jacoby Brissett,rush_yds,4.5,Over,A,True,,0.5275,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,BAL|TB,Jacoby Brissett,rush_yds,5.5,Over,A,False,,0.4775,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,BAL|TB,Jacoby Brissett,rush_yds,9.5,Over,A,False,,0.3467,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,BAL|TB,Jacoby Brissett,rush_yds,14.5,Over,A,False,,0.2251,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,BAL|TB,Jacoby Brissett,rush_yds,19.5,Over,A,False,,0.1487,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,BAL|TB,Jacoby Brissett,rush_yds,24.5,Over,A,False,,0.0925,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,BAL|TB,Jacoby Brissett,rush_yds,29.5,Over,A,False,,0.0668,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,BAL|TB,Justice Hill,rush_att,5.5,Over,B,True,,,0.4635,,,"main rush_att B contains (59 picks 32-27, +6.8%)",1
+13:00,BAL|TB,Justice Hill,rush_att,5.5,Under,M+A,True,0.58506,0.5867,,,,"rush_att M contains (47 picks 30-17, +16.3%)",1
+13:00,BAL|TB,Justice Hill,rush_yds,9.5,Under,A,False,,0.3063,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,BAL|TB,Justice Hill,rush_yds,14.5,Under,A,False,,0.4374,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,BAL|TB,Justice Hill,rush_yds,18.5,Under,A,True,,0.5225,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,BAL|TB,Justice Hill,rush_yds,19.5,Under,A,False,,0.5375,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,BAL|TB,Sean Tucker,rush_yds,7.5,Under,A,True,,0.5375,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,BAL|TB,Sean Tucker,rush_yds,9.5,Under,A,False,,0.5923,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,BAL|TB,Sean Tucker,rush_yds,19.5,Under,A,False,,0.7753,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,BAL|TB,Ted Hurst,rec_yds,9.5,Under,A+B,False,,0.2099,0.2099,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ted Hurst,rec_yds,14.5,Under,A+B,False,,0.281,0.281,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ted Hurst,rec_yds,19.5,Under,A+B,False,,0.3417,0.3417,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ted Hurst,rec_yds,24.5,Under,A+B,False,,0.4173,0.4173,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ted Hurst,rec_yds,25.5,Under,A+B,False,,0.4775,0.4775,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ted Hurst,rec_yds,26.5,Under,A+B,False,,0.4775,0.4775,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ted Hurst,rec_yds,27.5,Under,A+B,False,,0.4524,0.4524,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ted Hurst,rec_yds,29.5,Under,A+B,False,,0.4524,0.4524,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ted Hurst,rec_yds,30.5,Under,A+B,True,,0.5075,0.5075,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,BAL|TB,Ted Hurst,rec_yds,31.5,Under,A+B,False,,0.5025,0.5025,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ted Hurst,rec_yds,39.5,Under,A+B,False,,0.5973,0.5973,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ted Hurst,rec_yds,49.5,Under,A+B,False,,0.6964,0.6964,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ted Hurst,rec_yds,59.5,Under,A+B,False,,0.7999,0.7999,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Ted Hurst,rec_yds,69.5,Under,A+B,False,,0.8587,0.8587,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Zay Flowers,rec,3.5,Under,A+B,False,,0.1793,0.1793,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,BAL|TB,Zay Flowers,rec,4.5,Under,A+B,False,,0.2962,0.2962,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,BAL|TB,Zay Flowers,rec,5.5,Under,A+B,False,,0.4273,0.4273,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,BAL|TB,Zay Flowers,rec,6.5,Under,A+B,True,,0.5624,0.5624,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,BAL|TB,Zay Flowers,rec_yds,39.5,Under,A+B,False,,0.1793,0.1793,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Zay Flowers,rec_yds,49.5,Under,A+B,False,,0.2455,0.2455,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Zay Flowers,rec_yds,59.5,Under,A+B,False,,0.3518,0.3518,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Zay Flowers,rec_yds,66.5,Under,A+B,False,,0.4624,0.4624,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Zay Flowers,rec_yds,67.5,Under,A+B,False,,0.4624,0.4624,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Zay Flowers,rec_yds,68.5,Under,A+B,False,,0.4624,0.4624,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Zay Flowers,rec_yds,69.5,Under,A+B,False,,0.4374,0.4374,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Zay Flowers,rec_yds,75.5,Under,A+B,False,,0.5325,0.5325,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Zay Flowers,rec_yds,76.5,Under,A+B,False,,0.5325,0.5325,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Zay Flowers,rec_yds,77.5,Under,A+B,False,,0.5325,0.5325,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Zay Flowers,rec_yds,78.5,Under,A+B,False,,0.5325,0.5325,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Zay Flowers,rec_yds,79.5,Under,A+B,True,,0.5075,0.5075,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,BAL|TB,Zay Flowers,rec_yds,80.5,Under,A+B,False,,0.5325,0.5325,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Zay Flowers,rec_yds,89.5,Under,A+B,False,,0.6022,0.6022,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Zay Flowers,rec_yds,99.5,Under,A+B,False,,0.6964,0.6964,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Zay Flowers,rec_yds,109.5,Under,A+B,False,,0.7704,0.7704,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,BAL|TB,Zay Flowers,rec_yds,119.5,Under,A+B,False,,0.8244,0.8244,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CAR|NO,Alvin Kamara,rush_yds,3.5,Over,A,True,,0.4534,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,CAR|NO,Alvin Kamara,rush_yds,9.5,Over,A,False,,0.2658,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Audric Estime,rush_att,10.5,Under,M+A+B,True,0.57735,0.5774,0.5774,,,"rush_att M contains (47 picks 30-17, +16.3%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+13:00,CAR|NO,Bryce Young,rush_yds,0.5,Under,A,False,,0.5025,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Bryce Young,rush_yds,1.5,Under,A,False,,0.4775,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Bryce Young,rush_yds,9.5,Under,A,False,,0.7753,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Chris Olave,rec,4.5,Over,B,False,,,0.6127,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CAR|NO,Chris Olave,rec,5.5,Over,B,True,,,0.4518,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+13:00,CAR|NO,Chris Olave,rec,6.5,Over,B,False,,,0.3164,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CAR|NO,Chris Olave,rec,7.5,Over,A+B,False,,0.1997,0.1997,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,CAR|NO,Chris Olave,rec,8.5,Over,B,False,,,0.1283,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CAR|NO,Chris Olave,rec,9.5,Over,B,False,,,0.0873,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CAR|NO,Chuba Hubbard,rush_att,19.5,Under,A+B,True,,0.4624,0.4624,,,"main rush_att A+B exact (26 picks 15-11, +11.8%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+13:00,CAR|NO,Chuba Hubbard,rush_att,20.5,Under,M,False,0.56332,,,,,"rush_att M contains (47 picks 30-17, +16.3%)",1
+13:00,CAR|NO,Chuba Hubbard,rush_yds,86.5,Under,A,False,,0.5917,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Chuba Hubbard,rush_yds,109.5,Under,A,False,,0.7605,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Devaughn Vele,rec,1.5,Over,B,False,,,0.7753,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CAR|NO,Devaughn Vele,rec,2.5,Over,B,True,,,0.5724,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+13:00,CAR|NO,Devaughn Vele,rec,3.5,Over,B,False,,,0.3568,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CAR|NO,Devaughn Vele,rec,4.5,Over,A+B,False,,0.1946,0.1946,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,CAR|NO,Devaughn Vele,rec,5.5,Over,A+B,False,,0.1078,0.1078,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,CAR|NO,Devaughn Vele,rec,6.5,Over,B,False,,,0.0668,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CAR|NO,Jordyn Tyson,rec_yds,69.5,Over,A+B,False,,0.1487,0.1487,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CAR|NO,Noah Fant,rec,1.5,Over,A+B,True,,0.4825,0.4825,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,CAR|NO,Noah Fant,rec,2.5,Over,A+B,False,,0.2455,0.2455,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,CAR|NO,Noah Fant,rec,3.5,Over,A+B,False,,0.1078,0.1078,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,CAR|NO,Noah Fant,rec,4.5,Over,A+B,False,,0.0566,0.0566,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,CAR|NO,Noah Fant,rec_yds,19.5,Over,A+B,False,,0.3467,0.3467,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CAR|NO,Noah Fant,rec_yds,24.5,Over,A+B,False,,0.2607,0.2607,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CAR|NO,Noah Fant,rec_yds,29.5,Over,A+B,False,,0.1997,0.1997,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CAR|NO,Spencer Rattler,rush_yds,9.5,Under,A,False,,0.377,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Spencer Rattler,rush_yds,14.5,Under,A,True,,0.5125,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,CAR|NO,Spencer Rattler,rush_yds,15.5,Under,A,False,,0.5375,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Spencer Rattler,rush_yds,16.5,Under,A,False,,0.6717,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Spencer Rattler,rush_yds,17.5,Under,A,False,,0.6618,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Spencer Rattler,rush_yds,18.5,Under,A,False,,0.7051,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Spencer Rattler,rush_yds,19.5,Under,A,False,,0.637,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Spencer Rattler,rush_yds,24.5,Under,A,False,,0.7408,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Spencer Rattler,rush_yds,29.5,Under,A,False,,0.8097,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Tetairoa McMillan,rec,2.5,Under,A+B,False,,0.1538,0.1538,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,CAR|NO,Tetairoa McMillan,rec,3.5,Under,A+B,False,,0.2962,0.2962,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,CAR|NO,Tetairoa McMillan,rec,4.5,Under,A+B,True,,0.4574,0.4574,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,CAR|NO,Tetairoa McMillan,rec,5.5,Under,A+B,False,,0.6221,0.6221,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,CAR|NO,Tetairoa McMillan,rec_yds,24.5,Under,A+B,False,,0.1334,0.1334,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CAR|NO,Tetairoa McMillan,rec_yds,29.5,Under,A+B,False,,0.1691,0.1691,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CAR|NO,Tetairoa McMillan,rec_yds,39.5,Under,A+B,False,,0.2505,0.2505,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CAR|NO,Tetairoa McMillan,rec_yds,49.5,Under,A+B,False,,0.3467,0.3467,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CAR|NO,Tetairoa McMillan,rec_yds,59.5,Under,A+B,False,,0.4323,0.4323,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CAR|NO,Tetairoa McMillan,rec_yds,64.5,Under,A+B,False,,0.4775,0.4775,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CAR|NO,Tetairoa McMillan,rec_yds,67.5,Under,A+B,False,,0.5025,0.5025,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CAR|NO,Tetairoa McMillan,rec_yds,68.5,Under,A+B,False,,0.5075,0.5075,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CAR|NO,Tetairoa McMillan,rec_yds,69.5,Under,A+B,True,,0.5175,0.5175,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,CAR|NO,Tetairoa McMillan,rec_yds,79.5,Under,A+B,False,,0.637,0.637,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CAR|NO,Tetairoa McMillan,rec_yds,89.5,Under,A+B,False,,0.7162,0.7162,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CAR|NO,Tetairoa McMillan,rec_yds,99.5,Under,A+B,False,,0.7704,0.7704,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CAR|NO,Travis Etienne Jr.,rush_yds,24.5,Under,A,False,,0.2099,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Travis Etienne Jr.,rush_yds,29.5,Under,A,False,,0.2708,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Travis Etienne Jr.,rush_yds,39.5,Under,A,False,,0.3971,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Travis Etienne Jr.,rush_yds,47.5,Under,A,False,,0.5368,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Travis Etienne Jr.,rush_yds,48.5,Under,A,False,,0.5075,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Travis Etienne Jr.,rush_yds,49.5,Under,A,True,,0.5225,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,CAR|NO,Travis Etienne Jr.,rush_yds,59.5,Under,A,False,,0.642,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Travis Etienne Jr.,rush_yds,69.5,Under,A,False,,0.7556,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Travis Etienne Jr.,rush_yds,79.5,Under,A,False,,0.8293,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CAR|NO,Travis Etienne Jr.,rush_yds,89.5,Under,A,False,,0.8929,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CHI|MIA,Caleb Williams,pass_att,28.5,Under,B,False,,,0.5624,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+13:00,CHI|MIA,Caleb Williams,pass_att,29.5,Under,B,True,,,0.5375,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+13:00,CHI|MIA,Caleb Williams,pass_att,30.5,Under,B,False,,,0.5375,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+13:00,CHI|MIA,Caleb Williams,pass_yds,149.5,Under,B,False,,,0.1283,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,CHI|MIA,Caleb Williams,pass_yds,174.5,Under,B,False,,,0.2251,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,CHI|MIA,Caleb Williams,pass_yds,199.5,Under,B,False,,,0.3518,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,CHI|MIA,Caleb Williams,pass_yds,224.5,Under,B,False,,,0.4775,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,CHI|MIA,Caleb Williams,pass_yds,228.5,Under,B,False,,,0.5375,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,CHI|MIA,Caleb Williams,pass_yds,229.5,Under,B,False,,,0.5624,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,CHI|MIA,Caleb Williams,pass_yds,233.5,Under,B,False,,,0.6072,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,CHI|MIA,Caleb Williams,pass_yds,249.5,Under,B,False,,,0.637,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,CHI|MIA,Caleb Williams,pass_yds,274.5,Under,B,False,,,0.7556,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,CHI|MIA,Caleb Williams,rush_yds,9.5,Under,A,False,,0.4474,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CHI|MIA,Caleb Williams,rush_yds,12.5,Under,A,True,,0.5075,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,CHI|MIA,Caleb Williams,rush_yds,14.5,Under,A,False,,0.5973,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CHI|MIA,D'Andre Swift,rec,3.5,Over,B,False,,,0.2505,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CHI|MIA,D'Andre Swift,rec,4.5,Over,B,False,,,0.1436,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CHI|MIA,Jaylen Wright,rush_yds,21.5,Under,A,False,,0.5175,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CHI|MIA,Jaylen Wright,rush_yds,24.5,Under,A,False,,0.4675,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CHI|MIA,Jaylen Wright,rush_yds,25.5,Under,A,False,,0.6221,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CHI|MIA,Jaylen Wright,rush_yds,26.5,Under,A,False,,0.5075,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CHI|MIA,Jaylen Wright,rush_yds,27.5,Under,A,True,,0.5325,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,CHI|MIA,Kalif Raymond,rec_yds,39.5,Over,A+B,False,,0.2302,0.2302,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CHI|MIA,Kalif Raymond,rec_yds,49.5,Over,A+B,False,,0.1487,0.1487,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CHI|MIA,Kalif Raymond,rec_yds,59.5,Over,A+B,False,,0.0925,0.0925,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CHI|MIA,Kaytron Allen,rush_att,7.5,Under,M+A,True,0.47847,0.5175,,,,"rush_att M contains (47 picks 30-17, +16.3%)",1
+13:00,CHI|MIA,Kaytron Allen,rush_yds,24.5,Under,A,False,,0.4875,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CHI|MIA,Kaytron Allen,rush_yds,25.5,Under,A,True,,0.5075,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,CHI|MIA,Kaytron Allen,rush_yds,26.5,Under,A,False,,0.4925,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CHI|MIA,Kaytron Allen,rush_yds,28.5,Under,A,False,,0.6469,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CHI|MIA,Kaytron Allen,rush_yds,29.5,Under,A,False,,0.5524,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CHI|MIA,Kaytron Allen,rush_yds,30.5,Under,A,False,,0.6865,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CHI|MIA,Kyle Monangai,rush_att,14.5,Under,A+B,True,,0.2556,0.2556,,,"main rush_att A+B exact (26 picks 15-11, +11.8%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+13:00,CHI|MIA,Kyle Monangai,rush_att,18.5,Under,M,False,0.53271,,,,,"rush_att M contains (47 picks 30-17, +16.3%)",1
+13:00,CHI|MIA,Luther Burden III,rec,2.5,Under,B,False,,,0.215,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CHI|MIA,Luther Burden III,rec,3.5,Under,B,False,,,0.377,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CHI|MIA,Luther Burden III,rec,4.5,Under,B,True,,,0.5466,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+13:00,CHI|MIA,Rome Odunze,rec,3.5,Over,B,True,,,0.5425,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+13:00,CHI|MIA,Rome Odunze,rec,4.5,Over,B,False,,,0.3568,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CHI|MIA,Rome Odunze,rec,5.5,Over,B,False,,,0.2251,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CHI|MIA,Rome Odunze,rec,6.5,Over,B,False,,,0.1283,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Andrei Iosivas,rec,1.5,Over,B,True,,,0.5175,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+13:00,CIN|KC,Andrei Iosivas,rec,2.5,Over,B,False,,,0.2759,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Andrei Iosivas,rec,3.5,Over,B,False,,,0.1283,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Andrei Iosivas,rec,4.5,Over,B,False,,,0.072,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Chase Brown,rec,1.5,Under,A+B,False,,0.164,0.164,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,CIN|KC,Chase Brown,rec,2.5,Under,A+B,False,,0.3366,0.3366,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,CIN|KC,Chase Brown,rec,3.5,Under,A+B,True,,0.4875,0.4875,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,CIN|KC,Chase Brown,rec,4.5,Under,A+B,False,,0.6964,0.6964,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,CIN|KC,Chase Brown,rec,5.5,Under,B,False,,,0.8342,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Chase Brown,rec,6.5,Under,B,False,,,0.9076,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Chase Brown,rec,7.5,Under,B,False,,,0.9534,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Chase Brown,rec_yds,14.5,Under,A+B,False,,0.3871,0.3871,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Chase Brown,rec_yds,19.5,Under,A+B,False,,0.4875,0.4875,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Chase Brown,rush_att,8.5,Over,A+B,True,,0.4825,0.4825,,,"main rush_att A+B exact (26 picks 15-11, +11.8%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+13:00,CIN|KC,Chase Brown,rush_yds,14.5,Over,A,False,,0.7999,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Chase Brown,rush_yds,27.5,Over,A,False,,0.6122,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Chase Brown,rush_yds,32.5,Over,A,False,,0.5125,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Chase Brown,rush_yds,33.5,Over,A,False,,0.5125,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Chase Brown,rush_yds,89.5,Over,A,False,,0.0668,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Cyrus Allen,rec,1.5,Over,B,True,,,0.372,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+13:00,CIN|KC,Cyrus Allen,rec,2.5,Over,B,False,,,0.1691,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Cyrus Allen,rec,3.5,Over,B,False,,,0.0771,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Cyrus Allen,rec_yds,11.5,Under,A+B,False,,0.4875,0.4875,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Emmett Johnson,rec,1.5,Over,B,False,,,0.6816,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Emmett Johnson,rec,2.5,Over,B,True,,,0.4374,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+13:00,CIN|KC,Emmett Johnson,rec,3.5,Over,B,False,,,0.2556,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Emmett Johnson,rec,4.5,Over,B,False,,,0.1385,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Emmett Johnson,rec,5.5,Over,B,False,,,0.0822,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Ja'Marr Chase,rec,5.5,Under,A+B,False,,0.3366,0.3366,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,CIN|KC,Ja'Marr Chase,rec,6.5,Under,A+B,True,,0.4574,0.4574,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,CIN|KC,Ja'Marr Chase,rec,7.5,Under,M+B,False,0.56897,,0.5923,,,"rec B contains (668 picks 316-352, +10.4%) | rec M+B contains (40 picks 25-15, +9.2%)",2
+13:00,CIN|KC,Ja'Marr Chase,rec,8.5,Under,B,False,,,0.7063,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Ja'Marr Chase,rec_yds,69.5,Under,A+B,False,,0.4072,0.4072,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Ja'Marr Chase,rec_yds,79.5,Under,A+B,False,,0.4875,0.4875,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Ja'Marr Chase,rec_yds,84.5,Under,A+B,True,,0.5375,0.5375,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,CIN|KC,Ja'Marr Chase,rec_yds,85.5,Under,A+B,False,,0.5222,0.5222,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Jack Endries,rec_yds,29.5,Over,A+B,False,,0.1589,0.1589,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Joe Burrow,pass_yds,276.5,Under,B,False,,,0.6271,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,CIN|KC,Joe Burrow,pass_yds,349.5,Under,B,False,,,0.8587,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,CIN|KC,Joe Burrow,pass_yds,374.5,Under,B,False,,,0.9271,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,CIN|KC,Joe Burrow,rush_yds,7.5,Over,A,True,,0.5425,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,CIN|KC,Joe Burrow,rush_yds,8.5,Over,A,False,,0.5025,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Joe Burrow,rush_yds,9.5,Over,A,False,,0.4725,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Joe Burrow,rush_yds,14.5,Over,A,False,,0.3114,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Joe Burrow,rush_yds,19.5,Over,A,False,,0.2099,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Joe Burrow,rush_yds,24.5,Over,A,False,,0.1436,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Joe Burrow,rush_yds,29.5,Over,A,False,,0.0976,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Josh Downs,rec,1.5,Under,A+B,False,,0.1181,0.1181,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,CIN|KC,Josh Downs,rec,2.5,Under,A+B,False,,0.2505,0.2505,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,CIN|KC,Josh Downs,rec,3.5,Under,A+B,True,,0.4323,0.4323,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,CIN|KC,Josh Downs,rec,4.5,Under,M+A+B,False,0.61089,0.6122,0.6122,,,"rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | rec M+B contains (40 picks 25-15, +9.2%)",3
+13:00,CIN|KC,Josh Downs,rec,5.5,Under,A+B,False,,0.7507,0.7507,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,CIN|KC,Josh Downs,rec,6.5,Under,A+B,False,,0.8587,0.8587,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,CIN|KC,Josh Downs,rec,7.5,Under,A+B,False,,0.9271,0.9271,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,CIN|KC,Josh Downs,rec_yds,14.5,Under,A+B,False,,0.1691,0.1691,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Josh Downs,rec_yds,19.5,Under,A+B,False,,0.1946,0.1946,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Josh Downs,rec_yds,24.5,Under,A+B,False,,0.2455,0.2455,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Josh Downs,rec_yds,29.5,Under,A+B,False,,0.3164,0.3164,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Josh Downs,rec_yds,39.5,Under,A+B,False,,0.4273,0.4273,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Josh Downs,rec_yds,44.5,Under,A+B,False,,0.5075,0.5075,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Josh Downs,rec_yds,45.5,Under,A+B,False,,0.5075,0.5075,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Josh Downs,rec_yds,46.5,Under,A+B,False,,0.5125,0.5125,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Josh Downs,rec_yds,47.5,Under,A+B,False,,0.5125,0.5125,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Josh Downs,rec_yds,48.5,Under,A+B,False,,0.4875,0.4875,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Josh Downs,rec_yds,49.5,Under,A+B,True,,0.5125,0.5125,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,CIN|KC,Josh Downs,rec_yds,50.5,Under,A+B,False,,0.642,0.642,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Josh Downs,rec_yds,59.5,Under,A+B,False,,0.642,0.642,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Josh Downs,rec_yds,69.5,Under,A+B,False,,0.7359,0.7359,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Josh Downs,rec_yds,79.5,Under,A+B,False,,0.7802,0.7802,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Josh Downs,rec_yds,89.5,Under,A+B,False,,0.8783,0.8783,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Josh Downs,rec_yds,99.5,Under,A+B,False,,0.9125,0.9125,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Kenneth Walker III,rec,1.5,Over,B,False,,,0.731,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Kenneth Walker III,rec,2.5,Over,B,True,,,0.4975,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+13:00,CIN|KC,Kenneth Walker III,rec,3.5,Over,B,False,,,0.3114,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Kenneth Walker III,rec,4.5,Over,B,False,,,0.1691,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Kenneth Walker III,rush_att,18.5,Under,A+B,True,,0.5923,0.5923,,,"main rush_att A+B exact (26 picks 15-11, +11.8%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+13:00,CIN|KC,Mike Gesicki,rec,0.5,Over,B,False,,,0.8244,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Mike Gesicki,rec,1.5,Over,B,True,,,0.5475,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+13:00,CIN|KC,Mike Gesicki,rec,2.5,Over,B,False,,,0.3164,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Mike Gesicki,rec,3.5,Over,B,False,,,0.1436,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Patrick Mahomes,pass_att,35.5,Over,B,False,,,0.4574,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+13:00,CIN|KC,Patrick Mahomes,rush_yds,9.5,Under,A,False,,0.4223,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Patrick Mahomes,rush_yds,10.5,Under,A,False,,0.5175,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Patrick Mahomes,rush_yds,11.5,Under,A,False,,0.4875,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Patrick Mahomes,rush_yds,12.5,Under,A,True,,0.4925,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,CIN|KC,Patrick Mahomes,rush_yds,13.5,Under,A,False,,0.5475,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Patrick Mahomes,rush_yds,14.5,Under,A,False,,0.5823,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Patrick Mahomes,rush_yds,19.5,Under,A,False,,0.6964,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Patrick Mahomes,rush_yds,24.5,Under,A,False,,0.7851,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Patrick Mahomes,rush_yds,29.5,Under,A,False,,0.8489,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Samaje Perine,rush_att,8.5,Under,M,False,0.55947,,,,,"rush_att M contains (47 picks 30-17, +16.3%)",1
+13:00,CIN|KC,Samaje Perine,rush_yds,9.5,Over,A,False,,0.8685,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Samaje Perine,rush_yds,14.5,Over,A,False,,0.7999,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Samaje Perine,rush_yds,19.5,Over,A,False,,0.6915,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Samaje Perine,rush_yds,24.5,Over,A,False,,0.6122,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Samaje Perine,rush_yds,29.5,Over,A,True,,0.5175,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,CIN|KC,Samaje Perine,rush_yds,30.5,Over,A,False,,0.5275,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Samaje Perine,rush_yds,31.5,Over,A,False,,0.5225,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Samaje Perine,rush_yds,32.5,Over,A,False,,0.4775,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Samaje Perine,rush_yds,33.5,Over,A,False,,0.4424,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Samaje Perine,rush_yds,39.5,Over,A,False,,0.3568,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Samaje Perine,rush_yds,49.5,Over,A,False,,0.2302,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Samaje Perine,rush_yds,59.5,Over,A,False,,0.1436,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Samaje Perine,rush_yds,69.5,Over,A,False,,0.0976,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Samaje Perine,rush_yds,79.5,Over,A,False,,0.0668,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Samaje Perine,rush_yds,89.5,Over,A,False,,0.0566,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,CIN|KC,Tee Higgins,rec_yds,59.5,Under,A+B,True,,0.5075,0.5075,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,CIN|KC,Travis Kelce,rec_yds,47.5,Under,A+B,False,,0.4975,0.4975,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Travis Kelce,rec_yds,48.5,Under,A+B,True,,0.5029,0.5029,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,CIN|KC,Travis Kelce,rec_yds,49.5,Under,A+B,False,,0.5475,0.5475,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Travis Kelce,rec_yds,59.5,Under,A+B,False,,0.6469,0.6469,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Travis Kelce,rec_yds,69.5,Under,A+B,False,,0.7408,0.7408,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,CIN|KC,Xavier Worthy,rec,0.5,Over,B,False,,,0.8489,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Xavier Worthy,rec,1.5,Over,B,True,,,0.5325,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+13:00,CIN|KC,Xavier Worthy,rec,2.5,Over,B,False,,,0.2962,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Xavier Worthy,rec,3.5,Over,B,False,,,0.1385,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Xavier Worthy,rec,4.5,Over,B,False,,,0.072,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,CIN|KC,Xavier Worthy,rec,5.5,Over,B,False,,,0.036,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,DEN|NYJ,Adonai Mitchell,rec,1.5,Over,B,False,,,0.7162,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,DEN|NYJ,Adonai Mitchell,rec,2.5,Over,A+B+O,True,,0.4725,0.4725,,0.4724632499999999,"any A+B+O contains (20 picks 13-7, +38.3%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",5
+13:00,DEN|NYJ,Adonai Mitchell,rec,3.5,Over,A+B,False,,0.2952,0.2952,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DEN|NYJ,Adonai Mitchell,rec,4.5,Over,A+B,False,,0.1538,0.1538,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DEN|NYJ,Adonai Mitchell,rec,5.5,Over,A+B,False,,0.0822,0.0822,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DEN|NYJ,Adonai Mitchell,rec_yds,24.5,Over,A+B,False,,0.5624,0.5624,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Adonai Mitchell,rec_yds,28.5,Over,A+B,True,,0.5176,0.5176,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,DEN|NYJ,Adonai Mitchell,rec_yds,29.5,Over,A+B,False,,0.5075,0.5075,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Adonai Mitchell,rec_yds,30.5,Over,A+B,False,,0.5075,0.5075,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Adonai Mitchell,rec_yds,39.5,Over,A+B,False,,0.3669,0.3669,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Adonai Mitchell,rec_yds,49.5,Over,A+B,False,,0.2658,0.2658,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Adonai Mitchell,rec_yds,59.5,Over,A+B,False,,0.1844,0.1844,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Adonai Mitchell,rec_yds,69.5,Over,A+B,False,,0.1232,0.1232,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Adonai Mitchell,rec_yds,79.5,Over,A+B,False,,0.0925,0.0925,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Bo Nix,pass_att,31.5,Under,B,True,,,0.5025,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+13:00,DEN|NYJ,Bo Nix,pass_yds,149.5,Under,B,False,,,0.215,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,DEN|NYJ,Bo Nix,pass_yds,174.5,Under,B,False,,,0.3467,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,DEN|NYJ,Bo Nix,pass_yds,199.5,Under,B,False,,,0.4624,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,DEN|NYJ,Bo Nix,pass_yds,202.5,Under,B,True,,,0.5375,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,DEN|NYJ,Bo Nix,pass_yds,224.5,Under,B,False,,,0.632,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,DEN|NYJ,Bo Nix,rush_att,3.5,Under,M,False,0.54246,,,,,"rush_att M contains (47 picks 30-17, +16.3%)",1
+13:00,DEN|NYJ,Bo Nix,rush_yds,14.5,Over,A,False,,0.3669,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Bo Nix,rush_yds,19.5,Over,A,False,,0.2404,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Bo Nix,rush_yds,24.5,Over,A,False,,0.164,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Bo Nix,rush_yds,29.5,Over,A,False,,0.1129,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Breece Hall,rush_yds,19.5,Under,A,False,,0.1589,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Breece Hall,rush_yds,24.5,Under,A,False,,0.2201,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Breece Hall,rush_yds,29.5,Under,A,False,,0.286,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Breece Hall,rush_yds,39.5,Under,A,False,,0.4122,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Breece Hall,rush_yds,44.5,Under,A,False,,0.5524,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Breece Hall,rush_yds,47.5,Under,A,True,,0.5175,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,DEN|NYJ,Breece Hall,rush_yds,48.5,Under,A,False,,0.5375,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Breece Hall,rush_yds,49.5,Under,A,False,,0.5475,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Breece Hall,rush_yds,59.5,Under,A,False,,0.6667,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Breece Hall,rush_yds,69.5,Under,A,False,,0.7753,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Breece Hall,rush_yds,79.5,Under,A,False,,0.844,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Courtland Sutton,rec_yds,9.5,Under,A+B,False,,0.2962,0.2962,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Geno Smith,pass_yds,174.5,Over,B,False,,,0.6816,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,DEN|NYJ,Geno Smith,pass_yds,198.5,Over,B,False,,,0.5574,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,DEN|NYJ,Geno Smith,pass_yds,200.5,Over,B,True,,,0.5425,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,DEN|NYJ,Geno Smith,rush_yds,3.5,Under,A,True,,0.5025,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,DEN|NYJ,Geno Smith,rush_yds,4.5,Under,A,False,,0.5626,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Geno Smith,rush_yds,9.5,Under,A,False,,0.7458,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Jonah Coleman,rec,1.5,Over,A+B,False,,0.6717,0.6717,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DEN|NYJ,Jonah Coleman,rec,2.5,Over,A+B,True,,0.4186,0.4186,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,DEN|NYJ,Jonah Coleman,rec,3.5,Over,A+B,False,,0.2556,0.2556,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DEN|NYJ,Jonah Coleman,rec,4.5,Over,A+B,False,,0.1283,0.1283,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DEN|NYJ,Jonah Coleman,rec,5.5,Over,A+B,False,,0.0668,0.0668,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DEN|NYJ,Jonah Coleman,rec_yds,14.5,Over,A+B,False,,0.4975,0.4975,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Jonah Coleman,rec_yds,19.5,Over,A+B,False,,0.3921,0.3921,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Jonah Coleman,rec_yds,24.5,Over,A+B,False,,0.3012,0.3012,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Jonah Coleman,rec_yds,29.5,Over,A+B,False,,0.2251,0.2251,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Jonah Coleman,rec_yds,39.5,Over,A+B,False,,0.1283,0.1283,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Jonah Coleman,rec_yds,49.5,Over,A+B,False,,0.0771,0.0771,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Jonah Coleman,rush_att,17.5,Under,M+A+B,True,0.56522,0.5873,0.5873,,,"rush_att M contains (47 picks 30-17, +16.3%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+13:00,DEN|NYJ,Jonah Coleman,rush_yds,69.5,Under,A,False,,0.5873,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Jonah Coleman,rush_yds,72.5,Under,A,False,,0.6717,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Jonah Coleman,rush_yds,73.5,Under,A,False,,0.6865,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Jonah Coleman,rush_yds,74.5,Under,A,False,,0.6618,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Jonah Coleman,rush_yds,99.5,Under,A,False,,0.831,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Jonah Coleman,rush_yds,109.5,Under,A,False,,0.9027,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DEN|NYJ,Mason Taylor,rec,1.5,Over,B,False,,,0.6519,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,DEN|NYJ,Mason Taylor,rec,2.5,Over,B,True,,,0.4122,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+13:00,DEN|NYJ,Mason Taylor,rec,3.5,Over,B,False,,,0.2201,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,DEN|NYJ,Mason Taylor,rec,4.5,Over,B,False,,,0.1078,,,"rec B contains (668 picks 316-352, +10.4%)",1
+13:00,DEN|NYJ,Omar Cooper Jr.,rec,2.5,Under,A+B,True,,0.4675,0.4675,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,DEN|NYJ,Omar Cooper Jr.,rec_yds,9.5,Under,A+B,False,,0.1946,0.1946,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Omar Cooper Jr.,rec_yds,14.5,Under,A+B,False,,0.2759,0.2759,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Omar Cooper Jr.,rec_yds,19.5,Under,A+B,False,,0.3467,0.3467,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Omar Cooper Jr.,rec_yds,24.5,Under,A+B,False,,0.4273,0.4273,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Omar Cooper Jr.,rec_yds,28.5,Under,A+B,False,,0.5175,0.5175,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Omar Cooper Jr.,rec_yds,29.5,Under,A+B,False,,0.4925,0.4925,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Omar Cooper Jr.,rec_yds,33.5,Under,A+B,True,,0.5225,0.5225,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,DEN|NYJ,Omar Cooper Jr.,rec_yds,39.5,Under,A+B,False,,0.632,0.632,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Pat Bryant,rec_yds,9.5,Under,A+B,False,,0.1793,0.1793,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Pat Bryant,rec_yds,14.5,Under,A+B,False,,0.2404,0.2404,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Pat Bryant,rec_yds,29.5,Under,A+B,False,,0.4223,0.4223,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Pat Bryant,rec_yds,31.5,Under,A+B,False,,0.4474,0.4474,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Pat Bryant,rec_yds,33.5,Under,A+B,False,,0.4725,0.4725,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,Pat Bryant,rec_yds,36.5,Under,A+B,True,,0.5175,0.5175,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,DEN|NYJ,RJ Harvey,rec,3.5,Under,M+B,True,0.59514,,0.5825,,,"rec B contains (668 picks 316-352, +10.4%) | rec M+B contains (40 picks 25-15, +9.2%) | main rec B contains (162 picks 88-74, +9.7%)",3
+13:00,DEN|NYJ,RJ Harvey,rec_yds,14.5,Under,A+B,False,,0.3366,0.3366,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,RJ Harvey,rec_yds,19.5,Under,A+B,False,,0.4273,0.4273,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,RJ Harvey,rec_yds,21.5,Under,A+B,False,,0.4775,0.4775,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,RJ Harvey,rec_yds,22.5,Under,A+B,False,,0.4574,0.4574,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,RJ Harvey,rec_yds,23.5,Under,A+B,False,,0.4975,0.4975,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DEN|NYJ,RJ Harvey,rec_yds,24.5,Under,A+B,True,,0.5075,0.5075,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,DEN|NYJ,RJ Harvey,rush_att,3.5,Over,M+A,True,0.60474,0.5774,,,,"rush_att M contains (47 picks 30-17, +16.3%)",1
+13:00,DEN|NYJ,RJ Harvey,rush_yds,29.5,Over,A,False,,0.2404,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DET|TEN,Amon-Ra St. Brown,rec,3.5,Under,A+B,False,,0.1181,0.1181,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Amon-Ra St. Brown,rec,4.5,Under,A+B,False,,0.2048,0.2048,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Amon-Ra St. Brown,rec,5.5,Under,A+B,False,,0.3265,0.3265,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Amon-Ra St. Brown,rec,6.5,Under,A+B,False,,0.4323,0.4323,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Amon-Ra St. Brown,rec,7.5,Under,M+A+B,True,0.57447,0.5733,0.5733,,,"rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | rec M+B contains (40 picks 25-15, +9.2%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",5
+13:00,DET|TEN,Amon-Ra St. Brown,rec,8.5,Under,A+B,False,,0.7211,0.7211,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Amon-Ra St. Brown,rec,9.5,Under,A+B,False,,0.8146,0.8146,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Amon-Ra St. Brown,rec_yds,39.5,Under,A+B,False,,0.1487,0.1487,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Amon-Ra St. Brown,rec_yds,49.5,Under,A+B,False,,0.215,0.215,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Amon-Ra St. Brown,rec_yds,59.5,Under,A+B,False,,0.2962,0.2962,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Amon-Ra St. Brown,rec_yds,69.5,Under,A+B,False,,0.382,0.382,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Amon-Ra St. Brown,rec_yds,79.5,Under,A+B,False,,0.4624,0.4624,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Amon-Ra St. Brown,rec_yds,84.5,Under,A+B,False,,0.4875,0.4875,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Amon-Ra St. Brown,rec_yds,89.5,Under,A+B,False,,0.5524,0.5524,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Amon-Ra St. Brown,rec_yds,99.5,Under,A+B,False,,0.642,0.642,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Amon-Ra St. Brown,rec_yds,109.5,Under,A+B,False,,0.726,0.726,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Amon-Ra St. Brown,rec_yds,119.5,Under,A+B,False,,0.7655,0.7655,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Amon-Ra St. Brown,rec_yds,129.5,Under,A+B,False,,0.8244,0.8244,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Amon-Ra St. Brown,rec_yds,139.5,Under,A+B,False,,0.8929,0.8929,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Amon-Ra St. Brown,rec_yds,149.5,Under,A+B,False,,0.9173,0.9173,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Amon-Ra St. Brown,rec_yds,159.5,Under,A+B,False,,0.932,0.932,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Cam Ward,rush_att,3.5,Under,A+B,True,,0.4875,0.4875,,,"main rush_att A+B exact (26 picks 15-11, +11.8%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+13:00,DET|TEN,Cam Ward,rush_yds,17.5,Under,A,False,,0.5524,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DET|TEN,Cam Ward,rush_yds,19.5,Under,A,False,,0.5774,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DET|TEN,Cam Ward,rush_yds,24.5,Under,A,False,,0.7063,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DET|TEN,Cam Ward,rush_yds,29.5,Under,A,False,,0.7851,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DET|TEN,Carnell Tate,rec,2.5,Under,A+B,False,,0.1027,0.1027,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Carnell Tate,rec,3.5,Under,A+B,False,,0.1946,0.1946,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Carnell Tate,rec,4.5,Under,A+B,False,,0.3265,0.3265,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Carnell Tate,rec,5.5,Under,A+B,True,,0.4574,0.4574,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,DET|TEN,Carnell Tate,rec,6.5,Under,M+A+B,False,0.60474,0.6122,0.6122,,,"rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | rec M+B contains (40 picks 25-15, +9.2%)",3
+13:00,DET|TEN,Carnell Tate,rec,7.5,Under,A+B,False,,0.7359,0.7359,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Carnell Tate,rec,8.5,Under,A+B,False,,0.8391,0.8391,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Carnell Tate,rec_yds,39.5,Under,A+B,False,,0.1946,0.1946,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Carnell Tate,rec_yds,49.5,Under,A+B,False,,0.286,0.286,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Carnell Tate,rec_yds,59.5,Under,A+B,False,,0.372,0.372,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Carnell Tate,rec_yds,69.5,Under,A+B,False,,0.4474,0.4474,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Carnell Tate,rec_yds,74.5,Under,A+B,False,,0.5325,0.5325,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Carnell Tate,rec_yds,75.5,Under,A+B,False,,0.4875,0.4875,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Carnell Tate,rec_yds,76.5,Under,A+B,False,,0.5918,0.5918,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Carnell Tate,rec_yds,77.5,Under,A+B,False,,0.5285,0.5285,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Carnell Tate,rec_yds,78.5,Under,A+B,False,,0.6271,0.6271,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Carnell Tate,rec_yds,79.5,Under,A+B,True,,0.5075,0.5075,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,DET|TEN,Carnell Tate,rec_yds,89.5,Under,A+B,False,,0.6072,0.6072,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Carnell Tate,rec_yds,99.5,Under,A+B,False,,0.6964,0.6964,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Carnell Tate,rec_yds,109.5,Under,A+B,False,,0.7556,0.7556,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Carnell Tate,rec_yds,119.5,Under,A+B,False,,0.8097,0.8097,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Carnell Tate,rec_yds,129.5,Under,A+B,False,,0.8538,0.8538,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Carnell Tate,rec_yds,139.5,Under,A+B,False,,0.8978,0.8978,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Carnell Tate,rec_yds,149.5,Under,A+B,False,,0.932,0.932,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Elic Ayomanor,rec,1.5,Under,A+B,False,,0.286,0.286,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Elic Ayomanor,rec,2.5,Under,A+B,True,,0.5275,0.5275,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,DET|TEN,Elic Ayomanor,rec,3.5,Under,A+B,False,,0.7359,0.7359,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Elic Ayomanor,rec_yds,9.5,Under,A+B,False,,0.1997,0.1997,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Elic Ayomanor,rec_yds,14.5,Under,A+B,False,,0.286,0.286,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Elic Ayomanor,rec_yds,19.5,Under,A+B,False,,0.3669,0.3669,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Elic Ayomanor,rec_yds,24.5,Under,A+B,False,,0.4424,0.4424,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Elic Ayomanor,rec_yds,29.5,Under,A+B,True,,0.5175,0.5175,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,DET|TEN,Elic Ayomanor,rec_yds,32.5,Under,A+B,False,,0.5425,0.5425,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Elic Ayomanor,rec_yds,34.5,Under,A+B,False,,0.5973,0.5973,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Elic Ayomanor,rec_yds,39.5,Under,A+B,False,,0.6568,0.6568,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Jameson Williams,rec_yds,24.5,Under,A+B,False,,0.1589,0.1589,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Jameson Williams,rec_yds,29.5,Under,A+B,False,,0.2048,0.2048,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Jameson Williams,rec_yds,39.5,Under,A+B,False,,0.3063,0.3063,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Jameson Williams,rec_yds,49.5,Under,A+B,False,,0.3941,0.3941,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Jameson Williams,rec_yds,59.5,Under,A+B,False,,0.4875,0.4875,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Jameson Williams,rec_yds,60.5,Under,A+B,False,,0.5155,0.5155,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Jameson Williams,rec_yds,61.5,Under,A+B,True,,0.5325,0.5325,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,DET|TEN,Jameson Williams,rec_yds,69.5,Under,A+B,False,,0.5873,0.5873,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Jameson Williams,rec_yds,79.5,Under,A+B,False,,0.6667,0.6667,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Jameson Williams,rec_yds,89.5,Under,A+B,False,,0.7507,0.7507,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Jared Goff,rush_yds,2.5,Over,A,True,,0.5025,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,DET|TEN,Jared Goff,rush_yds,9.5,Over,A,False,,0.2708,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DET|TEN,Jared Goff,rush_yds,14.5,Over,A,False,,0.1691,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DET|TEN,Jared Goff,rush_yds,19.5,Over,A,False,,0.1078,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DET|TEN,Jared Goff,rush_yds,24.5,Over,A,False,,0.0771,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,DET|TEN,Sam LaPorta,rec,2.5,Under,A+B,False,,0.2759,0.2759,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Sam LaPorta,rec,3.5,Under,A+B,True,,0.4374,0.4374,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,DET|TEN,Sam LaPorta,rec,4.5,Under,A+B,False,,0.6122,0.6122,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Sam LaPorta,rec_yds,14.5,Under,A+B,False,,0.1487,0.1487,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Sam LaPorta,rec_yds,19.5,Under,A+B,False,,0.2048,0.2048,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Sam LaPorta,rec_yds,24.5,Under,A+B,False,,0.2607,0.2607,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Sam LaPorta,rec_yds,29.5,Under,A+B,False,,0.3316,0.3316,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Sam LaPorta,rec_yds,39.5,Under,A+B,False,,0.4474,0.4474,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Sam LaPorta,rec_yds,49.5,Under,A+B,False,,0.5674,0.5674,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Sam LaPorta,rec_yds,59.5,Under,A+B,False,,0.6964,0.6964,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Sam LaPorta,rec_yds,69.5,Under,A+B,False,,0.7802,0.7802,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Sam LaPorta,rec_yds,79.5,Under,A+B,False,,0.8391,0.8391,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Sione Vaki,rush_att,15.5,Under,M,False,0.5025,,,,,"rush_att M contains (47 picks 30-17, +16.3%)",1
+13:00,DET|TEN,Xavier Restrepo,rec,1.5,Under,A+B,False,,0.1691,0.1691,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Xavier Restrepo,rec,2.5,Under,A+B,False,,0.3316,0.3316,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Xavier Restrepo,rec,3.5,Under,A+B,True,,0.4875,0.4875,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,DET|TEN,Xavier Restrepo,rec,4.5,Under,A+B,False,,0.6469,0.6469,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Xavier Restrepo,rec,5.5,Under,A+B,False,,0.7802,0.7802,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Xavier Restrepo,rec,6.5,Under,A+B,False,,0.8832,0.8832,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Xavier Restrepo,rec,7.5,Under,A+B,False,,0.9417,0.9417,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,DET|TEN,Xavier Restrepo,rec_yds,9.5,Under,A+B,False,,0.1793,0.1793,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Xavier Restrepo,rec_yds,14.5,Under,A+B,False,,0.2404,0.2404,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Xavier Restrepo,rec_yds,19.5,Under,A+B,False,,0.3871,0.3871,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Xavier Restrepo,rec_yds,24.5,Under,A+B,False,,0.4022,0.4022,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Xavier Restrepo,rec_yds,29.5,Under,A+B,False,,0.4725,0.4725,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Xavier Restrepo,rec_yds,32.5,Under,A+B,False,,0.5075,0.5075,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Xavier Restrepo,rec_yds,33.5,Under,A+B,True,,0.4975,0.4975,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,DET|TEN,Xavier Restrepo,rec_yds,34.5,Under,A+B,False,,0.5524,0.5524,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Xavier Restrepo,rec_yds,35.5,Under,A+B,False,,0.6469,0.6469,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Xavier Restrepo,rec_yds,36.5,Under,A+B,False,,0.6171,0.6171,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Xavier Restrepo,rec_yds,37.5,Under,A+B,False,,0.6667,0.6667,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Xavier Restrepo,rec_yds,39.5,Under,A+B,False,,0.6221,0.6221,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Xavier Restrepo,rec_yds,49.5,Under,A+B,False,,0.726,0.726,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Xavier Restrepo,rec_yds,59.5,Under,A+B,False,,0.8244,0.8244,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,DET|TEN,Xavier Restrepo,rec_yds,69.5,Under,A+B,False,,0.8929,0.8929,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,HOU|WAS,Austin Ekeler,rec,1.5,Under,A+B,False,,0.3871,0.3871,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,HOU|WAS,C.J. Stroud,pass_yds,261.5,Under,B,False,,,0.5342,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,HOU|WAS,C.J. Stroud,pass_yds,263.5,Under,B,True,,,0.5574,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,HOU|WAS,C.J. Stroud,pass_yds,274.5,Under,B,False,,,0.6072,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,HOU|WAS,C.J. Stroud,pass_yds,299.5,Under,B,False,,,0.7122,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,HOU|WAS,C.J. Stroud,rush_yds,19.5,Over,A,False,,0.3012,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,C.J. Stroud,rush_yds,24.5,Over,A,False,,0.215,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,C.J. Stroud,rush_yds,29.5,Over,A,False,,0.1385,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,C.J. Stroud,rush_yds,39.5,Over,A,False,,0.0771,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Chig Okonkwo,rec,3.5,Under,A+B,False,,0.4273,0.4273,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,HOU|WAS,Chigoziem Okonkwo,rec,4.5,Under,M+A+B,True,0.58848,0.5823,0.5823,,,"rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | rec M+B contains (40 picks 25-15, +9.2%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",5
+13:00,HOU|WAS,Jacory Croskey-Merritt,rush_att,14.5,Under,M+A+B,True,0.53917,0.5524,0.5524,,,"rush_att M contains (47 picks 30-17, +16.3%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+13:00,HOU|WAS,Jacory Croskey-Merritt,rush_yds,46.5,Under,A,True,,0.6271,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,HOU|WAS,Jacory Croskey-Merritt,rush_yds,47.5,Under,A,False,,0.5524,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Jacory Croskey-Merritt,rush_yds,48.5,Under,A,False,,0.6221,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Jacory Croskey-Merritt,rush_yds,49.5,Under,A,False,,0.5574,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Jacory Croskey-Merritt,rush_yds,59.5,Under,A,False,,0.6964,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Jacory Croskey-Merritt,rush_yds,69.5,Under,A,False,,0.7925,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Jacory Croskey-Merritt,rush_yds,79.5,Under,A,False,,0.8342,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Jayden Daniels,rush_att,5.5,Under,M,False,0.59726,,,,,"rush_att M contains (47 picks 30-17, +16.3%)",1
+13:00,HOU|WAS,Jayden Daniels,rush_yds,9.5,Under,A,False,,0.1793,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Jayden Daniels,rush_yds,14.5,Under,A,False,,0.2708,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Jayden Daniels,rush_yds,19.5,Under,A,False,,0.377,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Jayden Daniels,rush_yds,24.5,Under,A,False,,0.4474,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Jayden Daniels,rush_yds,25.5,Under,A,True,,0.5475,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,HOU|WAS,Jayden Daniels,rush_yds,26.5,Under,A,False,,0.5025,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Jayden Daniels,rush_yds,27.5,Under,A,False,,0.5524,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Jayden Daniels,rush_yds,28.5,Under,A,False,,0.5574,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Jayden Daniels,rush_yds,29.5,Under,A,False,,0.5475,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Jayden Daniels,rush_yds,39.5,Under,A,False,,0.7211,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Jayden Daniels,rush_yds,49.5,Under,A,False,,0.844,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Marvin Harrison Jr.,rec_yds,28.5,Under,A+B,False,,0.4975,0.4975,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,HOU|WAS,Marvin Harrison Jr.,rec_yds,29.5,Under,A+B,False,,0.5075,0.5075,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,HOU|WAS,Marvin Harrison Jr.,rec_yds,30.5,Under,A+B,True,,0.5425,0.5425,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,HOU|WAS,Nico Collins,rec,2.5,Under,A+B,False,,0.1691,0.1691,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,HOU|WAS,Nico Collins,rec,3.5,Under,A+B,False,,0.3164,0.3164,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,HOU|WAS,Nico Collins,rec,4.5,Under,A+B,True,,0.4775,0.4775,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,HOU|WAS,Nico Collins,rec,5.5,Under,A+B,False,,0.632,0.632,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,HOU|WAS,Nico Collins,rec,6.5,Under,A+B,False,,0.7753,0.7753,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,HOU|WAS,Nico Collins,rec_yds,59.5,Under,A+B,False,,0.4825,0.4825,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,HOU|WAS,Nico Collins,rec_yds,62.5,Under,A+B,False,,0.5175,0.5175,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,HOU|WAS,Nico Collins,rec_yds,69.5,Under,A+B,False,,0.5873,0.5873,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,HOU|WAS,Stefon Diggs,rec,3.5,Under,A+B,False,,0.3063,0.3063,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,HOU|WAS,Stefon Diggs,rec,4.5,Under,A+B,True,,0.4624,0.4624,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,HOU|WAS,Stefon Diggs,rec_yds,24.5,Under,A+B,False,,0.1742,0.1742,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,HOU|WAS,Woody Marks,rec_yds,9.5,Under,A+B,False,,0.3921,0.3921,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,HOU|WAS,Woody Marks,rush_att,13.5,Under,B,True,,,0.5045,,,"main rush_att B contains (59 picks 32-27, +6.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,19.5,Over,A,False,,0.8636,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,24.5,Over,A,False,,0.8097,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,29.5,Over,A,False,,0.7433,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,34.5,Over,A,False,,0.6717,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,35.5,Over,A,False,,0.6915,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,39.5,Over,A,False,,0.6171,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,47.5,Over,A,False,,0.4825,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,48.5,Over,A,False,,0.5275,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,49.5,Over,A,True,,0.4725,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,HOU|WAS,Woody Marks,rush_yds,50.5,Over,A,False,,0.4424,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,51.5,Over,A,False,,0.4875,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,53.5,Over,A,False,,0.4875,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,54.5,Over,A,False,,0.4775,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,55.5,Over,A,False,,0.4624,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,56.5,Over,A,False,,0.4474,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,57.5,Over,A,False,,0.4374,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,58.5,Over,A,False,,0.4223,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,59.5,Over,A,False,,0.3467,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,60.5,Over,A,False,,0.3568,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,61.5,Over,A,False,,0.3568,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,69.5,Over,A,False,,0.2607,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,HOU|WAS,Woody Marks,rush_yds,79.5,Over,A,False,,0.1793,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,IND|PHI,Anthony Gould,rec,0.5,Under,A+B,False,,0.164,0.164,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,IND|PHI,Anthony Gould,rec,1.5,Under,A+B,False,,0.377,0.377,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,IND|PHI,Anthony Gould,rec,2.5,Under,M+A+B,True,0.6063,0.6271,0.6271,,,"rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | rec M+B contains (40 picks 25-15, +9.2%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",5
+13:00,IND|PHI,Anthony Gould,rec_yds,9.5,Under,A+B,False,,0.3467,0.3467,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,IND|PHI,Anthony Gould,rec_yds,14.5,Under,A+B,False,,0.4072,0.4072,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,IND|PHI,Anthony Gould,rec_yds,18.5,Under,A+B,False,,0.4775,0.4775,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,IND|PHI,Anthony Gould,rec_yds,19.5,Under,A+B,True,,0.4975,0.4975,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,IND|PHI,Anthony Gould,rec_yds,24.5,Under,A+B,False,,0.5873,0.5873,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,IND|PHI,Anthony Richardson,rush_att,9.5,Under,M+A+B,True,0.57806,0.5774,0.5774,,,"rush_att M contains (47 picks 30-17, +16.3%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+13:00,IND|PHI,Anthony Richardson,rush_yds,79.5,Under,A,False,,0.9076,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,IND|PHI,Joe Milton III,pass_att,29.5,Under,B,True,,,0.5275,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+13:00,IND|PHI,Joe Milton III,pass_att,30.5,Under,B,False,,,0.6072,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+13:00,IND|PHI,Joe Milton III,pass_yds,124.5,Under,B,False,,,0.1895,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,IND|PHI,Joe Milton III,pass_yds,149.5,Under,B,False,,,0.2251,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,IND|PHI,Joe Milton III,pass_yds,174.5,Under,B,False,,,0.3417,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,IND|PHI,Joe Milton III,pass_yds,199.5,Under,B,False,,,0.4675,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,IND|PHI,Joe Milton III,pass_yds,204.5,Under,B,False,,,0.5325,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,IND|PHI,Joe Milton III,pass_yds,205.5,Under,B,False,,,0.5375,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,IND|PHI,Joe Milton III,pass_yds,206.5,Under,B,False,,,0.5375,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,IND|PHI,Joe Milton III,pass_yds,207.5,Under,B,False,,,0.5375,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,IND|PHI,Joe Milton III,pass_yds,208.5,Under,B,True,,,0.5325,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,IND|PHI,Joe Milton III,pass_yds,209.5,Under,B,False,,,0.5325,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,IND|PHI,Joe Milton III,pass_yds,210.5,Under,B,False,,,0.5075,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,IND|PHI,Joe Milton III,pass_yds,224.5,Under,B,False,,,0.5973,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,IND|PHI,Joe Milton III,pass_yds,249.5,Under,B,False,,,0.7458,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,IND|PHI,Joe Milton III,pass_yds,274.5,Under,B,False,,,0.8636,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,IND|PHI,Joe Milton III,pass_yds,299.5,Under,B,False,,,0.932,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+13:00,IND|PHI,Joe Milton III,rush_att,5.5,Under,M+A,True,0.5175,0.5125,,,,"rush_att M contains (47 picks 30-17, +16.3%)",1
+13:00,IND|PHI,Joe Milton III,rush_yds,9.5,Under,A,False,,0.286,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,IND|PHI,Joe Milton III,rush_yds,14.5,Under,A,False,,0.4072,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,IND|PHI,Joe Milton III,rush_yds,18.5,Under,A,False,,0.5524,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,IND|PHI,Joe Milton III,rush_yds,19.5,Under,A,True,,0.5325,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+13:00,IND|PHI,Joe Milton III,rush_yds,20.5,Under,A,False,,0.642,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,IND|PHI,Joe Milton III,rush_yds,21.5,Under,A,False,,0.642,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,IND|PHI,Joe Milton III,rush_yds,24.5,Under,A,False,,0.6171,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,IND|PHI,Joe Milton III,rush_yds,29.5,Under,A,False,,0.7063,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,IND|PHI,Joe Milton III,rush_yds,39.5,Under,A,False,,0.844,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,IND|PHI,Jonathan Taylor,rec,1.5,Over,A+B,False,,0.7507,0.7507,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,IND|PHI,Jonathan Taylor,rec,2.5,Over,A+B,True,,0.5225,0.5225,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+13:00,IND|PHI,Jonathan Taylor,rec,3.5,Over,A+B,False,,0.3164,0.3164,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,IND|PHI,Jonathan Taylor,rec,4.5,Over,A+B,False,,0.1793,0.1793,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,IND|PHI,Jonathan Taylor,rec,5.5,Over,A+B,False,,0.0925,0.0925,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+13:00,IND|PHI,Jonathan Taylor,rec_yds,9.5,Over,A+B,False,,0.6915,0.6915,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,IND|PHI,Jonathan Taylor,rec_yds,14.5,Over,A+B,False,,0.5774,0.5774,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,IND|PHI,Jonathan Taylor,rec_yds,16.5,Over,A+B,True,,0.5425,0.5425,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+13:00,IND|PHI,Jonathan Taylor,rec_yds,17.5,Over,A+B,False,,0.5075,0.5075,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,IND|PHI,Jonathan Taylor,rec_yds,19.5,Over,A+B,False,,0.4825,0.4825,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,IND|PHI,Jonathan Taylor,rec_yds,24.5,Over,A+B,False,,0.377,0.377,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,IND|PHI,Jonathan Taylor,rec_yds,29.5,Over,A+B,False,,0.2962,0.2962,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,IND|PHI,Jonathan Taylor,rec_yds,39.5,Over,A+B,False,,0.1793,0.1793,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,IND|PHI,Jonathan Taylor,rec_yds,49.5,Over,A+B,False,,0.1078,0.1078,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,IND|PHI,Jonathan Taylor,rush_att,18.5,Under,M+A+B,True,0.5075,0.5075,0.5075,,,"rush_att M contains (47 picks 30-17, +16.3%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+13:00,IND|PHI,Jonathan Taylor,rush_yds,49.5,Under,A,False,,0.2455,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,IND|PHI,Jonathan Taylor,rush_yds,72.5,Under,A,False,,0.5275,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,IND|PHI,Jonathan Taylor,rush_yds,89.5,Under,A,False,,0.6271,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,IND|PHI,Jonathan Taylor,rush_yds,99.5,Under,A,False,,0.7063,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,IND|PHI,Jonathan Taylor,rush_yds,109.5,Under,A,False,,0.795,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,IND|PHI,Jonathan Taylor,rush_yds,119.5,Under,A,False,,0.8391,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,IND|PHI,Makai Lemon,rec_yds,14.5,Under,A+B,False,,0.2302,0.2302,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,IND|PHI,Makai Lemon,rec_yds,19.5,Under,A+B,False,,0.3012,0.3012,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+13:00,IND|PHI,Saquon Barkley,rush_att,13.5,Under,A+B,True,,0.5125,0.5125,,,"main rush_att A+B exact (26 picks 15-11, +11.8%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+13:00,IND|PHI,Saquon Barkley,rush_yds,24.5,Under,A,False,,0.2302,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,IND|PHI,Saquon Barkley,rush_yds,58.5,Under,A,False,,0.6915,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,IND|PHI,Saquon Barkley,rush_yds,60.5,Under,A,False,,0.6964,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+13:00,IND|PHI,Saquon Barkley,rush_yds,79.5,Under,A,False,,0.7802,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Ashton Jeanty,rec,4.5,Over,A+B,False,,0.3215,0.3215,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:05,LAC|LV,Ashton Jeanty,rush_att,12.5,Under,A+B,True,,0.5025,0.5025,,,"main rush_att A+B exact (26 picks 15-11, +11.8%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+16:05,LAC|LV,Ashton Jeanty,rush_yds,29.5,Under,A,False,,0.3164,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Ashton Jeanty,rush_yds,39.5,Under,A,False,,0.4725,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Ashton Jeanty,rush_yds,42.5,Under,A,True,,0.5425,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+16:05,LAC|LV,Ashton Jeanty,rush_yds,43.5,Under,A,False,,0.5774,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Ashton Jeanty,rush_yds,44.5,Under,A,False,,0.6122,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Ashton Jeanty,rush_yds,45.5,Under,A,False,,0.6244,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Ashton Jeanty,rush_yds,46.5,Under,A,False,,0.637,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Ashton Jeanty,rush_yds,49.5,Under,A,False,,0.6022,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Ashton Jeanty,rush_yds,50.5,Under,A,False,,0.6816,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Ashton Jeanty,rush_yds,51.5,Under,A,False,,0.6964,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Ashton Jeanty,rush_yds,52.5,Under,A,False,,0.7063,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Ashton Jeanty,rush_yds,53.5,Under,A,False,,0.7162,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Ashton Jeanty,rush_yds,59.5,Under,A,False,,0.7507,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Ashton Jeanty,rush_yds,69.5,Under,A,False,,0.8391,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Brock Bowers,rec,4.5,Under,A+B,False,,0.4022,0.4022,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:05,LAC|LV,Brock Bowers,rec,5.5,Under,M+A+B,True,0.56739,0.5325,0.5325,,,"rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | rec M+B contains (40 picks 25-15, +9.2%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",5
+16:05,LAC|LV,Brock Bowers,rec,6.5,Under,A+B,False,,0.7408,0.7408,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:05,LAC|LV,Brock Bowers,rec,7.5,Under,A+B,False,,0.8244,0.8244,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:05,LAC|LV,Brock Bowers,rec,8.5,Under,B,False,,,0.9027,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:05,LAC|LV,Brock Bowers,rec_yds,63.5,Under,A+B,False,,0.4875,0.4875,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:05,LAC|LV,Brock Bowers,rec_yds,64.5,Under,A+B,False,,0.5075,0.5075,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:05,LAC|LV,Brock Bowers,rec_yds,69.5,Under,A+B,False,,0.5624,0.5624,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:05,LAC|LV,Brock Bowers,rec_yds,89.5,Under,A+B,False,,0.7211,0.7211,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:05,LAC|LV,Brock Bowers,rec_yds,99.5,Under,A+B,False,,0.795,0.795,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:05,LAC|LV,David Njoku,rec,2.5,Under,A+B,True,,0.5624,0.5624,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+16:05,LAC|LV,David Njoku,rec_yds,9.5,Under,A+B,False,,0.3012,0.3012,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:05,LAC|LV,Fernando Mendoza,pass_att,25.5,Under,B,False,,,0.4524,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+16:05,LAC|LV,Fernando Mendoza,pass_att,26.5,Under,B,False,,,0.5873,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+16:05,LAC|LV,Fernando Mendoza,pass_att,27.5,Under,B,False,,,0.5624,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+16:05,LAC|LV,Fernando Mendoza,pass_att,28.5,Under,B,True,,,0.5175,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+16:05,LAC|LV,Fernando Mendoza,pass_yds,124.5,Under,B,False,,,0.1385,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Fernando Mendoza,pass_yds,149.5,Under,B,False,,,0.2455,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Fernando Mendoza,pass_yds,174.5,Under,B,False,,,0.3669,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Fernando Mendoza,pass_yds,196.5,Under,B,False,,,0.4624,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Fernando Mendoza,pass_yds,198.5,Under,B,False,,,0.4825,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Fernando Mendoza,pass_yds,199.5,Under,B,False,,,0.5025,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Fernando Mendoza,pass_yds,200.5,Under,B,True,,,0.5602,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Fernando Mendoza,pass_yds,201.5,Under,B,False,,,0.5624,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Fernando Mendoza,pass_yds,202.5,Under,B,False,,,0.6469,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Fernando Mendoza,pass_yds,203.5,Under,B,False,,,0.5774,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Fernando Mendoza,pass_yds,209.5,Under,B,False,,,0.5973,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Fernando Mendoza,pass_yds,224.5,Under,B,False,,,0.6568,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Fernando Mendoza,pass_yds,249.5,Under,B,False,,,0.7851,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Fernando Mendoza,pass_yds,274.5,Under,B,False,,,0.8929,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Fernando Mendoza,pass_yds,299.5,Under,B,False,,,0.9553,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Fernando Mendoza,rush_att,4.5,Under,A+B,True,,0.4775,0.4775,,,"main rush_att A+B exact (26 picks 15-11, +11.8%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+16:05,LAC|LV,Fernando Mendoza,rush_yds,14.5,Under,A,False,,0.4725,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Fernando Mendoza,rush_yds,17.5,Under,A,False,,0.5425,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Fernando Mendoza,rush_yds,19.5,Under,A,False,,0.5724,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Fernando Mendoza,rush_yds,24.5,Under,A,False,,0.6816,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Jack Bech,rec,1.5,Over,A+B,True,,0.4875,0.4875,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+16:05,LAC|LV,Justin Herbert,pass_att,28.5,Under,B,True,,,0.5125,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+16:05,LAC|LV,Justin Herbert,pass_att,29.5,Under,B,False,,,0.6122,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+16:05,LAC|LV,Justin Herbert,pass_yds,124.5,Under,B,False,,,0.1487,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Justin Herbert,pass_yds,149.5,Under,B,False,,,0.2353,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Justin Herbert,pass_yds,174.5,Under,B,False,,,0.3669,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Justin Herbert,pass_yds,199.5,Under,B,False,,,0.4875,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Justin Herbert,pass_yds,202.5,Under,B,False,,,0.5325,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Justin Herbert,pass_yds,203.5,Under,B,False,,,0.5574,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Justin Herbert,pass_yds,205.5,Under,B,True,,,0.5694,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Justin Herbert,pass_yds,206.5,Under,B,False,,,0.6171,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Justin Herbert,pass_yds,209.5,Under,B,False,,,0.7302,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Justin Herbert,pass_yds,210.5,Under,B,False,,,0.7211,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Justin Herbert,pass_yds,224.5,Under,B,False,,,0.6469,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Justin Herbert,pass_yds,249.5,Under,B,False,,,0.7605,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Justin Herbert,pass_yds,274.5,Under,B,False,,,0.8636,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:05,LAC|LV,Justin Herbert,rush_att,4.5,Over,B,True,,,0.5674,,,"main rush_att B contains (59 picks 32-27, +6.8%)",1
+16:05,LAC|LV,Justin Herbert,rush_yds,9.5,Under,A,False,,0.2048,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Justin Herbert,rush_yds,14.5,Under,A,False,,0.3012,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Justin Herbert,rush_yds,19.5,Under,A,False,,0.4022,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Justin Herbert,rush_yds,24.5,Under,A,True,,0.5175,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+16:05,LAC|LV,Justin Herbert,rush_yds,25.5,Under,A,False,,0.5574,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Justin Herbert,rush_yds,29.5,Under,A,False,,0.6221,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Keaton Mitchell,rush_yds,11.5,Over,A,True,,0.5125,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+16:05,LAC|LV,Keaton Mitchell,rush_yds,14.5,Over,A,False,,0.4173,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Keaton Mitchell,rush_yds,19.5,Over,A,False,,0.3063,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Keaton Mitchell,rush_yds,24.5,Over,A,False,,0.2302,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Keaton Mitchell,rush_yds,29.5,Over,A,False,,0.1691,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Keaton Mitchell,rush_yds,39.5,Over,A,False,,0.0925,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Ladd McConkey,rec,2.5,Under,A+B,False,,0.2302,0.2302,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:05,LAC|LV,Ladd McConkey,rec,3.5,Under,A+B,False,,0.3921,0.3921,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:05,LAC|LV,Ladd McConkey,rec,4.5,Under,A+B,True,,0.5425,0.5425,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+16:05,LAC|LV,Ladd McConkey,rec,5.5,Under,A+B,False,,0.7162,0.7162,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:05,LAC|LV,Ladd McConkey,rec,6.5,Under,A+B,False,,0.844,0.844,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:05,LAC|LV,Ladd McConkey,rec_yds,19.5,Under,A+B,False,,0.1589,0.1589,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:05,LAC|LV,Ladd McConkey,rec_yds,24.5,Under,A+B,False,,0.2048,0.2048,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:05,LAC|LV,Ladd McConkey,rec_yds,29.5,Under,A+B,False,,0.2404,0.2404,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:05,LAC|LV,Ladd McConkey,rec_yds,39.5,Under,A+B,False,,0.3467,0.3467,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:05,LAC|LV,Ladd McConkey,rec_yds,49.5,Under,A+B,False,,0.4424,0.4424,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:05,LAC|LV,Ladd McConkey,rec_yds,55.5,Under,A+B,True,,0.5475,0.5475,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+16:05,LAC|LV,Ladd McConkey,rec_yds,56.5,Under,A+B,False,,0.5125,0.5125,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:05,LAC|LV,Ladd McConkey,rec_yds,59.5,Under,A+B,False,,0.5674,0.5674,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:05,LAC|LV,Ladd McConkey,rec_yds,69.5,Under,A+B,False,,0.6568,0.6568,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:05,LAC|LV,Ladd McConkey,rec_yds,79.5,Under,A+B,False,,0.7507,0.7507,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:05,LAC|LV,Ladd McConkey,rec_yds,89.5,Under,A+B,False,,0.8146,0.8146,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:05,LAC|LV,Mike Washington,rush_yds,19.5,Over,A,False,,0.7112,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Mike Washington,rush_yds,24.5,Over,A,False,,0.632,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Mike Washington,rush_yds,29.5,Over,A,True,,0.5275,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+16:05,LAC|LV,Mike Washington,rush_yds,30.5,Over,A,False,,0.5125,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Mike Washington,rush_yds,31.5,Over,A,False,,0.4875,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Mike Washington,rush_yds,39.5,Over,A,False,,0.377,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Mike Washington,rush_yds,49.5,Over,A,False,,0.2556,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Mike Washington,rush_yds,59.5,Over,A,False,,0.1691,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Mike Washington Jr.,rush_att,8.5,Under,M,False,0.55244,,,,,"rush_att M contains (47 picks 30-17, +16.3%)",1
+16:05,LAC|LV,Omarion Hampton,rec_yds,5.5,Under,O,False,,,,,0.48248125,"rec_yds O exact (34 picks 18-16, +6.6%)",1
+16:05,LAC|LV,Omarion Hampton,rush_att,17.5,Under,M+A+B,True,0.5175,0.5325,0.5325,,,"rush_att M contains (47 picks 30-17, +16.3%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+16:05,LAC|LV,Omarion Hampton,rush_yds,61.5,Under,A,False,,0.5225,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Omarion Hampton,rush_yds,62.5,Under,A,False,,0.5325,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Omarion Hampton,rush_yds,64.5,Under,A,False,,0.5524,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Omarion Hampton,rush_yds,71.5,Under,A,False,,0.6023,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Omarion Hampton,rush_yds,72.5,Under,A,False,,0.6171,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Omarion Hampton,rush_yds,89.5,Under,A,False,,0.7162,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Omarion Hampton,rush_yds,99.5,Under,A,False,,0.7901,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Omarion Hampton,rush_yds,109.5,Under,A,False,,0.8538,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:05,LAC|LV,Quentin Johnston,rec,0.5,Over,B,False,,,0.8391,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:05,LAC|LV,Quentin Johnston,rec,1.5,Over,M+B,True,0.57725,,0.5823,,,"rec B contains (668 picks 316-352, +10.4%) | rec M+B contains (40 picks 25-15, +9.2%) | main rec B contains (162 picks 88-74, +9.7%)",3
+16:05,LAC|LV,Quentin Johnston,rec,2.5,Over,B,False,,,0.3316,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:05,LAC|LV,Quentin Johnston,rec,3.5,Over,B,False,,,0.164,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:05,LAC|LV,Quentin Johnston,rec,4.5,Over,B,False,,,0.0822,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:05,LAC|LV,Tre Harris,rec,2.5,Over,M+A+B,True,0.57735,0.5524,0.5524,,,"rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | rec M+B contains (40 picks 25-15, +9.2%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",5
+16:05,LAC|LV,Tre Tucker,rec,1.5,Over,B,False,,,0.7211,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:05,LAC|LV,Tre Tucker,rec,2.5,Over,A+B,True,,0.4875,0.4875,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+16:05,LAC|LV,Tre Tucker,rec,3.5,Over,A+B,False,,0.2911,0.2911,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:05,LAC|LV,Tre Tucker,rec,4.5,Over,A+B,False,,0.1589,0.1589,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:05,LAC|LV,Tre Tucker,rec_yds,39.5,Over,A+B,False,,0.3921,0.3921,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:05,LAC|LV,Tre Tucker,rec_yds,49.5,Over,A+B,False,,0.2911,0.2911,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:05,LAC|LV,Tre Tucker,rec_yds,59.5,Over,A+B,False,,0.2099,0.2099,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Blake Corum,rec,1.5,Under,A+B,False,,0.2759,0.2759,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,LA|SF,Blake Corum,rec,2.5,Under,A+B,True,,0.5075,0.5075,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+16:25,LA|SF,Blake Corum,rec,3.5,Under,A+B,False,,0.7112,0.7112,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,LA|SF,Blake Corum,rec,4.5,Under,A+B,False,,0.8538,0.8538,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,LA|SF,Blake Corum,rec,5.5,Under,A+B,False,,0.9271,0.9271,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,LA|SF,Blake Corum,rec_yds,9.5,Under,A+B,False,,0.3669,0.3669,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Blake Corum,rec_yds,14.5,Under,A+B,False,,0.5025,0.5025,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Blake Corum,rec_yds,15.5,Under,A+B,True,,0.5225,0.5225,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+16:25,LA|SF,Blake Corum,rec_yds,19.5,Under,A+B,False,,0.6072,0.6072,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Blake Corum,rush_att,17.5,Under,A+B,True,,0.5075,0.5075,,,"main rush_att A+B exact (26 picks 15-11, +11.8%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+16:25,LA|SF,Blake Corum,rush_att,18.5,Under,M+A+B,False,0.55556,0.6072,0.6072,,,"rush_att M contains (47 picks 30-17, +16.3%)",1
+16:25,LA|SF,Brock Purdy,pass_att,31.5,Over,B,True,,,0.5325,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+16:25,LA|SF,Brock Purdy,pass_att,32.5,Over,B,False,,,0.4725,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+16:25,LA|SF,Brock Purdy,pass_yds,274.5,Over,B,False,,,0.4173,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:25,LA|SF,Brock Purdy,rush_yds,9.5,Under,A,False,,0.3417,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,LA|SF,Brock Purdy,rush_yds,14.5,Under,A,False,,0.4725,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,LA|SF,Brock Purdy,rush_yds,16.5,Under,A,True,,0.5425,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+16:25,LA|SF,Brock Purdy,rush_yds,19.5,Under,A,False,,0.5973,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,LA|SF,CJ Daniels,rec_yds,8.5,Over,O,False,,,,,0.48248125,"rec_yds O exact (34 picks 18-16, +6.6%)",1
+16:25,LA|SF,Christian McCaffrey,rec,2.5,Under,A+B,False,,0.2708,0.2708,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,LA|SF,Christian McCaffrey,rec,3.5,Under,A+B,True,,0.4323,0.4323,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+16:25,LA|SF,Christian McCaffrey,rec,4.5,Under,M+A+B,False,0.61538,0.642,0.642,,,"rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | rec M+B contains (40 picks 25-15, +9.2%)",3
+16:25,LA|SF,Christian McCaffrey,rec_yds,9.5,Under,A+B,False,,0.1487,0.1487,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Christian McCaffrey,rec_yds,34.5,Under,A+B,True,,0.5175,0.5175,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+16:25,LA|SF,Christian McCaffrey,rush_att,14.5,Under,M,False,0.53704,,,,,"rush_att M contains (47 picks 30-17, +16.3%)",1
+16:25,LA|SF,Christian McCaffrey,rush_att,15.5,Under,A+B,True,,0.5923,0.5923,,,"main rush_att A+B exact (26 picks 15-11, +11.8%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+16:25,LA|SF,Christian McCaffrey,rush_yds,34.5,Under,A,False,,0.3568,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,LA|SF,Christian McCaffrey,rush_yds,35.5,Under,A,False,,0.3619,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,LA|SF,Christian McCaffrey,rush_yds,39.5,Under,A,False,,0.3063,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,LA|SF,Christian McCaffrey,rush_yds,49.5,Under,A,False,,0.4374,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,LA|SF,Christian McCaffrey,rush_yds,55.5,Under,A,False,,0.5823,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,LA|SF,Christian McCaffrey,rush_yds,56.5,Under,A,True,,0.5175,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+16:25,LA|SF,Christian McCaffrey,rush_yds,57.5,Under,A,False,,0.6022,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,LA|SF,Christian McCaffrey,rush_yds,58.5,Under,A,False,,0.6171,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,LA|SF,Christian McCaffrey,rush_yds,59.5,Under,A,False,,0.5624,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,LA|SF,Christian McCaffrey,rush_yds,60.5,Under,A,False,,0.632,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,LA|SF,Christian McCaffrey,rush_yds,69.5,Under,A,False,,0.6816,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,LA|SF,Christian McCaffrey,rush_yds,79.5,Under,A,False,,0.7753,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,LA|SF,Christian McCaffrey,rush_yds,89.5,Under,A,False,,0.8587,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,LA|SF,Christian McCaffrey,rush_yds,99.5,Under,A,False,,0.8978,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,LA|SF,George Kittle,rec_yds,49.5,Under,A+B,False,,0.5125,0.5125,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Konata Mumpfield,rec,1.5,Under,A+B,False,,0.1589,0.1589,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,LA|SF,Konata Mumpfield,rec,2.5,Under,A+B,False,,0.3215,0.3215,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,LA|SF,Konata Mumpfield,rec,3.5,Under,A+B,True,,0.5075,0.5075,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+16:25,LA|SF,Konata Mumpfield,rec,4.5,Under,A+B,False,,0.7014,0.7014,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,LA|SF,Konata Mumpfield,rec,5.5,Under,A+B,False,,0.8342,0.8342,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,LA|SF,Konata Mumpfield,rec,6.5,Under,A+B,False,,0.9417,0.9417,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,LA|SF,Konata Mumpfield,rec_yds,14.5,Under,A+B,False,,0.1946,0.1946,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Konata Mumpfield,rec_yds,19.5,Under,A+B,False,,0.2048,0.2048,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Konata Mumpfield,rec_yds,24.5,Under,A+B,False,,0.2556,0.2556,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Konata Mumpfield,rec_yds,29.5,Under,A+B,False,,0.3114,0.3114,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Konata Mumpfield,rec_yds,39.5,Under,A+B,False,,0.4173,0.4173,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Konata Mumpfield,rec_yds,48.5,Under,A+B,False,,0.637,0.637,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Konata Mumpfield,rec_yds,49.5,Under,A+B,True,,0.5225,0.5225,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+16:25,LA|SF,Konata Mumpfield,rec_yds,51.5,Under,A+B,False,,0.6865,0.6865,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Konata Mumpfield,rec_yds,59.5,Under,A+B,False,,0.632,0.632,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Konata Mumpfield,rec_yds,69.5,Under,A+B,False,,0.726,0.726,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Konata Mumpfield,rec_yds,79.5,Under,A+B,False,,0.795,0.795,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Konata Mumpfield,rec_yds,89.5,Under,A+B,False,,0.8685,0.8685,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Konata Mumpfield,rec_yds,99.5,Under,A+B,False,,0.9173,0.9173,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Kyren Williams,rec,2.5,Under,A+B,True,,0.4725,0.4725,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+16:25,LA|SF,Kyren Williams,rush_att,6.5,Over,A+B,True,,0.5175,0.5175,,,"main rush_att A+B exact (26 picks 15-11, +11.8%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+16:25,LA|SF,Kyren Williams,rush_att,7.5,Over,A+B+O,False,,0.4022,0.4022,,0.427308,"any A+B+O contains (20 picks 13-7, +38.3%)",1
+16:25,LA|SF,Mike Evans,rec,3.5,Under,A+B,True,,0.4624,0.4624,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+16:25,LA|SF,Mike Evans,rec_yds,19.5,Under,A+B,False,,0.1691,0.1691,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Mike Evans,rec_yds,24.5,Under,A+B,False,,0.2201,0.2201,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Mike Evans,rec_yds,29.5,Under,A+B,False,,0.2658,0.2658,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Mike Evans,rec_yds,39.5,Under,A+B,False,,0.3619,0.3619,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Mike Evans,rec_yds,49.5,Under,A+B,False,,0.4775,0.4775,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Mike Evans,rec_yds,55.5,Under,A+B,True,,0.5475,0.5475,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+16:25,LA|SF,Mike Evans,rec_yds,56.5,Under,A+B,False,,0.5375,0.5375,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Mike Evans,rec_yds,59.5,Under,A+B,False,,0.5823,0.5823,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Tyler Higbee,rec,1.5,Under,A+B,False,,0.2353,0.2353,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,LA|SF,Tyler Higbee,rec,2.5,Under,A+B,True,,0.4424,0.4424,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+16:25,LA|SF,Tyler Higbee,rec,3.5,Under,A+B,False,,0.6519,0.6519,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,LA|SF,Tyler Higbee,rec,4.5,Under,A+B,False,,0.7999,0.7999,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,LA|SF,Tyler Higbee,rec_yds,9.5,Under,A+B,False,,0.2048,0.2048,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Tyler Higbee,rec_yds,14.5,Under,A+B,False,,0.2962,0.2962,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Tyler Higbee,rec_yds,19.5,Under,A+B,False,,0.377,0.377,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Tyler Higbee,rec_yds,24.5,Under,A+B,False,,0.4675,0.4675,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Tyler Higbee,rec_yds,27.5,Under,A+B,True,,0.5175,0.5175,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+16:25,LA|SF,Tyler Higbee,rec_yds,29.5,Under,A+B,False,,0.5524,0.5524,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Tyler Higbee,rec_yds,39.5,Under,A+B,False,,0.7014,0.7014,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Tyler Higbee,rec_yds,49.5,Under,A+B,False,,0.8048,0.8048,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,LA|SF,Tyler Higbee,rec_yds,59.5,Under,A+B,False,,0.8929,0.8929,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,NYG|SEA,AJ Barner,rec,1.5,Over,B,False,,,0.7851,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:25,NYG|SEA,AJ Barner,rec,2.5,Over,B,True,,,0.5524,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+16:25,NYG|SEA,AJ Barner,rec,3.5,Over,B,False,,,0.3669,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:25,NYG|SEA,AJ Barner,rec,4.5,Over,B,False,,,0.2099,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:25,NYG|SEA,AJ Barner,rec_yds,39.5,Over,A+B,False,,0.2607,0.2607,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,NYG|SEA,AJ Barner,rec_yds,49.5,Over,A+B,False,,0.164,0.164,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,NYG|SEA,AJ Barner,rec_yds,59.5,Over,A+B,False,,0.0976,0.0976,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,NYG|SEA,Cam Skattebo,rec,1.5,Over,B,True,,,0.4624,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+16:25,NYG|SEA,Cam Skattebo,rec,2.5,Over,B,False,,,0.2455,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:25,NYG|SEA,Cam Skattebo,rec,3.5,Over,B,False,,,0.1027,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:25,NYG|SEA,Cam Skattebo,rec,4.5,Over,B,False,,,0.0617,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:25,NYG|SEA,Darnell Mooney,rec,1.5,Over,B,True,,,0.4744,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+16:25,NYG|SEA,Isaiah Likely,rec,2.5,Under,A+B,False,,0.2353,0.2353,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,NYG|SEA,Isaiah Likely,rec,3.5,Under,A+B,False,,0.3871,0.3871,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,NYG|SEA,Isaiah Likely,rec,4.5,Under,A+B,True,,0.5574,0.5574,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+16:25,NYG|SEA,Isaiah Likely,rec,5.5,Under,A+B,False,,0.7112,0.7112,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,NYG|SEA,Isaiah Likely,rec,6.5,Under,A+B,False,,0.8293,0.8293,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,NYG|SEA,Isaiah Likely,rec,7.5,Under,B,False,,,0.9076,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:25,NYG|SEA,Isaiah Likely,rec_yds,29.5,Under,A+B,False,,0.3265,0.3265,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,NYG|SEA,Isaiah Likely,rec_yds,39.5,Under,A+B,False,,0.4574,0.4574,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,NYG|SEA,J.J. McCarthy,rush_yds,9.5,Under,A,False,,0.3971,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,NYG|SEA,J.J. McCarthy,rush_yds,13.5,Under,A,False,,0.5724,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,NYG|SEA,J.J. McCarthy,rush_yds,14.5,Under,A,True,,0.5275,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+16:25,NYG|SEA,J.J. McCarthy,rush_yds,15.5,Under,A,False,,0.5973,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,NYG|SEA,J.J. McCarthy,rush_yds,19.5,Under,A,False,,0.6568,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,NYG|SEA,Jameis Winston,rush_att,2.5,Under,M,False,0.6139,,,,,"rush_att M contains (47 picks 30-17, +16.3%)",1
+16:25,NYG|SEA,Jaxon Smith-Njigba,rec,6.5,Over,M+B,True,0.54246,,0.5574,,,"rec B contains (668 picks 316-352, +10.4%) | rec M+B contains (40 picks 25-15, +9.2%) | main rec B contains (162 picks 88-74, +9.7%)",3
+16:25,NYG|SEA,Jaxon Smith-Njigba,rec,7.5,Over,B,False,,,0.4273,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:25,NYG|SEA,Jaxon Smith-Njigba,rec,8.5,Over,B,False,,,0.3012,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:25,NYG|SEA,Jaxon Smith-Njigba,rec,9.5,Over,B,False,,,0.1997,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:25,NYG|SEA,Jaxon Smith-Njigba,rec,10.5,Over,B,False,,,0.1283,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:25,NYG|SEA,Jaxon Smith-Njigba,rec,11.5,Over,B,False,,,0.0822,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:25,NYG|SEA,Jaxon Smith-Njigba,rec,12.5,Over,B,False,,,0.0617,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:25,NYG|SEA,Jaxon Smith-Njigba,rec_yds,49.5,Under,A+B,False,,0.1691,0.1691,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,NYG|SEA,Jaxon Smith-Njigba,rec_yds,59.5,Under,A+B,False,,0.2201,0.2201,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,NYG|SEA,Jaxon Smith-Njigba,rec_yds,69.5,Under,A+B,False,,0.286,0.286,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,NYG|SEA,Jaxon Smith-Njigba,rec_yds,79.5,Under,A+B,False,,0.3669,0.3669,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,NYG|SEA,Jaxon Smith-Njigba,rec_yds,89.5,Under,A+B,False,,0.4524,0.4524,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,NYG|SEA,Jaxon Smith-Njigba,rec_yds,99.5,Under,A+B,True,,0.5075,0.5075,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+16:25,NYG|SEA,Jaxon Smith-Njigba,rec_yds,109.5,Under,A+B,False,,0.632,0.632,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,NYG|SEA,Malachi Fields,rec,1.5,Over,B,False,,,0.7063,,,"rec B contains (668 picks 316-352, +10.4%)",1
+16:25,NYG|SEA,Malachi Fields,rec,2.5,Over,B,True,,,0.4675,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+16:25,NYG|SEA,Malachi Fields,rec,3.5,Over,A+B,False,,0.281,0.281,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,NYG|SEA,Malachi Fields,rec,4.5,Over,A+B,False,,0.1436,0.1436,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,NYG|SEA,Malachi Fields,rec,5.5,Over,A+B,False,,0.0771,0.0771,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,NYG|SEA,Malachi Fields,rec_yds,59.5,Over,A+B,False,,0.215,0.215,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,NYG|SEA,Malik Nabers,rec,2.5,Under,A+B,False,,0.1589,0.1589,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,NYG|SEA,Malik Nabers,rec,3.5,Under,A+B,False,,0.2708,0.2708,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,NYG|SEA,Malik Nabers,rec,4.5,Under,A+B,False,,0.4122,0.4122,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,NYG|SEA,Malik Nabers,rec,5.5,Under,A+B,True,,0.5375,0.5375,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | main rec A+B exact (76 picks 43-33, +17.6%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",6
+16:25,NYG|SEA,Malik Nabers,rec,6.5,Under,A+B,False,,0.7112,0.7112,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,NYG|SEA,Malik Nabers,rec,7.5,Under,A+B,False,,0.8146,0.8146,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,NYG|SEA,Malik Nabers,rec,8.5,Under,A+B,False,,0.8881,0.8881,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+16:25,NYG|SEA,Malik Nabers,rec_yds,59.5,Under,A+B,False,,0.4725,0.4725,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+16:25,NYG|SEA,Sam Darnold,pass_att,29.5,Under,B,True,,,0.5624,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+16:25,NYG|SEA,Sam Darnold,pass_att,30.5,Under,B,False,,,0.6072,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+16:25,NYG|SEA,Sam Darnold,pass_att,31.5,Under,B,False,,,0.6875,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+16:25,NYG|SEA,Sam Darnold,pass_yds,149.5,Under,B,False,,,0.1793,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:25,NYG|SEA,Sam Darnold,pass_yds,174.5,Under,B,False,,,0.3366,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:25,NYG|SEA,Sam Darnold,pass_yds,199.5,Under,B,False,,,0.4173,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:25,NYG|SEA,Sam Darnold,pass_yds,224.5,Under,B,False,,,0.5724,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:25,NYG|SEA,Sam Darnold,pass_yds,249.5,Under,B,False,,,0.7063,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:25,NYG|SEA,Sam Darnold,pass_yds,274.5,Under,B,False,,,0.8195,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+16:25,NYG|SEA,Sam Darnold,rush_yds,7.5,Under,A,False,,0.6553,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,NYG|SEA,Sam Darnold,rush_yds,8.5,Under,A,False,,0.5823,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,NYG|SEA,Sam Darnold,rush_yds,9.5,Under,A,False,,0.5774,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,NYG|SEA,Sam Darnold,rush_yds,14.5,Under,A,False,,0.7211,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,NYG|SEA,Sam Darnold,rush_yds,19.5,Under,A,False,,0.8215,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,NYG|SEA,Zach Charbonnet,rush_att,17.5,Under,A+B,True,,0.4975,0.4975,,,"main rush_att A+B exact (26 picks 15-11, +11.8%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+16:25,NYG|SEA,Zach Charbonnet,rush_yds,119.5,Under,A,False,,0.8929,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,NYG|SEA,Zach Charbonnet,rush_yds,129.5,Under,A,False,,0.9271,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+16:25,NYG|SEA,Zach Charbonnet,rush_yds,139.5,Under,A,False,,0.9573,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+20:20,BUF|GB,Christian Watson,rec_yds,49.5,Under,A+B,False,,0.3417,0.3417,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+20:20,BUF|GB,Christian Watson,rec_yds,59.5,Under,A+B,False,,0.4273,0.4273,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+20:20,BUF|GB,Christian Watson,rec_yds,69.5,Under,A+B,False,,0.5225,0.5225,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+20:20,BUF|GB,Christian Watson,rec_yds,72.5,Under,A+B,False,,0.5175,0.5175,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+20:20,BUF|GB,Christian Watson,rec_yds,73.5,Under,A+B,True,,0.5574,0.5574,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+20:20,BUF|GB,Christian Watson,rec_yds,79.5,Under,A+B,False,,0.6271,0.6271,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+20:20,BUF|GB,Christian Watson,rec_yds,89.5,Under,A+B,False,,0.7014,0.7014,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+20:20,BUF|GB,Christian Watson,rec_yds,99.5,Under,A+B,False,,0.7753,0.7753,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+20:20,BUF|GB,Dalton Kincaid,rec_yds,29.5,Under,A+B,False,,0.4173,0.4173,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+20:20,BUF|GB,Jordan Love,rush_yds,2.5,Under,A,True,,0.5475,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+20:20,BUF|GB,Jordan Love,rush_yds,9.5,Under,A,False,,0.7655,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+20:20,BUF|GB,Jordan Love,rush_yds,14.5,Under,A,False,,0.8538,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+20:20,BUF|GB,Josh Allen,pass_att,29.5,Over,B,True,,,0.5375,,,"pass_att B exact (45 picks 26-19, +6.1%)",1
+20:20,BUF|GB,Josh Allen,pass_yds,222.5,Over,B,False,,,0.4925,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+20:20,BUF|GB,Josh Allen,pass_yds,224.5,Over,B,True,,,0.5175,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+20:20,BUF|GB,Josh Allen,pass_yds,249.5,Over,B,False,,,0.377,,,"pass_yds B exact (294 picks 174-120, +6.0%)",1
+20:20,BUF|GB,Josh Allen,rush_att,6.5,Under,A+B,True,,0.5125,0.5125,,,"main rush_att A+B exact (26 picks 15-11, +11.8%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+20:20,BUF|GB,Josh Jacobs,rec,1.5,Under,A+B,False,,0.2607,0.2607,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+20:20,BUF|GB,Josh Jacobs,rec,2.5,Under,A+B,False,,0.4022,0.4022,,,"rec A+B exact (369 picks 180-189, +16.9%) | rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%)",3
+20:20,BUF|GB,Josh Jacobs,rec,3.5,Under,M+A+B,True,0.60223,0.5973,0.5973,,,"rec A+B contains (396 picks 195-201, +15.7%) | rec B contains (668 picks 316-352, +10.4%) | rec M+B contains (40 picks 25-15, +9.2%) | main rec A+B contains (97 picks 54-43, +12.6%) | main rec B contains (162 picks 88-74, +9.7%)",5
+20:20,BUF|GB,Josh Jacobs,rec_yds,19.5,Under,A+B,True,,0.5574,0.5574,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%) | main rec_yds A+B contains (81 picks 44-37, +5.9%)",3
+20:20,BUF|GB,Josh Jacobs,rush_att,15.5,Under,A+B,True,,0.5125,0.5125,,,"main rush_att A+B exact (26 picks 15-11, +11.8%) | main rush_att A+B contains (50 picks 28-22, +8.8%) | main rush_att B contains (59 picks 32-27, +6.8%)",3
+20:20,BUF|GB,Josh Jacobs,rush_att,16.5,Under,M+A+B,False,0.56332,0.6568,0.6568,,,"rush_att M contains (47 picks 30-17, +16.3%)",1
+20:20,BUF|GB,Josh Jacobs,rush_yds,55.5,Under,A,False,,0.632,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+20:20,BUF|GB,Josh Jacobs,rush_yds,89.5,Under,A,False,,0.8587,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+20:20,BUF|GB,Josh Jacobs,rush_yds,99.5,Under,A,False,,0.9271,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+20:20,BUF|GB,Kaleb Johnson,rush_yds,4.5,Over,A,False,,0.7714,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+20:20,BUF|GB,Khalil Shakir,rec,2.5,Over,B,False,,,0.7349,,,"rec B contains (668 picks 316-352, +10.4%)",1
+20:20,BUF|GB,Khalil Shakir,rec,3.5,Over,B,True,,,0.5624,,,"rec B contains (668 picks 316-352, +10.4%) | main rec B exact (46 picks 24-22, +10.0%) | main rec B contains (162 picks 88-74, +9.7%)",3
+20:20,BUF|GB,Khalil Shakir,rec,4.5,Over,B,False,,,0.372,,,"rec B contains (668 picks 316-352, +10.4%)",1
+20:20,BUF|GB,Khalil Shakir,rec,5.5,Over,B,False,,,0.2353,,,"rec B contains (668 picks 316-352, +10.4%)",1
+20:20,BUF|GB,Khalil Shakir,rec,6.5,Over,B,False,,,0.1283,,,"rec B contains (668 picks 316-352, +10.4%)",1
+20:20,BUF|GB,Matthew Golden,rec_yds,70.5,Under,A+B,False,,0.5075,0.5075,,,"rec_yds A+B exact (895 picks 405-490, +6.2%) | rec_yds A+B contains (903 picks 409-494, +6.2%)",2
+20:20,BUF|GB,Ray Davis,rush_yds,9.5,Over,A,False,,0.3366,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+20:20,BUF|GB,Ray Davis,rush_yds,14.5,Over,A,False,,0.2201,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+20:20,BUF|GB,Ray Davis,rush_yds,19.5,Over,A,False,,0.1487,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+20:20,BUF|GB,Ray Davis,rush_yds,24.5,Over,A,False,,0.1078,,,,"rush_yds A exact (720 picks 399-321, +8.8%)",1
+20:20,BUF|GB,Savion Williams,rush_yds,4.5,Under,A,True,,0.5674,,,,"rush_yds A exact (720 picks 399-321, +8.8%) | main rush_yds A exact (77 picks 48-29, +18.7%)",2
+20:20,BUF|GB,Ty Johnson,rec,1.5,Over,M+B,True,0.62665,,0.6271,,,"rec B contains (668 picks 316-352, +10.4%) | rec M+B contains (40 picks 25-15, +9.2%) | main rec B contains (162 picks 88-74, +9.7%)",3
+20:20,BUF|GB,Ty Johnson,rec,2.5,Over,B,False,,,0.3971,,,"rec B contains (668 picks 316-352, +10.4%)",1
+20:20,BUF|GB,Ty Johnson,rec,3.5,Over,B,False,,,0.2099,,,"rec B contains (668 picks 316-352, +10.4%)",1
+20:20,BUF|GB,Ty Johnson,rec,4.5,Over,B,False,,,0.1129,,,"rec B contains (668 picks 316-352, +10.4%)",1
