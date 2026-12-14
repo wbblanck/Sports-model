@@ -1,11 +1,11 @@
 # Live wind unders (unvalidated)
 
 Rules: docs/wind_live_rules.md. **Not validated:** the 2000-2014 test FAILED (docs/wind_totals_report.md). This page records the frozen rule on games after the rules were committed and is graded on final scores.
-Updated 2026-12-13T19:41Z.
+Updated 2026-12-14T00:53Z.
 
 ## Record (official picks, 8 <= forecast wind < 15 knots)
 
-**7-2-0**, under rate 0.778 (break-even 0.5238), units +4.50, ROI +50.0%. Interim one-sided binomial p = 0.116 (descriptive; the verdict is at the end of the sample in the rules).
+**8-3-0**, under rate 0.727 (break-even 0.5238), units +4.41, ROI +40.1%. Interim one-sided binomial p = 0.147 (descriptive; the verdict is at the end of the sample in the rules).
 
 ## By week
 
@@ -15,6 +15,7 @@ Updated 2026-12-13T19:41Z.
 | 10 | 1 | 1 | 0 | -0.05 |
 | 11 | 3 | 1 | 0 | +1.84 |
 | 13 | 2 | 0 | 0 | +1.86 |
+| 14 | 1 | 1 | 0 | -0.09 |
 
 ## Every official pick
 
@@ -29,13 +30,13 @@ Updated 2026-12-13T19:41Z.
 | 11 | CIN @ WAS | 2026-11-24T01:15Z | 8.38 | 54.5 | -106.0 | DraftKings | 42 | W | 0.9433962264150944 |
 | 13 | HOU @ PIT | 2026-12-07T01:20Z | 13.45 | 36.5 | -108.0 | Draft Kings | 23 | W | 0.9259259259259259 |
 | 13 | DAL @ SEA | 2026-12-08T01:15Z | 10.22 | 51.5 | -107.0 | Draft Kings | 46 | W | 0.9345794392523364 |
-| 14 | CHI @ MIA | 2026-12-13T18:00Z | 13.85 | 39.5 | -107.0 | DraftKings |  | pending |  |
-| 14 | HOU @ WAS | 2026-12-13T18:00Z | 9.25 | 44.5 | -110.0 | DraftKings |  | pending |  |
+| 14 | CHI @ MIA | 2026-12-13T18:00Z | 13.85 | 39.5 | -107.0 | DraftKings | 52 | L | -1.0 |
+| 14 | HOU @ WAS | 2026-12-13T18:00Z | 9.25 | 44.5 | -110.0 | DraftKings | 41 | W | 0.9090909090909091 |
 
 ## Descriptive: every recorded outdoor game by forecast bucket (not picks)
 
 | bucket | graded | unders | pushes |
 |---|---|---|---|
-| calm <8 | 19 | 8 | 0 |
-| moderate 8-15 | 9 | 7 | 0 |
+| calm <8 | 27 | 10 | 0 |
+| moderate 8-15 | 11 | 8 | 0 |
 | strong 15+ | 0 | 0 | 0 |

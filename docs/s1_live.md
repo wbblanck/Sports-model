@@ -2,9 +2,9 @@
 
 Rule S1: bet only props where all four signals agree (docs/simulator_confirm.md). NOT validated: in 2025 it
 went 38-23 (+5.2%) on 61 bets, an interval of -16% to +27%. Official pick = the last run before kickoff.
-Updated 2026-12-13 19:39 UTC.
+Updated 2026-12-14 00:51 UTC.
 
-**Season: 15-9, 62.5% wins, +0.88 units, ROI +3.7%** (pending 4, void 1)
+**Season: 17-10, 63.0% wins, +1.17 units, ROI +4.4%** (pending 1, void 1)
 
 | Week | W-L-P | Win % | Units | ROI |
 |---|---|---|---|---|
@@ -14,20 +14,21 @@ Updated 2026-12-13 19:39 UTC.
 | 11 | 1-0-0 | 100.0% | +0.70 | +70.4% |
 | 12 | 3-0-0 | 100.0% | +1.99 | +66.4% |
 | 13 | 2-1-0 | 66.7% | +0.14 | +4.7% |
+| 14 | 2-1-0 | 66.7% | +0.29 | +9.7% |
 
 News flags (descriptive; S1 unchanged), from ESPN at the pick's run. **Injury against** = an under whose teammate at the same position is Out / Doubtful / IR, or an over whose player is himself listed (from 2026-10-03). **Depth chart against** = the team's listed QB / RB starter differs from its recent usage leader, and the pick is an under on the new starter or an over on the old leader (from 2026-10-03).
 - Injury against: 5-2-0, +1.44 units (pending 0)
 - Depth chart against: 0-0-0 (pending 0)
-- Neither flag against: 10-7-0, -0.56 units (pending 4)
+- Neither flag against: 12-8-0, -0.27 units (pending 1)
 
 ## Picks
 
 | Week | Game | Player | Prop | Side | Line | Odds | News at pick | Result |
 |---|---|---|---|---|---|---|---|---|
-| 14 | TEN@DET | Jameson Williams | rec | under | 4.5 | -160 |  | pending |
-| 14 | NO@CAR | Mitchell Evans | rec | under | 2.5 | -194 |  | pending |
-| 14 | TB@BAL | Zay Flowers | rec | under | 6.5 | -129 |  | pending |
-| 14 | BUF@GB | Ty Johnson | rec | over | 1.5 | -179 |  | pending |
+| 14 | TEN@DET | Jameson Williams | rec | under | 4.5 | -160 |  | L |
+| 14 | NO@CAR | Mitchell Evans | rec | under | 2.5 | -194 |  | W |
+| 14 | TB@BAL | Zay Flowers | rec | under | 6.5 | -129 |  | W |
+| 14 | BUF@GB | Ty Johnson | rec | over | 1.5 | -171 |  | pending |
 | 13 | KC@LA | Xavier Worthy | rec | over | 1.5 | -173 |  | W |
 | 13 | CIN@CLE | Ja'Marr Chase | rec | under | 7.5 | -150 |  | L |
 | 13 | LAC@TB | Ted Hurst | rec | under | 2.5 | -178 |  | W |
