@@ -1,2 +1,2 @@
-poll_utc
-2026-12-14T00:53:04Z
+side_id,starts,kind,game,side,venue,gap_next,pin_price,pin_other,pin_hold,fair_mult,fair_power,best_cost,best_depth,edge_mult,edge_power,move_pp,poll_utc
+Cincinnati Bengals @ Carolina Panthers|Total|Total Under 53.5,2026-12-20T18:00:00Z,Total,Cincinnati Bengals @ Carolina Panthers,Total Under 53.5,Novig,0.11074776391965968,1.99,1.847,0.04393107932733509,0.4813656502475892,0.4801332481705024,0.45240924999999993,133.94,0.0640048810840832,0.06128079425984878,-5.532089369848286,2026-12-14T15:11:16Z
