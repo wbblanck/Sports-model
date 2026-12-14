@@ -213,3 +213,6 @@ run_utc,feed,status,seconds,note
 2026-12-14T21:43:31Z,wind,ok,1.7,
 2026-12-14T21:43:31Z,wind_rain,ok,1.7,
 2026-12-14T21:43:31Z,dashboard_file,ok,7.1,
+2026-12-14T21:46:58Z,injuries,ok,2.5,
+2026-12-14T21:46:58Z,novig,ok,382.4,
+2026-12-14T21:46:58Z,engine_preview,ok,19.6,
