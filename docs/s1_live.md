@@ -2,9 +2,9 @@
 
 Rule S1: bet only props where all four signals agree (docs/simulator_confirm.md). NOT validated: in 2025 it
 went 38-23 (+5.2%) on 61 bets, an interval of -16% to +27%. Official pick = the last run before kickoff.
-Updated 2026-12-16 02:58 UTC.
+Updated 2026-12-16 14:37 UTC.
 
-**Season: 17-12, 58.6% wins, -0.83 units, ROI -2.8%** (pending 2, void 1)
+**Season: 17-12, 58.6% wins, -0.83 units, ROI -2.8%** (pending 3, void 1)
 
 | Week | W-L-P | Win % | Units | ROI |
 |---|---|---|---|---|
@@ -19,14 +19,15 @@ Updated 2026-12-16 02:58 UTC.
 News flags (descriptive; S1 unchanged), from ESPN at the pick's run. **Injury against** = an under whose teammate at the same position is Out / Doubtful / IR, or an over whose player is himself listed (from 2026-10-03). **Depth chart against** = the team's listed QB / RB starter differs from its recent usage leader, and the pick is an under on the new starter or an over on the old leader (from 2026-10-03).
 - Injury against: 5-2-0, +1.44 units (pending 1)
 - Depth chart against: 0-0-0 (pending 0)
-- Neither flag against: 12-10-0, -2.27 units (pending 1)
+- Neither flag against: 12-10-0, -2.27 units (pending 2)
 
 ## Picks
 
 | Week | Game | Player | Prop | Side | Line | Odds | News at pick | Result |
 |---|---|---|---|---|---|---|---|---|
-| 15 | SF@LAC | Tre Harris | rec | over | 2.5 | -148 | **Injury against** — self: Questionable | pending |
-| 15 | SEA@PHI | Cooper Kupp | rec | over | 1.5 | -149 |  | pending |
+| 15 | SF@LAC | Ladd McConkey | rec | under | 5.5 | -154 |  | pending |
+| 15 | SF@LAC | Tre Harris | rec | over | 2.5 | -153 | **Injury against** — self: Questionable | pending |
+| 15 | CLE@NYG | Cameron Skattebo | rec_yds | over | 5.5 | -121 |  | pending |
 | 14 | TEN@DET | Jameson Williams | rec | under | 4.5 | -160 |  | L |
 | 14 | NO@CAR | Mitchell Evans | rec | under | 2.5 | -194 |  | W |
 | 14 | TB@BAL | Zay Flowers | rec | under | 6.5 | -129 |  | W |
