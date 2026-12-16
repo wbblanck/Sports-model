@@ -1,9 +1,9 @@
 {
- "rows": 11691,
+ "rows": 11706,
  "unmatched_outliers": 0,
  "phases": {
   "sample": {
-   "rows": 7511,
+   "rows": 7526,
    "with_close": 0,
    "weeks": [
     13,
@@ -322,13 +322,13 @@
     },
     {
      "label": "M+A",
-     "n": 75,
+     "n": 73,
      "n_src": 2,
      "win": 32,
      "loss": 38,
      "push": 0,
      "void": 2,
-     "pending": 3,
+     "pending": 1,
      "legs": {
       "M": {
        "clv_n": 0,
@@ -400,13 +400,13 @@
     },
     {
      "label": "A",
-     "n": 3358,
+     "n": 3360,
      "n_src": 1,
      "win": 1451,
      "loss": 1764,
      "push": 0,
      "void": 20,
-     "pending": 123,
+     "pending": 125,
      "legs": {
       "A": {
        "clv_n": 0,
@@ -438,13 +438,13 @@
     },
     {
      "label": "M",
-     "n": 195,
+     "n": 210,
      "n_src": 1,
      "win": 77,
      "loss": 41,
      "push": 0,
      "void": 3,
-     "pending": 74,
+     "pending": 89,
      "legs": {
       "M": {
        "clv_n": 0,
@@ -983,6 +983,6 @@
   "family": [],
   "any_pass": false
  },
- "built_utc": "2026-12-16T03:30:04Z",
+ "built_utc": "2026-12-16T14:45:30Z",
  "graded": true
 }
