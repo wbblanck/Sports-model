@@ -1,10 +1,10 @@
 {
  "alpha": 0.05,
  "m": 70,
- "ledger_sha256": "f2457fac8525fb156a13256cb65305973594b12ca1000c80411949ba4484493c",
+ "ledger_sha256": "a7efaa8b7b2a3194892c9b6857e2e603a28f559e9ed909dee384fdbeaf2b6e5c",
  "as_of": "2026-12-17",
- "n_done": 33,
- "n_pending": 37,
+ "n_done": 35,
+ "n_pending": 35,
  "rejected": [
   "T14.T1"
  ],
@@ -99,7 +99,7 @@
   },
   {
    "rank": 12,
-   "id": "T9.S",
+   "id": "T6.P1",
    "p": 0.283,
    "level": 0.0008474576271186442,
    "reject": false,
@@ -107,153 +107,169 @@
   },
   {
    "rank": 13,
-   "id": "T7.S1",
-   "p": 0.3149,
+   "id": "T9.S",
+   "p": 0.283,
    "level": 0.0008620689655172415,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 14,
-   "id": "T12.HM(L)",
-   "p": 0.366,
+   "id": "T7.S1",
+   "p": 0.3149,
    "level": 0.0008771929824561404,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 15,
-   "id": "T1.H1",
-   "p": 0.3994,
+   "id": "T6.P2",
+   "p": 0.326,
    "level": 0.0008928571428571429,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 16,
-   "id": "T12.HQ(R)",
-   "p": 0.413,
+   "id": "T12.HM(L)",
+   "p": 0.366,
    "level": 0.0009090909090909091,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 17,
-   "id": "T12.HQ(L)",
-   "p": 0.4188,
+   "id": "T1.H1",
+   "p": 0.3994,
    "level": 0.000925925925925926,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 18,
-   "id": "T16.M3",
-   "p": 0.439,
+   "id": "T12.HQ(R)",
+   "p": 0.413,
    "level": 0.0009433962264150943,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 19,
-   "id": "T15.H4",
-   "p": 0.466,
+   "id": "T12.HQ(L)",
+   "p": 0.4188,
    "level": 0.0009615384615384616,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 20,
-   "id": "T12.HM(R)",
-   "p": 0.5327,
+   "id": "T16.M3",
+   "p": 0.439,
    "level": 0.000980392156862745,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 21,
-   "id": "T15.H2",
-   "p": 0.691,
+   "id": "T15.H4",
+   "p": 0.466,
    "level": 0.001,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 22,
-   "id": "T14.T4",
-   "p": 0.7494,
+   "id": "T12.HM(R)",
+   "p": 0.5327,
    "level": 0.0010204081632653062,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 23,
-   "id": "T16.M4",
-   "p": 0.8315,
+   "id": "T15.H2",
+   "p": 0.691,
    "level": 0.0010416666666666667,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 24,
-   "id": "T5.MARGIN",
-   "p": 0.85375,
+   "id": "T14.T4",
+   "p": 0.7494,
    "level": 0.0010638297872340426,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 25,
-   "id": "T10.W",
-   "p": 0.918,
+   "id": "T16.M4",
+   "p": 0.8315,
    "level": 0.0010869565217391304,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 26,
-   "id": "T16.M1",
-   "p": 0.9205,
+   "id": "T5.MARGIN",
+   "p": 0.85375,
    "level": 0.0011111111111111111,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 27,
-   "id": "T16.Q2",
-   "p": 0.9655,
+   "id": "T10.W",
+   "p": 0.918,
    "level": 0.0011363636363636365,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 28,
-   "id": "T1.H3",
-   "p": 0.9758,
+   "id": "T16.M1",
+   "p": 0.9205,
    "level": 0.0011627906976744186,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 29,
-   "id": "T14.T2",
-   "p": 0.9818,
+   "id": "T16.Q2",
+   "p": 0.9655,
    "level": 0.0011904761904761906,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 30,
-   "id": "T14.T3",
-   "p": 0.9837,
+   "id": "T1.H3",
+   "p": 0.9758,
    "level": 0.0012195121951219512,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 31,
+   "id": "T14.T2",
+   "p": 0.9818,
+   "level": 0.00125,
+   "reject": false,
+   "status": "done"
+  },
+  {
+   "rank": 32,
+   "id": "T14.T3",
+   "p": 0.9837,
+   "level": 0.001282051282051282,
+   "reject": false,
+   "status": "done"
+  },
+  {
+   "rank": 33,
    "id": "T5.FG",
    "p": 0.99375,
-   "level": 0.00125,
+   "level": 0.0013157894736842105,
    "reject": false,
    "status": "done"
   },
@@ -302,7 +318,7 @@
   },
   "6": {
    "n": 2,
-   "done": 0,
+   "done": 2,
    "ratio": 1.3706210326769868
   },
   "7": {
