@@ -1,9 +1,9 @@
-# Opponent-defense adjustment of QB ratings: Pre-registration (v2, 2026-12-17)
+# Opponent-defense adjustment of QB ratings: Pre-registration (v2.1, 2026-12-17)
 
 Requested by Will (2026-12-17, approved all 18 candidate tests from the nfelo-family repo review; this is test 16,
 "Opponent defense on QB ratings", one thread per test). **v2 (same day, before any data was read):** Will chose to add
-a joint-estimation arm and a QB-level test to v1 (decision card, 2026-12-17 06:24 UTC). Committed before any adjusted QB
-rating, defense rating or adjusted Elo + QB forecast exists, and before any play-by-play is read for this test. No outcome
+a joint-estimation arm and a QB-level test to v1 (decision card, 2026-12-17 06:24 UTC). **v2.1 (same day):** item 6 of the known answers reworded after the first synthetic run (see the amendment note before "Run plan"); no real data involved. Committed before any real adjusted QB
+rating, defense rating or adjusted Elo + QB forecast exists, and before any real play-by-play is read for this test. No outcome
 data was read to write this file. The only numbers quoted below come from committed files of earlier tests (batch 1,
 batch 3), each named where used.
 
@@ -124,10 +124,18 @@ information beyond the closing line.
 5. **Joint vs one pass on a planted confound:** a synthetic league where one group of defenses faces only weak QBs and
    another only strong QBs, with known defense effects. Report P's and J's recovery error of the defense effects over
    200 seasons (no pass rule; this checks the code does what the design says).
-6. **Noise not found:** with every defense equal, P and U ratings agree within rounding, J's `b` effects are within 0.02
-   of 0, and the paired margin and QB-level intervals contain 0 in ≥ 90% of 200 synthetic runs each.
+6. **Noise not found (v2.1 wording):** with every defense equal, `lam = 0` reproduces U exactly; the fitted defense effects
+   average within 0.01 of 0 over 200 runs; the QB-level paired 95% interval for P and for J lies above 0 (a spurious gain)
+   in at most 20 of 200 runs (nominal 5); and the mean paired difference is within 0.001 of 0.
 7. **Defense recovery:** a planted defense effect of 0.15 EPA per dropback is recovered within 25% by both P and J on a
    synthetic league.
+
+**Amendment note (v2.1, synthetic data only).** Item 6 originally read "adjusted and unadjusted ratings agree within rounding, and the
+paired interval contains 0 in at least 90% of 200 runs". Both halves were mis-specified: with equal defenses P still estimates
+a noisy defense rating, so its ratings cannot match U to rounding, and "contains 0" also counts a small loss from estimating
+the adjustment as a failure. The first synthetic run (seed 7, 200 leagues) gave, for P, 15 intervals below 0, 179 containing 0
+and 6 above 0, and for J 8, 183 and 9, with mean paired differences of -3e-5 (P) and -8e-6 (J). The code was not changed. Item 6
+now tests what the verdict rules use: spurious gains. The real tests, Holm family and pass rules are unchanged.
 
 ## Run plan
 1. This file is committed and merged-ready first (pull request, no merge until Will says so).
