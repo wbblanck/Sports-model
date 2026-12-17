@@ -123,3 +123,12 @@ described above are not how it runs today. Nothing in this repository runs by it
 `live-s1.yml` (steps `run` and `grade`) and `wind-live.yml` are dispatched by hand. The official pick for a game is still
 the last run that scored it before kickoff; a game with no run before kickoff has no official pick and is never filled in
 later. Grading and the weekly recap happen when someone dispatches the `grade` step, not on a Tuesday timer.
+
+## Status note (2026-12-17): cron-job.org dispatch, weeks 16-18
+Dated note only. Owner decision (Will): `live-s1.yml` (`step=run`) and `wind-live.yml` (`step=record`), plus `novig-books.yml` for the engine paper fills, are started by light cron-job.org
+jobs, one `workflow_dispatch` per game window, no polling, no `schedule:` triggers and no pinger (docs/scheduler.md has the list of
+times, including one-off jobs for Christmas Day and the two Saturday games of week 16). The Monday-morning grade and the Tuesday/Wednesday
+first-look runs are dropped; each run grades what has finished, and the last game's grade comes with the next dispatched run (final
+grade after week 18: dispatch `step=grade` once by hand). The dashboard is the GitHub Pages site built by `pages.yml`; the Claude
+artifact is no longer republished. The rules, picks and grading above are unchanged; the official pick is still the last run that scored
+a game before kickoff.
