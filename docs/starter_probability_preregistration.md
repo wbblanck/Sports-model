@@ -1,0 +1,126 @@
+# Starting quarterback as a probability: pre-registration (2026-12-17, before any outcome is read)
+
+Requested by Will (2026-12-17, nfelo candidate test 14). **A backtest and a record-only prospective log of one input
+change. It changes no engine, forecast, tracker or live record, and nothing here is a pick or advice.** No outcome of
+any game used below has been read for this test. Only column names and season ranges of the cached nflverse files
+were looked at while writing it.
+
+## Question
+Our margin models name one starting quarterback per team-game (the recorded starter, which is hindsight, or the
+"expected" starter of batch 3, a single name). This test asks whether giving each team a **probability over the
+candidate starters** (and averaging the margin forecast over them) forecasts the starter and the margin better than
+naming one quarterback. Results are reported in either direction.
+
+## Seasons and roles
+| Sample | Role |
+|---|---|
+| 2017-2021, weeks 2-18 | Explore: fit the probability model, the margin spread sigma, the power calculation. |
+| 2022-2025, weeks 2-18 (1,023 games) | Confirm, run once. A repeat look: batch 3 already ran Elo+QB on these games with the recorded and the expected starter (disclosures). |
+| 2026 weeks 2-12 | Not used (the cached injury table ends in 2025). |
+| 2026 weeks 14-15 | Not used here (reserved for the simulator bundle's held-out check; no pre-kickoff snapshots guaranteed). |
+| 2026 weeks 16-18 | Prospective log, record only, described below. |
+Week 1 is excluded (no earlier game that season). Regular season only.
+
+## Inputs (all dated before the game)
+Per team-game, the **candidates** are every quarterback who took a dropback for the team in its previous 4 games that
+season (pbp, as `personnel.qb_games`) plus every quarterback on the nflverse injury report for the team that week
+(position QB). At most 5 are kept (most recent dropback share first, ties by smaller id). One extra candidate,
+**OTHER** (a quarterback with no record in the window), has its own intercept and no features.
+Features of candidate j (the **status-only set**, frozen as primary):
+`share` (j's share of the team's dropbacks in the previous 4 games), `last` (j had the most dropbacks in the team's
+previous game, 0/1), `out` (report status Out or Doubtful, 0/1), `quest` (status Questionable, 0/1).
+Backtest statuses are the last nflverse injury row of the player-week (as batch 3). Prospective statuses come from the
+ESPN injuries endpoint (`nflbet.sources.injuries.parse`) with this frozen mapping: Out, Doubtful, Injured Reserve,
+Suspension, Physically Unable to Perform -> `out`; Questionable (and Day-To-Day, if it appears) -> `quest`; anything
+else -> neither. The practice-participation columns of the nflverse table have no ESPN counterpart, so a variant
+with them (`share, last, out, quest, dnp, limited`) is **reported, not tested**.
+
+## Probability model (frozen before any 2022+ output)
+Conditional logit over the candidates of one team-game: P(j) = softmax(w . x_j), OTHER with an intercept. L2 penalty
+lambda = 1 on the feature weights (not on the OTHER intercept), fixed, not tuned. Fitted by maximum likelihood on
+2017-2021 weeks 2-18, outcome = the recorded starter (nflverse schedules `home_qb_id`/`away_qb_id`; a recorded starter
+outside the candidates counts as OTHER). Weights and sigma are written to `data/backtests/starter_prob_constants.json`
+and committed before the confirm run **and before the first 2026 game it is used on**.
+
+## Margin model and arms
+Margin model: batch 1 Elo + QB with its frozen constants (`data/backtests/batch1_constants.json`: k 25, h 35, c 0.5,
+q 400, b 0.0868), through `ats.elo` and `gamesim.personnel` as in `scripts/batch1.py`. The rating path (the updates
+between weeks) is run once with the recorded starter, the batch 1 convention, and is **identical in every arm**; the
+arms differ only in the quarterback term used to forecast a game: `qb_delta` = rater rating of the candidate minus the
+team's previous-4-game dropback-weighted rating. OTHER takes the rater's unseen-quarterback rating (the replacement
+prior). A game's forecast `fair` is computed from each pair of home and away candidates (same function as
+`scripts/batch1.py` `elo_frame`).
+- **R (recorded starter)**: hindsight, reference only, not in any test.
+- **E (expected starter)**: batch 3 rule (`ats.tdfg.expected_starters`), one name per team.
+- **S (probability model's top candidate)**: argmax of P, one name (reported, not tested; separates a better pick from
+  using the probabilities).
+- **P (mixture)**: home candidate probabilities times away candidate probabilities (independent across teams),
+  forecast = sum of probability x `fair` over the pairs.
+For the margin's distribution, the home margin is Normal(`fair` of the pair, sigma), sigma = residual standard deviation
+of arm E on 2017-2021 weeks 2-18, one value for all arms; the arm P density is the probability-weighted mixture.
+
+## Tests (confirm sample, run once) and Holm
+Paired by game; games resampled with replacement, 10,000 resamples, seed 7; one-sided p for "P better than E"; Holm
+step-down at 0.05 over the family of three (`quant.stats.holm_levels`).
+- **T1 starter log loss**: per team-game, -log P(recorded starter) from model P against the same from E turned into a
+  probability by the fit-season hit rate h of E's pick (2017-2021) on the pick and (1-h) spread equally over the other
+  candidates and OTHER (floor 1e-9). Games with no E pick are dropped from both sides and counted.
+- **T2 margin squared error**: mean (result - forecast)^2, E minus P (positive favors P).
+- **T3 margin log score**: mean log density of the home margin, P minus E.
+**Pass** = T1 and T2 both rejected under Holm over {T1, T2, T3}. T3 is in the family and reported, not required.
+Anything else is "not shown"; that is a valid result. Reported, not tested: mean absolute error of R, E, S, P; the
+same on team-games where the top candidate's probability is below 0.9; reliability table of P(top candidate starts) in
+deciles with the calibration slope; number of team-games with 2+ candidates above 0.05; the practice-status variant.
+
+## Power (stated before the confirm run)
+Many team-games will have one near-certain candidate, so P and E give the same forecast there; those games stay in the
+primary tests and dilute them (stated, not corrected). On the explore seasons, before the confirm run, write
+`docs/starter_probability_power.md` with: the share of team-games with a non-trivial mixture; the paired SD of each
+test's per-game difference and, scaled to n = 1,023 games, the standard error and the smallest difference with 80%
+power one-sided at the Holm levels (2.8 x SE at 0.05, wider at the lower levels); and the same for n of about 45 games
+(the prospective sample). The confirm run is not started until that file is committed.
+
+## Validation before any outcome is read (known answers)
+1. If every candidate set is one candidate with p = 1 on the recorded starter, P equals R to the last digit; on E's pick,
+   P equals E.
+2. Hand case: two home candidates with p 0.7/0.3 and `qb_delta` +0.10/-0.20, one away candidate, reproduces the
+   hand-computed mixture forecast and the mixture log density.
+3. Planted signal: synthetic candidate sets where the starter is drawn from a known softmax; the fit recovers the
+   weights within two standard errors. Noise: statuses assigned independent of who starts; the `out`/`quest` weights
+   are within two standard errors of zero and the fit does not beat the share-only baseline out of sample.
+4. Look-ahead guard: replacing every row dated on or after a game with random values leaves that game's candidate
+   probabilities unchanged.
+5. The Holm helper and the bootstrap reproduce a hand case (a known p-value set; a planted mean shift found, a zero shift not).
+
+## Prospective log (2026 weeks 16-18; record only, no test, no pick)
+Before each game's kickoff a manual run (no schedule, no pinger) saves the ESPN injury snapshot and the candidate
+probabilities from the frozen constants to `data/starter_prob/2026_wk<NN>.csv` (candidate, probability, status, kickoff
+time, snapshot time), committed. A game with no snapshot dated before its kickoff is excluded and counted. After week 18
+the same arms are graded against the recorded starter and the final margin. With about 45 games the log is descriptive:
+counts of games in which the recorded starter was not the top candidate, log loss and Brier of the starter
+probability, mean squared error of R, E, S, P, no p-value. The 2026 pbp for the candidate shares is fetched fresh; no
+2026 outcome is read until after week 18 (starters for grading, margins, nothing else).
+
+## Disclosures
+- Batch 3 (docs/batch3_report.md) ran the expected starter on 2022-2025: margin MAE Elo 9.964, recorded 9.902, expected
+  9.921; the expected starter differed from the recorded one in 10.2% of team-games (194 games where it was wrong).
+  Batch 1 H4 (Elo + QB vs Elo) failed (+0.016, [-0.015, +0.047]). These are known; no mixture was scored on them.
+- The Elo rating path uses the recorded starter in its updates (batch 1 convention), shared by all arms.
+- Backtest statuses (nflverse, final row of the week) and prospective statuses (ESPN, at snapshot time) are different
+  sources with different timing; the status-only feature set is frozen to keep the two comparable. nflverse reports lag
+  (CLAUDE.md), so the backtest may understate what live statuses show.
+- nfelo's `qb_elos.csv` `starter_certainty` and any other nfelo file or parameter are not used (licence; the repo rule
+  against committing nfelo files holds). The idea of a certainty field is the only thing taken.
+- The simulator (play-by-play, branch claude/project-thread-x3edr9) is not used: it is unmerged and its scoring gap is
+  open. Because the mixture mean of a margin forecast is the average over candidates, the Elo+QB form is the
+  closed-form version of simulating each candidate; a simulator version would be a separate pre-registration.
+- Team-game starters are treated as independent across teams; same-team dependence across weeks is ignored.
+
+## Not allowed
+Changing the features, penalty, candidate rule, sigma, arms, tests or pass rule after any 2022+ outcome is read; using
+2026 weeks 14-15 outcomes; applying a pass to any live forecast without a separate dated amendment Will approves.
+
+## Order of work
+1. Commit this file (this PR). 2. Code and the five validation checks, committed with their output. 3. Explore fit
+(2017-2021), constants and power file committed. 4. Will's go. 5. One confirm run. 6. Prospective logging before week-16
+kickoffs, graded once after week 18.
