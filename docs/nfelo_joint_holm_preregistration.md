@@ -15,8 +15,8 @@ This amendment was written **after** some per-test results existed, so it is not
 | Test | Statistics that enter | Count |
 |---|---|---|
 | 1 | H1, H2, H3, H4 (paired differences between the two closes) | 4 |
-| 2 | H1 to H5 on sample A (2026 point in time, judged once after week 18); sample B (2024-2025) and the interim run are descriptive | 5 |
-| 3 | O1, O2, O3 for spreads and for totals on the held-out 2026 weeks 14-18 | 6 |
+| 2 | H1 to H5 on sample A (2026 point in time, weeks 1-14 under Amendment J2; was judged once after week 18); sample B (2024-2025) and the interim run are descriptive | 5 |
+| 3 | O1, O2, O3 for spreads and for totals on 2026 weeks 1-14 (Amendment J2; was the held-out weeks 14-18) | 6 |
 | 4 | P1, P2 | 2 |
 | 5 | FG, PUNT, KO (Part A), margin MAE and slope b (Part B), as Amendment 1 made the family 5 | 5 |
 | 6 | P1, P2 | 2 |
@@ -51,7 +51,7 @@ Family B in test 18 enters because its registration puts those four counts in a 
 
 Sort the entering p-values ascending, ties by ledger order (test number, then the statistic's order in its registration). The k-th smallest (k from 1) is rejected if every p-value up to and including it is at or below alpha / (M - k + 1), with M = 70 (`nflbet.quant.stats.holm_levels`, via `nflbet.quant.joint_holm`). The table is `docs/nfelo_joint_holm_table.md`, produced by `scripts/nfelo_joint_holm.py` from the ledger alone.
 
-**Pending statistics enter with p = 1.** Holm is monotone: lowering any p-value never turns a rejection into a non-rejection. So a rejection made now stays a rejection when pending p-values arrive, and arrivals can only add rejections. A "not rejected" for a statistic with a p-value is provisional until every pending statistic has run, because a later small p-value can lift its level. The table is **final** when every one of the 70 has a p-value or a declared untestable status. The earliest that can happen is after 2027-01-13: test 3's held-out weeks 14-18 and test 2's sample A need week 18 results. Interim tables are labeled as such.
+**Pending statistics enter with p = 1.** Holm is monotone: lowering any p-value never turns a rejection into a non-rejection. So a rejection made now stays a rejection when pending p-values arrive, and arrivals can only add rejections. A "not rejected" for a statistic with a p-value is provisional until every pending statistic has run, because a later small p-value can lift its level. The table is **final** when every one of the 70 has a p-value or a declared untestable status. Under Amendment J2 (section 12) tests 2 and 3 use 2026 weeks 1-14, whose results exist, so nothing in the family now has to wait for week 18 or for 2027-01-13. It is final once every test's registered run has finished. Interim tables are labeled as such.
 
 ## 5. Updating the ledger
 
@@ -63,7 +63,7 @@ For a statistic with own-family size m_i, own rank k_i, joint rank k and M = 70:
 
 ## 7. Dependence and repeat looks
 
-Holm is valid under any dependence between the p-values, and it does not use the dependence, so with strongly overlapping data it is conservative. Tests 1, 4, 5, 6, 7, 9, 10, 11, 14 and 17 use the 2022-2025 games (or a subset, such as week 1) that earlier registered simulator tests already used, so they are repeat looks, as each registration says. Test 18 confirms on 2023-2024 (or 2019, 2021, 2023, 2024 by its power rule), test 15 on 2016-2025 first-time starters, test 16 on 2005-2015 and 2022-2025, test 8 P1 on 2012-2025, tests 12 and 13 on the samples their registrations name, and tests 2 and 3 on 2026 games. The joint table does not turn a repeat look into fresh data.
+Holm is valid under any dependence between the p-values, and it does not use the dependence, so with strongly overlapping data it is conservative. Tests 1, 4, 5, 6, 7, 9, 10, 11, 14 and 17 use the 2022-2025 games (or a subset, such as week 1) that earlier registered simulator tests already used, so they are repeat looks, as each registration says. Test 18 confirms on 2023-2024 (or 2019, 2021, 2023, 2024 by its power rule), test 15 on 2016-2025 first-time starters, test 16 on 2005-2015 and 2022-2025, test 8 P1 on 2012-2025, tests 12 and 13 on the samples their registrations name, and tests 2 and 3 on 2026 weeks 1-14 (Amendment J2). The joint table does not turn a repeat look into fresh data.
 
 ## 8. What the joint level does
 
@@ -75,7 +75,7 @@ The combined table (as of the ledger's last entry, 2026-12-17) has 25 p-values a
 
 ## 10. What this does not do
 
-It runs no test, rereads no outcome data, and approves no run. The confirm runs that their own notes say wait for Will's go (tests 4, 6, 16, 17 and 18) keep that gate, and the others keep whatever gate their registration states. The runs fixed to a date (tests 2 and 3, after week 18 and on or after 2027-01-13) keep their dates. If Will wants the waiting confirms run together, that is a separate go from him per test.
+This document runs no test and rereads no outcome data; the runs happen in each test's own thread under its own registered rules, once each. Will gave the go for all pending confirms on 2026-12-17 at 15:49 UTC (Amendment J2), and the coordinator was asked to relay it. Spent confirms are not rerun.
 
 ## 11. Known limits
 
@@ -83,3 +83,12 @@ It runs no test, rereads no outcome data, and approves no run. The confirm runs 
 - Test 15's four p-values are sign-flip p-values from a sample of 92 first-time starters, as registered.
 - Test 18 and test 2 have registrations whose families were amended after their first drafts; the counts here are from the versions fetched 2026-12-17. A later amendment that changes a count needs a dated amendment here, before its data are read.
 - Mixed one-sided and two-sided p-values share one alpha. A two-sided statistic at a given p is harder to reject than a one-sided one at the same p. That was each registration's own choice and is kept.
+
+## 12. Amendment J2 (2026-12-17, 15:49 UTC): go for all pending confirms, and 2026 weeks 1-14 instead of 14-18
+
+Will (2026-12-17 15:49 UTC): "Test weeks 1-14 not 14-18. Go for all." Reading used here, since the message is short: (a) every pending confirm run in the 18 tests is released; (b) the two tests whose sample is 2026 games, test 2 (nfelo benchmark, sample A) and test 3 (opening line), use 2026 weeks 1-14 where each test's own point-in-time rule allows week 1, in place of week 2-18 and weeks 14-18.
+
+- **Not fresh data.** 2026 weeks 2-12 were already read descriptively for both tests (test 3's descriptive run and test 2's interim run, both 2026-12-17), so only weeks 13-14 are new to them. The change was made at Will's request after those descriptive looks. The two threads own the dated amendments to their own registrations, to be committed before they read any week 13 or 14 outcome; this amendment only records the change and the family's accounting.
+- **The family does not change.** Same 70 statistics, same alpha, same rules. Only the sample label of tests 2 and 3 changes, in the ledger too.
+- **Finality.** The table no longer waits for week 18 or 2027-01-13; it is final when all 70 have a p-value or a declared untestable status.
+- **Other 2026 weeks 14-18 reservations** (the frozen simulator held-out check and the descriptive looks that other registrations leave untouched) are not changed by this amendment, since none of those is in this family; Will's message is not read as lifting them.
