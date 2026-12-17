@@ -1,0 +1,85 @@
+# One Holm family across the 18 nfelo tests: amendment J1 (2026-12-17)
+
+Requested by Will (2026-12-17 14:58 UTC): "All the nfelo tests run as one holm. So it can all be tested as once." This is a cross-test amendment. It changes how the 18 tests' confirmatory p-values are corrected together. It does not change any test's rules, samples, statistics, seeds or its own verdict rule, and it releases none of the gates on runs that wait for Will's go. **No outcome is predicted here.** "Nothing survives" is a valid result.
+
+Test numbers follow Will's list of 18 candidate tests from the nfelo-family review (`audit/nfelo_repos_review_2026-12-16/`): 1 second close, 2 nfelo benchmark, 3 opening line, 4 opponent-adjusted factors, 5 special teams, 6 weather, 7 tempo, 8 kickoff time, 9 surface mismatch, 10 week-1 term, 11 home-field refit, 12 nfelohfa replication, 13 nfeloqb term, 14 starter probability, 15 rookie QB, 16 opponent-defense QB ratings, 17 win-total prior, 18 simulator by game state. Each lives in its own pull request (#43 to #61), read here and not edited.
+
+## 1. Status and what was known when this was written
+
+This amendment was written **after** some per-test results existed, so it is not a blind pre-registration for those. Sixteen of the seventy statistics already have p-values (tests 1, 7, 9, 10, 14, 15). I knew those p-values when I chose the family. What keeps the choice from depending on them: the inclusion rule in section 2 is mechanical (it reads each registration's own text, not a p-value), the family is **stricter** than the per-test families (section 6 proves no new rejection can arise), and nothing about the pending tests was read. The other fifty-four statistics are unrun, or their run has not finished: their runs happen after this commit, or are recorded here with the time they ran if a thread finishes first (git timestamps decide).
+
+## 2. The family
+
+**Inclusion rule.** A statistic enters if its own pre-registration, with its amendments as they stand on the pull-request branches fetched 2026-12-17, puts it in a Holm family and gives it a pass rule. Everything labeled descriptive, interim, second-look, explore, placebo, oracle or "reported, not tested" stays out. Statistic names below are the ledger ids (`T<test>.<id>`).
+
+| Test | Statistics that enter | Count |
+|---|---|---|
+| 1 | H1, H2, H3, H4 (paired differences between the two closes) | 4 |
+| 2 | H1 to H5 on sample A (2026 point in time, judged once after week 18); sample B (2024-2025) and the interim run are descriptive | 5 |
+| 3 | O1, O2, O3 for spreads and for totals on the held-out 2026 weeks 14-18 | 6 |
+| 4 | P1, P2 | 2 |
+| 5 | FG, PUNT, KO (Part A), margin MAE and slope b (Part B), as Amendment 1 made the family 5 | 5 |
+| 6 | P1, P2 | 2 |
+| 7 | S1, S2 | 2 |
+| 8 | P1 (East-West replication), P2 (continuous time-zone term) | 2 |
+| 9 | the surface-mismatch statistic | 1 |
+| 10 | the week-1 statistic | 1 |
+| 11 | Test B only (Amendment 1 moved Test A out of the family) | 1 |
+| 12 | HM(L), HM(R), HQ(L), HQ(R) | 4 |
+| 13 | E1, E2, E3 on samples A and B | 6 |
+| 14 | T1 to T4 on the uncertain subset | 4 |
+| 15 | H1 to H4 | 4 |
+| 16 | M1 to M4 and Q1 to Q4 | 8 |
+| 17 | PA-A, PA-B, EM-A, EM-B | 4 |
+| 18 | H1 to H5 (outcome family) and the four rule-behavior counts (Family B) | 9 |
+| | **Total M** | **70** |
+
+Family B in test 18 enters because its registration puts those four counts in a Holm family with a stated mismatch rule. The ledger is `data/backtests/nfelo_joint_holm_inputs.csv`, one row per statistic, with its sidedness, resample count, sample, source document and status.
+
+**Alpha 0.05, family-wise, for all 70.** A statistic's pass rule in its own registration still applies. Being rejected in this family is an additional condition for calling a result confirmed across the nfelo program, and each test's own verdict text stays as written (for example test 14's "not shown" needs T1 and T2).
+
+## 3. How each p-value enters
+
+1. **As registered, with its sidedness.** The p-value is the one the test's own registration or report defines: one-sided where the registration is one-sided (tests 3, 5, 12, 13, 14, 15, 16), two-sided otherwise. The ledger records which. I do not convert one into the other, since that would change a registered test.
+2. **Interval-only registrations.** Tests 4 and 17 state Holm only as an interval at a tail level. Their entering p is twice the share of resamples on the wrong side, with the smoothing (count + 1) / (B + 1). "Interval excludes zero at the Holm level" and "this p is at or below the Holm level" are the same event.
+3. **Conjunctions.** Test 8 P1 passes only if two registered intervals both sit above zero: its entering p is the larger of the two. Test 12's four hypotheses each pass only if both confirm samples pass: the entering p is the larger of the two sample p-values (as registered).
+4. **A reported zero** (no resample on the wrong side) enters as 1 / (B + 1).
+5. **Not run, gated, or untestable.** The statistic stays in the family with p = 1. The family never shrinks: when a registration says "Holm uses 4 tests" because a gate failed (test 2 H2 or H5), or a test is "untestable" (test 3 O3 with too few bets), this family still counts it. That is stricter and is chosen so the number of tests cannot be reduced after results are seen.
+6. **No recomputation.** Entered p-values are the ones in each test's own report, to the digits reported. Spent confirms are not rerun. Resample counts differ between tests (2,000 to 100,000); the ledger lists them, and a p-value at its resample floor is read as "at the floor", not as zero.
+
+## 4. Procedure
+
+Sort the entering p-values ascending, ties by ledger order (test number, then the statistic's order in its registration). The k-th smallest (k from 1) is rejected if every p-value up to and including it is at or below alpha / (M - k + 1), with M = 70 (`nflbet.quant.stats.holm_levels`, via `nflbet.quant.joint_holm`). The table is `docs/nfelo_joint_holm_table.md`, produced by `scripts/nfelo_joint_holm.py` from the ledger alone.
+
+**Pending statistics enter with p = 1.** Holm is monotone: lowering any p-value never turns a rejection into a non-rejection. So a rejection made now stays a rejection when pending p-values arrive, and arrivals can only add rejections. A "not rejected" for a statistic with a p-value is provisional until every pending statistic has run, because a later small p-value can lift its level. The table is **final** when every one of the 70 has a p-value or a declared untestable status. The earliest that can happen is after 2027-01-13: test 3's held-out weeks 14-18 and test 2's sample A need week 18 results. Interim tables are labeled as such.
+
+## 5. Updating the ledger
+
+A p-value goes into the ledger only from a test's own registered run, in a dated change that cites the report and commit it came from, and that regenerates the table. Nothing else may change a row: not a changed statistic, a changed p-value, or a removed row. A statistic added to a test's family by a later amendment is a dated amendment here too, before the data it uses are read, and raises M. Threads that finish a run can report their p-value in their own report in the form this ledger needs (statistic id, sidedness, resamples, p to the reported digits); I did not edit their pull requests.
+
+## 6. Why this is stricter and not looser
+
+For a statistic with own-family size m_i, own rank k_i, joint rank k and M = 70: the statistics with smaller p in other families add to k, so k - k_i is at most M - m_i. Then M - k + 1 is at least m_i - k_i + 1, so the joint level alpha / (M - k + 1) is never above the own level alpha / (m_i - k_i + 1). The chain condition adds statistics, never removes one. So **a statistic rejected in the joint family is also rejected in its own family**, and nothing newly passes. `tests/test_joint_holm.py` checks this on 300 random ledgers, checks that pending p-values never un-reject, finds three planted signals among 70 and, under pure noise, keeps the family-wise rejection rate at or under 0.075 over 2,000 runs (nominal 0.05 plus Monte Carlo slack), and checks the ledger against the registered family sizes and the two own-family rejections the reports state (test 1 H2 and test 14 T1).
+
+## 7. Dependence and repeat looks
+
+Holm is valid under any dependence between the p-values, and it does not use the dependence, so with strongly overlapping data it is conservative. Tests 1, 4, 5, 6, 7, 9, 10, 11, 14 and 17 use the 2022-2025 games (or a subset, such as week 1) that earlier registered simulator tests already used, so they are repeat looks, as each registration says. Test 18 confirms on 2023-2024 (or 2019, 2021, 2023, 2024 by its power rule), test 15 on 2016-2025 first-time starters, test 16 on 2005-2015 and 2022-2025, test 8 P1 on 2012-2025, tests 12 and 13 on the samples their registrations name, and tests 2 and 3 on 2026 games. The joint table does not turn a repeat look into fresh data.
+
+## 8. What the joint level does
+
+`docs/nfelo_joint_holm_table.md` lists, for each test, the strictest level in its own family, the strictest joint level (0.05 / 70 = 0.000714), and the ratio of the smallest effect detectable at 80% power at the two levels (1.21 to 1.51 depending on the test's family size and sidedness). That is arithmetic on levels, worst case for the statistic with the smallest p of all 70; no effect size is assumed and no result is implied. Where a test's registered power analysis reported a smallest detectable effect at its own first Holm step, the joint family's version is that figure times the ratio.
+
+## 9. Where it stands today
+
+The combined table (as of the ledger's last entry, 2026-12-17) has 16 p-values and 54 pending. At M = 70 one statistic is rejected: test 14 T1 (who-plays cross-entropy, p reported 0.0, entered as 1/10,001, against 0.000714). Test 14's own verdict stays "not shown", because its registered pass rule needs T1 and T2 and T2 is not rejected. Test 1 H2 (p 0.0070), rejected in its own family of four, is not rejected jointly. The other fourteen with p-values are not rejected at either level. These sentences read the table and nothing more.
+
+## 10. What this does not do
+
+It runs no test, rereads no outcome data, and approves no run. The confirm runs that their own notes say wait for Will's go (tests 4, 5, 6, 16, 17 and 18) keep that gate, and the others keep whatever gate their registration states. The runs fixed to a date (tests 2 and 3, after week 18 and on or after 2027-01-13) keep their dates. If Will wants the waiting confirms run together, that is a separate go from him per test.
+
+## 11. Known limits
+
+- The ledger p-values were transcribed by me from the reports named in each row, to their reported digits (three or four digits for most). The reports of tests 1, 7, 9, 10, 14, 15 are on open pull requests (#44/#61, #53, #51, #45, #58, #56); each thread owner can check its rows.
+- Test 15's four p-values are sign-flip p-values from a sample of 92 first-time starters, as registered.
+- Test 18 and test 2 have registrations whose families were amended after their first drafts; the counts here are from the versions fetched 2026-12-17. A later amendment that changes a count needs a dated amendment here, before its data are read.
+- Mixed one-sided and two-sided p-values share one alpha. A two-sided statistic at a given p is harder to reject than a one-sided one at the same p. That was each registration's own choice and is kept.

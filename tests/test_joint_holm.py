@@ -1,0 +1,144 @@
+"""One Holm family across the 18 nfelo tests: hand cases, the properties the amendment relies on (joint rejection implies
+own-family rejection; pending p-values never un-reject), a planted signal and noise, and the ledger against the
+registered family sizes."""
+import numpy as np
+import pytest
+
+from nflbet.quant import joint_holm as J
+from nflbet.quant import stats as S
+
+
+def _row(i, test, p=None, status="done", family=None, B=4000):
+    return {"id": f"T{test}.{i}", "test": str(test), "family": family or str(test), "status": status,
+            "p_reported": "" if p is None else str(p), "resamples": str(B), "sidedness": "two-sided",
+            "description": "x", "date_in": "", "note": ""}
+
+
+def test_hand_case_three_statistics():
+    rows = [_row("a", 1, 0.001), _row("b", 1, 0.02), _row("c", 1, 0.04)]
+    out = {r["id"]: r for r in J.joint_holm(rows)}
+    assert [out[k]["reject"] for k in ("T1.a", "T1.b", "T1.c")] == [True, True, True]
+    assert out["T1.a"]["level"] == pytest.approx(0.05 / 3) and out["T1.c"]["level"] == pytest.approx(0.05)
+    rows[1]["p_reported"] = "0.03"                       # .03 > .05/2 stops the chain: .04 fails too
+    out = {r["id"]: r for r in J.joint_holm(rows)}
+    assert [out[k]["reject"] for k in ("T1.a", "T1.b", "T1.c")] == [True, False, False]
+
+
+def test_pending_enters_as_one_and_counts_toward_the_family():
+    rows = [_row("a", 1, 0.0007)] + [_row(f"p{i}", 2, status="pending") for i in range(69)]
+    assert len(rows) == 70
+    out = {r["id"]: r for r in J.joint_holm(rows)}
+    assert out["T1.a"]["level"] == pytest.approx(0.05 / 70)
+    assert out["T1.a"]["reject"] is True                 # 0.0007 <= 0.000714
+    assert all(not out[f"T2.p{i}"]["reject"] and out[f"T2.p{i}"]["p"] == 1.0 for i in range(69))
+    rows[0]["p_reported"] = "0.0008"
+    assert J.joint_holm(rows)[0]["reject"] is False      # 0.0008 > 0.000714
+
+
+def test_reported_zero_enters_as_one_over_b_plus_one():
+    assert J.entering_p(_row("a", 1, 0.0, B=10000)) == pytest.approx(1 / 10001)
+    assert J.entering_p(_row("a", 1, 0.0, B=4000)) == pytest.approx(1 / 4001)
+    assert J.entering_p(_row("a", 1, status="pending")) == 1.0
+
+
+def test_ties_break_in_ledger_order():
+    rows = [_row("a", 1, 0.01), _row("b", 2, 0.01), _row("c", 3, 0.5)]
+    assert [r["id"] for r in J.joint_holm(rows)] == ["T1.a", "T2.b", "T3.c"]
+
+
+def test_joint_rejection_implies_own_family_rejection_random():
+    """The amendment's 'stricter, not looser' claim: no statistic is rejected jointly that its own family would not reject."""
+    rng = np.random.default_rng(20261217)
+    sizes = [4, 5, 6, 2, 5, 2, 2, 2, 1, 1, 1, 4, 6, 4, 4, 8, 4, 9]
+    for _ in range(300):
+        rows = []
+        for t, n in enumerate(sizes, 1):
+            for j in range(n):
+                p = float(10 ** rng.uniform(-6, 0))      # log-uniform so small p-values are common
+                rows.append(_row(f"s{j}", t, round(p, 8)))
+        joint = {r["id"]: r["reject"] for r in J.joint_holm(rows)}
+        own = J.own_family_holm(rows)
+        for rid, rej in joint.items():
+            if rej:
+                assert own[rid][1], rid
+        # joint level is never above the own level for the same statistic
+        for r in J.joint_holm(rows):
+            assert r["level"] <= own[r["id"]][0] + 1e-15
+
+
+def test_pending_never_unrejects():
+    """Holm is monotone: replacing a pending p (= 1) by any real p cannot turn an earlier rejection into a non-rejection."""
+    rng = np.random.default_rng(7)
+    for _ in range(300):
+        rows = [_row(f"d{i}", 1, round(float(10 ** rng.uniform(-6, 0)), 8)) for i in range(10)]
+        rows += [_row(f"p{i}", 2, status="pending") for i in range(60)]
+        before = {r["id"]: r["reject"] for r in J.joint_holm(rows)}
+        k = int(rng.integers(0, 60))
+        rows[10 + k]["status"], rows[10 + k]["p_reported"] = "done", str(round(float(10 ** rng.uniform(-6, 0)), 8))
+        after = {r["id"]: r["reject"] for r in J.joint_holm(rows)}
+        for rid, rej in before.items():
+            if rej:
+                assert after[rid], rid
+
+
+def test_planted_signal_found_and_noise_not():
+    """70 statistics; three planted at p about 1e-6 are found, and with every p uniform the family-wise error stays near 0.05."""
+    rng = np.random.default_rng(11)
+    rows = [_row(f"s{i}", 1 + i // 4, round(float(rng.uniform(0.01, 1)), 6)) for i in range(70)]
+    for i in (3, 20, 41):
+        rows[i]["p_reported"] = "0.000001"
+    out = {r["id"]: r["reject"] for r in J.joint_holm(rows)}
+    assert all(out[rows[i]["id"]] for i in (3, 20, 41))
+    assert sum(out.values()) == 3
+    false = 0
+    for _ in range(2000):
+        noise = [_row(f"s{i}", 1, float(rng.uniform())) for i in range(70)]
+        false += any(r["reject"] for r in J.joint_holm(noise))
+    assert false / 2000 <= 0.075                          # nominal 0.05 plus Monte Carlo slack
+
+
+def test_matches_the_shared_holm_helper():
+    rows = [_row(f"s{i}", 1, p) for i, p in enumerate([0.0001, 0.0006, 0.004, 0.2, 0.9])]
+    ref = S.holm_levels({r["id"]: float(r["p_reported"]) for r in rows}, 0.05)
+    got = {r["id"]: (r["level"], r["reject"]) for r in J.joint_holm(rows)}
+    assert got == ref
+
+
+# ---- the real ledger ----------------------------------------------------------------------------------------------
+REGISTERED_SIZES = {1: 4, 2: 5, 3: 6, 4: 2, 5: 5, 6: 2, 7: 2, 8: 2, 9: 1, 10: 1, 11: 1, 12: 4, 13: 6, 14: 4, 15: 4,
+                    16: 8, 17: 4, 18: 9}
+
+
+def test_ledger_has_the_registered_family_sizes():
+    rows = J.load_ledger()
+    assert J.family_sizes(rows) == REGISTERED_SIZES
+    assert len(rows) == 70 == sum(REGISTERED_SIZES.values())
+    ids = [r["id"] for r in rows]
+    assert len(set(ids)) == 70
+    for r in rows:
+        assert r["status"] in ("done", "pending") and r["sidedness"] in ("one-sided", "two-sided")
+        if r["status"] == "done":
+            assert 0.0 <= float(r["p_reported"]) <= 1.0 and r["date_in"]
+        else:
+            assert r["p_reported"] == ""
+
+
+def test_ledger_done_rows_and_own_family_verdicts_match_the_reports():
+    rows = J.load_ledger()
+    done = sorted(r["id"] for r in rows if r["status"] == "done")
+    assert done == sorted(["T1.H1", "T1.H2", "T1.H3", "T1.H4", "T7.S1", "T7.S2", "T9.S", "T10.W",
+                           "T14.T1", "T14.T2", "T14.T3", "T14.T4", "T15.H1", "T15.H2", "T15.H3", "T15.H4"])
+    own = J.own_family_holm(rows)
+    assert {k for k, (_, rej) in own.items() if rej} == {"T1.H2", "T14.T1"}      # as the two reports state
+    assert own["T1.H2"][0] == pytest.approx(0.0125) and own["T14.T1"][0] == pytest.approx(0.0125)
+    assert own["T1.H4"][0] == pytest.approx(0.05 / 3) and own["T7.S2"][0] == pytest.approx(0.025)
+    # every family that still has a pending statistic has no own verdict yet
+    assert not any(k.startswith(("T2.", "T3.", "T4.")) for k in own)
+
+
+def test_ledger_joint_result_today():
+    res = J.joint_holm(J.load_ledger())
+    assert {r["id"] for r in res if r["reject"]} == {"T14.T1"}
+    top = res[0]
+    assert top["id"] == "T14.T1" and top["level"] == pytest.approx(0.05 / 70)
+    assert all(r["p"] == 1.0 for r in res if r["status"] == "pending")
