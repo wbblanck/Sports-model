@@ -226,3 +226,29 @@ def factors_adj(gs: pl.DataFrame, lg: dict, h: float, k: float, r: float, lam: d
     if stats is not None:
         stats["joint_passes"] = passes
     return pl.DataFrame(rows)
+
+
+# ------------------------------------------------------------------ statistics (6 adjustable targets; proe has no defense factor)
+TARGETS6 = ["sack", "scr", "int", "comp", "ypc", "ypr"]
+LAMBDA_GRID = [0.0, 0.25, 0.5, 0.75, 1.0]
+
+
+def cluster_pct_interval6(new: pl.DataFrame, base: pl.DataFrame, seasons, tail: float, weeks=(2, 18), reps: int = 4000, seed: int = 7):
+    """inputs_test.cluster_pct_interval restricted to the 6 adjustable targets: mean over targets of the percent change in loss (negative = new is better)."""
+    keep = (new["season"].is_in(list(seasons)) & (new["week"] >= weeks[0]) & (new["week"] <= weeks[1])).to_numpy()
+    cl = new["season"].to_numpy()[keep] * 100 + new["week"].to_numpy()[keep]
+    ucl, inv = np.unique(cl, return_inverse=True)
+    sn = np.stack([np.bincount(inv, weights=np.nan_to_num(new[t].to_numpy()[keep]), minlength=len(ucl)) for t in TARGETS6])
+    sb = np.stack([np.bincount(inv, weights=np.nan_to_num(base[t].to_numpy()[keep]), minlength=len(ucl)) for t in TARGETS6])
+
+    def pct(a, b):
+        return 100.0 * (np.divide(a, b, out=np.ones_like(a, dtype=float), where=b > 0) - 1.0)
+
+    pe = pct(sn.sum(1), sb.sum(1))
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(ucl), (reps, len(ucl)))
+    est = np.array([pct(sn[:, i].sum(1), sb[:, i].sum(1)) for i in idx])
+    m = est.mean(1)
+    return {"per_target": dict(zip(TARGETS6, pe.tolist())), "mean": float(pe.mean()), "interval": [float(np.quantile(m, tail)), float(np.quantile(m, 1 - tail))],
+            "boot_se": float(m.std()),
+            "per_target_interval": {t: [float(np.quantile(est[:, j], tail)), float(np.quantile(est[:, j], 1 - tail))] for j, t in enumerate(TARGETS6)}}
