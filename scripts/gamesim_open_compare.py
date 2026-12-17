@@ -219,7 +219,7 @@ def analyze(cache, lines_path, sim_pkl, held, B=O.B):
         res[n] = {"games": y.height, **{m: stats_for(y, m, B) for m in ("G3", "G2")}}
     tag = "heldout" if held else "descriptive"
     L = [f"# Simulator vs the Tuesday opening line: {tag} results", "",
-         "Pre-registration: docs/gamesim_open_preregistration.md (amendments 1-2). Statistic definitions are there; "
+         "Pre-registration: docs/gamesim_open_preregistration.md (amendments 1-6). Statistic definitions are there; "
          f"intervals are 95% cluster-bootstrap percentile ({B} resamples, seed {O.SEED}); p is one-sided for 'above 0'.",
          f"Lines file sha256 `{sha256(lines_path)}`. Per-game lines are not committed; only these aggregates are.", ""]
     for n, r in res.items():
