@@ -9,6 +9,10 @@ on:
         description: "full-depth books for games starting within this many hours"
         required: true
         default: "6"
+      pages:
+        description: "true: the engine preview that this run starts also starts one Pages build (the window workflow sets it)"
+        required: false
+        default: "false"
   push:
     branches-ignore: [main]
     paths: ['scripts/fetch/novig_books.py', 'src/nflbet/engine/novig_capture.py', '.github/workflows/novig-books.yml']
@@ -53,4 +57,4 @@ jobs:
         if: success() && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run engine-preview.yml --ref main
+        run: gh workflow run engine-preview.yml --ref main -f pages="${{ github.event.inputs.pages || 'false' }}"

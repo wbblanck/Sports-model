@@ -127,8 +127,8 @@ later. Grading and the weekly recap happen when someone dispatches the `grade` s
 ## Status note (2026-12-17): cron-job.org dispatch, weeks 15-18
 Dated note only. Owner decision (Will): one light cron-job.org job per game window calls `window.yml`, which starts `live-s1.yml`
 (`step=run`), `wind-live.yml` (`step=record`), `novig-books.yml` and, on the first window of weeks 16-18, the starter probability log,
-all at once (docs/scheduler.md has the eight jobs and times). No polling, no `schedule:` triggers, no pinger. The Monday-morning grade
+all at once, only when a game starts within 2 hours (docs/scheduler.md has the eight jobs and times). No polling, no `schedule:` triggers, no pinger. The Monday-morning grade
 and the Tuesday/Wednesday first-look runs are dropped; each run grades what has finished, and the last game's grade comes with the next
 window (final grade after week 18: dispatch `live-s1.yml` with `step=grade` once by hand). The dashboard is the GitHub Pages site, built
-once at the end of each `live-s1` run; the Claude artifact is no longer republished. The rules, picks and grading above are unchanged;
+at the end of each `live-s1` run and each engine preview; the Claude artifact is no longer republished. The rules, picks and grading above are unchanged;
 the official pick is still the last run that scored a game before kickoff.

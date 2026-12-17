@@ -6,13 +6,17 @@ suspected cause of the GitHub block on the old repository (BACKUP_README.md). Th
 
 ## Decision (Will, 2026-12-17)
 cron-job.org starts **one workflow, `window.yml`, once per game window, and nothing else**. `window.yml` runs ~10 seconds, waits for
-nothing, polls nothing, and starts the window's workflows together:
+nothing, polls nothing, and starts the window's workflows together, but only if an NFL game of the current week kicks off within the
+next 2 hours (ESPN's scoreboard with no week parameter; if ESPN cannot be read it fires anyway). A job that lands on a day with no game
+(for example a Thursday or Sunday-night job in week 18) therefore costs nothing but that 10-second check, including no ParlayAPI requests:
 - `live-s1.yml` (`step=run`, `pages=true`): S1 and props mix. It saves the ParlayAPI DraftKings/FanDuel snapshot (`data/live/parlay/`)
   and an ESPN injury snapshot (`data/live/injuries/`), the two files engine Test M reads for each game (docs/engine_preregistration.md).
-  Its last step starts one `pages.yml` build, so the dashboard shows this window's S1 and mix results.
+  Its last step starts one `pages.yml` build.
 - `wind-live.yml` (`step=record`): wind unders, which also grades.
 - `novig-books.yml`: Novig books for games starting within 6 hours (engine paper fills, docs/engine/paper_rules.md). It takes its own fresh
-  injury snapshot and, as its last step, starts `engine-preview.yml` once.
+  injury snapshot and, as its last step, starts `engine-preview.yml` once, which in turn starts one more `pages.yml` build when it has
+  committed. Pages' concurrency group replaces a build still running, so the page that ends up live always includes everything that had
+  committed when the last build started.
 - `starter-prob-log.yml`, only on the first window of weeks 16, 17 and 18 (Thu 12-24, Thu 12-31, Sun 1-10 before 1 PM ET) and only once that
   workflow is on main.
 
@@ -57,6 +61,7 @@ page build. The last Monday night game is graded by the next Thursday run. After
 once by hand for the final grade and weekly recap.
 
 ## Dashboard
-`pages.yml` publishes the dashboard (Pages source: GitHub Actions) at https://wbblanck.github.io/Sports-model/. Each `live-s1` run
-started by `window.yml` ends by starting one build, so S1 and mix results show as soon as that run commits; wind and Novig rows from
-the same window show at the next build. The Claude artifact copy of the S1 dashboard is no longer republished.
+`pages.yml` publishes the dashboard (Pages source: GitHub Actions) at https://wbblanck.github.io/Sports-model/. A window starts it
+twice, from the end of `live-s1` (about 5 minutes after the dispatch; S1, mix and wind are in by then) and from the end of
+`engine-preview` (Novig books and the engine preview, which finish later on big slates; recent runs 40-500 s plus about 60 s). The
+Claude artifact copy of the S1 dashboard is no longer republished.

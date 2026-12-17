@@ -20,12 +20,34 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
+      # Guard: fire only if an NFL game of the current week kicks off within 2 hours (ESPN's scoreboard with no week
+      # parameter returns the current week). A job on a day with no game (a Thursday in week 18, a Sunday night with no
+      # night game) then costs nothing but this 10-second run. If ESPN cannot be read, fire anyway.
+      - name: Is a game about to start?
+        id: guard
+        run: |
+          fire=true
+          if curl -fsS -m 30 "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard" -o /tmp/sb.json; then
+            fire=$(python3 - <<'PY'
+          import json, datetime as dt
+          now = dt.datetime.now(dt.timezone.utc)
+          ev = json.load(open("/tmp/sb.json")).get("events", [])
+          soon = [e["shortName"] for e in ev if e["status"]["type"]["state"] == "pre"
+                  and now <= dt.datetime.fromisoformat(e["date"].replace("Z", "+00:00")) <= now + dt.timedelta(hours=2)]
+          print("true" if soon else "false")
+          PY
+            )
+          fi
+          echo "fire=$fire" >> "$GITHUB_OUTPUT"
+          echo "game within 2 hours: $fire"
       - name: Start the window's workflows
+        if: steps.guard.outputs.fire == 'true'
         run: |
           gh workflow run live-s1.yml --ref main -f step=run -f pages=true
           gh workflow run wind-live.yml --ref main -f step=record
-          gh workflow run novig-books.yml --ref main
+          gh workflow run novig-books.yml --ref main -f hours=6 -f pages=true
       - name: Starter probability log (first window of weeks 16-18)
+        if: steps.guard.outputs.fire == 'true'
         continue-on-error: true
         run: |
           d=$(TZ=America/New_York date +%F); h=$(TZ=America/New_York date +%H); w=""
