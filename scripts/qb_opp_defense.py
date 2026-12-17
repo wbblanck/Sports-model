@@ -191,7 +191,10 @@ def run_tests(d, last, sample_a, sample_b, tag):
         r = res[k]
         lines.append(f"| {k} | {r['n']} | {r['mean']:+.5f} | {r['p']:.4f} | {r['holm_level']:.5f} | "
                      f"{r['ci_at_holm_level'][0]:+.5f} to {r['ci_at_holm_level'][1]:+.5f} | {'PASS' if r['pass'] else 'FAIL'} |")
-    lines += ["", "Verdicts: " + json.dumps({a: res[f'verdict_{a}'] for a in ('P', 'J')}), "",
+    lines += ["", "Fit (2016-2020, from docs/qb_opp_defense_fit.txt): U q %s c %s (committed batch 1: q 400, c 0.5); P setting %s q %s; J setting %s q %s." % (
+        cons["U"]["q"], cons["U"]["c"], cons["P"]["setting"], cons["P"]["q"], cons["J"]["setting"], cons["J"]["q"]),
+        "Registered power statement (paired SE on fit seasons, detectable size at Holm 0.05/8 and 80% power): " + json.dumps(cons["power_fit_seasons"]), "",
+        "Verdicts: " + json.dumps({a: res[f'verdict_{a}'] for a in ('P', 'J')}), "",
               "Descriptive: " + json.dumps({k: v for k, v in res.items() if k.startswith(("MAE", "vsElo"))}, default=str)]
     out = Path("/tmp/qb_opp_defense_smoke.md") if tag == "smoke" else config.ROOT / "docs" / "qb_opp_defense_report.md"
     out.write_text("\n".join(lines) + "\n")
