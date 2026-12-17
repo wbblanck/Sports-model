@@ -47,7 +47,7 @@ def fetch(snap: Path):
 
 
 def load(snap: Path):
-    want = {l.split()[1]: l.split()[0] for l in HASHES.read_text().splitlines() if l.strip()}
+    want = {l.split(None, 1)[1]: l.split()[0] for l in HASHES.read_text().splitlines() if l.strip()}
     frames = []
     for s in range(1999, 2026):
         p = snap / f"pbp_{s}.parquet" if s < 2015 else CACHE / f"pbp_{s}.parquet"
