@@ -35,7 +35,7 @@ def team_game_seconds(pbp: pl.DataFrame, T: dict, neutral: bool = False) -> pl.D
     p = p.with_columns(pl.Series("exp", exp), pl.col("posteam").replace(FRANCHISE).alias("team"),
                        pl.col("defteam").replace(FRANCHISE).alias("opp"))
     return p.group_by(*KEYS, "team", "opp").agg(pl.col("dt").sum().alias("obs"), pl.col("exp").sum().alias("exp"),
-                                                pl.len().alias("n")).sort(KEYS, "team")
+                                                pl.len().alias("n")).sort([*KEYS, "team"])
 
 
 def league_to_date(tg: pl.DataFrame) -> pl.DataFrame:
@@ -144,3 +144,26 @@ def cluster_bootstrap(diff: np.ndarray, cluster: np.ndarray, n: int = 4000, seed
     lo, hi = np.percentile(bm, [2.5, 97.5])
     p = 2 * min((np.sum(bm <= 0) + 1) / (n + 1), (np.sum(bm >= 0) + 1) / (n + 1))
     return {"mean": float(diff.mean()), "lo": float(lo), "hi": float(hi), "p": float(min(p, 1.0)), "clusters": int(len(ids))}
+
+
+def persistence(tg: pl.DataFrame, seasons) -> dict:
+    """Explore diagnostic: does a team's pace repeat? On centered log ratios of team-games in `seasons`:
+    half = correlation across team-seasons of the mean over weeks <= 9 with the mean over weeks > 9; lag1 = correlation of
+    consecutive games of one team-season; icc = share of game-to-game variance that lies between team-seasons (one-way ANOVA)."""
+    rz = realized(tg).filter(pl.col("season").is_in(seasons)).sort("season", "team", "week")
+    first = rz.filter(pl.col("week") <= 9).group_by("season", "team").agg(pl.col("lrho").mean().alias("a"))
+    second = rz.filter(pl.col("week") > 9).group_by("season", "team").agg(pl.col("lrho").mean().alias("b"))
+    hv = first.join(second, on=["season", "team"])
+    half = float(np.corrcoef(hv["a"], hv["b"])[0, 1])
+    half_by = {int(s[0]): float(np.corrcoef(x["a"], x["b"])[0, 1]) for s, x in hv.group_by("season")}
+    pr = rz.with_columns(pl.col("lrho").shift(1).over("season", "team").alias("prev")).drop_nulls("prev")
+    lag1 = float(np.corrcoef(pr["lrho"], pr["prev"])[0, 1])
+    grp = rz.group_by("season", "team").agg(pl.col("lrho").mean().alias("m"), pl.len().alias("n"), pl.col("lrho").var().alias("v"))
+    n_i, m_i = grp["n"].to_numpy().astype(float), grp["m"].to_numpy()
+    grand = float((n_i * m_i).sum() / n_i.sum())
+    msb = float((n_i * (m_i - grand) ** 2).sum() / (len(n_i) - 1))
+    msw = float(((n_i - 1) * grp["v"].to_numpy()).sum() / (n_i.sum() - len(n_i)))
+    n0 = (n_i.sum() - (n_i ** 2).sum() / n_i.sum()) / (len(n_i) - 1)
+    icc = (msb - msw) / (msb + (n0 - 1) * msw)
+    return {"half_season_corr": half, "half_season_corr_by_season": half_by, "lag1_corr": lag1, "icc": float(icc),
+            "team_seasons": int(len(n_i)), "sd_team_season_mean_log_ratio": float(np.std(m_i))}
