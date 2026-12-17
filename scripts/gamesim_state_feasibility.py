@@ -23,10 +23,10 @@ def run(start=None, ext_=None, stats=None, seed=1):
     return h, a
 
 
-def st(score_h, score_a, sec, pos, yl, down, togo, half2=True, tos=(3, 3)):
+def st(score_h, score_a, sec, pos, yl, down, togo, half2=True, tos=(3, 3), rc=False):
     f = lambda v: np.full(N, v)  # noqa: E731
     return dict(score=np.c_[f(score_h), f(score_a)].astype(float), sec=f(float(sec)), pos=f(pos), recv1=f(0), half2=f(half2),
-                yl=f(float(yl)), down=f(down), togo=f(float(togo)), tos=np.c_[f(tos[0]), f(tos[1])].astype(int))
+                yl=f(float(yl)), down=f(down), togo=f(float(togo)), tos=np.c_[f(tos[0]), f(tos[1])].astype(int), rc=f(rc))
 
 
 out = {}
@@ -47,4 +47,9 @@ out["C_points_default_full_game"] = float(np.mean(h + a))
 h1, a1 = run(None, None, seed=5)
 h2, a2 = E.simulate(tb, zero, zero, kick, xp, season, 0.0, seed=5)
 out["D_start_none_identical"] = bool(np.array_equal(h1, h2) and np.array_equal(a1, a2))
+# E (amendment 1): clock-running flag. Home trails by 3 with 35 s left, 2nd and 10 at the away 40, home has 0 timeouts left
+for nm, flag in (("E_rc_false", False), ("E_rc_true", True)):
+    s = {}
+    run(st(17, 20, 35, 0, 40, 2, 10, tos=(0, 3), rc=flag), ext, stats=s)
+    out[nm + "_spikes_per_game"] = float(s["ext"]["spike"])
 print(json.dumps(out, indent=1))
