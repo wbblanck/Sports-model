@@ -26,13 +26,14 @@ class Market:
     bounded_by: str | None
     novig_type: str | None
     shadow: bool
+    paper: bool = False       # paper fills only (CLAUDE.md tenth exception); still shadow: never in a test or price comparison
 
 
 def parse(doc: dict) -> dict[str, Market]:
     """Validate a registry document and return its markets. Raises ValueError naming the first problem."""
     out: dict[str, Market] = {}
     for key, m in (doc.get("markets") or {}).items():
-        unknown = set(m) - {"positions", "family", "distribution", "stat", "components", "bounded_by", "novig_type", "shadow"}
+        unknown = set(m) - {"positions", "family", "distribution", "stat", "components", "bounded_by", "novig_type", "shadow", "paper"}
         if unknown:
             raise ValueError(f"{key}: unknown fields {sorted(unknown)}")
         if m.get("family") not in FAMILIES:
@@ -43,9 +44,11 @@ def parse(doc: dict) -> dict[str, Market]:
             raise ValueError(f"{key}: distribution and shadow are required")
         if m["family"] in ALWAYS_SHADOW and not m["shadow"]:
             raise ValueError(f"{key}: {m['family']} markets are shadow-only")
+        if m.get("paper") and (not m["shadow"] or not m.get("novig_type")):
+            raise ValueError(f"{key}: a paper-only market must be shadow and have a Novig type")
         out[key] = Market(key, tuple(m["positions"]), m["family"], m["distribution"],
                           tuple(m["stat"]) if m.get("stat") else None, tuple(m.get("components") or ()),
-                          m.get("bounded_by"), m.get("novig_type"), m["shadow"])
+                          m.get("bounded_by"), m.get("novig_type"), m["shadow"], bool(m.get("paper", False)))
     for k, m in out.items():
         for ref in (*m.components, *([m.bounded_by] if m.bounded_by else [])):
             if ref not in out:
@@ -65,3 +68,8 @@ def load(path: Path = PATH) -> dict[str, Market]:
 
 def by_novig_type() -> dict[str, Market]:
     return {m.novig_type: m for m in load().values() if m.novig_type}
+
+
+def paper_markets() -> dict[str, Market]:
+    """Shadow markets that may get paper fills at Novig and nothing else (CLAUDE.md tenth exception, docs/engine/paper_rules_events.md)."""
+    return {k: m for k, m in load().items() if m.paper}
