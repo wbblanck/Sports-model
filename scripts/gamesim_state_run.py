@@ -137,13 +137,24 @@ def _ll(p, y):
     return ST.log_loss(p, y)
 
 
-def cmd_report(season, extra="", k_confirm=(2, 4)):
-    st = pl.read_parquet(BT / f"gamesim_state_states_{season}{extra}.parquet")
+def cmd_report(seasons, extra="", k_confirm=(2, 4), drop_neither=False, tag=None):
+    seasons = [seasons] if isinstance(seasons, int) else list(seasons)
+    parts = []
+    for season in seasons:
+        st_ = pl.read_parquet(BT / f"gamesim_state_states_{season}{extra}.parquet")
+        for arm in ("R0", "R1", "R2"):
+            s_ = pl.read_parquet(BT / f"gamesim_state_sim_{arm}_{season}{extra}.parquet").select(
+                "game_id", "mark", pl.col("p_win").alias("pw_" + arm), pl.col("p_cover").alias("pc_" + arm),
+                *([pl.col("^s_.*$").name.map(lambda c, a=arm: f"{c}_{a}")] if arm != "R0" else []))
+            st_ = st_.join(s_, on=["game_id", "mark"], how="left")
+        parts.append(st_)
+    st = pl.concat(parts, how="diagonal_relaxed")
+    flags = ST.tieout_flags(st)
+    st = st.with_columns(pl.Series("neither", flags))
+    if drop_neither:
+        st = st.filter(~pl.col("neither"))
+    season = "_".join(str(x) for x in seasons) if tag is None else tag
     refs = json.loads((BT / "gamesim_state_refs.json").read_text())
-    for arm in ("R0", "R1", "R2"):
-        s = pl.read_parquet(BT / f"gamesim_state_sim_{arm}_{season}{extra}.parquet").select("game_id", "mark", pl.col("p_win").alias("pw_" + arm), pl.col("p_cover").alias("pc_" + arm),
-                                                                                        *([pl.col("^s_.*$").name.map(lambda c, a=arm: f"{c}_{a}")] if arm != "R0" else []))
-        st = st.join(s, on=["game_id", "mark"], how="left")
     yw = ST.win_outcome(st["result"].to_numpy())
     yc = ST.cover_outcome(st["result"].to_numpy(), st["spread_line"].to_numpy())
     st = st.with_columns(pl.Series("yw", yw), pl.Series("yc", yc),
@@ -174,8 +185,14 @@ def cmd_report(season, extra="", k_confirm=(2, 4)):
     for h, (diff, mask, c) in T.items():
         r = ST.paired(diff[mask], c[mask])
         r["mde_projected"] = {str(k): ST.mde(r["se"] * np.sqrt(1.0 / k)) for k in k_confirm}
+        r["mde_at_registered_seasons"] = ST.mde(r["se"])           # SE of this pooled sample itself
         hyp[h] = r
-    rep["hypotheses_explore_descriptive"] = hyp
+    fam5 = ST.holm({h: v["p"] for h, v in hyp.items()})
+    for h, v in hyp.items():
+        v["holm_reject"] = fam5[h]
+        v["verdict"] = ("R1 better (pass)" if fam5[h] and v["mean"] < 0 else "R1 worse" if fam5[h] else
+                        "underpowered: cannot tell" if v["mde_at_registered_seasons"] > 0.005 else "no difference found")
+    rep["hypotheses"] = hyp
     def tab(mask):
         o = {}
         for a in ("R0", "R1", "R2"):
@@ -211,8 +228,8 @@ def cmd_report(season, extra="", k_confirm=(2, 4)):
         b = np.digitize(p, q[1:-1])
         rel[a] = [{"bin": int(i), "n": int((b == i).sum()), "p_mean": float(p[b == i].mean()), "y_mean": float(yw[b == i].mean())} for i in range(10) if (b == i).any()]
     rep["reliability"] = rel
-    (BT / f"gamesim_state_report_{season}{extra}.json").write_text(json.dumps(rep, indent=1, default=str))
-    print(json.dumps({k: rep[k] for k in ("states", "games", "per_mark", "hypotheses_explore_descriptive", "family_B")}, indent=1, default=str))
+    (BT / f"gamesim_state_report_{season}{extra}{'_dropneither' if drop_neither else ''}.json").write_text(json.dumps(rep, indent=1, default=str))
+    print(json.dumps({k: rep[k] for k in ("states", "games", "per_mark", "hypotheses", "family_B")}, indent=1, default=str))
 
 
 def cmd_noise(season):
@@ -245,4 +262,6 @@ if __name__ == "__main__":
     elif c == "noise":
         cmd_noise(int(d[0]))
     elif c == "report":
-        cmd_report(int(d[0]), d[1] if len(d) > 1 else "")
+        cmd_report([int(x) for x in d[0].split(",")])
+    elif c == "report_dropneither":
+        cmd_report([int(x) for x in d[0].split(",")], drop_neither=True)

@@ -77,6 +77,18 @@ def timeout_tieout(s: pl.DataFrame) -> dict:
             "neither": int((~ok).sum()), "share_neither": float(1 - ok.mean()) if t.height else None}
 
 
+def tieout_flags(s: pl.DataFrame) -> np.ndarray:
+    """True for states whose recount agrees with nflverse's timeout columns under neither convention (Amendment 2)."""
+    mp = pl.when(pl.col("pos") == 0).then(pl.col("tos_h")).otherwise(pl.col("tos_a"))
+    md = pl.when(pl.col("pos") == 0).then(pl.col("tos_a")).otherwise(pl.col("tos_h"))
+    ap = ((pl.col("nto") == 1) & (pl.col("nto_team") == pl.col("posteam"))).cast(pl.Int8)
+    ad = ((pl.col("nto") == 1) & (pl.col("nto_team") != pl.col("posteam")) & pl.col("nto_team").is_not_null()).cast(pl.Int8)
+    raw = (mp == pl.col("posteam_timeouts_remaining")) & (md == pl.col("defteam_timeouts_remaining"))
+    adj = (mp == pl.col("posteam_timeouts_remaining") + ap) & (md == pl.col("defteam_timeouts_remaining") + ad)
+    out = s.select((~(raw | adj)).fill_null(False).alias("n"))["n"]
+    return out.to_numpy()
+
+
 def real_behavior(pbp: pl.DataFrame, s: pl.DataFrame) -> pl.DataFrame:
     """Real events from each state row to the end of the game (overtime included): kneels, spikes, timeouts (by the
     trailing team A, offense if tied, and the other team B) and onside kickoffs. Amendment 1, A1."""
