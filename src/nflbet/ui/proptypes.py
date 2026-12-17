@@ -257,32 +257,49 @@ VWORD = {"pos": "whole range above zero", "neg": "whole range below zero", "flat
          "thin": "too few bets to read", "none": "no bets"}
 
 
+HEAT_AT = 0.30                 # a cell's colour is at full strength at +/-30% ROI
+
+
+def heat_style(c: dict) -> str:
+    """Inline style for one heat-map cell: colour strength follows |ROI| (full at HEAT_AT), and is dimmed when the cell is too
+    thin to read, so a big number from a few bets does not glow like a well-measured one."""
+    h = min(abs(c["roi"]) / HEAT_AT, 1.0) * (0.35 if verdict(c) == "thin" else 1.0)
+    return f'--h:{h:.3f}'
+
+
+def heat_td(c: dict | None, cls: str = "", unit_word: str = "bets", extra: str = "") -> str:
+    """One heat-map cell: ROI big, bet count small, ring + arrow only when the whole 95% range sits on one side of zero."""
+    if c is None or not c["n"]:
+        return f'<td class="{cls}"><span class="muted">–</span></td>'
+    v = verdict(c)
+    sign = "up" if c["roi"] >= 0 else "dn"
+    txt = (f'{VWORD[v]}; {c["W"]}-{c["L"]}, {c["n"]} {unit_word}, {c["games"]} games, ROI {pct(c["roi"])}'
+           + (f', range {pct(c["lo"])} to {pct(c["hi"])}' if c["lo"] is not None else "") + extra)
+    return (f'<td class="{cls}"><div class="pt-c heat {sign} {v}" style="{heat_style(c)}" title="{esc(txt)}"><b>{pct(c["roi"], 0)}</b> '
+            f'<i>{MARK[v]}</i><small>{c["n"]}</small></div></td>')
+
+
+def heat_legend(extra: str = "") -> str:
+    return ('<div class="pt-scale" aria-hidden="true"><span>−30%</span><i class="bar"></i><span>+30%</span><em>ROI colour strength</em></div>'
+            '<p class="note pt-legend"><span class="pt-c heat up ring"><b>+x%</b> <i>▲</i></span> ringed with an arrow: the whole 95% range is on one side of zero · '
+            '<span class="pt-c heat dn"><b>−x%</b></span> plain: the range includes zero, so it could be luck · '
+            f'<span class="pt-c heat up thin"><b>x%</b></span> faded, dashed: under {MIN_BETS} bets (or under {MIN_GAMES} games), too few to read. '
+            'The small number under each ROI is the bet count. Hover a cell for the record and range.' + extra + '</p>')
+
+
 def matrix(per: dict[str, dict]) -> str:
     cols = [m for m in MARKETS if any(m in b["by_market"] for b in per.values())]
     cols += sorted({m for b in per.values() for m in b["by_market"]} - set(MARKETS))
     gcols = [g for g in GROUPS if any(g in b["by_group"] for b in per.values())]
     head = ("<th scope=\"col\">Tracker</th>" + "".join(f'<th scope="col">{esc(LABEL.get(m, m))}</th>' for m in cols)
             + "".join(f'<th scope="col" class="grp">{esc(g)}</th>' for g in gcols) + '<th scope="col" class="grp">All props</th>')
-
-    def td(c: dict | None, cls: str = "") -> str:
-        if c is None or not c["n"]:
-            return f'<td class="{cls}"><span class="muted">–</span></td>'
-        v = verdict(c)
-        txt = f'{VWORD[v]}; {c["n"]} bets, ROI {pct(c["roi"])}' + (f', range {pct(c["lo"])} to {pct(c["hi"])}' if c["lo"] is not None else "")
-        return (f'<td class="pt-c {v} {cls}" title="{esc(txt)}"><b>{pct(c["roi"], 0)}</b> <i>{MARK[v]}</i>'
-                f'<small>{c["n"]} bets</small></td>')
-
     rows = []
     for k, b in per.items():
         label = TRACKERS[k][0]
-        rows.append(f'<tr><th scope="row">{esc(label)}</th>' + "".join(td(b["by_market"].get(m)) for m in cols)
-                    + "".join(td(b["by_group"].get(g), "grp") for g in gcols) + td(b["all"], "grp") + "</tr>")
-    return ('<div class="tablewrap"><table class="pt-matrix"><thead><tr>' + head + '</tr></thead><tbody>' + "".join(rows) + '</tbody></table></div>'
-            '<p class="note pt-legend"><span class="pt-c pos"><b>+x%</b> <i>▲</i></span> whole 95% range above zero · '
-            '<span class="pt-c neg"><b>−x%</b> <i>▼</i></span> whole range below zero · '
-            '<span class="pt-c flat"><b>x%</b></span> range includes zero, so it could be luck · '
-            f'<span class="pt-c thin"><b>x%</b></span> under {MIN_BETS} bets (or under {MIN_GAMES} games), too few to read. '
-            'ROI is profit over money staked, at the price each tracker recorded.</p>')
+        rows.append(f'<tr><th scope="row">{esc(label)}</th>' + "".join(heat_td(b["by_market"].get(m)) for m in cols)
+                    + "".join(heat_td(b["by_group"].get(g), "grp") for g in gcols) + heat_td(b["all"], "grp") + "</tr>")
+    return ('<div class="tablewrap"><table class="pt-matrix pt-heat"><thead><tr>' + head + '</tr></thead><tbody>' + "".join(rows) + '</tbody></table></div>'
+            + heat_legend(' ROI is profit over money staked, at the price each tracker recorded.'))
 
 
 def detail(k: str, b: dict, logloss: dict | None = None) -> str:
@@ -357,6 +374,92 @@ def section(data: dict) -> str:
     return out
 
 
+# ---------------------------------------------------------------------------------------------- agreement heat map
+
+AG_FLAGS = ("M", "A", "B", "T", "O")
+AG_NAME = {"M": "Props mix", "A": "Engine A", "B": "Engine B", "T": "TabPFN rule", "O": "Outliers"}
+AG_COLS = ["rec", "rec_yds", "rush_att", "rush_yds", "pass_att", "pass_yds"]       # the rest (completions, TDs, ints) are a handful of picks
+
+
+def agree_pick_rows(led: pl.DataFrame | None, basis: str) -> list[dict]:
+    """One row per graded Agreement-ledger side. basis 'cheap' prices it at the cheapest entry cost among the trackers that flagged it,
+    'dear' at the dearest. Profit per 1 unit: win (1-c)/c, loss -1 (the ledger's own formula)."""
+    if led is None or not led.height or "srcs" not in led.columns:
+        return []
+    pick = min if basis == "cheap" else max
+    out = []
+    for r in led.iter_rows(named=True):
+        res = _std_result(r["result"])
+        flags = r["srcs"].split("+")
+        costs = [c for c in (_num(r.get(f"cost_{f}")) for f in flags) if c is not None and 0 < c < 1]
+        if not costs:
+            continue
+        c = pick(costs)
+        out.append({"game": r["game"], "market": r["market"], "result": res, "stake": 1.0, "clv": None, "week": r["week"],
+                    "profit": (1 - c) / c if res == "W" else -1.0 if res == "L" else 0.0, "srcs": r["srcs"], "n_src": len(flags)})
+    return out
+
+
+def agree_groups(rows: list[dict]) -> list[tuple[str, str, list[dict]]]:
+    """(key, kind, rows) for the heat map's rows: three roll-ups, then each exact combination that has graded picks.
+    kind 'roll' or 'combo'. Exact = exactly those trackers and no others."""
+    graded = [r for r in rows if r["result"] in ("W", "L")]
+    groups = [("2+", "roll", [r for r in rows if r["n_src"] >= 2]), ("3+", "roll", [r for r in rows if r["n_src"] >= 3]),
+              ("1", "roll", [r for r in rows if r["n_src"] == 1])]
+    keys = sorted({r["srcs"] for r in graded}, key=lambda k: (-k.count("+"), -sum(1 for r in graded if r["srcs"] == k)))
+    keys = [k for k in keys if "+" in k] + [k for k in keys if "+" not in k]       # agreed combos first, then each tracker alone
+    groups += [(k, "combo", [r for r in rows if r["srcs"] == k]) for k in keys]
+    return groups
+
+
+def _ag_label(key: str, kind: str, chip) -> str:
+    if kind == "roll":
+        return {"2+": "Any 2 or more agree", "3+": "Any 3 or more agree", "1": "One tracker alone (any)"}[key]
+    return "".join(chip(f) for f in key.split("+")) + (' <span class="muted">alone</span>' if "+" not in key else "")
+
+
+def agreement_heat(led: pl.DataFrame | None, chip) -> str:
+    """Heat map: rows = which trackers agreed on a prop side, columns = kind of prop, cell = ROI over the graded sides.
+    Two price bases (cheapest / dearest entry cost among the trackers that flagged the side), switched by a pair of radio buttons."""
+    if led is None or not led.height:
+        return ""
+    tables = {}
+    for basis in ("cheap", "dear"):
+        rows = agree_pick_rows(led, basis)
+        if not rows:
+            return ""
+        body = []
+        for key, kind, g in agree_groups(rows):
+            if not any(r["result"] in ("W", "L") for r in g):
+                continue
+            cells = [heat_td(cell([r for r in g if r["market"] == m]), "", "sides") for m in AG_COLS]
+            oth = cell([r for r in g if r["market"] not in AG_COLS])
+            cells.append(heat_td(oth, "", "sides"))
+            cells.append(heat_td(cell(g), "grp", "sides"))
+            body.append(f'<tr class="{kind}"><th scope="row">{_ag_label(key, kind, chip)}</th>' + "".join(cells) + "</tr>")
+        head = ('<th scope="col">Trackers that flagged the side</th>' + "".join(f'<th scope="col">{esc(LABEL[m])}</th>' for m in AG_COLS)
+                + '<th scope="col">Other props</th><th scope="col" class="grp">All props</th>')
+        tables[basis] = ('<div class="tablewrap"><table class="pt-matrix pt-heat pt-ag"><thead><tr>' + head + '</tr></thead><tbody>'
+                         + "".join(body) + '</tbody></table></div>')
+    return ('<section class="block" id="agreeheat"><div class="sechead"><div><p class="eyebrow">Descriptive · in-sample · unvalidated · not advice</p>'
+            '<h2>Does agreement pay? ROI by who agreed, and on which prop</h2></div></div>'
+            '<p class="lede">Each row is a group of prop sides by which trackers flagged the exact same player, stat, line and side. '
+            'Each column is a kind of prop. Each cell is the ROI of the graded sides in that group (1 unit a side), with the same 95% range that resamples '
+            'whole games as the Prop types tab. The idea being looked at: when several models agree on a prop, is it more likely to pay? '
+            '<b>Look first at whether the agreed rows beat the "one tracker alone" rows, then at single cells.</b> '
+            'Every ledger week counts here (weeks 11 on, including the descriptive weeks), so this is a look at what happened, not the Agreement tab\'s '
+            'one-time verdict after week 18, and with this many cells a few will look good by luck. '
+            'Many sides are the same player at several lines, so the bet counts overstate how much independent evidence there is: the range, which counts games, does not.</p>'
+            '<div class="pt-toggle" role="radiogroup" aria-label="Price each side at">'
+            '<input type="radio" name="ag-basis" id="ag-cheap" checked><label for="ag-cheap">Cheapest price among the trackers that flagged it</label>'
+            '<input type="radio" name="ag-basis" id="ag-dear"><label for="ag-dear">Dearest price among them</label>'
+            '<p class="note">The cheapest-price view flatters rows with more trackers, because a side flagged by four trackers gets the best of four prices '
+            'while a side flagged by one gets its own. The dearest-price view does the opposite. If a row only beats the others on one view, the price is doing the work, not the agreement. '
+            'Prices are each tracker\'s own recorded all-in cost (Novig including the fee for the engines, best recorded price for the mix and outliers, DraftKings or FanDuel for TabPFN).</p>'
+            f'<div class="pt-t pt-cheap">{tables["cheap"]}</div><div class="pt-t pt-dear">{tables["dear"]}</div></div>'
+            + heat_legend() + '</section>')
+
+
 CSS = """
 /* Prop types tab */
 .pt-matrix{border-collapse:separate;border-spacing:3px;width:100%}
@@ -367,10 +470,34 @@ CSS = """
 .pt-c{border-radius:5px;line-height:1.15}
 .pt-c b{font:600 14px var(--mono)}.pt-c i{font-style:normal;font-size:11px}
 .pt-c small{display:block;font:11px var(--mono);color:var(--muted)}
-.pt-c.pos{background:var(--good-bg);color:var(--good)}.pt-c.neg{background:var(--bad-bg);color:var(--bad)}
-.pt-c.flat{background:var(--idle-bg);color:var(--ink)}.pt-c.thin{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
-.pt-c.pos small,.pt-c.neg small{color:inherit;opacity:.8}
+.pt-heat td{padding:3px}.pt-heat td .pt-c{padding:7px 4px;min-width:62px}
+.pt-c.heat{--tone:var(--good);background:color-mix(in srgb,var(--tone) calc(var(--h,0) * 60%),var(--surface));color:var(--ink);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 22%,var(--line));transition:transform .12s ease}
+.pt-c.heat.dn{--tone:var(--bad)}
+.pt-c.heat:hover{transform:scale(1.06);position:relative;z-index:1}
+.pt-c.heat small{color:var(--ink2)}
+.pt-c.heat.pos,.pt-c.heat.neg{box-shadow:inset 0 0 0 2px var(--tone)}
+.pt-c.heat.ring{box-shadow:inset 0 0 0 2px var(--tone)}
+.pt-c.heat.thin{box-shadow:none;outline:1px dashed var(--line);outline-offset:-1px;color:var(--muted)}
+.pt-c.heat.thin b{font-weight:500}
 .pt-legend .pt-c{display:inline-block;padding:1px 7px;margin-inline:2px}
+.pt-legend .pt-c.heat{--h:.7}.pt-legend .pt-c.heat.thin{--h:.25}
+.pt-scale{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font:12px var(--mono);color:var(--muted)}
+.pt-scale .bar{display:block;width:180px;height:10px;border-radius:5px;font-style:normal;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--bad) 50%,var(--surface)),var(--surface),color-mix(in srgb,var(--good) 50%,var(--surface)));
+  box-shadow:inset 0 0 0 1px var(--line)}
+.pt-scale em{font:12px var(--body);margin-left:6px}
+.pt-heat tbody th{position:sticky;left:0;background:var(--surface);z-index:2}
+.pt-heat .fl{margin-right:2px}
+.pt-ag tr.roll th{font-weight:700}.pt-ag tr.combo:first-of-type th{border-top:0}
+.pt-ag tbody th .fl{vertical-align:middle}
+.pt-toggle input{position:absolute;opacity:0;pointer-events:none}
+.pt-toggle label{display:inline-block;padding:6px 12px;margin:0 6px 8px 0;border-radius:16px;font:600 13px var(--display);cursor:pointer;
+  background:var(--idle-bg);color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line)}
+.pt-toggle input:checked+label{background:var(--accent-soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--accent)}
+.pt-toggle input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.pt-toggle .pt-dear,#ag-dear:checked~.pt-cheap{display:none}
+#ag-dear:checked~.pt-dear{display:block}
 .pt-table td,.pt-table th{font-size:13px}.pt-table thead th{white-space:normal}
 .pt-table tr.grp th,.pt-table tr.grp td{border-top:1px solid var(--line)}.pt-table tr.grp th{font-weight:700}
 .pt-table tr.thin td,.pt-table tr.thin th{color:var(--muted)}

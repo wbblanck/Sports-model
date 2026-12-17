@@ -20,6 +20,18 @@ for a tracker would be a new rule with its own pre-registration; a per-prop cut 
   lines of one bet. Week 11 only so far: main lines A +3.9% on 386 fills (range -6.5% to +14.5%), B -1.1% on 223 (-12.9% to +12.8%).
   Log loss (Test M) is not line-specific, so the log-loss column stays on the all-lines rows only.
 
+## Heat map (2026-12-17, Will asked for a more visual table)
+- The tracker-by-prop matrix is now a heat map: cell colour strength follows |ROI| (full at +/-30%, green above zero, red below),
+  the bet count sits under the ROI, a ring and arrow mark a cell whose whole 95% range is on one side of zero, and a cell under
+  30 bets (or 5 games) is faded with a dashed outline so a big number from a few bets does not glow like a measured one.
+- Agreement tab, new block "Does agreement pay?" (`proptypes.agreement_heat`): rows = which trackers flagged the exact same player,
+  stat, line and side (roll-ups "any 2+", "any 3+", "one alone", then each exact combination), columns = kind of prop, cell = ROI with the
+  same game-clustered range. Source: the Agreement ledger, every graded row (weeks 11 on, descriptive weeks included).
+  Two price views, switched by a button: each side at the cheapest or the dearest entry cost among the trackers that flagged it
+  (the cheapest view mechanically favours rows with more trackers, so both are shown). Descriptive, in-sample, not the Agreement tab's
+  one-time verdict after week 18; none of it is a rule or a pick.
+- Check: the roll-up rows add to the ledger's graded count (2+ and alone = all wins + losses); tests in `tests/test_proptypes.py`.
+
 ## Method
 - ROI = profit / money staked, at the price each tracker recorded. Pushes, voids and open bets take nothing.
 - Range: game-clustered bootstrap (4,000 resamples of whole games, fixed seed 11), because props in one game are correlated.
