@@ -175,3 +175,11 @@ coordinator). Consequences, fixed here:
    mapping that is not part of this registration; it is **not produced in this run** and stays a possible follow-up. Item (a)
    (published win probability, log loss only) is produced only if its columns join without a new rule; otherwise it is
    reported as not produced.
+5. **Vintage age rule, fixed before any data is read:** a game uses the newest dated copy committed before 00:00 UTC of
+   its day, and only if that copy is at most 8 days older than that moment; otherwise the game is dropped from every arm
+   of the 2025 and 2026 samples and counted (its rating still updates Elo from the latest file).
+6. **Known-answer item 6, clarified:** the literal wording ("independent noise, no signal") shares the term −O between
+   the left side `margin − O` and the regressor `N − O`, so it is not a null. The null built is "truth is O, N is noise
+   unrelated to the margin": the E1 interval contains 0 in at least 90% of 200 runs. Item 4's team-code join is not
+   needed: nfeloqb rows are joined by gsis player id and date only. The tests are in `tests/test_nfeloqb_term.py`
+   (8 pass), committed before any nfeloqb value or margin was read.
