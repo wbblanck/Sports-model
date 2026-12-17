@@ -156,3 +156,22 @@ one. Each would need its own registration.
 3. Will is asked before the real run. The fit, both confirm samples and the report are produced in one run, scored once;
    results go to `docs/nfeloqb_term_report.md` and `data/backtests/nfeloqb_term.json`.
 4. The 2026 forward check and the pooled 2025 + 2026 statistics follow after week 18 as a separate single run.
+
+## Amendment 1 (2026-12-17, before any nfeloqb value, nflverse 2026 refresh or margin is read for this test)
+Will said "Go for all" and "Test weeks 1-14 not 14-18" (2026-12-17 15:49 UTC, in the joint-Holm thread; relayed by the
+coordinator). Consequences, fixed here:
+1. **Timing.** The run happens now, not after week 18. The 2026 forward check uses regular-season **weeks 2-14** (week 1
+   reported separately, descriptive), with dated copies from before each kickoff, descriptive, no verdict. 2026 weeks 15-18
+   are not read. The pooled 2025 + 2026 weeks 2-14 statistics are reported with it, descriptive. Verdict samples stay A
+   (2005-2008) and B (2025). The earlier "not before 2027-01-13" sentence is superseded; the later 2026 weeks 15-18 can
+   be added in one further run after week 18.
+2. **Data handling.** The earlier question to Will on licence is read as covered by "go for all"; the plan is unchanged
+   (scratch read, no nfelo file committed, aggregates only). If Will objects the run result is deleted from the thread.
+3. **Fixed implementation choices** (so none is made after seeing results): week-clustered bootstrap with cluster =
+   season × week, 2,000 draws, seed 7, slopes through the origin; "newest copy before 00:00 UTC of the game's day" uses
+   the commit time of `Other Data/weekly_qb_states.csv` in the public history; copies are read from a local blobless clone
+   in scratch; 1999-2014 play-by-play and the 2026 refresh come from nflreadpy; team keys through the repo `FRANCHISE`.
+4. **Descriptive item (b) of "Secondary"** (starter version from the dated `qb_elos.csv` expected starter) needs a name-to-id
+   mapping that is not part of this registration; it is **not produced in this run** and stays a possible follow-up. Item (a)
+   (published win probability, log loss only) is produced only if its columns join without a new rule; otherwise it is
+   reported as not produced.
