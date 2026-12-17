@@ -1,0 +1,23 @@
+diff --git a/src/nflbet/gamesim/engine.py b/src/nflbet/gamesim/engine.py
+index 4be56dd..e619eb2 100644
+--- a/src/nflbet/gamesim/engine.py
++++ b/src/nflbet/gamesim/engine.py
+@@ -65,7 +65,7 @@ LOC_EDGES = np.array([1, 2, 3, 4, 6, 11, 21, 31, 41, 51, 61, 71, 81, 91, 100])
+ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, season: np.ndarray, hfa: float,
+              seed: int = 0, clock_mult: float = 1.0, max_steps: int = 600, stats: dict | None = None,
+              counts: dict | None = None, roster: dict | None = None,
+-             cover: dict | None = None, ext=None):
++             cover: dict | None = None, ext=None, start: dict | None = None):
+     """off[f] / dfn[f]: arrays (N, 2) of log-odds shifts (sack, scr, int, comp, proe) or log yard scales (ypc, ypr)
+     for each element's home (0) and away (1) team. kick: (pools, ids): kickoff start pools (yardline_100 of the
+     receiving team) and each element's pool index; xp: (N,) extra-point rate. Returns home and away points, arrays (N,).
+@@ -189,6 +189,9 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
+         P_.update({k: np.zeros((N, 2, Kc), np.int16) for k in ("car", "uyd")})
+         P_.update({k: np.zeros((N, 2), np.int16) for k in ("cmp", "pyd")})
+     st_ = {k: 0.0 for k in ('snap', 'd3', 'c3', 'yds', 'td', 'fg', 'fga', 'punt', 'int', 'fum', 'sack', 'comp', 'inc', 'run', 'scr', 'pen', 'tod')}
++    if start is not None:       # begin from a real mid-game state (docs/gamesim_state_preregistration.md); regulation only
++        score[:] = start["score"]; sec[:] = start["sec"]; pos[:] = start["pos"]; recv1[:] = start["recv1"]
++        half2[:] = start["half2"]; yl[:] = start["yl"]; down[:] = start["down"]; togo[:] = start["togo"]; tos[:] = start["tos"]
+     for _ in range(max_steps):
+         act = ~done
+         if not act.any():
