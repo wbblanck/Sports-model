@@ -167,3 +167,16 @@ def persistence(tg: pl.DataFrame, seasons) -> dict:
     icc = (msb - msw) / (msb + (n0 - 1) * msw)
     return {"half_season_corr": half, "half_season_corr_by_season": half_by, "lag1_corr": lag1, "icc": float(icc),
             "team_seasons": int(len(n_i)), "sd_team_season_mean_log_ratio": float(np.std(m_i))}
+
+
+def v1c_switch(games: pl.DataFrame, pbp: pl.DataFrame, T: dict, frozen: dict | None = None) -> tuple[np.ndarray, float]:
+    """Opt-in switch (docs/gamesim_tempo_preregistration.md, Amendment 3): the close-games-only tempo arm V1c with its frozen
+    explore choices. Returns the (G, 2) `tempo` array for `run.simulate_games` and the frozen clock scalar to pass as `clock_mult`.
+    pbp must cover every season from 2015 through the last season of `games`; OFF unless a caller asks for it."""
+    import json
+
+    from nflbet import config
+    fr = frozen or json.loads((config.ROOT / "data" / "backtests" / "gamesim_tempo_frozen.json").read_text())
+    tgn = team_game_seconds(pbp, T, neutral=True)
+    f = tempo_factors(tgn, *fr["chosen_hkr"])
+    return game_arrays(games, f), float(fr["scalars"]["V1c"])

@@ -134,3 +134,15 @@ def test_8_placebo_permutation_keeps_values_within_week():
     arr = np.array([[0.1, 0.2], [0.3, 0.4], [0.5, 0.6], [0.7, 0.8]])
     p = TP.permute_within_week(games, arr, seed=11)
     assert sorted(p[:2].ravel()) == [0.1, 0.2, 0.3, 0.4] and sorted(p[2:].ravel()) == [0.5, 0.6, 0.7, 0.8]
+
+
+def test_9_v1c_switch_returns_frozen_scalar_and_shape():
+    games = pl.DataFrame({"game_id": ["g1"], "home_team": ["AAA"], "away_team": ["BBB"], "season": [2020], "week": [2]})
+    pbp = _pbp([
+        {"play_id": 1, "game_seconds_remaining": 3600.0, "play_type": "run"},
+        {"play_id": 2, "game_seconds_remaining": 3570.0, "play_type": "run"},
+        {"play_id": 3, "game_seconds_remaining": 3540.0, "play_type": "punt", "down": None, "yardline_100": None},
+    ]).with_columns(pl.col("score_differential").cast(pl.Float64))
+    T = {"secs": [[35.0, 30.0, 30.0, 10.0], [25.0, 20.0, 20.0, 8.0]]}
+    arr, c = TP.v1c_switch(games, pbp, T, frozen={"chosen_hkr": [4, 4, 0.5], "scalars": {"V1c": 1.0162}})
+    assert arr.shape == (1, 2) and c == 1.0162 and np.isfinite(arr).all()
