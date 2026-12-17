@@ -137,6 +137,11 @@ the adjustment as a failure. The first synthetic run (seed 7, 200 leagues) gave,
 and 6 above 0, and for J 8, 183 and 9, with mean paired differences of -3e-5 (P) and -8e-6 (J). The code was not changed. Item 6
 now tests what the verdict rules use: spurious gains. The real tests, Holm family and pass rules are unchanged.
 
+**Amendment (2026-12-17, Will: "Test weeks 1-14 not 14-18").** The 2026 forward check covers weeks 2-14 (week 1 has no pre-game
+rating history for the scored statistics), run on 2026-12-17 with the frozen constants, descriptive only, not in the Holm family or
+the verdicts. Results: `docs/qb_opp_defense_forward_2026.md`. The final scoring of M1-M4 and Q1-Q4 ran once on 2026-12-17
+(`docs/qb_opp_defense_report.md`).
+
 ## Run plan
 1. This file is committed and merged-ready first (pull request, no merge until Will says so).
 2. The code and its synthetic tests (items above) are written after that, in a second commit, still before any real

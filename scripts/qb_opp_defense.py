@@ -142,7 +142,7 @@ def power_on_fit(d, sched, games, qg, cons, ek, r0):
     return res
 
 
-def run_tests(d, last, sample_a, sample_b, tag):
+def run_tests(d, last, sample_a, sample_b, tag, weeks_a=(2, 17), weeks_b=(2, 18)):
     cons = json.loads((BT / "qb_opp_defense_constants.json").read_text())
     ek = json.loads((BT / "elo_constants.json").read_text())
     sched = pl.read_parquet(f"{d}/schedules.parquet").filter(pl.col("season") <= last)
@@ -150,7 +150,9 @@ def run_tests(d, last, sample_a, sample_b, tag):
     raters, x, games = arms(sched, last, qg, cons["r0"], cons, ek)
     fr = Q.qb_level_frame(qg, raters)
     res, draws = {}, {}
-    for name, seasons, weeks in (("A", sample_a, (2, 17)), ("B", sample_b, (2, 18))):
+    for name, seasons, weeks in (("A", sample_a, weeks_a), ("B", sample_b, weeks_b)):
+        if not seasons:
+            continue
         xs = x.filter(pl.col("season").is_in(seasons), pl.col("week").is_between(*weeks))
         cl = (xs["season"] * 100 + xs["week"]).to_numpy()
         m = xs["result"].to_numpy().astype(float)
@@ -174,6 +176,16 @@ def run_tests(d, last, sample_a, sample_b, tag):
             pt, dr = Q.boot_draws(lambda ix, v=v: v[ix].mean(), cl)
             res[f"vsElo_{a}_{name}"] = {"mean": pt, "ci95": [float(np.quantile(dr, .025)), float(np.quantile(dr, .975))]}
     fam = {k: v["p"] for k, v in res.items() if k[0] in "MQ" and k[1] == "_"}
+    if tag == "forward":   # descriptive: no Holm, no verdict; 95% two-sided intervals
+        for k in fam:
+            res[k]["ci95"] = [float(np.quantile(draws[k], .025)), float(np.quantile(draws[k], .975))]
+        (BT / "qb_opp_defense_forward_2026.json").write_text(json.dumps({"weeks": list(weeks_a), "results": res}, indent=1, default=str))
+        txt = ["# Test 16 forward check, 2026 weeks 2-14 (descriptive, frozen constants)", ""] + [
+            f"- {k}: n {res[k]['n']}, mean {res[k]['mean']:+.5f}, 95% interval {res[k]['ci95'][0]:+.5f} to {res[k]['ci95'][1]:+.5f}" for k in sorted(fam)]
+        txt += ["", "MAE: " + json.dumps(res["MAE_A"])]
+        (config.ROOT / "docs" / "qb_opp_defense_forward_2026.md").write_text("\n".join(txt) + "\n")
+        print("\n".join(txt))
+        return
     hl = holm_levels(fam)
     for k, (lvl, ok) in hl.items():
         res[k]["holm_level"], res[k]["pass"] = lvl, bool(ok)
@@ -205,9 +217,14 @@ def smoke(d):
     run_tests(d, 2020, [2016, 2017], [2018, 2019, 2020], "smoke")
 
 
+def forward(d):
+    """2026 weeks 2-14, frozen constants, descriptive (Will, 2026-12-17: weeks 1-14, not 14-18; week 1 has no rating history)."""
+    run_tests(d, 2026, [2026], [], "forward", weeks_a=(2, 14))
+
+
 def test(d):
     run_tests(d, 2025, B1.TEST_M, [2022, 2023, 2024, 2025], "final")
 
 
 if __name__ == "__main__":
-    {"fit": fit, "smoke": smoke, "test": test}[sys.argv[1]](sys.argv[2])
+    {"fit": fit, "smoke": smoke, "test": test, "forward": forward}[sys.argv[1]](sys.argv[2])
