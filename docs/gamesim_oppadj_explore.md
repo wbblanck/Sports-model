@@ -35,7 +35,7 @@ Baseline settings +0.155 (+0.035 to +0.273); Part A settings +0.131 (+0.054 to +
 | defense faces opponent offenses | 0.051 | 0.114 | 0.062 | 0.037 | 0.012 | 0.019 |
 
 ## Power for the confirm run (explore SE scaled to 4 seasons x 17 weeks; first Holm step tail 0.0125; 80% power)
-Smallest detectable 6-target mean percent change: **0.194% for P1** (baseline), **0.125% for P2** (Part A settings). The explore estimates above are smaller in size than the P1 figure for both arms at their explore values (-0.184 and -0.067); if confirm gives estimates of that size, the confirm sample is below the pre-registered power for detecting them, and an interval including zero would be reported as inconclusive.
+Smallest detectable 6-target mean percent change: **0.194% for P1** (baseline), **0.125% for P2** (Part A settings). The explore estimates are in the table above for reference; no interpretation is attached to them.
 
 ## What is frozen for the confirm run
 Construction joint; lambda per target as in the first two rows of the table; settings baseline (P1) and Part A frozen (P2); statistic, family (Holm over P1 and P2) and intervals as pre-registered. The confirm run (2022-2025 weeks 2-18) has not been run and waits for Will's go. Nothing was changed in the engine.
