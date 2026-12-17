@@ -36,7 +36,13 @@ def boot_ci(x: np.ndarray, cl: np.ndarray, level=0.95, seed=SEED, b=BOOT):
         ix = np.concatenate([grp[j] for j in rng.integers(0, len(ids), len(ids))])
         bs[i] = x[ix].mean()
     a = (1 - level) / 2
+    boot_ci.last = bs
     return float(np.quantile(bs, a)), float(np.quantile(bs, 1 - a))
+
+
+def boot_p(bs: np.ndarray) -> float:
+    """Two-sided percentile-bootstrap p-value for a mean difference of 0 (added after the first run, same resamples)."""
+    return float(min(1.0, 2 * min((bs <= 0).mean(), (bs >= 0).mean())))
 
 
 def main(d: str):
@@ -75,7 +81,8 @@ def main(d: str):
     cl = (x["season"] * 100 + x["week"]).to_numpy()
     diff = (r - fn_) ** 2 - (r - fo_) ** 2
     lo, hi = boot_ci(diff, cl)
-    res = {"n": int(len(r)), "mean_loss_diff_new_minus_old": float(diff.mean()), "ci95": [lo, hi],
+    pval = boot_p(boot_ci.last)
+    res = {"n": int(len(r)), "p_two_sided": pval, "mean_loss_diff_new_minus_old": float(diff.mean()), "ci95": [lo, hi],
            "verdict": "new better" if hi < 0 else ("new worse" if lo > 0 else "indistinguishable"),
            "mean_error_old": float((r - fo_).mean()), "mean_error_new": float((r - fn_).mean()),
            "mean_shift_new_minus_old": float((fn_ - fo_).mean()), "h_old": h_old,
@@ -88,7 +95,7 @@ def main(d: str):
     L = ["# Home-field constant refit: Test B result (run once)", "",
          "Pre-registration: docs/gamesim_hfa_refit_preregistration.md (with Amendment 1). Constants: data/backtests/gamesim_hfa_recent.json, frozen before this run.", "",
          f"Non-neutral games, 2022-2025 weeks 2-18, n = {res['n']}. Loss = squared error of the fair margin against the result; difference = h_new minus h_old (negative = refit better).", "",
-         f"- Mean loss difference **{res['mean_loss_diff_new_minus_old']:+.3f}**, 95% interval {lo:+.3f} to {hi:+.3f} (10,000 week-cluster resamples). Reading: **{res['verdict']}**.",
+         f"- Mean loss difference **{res['mean_loss_diff_new_minus_old']:+.3f}**, 95% interval {lo:+.3f} to {hi:+.3f} (10,000 week-cluster resamples). Two-sided bootstrap p = {pval:.3f}. Reading: **{res['verdict']}**.",
          f"- Mean error (result minus fair margin): h_old {res['mean_error_old']:+.3f}, h_new {res['mean_error_new']:+.3f}; mean shift in fair margin (new minus old) {res['mean_shift_new_minus_old']:+.3f} points.",
          f"- h_old {h_old:.4f}; h by season: " + ", ".join(f"{s} {v:.4f}" for s, v in res["h_by_season"].items()), "",
          "| Season | Games | Mean loss diff | Mean error old | Mean error new |", "|---|---|---|---|---|"]
