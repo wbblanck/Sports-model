@@ -131,7 +131,7 @@ def test_ledger_done_rows_and_own_family_verdicts_match_the_reports():
                            "T5.FG", "T5.PUNT", "T5.KO", "T5.MARGIN", "T5.SLOPE",
                            "T12.HM(L)", "T12.HM(R)", "T12.HQ(L)", "T12.HQ(R)",
                            "T16.M1", "T16.M2", "T16.M3", "T16.M4", "T16.Q1", "T16.Q2", "T16.Q3", "T16.Q4", "T6.P1", "T6.P2", "T8.P1", "T8.P2", "T4.P1", "T4.P2",
-                           "T2.H1", "T2.H3", "T2.H4", "T2.H5",
+                           "T2.H1", "T2.H2", "T2.H3", "T2.H4", "T2.H5",
                            "T13.E1(A)", "T13.E2(A)", "T13.E3(A)", "T13.E1(B)", "T13.E2(B)", "T13.E3(B)",
                            "T3.O1-spread", "T3.O1-total", "T3.O2-spread", "T3.O2-total", "T3.O3-spread", "T3.O3-total",
                            "T17.PA-A", "T17.PA-B", "T17.EM-A", "T17.EM-B",
@@ -149,7 +149,7 @@ def test_ledger_done_rows_and_own_family_verdicts_match_the_reports():
     assert own["T3.O2-spread"][0] == pytest.approx(0.05 / 6)      # family of six
     assert own["T11.B"] == (0.05, False)                                           # family of one, p 0.315
     assert {k for k in own if k.startswith("T17.") and own[k][1]} == {"T17.PA-B"}   # as the report states
-    assert own["T2.H3"][0] == pytest.approx(0.0125) and "T2.H2" not in own      # test 2: registered family of four, H2 not run
+    assert own["T2.H3"][0] == pytest.approx(0.01) and "T2.H2" in own        # test 2: family of five once H2 ran (Amendment 3)
     assert own["T4.P1"][0] == pytest.approx(0.025)       # first Holm step of a family of two
     assert not any(own[k][1] for k in own if k.startswith("T8."))                   # test 8: inconclusive
     assert not any(own[k][1] for k in own if k.startswith("T6."))                   # test 6: inconclusive
@@ -163,7 +163,8 @@ def test_ledger_joint_result_today():
                                                      "T18.H4", "T18.B-spikes", "T18.B-timeouts"}
     top = res[0]
     assert top["id"] == "T14.T1" and top["level"] == pytest.approx(0.05 / 70)
-    assert all(r["p"] == 1.0 for r in res if r["status"] != "done")
+    assert all(r["p"] == 1.0 for r in res if r["status"] != "done")   # none left: all 70 have a p-value
+    assert all(r["status"] == "done" for r in res)
 
 
 def test_untestable_stays_in_the_joint_family_but_not_the_own_one():
