@@ -136,7 +136,7 @@ def test_ledger_done_rows_and_own_family_verdicts_match_the_reports():
                            "T3.O1-spread", "T3.O1-total", "T3.O2-spread", "T3.O2-total", "T3.O3-spread", "T3.O3-total",
                            "T17.PA-A", "T17.PA-B", "T17.EM-A", "T17.EM-B",
                            "T18.H1", "T18.H2", "T18.H3", "T18.H4", "T18.H5",
-                           "T18.B-kneels", "T18.B-spikes", "T18.B-timeouts", "T18.B-onside"])
+                           "T18.B-kneels", "T18.B-spikes", "T18.B-timeouts", "T18.B-onside", "T11.B"])
     own = J.own_family_holm(rows)
     assert {k for k, (_, rej) in own.items() if rej} == {"T1.H2", "T14.T1", "T5.PUNT", "T4.P1", "T2.H3",
                                                            "T13.E3(A)", "T13.E3(B)", "T3.O2-spread", "T17.PA-B",
@@ -147,6 +147,7 @@ def test_ledger_done_rows_and_own_family_verdicts_match_the_reports():
     assert own["T1.H4"][0] == pytest.approx(0.05 / 3) and own["T7.S2"][0] == pytest.approx(0.025)
     # every family that still has a pending statistic has no own verdict yet
     assert own["T3.O2-spread"][0] == pytest.approx(0.05 / 6)      # family of six
+    assert own["T11.B"] == (0.05, False)                                           # family of one, p 0.315
     assert {k for k in own if k.startswith("T17.") and own[k][1]} == {"T17.PA-B"}   # as the report states
     assert own["T2.H3"][0] == pytest.approx(0.0125) and "T2.H2" not in own      # test 2: registered family of four, H2 not run
     assert own["T4.P1"][0] == pytest.approx(0.025)       # first Holm step of a family of two

@@ -1,10 +1,10 @@
 {
  "alpha": 0.05,
  "m": 70,
- "ledger_sha256": "b4b4feefc09d541f3ec4aacc4a30e0b2942a725d078f74d8ed1380e540425377",
+ "ledger_sha256": "cf601ab1461b1353a64c058e3a3bb128cafdb0f820ee2f11d81ecd2af27835cf",
  "as_of": "2026-12-17",
- "n_done": 68,
- "n_pending": 1,
+ "n_done": 69,
+ "n_pending": 0,
  "n_untestable": 1,
  "rejected": [
   "T14.T1",
@@ -310,241 +310,249 @@
   },
   {
    "rank": 36,
-   "id": "T3.O1-spread",
-   "p": 0.3248,
+   "id": "T11.B",
+   "p": 0.315,
    "level": 0.0014285714285714286,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 37,
-   "id": "T6.P2",
-   "p": 0.326,
+   "id": "T3.O1-spread",
+   "p": 0.3248,
    "level": 0.0014705882352941176,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 38,
-   "id": "T12.HM(L)",
-   "p": 0.366,
+   "id": "T6.P2",
+   "p": 0.326,
    "level": 0.0015151515151515152,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 39,
-   "id": "T1.H1",
-   "p": 0.3994,
+   "id": "T12.HM(L)",
+   "p": 0.366,
    "level": 0.0015625,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 40,
-   "id": "T12.HQ(R)",
-   "p": 0.413,
+   "id": "T1.H1",
+   "p": 0.3994,
    "level": 0.0016129032258064516,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 41,
-   "id": "T12.HQ(L)",
-   "p": 0.4188,
+   "id": "T12.HQ(R)",
+   "p": 0.413,
    "level": 0.0016666666666666668,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 42,
-   "id": "T16.M3",
-   "p": 0.439,
+   "id": "T12.HQ(L)",
+   "p": 0.4188,
    "level": 0.001724137931034483,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 43,
-   "id": "T15.H4",
-   "p": 0.466,
+   "id": "T16.M3",
+   "p": 0.439,
    "level": 0.0017857142857142859,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 44,
-   "id": "T8.P1",
-   "p": 0.498,
+   "id": "T15.H4",
+   "p": 0.466,
    "level": 0.001851851851851852,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 45,
-   "id": "T12.HM(R)",
-   "p": 0.5327,
+   "id": "T8.P1",
+   "p": 0.498,
    "level": 0.0019230769230769232,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 46,
-   "id": "T3.O1-total",
-   "p": 0.5351,
+   "id": "T12.HM(R)",
+   "p": 0.5327,
    "level": 0.002,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 47,
-   "id": "T8.P2",
-   "p": 0.562,
+   "id": "T3.O1-total",
+   "p": 0.5351,
    "level": 0.0020833333333333333,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 48,
-   "id": "T3.O2-total",
-   "p": 0.6021,
+   "id": "T8.P2",
+   "p": 0.562,
    "level": 0.002173913043478261,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 49,
-   "id": "T2.H4",
-   "p": 0.6188,
+   "id": "T3.O2-total",
+   "p": 0.6021,
    "level": 0.002272727272727273,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 50,
-   "id": "T15.H2",
-   "p": 0.691,
+   "id": "T2.H4",
+   "p": 0.6188,
    "level": 0.002380952380952381,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 51,
-   "id": "T3.O3-spread",
-   "p": 0.7008,
+   "id": "T15.H2",
+   "p": 0.691,
    "level": 0.0025,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 52,
-   "id": "T2.H5",
-   "p": 0.7197,
+   "id": "T3.O3-spread",
+   "p": 0.7008,
    "level": 0.002631578947368421,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 53,
-   "id": "T14.T4",
-   "p": 0.7494,
+   "id": "T2.H5",
+   "p": 0.7197,
    "level": 0.002777777777777778,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 54,
-   "id": "T3.O3-total",
-   "p": 0.7926,
+   "id": "T14.T4",
+   "p": 0.7494,
    "level": 0.0029411764705882353,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 55,
-   "id": "T2.H1",
-   "p": 0.7955,
+   "id": "T3.O3-total",
+   "p": 0.7926,
    "level": 0.003125,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 56,
-   "id": "T13.E1(B)",
-   "p": 0.809,
+   "id": "T2.H1",
+   "p": 0.7955,
    "level": 0.0033333333333333335,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 57,
-   "id": "T16.M4",
-   "p": 0.8315,
+   "id": "T13.E1(B)",
+   "p": 0.809,
    "level": 0.0035714285714285718,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 58,
-   "id": "T5.MARGIN",
-   "p": 0.85375,
+   "id": "T16.M4",
+   "p": 0.8315,
    "level": 0.0038461538461538464,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 59,
-   "id": "T10.W",
-   "p": 0.918,
+   "id": "T5.MARGIN",
+   "p": 0.85375,
    "level": 0.004166666666666667,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 60,
-   "id": "T16.M1",
-   "p": 0.9205,
+   "id": "T10.W",
+   "p": 0.918,
    "level": 0.004545454545454546,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 61,
-   "id": "T16.Q2",
-   "p": 0.9655,
+   "id": "T16.M1",
+   "p": 0.9205,
    "level": 0.005,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 62,
-   "id": "T1.H3",
-   "p": 0.9758,
+   "id": "T16.Q2",
+   "p": 0.9655,
    "level": 0.005555555555555556,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 63,
-   "id": "T14.T2",
-   "p": 0.9818,
+   "id": "T1.H3",
+   "p": 0.9758,
    "level": 0.00625,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 64,
-   "id": "T14.T3",
-   "p": 0.9837,
+   "id": "T14.T2",
+   "p": 0.9818,
    "level": 0.0071428571428571435,
    "reject": false,
    "status": "done"
   },
   {
    "rank": 65,
+   "id": "T14.T3",
+   "p": 0.9837,
+   "level": 0.008333333333333333,
+   "reject": false,
+   "status": "done"
+  },
+  {
+   "rank": 66,
    "id": "T5.FG",
    "p": 0.99375,
-   "level": 0.008333333333333333,
+   "level": 0.01,
    "reject": false,
    "status": "done"
   },
@@ -626,7 +634,7 @@
   },
   "11": {
    "n": 1,
-   "done": 0,
+   "done": 1,
    "ratio": 1.508309459272391
   },
   "12": {
