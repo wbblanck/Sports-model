@@ -251,4 +251,5 @@ def cluster_pct_interval6(new: pl.DataFrame, base: pl.DataFrame, seasons, tail: 
     m = est.mean(1)
     return {"per_target": dict(zip(TARGETS6, pe.tolist())), "mean": float(pe.mean()), "interval": [float(np.quantile(m, tail)), float(np.quantile(m, 1 - tail))],
             "boot_se": float(m.std()),
+            "p_two_sided": float(min(1.0, 2 * (min(int((m >= 0).sum()), int((m <= 0).sum())) + 1) / (reps + 1))),
             "per_target_interval": {t: [float(np.quantile(est[:, j], tail)), float(np.quantile(est[:, j], 1 - tail))] for j, t in enumerate(TARGETS6)}}

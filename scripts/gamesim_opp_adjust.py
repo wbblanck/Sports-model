@@ -147,8 +147,8 @@ def confirm(d):
         sys.exit("confirm output exists: the confirm run is spent (docs/gamesim_opp_adjust_preregistration.md)")
     ex = json.loads((BT / "gamesim_oppadj_explore.json").read_text())
     chosen = ex["construction"]
-    gs, lg = load(d, 2025)
-    G.update(gs=gs, lg=lg, d=d, last=2025)
+    gs, lg = load(d, 2026)
+    G.update(gs=gs, lg=lg, d=d, last=2026)
     S = settings()
     cfgs = sorted({tuple(c) for s in S.values() for c in s.values()})
     base_Ls = unadj(gs, lg, cfgs)
@@ -164,7 +164,8 @@ def confirm(d):
         new, old = arm(chosen, name, lam_of)
         res["primary"][name] = {"lambda": lam_of, "result": OA.cluster_pct_interval6(new, old, CONFIRM, HOLM_TAIL),
                                 "result_95": OA.cluster_pct_interval6(new, old, CONFIRM, 0.025),
-                                "per_season": {str(s): OA.cluster_pct_interval6(new, old, [s], 0.025, reps=2000) for s in CONFIRM}}
+                                "per_season": {str(s): OA.cluster_pct_interval6(new, old, [s], 0.025, reps=2000) for s in CONFIRM},
+                                "desc2026_wk2_14": OA.cluster_pct_interval6(new, old, [2026], 0.025, weeks=(2, 14))}
         nf, of = arm(chosen, name, {t: 1.0 for t in OA.TARGETS6})
         res["descriptive"][f"D1_lambda1:{name}"] = OA.cluster_pct_interval6(nf, of, CONFIRM, 0.025)
         npl, opl = arm(chosen, name, lam_of, placebo=True)
@@ -173,6 +174,7 @@ def confirm(d):
         lam_o = ex["selection"][other][name]["lambda"]
         no, oo = arm(other, name, lam_o)
         res["descriptive"][f"unchosen_{other}:{name}"] = OA.cluster_pct_interval6(no, oo, CONFIRM, 0.025)
+    res["games_2026_max_week"] = int(gs.filter(pl.col("season") == 2026)["week"].max())
     res["descriptive"]["D5_schedule_spread"] = spread(gs, lg, CONFIRM)
     out_f.write_text(json.dumps(res, indent=1, default=float))
     for name in ("base", "partA"):
