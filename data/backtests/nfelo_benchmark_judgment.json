@@ -1,0 +1,236 @@
+{
+ "label": "JUDGMENT (Amendment 2): weeks 2-14",
+ "schedule_sha256": "1718501e9c5837ead3cc9cfca99fdabaa2f7d50fc349b817cc5fdce0e616335c",
+ "nfelo_head": "3d453c263b1265872eca620ab6dfa38a8832aabf",
+ "elo_max_abs_diff_vs_committed_2022_25": 0.0,
+ "first_commit_counts": {
+  "2024 before": 256,
+  "2025 before": 256,
+  "2026 before": 192
+ },
+ "g3_file": null,
+ "samples": {
+  "A (2026 weeks 2-N, confirm sample)": {
+   "n": 192,
+   "g3_included": false,
+   "min_size_ok": true,
+   "mae_rmse": {
+    "nfelo": {
+     "mae": 9.466145833333334,
+     "rmse": 12.031804640895174
+    },
+    "elo": {
+     "mae": 9.418836856733575,
+     "rmse": 12.231402206505528
+    },
+    "nflverse_close": {
+     "mae": 9.260416666666666,
+     "rmse": 11.843269009582334
+    }
+   },
+   "slope_bias": {
+    "nfelo": {
+     "slope": 1.182739199677241,
+     "intercept": -0.7862570161564721
+    },
+    "elo": {
+     "slope": 1.087526120919258,
+     "intercept": -0.5587480552730141
+    },
+    "nflverse_close": {
+     "slope": 1.142417635583785,
+     "intercept": -0.5469918341143594
+    }
+   },
+   "tests": {
+    "H1 MAE Elo vs nfelo": {
+     "mean_d": -0.04730897659975841,
+     "p_perm": 0.7955220447795522,
+     "dm_hln_stat": -0.25938512281051296,
+     "dm_hln_p": 0.7956174644666256,
+     "boot_ci_game": [
+      -0.39792901681336645,
+      0.30867132346676135
+     ],
+     "boot_ci_week": [
+      -0.42826391440155703,
+      0.31867058991717195
+     ],
+     "nfelo_closer": 97,
+     "ours_closer": 95,
+     "R": {
+      "stat": -0.259385,
+      "p": 0.795617
+     },
+     "label_if_rejected": "ours smaller error"
+    },
+    "H3 encompassing: nfelo adds beyond Elo (lam=0)": {
+     "lam": 0.842219074845505,
+     "se_lam": 0.3170877947177501,
+     "p": 0.007904855517131049
+    },
+    "H4 encompassing: Elo adds beyond nfelo (lam=1)": {
+     "lam": 0.842219074845505,
+     "se_lam": 0.3170877947177501,
+     "p": 0.6187703647090463
+    },
+    "H5 Brier win prob Elo vs nfelo": {
+     "n": 191,
+     "mean_d": 0.002314528206504468,
+     "p_perm": 0.7196528034719653,
+     "brier_elo": 0.21304205675603632,
+     "brier_nfelo": 0.21072752854953183,
+     "logloss_elo": 0.614203598162501,
+     "logloss_nfelo": 0.6094064520362786
+    }
+   },
+   "holm_alpha_0.05": {
+    "H3 encompassing: nfelo adds beyond Elo (lam=0)": {
+     "level": 0.0125,
+     "reject": true
+    },
+    "H4 encompassing: Elo adds beyond nfelo (lam=1)": {
+     "level": 0.016666666666666666,
+     "reject": false
+    },
+    "H5 Brier win prob Elo vs nfelo": {
+     "level": 0.025,
+     "reject": false
+    },
+    "H1 MAE Elo vs nfelo": {
+     "level": 0.05,
+     "reject": false
+    }
+   },
+   "verdict_status": "JUDGMENT (Amendment 2): weeks 2-14",
+   "descriptive": {
+    "nfelo_beyond_close_lam": 0.000464909412401078,
+    "nfelo_beyond_close_se": 0.46163548914423175,
+    "elo_beyond_close_lam": -0.054811377687768496,
+    "latest_row_mae": 9.453125,
+    "latest_row_n": 192,
+    "first_row_mae_same_games": 9.466145833333334
+   },
+   "mae_by_ledger_version": {
+    "(empty)": {
+     "n": 134,
+     "mae_nfelo": 9.477611940298507
+    },
+    "4.4.0": {
+     "n": 58,
+     "mae_nfelo": 9.439655172413794
+    }
+   },
+   "max_week_included": 14
+  },
+  "B (2024-2025, second look)": {
+   "n": 512,
+   "g3_included": false,
+   "min_size_ok": true,
+   "mae_rmse": {
+    "nfelo": {
+     "mae": 10.2880859375,
+     "rmse": 13.078843692916816
+    },
+    "elo": {
+     "mae": 10.201778479618536,
+     "rmse": 13.073136339356784
+    },
+    "nflverse_close": {
+     "mae": 9.8037109375,
+     "rmse": 12.531425341666047
+    }
+   },
+   "slope_bias": {
+    "nfelo": {
+     "slope": 1.0946899435479491,
+     "intercept": -0.4248826667156411
+    },
+    "elo": {
+     "slope": 1.0770614449841025,
+     "intercept": 0.39467810728261665
+    },
+    "nflverse_close": {
+     "slope": 1.2182211016135698,
+     "intercept": 0.057808491495057866
+    }
+   },
+   "tests": {
+    "H1 MAE Elo vs nfelo": {
+     "mean_d": -0.08630745788146345,
+     "p_perm": 0.4412655873441266,
+     "dm_hln_stat": -0.7682161142291898,
+     "dm_hln_p": 0.44271366256778233,
+     "boot_ci_game": [
+      -0.3010622967659888,
+      0.13378628505836684
+     ],
+     "boot_ci_week": [
+      -0.3676650364476957,
+      0.18334308158246967
+     ],
+     "nfelo_closer": 252,
+     "ours_closer": 260,
+     "R": {
+      "stat": -0.768216,
+      "p": 0.442714
+     },
+     "label_if_rejected": "ours smaller error"
+    },
+    "H3 encompassing: nfelo adds beyond Elo (lam=0)": {
+     "lam": 0.4726799201370119,
+     "se_lam": 0.23805292811642256,
+     "p": 0.04707681068438552
+    },
+    "H4 encompassing: Elo adds beyond nfelo (lam=1)": {
+     "lam": 0.4726799201370119,
+     "se_lam": 0.23805292811642256,
+     "p": 0.02675059595777629
+    },
+    "H5 Brier win prob Elo vs nfelo": {
+     "n": 511,
+     "mean_d": 0.004616499466163513,
+     "p_perm": 0.15657843421565784,
+     "brier_elo": 0.21798397949797038,
+     "brier_nfelo": 0.21336748003180686,
+     "logloss_elo": 0.6258163327691795,
+     "logloss_nfelo": 0.6149365155068958
+    }
+   },
+   "holm_alpha_0.05": {
+    "H4 encompassing: Elo adds beyond nfelo (lam=1)": {
+     "level": 0.0125,
+     "reject": false
+    },
+    "H3 encompassing: nfelo adds beyond Elo (lam=0)": {
+     "level": 0.016666666666666666,
+     "reject": false
+    },
+    "H5 Brier win prob Elo vs nfelo": {
+     "level": 0.025,
+     "reject": false
+    },
+    "H1 MAE Elo vs nfelo": {
+     "level": 0.05,
+     "reject": false
+    }
+   },
+   "verdict_status": "JUDGMENT (Amendment 2): weeks 2-14",
+   "descriptive": {
+    "nfelo_beyond_close_lam": -0.4327016775781545,
+    "nfelo_beyond_close_se": 0.2070534121280035,
+    "elo_beyond_close_lam": -0.15684404412399353,
+    "latest_row_mae": 10.26171875,
+    "latest_row_n": 512,
+    "first_row_mae_same_games": 10.2880859375
+   },
+   "mae_by_ledger_version": {
+    "(empty)": {
+     "n": 512,
+     "mae_nfelo": 10.2880859375
+    }
+   },
+   "max_week_included": null
+  }
+ }
+}
