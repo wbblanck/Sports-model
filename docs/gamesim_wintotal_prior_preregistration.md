@@ -76,6 +76,9 @@ Win-total rows after 2021 were dropped before any computation. These are hypothe
 - Coefficients (alpha, beta; gamma, alpha, beta) per factor are frozen in the JSON. No 2022+ win total or outcome was read.
 - The planning SD of 3 points used in the power section above is superseded by these explore SDs.
 
+## Dated amendment (2026-12-17): go and 2026 weeks
+Will said "Go for all" and "Test weeks 1-14 not 14-18" in the joint-Holm thread (relayed by the coordinator), which releases this confirm run. The confirm statistics are unchanged: 2022-2025 as registered. The 2026 descriptive rows use only what the pinned data snapshot (2026-12-10) holds: regular-season weeks 1-12 (weeks 13 and 14 are not in it and are not fetched for this test). The one-sided p-values reported for the joint table are (resamples on the wrong side + 1) / 4,001 for each of the four primary tests, with the Holm pass rule above unchanged. Confirm script: `scripts/wintotal_confirm.py` (mechanics checked on 2017-2021 only with WT_DRYRUN=1, nothing from 2022 on was loaded).
+
 ## Order of work
 1. Commit this pre-registration. 2. Step 0 (structure and counts only; needs Will's decision on how the upstream file is obtained, see disclosures). 3. Known-answer tests. 4. Explore fit and power. 5. **Confirm run only after Will says so**, once, with the output file refusing to be overwritten. 6. Results written without editorial beyond the criteria above. Nothing changes in the engine or the frozen held-out configuration.
 
