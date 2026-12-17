@@ -61,7 +61,7 @@ Metric: mean per-state log loss, paired difference, pooled over the confirm seas
 - Smallest difference of interest: **0.005** in mean per-state log loss.
 - From the 2022 explore run: per-stratum SD of the paired per-state differences and the game-cluster bootstrap standard error SE22. Projected confirm standard error = SE22 x sqrt(games in 2022 / games in 2023-2024). Minimum detectable difference at 80% power under the first Holm step (two-sided alpha 0.0125, z = 2.50) = (2.50 + 0.84) x projected SE.
 - If that value for a hypothesis exceeds 0.005, a non-significant result for it is labeled **"underpowered: cannot tell"**, not "no effect". The numbers are reported before the confirm run starts.
-- Simulation noise: with 1,000 runs a probability has a sampling standard error up to 0.016. This noise lowers every arm's skill equally in expectation of paired comparison only approximately; it is reported with a split-half check (two seeds, 500 runs each) on 2022.
+- Simulation noise: with 1,000 runs a probability has a sampling standard error up to 0.016. It adds the same kind of noise to every arm, so paired differences are affected less than single log losses; it is reported with a split-half check (two seeds, 500 runs each) on 2022.
 
 ## Descriptive reporting (no tests)
 Log loss and Brier by arm, mark and stratum; reliability table (deciles) and calibration slope for R0, R1, Ref-1; R2 against R1; nflverse `home_wp`; late-game rule counters per state (kneels, spikes, timeouts called, onside kicks) for R1; counts of states and games per mark and of missing states. No betting claim, no pick list, no ROI.
