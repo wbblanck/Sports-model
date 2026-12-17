@@ -133,15 +133,17 @@ def test_ledger_done_rows_and_own_family_verdicts_match_the_reports():
                            "T16.M1", "T16.M2", "T16.M3", "T16.M4", "T16.Q1", "T16.Q2", "T16.Q3", "T16.Q4", "T6.P1", "T6.P2", "T8.P1", "T8.P2", "T4.P1", "T4.P2",
                            "T2.H1", "T2.H3", "T2.H4", "T2.H5",
                            "T13.E1(A)", "T13.E2(A)", "T13.E3(A)", "T13.E1(B)", "T13.E2(B)", "T13.E3(B)",
-                           "T3.O1-spread", "T3.O1-total", "T3.O2-spread", "T3.O2-total", "T3.O3-spread", "T3.O3-total"])
+                           "T3.O1-spread", "T3.O1-total", "T3.O2-spread", "T3.O2-total", "T3.O3-spread", "T3.O3-total",
+                           "T17.PA-A", "T17.PA-B", "T17.EM-A", "T17.EM-B"])
     own = J.own_family_holm(rows)
     assert {k for k, (_, rej) in own.items() if rej} == {"T1.H2", "T14.T1", "T5.PUNT", "T4.P1", "T2.H3",
-                                                           "T13.E3(A)", "T13.E3(B)", "T3.O2-spread"}   # as the reports state
+                                                           "T13.E3(A)", "T13.E3(B)", "T3.O2-spread", "T17.PA-B"}   # as the reports state
     assert own["T1.H2"][0] == pytest.approx(0.0125) and own["T14.T1"][0] == pytest.approx(0.0125)
     assert own["T5.PUNT"][0] == pytest.approx(0.01)      # first step of a family of five
     assert own["T1.H4"][0] == pytest.approx(0.05 / 3) and own["T7.S2"][0] == pytest.approx(0.025)
     # every family that still has a pending statistic has no own verdict yet
     assert own["T3.O2-spread"][0] == pytest.approx(0.05 / 6)      # family of six
+    assert {k for k in own if k.startswith("T17.") and own[k][1]} == {"T17.PA-B"}   # as the report states
     assert own["T2.H3"][0] == pytest.approx(0.0125) and "T2.H2" not in own      # test 2: registered family of four, H2 not run
     assert own["T4.P1"][0] == pytest.approx(0.025)       # first Holm step of a family of two
     assert not any(own[k][1] for k in own if k.startswith("T8."))                   # test 8: inconclusive
@@ -175,3 +177,21 @@ def test_resolution_flag_is_descriptive_and_counts_draws():
     assert not J.resolution_limited(r)
     flagged = {r["id"] for r in J.load_ledger() if J.resolution_limited(r)}
     assert {"T14.T1", "T13.E3(A)", "T13.E3(B)", "T5.PUNT", "T3.O2-spread"} <= flagged
+
+
+def test_double_rule_matches_the_registered_two_sided_interval_rule():
+    """Test 17's report prints one-sided shares; a two-sided interval at tail t passes iff share <= t, i.e. 2 x share <= 2t."""
+    base = _row("a", 17, 0.0020, B=4000); base["p_rule"] = "double"
+    assert J.entering_p(base) == pytest.approx(0.0040)
+    big = _row("b", 17, 0.9305, B=4000); big["p_rule"] = "double"
+    assert J.entering_p(big) == 1.0                                  # capped at 1
+    zero = _row("c", 17, 0.0, B=4000); zero["p_rule"] = "double"
+    assert J.entering_p(zero) == pytest.approx(2 / 4001)
+    plain = _row("d", 17, 0.0020, B=4000)                            # no p_rule: as printed
+    assert J.entering_p(plain) == pytest.approx(0.0020)
+    # own family of four with the report's numbers: only the first Holm step (tail 0.00625 per side) passes
+    rows = []
+    for k, v in (("PA-A", 0.9305), ("PA-B", 0.0020), ("EM-A", 0.0147), ("EM-B", 0.0100)):
+        r = _row(k, 17, v, B=4000); r["p_rule"] = "double"; rows.append(r)
+    own = J.own_family_holm(rows)
+    assert {k for k, (_, rej) in own.items() if rej} == {"T17.PA-B"}

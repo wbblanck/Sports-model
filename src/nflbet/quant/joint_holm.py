@@ -25,7 +25,9 @@ def entering_p(row: dict) -> float:
         return 1.0
     p = float(row["p_reported"])
     if p <= 0.0:
-        return 1.0 / (int(row["resamples"]) + 1)
+        p = 1.0 / (int(row["resamples"]) + 1)
+    if row.get("p_rule") == "double":     # interval-only registration: p printed as a one-sided share, entered as 2 x share
+        p = min(1.0, 2.0 * p)
     return p
 
 
