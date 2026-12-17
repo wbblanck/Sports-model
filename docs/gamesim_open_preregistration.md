@@ -84,4 +84,11 @@ Assumptions that could be wrong (declared, not verified): sd of (sim - open) of 
 If anything passes, the rule is frozen as written and tracked forward before any use, labeled unvalidated; a betting rule needs its own tracker exception from Will. No betting claim is made by this document.
 
 ## Amendments
-(none yet)
+
+### Amendment 1 (2026-12-17, before any line or outcome data was fetched or read): expert-style review of this draft
+Will asked (2026-12-17) that this test be drafted as an expert in both this repo and the field would draft it, and that the recommendation be followed. The review of the draft above (by me, against the repo's standing rules and what a market-modelling practitioner checks first) gave four changes. No rule, threshold, sample or pass criterion of the six tests changes.
+1. **Information timing.** G3's QB and injury inputs are the recorded starters and the final weekly report, which are known by Sunday; the Tuesday pull may not have had them. Against the open, G3 therefore has information the open may not have had. **G2 (team factors only, no personnel input) is the information-matched comparison** and is promoted from "alongside" to a full second row: the same six statistics are computed for G2, reported next to G3, outside the Holm family (the family stays the six G3 tests).
+2. **Paired control.** On the same eligible games, O1 and O3 are also computed against the **closing** line (the earlier T1 and T3 definitions), so the report says whether any open-line result is specific to the open rather than a property of these games. Descriptive.
+3. **Pooled estimate.** Because the held-out sample cannot support the information and betting tests (see Power), the report adds one pooled estimate with interval for each of the six statistics over 2024, 2025 and 2026 weeks 2-12 combined. It is descriptive and carries no pass or fail; the verdict stays held-out only.
+4. **Dispatch.** The held-out run uses a frozen runner: `scripts/gamesim_open_compare.py` and its settings are committed and tagged before the first held-out outcome is joined, and the held-out stage refuses to run before 2027-01-13 or if week 18 is incomplete in the schedule file.
+Sources read for this amendment: this repository's documents only. Network and repository access: Will approved access that the sandbox blocks (2026-12-17); the nfelomarket_data repository is added read-only for the file.
