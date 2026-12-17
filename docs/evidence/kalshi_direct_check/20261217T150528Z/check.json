@@ -1,0 +1,231 @@
+{
+ "stamp": "20261217T150528Z",
+ "kalshi_read_utc": "2026-12-17T15:05:33Z",
+ "parse": {
+  "open_markets": 2775,
+  "parsed": 2775,
+  "unparsed": 0,
+  "duplicate_keys": 0,
+  "by_series": {
+   "KXNFLREC": 206,
+   "KXNFLRECYDS": 1583,
+   "KXNFLRSHYDS": 648,
+   "KXNFLRSHATT": 39,
+   "KXNFLPASSYDS": 263,
+   "KXNFLPASSATT": 18,
+   "KXNFLPASSCOMP": 18
+  },
+  "fee": [
+   "quadratic|1"
+  ],
+  "floor_strike_mismatch": 0,
+  "floor_strike_examples": [],
+  "unparsed_examples": []
+ },
+ "openmarkets_read_utc": "2026-12-17T15:05:28Z",
+ "vs_openmarkets": {
+  "quotes": 5469,
+  "om_key_unparsed": 0,
+  "key_found": 5469,
+  "ticker_same": 5469,
+  "ticker_other": 0,
+  "ticker_not_in_direct": 0,
+  "price_same": 5419,
+  "size_same": 0,
+  "compared": 5469,
+  "misses": [],
+  "price_or_size_diffs": [
+   {
+    "ticker": "KXNFLRSHATT-26DEC17SFLAC-LACOHAMPTON8-17",
+    "side": "over",
+    "direct": [
+     0.4,
+     52.0
+    ],
+    "om": [
+     0.4,
+     20.8
+    ]
+   },
+   {
+    "ticker": "KXNFLRECYDS-26DEC17SFLAC-LACLMCCONKEY15-70",
+    "side": "under",
+    "direct": [
+     0.56,
+     1510.82
+    ],
+    "om": [
+     0.56,
+     846.06
+    ]
+   },
+   {
+    "ticker": "KXNFLREC-26DEC17SFLAC-LACLMCCONKEY15-11",
+    "side": "under",
+    "direct": [
+     0.98,
+     6.0
+    ],
+    "om": [
+     0.98,
+     5.88
+    ]
+   },
+   {
+    "ticker": "KXNFLPASSYDS-26DEC17SFLAC-SFBPURDY13-325",
+    "side": "under",
+    "direct": [
+     0.81,
+     1430.0
+    ],
+    "om": [
+     0.81,
+     1158.3
+    ]
+   },
+   {
+    "ticker": "KXNFLPASSYDS-26DEC17SFLAC-LACJHERBERT10-150",
+    "side": "over",
+    "direct": [
+     0.87,
+     4661.89
+    ],
+    "om": [
+     0.87,
+     4055.84
+    ]
+   },
+   {
+    "ticker": "KXNFLRECYDS-26DEC17SFLAC-LACQJOHNSTON1-90",
+    "side": "under",
+    "direct": [
+     0.83,
+     500.0
+    ],
+    "om": [
+     0.83,
+     362.63
+    ]
+   },
+   {
+    "ticker": "KXNFLREC-26DEC17SFLAC-LACCKOLAR88-5",
+    "side": "over",
+    "direct": [
+     0.03,
+     5.0
+    ],
+    "om": [
+     0.03,
+     0.15
+    ]
+   },
+   {
+    "ticker": "KXNFLRECYDS-26DEC17SFLAC-SFGKITTLE85-50",
+    "side": "under",
+    "direct": [
+     0.44,
+     21.0
+    ],
+    "om": [
+     0.44,
+     9.24
+    ]
+   },
+   {
+    "ticker": "KXNFLREC-26DEC17SFLAC-SFGKITTLE85-4",
+    "side": "over",
+    "direct": [
+     0.58,
+     616.0
+    ],
+    "om": [
+     0.58,
+     357.28
+    ]
+   },
+   {
+    "ticker": "KXNFLRECYDS-26DEC17SFLAC-SFKALLEN10-15",
+    "side": "over",
+    "direct": [
+     0.8,
+     316.0
+    ],
+    "om": [
+     0.8,
+     252.8
+    ]
+   },
+   {
+    "ticker": "KXNFLRSHATT-26DEC17SFLAC-LACJHERBERT10-6",
+    "side": "under",
+    "direct": [
+     0.57,
+     761.8
+    ],
+    "om": [
+     0.57,
+     434.23
+    ]
+   },
+   {
+    "ticker": "KXNFLRECYDS-26DEC17SFLAC-SFDSAMUEL19-70",
+    "side": "over",
+    "direct": [
+     0.2,
+     1683.75
+    ],
+    "om": [
+     0.2,
+     336.75
+    ]
+   },
+   {
+    "ticker": "KXNFLRECYDS-26DEC17SFLAC-LACLMCCONKEY15-110",
+    "side": "under",
+    "direct": [
+     0.84,
+     625.0
+    ],
+    "om": [
+     0.84,
+     525
+    ]
+   },
+   {
+    "ticker": "KXNFLRSHYDS-26DEC17SFLAC-SFBPURDY13-20",
+    "side": "over",
+    "direct": [
+     0.47,
+     175.0
+    ],
+    "om": [
+     0.47,
+     82.25
+    ]
+   },
+   {
+    "ticker": "KXNFLRECYDS-26DEC17SFLAC-LACLMCCONKEY15-70",
+    "side": "over",
+    "direct": [
+     0.45,
+     81.0
+    ],
+    "om": [
+     0.45,
+     36.45
+    ]
+   }
+  ]
+ },
+ "vs_books": {
+  "snapshot": "20261216T1435Z_w15.json.gz",
+  "sides": 158,
+  "kalshi_cheapest": 69,
+  "edge_cents_vs_best_book": {
+   "median": -0.4,
+   "p10": -4.52,
+   "p90": 3.74,
+   "over_10c": 2
+  }
+ }
+}
