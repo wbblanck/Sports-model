@@ -89,6 +89,16 @@ Differences smaller than these are not reliably detectable on a single season; a
    permutation test rejects in ≥ 80% of 200 runs (planted SDs 10 and 7, correlated forecasters); identical-quality forecasters reject in 3-7% of 1,000 runs (alpha 0.05).
 5. Holm helper: same cases as `tests/` for `nflbet.quant.stats`.
 
+## Step 0: history audit (metadata only; Will, 2026-12-17: "Do the history check")
+Before the revisions in the next commit, one audit is run to see which seasons the point-in-time rule can cover. It reads
+**only** `game_id` and git commit times from the public nfelo history (`historic_projected_spreads.csv`, full history, no
+nfelo code executed) and `season`, `week`, `gameday`, `gametime` from the nflverse schedule snapshot
+(`data_snapshots/nflverse_cache_2026-12-10/schedules.parquet`); no score, margin, line or rating value is read or printed.
+Output: per season and week, the number of games whose first-appearance commit is before kickoff, after kickoff, or absent;
+the gap in hours between first commit and kickoff; the dates of any bulk commits that add many past games at once
+(a backfill signature: more than 100 new game_ids in one commit). Rule for what it decides: a season counts as point-in-time
+for the second-look sample only for the games the audit classifies as "before kickoff"; no other use of the audit.
+
 ## Decisions needed from Will before anything is fetched
 1. **License.** nfelo's custom license allows reading, analysing and republishing outputs, and forbids running or
    modifying the code. This test loads its published CSVs and git history and never runs its code. Committed results
