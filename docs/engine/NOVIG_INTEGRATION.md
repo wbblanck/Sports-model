@@ -16,11 +16,10 @@ and the reader in `src/nflbet/sources/venues.py`. Everything is read-only throug
   before each book, so before 2026-12-06 they were using the S1 run's list, up to 2.5 days old on game day, and the
   72-hour rule left late games (week 13 SNF and MNF) with no Test M forecast. `injury-snapshot.yml` takes one by hand.
 - The run goes red if the catalog cannot be read, returns no markets, or more than half the wanted books fail.
-- Scheduled runs fire only from `main`, and GitHub starts them late. The first two (Thursday 2026-11-12, set for
-  21:40 and 23:10 UTC) started at 02:08 and 03:23, after kickoff, and saved no books; that night's books exist only
-  because of a manual run at 22:57. Each game window now has two runs, about 6 h and 3.5 h before kickoff, with a
-  6-hour book window, so the early run still lands before kickoff when it is 4.5 h late. A game's books can still be
-  missed if both runs are later than that.
+- **Starting a run (2026-12-17):** no `schedule:` trigger exists. A run is a manual dispatch or the per-window cron-job.org dispatch
+  Will holds (docs/scheduler.md); a game with no run in the 6 hours before kickoff has no books and no paper fill.
+  History: GitHub's own schedule started the first two runs on Thursday 2026-11-12 (set for 21:40 and 23:10 UTC) at 02:08
+  and 03:23, after kickoff, and they saved no books; that night's books exist only because of a manual run at 22:57.
 - Size: the one-game Thursday snapshot was about 420 KB of catalog plus 255 KB of books. A nine-game Sunday window
   will be several times that per run; repo growth is to be watched.
 - Limits to state plainly: these are snapshots minutes to days apart, not a tick history; the catalog row and a
@@ -29,7 +28,7 @@ and the reader in `src/nflbet/sources/venues.py`. Everything is read-only throug
   not in the saved docs. Add once located.
 
 ## On-time runs from an outside cron service (Will's choice, 2026-11-13)
-**Retired 2026-12-04.** There is no outside cron service and no `schedule:` trigger; `novig-books.yml` is dispatched by hand (docs/scheduler.md). Do not recreate the jobs below; the old-repo URL in them no longer exists. Kept as history.
+**History only (retired 2026-12-04; a different, dispatch-only arrangement started 2026-12-17).** The jobs below, their times and the old-repository URL are not in use: do not recreate them. The current cron-job.org jobs are one `workflow_dispatch` per game window at the times in docs/scheduler.md, with no `hours` input. The 2026-11-13 design is kept below as it was.
 Superseded 2026-11-19 by one dispatcher for every scheduled workflow: docs/scheduler.md.
 GitHub's schedule is late, and a Claude scheduled task that starts a fresh session has no GitHub access (tried once
 on 2026-11-13: it could not start the workflow). So an outside cron service starts the recorder on time by calling

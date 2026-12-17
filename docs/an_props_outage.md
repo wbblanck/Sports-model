@@ -18,3 +18,10 @@ serving prop lines on its keyless API; this is not a parsing bug and no URL chan
 R1-R3 need BetRivers and BetMGM lines; P1 and S1 need multi-book "books disagree" votes on Action Network's book set.
 None can be graded on weeks 5-18 as registered. Any switch of source is a rule change and needs its own
 pre-registration before the data it runs on is read.
+
+## Update 2026-12-17
+Dated note only. Official S1 has been scored on ParlayAPI DraftKings and FanDuel lines since week 9 (docs/s1_live_rules.md,
+"Source switch"), so "S1's last picks are week 4" above describes the Action Network version only. R1-R3 and P1 stay dropped for 2026
+(docs/dkfd_rules_preregistration.md). `fetch-props.yml` still tries the Action Network fetch and, when dispatched by hand, also
+refreshes `docs/grade_2026.md` and D1/D2's interim report (`docs/dkfd_rules_report.md`, which reads the ParlayAPI snapshots, not
+Action Network). Nothing runs it by itself, so both files are only as new as the last manual run.

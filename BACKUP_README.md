@@ -34,7 +34,9 @@ Python 3.11+, `pip install -e .[dev]`, `pytest` to check.
 
 Names used by the workflows: `PINN_API`, `PARLAY_API_KEY`, `OPENMARKETS_API_KEY`, `ENDZONEAPI_API_KEY`, `X_BEARER_TOKEN`, `XAI_API_KEY`, `POLYMARKET_US_API_KEY`, `ODDSPAPI_API_KEY`. The SportsGameOdds key (`SPORTSGAMEODDS`) was only in the unmerged PR #39. Values are not stored anywhere in this backup.
 
-## Workflows to turn back on
+## Workflows to turn back on (written 2026-12-02; superseded, see the updates below and docs/scheduler.md)
+
+This list describes the old repository. Do not follow it for Sports-model: nothing is turned back on as a timer here.
 
 - `scheduler.yml` was driven every 5 minutes by a cron-job.org job that used Will's fine-grained GitHub token. Point it at the new repo with a new token.
 - `pages.yml` for the dashboard (set Pages source to GitHub Actions).
@@ -57,3 +59,11 @@ push/pull_request. Nothing runs by itself on `main`. Do not point cron-job.org o
 still named the blocked repository. `props-close.yml` (was a 355-minute sleeping job) and `outliers-live.yml` (was a
 350-minute polling loop with a push every poll) now do one snapshot or one poll per manual dispatch and have a
 15-minute timeout.
+
+## Update 2026-12-17: dispatch-only cron-job.org jobs (Will's decision)
+
+The "do not point cron-job.org at this repo" rule above is narrowed, not dropped: Will creates and holds cron-job.org jobs that
+send **one `workflow_dispatch` per game window** to `live-s1.yml`, `wind-live.yml` and `novig-books.yml`, and nothing else.
+No `schedule:` trigger, no polling pinger and no 5-minute scheduler exist or may be added. The token stays with Will and is never
+written in the repo, a log or a session. Times and limits: `docs/scheduler.md`. The "Workflows to turn back on" list and the
+"Secrets to re-enter" names above describe the old repository; which secrets are set on Sports-model was not checked for this note.
