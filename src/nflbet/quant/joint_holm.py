@@ -46,10 +46,12 @@ def joint_holm(rows: list[dict], alpha: float = ALPHA) -> list[dict]:
 
 def own_family_holm(rows: list[dict], alpha: float = ALPHA) -> dict:
     """Each test's own registered Holm, for the families whose p-values all exist: {id: (level, reject)}. Families with
-    a pending statistic are left out (their own verdict is not yet defined)."""
+    a pending statistic are left out (their own verdict is not yet defined). A statistic marked `untestable` (its own
+    registration drops it, for example a failed gate) is left out of the test's own family but stays in the joint one."""
     fams = defaultdict(list)
     for r in rows:
-        fams[r["family"]].append(r)
+        if r["status"] != "untestable":
+            fams[r["family"]].append(r)
     out = {}
     for members in fams.values():
         if all(m["status"] == "done" for m in members):

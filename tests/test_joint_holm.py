@@ -116,7 +116,7 @@ def test_ledger_has_the_registered_family_sizes():
     ids = [r["id"] for r in rows]
     assert len(set(ids)) == 70
     for r in rows:
-        assert r["status"] in ("done", "pending") and r["sidedness"] in ("one-sided", "two-sided")
+        assert r["status"] in ("done", "pending", "untestable") and r["sidedness"] in ("one-sided", "two-sided")
         if r["status"] == "done":
             assert 0.0 <= float(r["p_reported"]) <= 1.0 and r["date_in"]
         else:
@@ -130,14 +130,16 @@ def test_ledger_done_rows_and_own_family_verdicts_match_the_reports():
                            "T14.T1", "T14.T2", "T14.T3", "T14.T4", "T15.H1", "T15.H2", "T15.H3", "T15.H4",
                            "T5.FG", "T5.PUNT", "T5.KO", "T5.MARGIN", "T5.SLOPE",
                            "T12.HM(L)", "T12.HM(R)", "T12.HQ(L)", "T12.HQ(R)",
-                           "T16.M1", "T16.M2", "T16.M3", "T16.M4", "T16.Q1", "T16.Q2", "T16.Q3", "T16.Q4", "T6.P1", "T6.P2", "T8.P1", "T8.P2", "T4.P1", "T4.P2"])
+                           "T16.M1", "T16.M2", "T16.M3", "T16.M4", "T16.Q1", "T16.Q2", "T16.Q3", "T16.Q4", "T6.P1", "T6.P2", "T8.P1", "T8.P2", "T4.P1", "T4.P2",
+                           "T2.H1", "T2.H3", "T2.H4", "T2.H5"])
     own = J.own_family_holm(rows)
-    assert {k for k, (_, rej) in own.items() if rej} == {"T1.H2", "T14.T1", "T5.PUNT", "T4.P1"}   # as the reports state
+    assert {k for k, (_, rej) in own.items() if rej} == {"T1.H2", "T14.T1", "T5.PUNT", "T4.P1", "T2.H3"}   # as the reports state
     assert own["T1.H2"][0] == pytest.approx(0.0125) and own["T14.T1"][0] == pytest.approx(0.0125)
     assert own["T5.PUNT"][0] == pytest.approx(0.01)      # first step of a family of five
     assert own["T1.H4"][0] == pytest.approx(0.05 / 3) and own["T7.S2"][0] == pytest.approx(0.025)
     # every family that still has a pending statistic has no own verdict yet
-    assert not any(k.startswith(("T2.", "T3.")) for k in own)
+    assert not any(k.startswith("T3.") for k in own)
+    assert own["T2.H3"][0] == pytest.approx(0.0125) and "T2.H2" not in own      # test 2: registered family of four, H2 not run
     assert own["T4.P1"][0] == pytest.approx(0.025)       # first Holm step of a family of two
     assert not any(own[k][1] for k in own if k.startswith("T8."))                   # test 8: inconclusive
     assert not any(own[k][1] for k in own if k.startswith("T6."))                   # test 6: inconclusive
@@ -150,4 +152,12 @@ def test_ledger_joint_result_today():
     assert {r["id"] for r in res if r["reject"]} == {"T14.T1"}
     top = res[0]
     assert top["id"] == "T14.T1" and top["level"] == pytest.approx(0.05 / 70)
-    assert all(r["p"] == 1.0 for r in res if r["status"] == "pending")
+    assert all(r["p"] == 1.0 for r in res if r["status"] != "done")
+
+
+def test_untestable_stays_in_the_joint_family_but_not_the_own_one():
+    rows = [_row("a", 1, 0.02), _row("b", 1, status="untestable"), _row("c", 1, 0.9)]
+    out = {r["id"]: r for r in J.joint_holm(rows)}
+    assert out["T1.b"]["p"] == 1.0 and not out["T1.b"]["reject"] and out["T1.a"]["level"] == pytest.approx(0.05 / 3)
+    assert set(J.own_family_holm(rows)) == {"T1.a", "T1.c"}
+    assert J.own_family_holm(rows)["T1.a"][0] == pytest.approx(0.025)             # family of two, not three
