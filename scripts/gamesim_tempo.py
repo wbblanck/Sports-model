@@ -1,6 +1,6 @@
 """Team tempo test (docs/gamesim_tempo_preregistration.md, amendments 1-2).
 
-Usage: python scripts/gamesim_tempo.py step0|explore|confirm|desc2026 <pinned cache dir>
+Usage: python scripts/gamesim_tempo.py step0|explore|confirm|desc2026|back <pinned cache dir>
 
 step0    schedule and pbp column checks and game counts only (no snap counts, no points, no tempo ratios).
 explore  2017-2021 weeks 2-18: grid choice, persistence diagnostic, clock scalars, all arms, power; writes the frozen
@@ -23,7 +23,7 @@ from nflbet.gamesim import engine as E, league as L, run as R, teams as TM, temp
 from nflbet.quant.stats import holm
 
 BT = config.ROOT / "data" / "backtests"
-MODES = {"explore": ([2017, 2018, 2019, 2020, 2021], 2021), "confirm": ([2022, 2023, 2024, 2025], 2025), "desc2026": ([2026], 2026)}
+MODES = {"explore": ([2017, 2018, 2019, 2020, 2021], 2021), "confirm": ([2022, 2023, 2024, 2025], 2025), "desc2026": ([2026], 2026), "back": ([2012, 2013, 2014, 2015], 2015)}
 GRID = [(h, k, r) for h in (4, 8, 16) for k in (4, 8, 16) for r in (0.5, 0.7, 0.85)]
 SIMS, SEED, BIS_SIMS, BIS_SEED, PLACEBO_SEED = 1000, 101, 200, 202, 11
 
@@ -36,8 +36,12 @@ def games_table(d, seasons, last_week=None):
                     (pl.col("location") == "Neutral").alias("neutral"))
 
 
-def load_pbp(d, last):
-    return pl.concat([pl.read_parquet(f"{d}/pbp_{s}.parquet") for s in range(2015, last + 1)], how="diagonal_relaxed")
+EXTRA = "/mnt/project-files/data_snapshots/nflverse_pre2015_2026-12-17"      # pbp 2009-2014 (Amendment 4)
+
+
+def load_pbp(d, last, first=2015):
+    return pl.concat([pl.read_parquet(f"{d}/pbp_{s}.parquet" if s >= 2015 else f"{EXTRA}/pbp_{s}.parquet") for s in range(first, last + 1)],
+                     how="diagonal_relaxed")
 
 
 def step0(d):
@@ -85,7 +89,7 @@ def prepare(mode, d):
     k = json.loads((BT / "gamesim_constants.json").read_text())
     T = json.loads((BT / "gamesim_league.json").read_text())
     tb = E.Tables(T)
-    pbp = load_pbp(d, last)
+    pbp = load_pbp(d, last, 2009 if mode == "back" else 2015)
     kicks, xps = R.kick_pools(pbp)
     gs = TM.game_stats(pbp, T)
     fac = TM.factors(gs, k["league"], k["h"], k["k"], k["r"])
@@ -196,5 +200,39 @@ def final(mode, d):
     print("written", out)
 
 
+BACK_SPECS = [("B0c", None, "B0c"), ("V1c", "V1", "V1c"), ("T1c", "T1", "T1c"), ("PV1c", "PV1", "PV1c"), ("B0f", None, "B0f"), ("V1f", "V1", "V1f")]
+
+
+def back(d):
+    """V1c backtest, Amendment 4: 2012-2015 weeks 2-17, once; level-matched scalars fitted on the test games' mean snaps."""
+    fr = json.loads((BT / "gamesim_tempo_frozen.json").read_text())
+    out = BT / "gamesim_tempo_back.json"
+    if out.exists():
+        sys.exit(f"{out.name} exists: this mode runs once")
+    ctx = prepare("back", d)
+    g = ctx["games"]
+    print("back games", g.height, "missing snaps", int(g["snaps"].null_count()))
+    arr = arrays(ctx, tuple(fr["chosen_hkr"]))
+    arr["PV1"] = TP.permute_within_week(g, arr["V1"], PLACEBO_SEED)
+    target = float(g["snaps"].mean())
+    scalars = {"B0f": fr["scalars"]["B0c"], "V1f": fr["scalars"]["V1c"]}
+    for nm, key in (("B0c", None), ("V1c", "V1"), ("T1c", "T1"), ("PV1c", "PV1")):
+        scalars[nm] = fit_clock(g, ctx["fac"], ctx["tb"], ctx["kicks"], ctx["xps"], ctx["k"]["hfa"], None if key is None else arr[key], target)
+        print(nm, "clock", scalars[nm], flush=True)
+    res = run_arms(ctx, arr, scalars, SIMS, BACK_SPECS)
+    cm = compare(res["V1c"], res["B0c"], "V1c", "B0c")
+    hol = holm({"S1": cm["S1"]["p"], "S2": cm["S2"]["p"]})
+    verdict = {k_: bool(hol[k_] and cm[k_]["mean"] < 0) for k_ in ("S1", "S2")}
+    by_season = {int(s): {k_: metrics(v.filter(pl.col("season") == s)) for k_, v in res.items()} for s in g["season"].unique().to_list()}
+    out.write_text(json.dumps({"mode": "back", "target_snaps": target, "scalars": scalars, "metrics": {k_: metrics(v) for k_, v in res.items()},
+                               "V1c_vs_B0c": cm, "V1c_vs_PV1c": compare(res["V1c"], res["PV1c"], "V1c", "PV1c"), "T1c_vs_B0c": compare(res["T1c"], res["B0c"], "T1c", "B0c"),
+                               "V1f_vs_B0f": compare(res["V1f"], res["B0f"], "V1f", "B0f"), "holm_reject": hol, "verdict_pass": verdict,
+                               "closing_total_mae": float((g["total_line"] - g["total"]).abs().mean()) if g["total_line"].null_count() < g.height else None,
+                               "by_season": by_season}, indent=1, default=float))
+    for k_, v in res.items():
+        v.write_parquet(BT / f"gamesim_tempo_back_{k_}.parquet")
+    print("written", out)
+
+
 if __name__ == "__main__":
-    {"step0": lambda d: step0(d), "explore": explore, "confirm": lambda d: final("confirm", d), "desc2026": lambda d: final("desc2026", d)}[sys.argv[1]](sys.argv[2])
+    {"step0": lambda d: step0(d), "explore": explore, "confirm": lambda d: final("confirm", d), "desc2026": lambda d: final("desc2026", d), "back": back}[sys.argv[1]](sys.argv[2])
