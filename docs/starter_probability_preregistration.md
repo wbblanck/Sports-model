@@ -165,6 +165,15 @@ explore games in U (51.2%)**; it is left as registered (it is a larger share tha
 early-season share and injury-listed candidates lower the top probability). Changing it is Will's call and would be a
 dated amendment before the confirm run.
 
+## Amendment 3 (2026-12-17, logger written; dry run for week 16 to /tmp, nothing committed from it)
+The prospective logger is `scripts/starter_prob_log.py` with the manual workflow `.github/workflows/starter-prob-log.yml`
+(workflow_dispatch only, input = week). It reads the 2026 play-by-play of earlier games **as input only** (dropback
+shares for the candidates; the phrase "no 2026 outcome is read until after week 18" means no 2026 margin, winner or
+starter is scored or looked at for this test before then), the schedule, and the ESPN injuries endpoint; ESPN rows are
+matched to a team by the nflverse players table's `latest_team`, so a recently traded quarterback may carry the old
+team's flag (a known limit; the raw ESPN rows are saved beside each snapshot). It skips games already kicked off and
+lists them. One dry run for week 16 printed 117 candidate rows for 16 games; its output was not committed.
+
 ## Order of work
 1. Commit this file (this PR). 2. Code and the six validation checks, committed with their output. 3. Explore fit
 (2017-2021), constants and power file committed. 4. Will's go. 5. One confirm run. 6. Prospective logging before week-16
