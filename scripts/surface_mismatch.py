@@ -137,8 +137,10 @@ def confirm(d):
     out["coef_intervals_confirm_refit_reference_only"] = {n: dict(zip(("est", "lo95", "hi95", "sd"), S.coef_boot(te, FULL, i))) for i, n in enumerate(FULL)}
     xsrc = os.environ.get("SURFACE_X3_SRC", "/tmp/x3/src")
     if Path(xsrc).exists():
-        sys.path.insert(0, xsrc)
-        from nflbet.gamesim import inputs_game as IG
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("inputs_game_x3", Path(xsrc) / "nflbet" / "gamesim" / "inputs_game.py")
+        IG = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(IG)
         both = x_all.filter(pl.col("season") <= 2025).sort(["season", "week", "game_id"])
         both = both.with_columns(pl.col("stadium_id"))
         v = IG.venue_term(both)
