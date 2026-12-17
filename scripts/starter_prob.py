@@ -17,7 +17,7 @@ import numpy as np
 import polars as pl
 
 from nflbet import config
-from nflbet import starter_prob as S
+from nflbet.gamesim import starter_prob as S
 from nflbet.ats import elo as E
 from nflbet.ats import tdfg as T
 from nflbet.gamesim import personnel as P
