@@ -178,3 +178,15 @@ they suggest is a dated amendment before the run, never after it.
 3. Will is asked before the real run. Stage zero fetches the snapshot and writes the hashes. Stage one fits on 2000-2015,
    prints the held-out count, noise ceiling and power line, and writes the frozen constants, which are committed before
    stage two scores 2016-2025 once. Results go to `docs/rookie_qb_report.md` and `data/backtests/rookie_qb.json`.
+
+## Amendment 2 (2026-12-17, after stage 1, before stage 2 scores anything)
+- **Stage 1 has run** (fit on 2000-2015, `data/backtests/rookie_qb_frozen.json`, hashes in `data/backtests/rookie_qb_data_sha256.txt`).
+  A loader bug (hash-file key parsing) was fixed in `scripts/rookie_qb.py` first; no definition or test changed.
+- **Partial-coverage rule triggered on the fit sample:** 44 of 171 first-time starters in 2000-2015 have no draft row (25.7%, above the 25% line).
+  Per the rule above the verdict will carry the label "partial coverage". Part of this share is quarterbacks drafted in 1998 or
+  earlier whose first start came after 1999 (the draft-year filter keeps 1999 and later only); the code does not separate them
+  from undrafted players, as registered.
+- **References could not be read in full:** the Wolfson et al. paper is behind a publisher restriction (abstract only was
+  available) and the Cole PFF article is behind a paywall (first paragraphs only). The registered "read in full before the run"
+  step cannot be met. This is disclosed rather than waived silently: the abstract's conclusion (draft position carries most of what
+  teams know; pre-draft statistics add little) is recorded in the report as context, and no design change follows from it.
