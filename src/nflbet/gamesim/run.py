@@ -67,12 +67,18 @@ def chunk_inputs(gg: pl.DataFrame, sims: int, shift: dict | None):
 
 def simulate_games(games: pl.DataFrame, fac: pl.DataFrame, tb: E.Tables, kicks, xps, hfa: float, sims: int = 400,
                    seed: int = 0, chunk: int = 60000, shift: dict | None = None,
-                   want_counts: bool = False, cover: tuple | None = None, ext=None):
+                   want_counts: bool = False, cover: tuple | None = None, ext=None, stm_fac: pl.DataFrame | None = None):
     """games: season, week, game_id, home_team, away_team, neutral. fac: per team-game factors (o*/d*).
     shift: optional extra per-team-game factor shifts {(game_id, team): {factor: value}} (personnel layer).
     cover: optional (coverage dict from nflbet.gamesim.coverage.pregame, k_cov) for the coverage layer.
+    stm_fac: optional special-teams numbers per team-game (columns game_id, team and the six of special_teams.ALL_NUMS), see engine.simulate `stm`.
     Returns per game: mean home margin (fair), mean total, P(margin > x) is left to the caller via `margins`."""
     g, pools, pidx, xp = prep(games, fac, kicks, xps)
+    if stm_fac is not None:
+        nums = [c for c in stm_fac.columns if c not in ("game_id", "team")]
+        sh = stm_fac.select("game_id", pl.col("team").alias("home_team"), *[pl.col(c).alias("h_" + c) for c in nums])
+        sa = stm_fac.select("game_id", pl.col("team").alias("away_team"), *[pl.col(c).alias("a_" + c) for c in nums])
+        g = g.join(sh, on=["game_id", "home_team"], how="left").join(sa, on=["game_id", "away_team"], how="left").fill_null(0.0)
     G = g.height
     margins = np.zeros((G, sims), dtype=np.float32)
     totals = np.zeros((G, sims), dtype=np.float32)
@@ -88,11 +94,15 @@ def simulate_games(games: pl.DataFrame, fac: pl.DataFrame, tb: E.Tables, kicks, 
         h = np.where(neutral, 0.0, hfa)
         cnt = {} if want_counts else None
         cv = None
+        stm = None
+        if stm_fac is not None:
+            rp = lambda a: np.repeat(np.asarray(a, float), sims)  # noqa: E731
+            stm = {n: np.c_[rp(gg["h_" + n]), rp(gg["a_" + n])] for n in nums}
         if cover is not None:
             from . import coverage as CV
             cv = CV.arrays(gg, sims, cover[0], cover[1])
         hh, aa = _sim_hfa(tb, off, dfn, (pools, np.repeat(pidx[sl], sims)), np.repeat(xp[sl], sims),
-                          np.repeat(gg["season"].to_numpy(), sims), h, seed + c0, cnt, cv, ext)
+                          np.repeat(gg["season"].to_numpy(), sims), h, seed + c0, cnt, cv, ext, stm)
         if want_counts:
             att[sl] = cnt["att"].reshape(-1, sims, 2)
             car[sl] = cnt["car"].reshape(-1, sims, 2)
@@ -105,7 +115,7 @@ def simulate_games(games: pl.DataFrame, fac: pl.DataFrame, tb: E.Tables, kicks, 
     return out, margins
 
 
-def _sim_hfa(tb, off, dfn, kick, xp, season, h, seed, cnt=None, cv=None, ext=None):
+def _sim_hfa(tb, off, dfn, kick, xp, season, h, seed, cnt=None, cv=None, ext=None, stm=None):
     """Per-element home-field: the engine takes one scalar; split elements by their h value."""
     N = len(xp)
     hh, aa = np.zeros(N), np.zeros(N)
@@ -117,7 +127,8 @@ def _sim_hfa(tb, off, dfn, kick, xp, season, h, seed, cnt=None, cv=None, ext=Non
         d = {f: a[m] for f, a in dfn.items()}
         c = {} if cnt is not None else None
         a1, a2 = E.simulate(tb, o, d, (kick[0], kick[1][m]), xp[m], season[m], float(v), seed=seed + int(v * 1000), counts=c,
-                            cover=None if cv is None else {kk: a[m] for kk, a in cv.items()}, ext=ext)
+                            cover=None if cv is None else {kk: a[m] for kk, a in cv.items()}, ext=ext,
+                            stm=None if stm is None else {kk: a[m] for kk, a in stm.items()})
         hh[m], aa[m] = a1, a2
         if cnt is not None:
             cnt["att"][m], cnt["car"][m] = c["att"], c["car"]

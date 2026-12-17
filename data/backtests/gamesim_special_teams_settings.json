@@ -1,0 +1,21 @@
+{
+ "source": "explore 2017-2021 (A4 procedure), data/backtests/gamesim_special_teams_explore.json",
+ "settings": {
+  "FG": [
+   2,
+   16,
+   0.3
+  ],
+  "PUNT": [
+   4,
+   16,
+   0.7
+  ],
+  "KO": [
+   4,
+   16,
+   0.3
+  ]
+ },
+ "sha256_of_settings": "3ef11751cef0c182ce51cb3e49d70a39006e041759838f1c8957754d96c4ad41"
+}

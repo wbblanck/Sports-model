@@ -158,3 +158,24 @@ def test_hook_moves_only_what_it_should():
     _, _, k1 = _sim(_stv(N, ko_r=-2.0, ko_k=-2.0), N=N)
     d = k1["start_ko_y"] / k1["start_ko_n"] - p0["start_ko_y"] / p0["start_ko_n"]
     assert -4.3 < d < -3.7, d
+
+
+# ---------------------------------------------------------------- Part B statistics (planted)
+def test_slope_and_mae_planted_effect_and_noise():
+    rng = np.random.default_rng(2)
+    n = 1020
+    cl = np.repeat(np.arange(68), n // 68)[:n]
+    base = rng.normal(0, 6, n)
+    D = rng.normal(0, 0.4, n)
+    actual = base + D + rng.normal(0, 13, n)                 # the world contains the effect with b = 1
+    r = ST.slope(actual, base, base + D, cl, reps=1000)
+    assert 0.0 < r["b"] and r["interval"][0] < r["b"] < r["interval"][1] and r["interval"][1] > 0.5
+    actual0 = base + rng.normal(0, 13, n)                    # no effect: b near 0, interval holds 0
+    r0 = ST.slope(actual0, base, base + D, cl, reps=1000)
+    assert r0["interval"][0] < 0.0 < r0["interval"][1] and r0["p_one_sided"] > 0.05
+    # identical fair margins: MAE difference is exactly 0
+    m = ST.mae_difference(actual, base, base, cl, reps=500)
+    assert m["diff"] == 0.0
+    # a new fair margin equal to the actual margin is better by exactly the base error
+    m2 = ST.mae_difference(actual, base, actual, cl, reps=500)
+    assert abs(m2["diff"] + np.abs(base - actual).mean()) < 1e-9 and m2["interval"][1] < 0

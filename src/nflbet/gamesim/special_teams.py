@@ -48,7 +48,7 @@ def events(pbp: pl.DataFrame) -> dict:
     recv = np.clip(np.where(tb, 80, 100 - land), 1, 99)
     pu = pu.select("season", "week", "game_id", _team("posteam").alias("own"), _team("defteam").alias("opp"),
                    pl.col("punter_player_id").alias("pid")).with_columns(
-        pl.Series("x", recv), pl.Series("bucket", np.searchsorted(L.PUNTYL, py)))
+        pl.Series("x", recv), pl.Series("bucket", np.searchsorted(L.PUNTYL, py)), pl.Series("py", py))
     # kickoffs: the engine's selection (league.kick_start); the receiving team is the kickoff row's posteam (checked by counts in step 0)
     p = r.sort("game_id", "play_id").with_columns(pl.col("yardline_100").shift(-1).over("game_id").alias("y1"),
                                                  pl.col("posteam").shift(-1).over("game_id").alias("pt1"),
@@ -171,25 +171,86 @@ def _logit(p):
     return np.log(p / (1 - p))
 
 
-def event_loss(ev: pl.DataFrame, kind: str, fac: pl.DataFrame | None, own_only=False, opp_only=False) -> np.ndarray:
-    """Per-event loss. fac = factors() output (None = league expectation only). FG: binomial deviance; PUNT / KO: squared error."""
-    if fac is None:
-        c = np.zeros(ev.height)
-    else:
-        f = fac.select("game_id", "team", "own", "opp_role")
-        j = ev.select("game_id", "own", "opp").join(f.rename({"team": "own", "own": "n_own"}).select("game_id", "own", "n_own"),
-                                                    on=["game_id", "own"], how="left")
-        j = j.join(f.rename({"team": "opp", "opp_role": "n_opp"}).select("game_id", "opp", "n_opp"), on=["game_id", "opp"], how="left")
-        a = j["n_own"].fill_null(0.0).to_numpy()
-        b = j["n_opp"].fill_null(0.0).to_numpy()
-        c = (0.0 if opp_only else a) + (0.0 if own_only else b)
-        c = np.broadcast_to(c, ev.height) if np.ndim(c) == 0 else c
+def event_numbers(ev: pl.DataFrame, fac: pl.DataFrame):
+    """(own-role number, opp-role number) of every event, from factors() output (0 where the team-game is missing)."""
+    f = fac.select("game_id", "team", "own", "opp_role")
+    j = ev.select("game_id", "own", "opp").join(f.rename({"team": "own", "own": "n_own"}).select("game_id", "own", "n_own"), on=["game_id", "own"], how="left")
+    j = j.join(f.rename({"team": "opp", "opp_role": "n_opp"}).select("game_id", "opp", "n_opp"), on=["game_id", "opp"], how="left")
+    return j["n_own"].fill_null(0.0).to_numpy(), j["n_opp"].fill_null(0.0).to_numpy()
+
+
+def loss_c(ev: pl.DataFrame, kind: str, c: np.ndarray) -> np.ndarray:
+    """Per-event loss given the summed shift c of each event. FG: binomial deviance; PUNT / KO: squared error."""
     if kind == "FG":
         p = 1 / (1 + np.exp(-(_logit(ev["e"].to_numpy()) + c)))
         p = np.clip(p, 1e-9, 1 - 1e-9)
         y = ev["x"].to_numpy()
         return -(y * np.log(p) + (1 - y) * np.log(1 - p))
     return (ev["res"].to_numpy() - c) ** 2
+
+
+def event_loss(ev: pl.DataFrame, kind: str, fac: pl.DataFrame | None, own_only=False, opp_only=False) -> np.ndarray:
+    """Per-event loss. fac = factors() output (None = league expectation only)."""
+    if fac is None:
+        return loss_c(ev, kind, np.zeros(ev.height))
+    a, b = event_numbers(ev, fac)
+    return loss_c(ev, kind, (0.0 if opp_only else a) + (0.0 if own_only else b))
+
+
+def player_numbers(ev: pl.DataFrame, kind: str, h: float, k: float, r: float, const: dict, team_fac: pl.DataFrame) -> np.ndarray:
+    """Own-role number per event estimated per kicker / punter (descriptive arm). A player's history is the games in which he had an
+    event; a player with no earlier games and no carried prior uses his team's number for that game."""
+    e = ev.filter(pl.col("pid").is_not_null())
+    games_p = e.select("season", "week", "game_id", pl.col("pid").alias("team")).unique()
+    ep = e.with_columns(pl.col("pid").alias("own"))
+    fp = factors(games_p.with_columns(pl.lit("").alias("opp")), ep, kind, h, k, r, const)
+    # a player-game row exists only for games with an event; "has history" = the player appeared in an earlier game of this or last season
+    seen = games_p.sort("season", "week", "game_id").with_columns(pl.int_range(pl.len()).over("team").alias("i"), pl.col("season").alias("s0"))
+    first = seen.group_by("team").agg(pl.col("season").min().alias("first_season"), pl.col("week").min().alias("fw"))
+    est = ev.select("game_id", "own", "pid").join(fp.select("game_id", pl.col("team").alias("pid"), pl.col("own").alias("n_pl")), on=["game_id", "pid"], how="left")
+    tm = ev.select("game_id", "own").join(team_fac.select("game_id", pl.col("team").alias("own"), pl.col("own").alias("n_tm")), on=["game_id", "own"], how="left")
+    ev_i = ev.select("game_id", "season", "week", "pid").join(first.rename({"team": "pid"}), on="pid", how="left")
+    no_hist = ((ev_i["season"] == ev_i["first_season"]) & (ev_i["week"] == ev_i["fw"])).fill_null(True).to_numpy()
+    return np.where(no_hist | est["n_pl"].is_null().to_numpy(), tm["n_tm"].fill_null(0.0).to_numpy(), est["n_pl"].fill_null(0.0).to_numpy())
+
+
+def expectation_walk(ev: pl.DataFrame, kind: str, min_bin: int = 20, min_ko: int = 100) -> np.ndarray:
+    """Look-ahead sensitivity: the league expectation of an event from earlier weeks of its own season only; where an FG bin or punt bucket has
+    fewer than min_bin earlier events (KO: fewer than min_ko), the previous season's full-season value is used."""
+    out = np.zeros(ev.height)
+    se, wk = ev["season"].to_numpy(), ev["week"].to_numpy()
+    for s in np.unique(se):
+        prev = ev.filter(pl.col("season") == s - 1)
+        for w in np.unique(wk[se == s]):
+            m = (se == s) & (wk == w)
+            cur = ev.filter(pl.col("season") == s, pl.col("week") < w)
+            sub = ev.filter(pl.col("season") == s, pl.col("week") == w)
+            if kind == "KO":
+                src = cur if cur.height >= min_ko else prev
+                out[m] = float(src["x"].mean()) if src.height else float(sub["x"].mean())
+                continue
+            tabs = []
+            for src in (cur, prev):
+                if kind == "FG":
+                    nb = len(L.FGD) + 1
+                    bi = np.clip(np.searchsorted(L.FGD, src["dist"].to_numpy()), 0, nb - 1)
+                    xs = src["x"].to_numpy()
+                    nn = np.bincount(bi, minlength=nb).astype(float)
+                    mm = np.bincount(bi, weights=xs, minlength=nb)
+                    tabs.append((nn, (mm + 1) / (nn + 2)))
+                else:
+                    nb = len(L.PUNTYL) + 1
+                    bi = src["bucket"].to_numpy()
+                    nn = np.bincount(bi, minlength=nb).astype(float)
+                    mm = np.bincount(bi, weights=src["x"].to_numpy(), minlength=nb)
+                    tabs.append((nn, np.where(nn > 0, mm / np.maximum(nn, 1), 0.0)))
+            val = np.where(tabs[0][0] >= min_bin, tabs[0][1], tabs[1][1])
+            if kind == "FG":
+                b_ = np.clip(np.searchsorted(L.FGD, sub["dist"].to_numpy()), 0, len(L.FGD))
+            else:
+                b_ = sub["bucket"].to_numpy()
+            out[m] = val[b_]
+    return out
 
 
 def pct_change(ev: pl.DataFrame, new: np.ndarray, base: np.ndarray, seasons, weeks=(2, 18), reps=4000, seed=7, tail=0.025) -> dict:
@@ -225,3 +286,38 @@ def select_settings(ev: pl.DataFrame, kind: str, games: pl.DataFrame, const: dic
     h_pick = best([(h, 8, 0.7) for h in H_GRID], lambda c: abs(math.log2(c[0] / 8)))[0]
     pick = best([(h_pick, k, r) for k in K_GRID for r in R_GRID], lambda c: (abs(math.log2(c[1] / 8)), abs(c[2] - 0.7)))
     return {"h": h_pick, "k": pick[1], "r": pick[2], "loss": loss(*pick), "grid": {str(k): v for k, v in cache.items()}}
+
+
+# ------------------------------------------------------------------ Part B statistics
+def _boot_idx(cl, reps, seed):
+    u, inv = np.unique(cl, return_inverse=True)
+    groups = [np.where(inv == i)[0] for i in range(len(u))]
+    rng = np.random.default_rng(seed)
+    return groups, [rng.integers(0, len(u), len(u)) for _ in range(reps)]
+
+
+def mae_difference(actual, base_fair, new_fair, cl, reps=4000, seed=7, tail=0.025) -> dict:
+    """Mean over games of |new - actual| - |base - actual| (negative = the new fair margin is closer), season-week cluster bootstrap."""
+    d = np.abs(np.asarray(new_fair) - actual) - np.abs(np.asarray(base_fair) - actual)
+    u, inv = np.unique(cl, return_inverse=True)
+    s, n = np.bincount(inv, weights=d, minlength=len(u)), np.bincount(inv, minlength=len(u)).astype(float)
+    idx = np.random.default_rng(seed).integers(0, len(u), (reps, len(u)))
+    bs = s[idx].sum(1) / n[idx].sum(1)
+    return {"diff": float(d.mean()), "interval": [float(np.quantile(bs, tail)), float(np.quantile(bs, 1 - tail))],
+            "p_one_sided": float(max(np.mean(bs >= 0), 1 / reps)), "boot_sd": float(bs.std()), "n_games": int(len(d)), "n_clusters": int(len(u))}
+
+
+def slope(actual, base_fair, new_fair, cl, reps=4000, seed=7, tail=0.025) -> dict:
+    """b in (actual - base) = a + b x D, D = new - base, season-week cluster bootstrap; one-sided p for b > 0."""
+    y = np.asarray(actual, float) - np.asarray(base_fair, float)
+    D = np.asarray(new_fair, float) - np.asarray(base_fair, float)
+    X = np.c_[np.ones_like(D), D]
+    full = float(np.linalg.lstsq(X, y, rcond=None)[0][1])
+    groups, draws = _boot_idx(cl, reps, seed)
+    est = np.empty(reps)
+    for r, ix in enumerate(draws):
+        i = np.concatenate([groups[j] for j in ix])
+        est[r] = np.linalg.lstsq(X[i], y[i], rcond=None)[0][1]
+    return {"b": full, "interval": [float(np.quantile(est, tail)), float(np.quantile(est, 1 - tail))],
+            "p_one_sided": float(max(np.mean(est <= 0), 1 / reps)), "boot_sd": float(est.std()), "sd_D": float(D.std()),
+            "mean_abs_D": float(np.abs(D).mean()), "max_abs_D": float(np.abs(D).max()), "n_games": int(len(y))}
