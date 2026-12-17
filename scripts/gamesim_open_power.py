@@ -22,7 +22,7 @@ ALPHA_PLAIN = 0.05
 SD_MARGIN = 9.7129 * sqrt(np.pi / 2)  # MAE 9.7129 (open vs result, audit report) -> normal sd
 SD_TOTAL = 10.162 * sqrt(np.pi / 2)  # MAE 10.162 (closing total vs actual, docs/gamesim_close_compare.md) -> normal sd
 T2_RATIO = 0.0331 * sqrt(767)  # sd(resid)/sd(x) implied by the registered T2 interval (n 767, level 0.05/6/2)
-N_HELD, N_2025 = 80, 242
+N_HELD, N_2025 = (int(sys.argv[sys.argv.index('--n') + 1]) if '--n' in sys.argv else 80), 242
 SD_X = (3.5, 4.5)  # sd of (sim - open), games: assumption grid
 
 
@@ -116,7 +116,7 @@ def main():
         L.append(f"| {nb} | " + " | ".join(f"{power_roi(p, nb, ALPHA_HOLM_FIRST):.2f}" for p in (0.55, 0.57, 0.60)) + f" | {pmin:.1%} |")
     out = "\n".join(L) + "\n"
     print(out)
-    open("docs/gamesim_open_power.md", "w").write(out)
+    open("docs/gamesim_open_power.md" if N_HELD == 80 else f"docs/gamesim_open_power_n{N_HELD}.md", "w").write(out)
 
 
 if __name__ == "__main__":
