@@ -24,11 +24,12 @@ import polars as pl
 import engine_novig_quotes as NQ
 import engine_test_m as TM
 from nflbet.config import ROOT
-from nflbet.engine import forecast as FO, paper as PP, quotes as Q, scoring as S
+from nflbet.engine import forecast as FO, outcomes as OC, paper as PP, quotes as Q, scoring as S
 from nflbet.engine.data import nflverse as N, player_week as PW
 from nflbet.sources import ids
 
 OUT = ROOT / "data" / "live" / "engine_paper"
+ALL_MARKETS = (*FO.MARKETS, *FO.EVENT_MARKETS)       # tenth exception: the eight event/combined markets are paper-only (docs/engine/paper_rules_events.md)
 BOOKS = ROOT / "data" / "live" / "novig_books"
 INJ = ROOT / "data" / "live" / "injuries"
 
@@ -58,7 +59,7 @@ def last_books(week: int) -> pl.DataFrame:
         if not any(k in ros for k in keys):
             continue
         q, _ = Q.quotes(snap, ros)
-        rows += [r for r in q if r["game"] in keys and r["market"] in FO.MARKETS and r["size"] == PP.SIZE]
+        rows += [r for r in q if r["game"] in keys and r["market"] in ALL_MARKETS and r["size"] == PP.SIZE]
     if not rows:
         return pl.DataFrame()
     df = pl.DataFrame(rows, infer_schema_length=None).with_columns(pl.col("game").replace_strict(keys).alias("game_id"))
@@ -84,7 +85,7 @@ def forecasts_for(week: int, books: pl.DataFrame, out: Path) -> dict:
         env = {**os.environ, "PYTHONPATH": str(ROOT / "scripts")}
         rc = subprocess.run([sys.executable, str(ROOT / "scripts" / "engine_forecast.py"), str(TM.SEASON), str(week),
                              f"--book-cutoffs={run / 'cutoffs.json'}", f"--out={run}",
-                             f"--inputs={TM.FC / f'{TM.SEASON}_w{week:02d}' / 'inputs'}"], env=env).returncode
+                             f"--inputs={TM.FC / f'{TM.SEASON}_w{week:02d}' / 'inputs'}", "--events"], env=env).returncode
         if rc != 0:
             raise SystemExit(f"forecaster refused for paper run {r}")
         for g, n in cut.items():
@@ -109,7 +110,7 @@ def main() -> int:
         import nflreadpy as nr
         pw, _ = PW.build(nr.load_player_stats([TM.SEASON]), nr.load_snap_counts([TM.SEASON]), N.read("players"))
         pw = pw.filter(pl.col("week") == week)
-        cache = {}
+        cache, pbp_long, unconfirmed = {}, None, []
         for (mid,), c in books.group_by(["market_id"], maintain_order=True):
             r0 = c.row(0, named=True)
             snap = FO.snapshot_at_or_before(names, games[r0["game_id"]][1],
@@ -123,7 +124,18 @@ def main() -> int:
             side = {r["side"]: r for r in c.iter_rows(named=True)}
             line = float(r0["line"])
             y_row = pw.filter((pl.col("player_id") == r0["player_id"]) & (pl.col("game_id") == r0["game_id"]))
-            y = int(y_row[FO.MARKETS[r0["market"]]][0]) if y_row.height else None
+            unconf = False
+            if not y_row.height:
+                y = None
+            elif r0["market"] in FO.MARKETS:
+                y = int(y_row[FO.MARKETS[r0["market"]]][0])
+            else:
+                if r0["market"] in OC.LONGEST and pbp_long is None:
+                    pbp_long = OC.longest(nr.load_pbp([TM.SEASON]).filter(pl.col("week") == week))
+                lr = pbp_long.filter((pl.col("player_id") == r0["player_id"]) & (pl.col("game_id") == r0["game_id"])) if pbp_long is not None else None
+                y, unconf = OC.outcome(r0["market"], y_row.row(0, named=True), lr.row(0, named=True) if lr is not None and lr.height else None)
+                if unconf:
+                    y = None          # a longest market with no such play: how a book grades it is not confirmed, so it is voided here and listed
             for e in TM.ENGINES:
                 h = fc.filter((pl.col("engine") == e) & (pl.col("game_id") == r0["game_id"])
                               & (pl.col("player_id") == r0["player_id"]) & (pl.col("market") == r0["market"]))
@@ -133,6 +145,8 @@ def main() -> int:
                 if f is None:
                     continue
                 res, profit = PP.settle(f["side"], line, y, f["cost"])
+                if unconf and y_row.height:
+                    unconfirmed.append({"engine": e, "market_id": mid, "player": r0["player_name"], "market": r0["market"], "line": line, "side": f["side"]})
                 fills.append({"engine": e, "week": week, "game_id": r0["game_id"], "player_id": r0["player_id"],
                               "player": r0["player_name"], "market": r0["market"], "line": line, "side": f["side"],
                               "p": round(f["p"], 4), "all_in": round(f["all_in"], 4), "edge": round(f["edge"], 4),
@@ -145,6 +159,7 @@ def main() -> int:
               "edge": pl.Float64, "cost": pl.Float64, "market_id": pl.Utf8, "book_stamp": pl.Utf8, "book_fetched_utc": pl.Utf8,
               "injury_snapshot": pl.Utf8, "minutes_before_start": pl.Float64, "result": pl.Utf8, "profit": pl.Float64}
     pl.DataFrame(fills, schema=schema).write_csv(out / "fills.csv")
+    (out / "unconfirmed.json").write_text(json.dumps(unconfirmed if books.height else [], indent=1) + "\n")
     (out / "books.json").write_text(json.dumps({"contracts_with_a_book": books["market_id"].n_unique() if books.height else 0,
                                                 "games_with_a_book": books["game_id"].n_unique() if books.height else 0}, indent=1) + "\n")
     print(summary())
