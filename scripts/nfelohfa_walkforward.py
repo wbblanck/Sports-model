@@ -95,7 +95,70 @@ def check(cache, ext):
     return out
 
 
+def fit_fold(train: pl.DataFrame, S: int, lam: float, n_splits: int = 200) -> dict:
+    assert train["season"].max() < S, "training frame reaches the scored season"
+    return {"S": S, "n_train": train.height, "C": H.c_value(train, S), "C_all": float(train["e"].mean()),
+            "L": H.l_fit(train, lam), "R": H.r_fit(train, n_splits), "R1": H.r_fit(train, single=True)}
+
+
+def apply_fold(f: dict, hist: pl.DataFrame, te: pl.DataFrame) -> dict:
+    zero = {**f["R"], "w": [0.0] * len(H.FLAGS)}
+    return {"C": np.full(te.height, f["C"]), "plug": np.full(te.height, 2.5), "C_all": np.full(te.height, f["C_all"]),
+            "L": H.l_predict(f["L"], te), "R": H.r_predict(f["R"], hist, te), "R1": H.r_predict(f["R1"], hist, te),
+            "Rbase": H.r_predict(zero, hist, te)}
+
+
+def metrics(e: np.ndarray, pred: dict) -> dict:
+    return {k: {"rmse": float(np.sqrt(np.mean((e - v) ** 2))), "mae": float(np.mean(np.abs(e - v)))} for k, v in pred.items()}
+
+
+def explore(cache, ext):
+    sched, consts = load(cache)
+    fr = H.frame(sched, consts, 2005, 2021)
+    lam, tot = H.choose_lambda(fr)
+    out = {"lambda": lam, "lambda_sse": {str(k): v for k, v in tot.items()}, "by_season": {}}
+    allp, alle, allc = {}, [], []
+    for S in EXPLORE:
+        tr, te = fr.filter(pl.col("season") < S), fr.filter(pl.col("season") == S)
+        f = fit_fold(tr, S, lam)
+        pred = apply_fold(f, tr, te)
+        e = te["e"].to_numpy()
+        out["by_season"][str(S)] = {"n": te.height, "R_params": f["R"]["params"], "R_w": f["R"]["w"], "L_w": f["L"]["w"], **metrics(e, pred)}
+        for k, v in pred.items():
+            allp.setdefault(k, []).append(v)
+        alle.append(e)
+        allc.append(te["cl"].to_numpy())
+        print(S, te.height, {k: round(v["rmse"], 4) for k, v in out["by_season"][str(S)].items() if isinstance(v, dict) and "rmse" in v}, flush=True)
+    e, cl = np.concatenate(alle), np.concatenate(allc)
+    pr = {k: np.concatenate(v) for k, v in allp.items()}
+    out["pooled_2016_2021"] = {"n": len(e), **metrics(e, pr),
+                               "HM_L": H.hm_test((e - pr["C"]) ** 2, (e - pr["L"]) ** 2, cl),
+                               "HM_R": H.hm_test((e - pr["C"]) ** 2, (e - pr["R"]) ** 2, cl)}
+    (BT / "nfelohfa_wf_explore.json").write_text(json.dumps(out, indent=1))
+    print(json.dumps({k: out[k] for k in ("lambda", "lambda_sse")}), json.dumps(out["pooled_2016_2021"], indent=1))
+
+
+def freeze(cache, ext):
+    sched, consts = load(cache)
+    lam = json.loads((BT / "nfelohfa_wf_explore.json").read_text())["lambda"]
+    fr = H.frame(sched, consts, 2005, 2024)                       # outcomes after 2024 are never loaded here
+    out = {"lambda": lam, "snapshot_sha256": hashlib.sha256(Path(f"{cache}/schedules.parquet").read_bytes()).hexdigest(),
+           "seed": H.SEED, "elo": {}}
+    for S in A_SEASONS + B_SEASONS:
+        out["elo"][str(S)] = fit_fold(fr.filter(pl.col("season") < S), S, lam)
+        print("fit", S, out["elo"][str(S)]["R"]["params"], flush=True)
+    if ext:
+        qf, cover, _ = qbelo_frame(sched, ext)
+        if cover == 1.0:
+            fq = fr.join(qf, on="game_id").with_columns(pl.col("mq").alias("m"), (pl.col("result") - pl.col("mq")).alias("e"))
+            out["qbelo"] = {}
+            for S in A_SEASONS + B_SEASONS:
+                out["qbelo"][str(S)] = fit_fold(fq.filter(pl.col("season") < S), S, lam)
+                print("fit qbelo", S, flush=True)
+    (BT / "nfelohfa_wf_frozen.json").write_text(json.dumps(out, indent=1))
+
+
 if __name__ == "__main__":
     cmd, cache = sys.argv[1], sys.argv[2]
     ext = sys.argv[3] if len(sys.argv) > 3 else None
-    {"check": lambda: check(cache, ext)}[cmd]()
+    {"check": lambda: check(cache, ext), "explore": lambda: explore(cache, ext), "freeze": lambda: freeze(cache, ext)}[cmd]()
