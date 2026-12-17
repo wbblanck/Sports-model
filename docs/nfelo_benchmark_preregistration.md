@@ -130,3 +130,12 @@ outcomes are read; the result file is written after week 18.
 - **Sample B (2024-2025) is run now** as its single second-look run (it is not held out, so waiting adds nothing).
 - **G3** enters H2 only if it first reproduces 9.983 on 2022-2025 to three decimals (gate above). If the gate is not met or cannot be run today, H2 and the G3 rows read "not run" and the family has 4 tests.
 - Inputs fixed now: nflverse schedule and results from a fresh load at run time (hash recorded), nfelo history cloned fresh (head commit recorded). Elo frozen constants as above.
+
+## Amendment 2 (2026-12-17, Will: "Test weeks 1-14 not 14-18. Go for all."; committed before the run)
+- **Judgment window changed.** The one judgment on sample A is made now on the 2026 games already played (weeks 2-14, the 192 qualifying games), not after week 18. Weeks 15-18 are
+  not used and no second judgment follows. Reading of "weeks 1-14": week 1 stays excluded from the primary sample, as registered; week 1 is added as a **descriptive sensitivity** (same
+  point-in-time rule, same tests, no verdict) so that the 1-14 window is also reported. If Will meant week 1 inside the primary sample, he says so and it is rerun and labeled.
+- **Disclosure.** The 192 games and the Elo-versus-nfelo statistics on them were already computed in the interim run (Amendment 1) before this amendment. The verdict below uses the same rules,
+  models, tests and Holm family as registered; nothing was changed after seeing results. The verdict is therefore not independent of the interim look.
+- **H2 / G3:** the gate is unchanged and was not met (G3 MAE 9.980 against 9.983), so H2 is not run and the family has 4 tests. The gate is not relaxed in this amendment.
+- **Sample B** is unchanged (second look, its own family of 4, already run).

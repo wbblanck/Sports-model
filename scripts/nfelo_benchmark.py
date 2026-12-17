@@ -21,6 +21,7 @@ from nflbet.quant import nfelo_history as H
 from nflbet.quant import paired as P
 from nflbet.quant.stats import holm_levels
 
+MIN_WEEK = int(sys.argv[sys.argv.index("--min-week") + 1]) if "--min-week" in sys.argv else 2
 SAMPLES = {"A (2026 weeks 2-N, confirm sample)": [2026], "B (2024-2025, second look)": [2024, 2025]}
 
 
@@ -151,7 +152,7 @@ def main():
     old = pl.read_csv(config.ROOT / "data" / "backtests" / "elo_confirm_games.csv").select("game_id", pl.col("elo").alias("elo_old"))
     chk = et.join(old, on="game_id")
     elo_diff = float((chk["elo"] - chk["elo_old"]).abs().max()) if chk.height else None
-    base = (sched.filter(pl.col("game_type") == "REG", pl.col("week") >= 2, pl.col("result").is_not_null(), pl.col("season") >= 2024)
+    base = (sched.filter(pl.col("game_type") == "REG", pl.col("week") >= MIN_WEEK, pl.col("result").is_not_null(), pl.col("season") >= 2024)
             .select("game_id", "season", "week", "gameday", "gametime", "result", "spread_line").join(et, on="game_id", how="left"))
     first = H.first_appearance(clone)
     kick, status = {}, []
