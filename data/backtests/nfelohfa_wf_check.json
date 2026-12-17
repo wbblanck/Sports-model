@@ -1,0 +1,22 @@
+{
+ "flags_rows": 6967,
+ "west_home_late_share": 0.9801136363636364,
+ "west_home_n": 352,
+ "spread_result_corr_2016_2020": 0.4371617062639126,
+ "qbelo_join_cover": 1.0,
+ "qbelo_team1_is_home_share": 1.0,
+ "repro_n": 1260,
+ "repro_max_abs_base": 0.000499790422246349,
+ "repro_max_abs_adj": 0.0013926073724936927,
+ "repro_mean_abs_adj": 0.00033264720640121593,
+ "flag_agreement": {
+  "home_bye": 1.0,
+  "away_bye": 1.0,
+  "home_time_advantage": 1.0,
+  "dif_surface": 1.0,
+  "div_game": 1.0,
+  "week_1": 1.0
+ },
+ "ok_base": true,
+ "ok_adj": true
+}
