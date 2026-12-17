@@ -38,8 +38,13 @@ def settings():
     return {"base": {t: IT.BASE for t in IT.TARGETS}, "partA": TM.part_a_settings()}
 
 
+def _init(gs, lg):
+    G.update(gs=gs, lg=lg)
+
+
 def run_all(tasks):
-    with mp.get_context("fork").Pool(4) as p:
+    # polars deadlocks in forked workers, so workers are spawned and each loads the data itself
+    with mp.get_context("spawn").Pool(4, initializer=_init, initargs=(G["gs"], G["lg"])) as p:
         return {a: (L, ps) for a, L, ps in p.imap_unordered(_task, tasks)}
 
 
@@ -85,7 +90,7 @@ def spread(gs, lg, seasons):
 
 def explore(d):
     gs, lg = load(d, 2021)
-    G.update(gs=gs, lg=lg)
+    G.update(gs=gs, lg=lg, d=d, last=2021)
     S = settings()
     cfgs = sorted({tuple(c) for s in S.values() for c in s.values()})
     lams = OA.LAMBDA_GRID
@@ -143,7 +148,7 @@ def confirm(d):
     ex = json.loads((BT / "gamesim_oppadj_explore.json").read_text())
     chosen = ex["construction"]
     gs, lg = load(d, 2025)
-    G.update(gs=gs, lg=lg)
+    G.update(gs=gs, lg=lg, d=d, last=2025)
     S = settings()
     cfgs = sorted({tuple(c) for s in S.values() for c in s.values()})
     base_Ls = unadj(gs, lg, cfgs)
