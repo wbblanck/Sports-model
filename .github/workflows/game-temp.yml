@@ -1,0 +1,39 @@
+name: Game temperature fetch
+# docs/gamesim_weather_preregistration.md (Amendment 1). Fetches game-time temperature and wind from Open-Meteo (the sandbox cannot reach it).
+# Starts on a push to a non-main branch that touches the fetch script, or by hand. Resumable: a rerun skips finished stadium-seasons.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: ['scripts/fetch/game_temp.py', '.github/workflows/game-temp.yml']
+permissions:
+  contents: write
+concurrency:
+  group: game-temp-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  temp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -e .
+      - name: Fetch
+        if: hashFiles('data/weather/game_temp.csv') == ''
+        timeout-minutes: 320
+        run: python scripts/fetch/game_temp.py
+      - name: Commit outputs
+        if: always()
+        run: |
+          git config user.name "nfl-betting-model"
+          git config user.email "nfl-betting-model@users.noreply.github.com"
+          git add data/weather
+          git commit -m "game temperature: fetch outputs" || exit 0
+          pushed=0
+          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && pushed=1 && break; sleep $((2**i)); done
+          [ "$pushed" = 1 ] || exit 1
