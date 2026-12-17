@@ -1,0 +1,71 @@
+# Preseason win-total prior for the team factors: pre-registration (2026-12-17; written before any win-total or outcome data for this test was read)
+
+Will approved all 18 candidate tests from the nfelo-family review (2026-12-17, "All of them", each in its own thread). This is test 17 of that list. **No outcome is predicted here.** Nothing is ranked or dismissed in advance. Per-piece results are reported whatever they are, and "nothing survives" is a valid result.
+
+## What exists today (read from the repo's code, not from any outcome data)
+- `src/nflbet/gamesim/teams.py`: the pre-game estimate of each of the 13 team factors (offense and defense of sack, scr, int, comp, ypc, ypr, plus offense proe; defense proe is 0 as built) is a recency-weighted average (half-life h games) of the team's earlier games in the season plus a prior worth k games. The prior is **last season's final factor times r**. Baseline h = 8, k = 8, r = 0.7 (`data/backtests/gamesim_constants.json`). The first season in a pass is history only with a zero prior. There are no win-total data anywhere in the repo (grep, 2026-12-16 review).
+- Part A loss (`src/nflbet/gamesim/inputs_test.py` on branch `claude/project-thread-x3edr9`, not yet on `main`): a team-game is predicted as the offense factor of the team plus the defense factor of the opponent and scored per target (7 targets: sack, scr, int, comp, ypc, ypr, proe). The implementation for this test builds on that branch or on `main` after it merges; nothing there is changed.
+- Fair margin (`scripts/gamesim_inputs_fair.py`, same branch): G2 configuration (team factors only), 1,000 simulations per game, seed 101.
+- Method reference: nfelosrs (greerreNFL) turns a win total into a rating (`line_adj`, de-vigged over probability). That repo has no LICENSE file: its method is read, **none of its code is used, and no nfelo file is committed to this repo** (project rule). The win-total file is read at run time from a pinned upstream commit into an untracked cache; only derived numbers and the file's SHA-256 are committed.
+
+## The idea being tested
+Replace (or add to) "last season's final factor times 0.7" as each team's starting point with a number built from the team's preseason win total, then check, by Part A loss and by early-season margin error, whether the factors predict better.
+
+## Win-total data (fixed here)
+- **Source:** `Manual Data/win_totals.csv` in greerreNFL/nfelosrs at one commit SHA, recorded in Step 0 before any value is read. Columns: season, team, line, over_odds, under_odds, source, source_date.
+- **Provenance, disclosed:** 2003-2024 rows carry `source = not_tracked` and a single `source_date` per season (August 30); the meaning of that date is not stated in the repo. 2025 and 2026 rows are DraftKings with timestamps. Where the 2023-2024 lines came from is unknown. Whether any line was updated after week 1 kicked off is unknown for 2017-2024; for 2025-2026 Step 0 compares `source_date` with the first kickoff in the schedule. The upstream file has dated versions in git history (10 of 32 lines changed between the first and last 2025 versions, per the 2026-12-16 review), so the pinned SHA is part of the definition.
+- **Team codes:** mapped to the repo's franchise convention (`teams.FRANCHISE`: STL and LAR to LA, SD to LAC, OAK to LV, JAC to JAX, WSH to WAS). Each season must come out with exactly 32 distinct teams, equal to the schedule's teams, with no null line; otherwise the run stops.
+- **Step 0 reads structure only:** row counts per season, team counts, null counts, source and source_date values, and the date check above. No line value is inspected and none is compared with any result. The scripts filter to 2017-2021 before any computation until the confirm step is authorized.
+
+## Definitions (fixed here; none is tuned except the fitted coefficients, below)
+- **Win-total value z(t, S):** line(t, S) minus the league mean line in season S, times 16 / G(S), where G(S) = games per team in season S from the schedule (16 through 2020, 17 from 2021). Prices are not used in z (primary).
+- **Season factor Fs(t, S, f):** the team's factor f from all of its season-S games (weeks 1-18), unweighted, with no prior (rates: logit of pooled successes over trials minus logit of the league value; yards: log of pooled yards per unit over the league value; proe: mean per-game proe). The league values are those the baseline uses (`gamesim_constants.json`).
+- **Last-season factor F_last(t, f, S):** the final pre-prior-multiplication factor the baseline carries (the end-of-season estimate of season S-1, from the same walk-forward pass).
+- **Arm A, replace:** prior(t, f, S) = alpha_f + beta_f * z(t, S). Per factor f, alpha and beta by ordinary least squares of Fs on z over the explore team-seasons. 2 coefficients per factor (13 factors), about 160 team-seasons each.
+- **Arm B, combine:** prior(t, f, S) = gamma_f * F_last(t, f, S) + alpha_f + beta_f * z(t, S), OLS of Fs on F_last and z over the explore team-seasons. 3 coefficients per factor. (Baseline is the special case gamma = 0.7, alpha = beta = 0.)
+- The prior then enters the existing estimator exactly where "last season's factor times r" enters now (weight k, same h). A team with no last-season factor gets F_last = 0 as in the baseline. Coefficients are fitted once on 2017-2021 and **frozen**, then applied unchanged to 2022-2025 and 2026.
+- With the override set to r * F_last the code must reproduce `teams.factors` bit for bit (known answer 4).
+
+## Arms and comparisons
+Baseline for the primary tests: current factors, h = 8, k = 8, r = 0.7.
+- **Primary, Part A:** PA-A (arm A) and PA-B (arm B) vs baseline, both at h = 8, k = 8.
+- **Primary, early-season margin:** EM-A and EM-B. Fair margin of the G2 configuration (same script, seed, 1,000 simulations, hfa and league tables) rebuilt with each arm's factors, compared with the baseline fair margin on identical games.
+- **Descriptive:**
+  - D1: both arms against the Part A frozen per-target settings (`gamesim_partA_settings.json`, where r is replaced by the arm's prior).
+  - D2: z adjusted for price, z' = line + 0.479942 x logit(de-vigged over probability) (proportional de-vig), centered and scaled like z. The constant 0.479942 is taken from the nfelosrs config and not verified by us.
+  - D3: Part A loss restricted to weeks 2-6; margin error split into week 1 and weeks 2-6; per season; per target.
+  - D4: 2025 and 2026 only (DraftKings, timestamped rows), arm A and B.
+  - D5: fitted coefficients (gamma, alpha, beta) with their standard errors, per factor.
+
+## Seasons and roles (disclosed)
+- **Explore: 2017-2021** (2015-2016 history; the 2016 end-of-season factor is the 2017 F_last). Coefficient fitting and the power calculation use only these seasons. Disclosure: the baseline h, k, r were chosen on 2021, and the fit uses same-season results, so explore diagnostics are in-sample by construction.
+- **Confirm: 2022-2025**, regular season, run once with everything frozen. Part A weeks 2-18 (as `scripts/gamesim_inputs_a.py`). Early-season margin: weeks 1-6 (372 games in the schedule snapshot; 64 in week 1, 308 in weeks 2-6). If the simulator pipeline cannot produce week-1 fair margins unchanged, the margin test falls back to weeks 2-6 and Step 0 records that before any fair margin is read. These games have already been scored for the simulator's margin, closing-line and Part A tests, so this is a **repeat look**, not fresh data. The week-1 fair margin is also used by the week-1 term test (PR #45); the two tests are separate families and share no coefficient.
+- **Descriptive only:** 2026 weeks 2-12 (not used for any choice).
+- **Reserved:** 2026 weeks 14-18 are not read. Any use of a win-total prior in the frozen held-out check is a separate dated amendment before 2027-01-13.
+
+## Statistics, intervals and Holm
+- **Part A statistic:** mean over the 7 targets of the percent change in confirm loss (arm vs baseline; negative = arm predicts better), season-week cluster bootstrap, 4,000 resamples, seed 7 (`inputs_test.cluster_pct_interval`).
+- **Margin statistic:** mean over games of |result - fair_baseline| minus |result - fair_arm| (positive = arm closer to the result), season-week cluster bootstrap, 4,000 resamples, seed 7 (`ftn_test.cluster_interval`).
+- **Family:** the four primary tests PA-A, PA-B, EM-A, EM-B, **Holm at 0.05**. Intervals are two-sided with tail 0.05/4/2 = 0.00625 per side at step 1, then 0.05/3/2, 0.05/2/2, 0.05/1/2 per side, ordered by the share of resamples on the wrong side. A test passes only if its interval is entirely on the improvement side at its step. If the interval includes zero the result is "inconclusive"; entirely on the other side is "worse". Descriptive rows use 95% intervals and are not dropped for missing a bar.
+
+## Power (before the confirm run)
+- From the explore seasons: the standard deviation of per-week differences for PA-A and PA-B and of per-game differences for EM-A and EM-B, scaled to the confirm sample (4 seasons x 17 weeks; 372 games), and the smallest improvement detectable at step 1 with 80% power (about 3.34 standard errors: z 2.50 at tail 0.00625 plus z 0.84).
+- Planning value only, before the explore SDs exist: batch 5's paired per-game SD was about 3 points (`docs/batch5_preregistration.md`), giving a standard error near 0.16 points at 372 games and a detectable change near 0.52 points. This is arithmetic on a different comparison and is replaced by the explore figure. If a primary test cannot detect a practically meaningful change, the report says so next to its result.
+
+## Known answers first (written and passing before any real data is read)
+1. Hand case: de-vig of a 9.5 line at -110/-110 gives over probability 0.5; z for a three-team league with lines 8.5, 9.5, 10.5 (16 games) is -1, 0, +1; the same lines in a 17-game season scale by 16/17; D2's z' equals z when prices are even.
+2. Planted OLS: synthetic team-seasons with Fs = 0.3 + 0.5 z + noise are recovered (alpha, beta) within sampling error; with Fs = 0.4 F_last + 0.2 z + 0.1 + noise arm B recovers all three.
+3. Planted signal in the pipeline: a synthetic league whose true strengths drive both the win totals and the games. Arm A and arm B lower Part A loss vs baseline when the totals carry strength information and persistence is weak; with win totals that are independent noise and no persistence, loss differences stay within sampling error across many simulated seasons.
+4. Override equal to r x F_last reproduces `teams.factors` exactly.
+5. Leak checks: changing season-S games or season-S win totals changes no factor in seasons before S; changing any 2022+ outcome or win total leaves the frozen coefficients unchanged; changing a team's results in game g or later leaves every factor used to predict game g unchanged.
+6. Join check: the 32-team, no-null, code-mapping checks above fail loudly on a doctored file.
+
+## Order of work
+1. Commit this pre-registration. 2. Step 0 (structure and counts only; needs Will's decision on how the upstream file is obtained, see disclosures). 3. Known-answer tests. 4. Explore fit and power. 5. **Confirm run only after Will says so**, once, with the output file refusing to be overwritten. 6. Results written without editorial beyond the criteria above. Nothing changes in the engine or the frozen held-out configuration.
+
+## Disclosures
+- Every definition above (z, scale 16/G, OLS targets, the two arms, the 7-target statistic, weeks 1-6 for the margin test, the family of four) is my choice, made before any win-total or outcome data for this test was read.
+- Reading the upstream repo needs a read-only route outside `wbblanck/Sports-model`; I have not fetched it. Will's decision is needed on how to get the file (read-only repo attach, or an upload).
+- Win-total provenance for 2003-2024 is unknown (above). The two files the review found (nfelosrs, nfl-win-total-data) hold the same lines for the 640 overlapping team-seasons, so they are not independent sources; a second, independent source for any season is not identified.
+- The confirm games are a repeat look.
+- The other 17 tests from the list are separate pre-registrations and are not in this family.
