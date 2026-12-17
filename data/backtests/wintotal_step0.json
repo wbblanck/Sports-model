@@ -1,0 +1,362 @@
+{
+ "upstream_commit": "8f0503703c6d199368352407acab974cf2d66d3b",
+ "sha256": "f8806756ab873564398c74b38006ec939d64372e803323c406e1dd5d707fa360",
+ "rows": 768,
+ "columns": [
+  "season",
+  "team",
+  "line",
+  "over_odds",
+  "under_odds",
+  "source",
+  "source_date"
+ ],
+ "nulls": {
+  "season": 0,
+  "team": 0,
+  "line": 0,
+  "over_odds": 0,
+  "under_odds": 0,
+  "source": 0,
+  "source_date": 0
+ },
+ "duplicates": 0,
+ "seasons": {
+  "2003": {
+   "teams": 32,
+   "sum_line": 265.5,
+   "share_half": 0.71875,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2003-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 16,
+   "first_kickoff_gameday": "2003-09-04"
+  },
+  "2004": {
+   "teams": 32,
+   "sum_line": 261.5,
+   "share_half": 0.65625,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2004-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 16,
+   "first_kickoff_gameday": "2004-09-09"
+  },
+  "2005": {
+   "teams": 32,
+   "sum_line": 260.0,
+   "share_half": 0.4375,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2005-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 16,
+   "first_kickoff_gameday": "2005-09-08"
+  },
+  "2006": {
+   "teams": 32,
+   "sum_line": 263.0,
+   "share_half": 0.375,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2006-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 16,
+   "first_kickoff_gameday": "2006-09-07"
+  },
+  "2007": {
+   "teams": 32,
+   "sum_line": 257.5,
+   "share_half": 0.40625,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2007-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 16,
+   "first_kickoff_gameday": "2007-09-06"
+  },
+  "2008": {
+   "teams": 32,
+   "sum_line": 252.0,
+   "share_half": 0.625,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2008-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 16,
+   "first_kickoff_gameday": "2008-09-04"
+  },
+  "2009": {
+   "teams": 32,
+   "sum_line": 259.5,
+   "share_half": 0.53125,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2009-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 16,
+   "first_kickoff_gameday": "2009-09-10"
+  },
+  "2010": {
+   "teams": 32,
+   "sum_line": 256.5,
+   "share_half": 0.53125,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2010-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 16,
+   "first_kickoff_gameday": "2010-09-09"
+  },
+  "2011": {
+   "teams": 32,
+   "sum_line": 260.5,
+   "share_half": 0.59375,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2011-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 16,
+   "first_kickoff_gameday": "2011-09-08"
+  },
+  "2012": {
+   "teams": 32,
+   "sum_line": 262.5,
+   "share_half": 0.34375,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2012-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 16,
+   "first_kickoff_gameday": "2012-09-05"
+  },
+  "2013": {
+   "teams": 32,
+   "sum_line": 263.0,
+   "share_half": 0.6875,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2013-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 16,
+   "first_kickoff_gameday": "2013-09-05"
+  },
+  "2014": {
+   "teams": 32,
+   "sum_line": 261.5,
+   "share_half": 0.46875,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2014-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 16,
+   "first_kickoff_gameday": "2014-09-04"
+  },
+  "2015": {
+   "teams": 32,
+   "sum_line": 262.5,
+   "share_half": 0.65625,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2015-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 16,
+   "first_kickoff_gameday": "2015-09-10"
+  },
+  "2016": {
+   "teams": 32,
+   "sum_line": 261.5,
+   "share_half": 0.65625,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2016-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 16,
+   "first_kickoff_gameday": "2016-09-08"
+  },
+  "2017": {
+   "teams": 32,
+   "sum_line": 259.0,
+   "share_half": 0.6875,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2017-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 16,
+   "first_kickoff_gameday": "2017-09-07"
+  },
+  "2018": {
+   "teams": 32,
+   "sum_line": 260.5,
+   "share_half": 0.59375,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2018-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 16,
+   "first_kickoff_gameday": "2018-09-06"
+  },
+  "2019": {
+   "teams": 32,
+   "sum_line": 259.5,
+   "share_half": 0.40625,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2019-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 16,
+   "first_kickoff_gameday": "2019-09-05"
+  },
+  "2020": {
+   "teams": 32,
+   "sum_line": 262.5,
+   "share_half": 0.78125,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2020-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 16,
+   "first_kickoff_gameday": "2020-09-10"
+  },
+  "2021": {
+   "teams": 32,
+   "sum_line": 275.5,
+   "share_half": 0.34375,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2021-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 17,
+   "first_kickoff_gameday": "2021-09-09"
+  },
+  "2022": {
+   "teams": 32,
+   "sum_line": 272.5,
+   "share_half": 0.65625,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2022-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 17,
+   "first_kickoff_gameday": "2022-09-08"
+  },
+  "2023": {
+   "teams": 32,
+   "sum_line": 275.5,
+   "share_half": 0.90625,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2023-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 17,
+   "first_kickoff_gameday": "2023-09-07"
+  },
+  "2024": {
+   "teams": 32,
+   "sum_line": 270.0,
+   "share_half": 1.0,
+   "sources": [
+    "not_tracked"
+   ],
+   "source_dates": [
+    "2024-08-30T00:00:00.000000+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 17,
+   "first_kickoff_gameday": "2024-09-05"
+  },
+  "2025": {
+   "teams": 32,
+   "sum_line": 272.0,
+   "share_half": 1.0,
+   "sources": [
+    "draftkings"
+   ],
+   "source_dates": [
+    "2025-09-01T06:32:07.429730+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 17,
+   "first_kickoff_gameday": "2025-09-04"
+  },
+  "2026": {
+   "teams": 32,
+   "sum_line": 273.0,
+   "share_half": 1.0,
+   "sources": [
+    "draftkings"
+   ],
+   "source_dates": [
+    "2026-09-07T06:24:59.045987+00:00"
+   ],
+   "teams_equal_schedule": true,
+   "games_per_team": 17,
+   "first_kickoff_gameday": "2026-09-09"
+  }
+ }
+}
