@@ -202,3 +202,31 @@ receiving-yards forecasts for regular WRs from about 37-70 yards to under 1.
 - **Result (2026-11-18, Will chose this option):** B-1.1's Test S ran once on 2024-2025 at 0.05 / 6 / 2: PASS in all
   six markets (`docs/engine/test_s_engine_B-1.1.md`). B-1.1 replaces B-1.0 in Test M and the paper fills from week 11;
   Test M's level stays 0.05 / 2.
+
+## Amendment 2026-12-17: how week 12 and later weeks with missing snapshots count (clarification, same sample)
+Written and committed before the forecasts of weeks 12 and 14 are built. Will approved this option on 2026-12-17 after
+the options in `audit/engine_test_m_2026-12-17/test_m_status_and_options.md` (project files) were laid out. **Seen before
+this was written, so on the record:** the week-11 interim (352 props, `docs/engine/test_m_interim.md`), saved forecasts for
+weeks 11 and 13, and `docs/engine/b12_vs_b11_2026.md`, which reconstructs weeks 11-13 including week 12 with the nflverse
+injury report. Nothing below was chosen from those numbers; it only says how the rules already frozen apply to missing data.
+
+- **What was found:** no DraftKings or injury snapshot was saved between 2026-11-25 01:16 UTC and 2026-12-03 23:00 UTC. Of
+  week 12's 16 games, 5 (GB@LA, CHI@DET, PHI@DAL, KC@BUF, DEN@PIT) have both an injury snapshot and a DraftKings snapshot
+  stamped before kickoff and within 72 hours of it (199 props after the price screens, before player matching). The other 11
+  have neither. Week 13: 12 of 14 games have both; HOU@PIT and DAL@SEA have no DraftKings snapshot.
+- **Clarification:** the frozen sample (weeks 11-18, 8 weeks) and every other rule are unchanged. A week counts as one of the
+  8 weeks when at least one of its games has both snapshots and so enters the sample under the existing rules ("a game with
+  no such snapshot is not forecast and leaves the sample for both engines"; "a week with none makes the test inconclusive").
+  Week 12 is built from those 5 games, and any later week is treated the same way. A week with no game having both is a week
+  with none. The 2,000-prop minimum still decides pass or inconclusive.
+- **Stated in advance:** week 12's DraftKings lines are 24-67 hours old at kickoff, and week 13's 67-70 hours (the frozen rule
+  allows 72). They are not closing lines. Per-week line ages are reported with the result.
+- **Inputs check before any build:** week 12 and 14 forecasts are built from saved snapshots plus nflverse tables downloaded at
+  run time. Before building, the downloaded 2026 rows for weeks before the target week are compared with the rows saved with
+  the week-11 and week-13 builds (`inputs/` in each week's folder); any difference is reported with the forecasts, and both
+  versions' numbers are shown if it matters (the standing rule above).
+- **Not changed:** engines (A-1.0, B-1.1), level (0.05 / 2), statistic, screens, matching, the single `--grade` run after week
+  18, and the rule that interim looks are descriptive. Option of dropping week 12, declaring the test inconclusive now, or a
+  2027 replacement are not adopted; a 2027 test would need its own pre-registration.
+- **Operational:** the Engine Test M workflow is not dispatched until this amendment is committed on `main`. Weeks 15-18 need a
+  DraftKings and an injury snapshot stamped before each game's kickoff; a game without them leaves the sample.
