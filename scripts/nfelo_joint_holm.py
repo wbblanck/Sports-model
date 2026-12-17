@@ -55,9 +55,13 @@ def main() -> None:
         for r in rejected:
             o = own.get(r["id"])
             ot = "n/a" if o is None else ("rejected" if o[1] else "not rejected")
-            L.append(f"| {r['rank']} | {r['id']} {r['description']} | {fmt_p(r['p'])} | {r['level']:.6f} | {ot} |")
+            mc = " **(resolution-limited, see below)**" if J.resolution_limited(r) else ""
+            L.append(f"| {r['rank']} | {r['id']} {r['description']}{mc} | {fmt_p(r['p'])} | {r['level']:.6f} | {ot} |")
     else:
         L.append("None.")
+    lim = [r["id"] for r in res if J.resolution_limited(r)]
+    L.append(f"\nResolution-limited (p-value rests on 10 or fewer resamples, so its Monte Carlo noise is as large as p itself; "
+             f"descriptive flag, changes no decision): {', '.join(lim) if lim else 'none'}.\n")
     L.append("\n## Statistics with a p-value, in Holm order\n")
     L.append("| Rank | Statistic | Sidedness | p entered | Joint level | Joint | Own family level | Own family | Note |\n|---|---|---|---|---|---|---|---|---|")
     for r in done:
@@ -65,7 +69,7 @@ def main() -> None:
         ol = "n/a" if o is None else f"{o[0]:.4f}"
         orr = "n/a" if o is None else ("rejected" if o[1] else "not rejected")
         L.append(f"| {r['rank']} | {r['id']} {r['description']} | {r['sidedness']} | {fmt_p(r['p'])} | {r['level']:.6f} | "
-                 f"{'**rejected**' if r['reject'] else 'not rejected'} | {ol} | {orr} | {r['note']} |")
+                 f"{'**rejected**' if r['reject'] else 'not rejected'} | {ol} | {orr} | {r['note']}{'; resolution-limited' if J.resolution_limited(r) else ''} |")
     L.append("\n## Pending and untestable statistics (p = 1 until their registered run)\n")
     L.append("| Test | Statistic | Sidedness | Registered resamples | Sample / when | Source |\n|---|---|---|---|---|---|")
     for r in (x for x in rows if x["status"] != "done"):
@@ -103,6 +107,7 @@ def main() -> None:
         "alpha": J.ALPHA, "m": m, "ledger_sha256": digest, "as_of": as_of,
         "n_done": len(done), "n_pending": len(pend), "n_untestable": len(untest),
         "rejected": [r["id"] for r in rejected],
+        "resolution_limited": [r["id"] for r in res if J.resolution_limited(r)],
         "order": [{"rank": r["rank"], "id": r["id"], "p": r["p"], "level": r["level"], "reject": r["reject"],
                    "status": r["status"]} for r in res if r["status"] == "done"],
         "tests": fam_json,

@@ -131,9 +131,11 @@ def test_ledger_done_rows_and_own_family_verdicts_match_the_reports():
                            "T5.FG", "T5.PUNT", "T5.KO", "T5.MARGIN", "T5.SLOPE",
                            "T12.HM(L)", "T12.HM(R)", "T12.HQ(L)", "T12.HQ(R)",
                            "T16.M1", "T16.M2", "T16.M3", "T16.M4", "T16.Q1", "T16.Q2", "T16.Q3", "T16.Q4", "T6.P1", "T6.P2", "T8.P1", "T8.P2", "T4.P1", "T4.P2",
-                           "T2.H1", "T2.H3", "T2.H4", "T2.H5"])
+                           "T2.H1", "T2.H3", "T2.H4", "T2.H5",
+                           "T13.E1(A)", "T13.E2(A)", "T13.E3(A)", "T13.E1(B)", "T13.E2(B)", "T13.E3(B)"])
     own = J.own_family_holm(rows)
-    assert {k for k, (_, rej) in own.items() if rej} == {"T1.H2", "T14.T1", "T5.PUNT", "T4.P1", "T2.H3"}   # as the reports state
+    assert {k for k, (_, rej) in own.items() if rej} == {"T1.H2", "T14.T1", "T5.PUNT", "T4.P1", "T2.H3",
+                                                           "T13.E3(A)", "T13.E3(B)"}   # as the reports state
     assert own["T1.H2"][0] == pytest.approx(0.0125) and own["T14.T1"][0] == pytest.approx(0.0125)
     assert own["T5.PUNT"][0] == pytest.approx(0.01)      # first step of a family of five
     assert own["T1.H4"][0] == pytest.approx(0.05 / 3) and own["T7.S2"][0] == pytest.approx(0.025)
@@ -149,7 +151,7 @@ def test_ledger_done_rows_and_own_family_verdicts_match_the_reports():
 
 def test_ledger_joint_result_today():
     res = J.joint_holm(J.load_ledger())
-    assert {r["id"] for r in res if r["reject"]} == {"T14.T1"}
+    assert {r["id"] for r in res if r["reject"]} == {"T14.T1", "T13.E3(A)", "T13.E3(B)"}
     top = res[0]
     assert top["id"] == "T14.T1" and top["level"] == pytest.approx(0.05 / 70)
     assert all(r["p"] == 1.0 for r in res if r["status"] != "done")
@@ -161,3 +163,14 @@ def test_untestable_stays_in_the_joint_family_but_not_the_own_one():
     assert out["T1.b"]["p"] == 1.0 and not out["T1.b"]["reject"] and out["T1.a"]["level"] == pytest.approx(0.05 / 3)
     assert set(J.own_family_holm(rows)) == {"T1.a", "T1.c"}
     assert J.own_family_holm(rows)["T1.a"][0] == pytest.approx(0.025)             # family of two, not three
+
+
+def test_resolution_flag_is_descriptive_and_counts_draws():
+    assert J.resolution_limited(_row("a", 1, 0.0005, B=2000))             # 1 draw of 2,000
+    assert J.resolution_limited(_row("a", 1, 0.0, B=10000))
+    assert not J.resolution_limited(_row("a", 1, 0.01, B=4000))           # 40 draws
+    assert not J.resolution_limited(_row("a", 1, status="pending"))
+    r = _row("a", 1, 0.0005, B=2000); r["resamples"] = "sign-flip"
+    assert not J.resolution_limited(r)
+    flagged = {r["id"] for r in J.load_ledger() if J.resolution_limited(r)}
+    assert {"T14.T1", "T13.E3(A)", "T13.E3(B)", "T5.PUNT"} <= flagged
