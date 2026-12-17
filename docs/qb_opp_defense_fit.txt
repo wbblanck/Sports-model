@@ -1,0 +1,31 @@
+U refit: q 500, c 0.500, log loss 0.62521 (committed batch 1: q 400, c 0.5)
+P (180, 200, 0.5): best q 500, log loss 0.62518
+P (180, 200, 1.0): best q 500, log loss 0.62516
+P (180, 600, 0.5): best q 500, log loss 0.62519
+P (180, 600, 1.0): best q 500, log loss 0.62517
+P (180, 1800, 0.5): best q 500, log loss 0.62520
+P (180, 1800, 1.0): best q 500, log loss 0.62519
+P (365, 200, 0.5): best q 500, log loss 0.62517
+P (365, 200, 1.0): best q 500, log loss 0.62514
+P (365, 600, 0.5): best q 500, log loss 0.62518
+P (365, 600, 1.0): best q 500, log loss 0.62515
+P (365, 1800, 0.5): best q 500, log loss 0.62519
+P (365, 1800, 1.0): best q 500, log loss 0.62518
+P (730, 200, 0.5): best q 500, log loss 0.62516
+P (730, 200, 1.0): best q 500, log loss 0.62511
+P (730, 600, 0.5): best q 500, log loss 0.62517
+P (730, 600, 1.0): best q 500, log loss 0.62513
+P (730, 1800, 0.5): best q 500, log loss 0.62518
+P (730, 1800, 1.0): best q 500, log loss 0.62515
+P chosen (730, 200, 1.0): q 500, log loss 0.62511; across settings [0.6251118966266045, 0.6251987777609684]
+J (180, 200): best q 550, log loss 0.62522
+J (180, 600): best q 600, log loss 0.62513
+J (180, 1800): best q 600, log loss 0.62505
+J (365, 200): best q 450, log loss 0.62553
+J (365, 600): best q 450, log loss 0.62551
+J (365, 1800): best q 450, log loss 0.62547
+J (730, 200): best q 400, log loss 0.62552
+J (730, 600): best q 400, log loss 0.62552
+J (730, 1800): best q 400, log loss 0.62553
+J chosen (180, 1800): q 600, log loss 0.62505; across settings [0.6250526806672347, 0.6255341555781494]
+Power on fit seasons: {"M_P": {"mean": -4.484339385681942e-05, "se": 0.0020662626077208243, "detectable": 0.006896576017363382}, "M_J": {"mean": 0.000169223501384719, "se": 0.005969274445812217, "detectable": 0.019923679996057323}, "Q_P": {"mean": 9.14717941323976e-05, "se": 5.39888380494371e-05, "detectable": 0.00018019884031476928}, "Q_J": {"mean": -0.0013762993227612534, "se": 0.00021443773763250794, "detectable": 0.000715730010816626}}
