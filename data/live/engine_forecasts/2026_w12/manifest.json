@@ -1,0 +1,109 @@
+{
+ "accounting_violations": {},
+ "commit": "37fc4586d0cfb3f170fc52e3cc78ceb44dbd331d",
+ "engine_a_frozen_matches": true,
+ "engine_b_frozen_matches": true,
+ "engines": {
+  "A": "A-1.0",
+  "B": "B-1.1"
+ },
+ "fit_tune_features_match_reported": false,
+ "games": {
+  "2026_12_ATL_MIN": {
+   "injury_snapshot": null,
+   "kickoff_et": "2026-11-29 13:00"
+  },
+  "2026_12_BAL_HOU": {
+   "injury_snapshot": null,
+   "kickoff_et": "2026-11-29 13:00"
+  },
+  "2026_12_CAR_TB": {
+   "injury_snapshot": null,
+   "kickoff_et": "2026-11-30 20:15"
+  },
+  "2026_12_CHI_DET": {
+   "absent_listed": 64,
+   "injury_snapshot": "20261125T0116Z_w12.json.gz",
+   "kickoff_et": "2026-11-26 13:00"
+  },
+  "2026_12_DEN_PIT": {
+   "absent_listed": 64,
+   "injury_snapshot": "20261125T0116Z_w12.json.gz",
+   "kickoff_et": "2026-11-27 15:00"
+  },
+  "2026_12_GB_LA": {
+   "absent_listed": 64,
+   "injury_snapshot": "20261125T0116Z_w12.json.gz",
+   "kickoff_et": "2026-11-25 20:00"
+  },
+  "2026_12_KC_BUF": {
+   "absent_listed": 64,
+   "injury_snapshot": "20261125T0116Z_w12.json.gz",
+   "kickoff_et": "2026-11-26 20:20"
+  },
+  "2026_12_LV_CLE": {
+   "injury_snapshot": null,
+   "kickoff_et": "2026-11-29 20:20"
+  },
+  "2026_12_NE_LAC": {
+   "injury_snapshot": null,
+   "kickoff_et": "2026-11-29 16:05"
+  },
+  "2026_12_NO_CIN": {
+   "injury_snapshot": null,
+   "kickoff_et": "2026-11-29 13:00"
+  },
+  "2026_12_NYG_IND": {
+   "injury_snapshot": null,
+   "kickoff_et": "2026-11-29 13:00"
+  },
+  "2026_12_NYJ_MIA": {
+   "injury_snapshot": null,
+   "kickoff_et": "2026-11-29 13:00"
+  },
+  "2026_12_PHI_DAL": {
+   "absent_listed": 64,
+   "injury_snapshot": "20261125T0116Z_w12.json.gz",
+   "kickoff_et": "2026-11-26 16:30"
+  },
+  "2026_12_SEA_SF": {
+   "injury_snapshot": null,
+   "kickoff_et": "2026-11-29 16:25"
+  },
+  "2026_12_TEN_JAX": {
+   "injury_snapshot": null,
+   "kickoff_et": "2026-11-29 13:00"
+  },
+  "2026_12_WAS_ARI": {
+   "injury_snapshot": null,
+   "kickoff_et": "2026-11-29 16:25"
+  }
+ },
+ "games_without_snapshot": [
+  "2026_12_ATL_MIN",
+  "2026_12_BAL_HOU",
+  "2026_12_NO_CIN",
+  "2026_12_NYG_IND",
+  "2026_12_NYJ_MIA",
+  "2026_12_TEN_JAX",
+  "2026_12_NE_LAC",
+  "2026_12_SEA_SF",
+  "2026_12_WAS_ARI",
+  "2026_12_LV_CLE",
+  "2026_12_CAR_TB"
+ ],
+ "inputs_sha256": {
+  "depth": "42d889521edb8d0685a3f3a9d920136550a6dd71d6b1daf8d9741a7f3d664bf2",
+  "pbp": "af202aa814d2e0ff5da1b12ed1971bdddf9d454c24c71758885f190594d6455d",
+  "rosters": "ae1ec58cbf382328b383e32328da26a4105c5992d58f2904b16c72bb55311345",
+  "sched": "9bb169d730175649c6dc47739c6af5613ef0243956fbfba581625ca61ae6a3ac",
+  "snaps": "a1560112e1a90c1b21be37ad05d9fbcef3d104808b363f09849bbc4dded40854",
+  "stats": "603b9d5820131c6aab47e46bd5313e1c0edc558fcc63c6805203cd0e597e632d"
+ },
+ "player_games": 186,
+ "run_utc": "2026-12-17T00:45:39+00:00",
+ "season": 2026,
+ "sims": 4000,
+ "target_rows_sha256": "89402f3156ca2d8b0c6774f2de01cb9408f497ebbbd05333fb97995d1366ae3d",
+ "week": 12
+}
