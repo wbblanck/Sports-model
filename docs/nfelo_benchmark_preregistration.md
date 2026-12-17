@@ -89,8 +89,8 @@ slope and bias of m on each forecast (a scale mismatch shows here); win-probabil
 **nfelo against the close** ((m - close) on (nfelo - close)); latest-row sensitivity; MAE by ledger version label; counts dropped by each rule.
 
 **External validation:** (1) an independent code path for H1 and H2, Diebold-Mariano with the Harvey-Leybourne-Newbold correction
-(`paired.dm_hln`), whose p-value is reported next to the permutation p; (2) R's `forecast::dm.test` was the preferred second tool but R is not installed in this
-environment, so it is not run unless Will wants it set up; (3) a public NFL forecast tracker carrying nfelo for the same games was not checked: its host is
+(`paired.dm_hln`), whose p-value is reported next to the permutation p; (2) R's `forecast::dm.test` (R and the `forecast` package installed from the Ubuntu archive in the run session; `scripts/dm_check.R`). On a synthetic case R and `paired.dm_hln` gave the same statistic and p-value (2.3509; 0.0195086 vs 0.0195086) before any real data was used; the R values for H1 and H2 are reported next to the Python ones, and a disagreement beyond 1e-4 in p is reported as such; 
+  (3) a public NFL forecast tracker carrying nfelo for the same games was not checked: its host is
 not reachable from this sandbox, so Will would have to supply its numbers.
 
 ## Power (computed in this session; planning values only)
