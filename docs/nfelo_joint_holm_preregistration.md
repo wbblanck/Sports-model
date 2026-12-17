@@ -6,7 +6,7 @@ Test numbers follow Will's list of 18 candidate tests from the nfelo-family revi
 
 ## 1. Status and what was known when this was written
 
-This amendment was written **after** some per-test results existed, so it is not a blind pre-registration for those. Sixteen of the seventy statistics already have p-values (tests 1, 7, 9, 10, 14, 15). I knew those p-values when I chose the family. What keeps the choice from depending on them: the inclusion rule in section 2 is mechanical (it reads each registration's own text, not a p-value), the family is **stricter** than the per-test families (section 6 proves no new rejection can arise), and nothing about the pending tests was read. The other fifty-four statistics are unrun, or their run has not finished: their runs happen after this commit, or are recorded here with the time they ran if a thread finishes first (git timestamps decide).
+This amendment was written **after** some per-test results existed, so it is not a blind pre-registration for those. Sixteen of the seventy statistics already had p-values when I chose the family (tests 1, 7, 9, 10, 14, 15), and I knew them. Nine more (tests 5 and 12) were added to the ledger afterward, from confirm runs that finished at 15:12 and 15:18 UTC the same day, after the family and its rules were written and committed; they are entered under the rules as written and did not shape them. What keeps the choice from depending on them: the inclusion rule in section 2 is mechanical (it reads each registration's own text, not a p-value), the family is **stricter** than the per-test families (section 6 proves no new rejection can arise), and nothing about the pending tests was read. The remaining statistics were unrun when this was written, or their run had not finished: their runs happen after this commit, or are recorded here with the time they ran if a thread finishes first (git timestamps decide).
 
 ## 2. The family
 
@@ -71,15 +71,15 @@ Holm is valid under any dependence between the p-values, and it does not use the
 
 ## 9. Where it stands today
 
-The combined table (as of the ledger's last entry, 2026-12-17) has 16 p-values and 54 pending. At M = 70 one statistic is rejected: test 14 T1 (who-plays cross-entropy, p reported 0.0, entered as 1/10,001, against 0.000714). Test 14's own verdict stays "not shown", because its registered pass rule needs T1 and T2 and T2 is not rejected. Test 1 H2 (p 0.0070), rejected in its own family of four, is not rejected jointly. The other fourteen with p-values are not rejected at either level. These sentences read the table and nothing more.
+The combined table (as of the ledger's last entry, 2026-12-17) has 25 p-values and 45 pending. At M = 70 one statistic is rejected: test 14 T1 (who-plays cross-entropy, p reported 0.0, entered as 1/10,001, against 0.000714). Test 14's own verdict stays "not shown", because its registered pass rule needs T1 and T2 and T2 is not rejected. Two statistics rejected in their own families are not rejected jointly: test 5 PUNT (p 0.00100, own level 0.01, joint level 0.000725 at rank 2) and test 1 H2 (p 0.0070, own level 0.0125). The other 22 with p-values are not rejected at either level, test 12's four hypotheses included (p used 0.366, 0.5327, 0.4188, 0.4130). These sentences read the table and nothing more.
 
 ## 10. What this does not do
 
-It runs no test, rereads no outcome data, and approves no run. The confirm runs that their own notes say wait for Will's go (tests 4, 5, 6, 16, 17 and 18) keep that gate, and the others keep whatever gate their registration states. The runs fixed to a date (tests 2 and 3, after week 18 and on or after 2027-01-13) keep their dates. If Will wants the waiting confirms run together, that is a separate go from him per test.
+It runs no test, rereads no outcome data, and approves no run. The confirm runs that their own notes say wait for Will's go (tests 4, 6, 16, 17 and 18) keep that gate, and the others keep whatever gate their registration states. The runs fixed to a date (tests 2 and 3, after week 18 and on or after 2027-01-13) keep their dates. If Will wants the waiting confirms run together, that is a separate go from him per test.
 
 ## 11. Known limits
 
-- The ledger p-values were transcribed by me from the reports named in each row, to their reported digits (three or four digits for most). The reports of tests 1, 7, 9, 10, 14, 15 are on open pull requests (#44/#61, #53, #51, #45, #58, #56); each thread owner can check its rows.
+- The ledger p-values were transcribed by me from the reports named in each row, to their reported digits (three or four digits for most). The reports of tests 1, 5, 7, 9, 10, 12, 14, 15 are on open pull requests (#44/#61, #49, #53, #51, #45, #55, #58, #56); each thread owner can check its rows. Tests 5 and 12 were checked against their result documents at the heads fetched 2026-12-17 15:18 UTC.
 - Test 15's four p-values are sign-flip p-values from a sample of 92 first-time starters, as registered.
 - Test 18 and test 2 have registrations whose families were amended after their first drafts; the counts here are from the versions fetched 2026-12-17. A later amendment that changes a count needs a dated amendment here, before its data are read.
 - Mixed one-sided and two-sided p-values share one alpha. A two-sided statistic at a given p is harder to reject than a one-sided one at the same p. That was each registration's own choice and is kept.
