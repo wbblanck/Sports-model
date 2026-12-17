@@ -75,3 +75,45 @@ The 2027 regular season is the first data no one has seen for any of these tests
 - The term assumes a team stays on its home clock. Teams that arrive days early partly adapt, so a null here would not speak to travel in general; this test measures only this schedule-based definition.
 - The confirm seasons are a repeat look. The G2 configuration is used for consistency with Part B; results do not transfer automatically to other configurations or to the engine's step-C settings.
 - X overlaps with other pending nfelo tests that use the same fair margins (surface mismatch, home-field refit, week-1 term). Each is its own pre-registration; no joint model is fitted here.
+
+## Amendment 1 (2026-12-17, before Step 0; still no outcome, residual, spread or kickoff-time value read)
+Will asked how an expert in the field and in this repo would draft this test. I then searched the literature, which I had not done before writing the original text. **Read this session:** the abstracts of Smith, Guilleminault and Efron 1997 (PMID 9381059) and Roy and Forest 2018 (J Sleep Res 27:86-89, PMID 28568314), and the full text of Smith, Efron, Mah and Malhotra, *Sleep* 2013;36(12):1999-2001 (PMC3825451). Brager and Mistovich 2017 (PMID 27893483, title only) was not read. **No outcome is predicted.** The published sign is used only to say which direction the pass rule checks; the reverse sign is reported as such.
+
+What the 2013 paper did (read from its Methods and Results): NFL games since 1970 between an East Coast team (home field in the Eastern zone) and a West Coast team (Pacific zone), starting after 8 pm Eastern, any day of the week, home and away games; 106 games (17 EC teams, 6 WC teams), plus 293 daytime games (1 pm and 4 pm Eastern) of the same match-ups as control. Outcome x = WC score minus EC score plus the point spread (positive = West beat the spread), pushes removed, point spread taken closest to game time. One-sample t-test of x against 0; chi-square of the evening versus daytime cover split; linear regression for year, home field, game time and point spread. Their reported figures: WC beat the spread in 70 vs 36 evening games and 143 vs 150 daytime games; mean x 5.26 (SE 1.33, n = 106) evening and 0.16 (SE 0.80, n = 293) daytime; Set 1 = 1970-94 (n = 64), Set 2 = 1995-2011 (n = 42). Roy and Forest (5 seasons, three leagues) report direction (west, east, same zone) and number of zones by day and evening, with a trend only for the NFL (F = 2.86, p = 0.058). The press release summarising Smith 2013 says performance peaks in the late afternoon; I did not find that in the paper's Methods. My 14:00 reference came from nfelohfa, not from that rationale.
+
+### What changes
+1. **New primary P1, a replication of the published exposure on the closing line.** No parameter is fitted, so there is no explore step: the hypothesis was fixed by the 2013 paper from data ending in 2011.
+   - *Exposure:* a regular-season game (weeks 1-18) whose home and away teams are one Eastern-zone team (BUF MIA NE NYJ NYG PHI BAL WAS PIT CLE CIN ATL CAR JAX TB DET IND) and one Pacific-zone team (LV, LA, LAC, SEA, SF; OAK, SD, STL under their old codes where the pinned file uses them), non-neutral, with the nflverse kickoff clock (Eastern, daylight saving as recorded) at 20:00 or later. "After 8 pm EST" is ambiguous between the printed clock and fixed standard time; the printed clock is the registered reading, and a fixed-EST reading (20:00 EST = 21:00 EDT) is a descriptive variant.
+   - *Control:* the same Eastern-versus-Pacific match-ups with the kickoff clock from 12:30 to 17:00 inclusive.
+   - *Outcome x:* (Pacific team score minus Eastern team score) plus the spread in the Pacific team's favour, from the nflverse `spread_line` closing spread. The sign convention of `spread_line` is verified on hand cases in Step 0, not assumed. Pushes removed, as in Smith.
+   - *Seasons:* 2012-2025 regular season, run once. These start after the 2011 end of the published sample and are not the 2022-2025 games used for the simulator work, but the 2012-2016 games were read for earlier tests in this repo (Elo, key numbers; none used kickoff time or time zone). 2026 weeks 2-12 are descriptive only; 2026 weeks 14-18 are not read.
+   - *Statistic:* the mean of x over evening games, and the difference in mean x between evening and daytime games. Season-cluster bootstrap, 4,000 resamples, seed 7, two-sided 95% intervals and p-values.
+   - *Pass:* both intervals entirely above zero (West advantage as published), with the Holm-adjusted larger of the two p-values below 0.05. If either interval includes zero the result is inconclusive; an interval entirely below zero is reported as the opposite sign.
+2. **Family and correction.** The family is now two: P1 (above) and P2 (the continuous X term on the simulator fair margin, unchanged from the original sections). Holm at 0.05 across the two. The earlier "family of 1" statement is replaced.
+3. **P2 keeps its definitions and seasons.** Its reference hour stays 14:00 as the registered primary because nothing may be changed after seeing data; 16:00 and 18:00 references are added to the descriptive variants, since the paper's late-afternoon rationale (as quoted in the press release only) points later.
+4. **Added descriptive items (reported whatever they show):**
+   - Smith's regression on the P1 sample: x on year, Pacific team at home, kickoff clock and spread size.
+   - Direction by zones table in Roy and Forest's style: visitor west-to-east, east-to-west, same zone, by day and evening, using all zone pairs, cover rate and mean x against the closing spread, with n.
+   - Pacific team home versus away within evening games; Thursday, Sunday and Monday nights separately.
+   - Controls: rest-day difference (nflverse `home_rest`, `away_rest`) and an indicator for a Denver home game, since altitude and travel distance are not in the repo's data. No travel-distance control is claimed.
+   - Mountain and Central zone teams in the direction table (Smith used only Eastern and Pacific).
+   - The same exposure scored against the simulator fair margin (2022-2025) and against a second close from lines.csv (test 1) if both can be joined without committing any greerreNFL file.
+   - Within-team view: each Pacific team's evening minus daytime mean x.
+
+### Known answers added
+- *Spread sign:* hand-built cases (home favoured by 3, home wins by 7 gives a home cover of 4; the same seen from the away side gives -4; the Pacific team as visitor and as host) pass before real games are scored.
+- *Exposure rule on Smith's own period:* applied to 1999-2011 schedule rows only (inside Smith's sample, so not held out), the rule must give no more than 42 qualifying evening games (Smith's Set 2, 1995-2011). A larger count means my definition differs from his: the run stops and a dated note fixes it before any 2012-2025 result is read. This step reads schedule rows only, not scores or spreads.
+- Planted effect and pure-noise checks as in the original list, applied to P1's code (noise sd 13.7, the SD implied by Smith's reported SE and n).
+
+### Power (replaces the original power paragraph for P1)
+Smith's reported SE and n imply an SD of x of about 13.7 points (1.33 times the square root of 106, computed this session). With N qualifying 2012-2025 evening games, the smallest mean x detectable at two-sided 0.05 and 80% power is about 2.8 times 13.7 divided by the square root of N. Step 0 counts N from the schedule alone and writes the resulting detectable effect beside the result. If the 2012-2025 sample cannot detect an effect of the size Smith published (5.26), the report says so beside the result. P2's power paragraph is unchanged.
+
+### Fresh check
+The 2027 regular season is the first data no one has seen for any of these tests. The frozen P1 rule and the frozen P2 coefficients could be scored on 2027 games after the season. Needs Will's yes before it is added.
+
+### Order of work (replaces the original list)
+1. Commit this amendment. 2. Step 0 (schedule rows and column names only): Eastern-clock reading of `gametime`, counts of qualifying evening and daytime games per season, the 1999-2011 count check above, zone coverage, missing `gametime`. 3. Known-answer tests. 4. P2 explore fit and power for both parts, frozen and committed. 5. **P1 and P2 confirm runs only after Will says so**, once each; the scripts refuse to run if their outputs exist. 6. Results written without editorial beyond the criteria above.
+
+### Disclosures added
+- I read the 2013 paper's results (including its reported cover counts and means) before fixing these definitions. The definitions follow the paper's Methods, not its results; the choices that are mine (clock reading, 12:30-17:00 control window, 2012 start, Holm family of two) were fixed before any 2012-2025 value was read.
+- The confirm seasons for P2 remain a repeat look. P1's seasons were not used for any time or zone test before, but 2012-2016 were read for other tests.
