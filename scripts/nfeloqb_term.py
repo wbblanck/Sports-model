@@ -20,7 +20,7 @@ import polars as pl
 
 from nflbet import config
 from nflbet.ats import elo as E
-from nflbet.ats import nfeloqb_term as T
+from nflbet.gamesim import nfeloqb_term as T
 from nflbet.gamesim import personnel as P
 
 BT = config.ROOT / "data" / "backtests"

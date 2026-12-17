@@ -3,7 +3,7 @@ import numpy as np
 import polars as pl
 
 from nflbet.ats import elo as E
-from nflbet.ats import nfeloqb_term as T
+from nflbet.gamesim import nfeloqb_term as T
 from nflbet.gamesim import personnel as P
 
 D0 = P._day("2020-09-01")
