@@ -42,11 +42,18 @@ def x_term(gameday, hours, home, away, location, ref=REF_HOUR):
     return abs(body_hour(gameday, hours, away) - ref) - abs(body_hour(gameday, hours, home) - ref)
 
 
+def x_rows(rows, ref=REF_HOUR):
+    """rows: dicts with season, weekday, gameday, gametime, home_team, away_team, location. Returns (hours, X) lists. Uses no outcome column."""
+    hours = [clock_hours(r["gametime"], r["weekday"], r["season"]) for r in rows]
+    xs = [x_term(r["gameday"], h, r["home_team"], r["away_team"], r["location"], ref) for r, h in zip(rows, hours)]
+    return hours, xs
+
+
 def add_x(df, ref=REF_HOUR):
-    """df: pandas frame with season, weekday, gameday, gametime, home_team, away_team, location. Adds hours and X. Uses no outcome column."""
+    """Same for a pandas frame (used by the explore and confirm scripts): adds hours and X."""
     out = df.copy()
-    out["hours"] = [clock_hours(g, w, s) for g, w, s in zip(out.gametime, out.weekday, out.season)]
-    out["X"] = [x_term(gd, h, ht, at, loc, ref) for gd, h, ht, at, loc in zip(out.gameday, out.hours, out.home_team, out.away_team, out.location)]
+    cols = ["season", "weekday", "gameday", "gametime", "home_team", "away_team", "location"]
+    out["hours"], out["X"] = x_rows(out[cols].to_dict("records"), ref)
     return out
 
 

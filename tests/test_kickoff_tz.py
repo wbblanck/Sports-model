@@ -4,7 +4,6 @@ import sys
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -13,9 +12,12 @@ import kickoff_tz as K  # noqa: E402
 CACHE = "/mnt/project-files/data_snapshots/nflverse_cache_2026-12-10/schedules.parquet"
 
 
+def row(day, t, home, away, loc="Home", weekday="Sunday", season=2022):
+    return dict(season=season, weekday=weekday, gameday=day, gametime=t, home_team=home, away_team=away, location=loc)
+
+
 def X(day, t, home, away, loc="Home", weekday="Sunday", season=2022):
-    df = pd.DataFrame([dict(season=season, weekday=weekday, gameday=day, gametime=t, home_team=home, away_team=away, location=loc)])
-    return float(K.add_x(df).X.iloc[0])
+    return float(K.x_rows([row(day, t, home, away, loc, weekday, season)])[1][0])
 
 
 def test_hand_cases_x():
@@ -27,8 +29,7 @@ def test_hand_cases_x():
 
 
 def test_missing_clock_is_zero():
-    df = pd.DataFrame([dict(season=2022, weekday="Sunday", gameday="2022-10-02", gametime=None, home_team="NE", away_team="SF", location="Home")])
-    assert K.add_x(df).X.iloc[0] == 0.0
+    assert K.x_rows([row("2022-10-02", None, "NE", "SF")])[1][0] == 0.0
 
 
 def test_arizona_dst():
@@ -45,9 +46,9 @@ def test_monday_2005_clock():
 def test_zone_table_covers_all_codes():
     if not os.path.exists(CACHE):
         pytest.skip("pinned cache not mounted")
-    d = pd.read_parquet(CACHE, columns=["season", "home_team", "away_team"])
-    d = d[d.season >= 2017]
-    assert (set(d.home_team) | set(d.away_team)) <= set(K.ZONE)
+    import polars as pl
+    d = pl.read_parquet(CACHE, columns=["season", "home_team", "away_team"]).filter(pl.col("season") >= 2017)
+    assert (set(d["home_team"]) | set(d["away_team"])) <= set(K.ZONE)
     assert "STL" not in K.PACIFIC and "LV" in K.PACIFIC and "OAK" in K.PACIFIC and "IND" in K.EAST
 
 
@@ -64,12 +65,10 @@ def test_p1_groups_and_sign():
 
 
 def test_leak_no_outcome_columns():
-    d = pd.DataFrame([dict(season=2022, weekday="Sunday", gameday="2022-10-02", gametime="13:00", home_team="NE", away_team="SF", location="Home")])
-    a = K.add_x(d).X.iloc[0]
-    d2 = d.assign(result=40, home_score=50, away_score=10, spread_line=-14.0)
-    assert K.add_x(d2).X.iloc[0] == a
-    d3 = d.assign(gametime="16:25")
-    assert K.add_x(d3).X.iloc[0] != a             # X moves only with the schedule fields
+    d = row("2022-10-02", "13:00", "NE", "SF")
+    a = K.x_rows([d])[1][0]
+    assert K.x_rows([dict(d, result=40, home_score=50, away_score=10, spread_line=-14.0)])[1][0] == a
+    assert K.x_rows([dict(d, gametime="16:25")])[1][0] != a             # X moves only with the schedule fields
 
 
 def _design(seed):
