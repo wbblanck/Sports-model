@@ -61,8 +61,8 @@ from every test. Script and counts: the audit ran in session scratch; the counts
   with its own Holm family and labeled "second look".
 - **Rule:** a game counts only if the first commit containing its `game_id` is earlier than kickoff (nflverse `gameday` + `gametime`,
   Eastern, converted to UTC). **As-of time:** the value used is the row as first committed (a Tuesday-type snapshot, at least
-  25.9 hours before kickoff in the audit). Our Elo and G3 use only games before the week, which is the same information time and
-  contains no injury or QB news. nfelo's row at that time carries its QB and market-involved terms; that difference is stated, not corrected.
+  25.9 hours before kickoff in the audit). Our Elo uses only games before the week and no QB or injury input; G3 uses its frozen
+  personnel layer (starting QB and injury inputs) as built, with the inputs it has at its own run time. nfelo's row at that time carries its QB and market-involved terms; that difference is stated, not corrected.
   Sensitivity (descriptive): the latest row committed before kickoff.
 - Full nfelo history is fetched, never executed; if it is rewritten so first-appearance times cannot be re-established, the result
   is "not testable". The history is kept as a git bundle outside the public repo; its SHA-256 and that of the schedule snapshot go in the result file.
