@@ -158,7 +158,98 @@ def freeze(cache, ext):
     (BT / "nfelohfa_wf_frozen.json").write_text(json.dumps(out, indent=1))
 
 
+def flag_effects(r: np.ndarray, cl: np.ndarray, F: np.ndarray, n=10_000) -> dict:
+    """On minus off mean of r per flag (on = value > 0), cluster bootstrap 95% interval."""
+    ids, inv = np.unique(cl, return_inverse=True)
+    pick = np.random.default_rng(H.SEED).integers(0, len(ids), size=(n, len(ids)))
+    out = {}
+    for j, k in enumerate(H.FLAGS):
+        on = (F[:, j] > 0).astype(float)
+        st = np.stack([np.bincount(inv, weights=on), np.bincount(inv, weights=on * r), np.bincount(inv, weights=1 - on),
+                       np.bincount(inv, weights=(1 - on) * r)], 1)
+        tot = st.sum(0)
+        res = {"n_on": int(tot[0]), "diff": float(tot[1] / tot[0] - tot[3] / tot[2]) if tot[0] and tot[2] else None}
+        if tot[0] >= 5:
+            x = st[pick].sum(1)
+            with np.errstate(divide="ignore", invalid="ignore"):
+                d = x[:, 1] / x[:, 0] - x[:, 3] / x[:, 2]
+            d = d[np.isfinite(d)]
+            res["lo95"], res["hi95"] = float(np.quantile(d, .025)), float(np.quantile(d, .975))
+        out[k] = res
+    return out
+
+
+def arms_for(fr: pl.DataFrame, frozen: dict, seasons: list[int]) -> dict:
+    """Concatenate arm predictions over the folds of one sample, in frame order."""
+    parts, rows = {}, []
+    for S in seasons:
+        tr, te = fr.filter(pl.col("season") < S), fr.filter(pl.col("season") == S)
+        for k, v in apply_fold(frozen[str(S)], tr, te).items():
+            parts.setdefault(k, []).append(v)
+        rows.append(te)
+    te = pl.concat(rows)
+    return {"te": te, "pred": {k: np.concatenate(v) for k, v in parts.items()}}
+
+
+def sample_tests(te: pl.DataFrame, pred: dict) -> dict:
+    e, cl = te["e"].to_numpy(), te["cl"].to_numpy()
+    yc = (te["result"] - te["spread_line"]).to_numpy()
+    ok = ~np.isnan(yc)
+    out = {"n": te.height, "n_close": int(ok.sum())}
+    for X in ("L", "R"):
+        out["HM_" + X] = H.hm_test((e - pred["C"]) ** 2, (e - pred[X]) ** 2, cl)
+        out["HQ_" + X] = H.hq_test(yc[ok], (pred[X] - pred["C"])[ok], cl[ok])
+    out["HM_R1"] = H.hm_test((e - pred["C"]) ** 2, (e - pred["R1"]) ** 2, cl)
+    out["HM_Rbase"] = H.hm_test((e - pred["C"]) ** 2, (e - pred["Rbase"]) ** 2, cl)
+    out["HM_L_vs_plug"] = H.hm_test((e - pred["plug"]) ** 2, (e - pred["L"]) ** 2, cl)
+    out["HM_R_vs_plug"] = H.hm_test((e - pred["plug"]) ** 2, (e - pred["R"]) ** 2, cl)
+    out["HM_R_vs_Rbase"] = H.hm_test((e - pred["Rbase"]) ** 2, (e - pred["R"]) ** 2, cl)
+    out["metrics"] = metrics(e, pred)
+    out["by_season"] = {str(S): metrics(e[te["season"].to_numpy() == S], {k: v[te["season"].to_numpy() == S] for k, v in pred.items()})
+                        for S in sorted(set(te["season"].to_list()))}
+    out["flag_effects"] = flag_effects(e - pred["C"], cl, te.select(H.FLAGS).to_numpy().astype(float))
+    return out
+
+
+def score(cache, ext):
+    from nflbet.quant.stats import holm_levels
+    sched, consts = load(cache)
+    frozen = json.loads((BT / "nfelohfa_wf_frozen.json").read_text())
+    assert frozen["snapshot_sha256"] == hashlib.sha256(Path(f"{cache}/schedules.parquet").read_bytes()).hexdigest()
+    fr = H.frame(sched, consts, 2005, 2025)
+    out = {"lambda": frozen["lambda"], "elo": {}}
+    pub = None
+    if ext:
+        fm = lambda c: pl.col(c).replace(E.FRANCHISE)  # noqa: E731
+        pub = pl.read_csv(f"{ext}/nfelohfa/estimated_hfa.csv").select(
+            "season", "week", fm("home_team").alias("home_team"), fm("away_team").alias("away_team"), pl.col("hfa_adj").alias("pub"))
+    for name, seasons in (("A", A_SEASONS), ("B", B_SEASONS)):
+        r = arms_for(fr, frozen["elo"], seasons)
+        t = sample_tests(r["te"], r["pred"])
+        if pub is not None:
+            j = r["te"].join(pub, on=["season", "week", "home_team", "away_team"], how="left")
+            ok = j["pub"].is_not_null().to_numpy()
+            t["PUB"] = {"n": int(ok.sum()), **metrics(r["te"]["e"].to_numpy()[ok], {"PUB": j["pub"].to_numpy()[ok], "C": r["pred"]["C"][ok], "plug": r["pred"]["plug"][ok]})}
+        out["elo"][name] = t
+    # family: four hypotheses, each must pass in both samples (p = larger of the two), Holm at 0.05
+    ph = {k: max(out["elo"]["A"][k]["p"], out["elo"]["B"][k]["p"]) for k in ("HM_L", "HM_R", "HQ_L", "HQ_R")}
+    hl = holm_levels(ph, 0.05)
+    out["family"] = {k: {"p": ph[k], "p_A": out["elo"]["A"][k]["p"], "p_B": out["elo"]["B"][k]["p"], "holm_level": hl[k][0], "pass": bool(hl[k][1])} for k in ph}
+    if "qbelo" in frozen and ext:
+        qf, cover, _ = qbelo_frame(sched, ext)
+        fq = fr.join(qf, on="game_id").with_columns(pl.col("mq").alias("m"), (pl.col("result") - pl.col("mq")).alias("e"))
+        out["qbelo"] = {}
+        for name, seasons in (("A", A_SEASONS), ("B", B_SEASONS)):
+            r = arms_for(fq, frozen["qbelo"], seasons)
+            t = sample_tests(r["te"], r["pred"])
+            t.pop("flag_effects"), t.pop("by_season")
+            out["qbelo"][name] = t
+    (BT / "nfelohfa_wf_results.json").write_text(json.dumps(out, indent=1))
+    print(json.dumps(out["family"], indent=1))
+    return out
+
+
 if __name__ == "__main__":
     cmd, cache = sys.argv[1], sys.argv[2]
     ext = sys.argv[3] if len(sys.argv) > 3 else None
-    {"check": lambda: check(cache, ext), "explore": lambda: explore(cache, ext), "freeze": lambda: freeze(cache, ext)}[cmd]()
+    {"check": lambda: check(cache, ext), "explore": lambda: explore(cache, ext), "freeze": lambda: freeze(cache, ext), "score": lambda: score(cache, ext)}[cmd]()
