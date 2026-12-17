@@ -2,7 +2,7 @@
 
 `.github/workflows/refresh-all.yml` (Actions tab > "Refresh all" > Run workflow) runs every dashboard feed that can run on
 GitHub Actions, in order, then rebuilds and deploys the page. Manual only: its only trigger is `workflow_dispatch`. There is no
-schedule, no push trigger, no loop and no wait, and nothing outside GitHub may be pointed at it (docs/scheduler.md).
+schedule, no push trigger, no loop and no wait, and nothing outside GitHub may be pointed at it: the cron-job.org jobs call only the per-window tracker workflows listed in docs/scheduler.md, never this one.
 The logic is `src/nflbet/execution/refresh.py` (started by `scripts/refresh_all.py`); the workflow only sets up Python, commits and deploys.
 It changes no tracker rule and no saved record: each feed is the same script, run the same way, as its own workflow.
 
@@ -18,7 +18,8 @@ It changes no tracker rule and no saved record: each feed is the same script, ru
 | | Close snapshot | Props mix (CLV) | PinnRadar 1 call + ParlayAPI about 3 requests, only if a game kicks off within 60 minutes |
 | | Props CLV per pick | Props mix (CLV) | saved files |
 | | Outliers poll and grading | Outliers | PinnRadar 1 call, own cadence rule and 55-call daily cap |
-| | Wind-unders tracker, wind/rain tracker C1 | Trends | Open-Meteo, ESPN, nflverse (free) |
+| | Wind-unders tracker | Trends (chart) and `docs/wind_live.md` | Open-Meteo, ESPN, nflverse (free) |
+| | Wind/rain tracker C1 | `docs/wind_rain_live.md` only; no dashboard tab or chart reads it (checked 2026-12-17; the run summary's own tab column still says "Trends") | Open-Meteo, ESPN, nflverse (free) |
 | | Weekly recap (tick "recap") | Player props | saved files |
 | | Dashboard HTML file | Player props | saved files |
 | 2 engine | ESPN injury snapshot | Engine | free |
@@ -27,7 +28,7 @@ It changes no tracker rule and no saved record: each feed is the same script, ru
 | 3 agreement | Agreement ledger (after stages 1 and 2, so it sees the engine preview) | Agreement | saved records only, no fetch |
 | 4 pages | Rebuild and deploy | all tabs | live exchange prices (free), no secrets |
 
-Not in it: TabPFN forecasts (need a Claude session with tabpfn 10.3.0 and torch 2.15.0), the engine Test M weekly job and the
+Not in it: D1/D2's interim report (`fetch-props.yml`, manual), TabPFN forecasts (need a Claude session with tabpfn 10.3.0 and torch 2.15.0), the engine Test M weekly job and the
 other after-week jobs, and all probe/test workflows.
 
 ## Guards

@@ -40,15 +40,16 @@
   ESPN injury snapshot before kickoff); counts per week with `scripts/engine_test_m.py --counts <week>`; graded once
   after week 18 with `--grade`. Week 10 dry run (outside the sample): both frozen records match, 549 screened
   DraftKings props matched, no price compared.
-- **Next:** run the forecaster and counts for each week from 11 on (`.github/workflows/engine-test-m.yml`, Wednesdays once on
-  main, or by hand any time after the week; needs the warehouse);
-  grade after week 18. The same weekly job writes the interim (descriptive) Test M numbers and the paper fills.
+- **Next:** run the forecaster and counts for each week from 11 on (`.github/workflows/engine-test-m.yml`, dispatched by hand
+  after the week; the Wednesday timer was retired on 2026-12-04 and nothing runs it by itself; needs the warehouse);
+  grade after week 18. See `docs/engine/test_m_input_check_2026-12-17.md` for which weeks have both snapshots. The same weekly job writes the interim (descriptive) Test M numbers and the paper fills.
 - **Engine B-1.1** (amendment 2026-11-18 (3)): B-1.0 collapses on 2026 rows (no route share). B-1.1 is tuned and
   frozen; Test S 2026-11-18 PASS 6 of 6 (`docs/engine/test_s_engine_B-1.1.md`), so it replaces B-1.0 in Test M.
 - Deferred for a later Engine A version: play-by-play game script, availability before the active list is out.
-- **Novig recorder (2026-12-04: now dispatched by hand; no schedule or outside cron exists, docs/scheduler.md; the text below is the original plan):** runs on GitHub's schedule, which starts late. Will is setting up an outside cron service to
-  start it on time (docs/engine/NOVIG_INTEGRATION.md). Once he confirms it works, trim the game-window crons in
-  `.github/workflows/novig-books.yml`.
+- **Novig recorder (status 2026-12-17):** `novig-books.yml` has no `schedule:` trigger. Since 2026-12-17 Will's own cron-job.org jobs
+  dispatch it once per game window, together with `live-s1.yml` and `wind-live.yml` (docs/scheduler.md); it can also be dispatched by
+  hand. Its last step dispatches `engine-preview.yml` once. The earlier plan (GitHub schedule, then an outside cron on the old
+  repository) is history: docs/engine/NOVIG_INTEGRATION.md.
 - **Routes run:** the engine uses the on-field-for-dropbacks stand-in. Sumer Sports data may not be used (its terms).
   If Will sends finished-season tight end route totals from a source whose terms allow it, use them only to check
   the stand-in.
