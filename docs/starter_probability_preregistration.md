@@ -151,6 +151,20 @@ Changing the features, penalty, candidate rule, subset threshold, sigma, arms, t
 is read; using 2026 weeks 14-15 outcomes; applying a pass to any live forecast without a separate dated amendment Will
 approves.
 
+## Amendment 2 (2026-12-17, after the explore fit, before any 2022+ outcome)
+Found while checking the injury table on the explore seasons: (1) the table carries practice-only rows with no game
+status (1,078 of 1,739 quarterback rows 2017-2025), so the status for a player-week is the **last row with a game
+status** (not the last row), and a later practice-only row cannot erase an earlier Out; (2) 2025 rows have no
+`date_modified` at all (237 of 237), so the timing guard drops nothing for 2025 and cannot be checked there (rows with
+no timestamp are kept; 2017-2024 have timestamps and the guard dropped 0 rows on the explore seasons); (3) the cached
+pbp starts in 2015, so the Elo path and the quarterback ratings have a two-season burn-in before 2017, and numbers differ
+slightly from batches 1 and 3, which used history from 1999. The explore run is `scripts/starter_prob.py explore`;
+its output is `docs/starter_probability_explore.txt`, the power file `docs/starter_probability_power.md` and the
+frozen constants `data/backtests/starter_prob_constants.json`. The pre-registered threshold gave **623 of 1,217
+explore games in U (51.2%)**; it is left as registered (it is a larger share than the word "uncertain" suggests, because
+early-season share and injury-listed candidates lower the top probability). Changing it is Will's call and would be a
+dated amendment before the confirm run.
+
 ## Order of work
 1. Commit this file (this PR). 2. Code and the six validation checks, committed with their output. 3. Explore fit
 (2017-2021), constants and power file committed. 4. Will's go. 5. One confirm run. 6. Prospective logging before week-16
