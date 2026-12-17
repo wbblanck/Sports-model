@@ -5,14 +5,19 @@ read each workflow's `schedule:` crons; both are gone (the workflow was deleted 
 suspected cause of the GitHub block on the old repository (BACKUP_README.md). The rule that follows from it stays.
 
 ## Decision (Will, 2026-12-17)
-The two live trackers are started by cron-job.org, **one `workflow_dispatch` call per game window and nothing else**:
-- `live-s1.yml` with `{"ref":"main","inputs":{"step":"run"}}` (the run step also grades what has finished).
+The live trackers are started by cron-job.org, **one `workflow_dispatch` call per game window and nothing else**:
+- `live-s1.yml` with `{"ref":"main","inputs":{"step":"run"}}` (the run step also grades what has finished). It saves the
+  ParlayAPI DraftKings/FanDuel snapshot (`data/live/parlay/`) and an ESPN injury snapshot (`data/live/injuries/`), the two files
+  engine Test M reads for each game (docs/engine_preregistration.md), so no separate job is needed for them.
 - `wind-live.yml` with `{"ref":"main","inputs":{"step":"record"}}` (it also grades).
-Both are `POST https://api.github.com/repos/wbblanck/Sports-model/actions/workflows/<file>/dispatches`. Will creates and holds the
+- `novig-books.yml` with `{"ref":"main"}` (input `hours` defaults to 6). Records Novig's books for games starting within 6 hours,
+  which the engine paper fills need (docs/engine/paper_rules.md); it takes its own fresh injury snapshot and, as its last step,
+  dispatches `engine-preview.yml` once (no loop, no wait). Added 2026-12-17 at Will's word.
+All three are `POST https://api.github.com/repos/wbblanck/Sports-model/actions/workflows/<file>/dispatches`. Will creates and holds the
 jobs and the token; the token is never written here, in a commit, a log, or a Claude session.
 
 Limits that stay in force:
-- **No pinger.** Nothing polls, nothing runs every few minutes, and no job calls anything but those two dispatch URLs
+- **No pinger.** Nothing polls, nothing runs every few minutes, and no job calls anything but those three dispatch URLs
   (not `refresh-all.yml`, not any probe, not a loop that waits for a result).
 - **No `schedule:` triggers** in any workflow, and no workflow that sleeps or polls for hours.
 - A job fires once per window. A late or failed dispatch is not retried by a loop; a person re-dispatches by hand.
@@ -21,7 +26,7 @@ Limits that stay in force:
   missing and never fills it in later.
 
 ## Dispatch times (America/New_York; ~75 min before kickoff, after the inactives list, before kickoff)
-Standard weekly jobs, each firing both workflows:
+Standard weekly jobs, each firing all three workflows:
 
 | Day | Dispatch (ET) | Covers |
 |---|---|---|

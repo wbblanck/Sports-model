@@ -125,7 +125,7 @@ the last run that scored it before kickoff; a game with no run before kickoff ha
 later. Grading and the weekly recap happen when someone dispatches the `grade` step, not on a Tuesday timer.
 
 ## Status note (2026-12-17): cron-job.org dispatch, weeks 16-18
-Dated note only. Owner decision (Will): `live-s1.yml` (`step=run`) and `wind-live.yml` (`step=record`) are started by light cron-job.org
+Dated note only. Owner decision (Will): `live-s1.yml` (`step=run`) and `wind-live.yml` (`step=record`), plus `novig-books.yml` for the engine paper fills, are started by light cron-job.org
 jobs, one `workflow_dispatch` per game window, no polling, no `schedule:` triggers and no pinger (docs/scheduler.md has the list of
 times, including one-off jobs for Christmas Day and the two Saturday games of week 16). The Monday-morning grade and the Tuesday/Wednesday
 first-look runs are dropped; each run grades what has finished, and the last game's grade comes with the next dispatched run (final
