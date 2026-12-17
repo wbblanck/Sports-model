@@ -1,0 +1,41 @@
+name: Game window
+# One dispatch per game window (owner decision 2026-12-17, docs/scheduler.md). Started by one cron-job.org job per window
+# time; it starts the window's workflows together and ends. It runs nothing itself, polls nothing and waits for nothing:
+# S1 + props mix (live-s1, which then starts one Pages build), wind (wind-live), the Novig recorder (novig-books, which
+# takes its own injury snapshot and starts the engine preview) and, on the first window of weeks 16-18, the starter
+# probability log (only once that workflow is on main). Manual start also works.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: window
+  cancel-in-progress: false
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Start the window's workflows
+        run: |
+          gh workflow run live-s1.yml --ref main -f step=run -f pages=true
+          gh workflow run wind-live.yml --ref main -f step=record
+          gh workflow run novig-books.yml --ref main
+      - name: Starter probability log (first window of weeks 16-18)
+        continue-on-error: true
+        run: |
+          d=$(TZ=America/New_York date +%F); h=$(TZ=America/New_York date +%H); w=""
+          case "$d" in
+            2026-12-24) w=16;;
+            2026-12-31) w=17;;
+            2027-01-10) [ "$h" -lt 13 ] && w=18;;
+          esac
+          if [ -n "$w" ] && gh api "repos/$GH_REPO/contents/.github/workflows/starter-prob-log.yml?ref=main" >/dev/null 2>&1; then
+            gh workflow run starter-prob-log.yml --ref main -f week="$w"
+          else
+            echo "no starter log this window (date $d, hour $h, week '$w')"
+          fi
