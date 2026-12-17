@@ -1,0 +1,7 @@
+# Starter probability: explore fit (2017-2021, weeks 2-18; in-sample numbers, descriptive)
+
+Weights {'share': 1.603, 'last': 1.44, 'out': -3.658, 'quest': -0.683}, OTHER intercept -0.194, sigma 13.479, h 0.897.
+Games 1217; in U (either team's top candidate below 0.9): 623 (51.2%).
+Skipped games with no pbp dropbacks: 0; injury rows dropped by the timing guard: 0.
+Margin MAE on U, all arms: {'R': 10.601592293470306, 'E': 10.641148358545408, 'S': 10.643432125798059, 'P': 10.639821502712802, 'n': 618}
+On all games: {'R': 10.500580913074337, 'E': 10.531390604059098, 'S': 10.531958073559574, 'P': 10.53366209445625, 'n': 1212}
