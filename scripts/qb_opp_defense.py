@@ -93,6 +93,8 @@ def fit(d):
         lines.append(f"{kind} chosen {st}: q {q_}, log loss {l_:.5f}; across settings {out[kind]['logloss_range']}")
         allfits[kind] = [[list(r[0]), r[1], r[2]] for r in rows]
     out["all_settings"] = allfits
+    (BT / "qb_opp_defense_constants.json").write_text(json.dumps(out, indent=1))  # settings first; power below may be rerun
+    (config.ROOT / "docs" / "qb_opp_defense_fit.txt").write_text("\n".join(lines) + "\n")
     out["power_fit_seasons"] = power_on_fit(d, sched, games, qg, out, ek, r0)
     lines.append("Power on fit seasons: " + json.dumps(out["power_fit_seasons"]))
     (BT / "qb_opp_defense_constants.json").write_text(json.dumps(out, indent=1))
@@ -122,7 +124,7 @@ def power_on_fit(d, sched, games, qg, cons, ek, r0):
     from statistics import NormalDist
     raters, x, _ = arms(sched, 2021, qg, r0, cons, ek)
     z = NormalDist().inv_cdf(1 - 0.05 / 8) + Z80
-    x = x.filter(pl.col("season").is_in(FIT), pl.col("week").between(2, 17))
+    x = x.filter(pl.col("season").is_in(FIT), pl.col("week").is_between(2, 17))
     cl = (x["season"] * 100 + x["week"]).to_numpy()
     m = x["result"].to_numpy().astype(float)
     res = {}
@@ -149,7 +151,7 @@ def run_tests(d, last, sample_a, sample_b, tag):
     fr = Q.qb_level_frame(qg, raters)
     res, draws = {}, {}
     for name, seasons, weeks in (("A", sample_a, (2, 17)), ("B", sample_b, (2, 18))):
-        xs = x.filter(pl.col("season").is_in(seasons), pl.col("week").between(*weeks))
+        xs = x.filter(pl.col("season").is_in(seasons), pl.col("week").is_between(*weeks))
         cl = (xs["season"] * 100 + xs["week"]).to_numpy()
         m = xs["result"].to_numpy().astype(float)
         for a in ("P", "J"):

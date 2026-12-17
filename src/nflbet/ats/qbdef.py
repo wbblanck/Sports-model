@@ -13,11 +13,16 @@ Everything uses only games dated strictly before the day (P) or before the first
 """
 from __future__ import annotations
 
+import datetime as dt
+
 import numpy as np
 import polars as pl
 
-from nflbet.gamesim import personnel as P
-from nflbet.gamesim.teams import FRANCHISE
+from .elo import FRANCHISE
+
+
+def _day(s) -> int:
+    return (dt.date.fromisoformat(str(s)[:10]) - dt.date(1970, 1, 1)).days
 
 
 def qb_games_opp(pbp: pl.DataFrame) -> pl.DataFrame:
@@ -26,7 +31,7 @@ def qb_games_opp(pbp: pl.DataFrame) -> pl.DataFrame:
                       pl.col("posteam").replace(FRANCHISE).alias("team"), pl.col("defteam").replace(FRANCHISE).alias("opp"))
     g = d.filter(pl.col("qb").is_not_null()).group_by("qb", "game_id", "game_date", "season", "week", "team", "opp") \
         .agg(pl.len().alias("n"), pl.col("qb_epa").sum().alias("s"))
-    return g.with_columns(pl.col("game_date").map_elements(P._day, return_dtype=pl.Int64).alias("day")).sort("day")
+    return g.with_columns(pl.col("game_date").map_elements(_day, return_dtype=pl.Int64).alias("day")).sort("day")
 
 
 # ---------------------------------------------------------------- arm P
