@@ -2020,6 +2020,7 @@ def agreement_section(data: dict, now: dt.datetime | None = None) -> str:
                 'the result: ✓ when the side won, ✗ when it lost, once nflverse has the player stats.</p>')
         out += Ag.overview(cur if cur is not None else pl.DataFrame(), fmt_dt, fin)
     out += '</section>'
+    out += Pt.agreement_heat(led, Ag.chip)
     for phase, title, note in (("sample", "Sample: games from Sunday, Dec 6 on", "Counted in the one look after week 18."),
                                ("descriptive", "Descriptive: weeks 11-12 and Thursday of week 13", "Visible before the rules were written; never counted.")):
         ph = s["phases"][phase]

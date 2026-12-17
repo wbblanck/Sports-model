@@ -149,3 +149,47 @@ def test_b12_t2_clv_is_read_from_its_own_file_and_matched_on_the_contract():
                                "side": pl.Utf8, "close_utc": pl.Utf8, "clv": pl.Float64})
     out = P.tracker_rows({"engine_fills_b12t2": _fills(rows), "engine_clv_b12t2": clv})
     assert out["B12"][0]["clv"] == 0.04 and out["T2"][0]["clv"] is None      # no close, no CLV
+
+
+# ---------------------------------------------------------------------------------------------- heat map and agreement rows
+
+def _led(rows):
+    base = {"week": 14, "game": "g", "market": "rec", "result": "win", "cost_M": None, "cost_A": None, "cost_B": None, "cost_T": None, "cost_O": None}
+    return pl.DataFrame([{**base, **r} for r in rows], schema_overrides={f"cost_{f}": pl.Float64 for f in "MABTO"})
+
+
+def test_heat_strength_follows_roi_and_fades_when_thin():
+    big = {"roi": 0.60, "n": 80, "lo": 0.1, "hi": 1.0}
+    small = {"roi": 0.15, "n": 80, "lo": -0.2, "hi": 0.5}
+    thin = {"roi": 0.60, "n": 5, "lo": None, "hi": None}
+    assert P.heat_style(big) == "--h:1.000"                        # capped at +/-30% ROI
+    assert P.heat_style(small) == "--h:0.500"
+    assert P.heat_style(thin) == "--h:0.350"                       # 35% of full: too few bets to glow
+    assert P.heat_style({**small, "roi": -0.15}) == "--h:0.500"    # direction is the class, strength is |ROI|
+
+
+def test_agreement_prices_cheapest_and_dearest_flag():
+    led = _led([{"srcs": "A+B", "cost_A": 0.40, "cost_B": 0.50, "result": "win"},
+                {"srcs": "A+B", "cost_A": 0.40, "cost_B": 0.50, "result": "loss"}])
+    cheap = P.agree_pick_rows(led, "cheap")
+    dear = P.agree_pick_rows(led, "dear")
+    assert abs(cheap[0]["profit"] - 1.5) < 1e-9 and abs(dear[0]["profit"] - 1.0) < 1e-9     # (1-c)/c at 0.40 and 0.50
+    assert cheap[1]["profit"] == dear[1]["profit"] == -1.0
+
+
+def test_agreement_rollups_and_exact_combos_do_not_overlap_wrongly():
+    rows = [{"srcs": s, "n_src": len(s.split("+")), "result": "W", "market": "rec", "game": f"g{i}", "profit": 1.0, "stake": 1.0, "clv": None, "week": 14}
+            for i, s in enumerate(["A", "A+B", "A+B", "A+B+O", "M+A+B+O"])]
+    g = {k: rs for k, _, rs in P.agree_groups(rows)}
+    assert len(g["1"]) == 1 and len(g["2+"]) == 4 and len(g["3+"]) == 2          # roll-ups: alone / 2 or more / 3 or more
+    assert len(g["A+B"]) == 2 and len(g["A+B+O"]) == 1                            # exact: A+B+O does not include M+A+B+O
+
+
+def test_agreement_heat_builds_and_reads_hand_numbers():
+    led = _led([{"srcs": "A+B", "cost_A": 0.50, "cost_B": 0.50, "result": "win", "game": f"g{i}"} for i in range(6)]
+               + [{"srcs": "A+B", "cost_A": 0.50, "cost_B": 0.50, "result": "loss", "game": f"g{i}"} for i in range(6)]
+               + [{"srcs": "A", "cost_A": 0.50, "result": "loss", "game": "g1"}])
+    html = P.agreement_heat(led, lambda f: f'<b>{f}</b>')
+    assert "Does agreement pay" in html and "ag-dear" in html
+    assert html.count("<tr class=") >= 2 * 4                                       # 3 roll-ups + A+B + A alone, in both price views
+    assert P.agreement_heat(pl.DataFrame(), lambda f: f) == ""
