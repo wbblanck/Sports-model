@@ -37,8 +37,8 @@ Only quarterback outcomes are used. No spread, total or price data is read, so n
   predictor fitted on 2000-2015 is not penalised for the level of 2016-2025.
 - **Starter:** the recorded starter in nflverse schedules (`home_qb_id`, `away_qb_id`), the repo's convention (disclosed
   hindsight: the population is defined by who started). If a season has these ids null in more than 2% of regular-season
-  games, the code stops and reports the seasons; the only fallback, fixed now, is the quarterback with the most
-  dropbacks in that team-game. **Cross-check:** the schedule starter is compared with the quarterback who takes the team's
+  games, the code reports the seasons and, for those seasons only, takes the quarterback with the most dropbacks in that
+  team-game (the only fallback, fixed now). **Cross-check:** the schedule starter is compared with the quarterback who takes the team's
   first dropback of the game; the disagreement rate is reported by sample, and above 5% the verdict is labelled "starter
   source unsettled". The primary analysis uses the schedule starter either way.
 - **First-time starter (the population):** a quarterback who (1) appears in nflverse draft picks (position QB, drafted
@@ -57,9 +57,11 @@ Only quarterback outcomes are used. No spread, total or price data is read, so n
   `FRANCHISE` in `src/nflbet/gamesim/teams.py`) in the season before his first start; the team is the one he starts for.
   Nothing from the starter's own season enters it.
 - **Draft pick number for D:** the overall pick number in nflverse draft picks; D uses ln(pick).
-- **Matching:** draft picks to play-by-play by `gsis_id`. Quarterbacks who cannot be matched are excluded and counted;
-  if more than 10% of otherwise eligible first-time starters are unmatched in either sample, the code reports it before
-  scoring and the verdict is labelled "partial coverage".
+- **Matching:** draft picks to play-by-play by `gsis_id`. A first-time starter with no draft row (undrafted, or not
+  matched; the two cannot be told apart by id) is excluded from the primary test and counted as a share of all first-time
+  starters in the sample, with the first 20 names listed for hand inspection. A team with no previous season (an expansion
+  team, or no dropbacks) gets team level 0 (league average) and is counted. If more than 25% of first-time starters in a
+  sample have no draft row, the code reports it before scoring and the verdict is labelled "partial coverage".
 
 ## Data freeze (new)
 nflverse announced rebuilt play-by-play models (EPA, win probability) on 2026-12-16, and the repo's frozen cache
@@ -159,9 +161,11 @@ they suggest is a dated amendment before the run, never after it.
    in every season.
 4. **No look-ahead:** team level uses only the season before the first start; deleting every later game leaves earlier team
    levels and fitted constants unchanged.
-5. **Planted signal found:** y generated from a known slope on ln(pick) plus noise: H1 passes in at least 80% of 200
-   synthetic runs at n = 60, and H2 does not pass in more than 10%. The same with a planted team-level slope (H2 passes,
-   H1 does not). With both planted, H3 and H4 each pass in at least 80%.
+5. **Planted signal found:** y = slope × ln(pick) + noise (noise sd 0.12 per quarterback at 100 dropbacks, larger with fewer),
+   fit on 160 synthetic quarterbacks and held out on 60, slope -0.25: H1 passes in at least 80% of 200 synthetic runs and H2
+   passes in no more than 10%. The same with a planted team-level slope of 4.0 (t has sd 0.1): H2 passes in at least 80%, H1 in
+   no more than 10%. With both planted: H3 and H4 each pass in at least 80%. The sizes are large on purpose, because this
+   checks the machinery, not the size of a real effect; rates at smaller slopes are printed in the report as a power curve.
 6. **Noise not found:** y independent of pick and team level: no test passes in at least 90% of 200 runs.
 7. **Sign-flip test:** exact enumeration matches a hand count on a four-quarterback case; under a symmetric null the p-value is
    at or below 0.05 in no more than about 5% of runs (checked at ≤ 8% over 500 runs).
