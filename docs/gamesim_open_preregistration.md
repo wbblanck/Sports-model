@@ -1,0 +1,87 @@
+# Simulator vs the opening line, 2024-2026: pre-registration (2026-12-17; written before any line or outcome data is fetched or read)
+
+Requested by Will (2026-12-17, test 3 of the 18 approved nfelo-derived candidates). The question: **does the frozen game
+simulator disagree with the Tuesday opening line in a way that is informative about the line's later movement, the final
+result, or a bet at the opening number?** The simulator has only been compared with the close (`docs/gamesim_confirm.md`,
+`docs/gamesim_close_compare.md` on the simulator branch) and with bet365 / ASB openers (T2, M2). This test uses a different opener:
+the timestamped Tuesday pull in nfelomarket_data. **No outcome is predicted here.** "Nothing survives" is a valid result.
+
+## What is already known (so the seasons below are labelled honestly)
+- Simulator fair margins, results and closing lines for 2022-2025 were used in the registered confirm (spreads) and in the
+  repeat-look closing comparison (spreads and totals); the 2024 and 2025 numbers are seen.
+- bet365 / ASB openers were used for T2 (2022-2024) and for M2 on 2025 (`docs/gamesim_calibration.md`: 174 bets, 53.4% covers, ROI -0.8%, fail).
+  The Tuesday-pull opener below is a different series for the same games, so 2024 and 2025 are **repeat looks, not fresh data**.
+- From the audit report (read, not run, before this pre-registration): the file has 783 non-null opening totals and 783 timestamped opens
+  (2023 week 21 through 2026 week 15), all on Tuesdays; the open equals the close on 30.9% of those rows; the file's open-line MAE vs result on
+  1,010 of Will's 2022-2025 games is 9.7129. Those figures set the power assumptions in `docs/gamesim_open_power.md`; no game-level number was read.
+- The same 2026 weeks 14-18 are also the held-out weeks of the simulator bundle check and of other threads from this batch. Each registered
+  family is judged on its own, so the held-out weeks are looked at several times across the project; this is disclosed, not corrected for.
+
+## Simulator (frozen, no refit)
+**G3** as registered (`docs/gamesim_preregistration.md`, `data/backtests/gamesim_constants.json`, `gamesim_league.json`): team factors plus the QB and injury
+layer, 1,000 simulations per game, seed 101, weeks 2-18, fair margin = mean simulated home margin, simulated total = mean simulated total.
+Built exactly as in `scripts/gamesim_confirm.py`, extended to 2024-2026 with factors from earlier games only. **G2** (team factors only) is run alongside
+and reported descriptively, not in the family. The step-C engine and the bundle configurations are not part of this test (they live on the simulator branch;
+adding them would be a dated amendment before any outcome is read).
+Disclosures that carry over: injury statuses are nflverse's weekly final report (a Friday-night view may differ); starting QBs are the recorded starters;
+key-number behaviour is simplified (K2 failure); the simulator's mean total is below the close and actual in the earlier comparison.
+Play-by-play, schedules, injuries, snaps and players come from the pinned cache `/mnt/project-files/data_snapshots/nflverse_cache_2026-12-10/` (SHA256SUMS) for 2015-2025
+and 2026 weeks 1-12 (cache pbp 2026 runs through about week 13). 2026 weeks 14-18 need a fresh fetch after week 18; if nflverse's announced rebuild has reached the
+load path by then, the data version difference is recorded and the simulator tables are not refit.
+
+## Market data
+- **Source:** `Data/lines.csv` of the public repository greerreNFL/nfelomarket_data, **loaded at run time from the pinned commit and never committed** (no license file; Will's rule against committing nfelo files).
+  Only aggregated results and the file's SHA256 and commit id are committed. Pin = the repository's latest commit on the day of the data audit, recorded in a dated amendment before any result is joined.
+  Must be after the 2024-12-27 "post kickoff leakage" fix (72 of 256 2024 closes differ across that fix).
+- **Opening line:** `home_spread_open` and `total_line_open`: "Tuesday-morning pull" (the code's `define_open_set`), not the first number any book posted. The spread, total and price in one row can come from different books (`*_source` columns).
+- **Closing line:** `home_spread_last`, `total_line_last` (last row within 15 minutes of the latest pre-kickoff row; kickoff proximity not checked by the file's code).
+- **Eligible game:** season 2024-2026 regular season, week >= 2, with an open timestamp that is not null (stream era) and non-null open and close values for the market being tested. A game missing the needed value for one market stays in the other.
+- **Joining:** game_id by (season, week, home, away) after mapping OAK to LV, SD to LAC, STL to LA, and LAR to LA. A game that does not join is listed, never guessed; if more than 2% of eligible games fail to join the run stops and is reported.
+- **Sign check (no outcomes):** the sign convention of `home_spread_*` is fixed by requiring `home_spread_last` to equal the nflverse `spread_line` (home favored positive) exactly on a majority of joined games; if it matches only after negation, negate. Recorded in the audit.
+- **Prices:** `lines.csv` carries a home-side open price for only some games and none for the away side or totals, so every bet is priced at **-110** at the opening number (primary). Sensitivity with the listed home price where present is descriptive only.
+- **Outcomes:** nflverse schedule `result` (home margin) and `total`. Pushes return 0 and are excluded from cover rates.
+
+## Order of work (each step committed before the next)
+0. This document, the power script, committed first (done before any fetch).
+1. **Runner and known-answer tests** (`scripts/gamesim_open_compare.py`, `tests/test_gamesim_open.py`) committed before the file is fetched: hand cases for push, win and loss at -110; a planted simulator equal to the actual margin gives O1 near 1 and a 100% cover rate; a simulator equal to the open gives no bets; a planted open-to-close drift toward the simulator is recovered by O2 and noise gives a coefficient near 0.
+2. **Data audit (no outcomes):** fetch, record commit and SHA256, report coverage, join failures, timestamp days, sign check, source mix, missing-value counts by season. Dated amendment with the pin.
+3. **Simulate** G2 and G3 for 2024, 2025 and 2026 weeks 2-12 (fair margins and totals only; no outcome join yet).
+4. **Outcome join and descriptive runs** on 2024, 2025 and 2026 weeks 2-12.
+5. **Held-out run, once**, on 2026 weeks 14-18, on or after 2027-01-13 and after confirming week 18 is complete in the schedule file.
+
+## Seasons and roles
+| Sample | Role | What may change after seeing it |
+|---|---|---|
+| 2024 weeks 2-18 | Exploration (repeat look) | Bugs in the runner and data-quality screens only, each written down as an amendment. No rule, threshold or pass criterion. |
+| 2025 weeks 2-18 | Second look (repeat look; M2 saw 2025 bet365 openers) | Nothing. |
+| 2026 weeks 2-12 | Descriptive, not seen with this opener | Nothing. |
+| 2026 weeks 14-18 | **Held-out; the only verdict sample**, judged once | Nothing. Week 13 is in no sample. |
+Nothing is tuned on any sample: the rules, thresholds and criteria below are fixed here. Results on 2024, 2025 and 2026 weeks 2-12 are reported with the same tables and carry no pass or fail.
+
+## Tests (family of 6, Holm at 0.05 on the held-out sample)
+Cluster = season-week; 10,000 bootstrap resamples, seed 7. One-sided p = (1 + number of resampled statistics <= 0) / (10,000 + 1) for O1 and O2, and (1 + number of resampled mean profits <= 0) / (10,000 + 1) for O3. Holm via `nflbet.quant.stats.holm`.
+- **O1-spread, information beyond the open:** `result = a + c*open + b*(fair - open)`; statistic b.
+- **O1-total:** `actual total = a + c*open total + b*(sim total - open total)`; statistic b.
+- **O2-spread, line movement:** `(close - open) = a + b*(fair - open)`; statistic b (bet365 2022-2024 analogue gave 0.295 for G3; that is context, not a target).
+- **O2-total:** `(close total - open total) = a + b*(sim total - open total)`; statistic b.
+- **O3-spread, betting at the open:** where |fair - open| >= 1.5, bet the simulator's side at the opening spread at -110; mean profit per bet.
+- **O3-total:** where |sim total - open total| >= 1.5, bet over if the simulator's total is higher, otherwise under, at the opening total at -110; mean profit per bet.
+**Pass for a test:** its Holm-adjusted result is significant at 0.05 on the held-out sample **and** (for O3) there are at least 30 bets in total and at least one bet in each of the 5 held-out weeks (the 10-week rule used for full seasons cannot be met in 5 weeks, so it is replaced by this). A test with no bet or a missing market is reported as untestable.
+**Family verdict:** each test passes or fails on its own; the report lists all six. Passing O2 says the line moved toward the simulator, not that a bet at the open wins; only O1 and O3 speak to the result.
+
+## Descriptive items (same report, every sample, no pass/fail)
+- MAE vs result of G2, G3, the open and the close on identical games (spread and total), by season; mean simulated, open, close and actual totals.
+- Cover rate and ROI of O3 rules at thresholds 0.5, 1.0, 1.5, 2.0, 3.0; closing-line value (close minus open toward the bet side, in points) of every O3 bet.
+- Sensitivity: listed home price where present; excluding games whose open and close come from different sources.
+- Agreement of the file's open and close with ASB / nflverse numbers on the same games (counts only).
+
+## Power (no game data; `docs/gamesim_open_power.md`, `scripts/gamesim_open_power.py`)
+On about 80 held-out games and the assumptions listed in that document, the coefficient tests (O1) can only detect large true coefficients, and O3 with 30-80 bets can only detect cover rates far above break-even.
+O2 has the most power of the six. **A fail on the held-out sample therefore means "cannot tell" for O1 and O3**, and the 2025 and 2026 weeks 2-12 tables are the larger descriptive samples beside it.
+Assumptions that could be wrong (declared, not verified): sd of (sim - open) of 3.5-4.5 points, derived from the share of games with |fair - close| >= 1.5 in the confirm; the O2 residual ratio taken from the bet365 T2 interval; week clustering ignored.
+
+## After
+If anything passes, the rule is frozen as written and tracked forward before any use, labeled unvalidated; a betting rule needs its own tracker exception from Will. No betting claim is made by this document.
+
+## Amendments
+(none yet)
