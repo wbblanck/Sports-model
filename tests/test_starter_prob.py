@@ -7,7 +7,7 @@ import numpy as np
 import polars as pl
 import pytest
 
-from nflbet import starter_prob as S
+from nflbet.gamesim import starter_prob as S
 from nflbet.ats import elo as E
 from nflbet.gamesim import personnel as P
 from nflbet.quant.stats import holm_levels
