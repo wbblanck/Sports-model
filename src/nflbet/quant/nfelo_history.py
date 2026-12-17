@@ -44,8 +44,9 @@ def _git(repo: str, *args: str) -> str:
     return subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, check=True).stdout
 
 
-def first_appearance(repo: str, path: str = LEDGER) -> dict:
-    """{game_id (our codes): {'t': commit time (UTC datetime), 'commit': sha, 'row': {column: text}}} from full history."""
+def iter_commits(repo: str, path: str = LEDGER):
+    """Yield (commit time UTC, sha, {game_id (our codes): row}) for every commit that holds the ledger, oldest first.
+    A game_id repeated inside one commit keeps its last row in file order."""
     try:
         log = _git(repo, "log", "--follow", "--reverse", "--pretty=format:%H %ct", "--", path).split("\n")
     except subprocess.CalledProcessError as e:
@@ -53,21 +54,37 @@ def first_appearance(repo: str, path: str = LEDGER) -> dict:
     log = [x for x in log if x.strip()]
     if not log:
         raise NotTestable(f"no commits touch {path}")
-    out: dict = {}
     for line in log:
         sha, ts = line.split()
         try:
             txt = _git(repo, "show", f"{sha}:{path}")
         except subprocess.CalledProcessError:
             continue  # file absent in this commit (rename or deletion)
-        rows = list(csv.DictReader(io.StringIO(txt)))
         latest: dict = {}
-        for r in rows:
+        for r in csv.DictReader(io.StringIO(txt)):
             if r.get("game_id"):
                 latest[map_game_id(r["game_id"])] = r
-        for gid, r in latest.items():
+        yield datetime.fromtimestamp(int(ts), timezone.utc), sha, latest
+
+
+def first_appearance(repo: str, path: str = LEDGER) -> dict:
+    """{game_id (our codes): {'t': commit time (UTC datetime), 'commit': sha, 'row': {column: text}}} from full history."""
+    out: dict = {}
+    for t, sha, rows in iter_commits(repo, path):
+        for gid, r in rows.items():
             if gid not in out:
-                out[gid] = {"t": datetime.fromtimestamp(int(ts), timezone.utc), "commit": sha, "row": r}
+                out[gid] = {"t": t, "commit": sha, "row": r}
+    return out
+
+
+def latest_before_kickoff(repo: str, kickoffs: dict, path: str = LEDGER) -> dict:
+    """{game_id: row} using the last commit earlier than that game's kickoff (sensitivity only)."""
+    out: dict = {}
+    for t, _sha, rows in iter_commits(repo, path):
+        for gid, r in rows.items():
+            ko = kickoffs.get(gid)
+            if ko is not None and t < ko:
+                out[gid] = r
     return out
 
 
