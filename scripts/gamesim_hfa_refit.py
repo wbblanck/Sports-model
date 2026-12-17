@@ -122,7 +122,7 @@ def fit_all(d: str) -> dict:
            "snapshot_sha256sums": hashlib.sha256(open(f"{d}/SHA256SUMS.txt", "rb").read()).hexdigest(), "windows": {}}
     jobs = [(d, label, a, b, role, 300) for label, a, b, role in WINDOWS]
     jobs.append((d, "noise_NEW_second_seed", 2021, 2025, "descriptive", 3000))
-    with ProcessPoolExecutor(4) as ex:
+    with ProcessPoolExecutor(2) as ex:
         for label, r in ex.map(_one, jobs):
             out["windows"][label] = r
             print(f"{label} {r['first']}-{r['last']}: n {r['n']}, mean {r['target_margin']:.3f}, sd {r['sd']:.2f}, se {r['se_of_mean']:.3f} "

@@ -8,3 +8,4 @@ KA3 target 0: h 0.0077 (FAIL) [(0.03, 0.7), (0.015, 0.109), (0.0075, -0.009), (0
 seed 11 margin at h=0: 0.0427  at h=-0.0075: -0.0446
 seed 12 margin at h=0: -0.0052  at h=-0.0075: 0.014
 seed 13 margin at h=0: 0.0663  at h=-0.0075: -0.0207
+KA3b shape: [(0.0, -0.001), (0.01, 0.097), (0.02, 0.246), (0.03, 0.663), (0.045, 1.521), (0.06, 2.497)] PASS (Amendment 2 replacement for check 3)
