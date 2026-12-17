@@ -197,6 +197,8 @@ if __name__ == "__main__":
         explore(d)
     elif mode == "extras":
         part_a_confirm(d, "gamesim_special_teams_extras_explore.json", EXPLORE, 2016, 2021, desc_only=True)
+    elif mode == "desc2026":
+        part_a_confirm(d, "gamesim_special_teams_desc2026.json", [2026], 2016, 2026, desc_only=True)
     elif mode == "report_b":
         report_b(d)
     elif mode == "confirm":
