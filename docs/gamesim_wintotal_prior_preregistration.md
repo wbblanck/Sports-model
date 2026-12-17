@@ -67,6 +67,15 @@ Changes made while still before any win-total fetch: (1) the win-total variant (
 ## Step 0 result (2026-12-17, structure only; `scripts/wintotal_step0.py`, `data/backtests/wintotal_step0.json`)
 Upstream commit 8f0503703c6d199368352407acab974cf2d66d3b, file SHA-256 f8806756ab873564398c74b38006ec939d64372e803323c406e1dd5d707fa360. 768 rows, 24 seasons (2003-2026), 32 distinct teams per season equal to the schedule's teams, no nulls, no duplicate team-season. 2003-2024 `not_tracked` with one source_date per season (August 30), 2025-2026 `draftkings` timestamped 2025-09-01 and 2026-09-07, before the season's first game (2025-09-04, 2026-09-09). All 2024-2026 lines end in .5; per-season sums are in the JSON. Not done: the second-source spot check of 2025 (no published preseason table found in the first search); it stays open and is reported as such. One correction made here: the first draft of the script derived games per team from the schedule and got 16 for 2022; G(S) is now the rule above. No line was compared with any result.
 
+## Explore results (2026-12-17; seasons 2017-2021 only; `scripts/wintotal_explore.py`, `data/backtests/wintotal_explore.json`)
+Win-total rows after 2021 were dropped before any computation. These are hypotheses, not verdicts; the arm fits are in-sample.
+- **Variant rule (leave-one-season-out, arm A, mean percent change in Part A loss vs baseline on the held-out season; positive = higher loss than baseline):** line only (z) +0.352, price-adjusted (zp) +0.346 (per season, z: +0.62, -0.53, +0.54, +1.20, -0.08). The rule picks **zp**; it is frozen for the confirm.
+- **In-sample explore, mean percent change in Part A loss vs baseline (interval at the family's first Holm tail 0.00625 per side):** arm A +0.146 [-0.304, +0.580]; arm B -0.348 [-0.538, -0.162]; arm B0 -0.102 [-0.205, +0.002]. Week 1 only: A +0.07, B -0.99, B0 -0.10. Weeks 2-6: A +0.18, B -0.58, B0 -0.23.
+- **In-sample explore fair-margin error, weeks 1-6 (mean improvement in points; positive = closer to the result):** arm A +0.100 [-0.176, +0.325]; arm B +0.140 [-0.049, +0.327]; 2017-2021 games, per-game SD of the paired difference 1.94 (A) and 1.42 (B).
+- **Power at the confirm (planning from the explore SEs; first Holm step, 80%):** Part A smallest detectable mean percent change 0.66 (A) and 0.28 (B); margin 0.34 points (A) and 0.25 points (B) at 372 games.
+- Coefficients (alpha, beta; gamma, alpha, beta) per factor are frozen in the JSON. No 2022+ win total or outcome was read.
+- The planning SD of 3 points used in the power section above is superseded by these explore SDs.
+
 ## Order of work
 1. Commit this pre-registration. 2. Step 0 (structure and counts only; needs Will's decision on how the upstream file is obtained, see disclosures). 3. Known-answer tests. 4. Explore fit and power. 5. **Confirm run only after Will says so**, once, with the output file refusing to be overwritten. 6. Results written without editorial beyond the criteria above. Nothing changes in the engine or the frozen held-out configuration.
 
