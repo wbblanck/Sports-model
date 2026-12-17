@@ -1,5 +1,5 @@
 diff --git a/src/nflbet/gamesim/engine.py b/src/nflbet/gamesim/engine.py
-index 4be56dd..4f64ccb 100644
+index 4be56dd..89a0688 100644
 --- a/src/nflbet/gamesim/engine.py
 +++ b/src/nflbet/gamesim/engine.py
 @@ -65,7 +65,7 @@ LOC_EDGES = np.array([1, 2, 3, 4, 6, 11, 21, 31, 41, 51, 61, 71, 81, 91, 100])
@@ -22,3 +22,11 @@ index 4be56dd..4f64ccb 100644
      for _ in range(max_steps):
          act = ~done
          if not act.any():
+@@ -573,6 +577,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
+             tos[ar[callB], tB[callB]] -= 1
+             called = callA | callB
+             xc["to"] += called.sum()
++            xc["toA"] = xc.get("toA", 0.0) + callA.sum(); xc["toB"] = xc.get("toB", 0.0) + callB.sum()   # A = trailing team (offense if tied), B = the other
+             cls = np.where(called & ~stopped, 2, np.where(stopped, 1, 0))
+             dt = ext.secs[cls, sit] * (0.75 + 0.5 * rng.random(N)) * clock_mult * ext.clock_mult
+             dt = np.where(spk, ext.spike_secs, dt)
