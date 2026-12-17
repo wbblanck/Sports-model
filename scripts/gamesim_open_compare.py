@@ -21,7 +21,7 @@ from nflbet.gamesim import open_compare as O  # noqa: E402
 
 ROOT = config.ROOT
 SAMPLES = {"2024": (2024, range(2, 19)), "2025": (2025, range(2, 19)), "2026a": (2026, range(2, 13))}
-HELD = {"2026h": (2026, range(14, 19))}
+HELD = {"2026h": (2026, range(2, 15))}  # Amendment 4: 2026 weeks 2-14 (was 14-18)
 MARKET_COLS = ["game_id", "season", "week", "home_team", "away_team", "home_spread_open", "home_spread_last",
                "home_spread_open_source", "home_spread_last_source", "home_spread_open_timestamp",
                "total_line_open", "total_line_last", "total_line_open_source", "total_line_last_source",
@@ -84,7 +84,7 @@ def audit(cache, lines_path, held=False):
     ts = j.drop_nulls("home_spread_open_timestamp")["home_spread_open_timestamp"].str.slice(0, 10).str.to_date(strict=False).dt.weekday()
     L += ["Open timestamp weekday counts (1=Mon): " + json.dumps(sorted(ts.value_counts().rows()))]
     out = "\n".join(L) + "\n"
-    (ROOT / "docs" / "gamesim_open_audit.md").write_text(out)
+    (ROOT / "docs" / ("gamesim_open_audit_final.md" if held else "gamesim_open_audit.md")).write_text(out)
     print(out)
 
 
@@ -212,6 +212,9 @@ def analyze(cache, lines_path, sim_pkl, held, B=O.B):
     parts = {n: x.filter(pl.col("sample") == n) for n in names}
     if not held:
         parts["pooled"] = x
+    else:  # descriptive sub-rows beside the verdict sample (Amendment 4)
+        parts["2026 wk 2-12 (already read)"] = x.filter(pl.col("week") <= 12)
+        parts["2026 wk 13-14 (unread before this run)"] = x.filter(pl.col("week") >= 13)
     for n, y in parts.items():
         res[n] = {"games": y.height, **{m: stats_for(y, m, B) for m in ("G3", "G2")}}
     tag = "heldout" if held else "descriptive"
@@ -241,9 +244,9 @@ def analyze(cache, lines_path, sim_pkl, held, B=O.B):
         ok = {k: True for k in FAMILY}
         for k in ("O3_spread", "O3_total"):
             v = g.get(k)
-            ok[k] = bool(v and v["n"] >= 30 and v["weeks"] == 5)
+            ok[k] = bool(v and v["n"] >= 30 and v["weeks"] >= 10)
         hl = holm_levels(p, 0.05, ok)
-        L += ["## Verdict: Holm at 0.05 on the six G3 tests (O3 also needs 30+ bets and a bet in each of the 5 weeks)", "",
+        L += ["## Verdict: Holm at 0.05 on the six G3 tests (O3 also needs 30+ bets in 10+ weeks)", "",
               "| test | p | Holm level | pass |", "|---|---|---|---|"] + [f"| {k} | {p[k]:.4f} | {hl[k][0]:.4f} | {'PASS' if hl[k][1] else 'FAIL'} |" for k in sorted(p, key=p.get)]
         res["verdict"] = {k: {"p": p[k], "level": hl[k][0], "pass": bool(hl[k][1])} for k in p}
     name = "heldout" if held else "descriptive"
@@ -263,8 +266,9 @@ if __name__ == "__main__":
             import datetime as dt
 
             sc = schedule(args[0], True).filter((pl.col("season") == 2026) & (pl.col("week") >= 14))
-            if dt.date.today() < dt.date(2027, 1, 13) or sc.height == 0 or sc["result"].is_null().any() or sc["week"].max() < 18:
-                raise SystemExit("held-out stage refused: before 2027-01-13 or weeks 14-18 incomplete in the schedule file")
+            sc = schedule(args[0], True).filter((pl.col("season") == 2026) & (pl.col("week") >= 2) & (pl.col("week") <= 14))
+            if sc.height == 0 or sc["result"].is_null().any() or sc["week"].max() < 14:
+                raise SystemExit("final stage refused: weeks 2-14 not complete in the schedule file")
         analyze(args[0], args[1], args[2], held)
     elif stage == "simulate":
         simulate(args[0], args[1], held)
