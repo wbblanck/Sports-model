@@ -1,9 +1,9 @@
-# nfelo as an outside benchmark: Pre-registration (2026-12-17, awaiting Will's go)
+# nfelo as an outside benchmark: Pre-registration (2026-12-17, revision 2)
 
 Requested by Will (2026-12-17, approved test list for the nfelo repo review): put nfelo's published pre-game margin line
 next to our frozen Elo and our simulator on the same games and compare margin error. Rules, samples and pass criteria
 below are written before any nfelo ledger row, 2026 nfelo file, or 2026 game result is read for this test. No outcome is
-predicted here. **Nothing is fetched or run until Will says go** (decision 1 below).
+predicted here. Revision 2 (Will, 2026-12-17, "Yes to all" to the expert-review additions, and "Do the history check") adds the encompassing tests, the win-probability test, a second-look sample, an as-of rule and an independent cross-check. The Step 0 audit was run after its rule was committed (d031a5c).
 
 Background: `/mnt/project-files/audit/nfelo_repos_review_2026-12-16/` (nfelo_marketdata.md, 00_use_for_our_models.md).
 
@@ -37,84 +37,87 @@ simulator G3, on games where its row provably existed before kickoff? Two-sided:
 - Descriptive rows only, no test: nflverse `spread_line` close, nfelo's market-involved `nfelo_home_line_close`, and
   nfelomarket_data `lines.csv` `home_spread_last` (second close; loaded at run time).
 
-## Sample and the point-in-time rule
-- **Confirm sample:** 2026 regular season weeks 2-18 (week 1 excluded, as in every earlier sample).
-- **A game counts only if its ledger row provably pre-dates kickoff:** the first commit in the public nfelo git history that
-  contains that `game_id` in `historic_projected_spreads.csv` has a commit time earlier than the nflverse kickoff
-  (`gameday` + `gametime`, Eastern, converted to UTC). The value used is the row **as first committed**. Rows first
-  appearing later, or whose history cannot be read, are dropped and counted. Sensitivity (descriptive): the latest row.
-- The nfelo repo's history is fetched in full (the review showed a depth-1 clone hides it). If the history has been
-  rewritten so that first-appearance times cannot be established, the test is reported "not testable" and nothing else is claimed.
-- Games with no Elo output (or, for H2, no G3 output) are dropped and counted. Both tests use the same game set (the
-  intersection) so that H1 and H2 are paired on identical games.
-- **Minimum size:** if fewer than 100 games qualify, no test is run; the descriptive table only is reported.
-- **Judged once**, after 2026 week 18 is complete and its results have loaded in nflverse. No interim run.
+## Step 0 result (run 2026-12-17 after its rule was committed; metadata only, no outcome, line or rating read)
+Full history of `output_data/historic_projected_spreads.csv` in greerreNFL/nfelo (780 commits, 1,632 game_ids), first-appearance
+commit time against nflverse kickoff, regular season weeks 2-18:
 
-## Hypotheses (family of 2; Holm at 0.05)
-Metric per game g: d_g = |Elo_g − m_g| − |nfelo_g − m_g| (H1) and d_g = |G3_g − m_g| − |nfelo_g − m_g| (H2), m = home
-margin from the final score (ties and zero margins included). Positive d means nfelo has the smaller error.
-- **H1:** mean d (Elo minus nfelo) differs from 0.
-- **H2:** mean d (G3 minus nfelo) differs from 0.
+| season | first commit before kickoff | after or at kickoff | absent | median hours before kickoff |
+|---|---|---|---|---|
+| 2022 | 0 | 255 | 0 | n/a |
+| 2023 | 0 | 256 | 0 | n/a |
+| 2024 | 256 | 0 | 0 | 123.9 (minimum 25.9) |
+| 2025 | 256 | 0 | 0 | 125.3 (minimum 52.0) |
+| 2026 | 208 | 0 | 48 (weeks 16-18, not yet published) | 125.3 (minimum 35.3) |
 
-**Test:** two-sided sign-flip permutation test on d_g (100,000 random sign vectors, seed 7); p-values go to the Holm helper
-`nflbet.quant.stats.holm` (alpha 0.05). Reported with each: mean d, game-level bootstrap interval (2,000 draws, seed 7),
-week-clustered bootstrap interval (descriptive; ~17 clusters), and the sign counts (games nfelo closer, games ours closer).
-**Result labels:** "nfelo smaller error" (rejected, mean d > 0), "ours smaller error" (rejected, mean d < 0), "no difference
-shown" (not rejected). "Nothing rejected" is a valid result. The permutation test, not a cluster bootstrap, carries the
-verdict: the earlier batch-2 note shows the cluster bootstrap failed its null check at few clusters.
+Bulk commits adding more than 100 new game_ids at once: 2021-12-28 (224) and 2024-08-08 (570). The 2022 and 2023 rows first
+appear in the 2024-08-08 bulk commit, so they were written after those games: they fail the point-in-time rule and are excluded
+from every test. Script and counts: the audit ran in session scratch; the counts above are the committed record.
 
-## Power (computed in this session, planning value only)
-Planning SD of d_g = 3.06 points, from the review's 1,023-game interval (half-width of (-0.289, +0.086) ÷ 1.96 × √1,023).
-That is a rough planning number from a different sample, not a forecast. Smallest true MAE difference detected with
-80% power, two-sided:
+## Samples and the point-in-time rule
+- **A, confirm (the only sample that can confirm):** 2026 regular season weeks 2-18. Never compared before. Judged once,
+  after week 18 is complete and its results have loaded in nflverse (208 qualifying games exist today, 48 more are due).
+- **B, second look (descriptive family, not confirmation):** 2024-2025 weeks 2-18, 512 games. Passes the rule, but the aggregate
+  nfelo-versus-Elo comparison on 2022-2025 was already seen in the review, and nfelo's fitting seasons are unknown. Reported
+  with its own Holm family and labeled "second look".
+- **Rule:** a game counts only if the first commit containing its `game_id` is earlier than kickoff (nflverse `gameday` + `gametime`,
+  Eastern, converted to UTC). **As-of time:** the value used is the row as first committed (a Tuesday-type snapshot, at least
+  25.9 hours before kickoff in the audit). Our Elo and G3 use only games before the week, which is the same information time and
+  contains no injury or QB news. nfelo's row at that time carries its QB and market-involved terms; that difference is stated, not corrected.
+  Sensitivity (descriptive): the latest row committed before kickoff.
+- Full nfelo history is fetched, never executed; if it is rewritten so first-appearance times cannot be re-established, the result
+  is "not testable". The history is kept as a git bundle outside the public repo; its SHA-256 and that of the schedule snapshot go in the result file.
+- Games with no Elo output (or, for H2, no G3 output) are dropped and counted; all tests use the intersection of games with every needed forecast.
+- **Minimum size:** fewer than 100 games qualify in a sample -> no tests for that sample, descriptive table only.
 
-| n games | alpha 0.05 | alpha 0.025 (Holm, first step) |
+## Hypotheses (two families of 5, one per sample; Holm 0.05 within each family)
+m = home margin from the final score. Positive d = nfelo better.
+- **H1:** MAE, d_g = |Elo_g - m_g| - |nfelo_g - m_g|; mean d differs from 0.
+- **H2:** MAE, same with G3 in place of Elo.
+- **H3 (encompassing, our Elo as base):** (m - Elo) = a + lambda (nfelo - Elo) + e; test lambda = 0 (nfelo adds no information beyond Elo).
+- **H4 (encompassing, nfelo as base):** the same regression; test lambda = 1 (Elo adds no information beyond nfelo).
+- **H5 (win probability, Brier):** paired Brier loss of Elo's logistic P(home win) against nfelo's published home win probability
+  (ledger column `home_probability_nfelo`; the name is checked at load, and if absent H5 is not run and Holm uses 4 tests). Ties dropped.
+
+**Tests:** H1, H2, H5: two-sided sign-flip permutation test (100,000 flips, seed 7). H3, H4: OLS with HC3 standard errors, normal
+reference, two-sided. The p-values go to `nflbet.quant.stats.holm`. Labels: "nfelo better", "ours better" (for H3/H4: "nfelo adds
+information" / "Elo adds information"), or "no difference shown". "Nothing rejected" is a valid result.
+Reported alongside: mean d, game-level bootstrap interval (2,000 draws, seed 7), week-clustered interval (descriptive), sign counts,
+lambda and its standard error.
+
+**Descriptive only (no verdict):** RMSE and MAE for nfelo base, `nfelo_home_line_close`, Elo, G3, the nflverse close and the `lines.csv` close;
+slope and bias of m on each forecast (a scale mismatch shows here); win-probability log loss; G3 encompassing against nfelo;
+**nfelo against the close** ((m - close) on (nfelo - close)); latest-row sensitivity; MAE by ledger version label; counts dropped by each rule.
+
+**External validation:** (1) an independent code path for H1 and H2, Diebold-Mariano with the Harvey-Leybourne-Newbold correction
+(`paired.dm_hln`), whose p-value is reported next to the permutation p; (2) R's `forecast::dm.test` was the preferred second tool but R is not installed in this
+environment, so it is not run unless Will wants it set up; (3) a public NFL forecast tracker carrying nfelo for the same games was not checked: its host is
+not reachable from this sandbox, so Will would have to supply its numbers.
+
+## Power (computed in this session; planning values only)
+Planning SD of d_g = 3.06 points (half-width of the review's interval for 1,023 games / 1.96 x sqrt(1,023)); a rough number from a different
+sample, not a forecast. Smallest true MAE difference detected with 80% power, two-sided:
+
+| n games | alpha 0.05 | alpha 0.01 (first Holm step for 5 tests) |
 |---|---|---|
-| 100 | 0.857 | 0.943 |
-| 150 | 0.700 | 0.770 |
-| 200 | 0.606 | 0.667 |
-| 250 | 0.542 | 0.597 |
+| 100 | 0.857 | 1.046 |
+| 208 (A today) | 0.594 | 0.725 |
+| 256 (A complete) | 0.536 | 0.654 |
+| 512 (B) | 0.379 | 0.462 |
 
-Differences smaller than these are not reliably detectable on a single season; a "no difference shown" is therefore not evidence of equality.
+For H3, H4 and H5 no planning SD exists without reading the forecasts, so their power is not stated in advance. A "no difference shown" is not evidence of equality.
 
-## Known answers first (synthetic data and hand cases; before any real nfelo or 2026 data)
-1. Hand case: nfelo line −3.0 for the home team, final home margin +10, Elo fair +1: errors 7 and 9 (d = +2), sign and
-   sign convention fixed by test; a home underdog line +2.5 gives predicted margin −2.5.
-2. Team-code map: OAK→LV, LAR→LA, LAC→LAC and every other code in the nfelo files joins to our 32 codes with zero
-   unmatched games on the 2022-2025 sample (join test written as a failing-loudly check).
-3. First-appearance rule: on a synthetic git repository with known commit times, rows first committed before and after
-   kickoff are classified correctly, a later edit of an included row does not change the value used, and a rewritten
-   history is reported "not testable".
-4. Planted signal: two synthetic forecasters, true error SDs differing by an amount whose MAE gap is 1.0, n = 250,
-   permutation test rejects in ≥ 80% of 200 runs (planted SDs 10 and 7, correlated forecasters); identical-quality forecasters reject in 3-7% of 1,000 runs (alpha 0.05).
-5. Holm helper: same cases as `tests/` for `nflbet.quant.stats`.
+## Known answers first (synthetic data and hand cases; before any real nfelo or 2026 outcome is read)
+Done and passing (`tests/test_paired.py`, 10 tests): hand case and sign convention (nfelo line -3.0 -> +3 margin); exact sign-flip p on 4 games;
+noise not found (1,000 runs, 3-7% at alpha 0.05); planted signal found (>=80% of 200 runs); Holm; power arithmetic; Brier hand case;
+encompassing recovers a planted weight and has size 3-7.5% under both nulls (1,000 runs each); DM-HLN agrees with the permutation p on normal noise.
+Still to be written with the loader and passing before any outcome is read: the OAK/LAR/LAC code map joins every game on 2024-2025 with zero unmatched;
+the first-appearance rule on a synthetic git repository (correct classification, later edits ignored, rewritten history "not testable").
 
-## Step 0: history audit (metadata only; Will, 2026-12-17: "Do the history check")
-Before the revisions in the next commit, one audit is run to see which seasons the point-in-time rule can cover. It reads
-**only** `game_id` and git commit times from the public nfelo history (`historic_projected_spreads.csv`, full history, no
-nfelo code executed) and `season`, `week`, `gameday`, `gametime` from the nflverse schedule snapshot
-(`data_snapshots/nflverse_cache_2026-12-10/schedules.parquet`); no score, margin, line or rating value is read or printed.
-Output: per season and week, the number of games whose first-appearance commit is before kickoff, after kickoff, or absent;
-the gap in hours between first commit and kickoff; the dates of any bulk commits that add many past games at once
-(a backfill signature: more than 100 new game_ids in one commit). Rule for what it decides: a season counts as point-in-time
-for the second-look sample only for the games the audit classifies as "before kickoff"; no other use of the audit.
-
-## Decisions needed from Will before anything is fetched
-1. **License.** nfelo's custom license allows reading, analysing and republishing outputs, and forbids running or
-   modifying the code. This test loads its published CSVs and git history and never runs its code. Committed results
-   contain only our own errors and aggregate statistics plus SHA-256 hashes of the inputs; the raw files stay in
-   session scratch and an uncommitted bundle outside the public repo. Is that acceptable?
-2. **Confirm sample.** 2026 weeks 2-18 under the point-in-time rule, judged once after week 18, as above. Alternatives
-   (not the registered plan): a forward-only sample from week 16, or adding 2027.
-3. **H2 sample.** G3 is run on 2026 games under frozen constants; it uses the same pbp snapshots as the simulator held-out
-   check but is a separate run and does not touch that check's reserved weeks' results.
-
-## Descriptive outputs (no pass/fail)
-2022-2025 and 2026 tables of margin MAE and RMSE by season for nfelo (base and market-involved), Elo, G3, the nflverse
-close and the `lines.csv` close; counts dropped by each rule; sensitivity with latest-row values; MAE by ledger version
-label. Held-out reading of 2026 weeks 14-18 for the simulator bundle is not read or changed by this test.
+## Decisions (Will, 2026-12-17: "Yes to all")
+Read as approving, as drafted: (1) the license reading, which is analysis of nfelo's published CSVs and git history, never running its code, no nfelo file or
+per-game nfelo value committed (only our errors, aggregates and hashes); (2) sample A as the confirm sample and sample B as second look; (3) G3 run on 2026 games
+under frozen constants, gate: G3 must reproduce 9.983 on 2022-2025 before H2 runs. If any of these was not meant, Will says so before anything is run.
 
 ## Files
-- `docs/nfelo_benchmark_preregistration.md` (this file), committed first.
-- `src/nflbet/quant/paired.py` and `tests/test_paired.py`: the paired permutation test and known-answer checks (synthetic only).
-- Data loader and run script are written after Will's go and are not part of this commit.
+`docs/nfelo_benchmark_preregistration.md`; `src/nflbet/quant/paired.py` and `tests/test_paired.py`. The loader and the run script are added after this commit and before
+outcomes are read; the result file is written after week 18.
