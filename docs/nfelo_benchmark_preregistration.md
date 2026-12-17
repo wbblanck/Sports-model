@@ -121,3 +121,12 @@ under frozen constants, gate: G3 must reproduce 9.983 on 2022-2025 before H2 run
 ## Files
 `docs/nfelo_benchmark_preregistration.md`; `src/nflbet/quant/paired.py` and `tests/test_paired.py`. The loader and the run script are added after this commit and before
 outcomes are read; the result file is written after week 18.
+
+## Amendment 1 (2026-12-17, Will: "Run on the games so far"; committed before the run)
+- **Interim run now.** Sample A is computed on the 2026 weeks 2-N games that pass the point-in-time rule and whose results have loaded in nflverse at run time. It is labeled
+  **INTERIM, descriptive**: the same tables, tests and p-values are produced, but no pass/fail and no Holm verdict is declared (project rule: interim looks are descriptive).
+- **The one judgment on sample A stays after week 18**, on the full sample; the interim games are part of it. Nothing in the rules, models or tests may change because of what
+  the interim run shows, and the final report discloses the interim result.
+- **Sample B (2024-2025) is run now** as its single second-look run (it is not held out, so waiting adds nothing).
+- **G3** enters H2 only if it first reproduces 9.983 on 2022-2025 to three decimals (gate above). If the gate is not met or cannot be run today, H2 and the G3 rows read "not run" and the family has 4 tests.
+- Inputs fixed now: nflverse schedule and results from a fresh load at run time (hash recorded), nfelo history cloned fresh (head commit recorded). Elo frozen constants as above.
