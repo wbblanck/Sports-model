@@ -58,3 +58,26 @@ def fetch_hourly_wind(lat: float, lon: float, start: dt.date, end: dt.date) -> d
         time.sleep(5 * 2 ** attempt)
     h = js["hourly"]
     return {t: v for t, v in zip(h["time"], h["wind_speed_10m"]) if v is not None}
+
+
+def fetch_hourly_temp_wind(lat: float, lon: float, start: dt.date, end: dt.date) -> tuple[dict[str, float], dict[str, float]]:
+    """Hourly 2 m temperature (deg F) and 10 m wind speed (knots), UTC timestamps, inclusive range (docs/gamesim_weather_preregistration.md).
+    Returns (temp_f, wind_kn); hours the archive has no value for are left out."""
+    q = urllib.parse.urlencode({"latitude": f"{lat:.4f}", "longitude": f"{lon:.4f}", "start_date": start.isoformat(),
+                                "end_date": end.isoformat(), "hourly": "temperature_2m,wind_speed_10m",
+                                "wind_speed_unit": "kn", "temperature_unit": "fahrenheit", "timezone": "UTC"})
+    for attempt in range(6):
+        try:
+            js = get_json(f"{ARCHIVE}?{q}", {"User-Agent": RESEARCH_UA}, timeout=120, pace=0.5, retries_429=5, backoff=10)
+            break
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or attempt == 5:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if attempt == 5:
+                raise
+        time.sleep(5 * 2 ** attempt)
+    h = js["hourly"]
+    t = {k: v for k, v in zip(h["time"], h["temperature_2m"]) if v is not None}
+    w = {k: v for k, v in zip(h["time"], h["wind_speed_10m"]) if v is not None}
+    return t, w

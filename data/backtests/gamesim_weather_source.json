@@ -1,0 +1,13 @@
+{
+ "n": 904,
+ "wind_kn": {
+  "correlation": 0.7057113523751342,
+  "mean_diff_openmeteo_minus_nflverse": 0.22047783942464827,
+  "slope_of_openmeteo_on_nflverse": 0.6094134387614875
+ },
+ "temp_f": {
+  "correlation": 0.9734136257258976,
+  "mean_diff_openmeteo_minus_nflverse": -0.6733517699115045,
+  "slope_of_openmeteo_on_nflverse": 0.9634441736893609
+ }
+}
