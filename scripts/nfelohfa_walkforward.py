@@ -150,7 +150,7 @@ def freeze(cache, ext):
     if ext:
         qf, cover, _ = qbelo_frame(sched, ext)
         if cover == 1.0:
-            fq = fr.join(qf, on="game_id").with_columns(pl.col("mq").alias("m"), (pl.col("result") - pl.col("mq")).alias("e"))
+            fq = fr.join(qf, on="game_id").with_columns(pl.col("mq").alias("m"), (pl.col("result") - pl.col("mq")).alias("e")).sort("season", "week", "game_id")
             out["qbelo"] = {}
             for S in A_SEASONS + B_SEASONS:
                 out["qbelo"][str(S)] = fit_fold(fq.filter(pl.col("season") < S), S, lam)
@@ -237,7 +237,7 @@ def score(cache, ext):
     out["family"] = {k: {"p": ph[k], "p_A": out["elo"]["A"][k]["p"], "p_B": out["elo"]["B"][k]["p"], "holm_level": hl[k][0], "pass": bool(hl[k][1])} for k in ph}
     if "qbelo" in frozen and ext:
         qf, cover, _ = qbelo_frame(sched, ext)
-        fq = fr.join(qf, on="game_id").with_columns(pl.col("mq").alias("m"), (pl.col("result") - pl.col("mq")).alias("e"))
+        fq = fr.join(qf, on="game_id").with_columns(pl.col("mq").alias("m"), (pl.col("result") - pl.col("mq")).alias("e")).sort("season", "week", "game_id")
         out["qbelo"] = {}
         for name, seasons in (("A", A_SEASONS), ("B", B_SEASONS)):
             r = arms_for(fq, frozen["qbelo"], seasons)
