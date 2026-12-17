@@ -158,6 +158,12 @@ def stats_for(x, m, B=O.B):
         out["O3_spread"] = O.bet_test(*O.spread_bets(o, f, r, 1.5), cl, B)
         out["C1_spread_vs_close"] = O.slope_test(r, c, f - c, cl, B)
         out["C3_spread_vs_close"] = O.bet_test(*O.spread_bets(c, f, r, 1.5), cl, B)
+        px = (s["home_spread_open_price"].to_numpy().astype(float), s["away_spread_open_price"].to_numpy().astype(float))
+        out["S_price_spread"] = O.bet_test(*O.spread_bets(o, f, r, 1.5, price=px), cl, B)
+        same = (s["home_spread_open_source"] == s["home_spread_last_source"]).to_numpy()
+        if same.sum() >= 5:
+            o_, f_, r_, cl_s = o[same], f[same], r[same], cl[same]
+            out["S_samesource_spread"] = O.bet_test(*O.spread_bets(o_, f_, r_, 1.5), cl_s, B)
         out["thresholds_spread"] = {t: _thr(O.spread_bets(o, f, r, t)) for t in (0.5, 1.0, 1.5, 2.0, 3.0)}
         sel = np.abs(f - o) >= 1.5
         out["clv_spread_mean"] = float(O.clv_toward_bet(o, c, f)[sel].mean()) if sel.any() else None
@@ -171,6 +177,11 @@ def stats_for(x, m, B=O.B):
         out["O3_total"] = O.bet_test(*O.total_bets(o, f, a, 1.5), cl, B)
         out["C1_total_vs_close"] = O.slope_test(a, c, f - c, cl, B)
         out["C3_total_vs_close"] = O.bet_test(*O.total_bets(c, f, a, 1.5), cl, B)
+        px = (t["over_price_open"].to_numpy().astype(float), t["under_price_open"].to_numpy().astype(float))
+        out["S_price_total"] = O.bet_test(*O.total_bets(o, f, a, 1.5, price=px), cl, B)
+        same = (t["total_line_open_source"] == t["total_line_last_source"]).to_numpy()
+        if same.sum() >= 5:
+            out["S_samesource_total"] = O.bet_test(*O.total_bets(o[same], f[same], a[same], 1.5), cl[same], B)
         out["thresholds_total"] = {t_: _thr(O.total_bets(o, f, a, t_)) for t_ in (0.5, 1.0, 1.5, 2.0, 3.0)}
         out["totals"] = {"sim": float(f.mean()), "open": float(o.mean()), "close": float(c.mean()), "actual": float(a.mean()),
                          "mae_sim": float(np.abs(f - a).mean()), "mae_open": float(np.abs(o - a).mean()), "mae_close": float(np.abs(c - a).mean()), "n": int(len(a))}
@@ -212,7 +223,7 @@ def analyze(cache, lines_path, sim_pkl, held, B=O.B):
         L += [f"## {n} ({r['games']} games)", ""]
         for m in ("G3", "G2"):
             L += [f"### {m}" + (" (primary, registered family)" if m == "G3" else " (information-matched, descriptive)"), ""]
-            for k in FAMILY + ["C1_spread_vs_close", "C3_spread_vs_close", "C1_total_vs_close", "C3_total_vs_close"]:
+            for k in FAMILY + ["C1_spread_vs_close", "C3_spread_vs_close", "C1_total_vs_close", "C3_total_vs_close", "S_price_spread", "S_samesource_spread", "S_price_total", "S_samesource_total"]:
                 L.append(f"- **{k}**: {fmt(r[m].get(k))}")
             if "mae" in r[m]:
                 a = r[m]["mae"]

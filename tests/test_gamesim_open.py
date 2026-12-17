@@ -68,3 +68,10 @@ def test_bootstrap_p_rule():
 
 def test_clv_toward_bet():
     assert O.clv_toward_bet(np.array([3.0, 3.0]), np.array([4.0, 4.0]), np.array([5.0, 1.0])).tolist() == [1.0, -1.0]
+
+
+def test_per_game_prices_and_nan_fallback():
+    line, fair, res = np.array([3.0, 3.0, 3.0]), np.array([5.0, 1.0, 1.0]), np.array([7.0, 0.0, 0.0])
+    px = (np.array([150.0, np.nan, np.nan]), np.array([-200.0, -150.0, np.nan]))  # (home prices, away prices)
+    sel, pnl, won, push = O.spread_bets(line, fair, res, price=px)
+    assert np.allclose(pnl, [1.5, 100 / 150, 100 / 110])  # home at +150; away at -150; away NaN falls back to -110

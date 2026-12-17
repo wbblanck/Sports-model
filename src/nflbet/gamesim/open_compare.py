@@ -63,6 +63,15 @@ def move_test(close, open_, fair, cl, B=B):
     return out
 
 
+def _px(price, sel, first, a, b):
+    """Scalar price, or a (first-side prices, second-side prices) pair of full-length arrays; NaN falls back to -110."""
+    if np.isscalar(price):
+        return np.full(sel.sum(), price)
+    p1, p2 = (np.asarray(v, float)[sel] for v in price)
+    px = np.where(first, p1, p2)
+    return np.where(np.isnan(px), -110.0, px)
+
+
 def spread_bets(line, fair, result, t=1.5, price=-110.0):
     """Bet the simulator's side at `line` when |fair - line| >= t. Returns (sel, pnl, won, push)."""
     sel = np.abs(fair - line) >= t
@@ -70,7 +79,7 @@ def spread_bets(line, fair, result, t=1.5, price=-110.0):
     m, c = result[sel], line[sel]
     won = np.where(home, m > c, m < c)
     push = m == c
-    pnl = np.where(push, 0.0, profit(np.full(sel.sum(), price), won))
+    pnl = np.where(push, 0.0, profit(_px(price, sel, home, 'h', 'a'), won))
     return sel, pnl, won, push
 
 
@@ -80,7 +89,7 @@ def total_bets(line, sim_total, actual, t=1.5, price=-110.0):
     a, c = actual[sel], line[sel]
     won = np.where(over, a > c, a < c)
     push = a == c
-    pnl = np.where(push, 0.0, profit(np.full(sel.sum(), price), won))
+    pnl = np.where(push, 0.0, profit(_px(price, sel, over, 'o', 'u'), won))
     return sel, pnl, won, push
 
 
