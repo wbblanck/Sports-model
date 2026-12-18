@@ -34,7 +34,8 @@ from nflbet.engine import accounting, baselines as BL, forecast as FO
 from nflbet.engine.challenger import design as D, joint as J
 from nflbet.engine.data import nflverse as N, player_week as PW
 from nflbet.engine.features import build as B, facts as F
-from nflbet.engine.replication import model as MA
+from nflbet.engine import registry
+from nflbet.engine.replication import environment as VENV, events as EVT, model as MA
 from nflbet.sources import injuries as INJ
 
 OUT, INJURIES = ROOT / "data" / "live" / "engine_forecasts", ROOT / "data" / "live" / "injuries"
@@ -157,6 +158,20 @@ def main() -> int:
             loaded[name] = pickle.load(f)          # the repo's own committed file, hash-checked above
     a = loaded["engine_A-1.0_params.pkl.gz"]
     PA, tab, PB = a["P"], a["tab"], loaded[b_file]["P"]
+    events = "--events" in sys.argv       # paper fills only (docs/engine/paper_rules_events.md): Engine A's event layer + B's combos
+    if events:
+        ename = "engine_A-1.0_events_params.pkl.gz"
+        epath = ROOT / "data" / "backtests" / ename
+        if ename not in shas or not epath.exists() or hashlib.sha256(epath.read_bytes()).hexdigest() != shas[ename]:
+            print(f"REFUSED: {ename} does not hash as recorded")
+            return 1
+        with gzip.open(epath, "rb") as f:
+            evp = pickle.load(f)          # the repo's own committed file, hash-checked above
+        EVp = evp["EV"]
+        esums, eptab = EVT.tables(a["pools"], evp["flags"], seed=0)
+        ehist = EVT.history(feats, pw)
+        eposition = {m: list(registry.load()[m].positions) for m in FO.EVENT_MARKETS}
+        events_same = True
     fa, fb = SA.fingerprint_of(PA, a["pools"]), SB.fingerprint_of(PB)
     froz_a, froz_b = json.loads(SA.FROZEN.read_text()), json.loads(SB.FROZEN.read_text())
     checks = {"engine_a_frozen_matches": all(froz_a[k] == fa[k] for k in fa),
@@ -167,12 +182,27 @@ def main() -> int:
     for (gid,), game in rows.group_by(["game_id"], maintain_order=True):
         sides = [r for _, r in game.group_by(["team"], maintain_order=True)]
         seed = int.from_bytes(str(gid).encode(), "little") % (2 ** 32)
-        for side_rows, (box, s) in ([] if "--no-a" in sys.argv else
-                                    zip(sides, MA.simulate_game(PA, tab, sides, SIMS, np.random.default_rng([0, seed])))):
+        if "--no-a" in sys.argv:
+            a_runs = []
+        elif events:
+            rng_a, ev_rng = np.random.default_rng([0, seed]), np.random.default_rng([1, seed])
+            index = VENV.draw_index(PA["env"], SIMS, rng_a)
+            res = [EVT.simulate(PA, EVp, esums, eptab, rows_, ehist, SIMS, rng_a, ev_rng, index, side) for side, rows_ in enumerate(sides[:2])]
+            if len(hists) < 40:                    # the six A-1.0 markets must not move with the layer on: same seed, no layer
+                plain = MA.simulate_game(PA, tab, sides, SIMS, np.random.default_rng([0, seed]))
+                events_same &= all((r[1][c] == q[1][c]).all() for r, q in zip(res, plain) for c in FO.MARKETS.values())
+            a_runs = [(side_rows, r[0], r[1], r[2]["samples"]) for side_rows, r in zip(sides, res)]
+        else:
+            a_runs = [(side_rows, box, s, None) for side_rows, (box, s) in zip(sides, MA.simulate_game(PA, tab, sides, SIMS, np.random.default_rng([0, seed])))]
+        for side_rows, box, s, evs in a_runs:
             for k, v in accounting.violations(box).items():
                 broke[k] = broke.get(k, 0) + v
             for market, col in FO.MARKETS.items():
                 hists.append(FO.histogram("A", side_rows, market, s[col]))
+            for mk in (FO.EVENT_MARKETS if evs is not None else ()):
+                keep = side_rows["position"].is_in(eposition[mk]).to_numpy()
+                if keep.any():
+                    hists.append(FO.histogram("A", side_rows.filter(pl.Series(keep)), mk, evs[FO.EVENT_COLUMN[mk]][keep]))
         # B-1.1 forecasts a market only for the rows it was fitted and tested on (Test S eligibility, from earlier
         # games only); elsewhere its fitted models extrapolate (amendment 2026-11-18 (3)). B-1.0 forecast every row.
         rows_b = {m: (BL.eligible(game, m).to_numpy() if SB.M.VERSION != "B-1.0" else np.ones(game.height, dtype=bool))
@@ -181,6 +211,13 @@ def main() -> int:
         for market in FO.MARKETS:
             if rows_b[market].any():
                 hists.append(FO.histogram("B", game.filter(pl.Series(rows_b[market])), market, runs[market]))
+        for market in (FO.COMBOS if events else ()):
+            sub, arr = FO.combine(game, rows_b, runs, market)
+            keep = sub["position"].is_in(eposition[market]).to_numpy() if sub.height else np.zeros(0, dtype=bool)
+            if keep.any():
+                hists.append(FO.histogram("B", sub.filter(pl.Series(keep)), market, arr[keep]))
+    if events:
+        checks["events_six_markets_unchanged"] = bool(events_same)
     fc = pl.concat(hists)
     if "--t2" in sys.argv:       # paper fills for T-props-2 (docs/engine/paper_rules_b12_t2.md): its CDFs on the B-1.2 rows
         import engine_b_tune as TUNE

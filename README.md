@@ -53,6 +53,7 @@ the page `docs/<name>_live.md` where one exists.
 | Wind unders 8-15 knots | `docs/wind_live_rules.md` | `docs/wind_live.md` |
 | Wind and/or rain unders C1 | `docs/wind_rain_rules.md` | `docs/wind_rain_live.md` |
 | Engine A-1.0 and B-1.1 paper fills at Novig | `docs/engine/paper_rules.md` | Engine tab |
+| Engine A events-0.1 and combined-yardage paper fills at Novig (TD, passing TD, interception, longest, combos) | `docs/engine/paper_rules_events.md` | Engine tab (columns added in step 3) |
 | Engine B-1.2 and T-props-2 paper fills (shadow) | `docs/engine/paper_rules_b12_t2.md` | Prop types and Engine tabs |
 | Outliers (best price beats the next best by 5%+) | `docs/outliers_live_rules.md` | Outliers tab |
 | Agreement (which trackers flagged the same side) | `docs/agreement_rules.md` | Agreement tab |

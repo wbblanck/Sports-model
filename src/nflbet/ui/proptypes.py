@@ -24,11 +24,13 @@ REPS, SEED = 4000, 11
 ROI_AXIS = 0.80                # the range strip shows ROI from -80% to +80%; wider ranges run off the end, with an arrow
 
 MARKETS = ["rec", "rec_yds", "rush_att", "rush_yds", "pass_att", "pass_cmp", "pass_yds", "rush_rec_yds", "pass_rush_yds",
-           "td", "pass_td", "int"]
+           "td", "pass_td", "int", "long_rec", "long_rush", "long_cmp"]
+ENGINE_ALIAS = {"tds": "td", "pass_int": "int"}          # engine registry keys -> the names the Agreement ledger and Outliers use
 LABEL = {"rec": "Receptions", "rec_yds": "Receiving yds", "rush_att": "Rush attempts", "rush_yds": "Rush yds",
          "pass_att": "Pass attempts", "pass_cmp": "Completions", "pass_yds": "Passing yds",
          "rush_rec_yds": "Rush + rec yds", "pass_rush_yds": "Pass + rush yds", "td": "Anytime TD",
-         "pass_td": "Passing TDs", "int": "Interceptions"}
+         "pass_td": "Passing TDs", "int": "Interceptions",
+         "long_rec": "Longest reception", "long_rush": "Longest rush", "long_cmp": "Longest completion"}
 GROUPS = {"Receiving": ("rec", "rec_yds"), "Rushing": ("rush_att", "rush_yds"), "Passing": ("pass_att", "pass_cmp", "pass_yds")}
 
 # tracker key -> (label, what a "unit" is, one line on where its numbers come from)
@@ -175,7 +177,7 @@ def fill_rows(fills: pl.DataFrame | None, led: pl.DataFrame | None, engines: tup
             continue
         res = {"win": "W", "loss": "L"}.get(r["result"], "void" if r["result"] == "void" else "pending")
         key = (int(float(r["week"])), r["player_id"], r["market"], str(float(r["line"])), str(r["side"]).lower())
-        out[e].append({"game": r["game_id"], "market": r["market"], "result": res, "profit": _num(r.get("profit")) or 0.0,
+        out[e].append({"game": r["game_id"], "market": ENGINE_ALIAS.get(r["market"], r["market"]), "result": res, "profit": _num(r.get("profit")) or 0.0,
                        "stake": _num(r.get("cost")) or 0.0, "clv": clv[e].get(key), "week": r["week"]})
     return out
 

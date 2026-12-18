@@ -27,6 +27,12 @@ STAMP = re.compile(r"^(\d{8}T\d{4})Z_w(\d+)\.json\.gz$")
 EASTERN = ZoneInfo("America/New_York")
 MARKETS = {"pass_att": "attempts", "pass_yds": "passing_yards", "rush_att": "carries", "rush_yds": "rushing_yards",
            "rec": "receptions", "rec_yds": "receiving_yards"}
+# Paper-fill-only markets (CLAUDE.md tenth exception): Engine A's event layer gives all eight, Engine B only the two
+# combined ones (summed run by run from its joint draws, where both parts are forecast). Test M never sees these.
+EVENT_MARKETS = ("tds", "pass_td", "pass_int", "long_rec", "long_rush", "long_cmp", "pass_rush_yds", "rush_rec_yds")
+EVENT_COLUMN = {"tds": "tds", "pass_td": "passing_tds", "pass_int": "passing_interceptions", "long_rec": "long_rec",
+                "long_rush": "long_rush", "long_cmp": "long_cmp", "pass_rush_yds": "pass_rush_yds", "rush_rec_yds": "rush_rec_yds"}
+COMBOS = {"pass_rush_yds": ("pass_yds", "rush_yds"), "rush_rec_yds": ("rush_yds", "rec_yds")}
 
 
 def kickoff_utc(kickoff: str) -> dt.datetime:
@@ -128,3 +134,16 @@ def p_over(hist: pl.DataFrame, line: float) -> float:
     """Share of runs strictly above the line, from one (engine, player-game, market) histogram."""
     n = int(hist["count"].sum())
     return float(hist.filter(pl.col("value") > line)["count"].sum()) / n if n else float("nan")
+
+
+def combine(game: pl.DataFrame, masks: dict, runs: dict, market: str) -> tuple[pl.DataFrame, np.ndarray]:
+    """Engine B's combined market, run by run: (rows, runs [rows, sims]) for the players whose two parts were both
+    forecast (masks: market -> rows of `game` forecast; runs[m] holds those rows in order)."""
+    a, b = COMBOS[market]
+    if a not in runs or b not in runs:
+        return game.head(0), np.zeros((0, 0), dtype=np.int64)
+    ma, mb = np.asarray(masks[a], bool), np.asarray(masks[b], bool)
+    both = ma & mb
+    ia, ib = np.cumsum(ma) - 1, np.cumsum(mb) - 1
+    idx = np.flatnonzero(both)
+    return game.filter(pl.Series(both)), runs[a][ia[idx]] + runs[b][ib[idx]]
