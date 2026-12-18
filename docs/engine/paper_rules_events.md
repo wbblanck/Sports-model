@@ -49,3 +49,8 @@ are not recorded for these markets. The merge time is written in the pull reques
 ## Reporting
 Weekly, per engine and market: fills, cost, profit, ROI, mean edge, and the list of fills not graded. After week 18 a week-clustered
 bootstrap interval is shown as a description. There is no pass/fail.
+
+## Amendment 2026-12-18 (before any covered game): where these fills are shown
+Will asked that the pre-game view, the weekly tally and the Agreement tab show all markets. The pre-game view (`scripts/engine_preview.py`) and
+the tally (`scripts/engine_paper_tally.py`) now cover the eight markets and every week with fills; the Agreement tab takes them under the
+amendment of 2026-12-18 in docs/agreement_rules.md. No fill rule changes.

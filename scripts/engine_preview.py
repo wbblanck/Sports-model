@@ -63,7 +63,7 @@ def latest_books(games: dict, now: dt.datetime) -> pl.DataFrame:
         if not any(k in ros for k in keys):
             continue
         q, _ = Q.quotes(snap, ros)
-        rows += [r for r in q if r["game"] in keys and r["market"] in FO.MARKETS and r["size"] == PP.SIZE]
+        rows += [r for r in q if r["game"] in keys and r["market"] in EP.ALL_MARKETS and r["size"] == PP.SIZE]
     if not rows:
         return pl.DataFrame()
     df = pl.DataFrame(rows, infer_schema_length=None).with_columns(pl.col("game").replace_strict(keys).alias("game_id"))
@@ -90,7 +90,7 @@ def forecasts(week: int, games: dict, books: pl.DataFrame, work: Path) -> dict:
         (run / "cutoffs.json").write_text(json.dumps({g: FO.stamp_utc(n).isoformat() for g, n in cut.items()}))
         env = {**os.environ, "PYTHONPATH": str(ROOT / "scripts")}
         rc = subprocess.run([sys.executable, str(ROOT / "scripts" / "engine_forecast.py"), str(TM.SEASON), str(week),
-                             f"--book-cutoffs={run / 'cutoffs.json'}", f"--out={run}", f"--inputs={work / 'inputs'}"],
+                             f"--book-cutoffs={run / 'cutoffs.json'}", f"--out={run}", f"--inputs={work / 'inputs'}", "--events"],
                             env=env).returncode
         if rc != 0:
             raise SystemExit(f"forecaster refused for preview run {r}")

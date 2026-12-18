@@ -23,7 +23,8 @@ def fmt(c):
     if not c["n"]: return "none"
     rng = f'[{c["lo"]*100:+.1f}%, {c["hi"]*100:+.1f}%]' if c["lo"] is not None else "no range"
     return f'{c["W"]}-{c["L"]} (n={c["n"]}, void {c["void"]}, games {c["games"]}) profit ${c["profit"]:+,.0f} ROI {c["roi"]*100:+.1f}% {rng}'
-for weeks in ([11],[13],[11,13]):
+present = sorted(f["week"].unique().to_list())
+for weeks in ([[w] for w in present] + ([present] if len(present) > 1 else [])):   # every week with fills, then all of them; every market (tenth exception included)
     for main in (False, True):
         b = run(weeks, main)
         print(f"\n=== weeks {weeks} {'MAIN LINES' if main else 'ALL LINES'}")

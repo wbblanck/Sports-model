@@ -37,3 +37,11 @@ def outcome(market: str, stats: dict, long_row: dict | None) -> tuple[int | None
         return int(sum(stats[c] for c in SUMS[market])), False
     v = (long_row or {}).get(market)
     return (0, True) if v is None else (int(v), False)
+
+
+def with_longest(pw: pl.DataFrame | None, pbp: pl.DataFrame | None) -> pl.DataFrame | None:
+    """The player-week table plus long_rec, long_rush and long_cmp from play-by-play; null where the player had no such play.
+    Without play-by-play the table is returned as it is (longest-play sides then stay pending in the Agreement ledger)."""
+    if pw is None or pbp is None or not pbp.height or not pw.height:
+        return pw
+    return pw.join(longest(pbp), on=["game_id", "player_id"], how="left")

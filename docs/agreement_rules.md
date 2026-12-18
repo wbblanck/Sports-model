@@ -129,3 +129,15 @@ bet. Only the TabPFN side is new, and only under the rule above.
 
 ## Amendments
 None.
+
+## Amendment 2026-12-18 (before any game it touches): the engines' new markets
+Will asked on 2026-12-18 that the Agreement tab show every market the engines now fill (docs/engine/paper_rules_events.md, tenth exception).
+- Engine A and B sides in the eight new markets enter the ledger. Engine keys are renamed to this ledger's names: `tds` becomes `td`,
+  `pass_int` becomes `int`; `pass_td`, `long_rec`, `long_rush`, `long_cmp`, `pass_rush_yds` and `rush_rec_yds` keep their names.
+- Grading: `pass_rush_yds` and `rush_rec_yds` are sums of the player-week columns; the three longest-play markets come from
+  play-by-play (`engine.outcomes.longest`). A longest-play side on a player with no such play is a void, because how a book grades it
+  is not confirmed. `td` here stays rushing + receiving touchdowns, as before; the engine's own fill grading also counts special-teams
+  and fumble-recovery touchdowns, so a side can differ between the two records on those rare plays.
+- **The one look does not change.** Rows in a market only the engines flag (the five above) and rows on `td`, `int` or `pass_td` that
+  carry an Engine A or B flag get the phase `new_markets`: shown on the tab with their own label board, never counted in the nine
+  comparisons. Outliers-only rows on `td`, `int` and `pass_td` stay in the sample as registered.

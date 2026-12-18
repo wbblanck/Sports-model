@@ -5,6 +5,7 @@ import numpy as np
 import polars as pl
 import pytest
 
+from nflbet.engine import outcomes as OC
 from nflbet.props import agreement as AG
 
 NOW = dt.datetime(2026, 12, 20, tzinfo=dt.timezone.utc)
@@ -275,3 +276,39 @@ def test_labels_table_counts_and_per_leg_clv():
     assert ao["legs"]["O"]["roi"] == pytest.approx(1.5)
     a = next(r for r in t if r["label"] == "A")
     assert a["loss"] == 1 and a["legs"]["A"]["clv_n"] == 0 and a["legs"]["A"]["roi"] == -1.0
+
+
+# ---- amendment 2026-12-18: the engines' eight new paper-fill markets
+def test_engine_markets_are_renamed_to_the_ledgers_names_and_new_rows_leave_the_verdict():
+    assert AG.ENGINE_ALIAS == {"tds": "td", "pass_int": "int"}
+    ko = "2026-12-20T18:00:00Z"
+    assert AG.phase_of(ko, "rec", ["M", "A"]) == "sample"
+    assert AG.phase_of(ko, "td", ["O"]) == "sample"                           # outliers alone on td: as registered
+    assert AG.phase_of(ko, "td", ["O", "A"]) == "new_markets" and AG.phase_of(ko, "int", ["B"]) == "new_markets"
+    assert AG.phase_of(ko, "long_rec", ["A"]) == "new_markets" and AG.phase_of(ko, "pass_rush_yds", ["A", "B"]) == "new_markets"
+    assert AG.phase_of("2026-12-01T18:00:00Z", "long_rec", ["A"]) == "descriptive"
+
+
+def test_longest_and_combined_markets_are_graded_and_voided_by_the_documented_rules():
+    now = AG.utc("2026-12-22T00:00:00Z")
+    done = {(15, "SF"), (15, "LA")}
+    stat = {("p1", 15): {"passing_yards": 250, "rushing_yards": 20, "receiving_yards": 0, "long_rec": 31, "long_rush": None},
+            ("p2", 15): {"passing_yards": 0, "rushing_yards": 0, "receiving_yards": 0}}
+    base = {"game": "LA|SF", "week": 15, "kickoff": "2026-12-20T18:00:00Z", "side": "Over"}
+    r = lambda pid, mk, line: {**base, "player_id": pid, "market": mk, "line": line}
+    assert AG.result_of(r("p1", "pass_rush_yds", 269.5), done, stat, now) == (270.0, "win")
+    assert AG.result_of(r("p1", "long_rec", 30.5), done, stat, now) == (31.0, "win")
+    assert AG.result_of(r("p1", "long_rush", 5.5), done, stat, now) == (None, "void")             # no carry: not graded, as in the paper record
+    assert AG.result_of(r("p3", "long_rec", 5.5), done, stat, now) == (None, "void")             # no stat row and no snap
+    assert AG.result_of(r("p2", "long_rec", 5.5), done, stat, now) == (None, "pending")          # table lacks the column (no play-by-play)
+
+
+def test_with_longest_adds_the_columns_and_is_a_noop_without_pbp():
+    import polars as pl
+    pw = pl.DataFrame({"game_id": ["g1", "g1"], "player_id": ["a", "b"], "week": [15, 15]})
+    assert OC.with_longest(pw, None).columns == pw.columns
+    pbp = pl.DataFrame({"game_id": ["g1"], "season_type": ["REG"], "two_point_attempt": [0], "passer_player_id": [None],
+                        "receiver_player_id": ["a"], "rusher_player_id": [None], "complete_pass": [1], "rush_attempt": [0],
+                        "receiving_yards": [22], "rushing_yards": [None]}, schema_overrides={"passer_player_id": pl.Utf8, "rusher_player_id": pl.Utf8, "rushing_yards": pl.Int64})
+    out = OC.with_longest(pw, pbp).sort("player_id")
+    assert out["long_rec"].to_list() == [22, None]

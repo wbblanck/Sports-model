@@ -41,7 +41,8 @@ REF = {"w": 38, "l": 23, "roi": 0.052, "lo": -0.163, "hi": 0.269}      # 2025, d
 PASS_N, PASS_WEEKS = 30, 10                                            # 2026 decision rule, same file
 MARKET = {"rec": "Receptions", "rec_yds": "Receiving yds", "rush_att": "Rush attempts", "rush_yds": "Rush yds",
           "rush_rec_yds": "Rush + rec yds", "pass_att": "Pass attempts", "pass_cmp": "Completions",
-          "pass_yds": "Passing yds", "pass_rush_yds": "Pass + rush yds"}
+          "pass_yds": "Passing yds", "pass_rush_yds": "Pass + rush yds", "tds": "Touchdowns", "pass_td": "Passing TDs",
+          "pass_int": "Interceptions", "long_rec": "Longest reception", "long_rush": "Longest rush", "long_cmp": "Longest completion"}
 EMPTY_TEXT = ["start_time", "home", "away", "an_game_id", "player", "team", "market", "side", "result", "actual",
               "inj_self", "inj_teammates", "inj_against", "depth_note", "depth_against"]
 RESULT_ICON = {"W": "✓", "L": "✗", "P": "–", "void": "∅", "pending": "…"}
@@ -2005,7 +2006,7 @@ def agreement_section(data: dict, now: dt.datetime | None = None) -> str:
     if led is not None and led.height:      # upcoming = kickoff still ahead of this page's build time; the rest are finished
         multi = led.filter(pl.col("n_src") >= 2)
         cur = multi.filter(pl.col("kickoff") > stamp)
-        fin = multi.filter(pl.col("kickoff") <= stamp, pl.col("phase") == "sample")
+        fin = multi.filter(pl.col("kickoff") <= stamp, pl.col("phase").is_in(["sample", "new_markets"]))
     else:                                    # no ledger file: the job's own list, minus games that have kicked off since
         cur = data.get("agree_cur")
         cur = cur.filter(pl.col("kickoff") > stamp) if cur is not None and cur.height else cur
@@ -2022,9 +2023,10 @@ def agreement_section(data: dict, now: dt.datetime | None = None) -> str:
     out += '</section>'
     out += Pt.agreement_heat(led, Ag.chip)
     for phase, title, note in (("sample", "Sample: games from Sunday, Dec 6 on", "Counted in the one look after week 18."),
+                               ("new_markets", "New markets: from Dec 18 on", "Engine sides in markets only the engines flag (longest plays, combined yards), and engine flags on touchdowns, interceptions and TD passes. Reported, never counted in the one look (amendment 2026-12-18)."),
                                ("descriptive", "Descriptive: weeks 11-12 and Thursday of week 13", "Visible before the rules were written; never counted.")):
-        ph = s["phases"][phase]
-        out += (f'<section class="block"><div class="sechead"><div><p class="eyebrow">{"Descriptive until week 18" if phase == "sample" else "Descriptive only"}</p>'
+        ph = s["phases"].get(phase, {"rows": 0, "weeks": [], "labels": [], "with_close": 0})
+        out += (f'<section class="block"><div class="sechead"><div><p class="eyebrow">{"Descriptive until week 18" if phase == "sample" else "Reported, not counted" if phase == "new_markets" else "Descriptive only"}</p>'
                 f'<h2>{esc(title)}</h2></div></div><p class="lede">{esc(note)} CLV = Pinnacle closing no-vig chance (power) divided by that flag\'s own entry price, minus 1. '
                 'A side has a close only if the Pinnacle close job and the outliers job were started within 30 minutes before kickoff. '
                 'Bars fill to the right when the flag beat the close.</p>')
