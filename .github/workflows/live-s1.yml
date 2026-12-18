@@ -88,7 +88,7 @@ jobs:
           [ -d docs/recaps ] && git add docs/recaps
           [ -f data/live/recap_ledger_2026.csv ] && git add data/live/recap_ledger_2026.csv
           git commit -m "S1 live: ${{ github.event.schedule || github.event.inputs.step }}" || exit 0
-          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((2**i)); done
+          for i in 1 2 3 4; do git pull --rebase -X ours origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((2**i)); done
       - name: Pages build (one dispatch, no wait)
         if: always() && github.event.inputs.pages == 'true'
         continue-on-error: true
