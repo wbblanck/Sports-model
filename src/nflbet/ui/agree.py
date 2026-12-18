@@ -14,7 +14,8 @@ FLAGS = ("M", "A", "B", "T", "O")
 NAME = {"M": "Props mix", "A": "Engine A", "B": "Engine B", "T": "TabPFN rule", "O": "Outliers"}
 STAT = {"rec": "receptions", "rec_yds": "receiving yards", "rush_yds": "rushing yards", "rush_att": "rush attempts",
         "pass_att": "pass attempts", "pass_yds": "passing yards", "pass_cmp": "completions", "td": "touchdowns",
-        "int": "interceptions", "pass_td": "TD passes"}
+        "int": "interceptions", "pass_td": "TD passes", "pass_rush_yds": "pass + rush yards",
+        "rush_rec_yds": "rush + rec yards", "long_rec": "longest reception", "long_rush": "longest rush", "long_cmp": "longest completion"}
 CLV_SCALE = 0.06          # a CLV bar is full at +/-6 points
 CAP = 200                 # cards on the page
 

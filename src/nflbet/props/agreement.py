@@ -35,7 +35,15 @@ BOOT_REPS, BOOT_SEED = 10_000, 7
 MARKET_COLS = {"rec": ("receptions",), "rec_yds": ("receiving_yards",), "rush_yds": ("rushing_yards",),
                "rush_att": ("carries",), "pass_att": ("attempts",), "pass_yds": ("passing_yards",),
                "pass_cmp": ("completions",), "td": ("rushing_tds", "receiving_tds"), "int": ("passing_interceptions",),
-               "pass_td": ("passing_tds",)}
+               "pass_td": ("passing_tds",), "pass_rush_yds": ("passing_yards", "rushing_yards"),
+               "rush_rec_yds": ("rushing_yards", "receiving_yards")}
+# Amendment 2026-12-18 (docs/agreement_rules.md): the engines' paper fills now cover eight more markets (docs/engine/paper_rules_events.md).
+# Engine registry keys are renamed to the ones this ledger and the outliers tracker use. Longest-play markets are graded from
+# play-by-play columns (engine.outcomes.with_longest, added to the player-week table by the callers); a player with no such play is void, as how a book grades it is not confirmed.
+ENGINE_ALIAS = {"tds": "td", "pass_int": "int"}
+LONG_MARKETS = ("long_rec", "long_rush", "long_cmp")
+NEW_ONLY = {"long_rec", "long_rush", "long_cmp", "pass_rush_yds", "rush_rec_yds"}     # markets only the engines flag
+ENGINE_NEW = {"td", "int", "pass_td"}                                                  # engines newly flag these; outliers already did
 KIND_MARKET = {"Prop Receptions": "rec", "Prop Receiving Yards": "rec_yds", "Prop Rushing Yards": "rush_yds",
                "Prop Rush Attempts": "rush_att", "Prop Passing Yards": "pass_yds", "Prop Pass Attempts": "pass_att",
                "Prop Pass Completions": "pass_cmp", "Prop Touchdowns": "td", "Prop Interceptions": "int",
@@ -143,7 +151,7 @@ def load_engines(fills: pl.DataFrame, preview: pl.DataFrame) -> pl.DataFrame:
                 iso(fetched + dt.timedelta(minutes=float(r["minutes_before_start"])))   # fills.csv has no kickoff column
             rows.append({"src": r["engine"], "week": week_of(ko), "game": game_key(fix(a), fix(h)),
                          "kickoff": ko,
-                         "player_id": r["player_id"], "player": r["player"], "market": r["market"],
+                         "player_id": r["player_id"], "player": r["player"], "market": ENGINE_ALIAS.get(r["market"], r["market"]),
                          "line": float(r["line"]), "side": r["side"], "cost": float(r["all_in"]), "venue": "Novig",
                          "entry_utc": iso(fetched)})
     return frame(rows).sort("entry_utc").unique(["src", "week", "game", "player_id", "market", "line", "side"], keep="last",
@@ -242,6 +250,17 @@ KEY = ["week", "game", "player_id", "market", "line", "side"]
 KICKOFF_PREF = ("O", "M", "T", "A", "B")
 
 
+def phase_of(kickoff: str, market: str, srcs: list[str]) -> str:
+    """'sample' = counted in the one look; 'descriptive' = before the sample; 'new_markets' = in the sample window but reported only
+    (amendment 2026-12-18): a market only the engines flag, or an engine flag on a market where only the outliers tracker
+    flagged before. The nine registered comparisons keep the rows they were registered on."""
+    if not in_sample(kickoff):
+        return "descriptive"
+    if market in NEW_ONLY or (market in ENGINE_NEW and ("A" in srcs or "B" in srcs)):
+        return "new_markets"
+    return "sample"
+
+
 def build_ledger(parts: list[pl.DataFrame]) -> pl.DataFrame:
     """One row per exact contract side flagged by at least one source. `srcs` = '+'-joined flags in SOURCES order,
     cost_X / venue_X / utc_X per source, `opp` = sources that took the other side of the same player, market and line."""
@@ -264,7 +283,7 @@ def build_ledger(parts: list[pl.DataFrame]) -> pl.DataFrame:
         other = "Under" if row["side"] == "Over" else "Over"
         opp = by.get(key[:5] + (other,), [])
         row["opp"] = "+".join(s for s in SOURCES if any(r["src"] == s for r in opp))
-        row["phase"] = "sample" if in_sample(row["kickoff"]) else "descriptive"
+        row["phase"] = phase_of(row["kickoff"], row["market"], srcs)
         out.append(row)
     cols = {**{k: STD[k] for k in KEY}, "player": pl.Utf8, "kickoff": pl.Utf8, "srcs": pl.Utf8, "n_src": pl.Int64,
             **{f"cost_{s}": pl.Float64 for s in SOURCES}, **{f"venue_{s}": pl.Utf8 for s in SOURCES},
@@ -429,11 +448,16 @@ def result_of(r: dict, done: set, stat: dict, now: dt.datetime) -> tuple[float |
     with no row is a void (no stat row, no offensive snap). Before kickoff or before the game is in the table: pending."""
     a, h = r["game"].split("|")
     played = (r["week"], a) in done or (r["week"], h) in done
-    cols = MARKET_COLS.get(r["market"])
+    if r["market"] in LONG_MARKETS:
+        cols = (r["market"],)
+    else:
+        cols = MARKET_COLS.get(r["market"])
     if utc(r["kickoff"]) > now or not played or cols is None:
         return None, "pending"
     row = stat.get((r["player_id"], r["week"]))
-    y = None if row is None else float(sum(row[c] for c in cols))
+    if row is not None and any(c not in row for c in cols):
+        return None, "pending"                       # the table lacks this market's columns (longest plays need with_longest)
+    y = None if row is None or any(row[c] is None for c in cols) else float(sum(row[c] for c in cols))
     return y, settle(r["side"], r["line"], y)
 
 
@@ -503,7 +527,7 @@ def label_table(led: pl.DataFrame, phase: str) -> list[dict]:
 def summarize(led: pl.DataFrame, unmatched: int = 0) -> dict:
     """summary.json: counts, label tables per phase, and the pre-registered one look (sample phase only)."""
     d = led if led.height else led
-    ph = {p: (d.filter(pl.col("phase") == p) if d.height else d) for p in ("sample", "descriptive")}
+    ph = {p: (d.filter(pl.col("phase") == p) if d.height else d) for p in ("sample", "descriptive", "new_markets")}
     return {"rows": d.height, "unmatched_outliers": unmatched,
             "phases": {p: {"rows": x.height, "with_close": int(x["close_utc"].is_not_null().sum()) if x.height and "close_utc" in x.columns else 0,
                            "weeks": sorted(int(w) for w in x["week"].unique().to_list()) if x.height else [],

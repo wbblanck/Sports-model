@@ -87,9 +87,14 @@ def agreement_grades(data: dict, now: dt.datetime, tables: dict | None = None) -
     pw = (tables or {}).get("pw")
     if pw is None:
         import nflreadpy as nr
+        from nflbet.engine import outcomes as OC
         from nflbet.engine.data import player_week as PW
 
         pw, _ = PW.build(nr.load_player_stats([2026]), nr.load_snap_counts([2026]), nr.load_players())
+        try:                                 # longest-play sides need play-by-play; if it fails they stay pending
+            pw = OC.with_longest(pw, nr.load_pbp([2026]))
+        except Exception:                    # noqa: BLE001
+            pass
     led2, n = AG.grade_pending(led, pw, now)
     if not n:
         return {"newly": 0}
