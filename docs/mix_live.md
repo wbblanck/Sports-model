@@ -1,9 +1,9 @@
 # Props mix live tracker, 2026
 
 Rules: docs/mix_live_rules.md. **Unvalidated.** A pick is a side the M1 mix gives 55% or more, at DraftKings' price.
-Updated 2026-12-17 22:16 UTC.
+Updated 2026-12-18 00:50 UTC.
 
-**Picks: 434-305, -13.74 units, ROI -1.9%** (125 pending, 8 void).
+**Picks: 434-305, -13.74 units, ROI -1.9%** (122 pending, 8 void).
 
 At the best price recorded for each pick (DraftKings, FanDuel, Kalshi, Novig, Polymarket US, all-in; record only): +8.96 units, ROI +1.2%.
 
@@ -15,10 +15,10 @@ Each pick at its last run before kickoff, fees included; exchanges need $10+ beh
 
 Venue | picks quoted | cheapest or tied | cents vs DK
 ---|---|---|---
-Novig | 783 | 427 | +0.26
-DraftKings | 860 | 252 | +0.00
-FanDuel | 589 | 73 | -0.42
-Kalshi | 595 | 67 | +0.48
-ProphetX | 184 | 36 | -0.84
-Polymarket US | 349 | 8 | -0.71
+Novig | 779 | 429 | +0.35
+DraftKings | 857 | 252 | +0.00
+FanDuel | 589 | 72 | -0.41
+Kalshi | 596 | 69 | +0.55
+ProphetX | 170 | 31 | -0.66
+Polymarket US | 351 | 8 | -0.73
 
