@@ -9,8 +9,13 @@ on:
         description: "run or grade"
         required: true
         default: "run"
+      pages:
+        description: "true: start one Pages build when this run has committed (the window workflow sets it)"
+        required: false
+        default: "false"
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: live-s1
   cancel-in-progress: false
@@ -83,7 +88,13 @@ jobs:
           [ -d docs/recaps ] && git add docs/recaps
           [ -f data/live/recap_ledger_2026.csv ] && git add data/live/recap_ledger_2026.csv
           git commit -m "S1 live: ${{ github.event.schedule || github.event.inputs.step }}" || exit 0
-          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((2**i)); done
+          for i in 1 2 3 4; do git pull --rebase -X ours origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((2**i)); done
+      - name: Pages build (one dispatch, no wait)
+        if: always() && github.event.inputs.pages == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
       - name: Alarm
         if: always()
         run: |
