@@ -1,9 +1,9 @@
 {
- "rows": 14038,
+ "rows": 14323,
  "unmatched_outliers": 0,
  "phases": {
   "sample": {
-   "rows": 9858,
+   "rows": 10045,
    "with_close": 0,
    "weeks": [
     13,
@@ -119,13 +119,13 @@
     },
     {
      "label": "M+A+B",
-     "n": 48,
+     "n": 43,
      "n_src": 3,
      "win": 13,
      "loss": 10,
      "push": 0,
      "void": 0,
-     "pending": 25,
+     "pending": 20,
      "legs": {
       "M": {
        "clv_n": 0,
@@ -218,13 +218,13 @@
     },
     {
      "label": "A+B",
-     "n": 3037,
+     "n": 3101,
      "n_src": 2,
      "win": 1006,
      "loss": 1355,
      "push": 0,
      "void": 3,
-     "pending": 673,
+     "pending": 737,
      "legs": {
       "A": {
        "clv_n": 0,
@@ -322,13 +322,13 @@
     },
     {
      "label": "M+A",
-     "n": 109,
+     "n": 106,
      "n_src": 2,
      "win": 35,
      "loss": 40,
      "push": 0,
      "void": 2,
-     "pending": 32,
+     "pending": 29,
      "legs": {
       "M": {
        "clv_n": 0,
@@ -348,13 +348,13 @@
     },
     {
      "label": "M+B",
-     "n": 21,
+     "n": 19,
      "n_src": 2,
      "win": 11,
      "loss": 5,
      "push": 0,
      "void": 0,
-     "pending": 5,
+     "pending": 3,
      "legs": {
       "M": {
        "clv_n": 0,
@@ -400,13 +400,13 @@
     },
     {
      "label": "A",
-     "n": 4447,
+     "n": 4520,
      "n_src": 1,
      "win": 1520,
      "loss": 1877,
      "push": 0,
      "void": 20,
-     "pending": 1030,
+     "pending": 1103,
      "legs": {
       "A": {
        "clv_n": 0,
@@ -419,13 +419,13 @@
     },
     {
      "label": "B",
-     "n": 1889,
+     "n": 1930,
      "n_src": 1,
      "win": 583,
      "loss": 814,
      "push": 0,
      "void": 13,
-     "pending": 479,
+     "pending": 520,
      "legs": {
       "B": {
        "clv_n": 0,
@@ -438,13 +438,13 @@
     },
     {
      "label": "M",
-     "n": 186,
+     "n": 205,
      "n_src": 1,
      "win": 79,
      "loss": 41,
      "push": 0,
      "void": 4,
-     "pending": 62,
+     "pending": 81,
      "legs": {
       "M": {
        "clv_n": 0,
@@ -878,10 +878,77 @@
    ]
   },
   "new_markets": {
-   "rows": 0,
+   "rows": 98,
    "with_close": 0,
-   "weeks": [],
-   "labels": []
+   "weeks": [
+    15
+   ],
+   "labels": [
+    {
+     "label": "A+B",
+     "n": 5,
+     "n_src": 2,
+     "win": 0,
+     "loss": 0,
+     "push": 0,
+     "void": 0,
+     "pending": 5,
+     "legs": {
+      "A": {
+       "clv_n": 0,
+       "clv_mean": null,
+       "clv_pos": null,
+       "roi_n": 0,
+       "roi": null
+      },
+      "B": {
+       "clv_n": 0,
+       "clv_mean": null,
+       "clv_pos": null,
+       "roi_n": 0,
+       "roi": null
+      }
+     }
+    },
+    {
+     "label": "A",
+     "n": 92,
+     "n_src": 1,
+     "win": 0,
+     "loss": 0,
+     "push": 0,
+     "void": 0,
+     "pending": 92,
+     "legs": {
+      "A": {
+       "clv_n": 0,
+       "clv_mean": null,
+       "clv_pos": null,
+       "roi_n": 0,
+       "roi": null
+      }
+     }
+    },
+    {
+     "label": "B",
+     "n": 1,
+     "n_src": 1,
+     "win": 0,
+     "loss": 0,
+     "push": 0,
+     "void": 0,
+     "pending": 1,
+     "legs": {
+      "B": {
+       "clv_n": 0,
+       "clv_mean": null,
+       "clv_pos": null,
+       "roi_n": 0,
+       "roi": null
+      }
+     }
+    }
+   ]
   }
  },
  "one_look": {
@@ -989,6 +1056,6 @@
   "family": [],
   "any_pass": false
  },
- "built_utc": "2026-12-18T18:53:51Z",
+ "built_utc": "2026-12-19T21:28:15Z",
  "graded": true
 }
