@@ -2,7 +2,7 @@
 
 Rule S1: bet only props where all four signals agree (docs/simulator_confirm.md). NOT validated: in 2025 it
 went 38-23 (+5.2%) on 61 bets, an interval of -16% to +27%. Official pick = the last run before kickoff.
-Updated 2026-12-18 17:55 UTC.
+Updated 2026-12-19 21:07 UTC.
 
 **Season: 18-12, 60.0% wins, -0.30 units, ROI -1.0%** (pending 2, void 1)
 
@@ -27,8 +27,8 @@ News flags (descriptive; S1 unchanged), from ESPN at the pick's run. **Injury ag
 | Week | Game | Player | Prop | Side | Line | Odds | News at pick | Result |
 |---|---|---|---|---|---|---|---|---|
 | 15 | SF@LAC | Keaton Mitchell | rec | over | 0.5 | -189 |  | W |
-| 15 | CIN@CAR | Jalen Coker | rec | under | 4.5 | -165 |  | pending |
-| 15 | IND@TEN | Jonathan Taylor | rec | over | 2.5 | -160 |  | pending |
+| 15 | CIN@CAR | Jalen Coker | rec | under | 4.5 | -163 |  | pending |
+| 15 | BAL@PIT | Pat Freiermuth | rec | under | 3.5 | -173 |  | pending |
 | 14 | TEN@DET | Jameson Williams | rec | under | 4.5 | -160 |  | L |
 | 14 | NO@CAR | Mitchell Evans | rec | under | 2.5 | -194 |  | W |
 | 14 | TB@BAL | Zay Flowers | rec | under | 6.5 | -129 |  | W |
