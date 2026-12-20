@@ -2,9 +2,9 @@
 
 Rule S1: bet only props where all four signals agree (docs/simulator_confirm.md). NOT validated: in 2025 it
 went 38-23 (+5.2%) on 61 bets, an interval of -16% to +27%. Official pick = the last run before kickoff.
-Updated 2026-12-19 21:18 UTC.
+Updated 2026-12-20 17:58 UTC.
 
-**Season: 18-12, 60.0% wins, -0.30 units, ROI -1.0%** (pending 3, void 1)
+**Season: 18-12, 60.0% wins, -0.30 units, ROI -1.0%** (pending 7, void 1)
 
 | Week | W-L-P | Win % | Units | ROI |
 |---|---|---|---|---|
@@ -20,16 +20,20 @@ Updated 2026-12-19 21:18 UTC.
 News flags (descriptive; S1 unchanged), from ESPN at the pick's run. **Injury against** = an under whose teammate at the same position is Out / Doubtful / IR, or an over whose player is himself listed (from 2026-10-03). **Depth chart against** = the team's listed QB / RB starter differs from its recent usage leader, and the pick is an under on the new starter or an over on the old leader (from 2026-10-03).
 - Injury against: 5-2-0, +1.44 units (pending 0)
 - Depth chart against: 0-0-0 (pending 0)
-- Neither flag against: 13-10-0, -1.74 units (pending 3)
+- Neither flag against: 13-10-0, -1.74 units (pending 7)
 
 ## Picks
 
 | Week | Game | Player | Prop | Side | Line | Odds | News at pick | Result |
 |---|---|---|---|---|---|---|---|---|
 | 15 | SF@LAC | Keaton Mitchell | rec | over | 0.5 | -189 |  | W |
-| 15 | CIN@CAR | Jalen Coker | rec | under | 4.5 | -163 |  | pending |
-| 15 | IND@TEN | Jonathan Taylor | rec | over | 2.5 | -158 |  | pending |
-| 15 | BAL@PIT | Pat Freiermuth | rec | under | 3.5 | -173 |  | pending |
+| 15 | ATL@WAS | Andy Dalton | rush_yds | under | 2.5 | -121 |  | pending |
+| 15 | MIA@GB | Christian Watson | rec | under | 5.5 | -159 |  | pending |
+| 15 | CIN@CAR | Jalen Coker | rec | under | 4.5 | -139 |  | pending |
+| 15 | IND@TEN | Jonathan Taylor | rec | over | 2.5 | -138 |  | pending |
+| 15 | BAL@PIT | Pat Freiermuth | rec | under | 3.5 | -157 |  | pending |
+| 15 | NYJ@ARI | Harrison Wallace III | rec | over | 3.5 | -157 |  | pending |
+| 15 | NE@KC | Eli Raridon | rec | over | 1.5 | -182 |  | pending |
 | 14 | TEN@DET | Jameson Williams | rec | under | 4.5 | -160 |  | L |
 | 14 | NO@CAR | Mitchell Evans | rec | under | 2.5 | -194 |  | W |
 | 14 | TB@BAL | Zay Flowers | rec | under | 6.5 | -129 |  | W |
