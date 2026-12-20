@@ -1,9 +1,9 @@
 {
- "rows": 14663,
+ "rows": 14775,
  "unmatched_outliers": 0,
  "phases": {
   "sample": {
-   "rows": 10253,
+   "rows": 10318,
    "with_close": 0,
    "weeks": [
     13,
@@ -218,13 +218,13 @@
     },
     {
      "label": "A+B",
-     "n": 3180,
+     "n": 3215,
      "n_src": 2,
      "win": 1084,
      "loss": 1446,
      "push": 0,
      "void": 3,
-     "pending": 647,
+     "pending": 682,
      "legs": {
       "A": {
        "clv_n": 0,
@@ -322,13 +322,13 @@
     },
     {
      "label": "M+A",
-     "n": 110,
+     "n": 111,
      "n_src": 2,
      "win": 38,
      "loss": 43,
      "push": 0,
      "void": 2,
-     "pending": 27,
+     "pending": 28,
      "legs": {
       "M": {
        "clv_n": 0,
@@ -400,13 +400,13 @@
     },
     {
      "label": "A",
-     "n": 4603,
+     "n": 4616,
      "n_src": 1,
      "win": 1630,
      "loss": 1999,
      "push": 0,
      "void": 20,
-     "pending": 954,
+     "pending": 967,
      "legs": {
       "A": {
        "clv_n": 0,
@@ -419,13 +419,13 @@
     },
     {
      "label": "B",
-     "n": 1958,
+     "n": 1974,
      "n_src": 1,
      "win": 641,
      "loss": 919,
      "push": 0,
      "void": 13,
-     "pending": 385,
+     "pending": 401,
      "legs": {
       "B": {
        "clv_n": 0,
@@ -878,7 +878,7 @@
    ]
   },
   "new_markets": {
-   "rows": 230,
+   "rows": 277,
    "with_close": 0,
    "weeks": [
     15
@@ -912,13 +912,13 @@
     },
     {
      "label": "A",
-     "n": 222,
+     "n": 267,
      "n_src": 1,
      "win": 49,
      "loss": 39,
      "push": 0,
      "void": 3,
-     "pending": 131,
+     "pending": 176,
      "legs": {
       "A": {
        "clv_n": 0,
@@ -931,13 +931,13 @@
     },
     {
      "label": "B",
-     "n": 2,
+     "n": 4,
      "n_src": 1,
      "win": 0,
      "loss": 1,
      "push": 0,
      "void": 0,
-     "pending": 1,
+     "pending": 3,
      "legs": {
       "B": {
        "clv_n": 0,
@@ -1056,6 +1056,6 @@
   "family": [],
   "any_pass": false
  },
- "built_utc": "2026-12-20T18:20:53Z",
+ "built_utc": "2026-12-20T21:42:45Z",
  "graded": true
 }
