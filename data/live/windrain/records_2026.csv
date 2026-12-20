@@ -74,3 +74,4 @@ run_utc,game_id,week,kickoff_utc,away_team,home_team,stadium_id,roof,wind_mph,pr
 2026-12-19T21:11Z,2026_15_NO_TB,15,2026-12-20T18:00Z,NO,TB,TAM00,outdoors,5.9,0.0,,,DraftKings,42.5,-114.0,-105.0,42.5,
 2026-12-19T21:11Z,2026_15_IND_TEN,15,2026-12-20T18:00Z,IND,TEN,NAS00,outdoors,10.77,0.0,,,DraftKings,47.5,-114.0,-105.0,47.5,
 2026-12-19T21:11Z,2026_15_ATL_WAS,15,2026-12-20T18:00Z,ATL,WAS,WAS00,outdoors,8.17,0.0,,,DraftKings,41.5,-112.0,-107.0,41.5,
+2026-12-20T21:34Z,2026_15_NE_KC,15,2026-12-22T01:15Z,NE,KC,KAN00,outdoors,19.3,0.0,wind,under,DraftKings,36.5,-119.0,-101.0,36.5,

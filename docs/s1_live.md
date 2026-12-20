@@ -2,7 +2,7 @@
 
 Rule S1: bet only props where all four signals agree (docs/simulator_confirm.md). NOT validated: in 2025 it
 went 38-23 (+5.2%) on 61 bets, an interval of -16% to +27%. Official pick = the last run before kickoff.
-Updated 2026-12-20 17:58 UTC.
+Updated 2026-12-20 21:33 UTC.
 
 **Season: 18-12, 60.0% wins, -0.30 units, ROI -1.0%** (pending 7, void 1)
 
@@ -33,7 +33,7 @@ News flags (descriptive; S1 unchanged), from ESPN at the pick's run. **Injury ag
 | 15 | IND@TEN | Jonathan Taylor | rec | over | 2.5 | -138 |  | pending |
 | 15 | BAL@PIT | Pat Freiermuth | rec | under | 3.5 | -157 |  | pending |
 | 15 | NYJ@ARI | Harrison Wallace III | rec | over | 3.5 | -157 |  | pending |
-| 15 | NE@KC | Eli Raridon | rec | over | 1.5 | -182 |  | pending |
+| 15 | NE@KC | Eli Raridon | rec | over | 1.5 | -176 |  | pending |
 | 14 | TEN@DET | Jameson Williams | rec | under | 4.5 | -160 |  | L |
 | 14 | NO@CAR | Mitchell Evans | rec | under | 2.5 | -194 |  | W |
 | 14 | TB@BAL | Zay Flowers | rec | under | 6.5 | -129 |  | W |

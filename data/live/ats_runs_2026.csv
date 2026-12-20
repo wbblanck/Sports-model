@@ -1232,3 +1232,5 @@ game_id,game,start_time,home,away,fair,consensus,exchange,n_exchanges,side,side_
 2026_15_DEN_LV,DEN|LV,2026-12-20T21:25:00.000Z,LV,DEN,-5.05,-6.5,-6.5,6,LV,true,FanDuel,-6.5,-100.0,1.45,false,0.34,true,"",No Value,-6.5,-6.5,-6.5,-6.5,-6.5,2026-12-20T17:56:19Z,15
 2026_15_DET_MIN,DET|MIN,2026-12-21T01:20:00.000Z,MIN,DET,-0.76,3.5,3.5,6,DET,false,BetRivers,4.0,-108.0,4.76,true,1.12,true,"",Bet Now,3.5,3.5,4.0,3.5,3.5,2026-12-20T17:56:19Z,15
 2026_15_NE_KC,KC|NE,2026-12-22T01:15:00.000Z,KC,NE,5.19,10.5,10.5,6,NE,false,Caesars,11.0,-112.0,5.81,true,1.36,true,NE QB Tommy DeVito: Questionable,Wait,10.5,10.5,10.0,10.5,11.0,2026-12-20T17:56:19Z,15
+2026_15_DET_MIN,DET|MIN,2026-12-21T01:20:00.000Z,MIN,DET,-0.76,3.5,3.5,6,DET,false,FanDuel,3.5,-105.0,4.26,true,1.0,true,"",Bet Now,3.5,3.5,3.5,3.5,3.5,2026-12-20T21:31:52Z,15
+2026_15_NE_KC,KC|NE,2026-12-22T01:15:00.000Z,KC,NE,5.19,10.5,10.5,6,NE,false,Caesars,11.0,-112.0,5.81,true,1.36,true,NE QB Tommy DeVito: Questionable,Wait,10.5,10.5,10.0,10.5,11.0,2026-12-20T21:31:52Z,15
