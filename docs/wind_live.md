@@ -1,7 +1,7 @@
 # Live wind unders (unvalidated)
 
 Rules: docs/wind_live_rules.md. **Not validated:** the 2000-2014 test FAILED (docs/wind_totals_report.md). This page records the frozen rule on games after the rules were committed and is graded on final scores.
-Updated 2026-12-19T21:17Z.
+Updated 2026-12-20T17:54Z.
 
 ## Record (official picks, 8 <= forecast wind < 15 knots)
 
@@ -32,15 +32,13 @@ Updated 2026-12-19T21:17Z.
 | 13 | DAL @ SEA | 2026-12-08T01:15Z | 10.22 | 51.5 | -107.0 | Draft Kings | 46 | W | 0.9345794392523364 |
 | 14 | CHI @ MIA | 2026-12-13T18:00Z | 13.85 | 39.5 | -107.0 | DraftKings | 52 | L | -1.0 |
 | 14 | HOU @ WAS | 2026-12-13T18:00Z | 9.25 | 44.5 | -110.0 | DraftKings | 41 | W | 0.9090909090909091 |
-| 15 | BAL @ PIT | 2026-12-20T18:00Z | 8.1 | 40.5 | -116.0 | Draft Kings |  | pending |  |
-| 15 | CLE @ NYG | 2026-12-20T18:00Z | 8.18 | 41.5 | -113.0 | Draft Kings |  | pending |  |
-| 15 | IND @ TEN | 2026-12-20T18:00Z | 9.35 | 47.5 | -105.0 | Draft Kings |  | pending |  |
-| 15 | MIA @ GB | 2026-12-20T18:00Z | 9.18 | 42.5 | -104.0 | Draft Kings |  | pending |  |
+| 15 | CLE @ NYG | 2026-12-20T18:00Z | 8.2 | 40.5 | -107.0 | DraftKings |  | pending |  |
+| 15 | IND @ TEN | 2026-12-20T18:00Z | 8.4 | 47.5 | -112.0 | DraftKings |  | pending |  |
 
 ## Descriptive: every recorded outdoor game by forecast bucket (not picks)
 
 | bucket | graded | unders | pushes |
 |---|---|---|---|
-| calm <8 | 29 | 11 | 0 |
+| calm <8 | 31 | 11 | 0 |
 | moderate 8-15 | 11 | 8 | 0 |
 | strong 15+ | 0 | 0 | 0 |
