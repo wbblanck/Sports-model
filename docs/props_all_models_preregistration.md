@@ -15,18 +15,22 @@ rushing + receiving yards; anytime touchdown, passing touchdowns, interceptions;
   Hawk trains on all past games. Market Hawk refits weekly; only `tabpfn_v2_wk` does that here. **The engines and
   baselines were fitted on 2018-2021 only, so these models see more data than they did.**
 - Explore on 2022-2023 (every attempt logged), freeze, then score 2024-2025 once.
-- Rows and baselines: Test S's six markets as in Test S, the eight new ones as in Test N. Completions uses the passing
-  attempts rows; its baseline is chosen on 2022-2023 the same way as the others.
+- Rows and baselines: Test S's six markets as in Test S, the eight new ones as in Test N (the two combined markets on
+  the Engine B rows, both parts eligible). Completions uses the passing attempts rows; its baseline is chosen on
+  2022-2023 the same way as the others.
 
 ## One shape around every forecast
 Each model gives one number per player-game (its expected value). The same wrapper turns it into a distribution for every
-model, fitted on forecasts made for seasons the model had not seen: a negative binomial for counts (anytime touchdown is
-the chance of one or more), and the spread of past results around the forecast for yards and longest plays.
+model, fitted on forecasts made for seasons the model had not seen (2019 on): a negative binomial for counts (anytime
+touchdown is the chance of one or more), and for yards and longest plays the forecast plus the spread of past misses at a
+similar forecast (ten groups by forecast size).
 Score: log loss for anytime touchdown, CRPS for the rest.
 
 ## Inputs
-- **P:** the player's own earlier games, usage shares, position, depth rank, team and opponent history (Engine B's inputs).
-- **G:** Market Hawk's game columns (Elo and Kalman ratings, rest, flags, week, league scoring), from the player's side.
+- **P:** the player's own earlier games, usage shares, position, depth rank, team and opponent history: Engine B's inputs
+  without its two that are built from who went on to play (`active_share`, `log_expected`).
+- **G:** Market Hawk's game columns (Elo and Kalman ratings, rest, flags, week, league scoring), from the player's side,
+  made by Market Hawk's own code (`scripts/mh_game_inputs.py`, commit stored in the file).
 - **E:** its EPA and quarterback-status columns. **W:** its five weather columns (recorded weather: optimistic).
 - **OA:** opponent-adjusted EPA ratings. **MKT:** ratings from the closing lines of past games only (a price as an input;
   the engines forbid this, these are not engines).

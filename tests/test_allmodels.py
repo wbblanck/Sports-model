@@ -1,0 +1,74 @@
+"""Known answers for the shared player-model setup (scripts/allmodels_lib.py)."""
+import sys
+from pathlib import Path
+
+import numpy as np
+import polars as pl
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+from nflbet.engine import scoring as S
+import allmodels_lib as AM
+
+rng = np.random.default_rng(0)
+
+
+def data(n=6000, signal=8.0):
+    X = rng.normal(size=(n, 5))
+    y = 50 + signal * X[:, 0] + rng.normal(0, 10, n)
+    seasons = np.repeat([2019, 2020, 2021], n // 3)
+    return X, y, seasons
+
+
+def run(learner, signal):
+    X, y, s = data(signal=signal)
+    Xn, yn, sn = data(signal=signal)
+    mean = learner(X, y, s, Xn)
+    const = np.full(len(yn), y.mean())
+    w_m = AM.fit_wrapper("rec_yds", learner(X, y, s, X), y)
+    w_c = AM.fit_wrapper("rec_yds", np.full(len(y), y.mean()), y)
+    return AM.score("rec_yds", w_m, mean, yn).mean() - AM.score("rec_yds", w_c, const, yn).mean()
+
+
+@pytest.mark.parametrize("learner", [lambda X, y, s, Xn: AM.ridge(X, y, s, Xn), lambda X, y, s, Xn: AM.xgb(X, y, Xn)],
+                         ids=["ridge", "xgb"])
+def test_planted_signal_is_found_and_noise_is_not(learner):
+    pytest.importorskip("xgboost")
+    pytest.importorskip("sklearn")
+    assert run(learner, 8.0) < -0.8
+    assert run(learner, 0.0) > -0.05          # noise must not look like skill (a slightly worse score is fine)
+
+
+def test_sample_score_matches_the_distribution_score():
+    """A forecast of 4 catches, negative binomial: the count CRPS equals the CRPS of a large sample from it."""
+    size, mean, y = 3.0, 4.0, np.array([0.0, 4.0, 11.0])
+    got = AM.score("rec", {"size": size}, np.full(3, mean), y)
+    x = rng.negative_binomial(size, size / (size + mean), size=(3, 40_000))
+    np.testing.assert_allclose(got, S.crps_samples(x, y), rtol=0.03)
+
+
+def test_anytime_touchdown_is_log_loss_of_one_or_more():
+    got = AM.score("tds", {"size": 200.0}, np.array([0.5, 0.5]), np.array([0.0, 2.0]))
+    p = 1 - (200 / 200.5) ** 200
+    np.testing.assert_allclose(got, [-np.log(1 - p), -np.log(p)], rtol=1e-6)
+
+
+def test_wrapper_keeps_the_forecast_centre():
+    mean = rng.uniform(5, 80, 5000)
+    w = AM.fit_wrapper("rush_yds", mean, mean + rng.normal(0, 5, 5000))
+    near = AM.score("rush_yds", w, np.array([40.0]), np.array([40.0]))[0]
+    far = AM.score("rush_yds", w, np.array([40.0]), np.array([60.0]))[0]
+    assert near < 2.0 < far
+
+
+def test_game_columns_are_seen_from_the_players_side():
+    t = {c: [1.0, 2.0] for c in (*AM.SIGNED, *AM.GAME, *AM.WEATHER)}
+    for c in (*AM.TEAM_G, *AM.TEAM_E):
+        t[f"home_{c}"], t[f"away_{c}"] = [10.0, 10.0], [20.0, 20.0]
+    g = AM.game_inputs(pl.DataFrame(t), np.array([True, False]))
+    X, names = g["G"]
+    col = lambda n: X[:, names.index(n)].tolist()
+    assert col("elo_diff") == [1.0, -2.0]
+    assert col("own_elo") == [10.0, 20.0] and col("opp_elo") == [20.0, 10.0]
+    assert g["E"][0].shape[1] == 2 * len(AM.TEAM_E)
