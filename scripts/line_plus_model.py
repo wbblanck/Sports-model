@@ -10,11 +10,12 @@ outcome). Only `test` reads results, once.
     python scripts/line_plus_model.py b12 | bg12                  Engine B-1.2, alone and with ridge_v2's game forecasts
     python scripts/line_plus_model.py arms R-props-1|CatBoost     rebuilt on B-1.2's inputs
     python scripts/line_plus_model.py combine                     one table of chances, plus the average of the models
-    python scripts/line_plus_model.py power                       false passes and power on made-up results
+    python scripts/line_plus_model.py power none|average|B-1.2 [runs] [seed]   false passes and power on made-up results
     python scripts/line_plus_model.py test                        once
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import subprocess
@@ -42,6 +43,7 @@ SEASONS, TUNE = A.TEST, A.TUNE
 BUNDLE, BUNDLE_MIN = "average of the 42 models", 20
 MODELS = (*A.MH, *A.PROJ, "A-1.0", "B-1.2", "B-1.2 + game forecasts", "CatBoost", "R-props-1")
 LEVEL, EDGE, CLIP = 0.025, 0.03, 0.001
+CHANCES_SHA256 = "e8a566dadfcb3a00bad4bae8177ba60db8d0ff3adcc6ac4d1f811d75eaca52e5"
 REPORT, RESULT = ROOT / "docs" / "props_line_plus_model.md", ROOT / "data" / "backtests" / "props_line_plus_model.json"
 
 
@@ -366,8 +368,9 @@ def describe(P: Props, y: np.ndarray, m: str) -> dict:
         i = st == s
         out["c_by_stat"][s] = LT.weight(np.column_stack([np.ones(i.sum()), LT.logit(price[i])]), v[i], yy[i]) if np.ptp(v[i]) > 1e-9 else None
     F = np.column_stack([Z, v])
-    ev, _ = side_bets(LT.expit(F @ LT.fit(F, yy)), P.over[ok], P.under[ok])
-    out["worth"] = {"share": float((ev > 0).mean()), "average": float(ev[ev > 0].mean()) if (ev > 0).any() else None}
+    for name, X in (("worth", F), ("worth_price_only", Z)):
+        ev, _ = side_bets(LT.expit(X @ LT.fit(X, yy)), P.over[ok], P.under[ok])
+        out[name] = {"share": float((ev > 0).mean()), "average": float(ev[ev > 0].mean()) if (ev > 0).any() else None}
     a, b = P.season[ok] == 2024, P.season[ok] == 2025
     with_, without = LT.expit(F[b] @ LT.fit(F[a], yy[a])), LT.expit(Z[b] @ LT.fit(Z[a], yy[a]))
     out["logloss_2025"] = float((NT.log_loss(with_, yy[b]) - NT.log_loss(without, yy[b])).mean())
@@ -381,6 +384,7 @@ def describe(P: Props, y: np.ndarray, m: str) -> dict:
 
 
 def stage_test() -> None:
+    assert hashlib.sha256((OUT / "chances.parquet").read_bytes()).hexdigest() == CHANCES_SHA256, "not the frozen chances"
     assert not RESULT.exists(), "judged once"
     dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     assert not dirty, dirty
@@ -407,14 +411,14 @@ def markdown(r: dict) -> str:
          "2024-2025 is not fresh: a pass is a candidate to confirm on 2027 games, not a proven edge.", "",
          f"{r['props']:,} props, {r['weeks']} weeks. The average is held to {r['level_average']}, the 42 models (p adjusted for all 42) to {r['level_models']}.", "",
          "Weight c: 0 = nothing beyond the line. \"Worth betting\": props where the fitted chance beats DraftKings' price, and their average edge, fitted on these same results "
-         "(so flattering). Money replay: weights from 2024, sides with a 3% edge or more in 2025; \"price only\" is the same without the model.", "",
-         "| Model | Props | c | c beside constant_v1 | p | Verdict | Worth betting | Average edge | 2025 log loss change | Replay bets | Return | Price only: bets | Return |",
-         "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+         "(so flattering: with made-up results in which no model adds anything it was about 14%), beside the same without the model. Money replay: weights from 2024, sides with a 3% edge or more in 2025; \"price only\" is the same without the model.", "",
+         "| Model | Props | c | c beside constant_v1 | p | Verdict | Worth betting | Average edge | Price only: worth betting | 2025 log loss change | Replay bets | Return | Price only: bets | Return |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for m in order:
         x = M[m]
         beside = x.get("c_beside_constant_v1")
         L.append(f"| {m} | {x['props']:,} | {x['c']['proportional']:+.3f} | {'' if beside is None else format(beside, '+.3f')} | {x['p']:.4f} | {'**ADDS TO THE LINE**' if x['adds'] else 'NOT SHOWN'} | "
-                 f"{x['worth']['share']:.1%} | {pct(x['worth']['average'])} | {x['logloss_2025']:+.5f} | {x['replay_2025']['bets']:,} | {pct(x['replay_2025']['return'])} | "
+                 f"{x['worth']['share']:.1%} | {pct(x['worth']['average'])} | {x['worth_price_only']['share']:.1%} | {x['logloss_2025']:+.5f} | {x['replay_2025']['bets']:,} | {pct(x['replay_2025']['return'])} | "
                  f"{x['replay_2025_price_only']['bets']:,} | {pct(x['replay_2025_price_only']['return'])} |")
     L += ["", "## Weight and unadjusted p by house-cut method", "", "| Model | " + " | ".join(DEVIG) + " |", "|---|" + "---|" * len(DEVIG)]
     L += [f"| {m} | " + " | ".join(f"{M[m]['c'][h]:+.3f} ({M[m]['p_by_method'][h]:.4f})" for h in DEVIG) + " |" for m in order]
@@ -423,9 +427,10 @@ def markdown(r: dict) -> str:
     return "\n".join(L) + "\n"
 
 
-def stage_power(sims: str = "150") -> None:
-    """Made-up results on the real prices and chances. No result is read."""
-    P, names, rng = Props(), (BUNDLE, *MODELS), np.random.default_rng(0)
+def stage_power(which: str = "none", sims: str = "150", seed: str = "0") -> None:
+    """Made-up results on the real prices and chances, with a player-blind lean of 0.1 log-odds on every stat. No result is read.
+    which: none (nothing adds), average or B-1.2."""
+    P, names, rng = Props(), (BUNDLE, *MODELS), np.random.default_rng([ord(which[0]), int(seed)])
     base = LT.logit(P.price["proportional"])
     lean = dict(zip(MARKETS, 0.1 * np.where(np.arange(len(MARKETS)) % 2 == 0, 1, -1)))
     tilt = np.array([lean[s] for s in P.stat])
@@ -435,17 +440,17 @@ def stage_power(sims: str = "150") -> None:
         Z = LT.controls(P.price["proportional"][ok], P.stat[ok])
         clean[m] = np.zeros(len(v))
         clean[m][ok] = v[ok] - Z @ np.linalg.lstsq(Z, v[ok], rcond=None)[0]
-    print("spread of the view beyond the line:", {m: round(float(clean[m].std()), 3) for m in names})
-    for label, m, c in [("nothing adds", None, 0.0)] + [(x, x, c) for x in (BUNDLE, "B-1.2") for c in (0.05, 0.1, 0.15, 0.2)]:
+    m, n = {"none": None, "average": BUNDLE, "B-1.2": "B-1.2"}[which], int(sims)
+    print("spread of the view beyond the line:", {x: round(float(clean[x].std()), 3) for x in (BUNDLE, "B-1.2")})
+    for c in (0.0,) if m is None else (0.05, 0.1, 0.15, 0.2):
         any_, own, avg = 0, 0, 0
-        for i in range(int(sims) * (3 if m is None else 1)):
+        for i in range(n):
             y = (rng.random(len(base)) < LT.expit(base + tilt + (0 if m is None else c * clean[m]))).astype(float)
             first, rest, level = decide(P.scores(y, names), 4000, i)
             any_ += first <= LEVEL / 2 or rest.min() <= level
             avg += first <= LEVEL / 2
             own += m in MODELS and rest[MODELS.index(m)] <= level
-        n = int(sims) * (3 if m is None else 1)
-        print(f"{label}, c = {c}: any pass {any_ / n:.1%}, the average {avg / n:.0%}" + (f", {m} itself {own / n:.0%}" if m in MODELS else "") + f" ({n} runs)", flush=True)
+        print(f"{which}, c = {c}: any pass {any_ / n:.1%}, the average {avg / n:.0%}" + (f", {m} itself {own / n:.0%}" if m in MODELS else "") + f" ({n} runs)", flush=True)
 
 
 def main() -> int:

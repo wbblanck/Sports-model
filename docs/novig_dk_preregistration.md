@@ -112,7 +112,7 @@ falls back to an earlier price after the line moved. Not checked: DraftKings' an
 ## Amendment 2 (2026-12-22): judge the price, not the bets
 Will asked how an expert statistician and betting researcher would review the rules, and said yes to the changes. No game of the test weeks has been played with both
 prices saved. **Seen before this amendment:** the look-back of Amendment 1 (returns of -2.2% to -5.7% over the four methods). **Not computed before it:** the judged
-number below, on any week.
+number below, on any week. A fresh reviewer checked this amendment and its code before that number was computed.
 
 **Why.** If Novig's fair chance is exactly right, the flagged bets of weeks 10-15 return about 2% on average. A test on returns needs about 27,000 bets to see that at
 the strictest step; the test weeks give about 1,000.
@@ -133,7 +133,8 @@ the strictest step; the test weeks give about 1,000.
 **Counts, weeks 10-15 (no result read).** 1,075 props: 206, 589, 0, 0, 260 and 20 by week. Sides flagged: proportional 133, additive 158, power 160, Shin 158; for
 proportional, 112 of 133 are unders. If Novig were exactly right they would return 1.8% to 2.0% on average.
 
-**Power** (results made up on the saved prices, 21 weeks, 200 runs each; `python scripts/novig_dk_rule.py power`):
+**Power** (results made up on the saved prices, 21 weeks, 200 runs each; `power(sims=200)` in
+`scripts/novig_dk_rule.py`). With few props, NOT SHOWN says little: at 3,000 the test would miss a fully right Novig 85% of the time.
 
 | Props | c = 0 | c = 0.5 | c = 1 |
 |---|---|---|---|

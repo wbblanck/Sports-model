@@ -68,20 +68,40 @@ or more, and lines with a proportional no-vig chance outside 35-65% are left out
 the wrong player (Jermar Jefferson, Mack Wilson) are left out.
 
 **Reported beside every verdict, not judged**
-- **Worth betting:** the share of props where the fitted chance beats DraftKings' price, and the average edge there. It is fitted on the same results, so it flatters.
+- **Worth betting:** the share of props where the fitted chance beats DraftKings' price, and the average edge there. It is fitted on the same results, so it flatters:
+  with made-up results in which no model adds anything it was about 14% of props. The same figure without the model stands beside it.
 - c with constant_v1 (which knows only the stat and position) in the regression too: how much of a weight is left beyond the height of the line.
 - c by house-cut method and by stat.
 - Weights from 2024 used on 2025: change in log loss, and a money replay (sides with a 3% edge or more: bets, wins, return), beside the same replay without the model.
 
 ## What the test can find
-POWER
+Made-up results on the real prices and all 42 models' real chances, with a player-blind lean of 0.1 log-odds planted on every stat (up for half of them, down for the
+others) (`python scripts/line_plus_model.py power`). The average model's view beyond the line has a standard deviation of 0.39 in log-odds, Engine B-1.2's 0.43.
+
+| | c = 0 | 0.05 | 0.10 | 0.15 | 0.20 |
+|---|---|---|---|---|---|
+| The average adds with weight c: the average passes | 1% | 22% | 69% | 99% | 100% |
+| Only Engine B-1.2 adds with weight c: B-1.2 passes | | 9% | 55% | 92% | 100% |
+| Only Engine B-1.2 adds with weight c: the average passes | | 16% | 61% | 94% | 100% |
+
+The middle number of correlations between two models' views beyond the line is 0.77, so a model can pass because it resembles the one that adds something. With nothing
+adding, any pass at all came up in 14 of 660 runs (2.1%; limit 2.5%). 100 runs for each other entry.
 
 ## What a result would mean
 - 2024 and 2025 have been used many times here, including for this question with Engine B-1.2 and T-props-2 on the six original stats (nothing added,
   `docs/props_anchored_results.md`). Engines A-1.0 and B-1.1 were also compared with these lines on the newer stats.
 - So "adds to the line" is a candidate, not a proven edge, and not a verdict that bets on it make money. Its weights would be frozen and checked once on 2027 games, under rules
   written before that season.
-- **The prices have no timestamps.** A model may know something from after the price was taken: Engine B-1.2 and the three rebuilt models read that week's injury report, and mkt,
-  oa_mkt, lgbm, r_lgbm and both projections use closing game lines. This cannot be repaired. A pass by one of them says so.
+- **The prices have no timestamps.** A model may know something from after the price was taken: Engine B-1.2 and the three rebuilt models read that week's injury report, Engine A-1.0
+  the game-day active list (published about 90 minutes before kickoff), and both projections that game's closing line (mkt, oa_mkt, lgbm and r_lgbm use closing lines of past
+  games only). This cannot be repaired. A pass by one of them says so.
 - **Two known faults that a pass must name:** both projections use a league average that includes later games of the same season, and the Market Hawk models with weather inputs use
   the recorded weather, not a forecast.
+
+## Review and freeze
+A fresh reviewer (2026-12-22) checked the code and rules before any result was read: the statistic against an independent one, the false-pass rate with made-up results, 192
+Market Hawk chances, all prices against the source files, and the rebuilt models' inputs. Changed because of it: the note on which models use closing lines or the active list. The
+rebuilt CatBoost and Engine B plus game forecasts were still being computed, so their files were not reviewed; their code was.
+
+**Frozen 2026-12-22.** Chances file `data/cache/line_plus_model/chances.parquet`, sha256 `e8a566dadfcb3a00bad4bae8177ba60db8d0ff3adcc6ac4d1f811d75eaca52e5` (checked by the run).
+B-1.2 and B-1.2 plus game forecasts have no forecast for 46 of the 21,320 props, CatBoost and R-props-1 for 43.
