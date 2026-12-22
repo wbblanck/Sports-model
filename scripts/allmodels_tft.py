@@ -177,7 +177,7 @@ def history(df_seasons) -> pl.DataFrame:
     seasons = list(df_seasons)
     pw, _ = TN.PW.build(TN.N.read("player_stats", seasons), TN.N.read("snap_counts", seasons), TN.N.read("players"))
     pw = pw.join(TN.OC.longest(TN.N.read("pbp", seasons)), on=["player_id", "game_id"], how="left")
-    pw = pw.with_columns([pl.col(c).fill_null(0) for c in (*USAGE, *TN.STATS, *TN.OC.LONGEST) if c in pw.columns])
+    pw = pw.with_columns([pl.col(c).fill_null(0) for c in dict.fromkeys((*USAGE, *TN.STATS, *TN.OC.LONGEST)) if c in pw.columns])
     return pw.with_columns(tds=sum(pl.col(c) for c in TDS), home=(pl.col("game_id").str.split("_").list.last() == pl.col("team")).cast(pl.Float32))
 
 
