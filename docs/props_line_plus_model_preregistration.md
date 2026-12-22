@@ -43,18 +43,29 @@ Longest reception, longest rush and longest completion have no saved 2024-2025 l
 - Engine B-1.0, Engine B-1.1, the first version of Engine B plus game forecasts, and the first versions of CatBoost and R-props-1 use an input built from who played. It
   could look like knowledge the line does not have.
 - The prop simulator and both game simulators forecast only players who recorded a stat, and only 2025.
+- tabpfn_v2_wk, c1w, c2w, c3w and c6w, the five weekly TabPFN models: Will chose to skip them for now.
+- The props mix and TabPFN side rule: the mix already contains DraftKings' price, and the side rule picks sides from T-props-1, which is paused.
+- Market Hawk's research experiments (branch claude/project-thread-v7u3gy), left out of the earlier all-models test too.
 - T-props-1, T-props-2, TabICLv2, tabpfn_v2, tft_v1, c1, c2, c3, c6, r_tft and r_lgbm_tft: the slow models, paused.
 
 ## Test
 - For each model, one logistic regression over both seasons: log-odds(over) = a + b x log-odds(DraftKings) + **c** x log-odds(model). Anytime touchdown has its own a
-  and b, because only its yes price exists. DraftKings' chance is no-vig, except for anytime touchdown. Model chances are kept between 0.001 and 0.999.
+  and b, because only its yes price exists. DraftKings' chance has the house cut removed, except for anytime touchdown (next point). Model chances are kept between 0.001 and 0.999.
+- **All four house-cut methods:** proportional, additive, power and Shin. The whole test is run with each. A model's p-value is the **largest** of its four, so it passes only
+  if it adds to the line whichever way the cut is removed; that needs no extra correction. On two-way prices with a cut, additive and Shin are the same number. Anytime
+  touchdown has only a yes price, so none of the four can be applied to it; its own a and b take up the cut.
 - **c is the model's weight. c = 0 means the model adds nothing to the line.** The model forecasts themselves were made before each season, as in
   `docs/props_all_models_test_preregistration.md`.
 - Weeks are the independent units (week-clustered standard error, t distribution, weeks - 1 degrees of freedom). One-sided 0.025 for c above zero, Holm over 43.
 - **ADDS TO THE LINE:** passes Holm. **NOT SHOWN:** does not.
 - Run once.
 
-**Reported, not judged:** each model's c per stat; the same fitted on 2024 and scored on 2025; and a money replay on 2025 with the 2024 weights: every side whose chance
+**Results:** graded as in `docs/props_all_models_test_preregistration.md`. Players who did not play are void. Whole-number lines, prices with one side missing, a house
+cut of 10% or more, and lines with a no-vig chance outside 35-65% are left out.
+
+**One weight per model over all 12 stats.** A model that helps on one stat only can be missed by this. Its per-stat weights are shown but not judged.
+
+**Reported, not judged:** each model's c per stat; the same fitted on 2024 and scored on 2025; the four house-cut methods side by side; and a money replay on 2025 with the 2024 weights: every side whose chance
 makes DraftKings' price worth at least 3% per unit, with bets, wins and return.
 
 ## What the test can find

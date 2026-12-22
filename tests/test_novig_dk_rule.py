@@ -15,7 +15,7 @@ KICK = dt.datetime(2026, 12, 27, 18, 0, tzinfo=UTC)
 BASE = {"season": 2026, "week": 16, "kick": KICK, "game": "BUF|NYJ", "nkey": "a player", "market": "rec", "line": 4.5}
 ago = lambda m: KICK - dt.timedelta(minutes=m)
 dk = lambda m, over=-110, under=-110, read=None, **k: {**BASE, "dk_t": ago(m), "read_t": ago(m if read is None else read), "over": over, "under": under, **k}
-nov = lambda m, p, **k: {**BASE, "novig_t": ago(m), "p_novig": p, **k}
+nov = lambda m, p, **k: {**BASE, "novig_t": ago(m), "cost_o": p, "cost_u": 1 - p, **k}
 
 
 def test_side_gap_and_price():
@@ -39,7 +39,7 @@ def test_pairing_window_line_and_kickoff():
 
 def test_last_price_wins_and_closest_book():
     r, = N.pair([dk(200, 150, -180), dk(60)], [nov(200, 0.7), nov(50, 0.40), nov(58, 0.60)])
-    assert r["dk_t"] == ago(60) and r["p_novig"] == 0.60
+    assert r["dk_t"] == ago(60) and r["p_novig"] == pytest.approx(0.60)
     r, = N.pair([dk(200, 150, -180), dk(60)], [nov(200, 0.7)])   # the later price has no book beside it
     assert r["dk_t"] == ago(200)
 
@@ -66,13 +66,13 @@ def _novig_snap(over_price, under_price, qty=5000):
 def test_novig_no_vig_price_and_screens():
     idx = {("BUF|NYJ", "2026-12-27"): (2026, 16, KICK)}
     q, = N.novig_quotes(_novig_snap("0.38", "0.58"), idx)        # over costs 1 - 0.58 = 0.42, under 1 - 0.38 = 0.62
-    assert q["p_novig"] == pytest.approx(0.42 / 1.04) and (q["market"], q["line"], q["nkey"]) == ("rec", 4.5, N.norm_name("A Player"))
+    assert (q["cost_o"], q["cost_u"]) == pytest.approx((0.42, 0.62)) and (q["market"], q["line"], q["nkey"]) == ("rec", 4.5, N.norm_name("A Player"))
     assert N.novig_quotes(_novig_snap("0.30", "0.55"), idx) == []            # two sides cost 1.15
     assert N.novig_quotes(_novig_snap("0.38", "0.58", qty=1500), idx) == []  # less than $20 on a side
 
 
 def test_grade():
-    st = pl.DataFrame({"season": [2026] * 2, "week": [16] * 2, "team": ["BUF", "KC"], "nkey": ["a player", "a player"], **{c: [5, 0] for c in N.STAT.values()}})
+    st = pl.DataFrame({"season": [2026] * 2, "week": [16] * 2, "team": ["BUF", "KC"], "nkey": ["a player", "a player"], **{c: [5, 0] for c in N.STAT_COLS}})
     sn = pl.DataFrame({"season": [2026], "week": [16], "team": ["NYJ"], "nkey": ["no stats"]})
     row = {**BASE, "side": "over", "odds": 120}
     g = N.grade([row, {**row, "side": "under", "odds": -125}, {**row, "nkey": "no stats", "side": "under", "odds": -125}, {**row, "nkey": "inactive"},
@@ -86,9 +86,17 @@ def _season(p, seed, n=60, weeks=21):
 
 
 def test_planted_edge_found_and_noise_not():
-    assert all(N.verdict(N.roi(_season(0.62, s))) == "PASS" for s in range(10))
-    assert N.verdict(N.roi(_season(0.40, 1))) == "LOSES"
-    assert N.verdict(N.roi(_season(0.9, 1, weeks=4))) == "CANNOT BE JUDGED"
+    win, lose, short = [N.roi(_season(0.62, s)) for s in range(10)], N.roi(_season(0.40, 1)), N.roi(_season(0.9, 1, weeks=4))
+    assert all(set(N.verdicts({m: r for m in N.DEVIG}).values()) == {"PASS"} for r in win)
+    assert N.verdicts(dict(zip(N.DEVIG, (win[0], lose, short, N.roi(_season(110 / 210, 3)))))) == {
+        "proportional": "PASS", "additive": "LOSES", "power": "CANNOT BE JUDGED", "shin": "NOT SHOWN"}
+
+
+def test_holm_steps():
+    r = {"bets": 99, "weeks": 9, "p_lose": 1.0}
+    p = (N.LEVEL / 4, N.LEVEL / 3, N.LEVEL / 2 * 1.01, N.LEVEL / 2 * 1.02)
+    assert list(N.verdicts({m: {**r, "p_win": x} for m, x in zip(N.DEVIG, p)}).values()) == ["PASS", "PASS", "NOT SHOWN", "NOT SHOWN"]
+    assert set(N.verdicts({m: {**r, "p_win": N.LEVEL / 3.9} for m in N.DEVIG}).values()) == {"NOT SHOWN"}
 
 
 @pytest.mark.parametrize("weeks", [5, 8, 21])
@@ -101,9 +109,9 @@ def _run(monkeypatch, tmp_path, final, played, rows):
     s = pl.DataFrame([{"season": y, "week": w, "result": 3 if played else None} for y, w in N.LOOKBACK + N.TEST])
     monkeypatch.setattr(N, "REPORT", tmp_path / "report.md"), monkeypatch.setattr(N, "VERDICT", tmp_path / "verdict.md")
     monkeypatch.setattr(N, "schedule", lambda _: s), monkeypatch.setattr(N, "schedule_index", lambda _: {})
-    monkeypatch.setattr(N, "load", lambda _: ([], [])), monkeypatch.setattr(N, "pair", lambda *_: [])
+    monkeypatch.setattr(N, "load", lambda _: ([], [])), monkeypatch.setattr(N, "pair", lambda *_, **__: [])
     monkeypatch.setattr(N, "bets", lambda _: rows), monkeypatch.setattr(N, "results", lambda _: (None, None))
-    monkeypatch.setattr(N, "grade", lambda b, *_: b)
+    monkeypatch.setattr(N, "grade", lambda b, *_: b), monkeypatch.setattr(N, "closing", lambda b, *_: [{**r, "novig_t": 0, "read_t": 0, "clv": None} for r in b])
     return N.run(final)
 
 
@@ -114,7 +122,7 @@ def test_judged_once_and_only_when_over(monkeypatch, tmp_path):
     with pytest.raises(SystemExit):
         _run(monkeypatch, tmp_path, True, False, rows)
     _run(monkeypatch, tmp_path, True, True, rows)
-    assert "**Verdict: PASS**" in (tmp_path / "verdict.md").read_text()
+    assert "**power: PASS**" in (tmp_path / "verdict.md").read_text()
     _run(monkeypatch, tmp_path, False, True, rows)               # a later look does not touch the verdict
     with pytest.raises(SystemExit):
         _run(monkeypatch, tmp_path, True, True, rows)
@@ -122,4 +130,42 @@ def test_judged_once_and_only_when_over(monkeypatch, tmp_path):
 
 def test_verdict_written_with_no_bets(monkeypatch, tmp_path):
     _run(monkeypatch, tmp_path, True, True, [])
-    assert "**Verdict: CANNOT BE JUDGED**" in (tmp_path / "verdict.md").read_text()
+    assert "**shin: CANNOT BE JUDGED**" in (tmp_path / "verdict.md").read_text()
+
+
+def test_four_house_cut_methods():
+    from nflbet.quant.odds import DEVIG, devig_over
+    a, b = 150 / 250, 100 / 220                                  # -150 / +120: costs 0.6000 and 0.4545
+    got = {m: devig_over(a, b, m) for m in DEVIG}
+    assert got["proportional"] == pytest.approx(a / (a + b)) and got["additive"] == pytest.approx(a - (a + b - 1) / 2)
+    k = np.log(got["power"]) / np.log(a)
+    assert b ** k == pytest.approx(1 - got["power"]) and got["shin"] == pytest.approx(got["additive"])
+    assert got["proportional"] < got["additive"] < got["power"]  # the favorite
+    for m in DEVIG:
+        assert devig_over(b, a, m) == pytest.approx(1 - got[m]) and devig_over(0.55, 0.55, m) == pytest.approx(0.5)
+        assert devig_over(0.55, 0.45, m) == pytest.approx(0.55) and 0.54 < devig_over(0.545, 0.445, m) < 0.56
+
+
+def test_method_reaches_both_prices():
+    d, n = [dk(60, -150, 120)], [nov(55, 0.601)]
+    r = {m: N.pair(d, n, method=m)[0] for m in N.DEVIG}
+    assert r["power"]["p_dk"] > r["additive"]["p_dk"] > r["proportional"]["p_dk"]
+    assert N.bets([r["proportional"]]) and not N.bets([r["power"]])
+
+
+def test_closing_line_value():
+    b = N.bets(N.pair([dk(60, -110, -110)], [nov(55, 0.40)]))    # under at -110: break-even 0.5238
+    later = dk(10, 120, -150)                                    # the under's fair chance is now 0.5690
+    assert N.closing(b, [dk(60, -110, -110), later], "proportional")[0]["clv"] == pytest.approx((0.6 / (0.6 + 1 / 2.2)) / (110 / 210) - 1)
+    assert N.closing(b, [dk(60, -110, -110)], "proportional")[0]["clv"] is None
+    assert N.closing(b, [dk(60, -110, -110), {**later, "line": 9.5}], "proportional")[0]["clv"] is None
+    assert N.closing(b, [dk(60, -110, -110), {**later, "read_t": later["kick"]}], "proportional")[0]["clv"] is None
+
+
+def test_combined_stats_are_sums():
+    r = N.bets(N.pair([dk(60, -110, -110)], [nov(55, 0.60)]))[0]
+    st = pl.DataFrame([{"season": r["season"], "week": r["week"], "team": r["game"].split("|")[0], "nkey": r["nkey"],
+                        **{c: None for c in N.STAT_COLS}, "passing_yards": 200, "rushing_yards": 31, "receiving_yards": 7}])
+    sn = pl.DataFrame(schema={"season": pl.Int64, "week": pl.Int64, "team": pl.Utf8, "nkey": pl.Utf8})
+    got = {m: N.grade([{**r, "market": m, "line": 0.5}], st, sn)[0]["actual"] for m in ("pass_rush_yds", "rush_rec_yds", "rush_yds")}
+    assert got == {"pass_rush_yds": 231, "rush_rec_yds": 38, "rush_yds": 31}

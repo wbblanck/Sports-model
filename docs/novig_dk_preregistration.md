@@ -2,6 +2,7 @@
 
 Will asked for it on 2026-12-22, beside E1 (DraftKings vs Kalshi) and E2 (DraftKings vs BettorEdge) of `docs/sharp_soft_confirm.md`.
 Written and committed before any result of this rule was computed. Code: `scripts/novig_dk_rule.py`, tests `tests/test_novig_dk_rule.py`.
+**Amendment 1, at the end, changes the house-cut method, the stats and the verdict. Where it differs from the text below, it applies.**
 Uses prices already being saved. It records no picks and places no orders.
 
 ## Rule
@@ -79,3 +80,25 @@ A fresh reviewer checked the first saved version (commit cf5efbd), recomputed 30
 2. The level counted three venues. ProphetX had been explored too, so it is four.
 3. An interim run could have erased the verdict and let it be judged again. The verdict now has its own file, and it is written even with no bets.
 4. The note on which price came first was wrong and is corrected.
+
+## Amendment 1 (2026-12-22)
+Will asked "What about the 4 different devigging methods?" and "What else did you miss?" No bet of the test weeks exists yet. **Seen before this amendment:** the
+look-back of the first version (proportional, seven stats, weeks 10-15: 195 bets, -2.2%). The other three methods' results had not been computed.
+
+1. **All four house-cut methods are judged:** proportional, additive, power and Shin, each used for both DraftKings' and Novig's price. Each method makes its own list of
+   bets. Holm over the four at one-sided 0.025/4, so the strictest step is 0.025/16; each method gets its own PASS, LOSES, NOT SHOWN or CANNOT BE JUDGED. When the two
+   sides cost 100% or more together, additive and Shin give the same number; Novig's may cost 98-100%, where Shin divides like proportional.
+2. **Two stats added:** passing + rushing yards and rushing + receiving yards. Both venues' saved prices have them; copying E1's seven had left them out.
+   Anytime touchdown, passing touchdowns, interceptions and the three longest stats stay out: our DraftKings download does not ask for them.
+3. **Reported beside the verdict, not judged:** (a) the bets whose Novig price was read before DraftKings' prices were downloaded, which a bettor could have
+   acted on; (b) closing-line value against DraftKings' last saved price on the same line, where one was downloaded after the price taken.
+
+**Counts, weeks 10-15, nine stats (no result read).** Sides flagged: proportional 197, additive 220, power 225, Shin 216. For the first version's 195: the largest
+gap is 8.6 points, and one is above 8; the price was downloaded a median of 107 minutes before kickoff, 20 of them more than a day before; 97 had Novig read after
+DraftKings' download.
+
+**Smallest return found with 80% probability, at the strictest Holm step** (same assumptions as above):
+
+| Bets | 300 | 600 | 1,000 | 1,500 |
+|---|---|---|---|---|
+| Return | 22.7% | 16.0% | 12.4% | 10.1% |

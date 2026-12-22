@@ -19,15 +19,17 @@ from scipy.stats import t as student
 
 from nflbet import config
 from nflbet.engine import contracts as K, quotes as Q, registry
-from nflbet.quant.odds import no_vig_over
+from nflbet.quant.odds import DEVIG, devig_over, implied
 from nflbet.sources import parlay
 from nflbet.sources.ids import TEAMS, game_key, norm_name
 
 LIVE = config.ROOT / "data" / "live"
 REPORT, VERDICT = config.ROOT / "docs" / "novig_dk_report.md", config.ROOT / "docs" / "novig_dk_verdict.md"
 UTC, ET = dt.timezone.utc, ZoneInfo("America/New_York")
-STAT = {"rec": "receptions", "rec_yds": "receiving_yards", "rush_yds": "rushing_yards", "rush_att": "carries",
-        "pass_yds": "passing_yards", "pass_att": "attempts", "pass_cmp": "completions"}
+STAT = {"rec": ("receptions",), "rec_yds": ("receiving_yards",), "rush_yds": ("rushing_yards",), "rush_att": ("carries",),
+        "pass_yds": ("passing_yards",), "pass_att": ("attempts",), "pass_cmp": ("completions",),
+        "pass_rush_yds": ("passing_yards", "rushing_yards"), "rush_rec_yds": ("rushing_yards", "receiving_yards")}
+STAT_COLS = sorted({c for cols in STAT.values() for c in cols})
 GAP = 3.0                                   # points
 SIZE = 2_000                                # contracts: $20 of payout, fillable on both sides
 NOVIG_HOLD = (-0.02, 0.10)                  # Novig's two-side cost minus 1, before fees
@@ -67,7 +69,7 @@ def find_game(idx: dict, game: str, start: dt.datetime):
 
 
 def novig_quotes(snap: dict, idx: dict) -> list[dict]:
-    """Two-sided Novig prices in the seven markets: no-vig P(over) from the average cost of $20 of payout on each side, before fees."""
+    """Two-sided Novig prices in the nine markets: the average cost of $20 of payout on each side, before fees."""
     by_type = registry.by_novig_type()
     events = {e["eventId"]: e for e in snap["events"]}
     cat, out = snap["summary"]["catalog_fetched_utc"], []
@@ -87,7 +89,7 @@ def novig_quotes(snap: dict, idx: dict) -> list[dict]:
         g = find_game(idx, c.game, dt.datetime.fromtimestamp(c.starts_ms / 1000, UTC))
         if g and NOVIG_HOLD[0] <= tot - 1 < NOVIG_HOLD[1]:
             out.append({"season": g[0], "week": g[1], "kick": g[2], "game": c.game, "nkey": c.player_key, "market": c.market, "line": float(c.line),
-                        "novig_t": Q._utc(book["fetched_utc"]), "p_novig": o["avg_cost"] / tot})
+                        "novig_t": Q._utc(book["fetched_utc"]), "cost_o": o["avg_cost"], "cost_u": u["avg_cost"]})
     return out
 
 
@@ -109,9 +111,9 @@ def dk_quotes(raw: list, read_t: dt.datetime, idx: dict) -> list[dict]:
     return out
 
 
-def pair(dk: list[dict], nov: list[dict], apart: dt.timedelta = APART) -> list[dict]:
+def pair(dk: list[dict], nov: list[dict], apart: dt.timedelta = APART, method: str = "proportional") -> list[dict]:
     """One row per season, week, game, player, market and line: the latest DraftKings price before kickoff that has a Novig book on the same line,
-    also before kickoff and no more than `apart` away in time (the closest such book)."""
+    also before kickoff and no more than `apart` away in time (the closest such book). `method` removes the house cut from both prices."""
     books: dict = {}
     for n in nov:
         if n["novig_t"] < n["kick"]:
@@ -126,10 +128,11 @@ def pair(dk: list[dict], nov: list[dict], apart: dt.timedelta = APART) -> list[d
             continue
         n = min(near, key=lambda x: (abs(x["novig_t"] - d["dk_t"]), x["novig_t"]))
         if key not in best or (d["read_t"], d["dk_t"]) > (best[key]["read_t"], best[key]["dk_t"]):
-            p_dk = no_vig_over(d["over"], d["under"])
-            gap = (n["p_novig"] - p_dk) * 100
+            p_dk = devig_over(implied(d["over"]), implied(d["under"]), method)
+            p_novig = devig_over(n["cost_o"], n["cost_u"], method)
+            gap = (p_novig - p_dk) * 100
             side = "over" if gap > 0 else "under"
-            best[key] = {**d, "novig_t": n["novig_t"], "p_novig": n["p_novig"], "p_dk": p_dk, "side": side, "gap": abs(gap), "odds": d[side]}
+            best[key] = {**d, "novig_t": n["novig_t"], "p_novig": p_novig, "p_dk": p_dk, "side": side, "gap": abs(gap), "odds": d[side]}
     return [best[k] for k in sorted(best)]
 
 
@@ -153,11 +156,30 @@ def bets(pairs: list[dict]) -> list[dict]:
     return [r for r in pairs if r["gap"] >= GAP]
 
 
+def closing(rows: list[dict], dk: list[dict], method: str) -> list[dict]:
+    """Adds `clv` to each bet: DraftKings' fair chance of the side at its last saved price on the same line before kickoff, over the break-even
+    chance of the price taken, minus 1. None when DraftKings has no price on that line downloaded after the one bet."""
+    last: dict = {}
+    for d in dk:
+        key = (d["season"], d["week"], d["game"], d["nkey"], d["market"], d["line"])
+        if d["read_t"] < d["kick"] and (key not in last or d["read_t"] > last[key]["read_t"]):
+            last[key] = d
+    out = []
+    for r in rows:
+        c = last.get((r["season"], r["week"], r["game"], r["nkey"], r["market"], r["line"]))
+        clv = None
+        if c and c["read_t"] > r["read_t"]:
+            p = devig_over(implied(c["over"]), implied(c["under"]), method)
+            clv = (p if r["side"] == "over" else 1 - p) / implied(r["odds"]) - 1
+        out.append({**r, "clv": clv})
+    return out
+
+
 # ---------------------------------------------------------------- results
 
 def grade(rows: list[dict], stats: pl.DataFrame, snaps: pl.DataFrame) -> list[dict]:
     """As E1 and E2: actual from player stats by normalized name and team; no stat row but offensive snaps = 0; neither = void (dropped).
-    stats: season, week, team, nkey and the STAT columns. snaps: season, week, team, nkey, only players with offensive snaps."""
+    stats: season, week, team, nkey and STAT_COLS. snaps: season, week, team, nkey, only players with offensive snaps."""
     st: dict = {}
     for r in stats.iter_rows(named=True):
         st.setdefault((r["season"], r["week"], r["nkey"]), []).append(r)
@@ -167,7 +189,7 @@ def grade(rows: list[dict], stats: pl.DataFrame, snaps: pl.DataFrame) -> list[di
         teams, key = r["game"].split("|"), (r["season"], r["week"], r["nkey"])
         hit = [s for s in st.get(key, []) if s["team"] in teams]
         if len(hit) == 1:
-            v = float(hit[0][STAT[r["market"]]] or 0)
+            v = float(sum(hit[0][c] or 0 for c in STAT[r["market"]]))
         elif not hit and any((*key, t) in sn for t in teams):
             v = 0.0
         else:
@@ -185,7 +207,7 @@ def results(seasons) -> tuple[pl.DataFrame, pl.DataFrame]:
     key = pl.col("name").map_elements(norm_name, return_dtype=pl.Utf8).alias("nkey")
     st = nfl.load_player_stats(sorted(seasons)).filter(pl.col("season_type") == "REG").rename({"player_display_name": "name"})
     sn = nfl.load_snap_counts(sorted(seasons)).filter(pl.col("game_type") == "REG", pl.col("offense_snaps") > 0).rename({"player": "name"})
-    return (st.with_columns(key).select("season", "week", "team", "nkey", *STAT.values()), sn.with_columns(key).select("season", "week", "team", "nkey"))
+    return (st.with_columns(key).select("season", "week", "team", "nkey", *STAT_COLS), sn.with_columns(key).select("season", "week", "team", "nkey"))
 
 
 def roi(g: list[dict], level: float = LEVEL) -> dict:
@@ -194,18 +216,28 @@ def roi(g: list[dict], level: float = LEVEL) -> dict:
     u = np.array([r["units"] for r in g])
     _, inv = np.unique([r["season"] * 100 + r["week"] for r in g], return_inverse=True)
     tot, cnt = np.bincount(inv, weights=u), np.bincount(inv).astype(float)
-    out = {"bets": len(u), "weeks": len(tot), "won": float(np.mean([r["won"] for r in g])), "roi": float(u.mean()), "lo": -np.inf, "hi": np.inf}
+    out = {"bets": len(u), "weeks": len(tot), "won": float(np.mean([r["won"] for r in g])), "roi": float(u.mean()), "lo": -np.inf, "hi": np.inf,
+           "p_win": 1.0, "p_lose": 1.0}
     if len(tot) > 1:
         se = np.sqrt(len(tot) / (len(tot) - 1) * np.sum((tot - u.mean() * cnt) ** 2)) / len(u)
         half = float(student.ppf(1 - level, len(tot) - 1) * se)
-        out |= {"lo": out["roi"] - half, "hi": out["roi"] + half}
+        z = out["roi"] / se if se > 0 else np.sign(out["roi"]) * np.inf
+        out |= {"lo": out["roi"] - half, "hi": out["roi"] + half, "p_win": float(student.sf(z, len(tot) - 1)), "p_lose": float(student.cdf(z, len(tot) - 1))}
     return out
 
 
-def verdict(r: dict) -> str:
-    if r["bets"] < MIN_BETS or r["weeks"] < MIN_WEEKS:
-        return "CANNOT BE JUDGED"
-    return "PASS" if r["lo"] > 0 else "NOT SHOWN" if r["hi"] >= 0 else "LOSES"
+def verdicts(by: dict[str, dict]) -> dict[str, str]:
+    """One verdict per house-cut method: Holm over the methods at LEVEL, separately for winning and losing. A method with too few bets or weeks
+    cannot be judged but still counts in the correction."""
+    enough = {m: r["bets"] >= MIN_BETS and r["weeks"] >= MIN_WEEKS for m, r in by.items()}
+    out = {m: "NOT SHOWN" if enough[m] else "CANNOT BE JUDGED" for m in by}
+    for tail, word in (("p_win", "PASS"), ("p_lose", "LOSES")):
+        p = {m: r[tail] if enough[m] else 1.0 for m, r in by.items()}
+        for i, m in enumerate(sorted(p, key=p.get)):
+            if p[m] > LEVEL / (len(p) - i):
+                break
+            out[m] = word
+    return out
 
 
 def run(final: bool) -> int:
@@ -216,19 +248,33 @@ def run(final: bool) -> int:
             raise SystemExit("confirm runs once, after every 2027 regular-season game is final")
         if VERDICT.exists():
             raise SystemExit("already judged")
-    b = bets(pair(*load(schedule_index(s))))
-    stats, snaps = results({r["season"] for r in b})
-    g = grade(b, stats, snaps)
+    dk, nov = load(schedule_index(s))
+    by = {m: closing(bets(pair(dk, nov, method=m)), dk, m) for m in DEVIG}
+    stats, snaps = results({r["season"] for b in by.values() for r in b})
     L = [f"# Rule N1, DraftKings price vs Novig: {'confirm' if final else 'INTERIM (descriptive only)'}", "",
-         "Rules: docs/novig_dk_preregistration.md. Range: weeks as the independent units, one-sided 0.025/4 in each tail.", "",
-         "| Weeks | Bets | Weeks with bets | Won | Return per unit bet | Range |", "|---|---|---|---|---|---|"]
+         "Rules: docs/novig_dk_preregistration.md. Range: weeks as the independent units, one-sided 0.025/4 in each tail, before "
+         "Holm over the four house-cut methods.", "",
+         "| Weeks | House-cut method | Bets | Weeks with bets | Won | Return per unit bet | Range |", "|---|---|---|---|---|---|---|"]
+    judged = {}
     for name, weeks in (("2026 weeks 10-15 (look-back, never judged)", LOOKBACK), ("Test: 2026 weeks 16-18 and 2027 weeks 1-18", TEST)):
-        x = [r for r in g if (r["season"], r["week"]) in weeks]
-        r = roi(x) if x else {"bets": 0, "weeks": 0}
-        L.append(f"| {name} | {r['bets']} | {r['weeks']} | {r['won']:.1%} | {r['roi']:+.1%} | {r['lo']:+.1%} to {r['hi']:+.1%} |" if r["weeks"] > 1
-                 else f"| {name} | {r['bets']} | {r['weeks']} | | | |")
-    if final:                                   # r is the test row, the last one
-        L += ["", f"**Verdict: {verdict(r)}**"]
+        for m in DEVIG:
+            x = [r for r in grade(by[m], stats, snaps) if (r["season"], r["week"]) in weeks]
+            r = roi(x) if x else {"bets": 0, "weeks": 0, "p_win": 1.0, "p_lose": 1.0}
+            L.append(f"| {name} | {m} | {r['bets']} | {r['weeks']} | {r['won']:.1%} | {r['roi']:+.1%} | {r['lo']:+.1%} to {r['hi']:+.1%} |" if r["weeks"] > 1
+                     else f"| {name} | {m} | {r['bets']} | {r['weeks']} | | | |")
+            if weeks is TEST:
+                judged[m] = r
+    L += ["", "**Reported, not judged.** \"Novig seen first\" keeps the bets whose Novig price was read before DraftKings' prices were downloaded. "
+          "Closing-line value compares the price taken with DraftKings' last saved price on the same line, where a later one exists.", "",
+          "| Weeks | House-cut method | Novig seen first: bets | Return | Bets with a later price | Closing-line value |", "|---|---|---|---|---|---|"]
+    for name, weeks in (("2026 weeks 10-15", LOOKBACK), ("Test weeks", TEST)):
+        for m in DEVIG:
+            here = [r for r in by[m] if (r["season"], r["week"]) in weeks]
+            first = grade([r for r in here if r["novig_t"] <= r["read_t"]], stats, snaps)
+            clv = [r["clv"] for r in here if r["clv"] is not None]
+            L.append(f"| {name} | {m} | {len(first)} | {f'{np.mean([r["units"] for r in first]):+.1%}' if first else ''} | {len(clv)} | {f'{np.mean(clv):+.1%}' if clv else ''} |")
+    if final:
+        L += ["", *(f"**{m}: {v}**  " for m, v in verdicts(judged).items())]
     (VERDICT if final else REPORT).write_text("\n".join(L) + "\n")
     print("\n".join(L))
     return 0
@@ -238,10 +284,12 @@ def counts() -> int:
     s = schedule({2026})
     dk, nov = load(schedule_index(s))
     for mins in (15, 30, 60):
-        p = pair(dk, nov, dt.timedelta(minutes=mins))
+        by = {m: pair(dk, nov, dt.timedelta(minutes=mins), m) for m in DEVIG}
+        print(f"within {mins} minutes, sides flagged:", {m: len(bets(p)) for m, p in by.items()})
+        p = by["proportional"]
         d = pl.DataFrame([{"week": r["week"], "matched": 1, "flag": int(r["gap"] >= GAP), "over": int(r["gap"] >= GAP and r["side"] == "over"),
                            "before": (r["kick"] - r["read_t"]).total_seconds() / 60} for r in p])
-        print(f"within {mins} minutes"), print(d.group_by("week").agg(pl.sum("matched"), pl.sum("flag"), pl.sum("over"), pl.median("before")).sort("week"))
+        print(d.group_by("week").agg(pl.sum("matched"), pl.sum("flag"), pl.sum("over"), pl.median("before")).sort("week"))
     return 0
 
 
