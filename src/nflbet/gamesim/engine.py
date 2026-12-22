@@ -65,7 +65,7 @@ LOC_EDGES = np.array([1, 2, 3, 4, 6, 11, 21, 31, 41, 51, 61, 71, 81, 91, 100])
 def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, season: np.ndarray, hfa: float,
              seed: int = 0, clock_mult: float = 1.0, max_steps: int = 600, stats: dict | None = None,
              counts: dict | None = None, roster: dict | None = None,
-             cover: dict | None = None, ext=None):
+             cover: dict | None = None, ext=None, stm: dict | None = None):
     """off[f] / dfn[f]: arrays (N, 2) of log-odds shifts (sack, scr, int, comp, proe) or log yard scales (ypc, ypr)
     for each element's home (0) and away (1) team. kick: (pools, ids): kickoff start pools (yardline_100 of the
     receiving team) and each element's pool index; xp: (N,) extra-point rate. Returns home and away points, arrays (N,).
@@ -83,7 +83,12 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
 
     ext (optional, docs/gamesim_rules_preregistration.md, an `nflbet.gamesim.rules.Ext`): timeouts (3 per half, 2 in
       overtime), spikes, rule-based kneel-downs, onside kicks, and no try after a game-ending overtime touchdown.
-      With ext=None the engine is exactly as before."""
+      With ext=None the engine is exactly as before.
+
+    stm (optional, docs/gamesim_special_teams_preregistration.md): arrays (N, 2) for each element's home (0) and away (1) team:
+      fg_k, fg_d (logit shifts on the make probability: kicker's own number plus the defending team's), pt_k, pt_r (yards added to the
+      receiving team's start after a punt), ko_r, ko_k (yards added to the receiver's kickoff start). Applied only where the shift is
+      not zero and with no extra random draws, so stm=None or all zeros is bit-identical to the engine without it."""
     rng = np.random.default_rng(seed)
     N = len(xp)
     ar = np.arange(N)
@@ -96,6 +101,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
     ot_poss = np.zeros(N, int)
     done = np.zeros(N, bool)
     kpools, kid = [np.asarray(k, float) for k in kick[0]], np.asarray(kick[1])
+    kmax = np.array([k.max() for k in kpools])
     yl = _draw(rng, kpools, kid)
     down = np.ones(N, int)
     togo = np.full(N, 10.0)
@@ -130,6 +136,12 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
     def kickoff(m, to):            # elements m: team `to` receives; a return TD is scored at the next step
         pos[m] = to[m] if isinstance(to, np.ndarray) else to
         yl[m] = _draw(rng, kpools, kid)[m]
+        if stm is not None:
+            rcv_i = np.asarray(to) if np.ndim(to) else np.full(N, to)
+            sh = stm["ko_r"][ar, rcv_i] + stm["ko_k"][ar, 1 - rcv_i]
+            mm = m & (sh != 0)
+            if mm.any():
+                yl[mm] = np.clip(yl[mm] + sh[mm], 1, np.maximum(kmax[kid][mm], yl[mm]))
         down[m] = 1
         togo[m] = 10.0
         ret_td[m] = rng.random(m.sum()) < tb.kick_td
@@ -292,7 +304,11 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
         fgm = act & (ch == 2)
         if fgm.any():
             dist = yl + 18
-            make = rng.random(N) < tb.fg[np.clip(np.searchsorted(L.FGD, dist), 0, len(tb.fg) - 1)]
+            fgp = tb.fg[np.clip(np.searchsorted(L.FGD, dist), 0, len(tb.fg) - 1)]
+            if stm is not None:
+                sh = stm["fg_k"][ar, p] + stm["fg_d"][ar, 1 - p]
+                fgp = np.where(sh != 0, 1 / (1 + np.exp(-(np.log(fgp / (1 - fgp)) + sh))), fgp)
+            make = rng.random(N) < fgp
             good = fgm & make
             score[ar[good], p[good]] += 3
             stopped |= fgm
@@ -316,6 +332,10 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             normal = pm & ~ptd
             acc("punts", pm.sum()); acc("td_pr", ptd.sum())
             new_yl[normal] = r[normal]
+            if stm is not None:
+                sh = stm["pt_k"][ar, p] + stm["pt_r"][ar, 1 - p]
+                adj = np.where(sh > 0, np.minimum(r + sh, np.maximum(80.0, r)), np.maximum(r + sh, 1.0))
+                new_yl[normal] = np.where(sh != 0, adj, r)[normal]
             change(normal, new_yl, "punt")
             check_ot_change(normal)
             changed |= pm
