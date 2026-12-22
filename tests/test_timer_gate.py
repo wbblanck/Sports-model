@@ -33,11 +33,11 @@ def test_caps():
 
 def test_planned_weeks_stay_inside_caps():
     """The six jobs of docs/scheduler.md, week 16 through week 17 (ET, Thu 12-24 to Mon 1-4)."""
-    days = {"24": ["19:30"], "25": ["12:15", "15:45", "19:15"], "26": ["15:45", "19:15"],
-            "27": ["12:15", "15:30", "19:30"], "28": ["19:30"], "31": ["19:30"]}
+    days = {"24": ["19:55"], "25": ["12:35", "16:05", "19:45"], "26": ["16:05", "19:45"],
+            "27": ["12:35", "15:55", "19:55"], "28": ["19:55"], "31": ["19:55"]}
     times = [G.parse_ts(f"2026-12-{d}T{t}:00-05:00") for d, ts in days.items() for t in ts]
-    times += [G.parse_ts(f"2027-01-03T{t}:00-05:00") for t in ("12:15", "15:30", "19:30")]
-    times += [G.parse_ts("2027-01-04T19:30:00-05:00")]
+    times += [G.parse_ts(f"2027-01-03T{t}:00-05:00") for t in ("12:35", "15:55", "19:55")]
+    times += [G.parse_ts("2027-01-04T19:55:00-05:00")]
     tests = [G.parse_ts(f"2026-12-22T1{i}:00:00-05:00") for i in range(6)]    # one test run per job, the same day
     for t in times + tests:
         assert G.over_cap([u for u in times + tests if u <= t], t) is None

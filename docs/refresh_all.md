@@ -60,8 +60,8 @@ e-mail addresses from everything it prints. It never prints account output.
 ## Timing, honestly
 
 Closing prices, the Outliers poll and the 30-hour wind records are only useful near kickoff; a game with no run near its
-kickoff has none, and it is never filled in later. The timers of docs/scheduler.md start one run about 45 minutes before each
-window. By hand: tick "manual" and start it in the hour before kickoff, and on Tuesday also tick "recap".
+kickoff has none, and it is never filled in later. The timers of docs/scheduler.md start one run about 25 minutes before each
+window. By hand: tick "manual" and start it 15 to 25 minutes before kickoff, and on Tuesday also tick "recap".
 
 ## Commit step and same-minute snapshots (2026-12-11)
 On 2026-12-11 (run 48865412578) the main stage's commit step failed and the stage's data was lost: another job had pushed an ESPN injury snapshot

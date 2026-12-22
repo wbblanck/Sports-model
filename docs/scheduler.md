@@ -41,15 +41,15 @@ deployment, or publication of the software project", however rarely it runs. Whe
 
 | Job | When | Covers |
 |---|---|---|
-| 1 | Thu, Sun, Mon at 7:30 PM | 8:15 and 8:20 PM games |
-| 2 | Sun at 12:15 PM | 1:00 PM games |
-| 3 | Sun at 3:30 PM | 4:05 and 4:25 PM games |
-| 4 | Fri 2026-12-25 at 12:15 PM | GB at CHI (1:00 PM) |
-| 5 | Dec 25 and 26 at 3:45 PM | BUF at DEN, CIN at IND (4:30 PM) |
-| 6 | Dec 25 and 26 at 7:15 PM | LA at SEA (8:15 PM), WAS at MIN (8:00 PM) |
+| 1 | Thu, Sun, Mon at 7:55 PM | 8:15 and 8:20 PM games |
+| 2 | Sun at 12:35 PM | 1:00 PM games |
+| 3 | Sun at 3:55 PM | 4:05 and 4:25 PM games |
+| 4 | Fri 2026-12-25 at 12:35 PM | GB at CHI (1:00 PM) |
+| 5 | Dec 25 and 26 at 4:05 PM | BUF at DEN, CIN at IND (4:30 PM) |
+| 6 | Dec 25 and 26 at 7:45 PM | LA at SEA (8:15 PM), WAS at MIN (8:00 PM) |
 
 Kickoffs: nflverse `games.csv` and ESPN's scoreboard, read 2026-12-17. Week 18 (Sun 2027-01-10) times were not final then:
-re-read them; a Saturday game or a non-1:00 PM slot needs a one-off job about 45 minutes before kickoff. Jobs 4-6 repeat every
+re-read them; a Saturday game or a non-1:00 PM slot needs a one-off job about 25 minutes before kickoff. Jobs 4-6 repeat every
 year unless disabled after they fire; jobs 1-3 should be disabled after week 18 (Sun 2027-01-10), since playoff games would pass
 the game check. Every test run counts toward the caps; if tests use them up, Disable then Enable the workflow to reset.
 Do not start a run by hand in the half hour before a timer: GitHub holds only one waiting run, and a second one replaces it.
@@ -57,7 +57,11 @@ Do not start a run by hand in the half hour before a timer: GitHub holds only on
 Runs per week from these jobs: 5 in a normal week, 10 in week 16.
 
 ## What runs when
-Each run starts about 45 minutes before kickoff (after the inactives list), so the close snapshot (games within 60 minutes) and
-the Novig books (games within 6 hours) are taken in the same run. Recent hand-run Refresh all runs took 14 to 27 minutes on game
+Each run starts about 25 minutes before kickoff. A close counts for closing-line value only if it was saved 30 minutes or less
+before kickoff (docs/props_clv_rules.md, docs/agreement_rules.md), and in runs of 12-16 to 12-20 the main stage finished 4 to 8
+minutes after starting, so an earlier start records no close. The same run takes the Novig books, nearest game first. A run that
+GitHub or cron-job.org delays by more than about 20 minutes can miss its window. Job 3 is set for the 4:25 games; a 4:05 game
+keeps its close and Novig books only if that run is not delayed.
+Recent hand-run Refresh all runs took 14 to 27 minutes on game
 days. Grading happens inside each run; there is no separate grading or first-look run. The starter probability log runs inside
 the first run of weeks 16-18. The weekly recap and after-week jobs stay by hand. After week 18, grade once by hand.
