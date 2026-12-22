@@ -173,3 +173,31 @@ def test_play_simulator_records_scoring_without_changing_anything_else():
     ev = SE.play_events(res, pair, 1, "a")
     assert ev["tds"].tolist() == [3.0] * 3 and ev["long_rec"].tolist() == [30.0] * 3 and ev["long_rush"].tolist() == [0.0] * 3
     assert SE.play_events(res, pair, 1, "nobody") == {}
+
+
+def test_holm_with_a_fixed_family():
+    import allmodels_test as T
+    p = {"a": 0.001, "b": 0.02, "c": 0.04}
+    assert T.holm(p, 3) == {"a", "b", "c"}                     # 0.001 <= .05/3, 0.02 <= .05/2, 0.04 <= .05
+    assert T.holm(p, 30) == {"a"}                              # tests not yet run still count in the family
+    assert T.holm({**p, "d": 1e-9}, 30) >= T.holm(p, 30)       # running more of them never undoes a rejection
+
+
+def test_week_bootstrap_finds_a_planted_gain_and_not_noise():
+    import allmodels_test as T
+    rng = np.random.default_rng(0)
+    week = np.repeat(np.arange(36), 100)
+    noise = rng.normal(0, 1, week.size)
+    noise -= noise.mean()
+    assert T.boot(noise, week)[0] > 0.9
+    p, lo, hi = T.boot(noise - 0.3, week)
+    assert p < 1e-4 and hi < 0
+
+
+def test_the_family_lists_each_test_once():
+    import allmodels_test as T
+    plan = T.planned()
+    keys = [(a, b, c) for a, b, c, _ in plan]
+    assert len(keys) == len(set(keys))
+    assert ("B-1.1 new heads", "pass_cmp", "live engine") not in keys and ("tabpfn_v2", "rec", "live engine") in keys
+    assert len(T.MH) == 35

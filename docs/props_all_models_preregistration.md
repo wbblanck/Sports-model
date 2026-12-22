@@ -1,4 +1,7 @@
-# Every model on every player-prop market (draft, 2026-12-22: nothing built or run)
+# Every model on every player-prop market (draft of 2026-12-22; see the frozen test file below)
+
+**The frozen rules of the fast models' 2024-2025 test are `docs/props_all_models_test_preregistration.md`; where they differ
+from this draft, that file wins.** Explore results on 2022-2023 are in `docs/props_all_models_explore*.md`.
 
 Will (2026-12-22): "You should have back tested all the models"; chose "Yes, build all of them"; then "Add all the market
 hawk models while you're at it" and "There's a few new models that just got added". This file says how each model that
