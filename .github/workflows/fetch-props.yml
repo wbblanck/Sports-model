@@ -13,9 +13,6 @@ on:
         description: "Only (re)write the milestone file"
         required: false
         default: "false"
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/fetch/an_props.py', '.github/workflows/fetch-props.yml']
 
 permissions:
   contents: write

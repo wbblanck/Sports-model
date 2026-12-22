@@ -2,9 +2,6 @@ name: ESPN snapshot
 # Injuries + depth charts (current state). Scheduled runs fire from main only.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/fetch/espn_snapshot.py', '.github/workflows/espn-snapshot.yml']
 permissions:
   contents: write
 jobs:

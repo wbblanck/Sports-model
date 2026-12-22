@@ -2,9 +2,6 @@ name: ESPN probe
 # Evidence only: which ESPN endpoints answer from a runner, and whether core odds carry player props.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/espn_probe.py', 'scripts/audit/espn_props_full.py', 'scripts/audit/espn_api_scan.py', '.github/workflows/espn-probe.yml']
 permissions:
   contents: write
 concurrency:

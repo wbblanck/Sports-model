@@ -2,9 +2,6 @@ name: Polymarket week probe
 # Read-only diagnostic: why the week search misses this week's NFL games (scripts/audit/polymarket_week_probe.py).
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/polymarket_week_probe.py', '.github/workflows/polymarket-week-probe.yml']
 permissions:
   contents: write
 concurrency:

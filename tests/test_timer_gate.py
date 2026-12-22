@@ -83,3 +83,18 @@ def test_main_disables_and_fails_on_cap(monkeypatch, tmp_path):
     assert G.main() == 1
     assert "go=false" in out.read_text()
     assert ("PUT", "https://api.github.com/repos/o/r/actions/workflows/refresh-all.yml/disable") in calls
+
+
+def test_nothing_starts_itself():
+    """docs/scheduler.md: no schedule, no chained trigger, and only the tests run on a push (to main)."""
+    import yaml
+
+    flows = sorted((Path(__file__).resolve().parents[1] / ".github" / "workflows").glob("*.yml"))
+    assert flows
+    for f in flows:
+        on = yaml.safe_load(f.read_text())[True]                        # YAML reads the key `on` as True
+        assert not {"schedule", "workflow_run", "repository_dispatch"} & set(on), f.name
+        if f.name == "ci.yml":
+            assert on["push"] == {"branches": ["main"]}
+        else:
+            assert "push" not in on, f.name

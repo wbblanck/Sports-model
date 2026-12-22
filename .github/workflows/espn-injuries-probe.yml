@@ -2,9 +2,6 @@ name: ESPN injuries probe
 # Evidence only: raw ESPN injury statuses (site API league list, core items for one team).
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/espn_injuries_probe.py', '.github/workflows/espn-injuries-probe.yml']
 permissions:
   contents: write
 concurrency:

@@ -2,16 +2,15 @@ name: Engine Test M
 # Test M forecasts (docs/engine_preregistration.md, amendment of 2026-11-17): after each sample week, rebuild both
 # frozen engines' forecasts from files saved before kickoff, write counts, the interim (descriptive) log loss and the
 # paper fills at Novig (amendment 2026-11-18 (2), docs/engine/paper_rules.md). The verdict is still after week 18.
-# Scheduled runs fire from main only. A push to a branch that touches this machinery runs the week-10 dry run
-# (outside the sample, commits nothing) to check the frozen records still match on GitHub's machines.
+# Manual start only. Tick "dry_run" (for example on a branch that touches this machinery) to run the week-10 dry run
+# (outside the sample, commits nothing) and check the frozen records still match on GitHub's machines.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/engine_forecast.py', 'scripts/engine_test_m.py', 'scripts/engine_test_m_weekly.py',
-            'src/nflbet/engine/forecast.py', 'src/nflbet/engine/paper.py', 'scripts/engine_paper.py',
-            'data/backtests/engine_params_sha256.json',
-            '.github/workflows/engine-test-m.yml']
+    inputs:
+      dry_run:
+        description: "week-10 dry run only; commits nothing"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -38,13 +37,13 @@ jobs:
         run: python scripts/engine_ingest.py 2010-2025 | tail -1
       - name: Forecast
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
             PYTHONPATH=scripts python scripts/engine_test_m_weekly.py --dry-run
           else
             PYTHONPATH=scripts python scripts/engine_test_m_weekly.py
           fi
       - name: Commit
-        if: github.event_name != 'push'
+        if: ${{ !inputs.dry_run }}
         run: |
           git config user.name "nfl-betting-model"
           git config user.email "nfl-betting-model@users.noreply.github.com"

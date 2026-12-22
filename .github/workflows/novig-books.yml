@@ -13,9 +13,6 @@ on:
         description: "true: the engine preview that this run starts also starts one Pages build (the window workflow sets it)"
         required: false
         default: "false"
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/fetch/novig_books.py', 'src/nflbet/engine/novig_capture.py', '.github/workflows/novig-books.yml']
 permissions:
   contents: write
   actions: write

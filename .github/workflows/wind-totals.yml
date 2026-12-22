@@ -4,10 +4,6 @@ name: Wind totals test
 # evaluation once every game has wind.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/fetch/game_wind.py', 'scripts/wind_totals_eval.py', 'src/nflbet/sources/weather.py',
-            'data/weather/stadiums.csv', '.github/workflows/wind-totals.yml']
 permissions:
   contents: write
   actions: write   # the commit step dispatches the next run while the wind fetch is incomplete

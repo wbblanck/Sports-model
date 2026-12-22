@@ -3,9 +3,6 @@ name: Kalshi direct check
 # (scripts/audit/kalshi_direct_check.py). No Kalshi key.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/kalshi_direct_check.py', 'src/nflbet/sources/venues.py', 'src/nflbet/sources/http.py', 'src/nflbet/quant/**', '.github/workflows/kalshi-direct-check.yml']
 permissions:
   contents: write
 concurrency:

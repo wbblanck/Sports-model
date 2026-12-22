@@ -2,9 +2,6 @@ name: Novig compare
 # Novig vs DraftKings / FanDuel on this week's NFL player props (scripts/novig_compare.py). Read-only.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/novig_compare.py', '.github/workflows/novig-compare.yml']
 permissions:
   contents: write
 concurrency:
