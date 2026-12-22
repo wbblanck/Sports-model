@@ -1,0 +1,247 @@
+"""Rule N1: DraftKings price vs Novig (docs/novig_dk_preregistration.md). When Novig's no-vig chance of a side is at least 3 points above
+DraftKings' at the same line, bet that side at DraftKings' price. The same idea as E1 and E2 (scripts/sharp_soft.py), with Novig.
+
+    python scripts/novig_dk_rule.py counts     # matched props and flagged sides per week; reads no result
+    python scripts/novig_dk_rule.py interim    # descriptive: 2026 weeks 10-15 (look-back) and the test weeks so far
+    python scripts/novig_dk_rule.py confirm    # once, after 2027 week 18
+"""
+from __future__ import annotations
+
+import datetime as dt
+import gzip
+import json
+import sys
+from zoneinfo import ZoneInfo
+
+import numpy as np
+import polars as pl
+
+from nflbet import config
+from nflbet.engine import contracts as K, quotes as Q, registry
+from nflbet.quant.odds import no_vig_over
+from nflbet.sources import parlay
+from nflbet.sources.ids import TEAMS, game_key, norm_name
+
+LIVE = config.ROOT / "data" / "live"
+REPORT = config.ROOT / "docs" / "novig_dk_report.md"
+UTC, ET = dt.timezone.utc, ZoneInfo("America/New_York")
+STAT = {"rec": "receptions", "rec_yds": "receiving_yards", "rush_yds": "rushing_yards", "rush_att": "carries",
+        "pass_yds": "passing_yards", "pass_att": "attempts", "pass_cmp": "completions"}
+GAP = 3.0                                   # points
+SIZE = 2_000                                # contracts: $20 of payout, fillable on both sides
+NOVIG_HOLD = (-0.02, 0.10)                  # Novig's two-side cost minus 1, before fees
+APART = dt.timedelta(minutes=30)            # DraftKings' own update time vs the Novig book's fetch time
+LEVEL = 0.025 / 3                           # one-sided; third venue tried for the same idea (E1, E2, N1)
+MIN_BETS, MIN_WEEKS = 30, 5
+LOOKBACK = [(2026, w) for w in range(10, 16)]
+TEST = [(2026, w) for w in range(16, 19)] + [(2027, w) for w in range(1, 19)]
+
+
+# ---------------------------------------------------------------- prices
+
+def schedule(seasons) -> pl.DataFrame:
+    import nflreadpy as nfl
+
+    s = nfl.load_schedules(sorted(seasons)).filter(pl.col("game_type") == "REG")
+    return s.select("season", "week", "game_id", "gameday", "gametime", "home_team", "away_team", "result")
+
+
+def schedule_index(s: pl.DataFrame) -> dict:
+    """(game key, Eastern date) -> (season, week, kickoff UTC)."""
+    out = {}
+    for r in s.iter_rows(named=True):
+        k = dt.datetime.fromisoformat(f"{r['gameday']}T{r['gametime'] or '13:00'}").replace(tzinfo=ET).astimezone(UTC)
+        out[(game_key(r["home_team"], r["away_team"]), r["gameday"])] = (r["season"], r["week"], k)
+    return out
+
+
+def find_game(idx: dict, game: str, start: dt.datetime):
+    """The scheduled game of these two teams within a day of the start the venue lists, or None."""
+    d = start.astimezone(ET).date()
+    for off in (0, -1, 1):
+        g = idx.get((game, (d + dt.timedelta(days=off)).isoformat()))
+        if g:
+            return g
+    return None
+
+
+def novig_quotes(snap: dict, idx: dict) -> list[dict]:
+    """Two-sided Novig prices in the seven markets: no-vig P(over) from the average cost of $20 of payout on each side, before fees."""
+    by_type = registry.by_novig_type()
+    events = {e["eventId"]: e for e in snap["events"]}
+    cat, out = snap["summary"]["catalog_fetched_utc"], []
+    for m in snap["markets"]:
+        if m.get("marketType") not in by_type:
+            continue
+        c, _ = K.match_novig(m, events.get(m.get("eventId")), by_type)
+        if c is None or c.market not in STAT or not c.starts_ms:
+            continue
+        book = snap["books"].get(m["marketId"])
+        if not Q.fresh(book, m, cat)[0]:
+            continue
+        o, u = (Q.side_quote(book, m, c, s, SIZE) for s in ("Over", "Under"))
+        if o["unfilled"] or u["unfilled"] or o["avg_cost"] is None or u["avg_cost"] is None:
+            continue
+        tot = o["avg_cost"] + u["avg_cost"]
+        g = find_game(idx, c.game, dt.datetime.fromtimestamp(c.starts_ms / 1000, UTC))
+        if g and NOVIG_HOLD[0] <= tot - 1 < NOVIG_HOLD[1]:
+            out.append({"season": g[0], "week": g[1], "kick": g[2], "game": c.game, "nkey": c.player_key, "market": c.market, "line": float(c.line),
+                        "novig_t": Q._utc(book["fetched_utc"]), "p_novig": o["avg_cost"] / tot})
+    return out
+
+
+def dk_quotes(raw: list, read_t: dt.datetime, idx: dict) -> list[dict]:
+    """DraftKings' two-sided full-game prices of one download, timed by DraftKings' own last update (never later than the download)."""
+    start = {}
+    for r in raw:
+        h, a = TEAMS.get(r.get("home_team")), TEAMS.get(r.get("away_team"))
+        if h and a and r.get("commence_time"):
+            start[game_key(h, a)] = dt.datetime.fromisoformat(r["commence_time"].replace("Z", "+00:00"))
+    out = []
+    for r in parlay.parse(raw).filter(pl.col("book") == "dk", pl.col("market").is_in(list(STAT))).iter_rows(named=True):
+        g = find_game(idx, r["game"], start[r["game"]]) if r["game"] in start else None
+        if g is None or not r["last_update"]:
+            continue
+        t = min(dt.datetime.fromisoformat(r["last_update"].replace("Z", "+00:00")).astimezone(UTC), read_t)
+        out.append({"season": g[0], "week": g[1], "kick": g[2], "game": r["game"], "nkey": r["nkey"], "market": r["market"], "line": r["line"],
+                    "dk_t": t, "read_t": read_t, "over": r["over"], "under": r["under"]})
+    return out
+
+
+def pair(dk: list[dict], nov: list[dict], apart: dt.timedelta = APART) -> list[dict]:
+    """One row per season, week, game, player, market and line: the latest DraftKings price before kickoff that has a Novig book on the same line,
+    also before kickoff and no more than `apart` away in time (the closest such book)."""
+    books: dict = {}
+    for n in nov:
+        if n["novig_t"] < n["kick"]:
+            books.setdefault((n["season"], n["week"], n["game"], n["nkey"], n["market"], n["line"]), []).append(n)
+    best: dict = {}
+    for d in dk:
+        if d["dk_t"] >= d["kick"] or d["read_t"] >= d["kick"]:
+            continue
+        key = (d["season"], d["week"], d["game"], d["nkey"], d["market"], d["line"])
+        near = [n for n in books.get(key, []) if abs(n["novig_t"] - d["dk_t"]) <= apart]
+        if not near:
+            continue
+        n = min(near, key=lambda x: (abs(x["novig_t"] - d["dk_t"]), x["novig_t"]))
+        if key not in best or (d["read_t"], d["dk_t"]) > (best[key]["read_t"], best[key]["dk_t"]):
+            p_dk = no_vig_over(d["over"], d["under"])
+            gap = (n["p_novig"] - p_dk) * 100
+            side = "over" if gap > 0 else "under"
+            best[key] = {**d, "novig_t": n["novig_t"], "p_novig": n["p_novig"], "p_dk": p_dk, "side": side, "gap": abs(gap), "odds": d[side]}
+    return [best[k] for k in sorted(best)]
+
+
+def load(idx: dict, since: dt.datetime = dt.datetime(2026, 11, 10, tzinfo=UTC)) -> tuple[list[dict], list[dict]]:
+    """Every saved DraftKings and Novig price. A Novig folder whose books file is cut short is left out and named."""
+    dk, nov = [], []
+    for f in sorted((LIVE / "parlay").glob("*.json.gz")):
+        t = dt.datetime.strptime(f.name[:14], "%Y%m%dT%H%MZ").replace(tzinfo=UTC)
+        if t >= since:
+            dk += dk_quotes(json.loads(gzip.open(f).read()), t, idx)
+    for d in sorted((LIVE / "novig_books").iterdir()):
+        if (d / "books.jsonl.gz").exists():
+            try:
+                nov += novig_quotes(Q.load(d), idx)
+            except EOFError:
+                print(f"left out, file cut short: {d.name}", file=sys.stderr)
+    return dk, nov
+
+
+def bets(pairs: list[dict]) -> list[dict]:
+    return [r for r in pairs if r["gap"] >= GAP]
+
+
+# ---------------------------------------------------------------- results
+
+def grade(rows: list[dict], stats: pl.DataFrame, snaps: pl.DataFrame) -> list[dict]:
+    """As E1 and E2: actual from player stats by normalized name and team; no stat row but offensive snaps = 0; neither = void (dropped).
+    stats: season, week, team, nkey and the STAT columns. snaps: season, week, team, nkey, only players with offensive snaps."""
+    st: dict = {}
+    for r in stats.iter_rows(named=True):
+        st.setdefault((r["season"], r["week"], r["nkey"]), []).append(r)
+    sn = {(r["season"], r["week"], r["nkey"], r["team"]) for r in snaps.iter_rows(named=True)}
+    out = []
+    for r in rows:
+        teams, key = r["game"].split("|"), (r["season"], r["week"], r["nkey"])
+        hit = [s for s in st.get(key, []) if s["team"] in teams]
+        if len(hit) == 1:
+            v = float(hit[0][STAT[r["market"]]] or 0)
+        elif not hit and any((*key, t) in sn for t in teams):
+            v = 0.0
+        else:
+            continue
+        if v == r["line"]:
+            continue
+        won = (v > r["line"]) == (r["side"] == "over")
+        out.append({**r, "actual": v, "won": won, "units": (r["odds"] / 100 if r["odds"] > 0 else 100 / -r["odds"]) if won else -1.0})
+    return out
+
+
+def results(seasons) -> tuple[pl.DataFrame, pl.DataFrame]:
+    import nflreadpy as nfl
+
+    key = pl.col("name").map_elements(norm_name, return_dtype=pl.Utf8).alias("nkey")
+    st = nfl.load_player_stats(sorted(seasons)).filter(pl.col("season_type") == "REG").rename({"player_display_name": "name"})
+    sn = nfl.load_snap_counts(sorted(seasons)).filter(pl.col("game_type") == "REG", pl.col("offense_snaps") > 0).rename({"player": "name"})
+    return (st.with_columns(key).select("season", "week", "team", "nkey", *STAT.values()), sn.with_columns(key).select("season", "week", "team", "nkey"))
+
+
+def roi(g: list[dict], level: float = LEVEL, n: int = 10_000, seed: int = 0) -> dict:
+    """Return per unit bet and its range when whole weeks are resampled (one-sided `level` in each tail)."""
+    u = np.array([r["units"] for r in g])
+    _, inv = np.unique([r["season"] * 100 + r["week"] for r in g], return_inverse=True)
+    tot, cnt = np.bincount(inv, weights=u), np.bincount(inv).astype(float)
+    pick = np.random.default_rng(seed).integers(0, len(tot), size=(n, len(tot)))
+    m = tot[pick].sum(axis=1) / cnt[pick].sum(axis=1)
+    return {"bets": len(u), "weeks": len(tot), "won": float(np.mean([r["won"] for r in g])), "roi": float(u.mean()),
+            "lo": float(np.quantile(m, level)), "hi": float(np.quantile(m, 1 - level))}
+
+
+def verdict(r: dict) -> str:
+    if r["bets"] < MIN_BETS or r["weeks"] < MIN_WEEKS:
+        return "CANNOT BE JUDGED"
+    return "PASS" if r["lo"] > 0 else "NOT SHOWN" if r["hi"] >= 0 else "LOSES"
+
+
+def run(final: bool) -> int:
+    s = schedule({y for y, _ in LOOKBACK + TEST if y <= dt.datetime.now(UTC).year})
+    if final:
+        done = {(r["season"], r["week"]) for r in s.iter_rows(named=True)} - {(r["season"], r["week"]) for r in s.filter(pl.col("result").is_null()).iter_rows(named=True)}
+        if not set(TEST) <= done:
+            raise SystemExit("confirm runs once, after every 2027 regular-season game is final")
+        if REPORT.exists() and "**Verdict:" in REPORT.read_text():
+            raise SystemExit("already judged")
+    b = bets(pair(*load(schedule_index(s))))
+    stats, snaps = results({r["season"] for r in b})
+    g = grade(b, stats, snaps)
+    L = [f"# Rule N1, DraftKings price vs Novig: {'confirm' if final else 'INTERIM (descriptive only)'}", "",
+         "Rules: docs/novig_dk_preregistration.md. Range: whole weeks resampled, one-sided 0.025/3 in each tail.", "",
+         "| Weeks | Bets | Weeks with bets | Won | Return per unit bet | Range |", "|---|---|---|---|---|---|"]
+    for name, weeks in (("2026 weeks 10-15 (look-back, never judged)", LOOKBACK), ("Test: 2026 weeks 16-18 and 2027 weeks 1-18", TEST)):
+        x = [r for r in g if (r["season"], r["week"]) in weeks]
+        if len({(r["season"], r["week"]) for r in x}) < 2:
+            L.append(f"| {name} | {len(x)} | | | | |")
+            continue
+        r = roi(x)
+        L.append(f"| {name} | {r['bets']} | {r['weeks']} | {r['won']:.1%} | {r['roi']:+.1%} | {r['lo']:+.1%} to {r['hi']:+.1%} |")
+        if final and weeks is TEST:
+            L += ["", f"**Verdict: {verdict(r)}**"]
+    REPORT.write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+    return 0
+
+
+def counts() -> int:
+    s = schedule({2026})
+    dk, nov = load(schedule_index(s))
+    for mins in (15, 30, 60):
+        p = pair(dk, nov, dt.timedelta(minutes=mins))
+        d = pl.DataFrame([{"week": r["week"], "matched": 1, "flag": int(r["gap"] >= GAP), "over": int(r["gap"] >= GAP and r["side"] == "over"),
+                           "before": (r["kick"] - r["read_t"]).total_seconds() / 60} for r in p])
+        print(f"within {mins} minutes"), print(d.group_by("week").agg(pl.sum("matched"), pl.sum("flag"), pl.sum("over"), pl.median("before")).sort("week"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit({"counts": counts, "interim": lambda: run(False), "confirm": lambda: run(True)}[sys.argv[1]]())

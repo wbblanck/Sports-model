@@ -1,0 +1,70 @@
+# Rule N1, DraftKings price vs Novig: pre-registration (2026-12-22)
+
+Will asked for it on 2026-12-22, beside E1 (DraftKings vs Kalshi) and E2 (DraftKings vs BettorEdge) of `docs/sharp_soft_confirm.md`.
+Written and committed before any result of this rule was computed. Code: `scripts/novig_dk_rule.py`, tests `tests/test_novig_dk_rule.py`.
+Uses prices already being saved. It records no picks and places no orders.
+
+## Rule
+**N1:** when Novig's no-vig chance of a side is at least 3 points above DraftKings' no-vig chance, at the same line, bet that side at
+DraftKings' price, 1 unit.
+
+- **Markets:** the seven of E1 and E2: receptions, receiving yards, rushing yards, carries, passing yards, passing attempts, completions. Full game.
+- **DraftKings price:** `data/live/parlay/`, timed by DraftKings' own last update as the feed reports it (never later than the download).
+- **Novig price:** `data/live/novig_books/`, matched exactly by `engine.contracts`. No-vig chance of the over = cost of the over / (cost of over + cost of
+  under), each the average cost of $20 of payout, before fees. Both sides must be fillable for $20, and the two costs together must be from 98% up to (not
+  including) 110%.
+- **Paired in time:** the two prices are at most 30 minutes apart, and both were saved before kickoff (kickoff from the nflverse schedule).
+- **One bet per game, player, market and line:** the last DraftKings price before kickoff that has such a Novig price. If the line changed, each line can
+  give one bet, as in E1 and E2.
+- **Grading:** as E1 and E2. nflverse player stats by name and team; no stat row but offensive snaps = 0; neither = void. Pushes and voids are dropped.
+
+The 3 points and $20 are E1's numbers, copied, not chosen on any Novig result. The house-cut screen is the repo's standard one. The 30 minutes was chosen from
+counts of matched prices only (below).
+
+## What had been seen
+- E1 and E2's exploration (2026 weeks 5-8) and their interim through week 15: E1 +5.4%, E2 +4.8%. N1 was asked for after that interim was shown.
+- The fair-price test (`docs/fair_price_preregistration.md`, branch claude/project-thread-9k072e) used results of weeks 10-15 for related questions: betting at
+  Novig against other venues, and whether other venues' prices add to Novig's. The engine paper fills, the Outliers tracker and the Agreement tracker have also graded
+  some of those weeks.
+- For this rule: counts only.
+
+## Weeks
+- **Look-back, never judged:** 2026 weeks 10-15. Novig prices were first saved in week 10. These weeks cannot decide anything, because the rule was asked for after E1's
+  results on the same weeks were known.
+- **Test:** 2026 weeks 16-18 and 2027 weeks 1-18, judged once after 2027 week 18. Looks before that are descriptive and change nothing.
+- E1, E2, D1 and D2 are untouched and keep their own verdict after 2026 week 18.
+
+## Verdict
+Return per unit bet, with whole weeks resampled 10,000 times (seed 0), one-sided 0.025/3 in each tail: N1 is the third venue tried for the same idea after E1 and E2.
+With one test the Holm and the simple division are the same.
+
+- **PASS:** at least 30 bets in at least 5 weeks, and the whole range is above zero.
+- **LOSES:** the same minimum, and the whole range is below zero.
+- **NOT SHOWN:** the same minimum, and the range includes zero.
+- **CANNOT BE JUDGED:** fewer bets or weeks.
+
+## Counts and power (no result read)
+| 2026 week | Props with both prices | Sides flagged | of which overs |
+|---|---|---|---|
+| 10 | 198 | 13 | 4 |
+| 11 | 580 | 49 | 12 |
+| 12 | 0 | 0 | 0 |
+| 13 | 20 | 0 | 0 |
+| 14 | 566 | 78 | 5 |
+| 15 | 324 | 55 | 4 |
+
+With 15 minutes instead of 30, weeks 10, 11, 14 and 15 give 13, 43, 37 and 24 flags. With 60 minutes, weeks 10, 11, 13, 14 and 15 give 17, 50, 5, 109 and 78.
+
+Smallest true return found with 80% probability at this level, if one bet's result has a standard deviation of 0.93 units (worked out from D1's win rate and return)
+and bets are independent. Bets in one week are not fully independent, so the real figures are larger.
+
+| Bets | 300 | 600 | 1,000 | 1,500 |
+|---|---|---|---|---|
+| Return | 17.4% | 12.3% | 9.5% | 7.8% |
+
+## Limits
+- In most saves Novig's price was read about five minutes after DraftKings'. A real bettor would have to find DraftKings' price still there.
+- Weeks with no price download before the games give no bets. They are absent, never filled in later.
+- One saved Novig folder (20261212T100935Z) is cut short and is left out.
+- Whole-number Novig lines are not matched (`engine.contracts`).
+- The test needs the same price downloads to run in 2027.
