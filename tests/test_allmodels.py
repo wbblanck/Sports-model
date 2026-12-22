@@ -126,3 +126,23 @@ def test_past_line_and_opponent_ratings_are_seen_from_the_players_side():
     assert col("mkt_diff") == [3.0, -3.0] and col("own_mkt") == [5.0, 7.0] and col("opp_mkt_tot") == [7.0, 5.0]
     oa, names = g["OA"]
     assert oa[:, names.index("own_oa_pass_def")].tolist() == [0.1, 0.2] and len(names) == 8
+
+
+def test_past_games_are_only_earlier_ones_and_the_transformer_learns_from_them():
+    torch = pytest.importorskip("torch")
+    import allmodels_tft as TF
+    rng = np.random.default_rng(0)
+    n_players, weeks = 60, 30
+    rows = [(f"p{i}", 2020 + (w >= 15), w % 15 + 1) for i in range(n_players) for w in range(weeks)]
+    level = np.repeat(rng.uniform(5, 50, n_players), weeks)
+    y = (level + rng.normal(0, 3, len(rows))).astype(np.float32)
+    zero = {c: np.zeros(len(rows)) for c in (*TF.USAGE, "tds", "home")}
+    hist = pl.DataFrame({"player_id": [r[0] for r in rows], "season": [r[1] for r in rows], "week": [r[2] for r in rows], "stat": y, **zero})
+    seq, mask = TF.sequences(hist, hist)
+    assert mask[0].sum() == 0 and mask[1].sum() == 1 and mask[29].sum() == TF.SEQ
+    assert seq[1, -1, 0] == y[0] and seq[29, -1, 0] == y[28]               # never the game being forecast
+    season = np.where(np.arange(len(rows)) % weeks < 10, 2019, np.where(np.arange(len(rows)) % weeks < 20, 2020, 2021))
+    torch.set_num_threads(1)
+    pred, epochs = TF.fit_predict(np.ones((len(rows), 2), np.float32), seq, mask, y, season, 2021, 0, False, max_epochs=30)
+    te = season == 2021
+    assert np.mean((pred - y[te]) ** 2) < 0.4 * np.var(y[te]) and epochs >= 1
