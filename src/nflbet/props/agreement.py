@@ -23,6 +23,7 @@ from nflbet.sources.ids import TEAM_FIX, TEAMS, game_key, last_name, norm_name
 
 SOURCES = ("M", "A", "B", "T", "O")          # props mix, Engine A, Engine B, TabPFN rule, outliers
 SAMPLE_START = "2026-12-06T00:00:00Z"        # games kicking off at or after this are the pre-registered sample
+B12_FROM_WEEK, B12_MARKETS = 16, ("pass_att", "pass_yds")   # live paper record on B-1.2 (engine.paper; this layer may not import it)
 FIRST_WEEK = 11                              # earlier weeks are not in the ledger at all
 T_EDGE_MIN = 0.03                            # TabPFN rule: model EV at the best DK/FD price (T1's cutoff, untuned)
 CLOSE_MAX_LEAD_MIN = 30.0                    # a close counts only if its quote is at most this long before kickoff
@@ -138,18 +139,23 @@ def load_mix(rec: pl.DataFrame) -> pl.DataFrame:
 
 def load_engines(fills: pl.DataFrame, preview: pl.DataFrame) -> pl.DataFrame:
     """Engine A and B sides. A week with an official fills.csv uses it; a week without one uses the pre-game view
-    (provisional). Entry = the all-in Novig cost of the 1,000-contract fill. Kickoff = book fetch + minutes before start."""
+    (provisional). Entry = the all-in Novig cost of the 1,000-contract fill. Kickoff = book fetch + minutes before start.
+    The B flag is frozen on Engine B-1.1. Where the live paper record takes B-1.2 (engine.paper.portfolios: week 16 on, two markets),
+    the "B" row is skipped and B-1.1's own side, saved beside it as "B11", is the flag (docs/agreement_rules.md, note 2026-12-22)."""
     rows = []
     official = {int(w) for w in fills["week"].unique().to_list()} if fills.height else set()
     for df, skip in ((fills, set()), (preview, official)):
         for r in df.iter_rows(named=True):
-            if int(r["week"]) < FIRST_WEEK or int(r["week"]) in skip or r["engine"] not in ("A", "B"):
+            if int(r["week"]) < FIRST_WEEK or int(r["week"]) in skip or r["engine"] not in ("A", "B", "B11"):
+                continue
+            b12 = int(r["week"]) >= B12_FROM_WEEK and r["market"] in B12_MARKETS
+            if (r["engine"] == "B" and b12) or (r["engine"] == "B11" and not b12):
                 continue
             _, _, a, h = r["game_id"].split("_")
             fetched = utc(str(r["book_fetched_utc"]))
             ko = et_to_utc(r["kickoff_et"]) if r.get("kickoff_et") else \
                 iso(fetched + dt.timedelta(minutes=float(r["minutes_before_start"])))   # fills.csv has no kickoff column
-            rows.append({"src": r["engine"], "week": week_of(ko), "game": game_key(fix(a), fix(h)),
+            rows.append({"src": r["engine"][0], "week": week_of(ko), "game": game_key(fix(a), fix(h)),
                          "kickoff": ko,
                          "player_id": r["player_id"], "player": r["player"], "market": ENGINE_ALIAS.get(r["market"], r["market"]),
                          "line": float(r["line"]), "side": r["side"], "cost": float(r["all_in"]), "venue": "Novig",

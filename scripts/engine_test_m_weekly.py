@@ -48,7 +48,9 @@ def main() -> int:
         if r == 0:
             sys.argv = ["engine_test_m.py", "--counts", str(w)]
             rc = rc or TM.main()
-    if weeks:
+    # Every forecast week counts, not only the ones built just now: weeks 12 to 14 were built by hand and merged, so a run that found
+    # nothing due used to leave the interim at week 11.
+    if any((TM.FC / f"{TM.SEASON}_w{w:02d}" / "manifest.json").exists() for w in TM.WEEKS):
         sys.argv = ["engine_test_m.py", "--interim"]
         rc = rc or TM.main()
     for w in TM.WEEKS:

@@ -68,7 +68,8 @@ scores, judged once after the 2027 regular season; the 8-15 knot wind tracker st
   accuracy once per frozen version, prices tested prospectively only. Nothing tuned on 2024-2025 elsewhere in the
   repo may be carried into an engine.
 - The engine's only pick-list exception is the paper fills above (rules frozen in docs/engine/paper_rules.md). No
-  other paper portfolio, priced-sides list or decision record without a new exception. No order code;
+  other paper portfolio, priced-sides list or decision record without a new exception. From week 16 its Engine B record uses B-1.2 for
+  passing attempts and passing yards (Will, 2026-12-22); Test M and the Agreement B flag stay on B-1.1. No order code;
   `engine.LIVE_EXECUTION` stays False.
 - Novig contracts are matched exactly or not at all (`engine/contracts.py`); the cost of a side is read from the
   other side's resting orders; fees come from the market's own fee record saved with the quote.
