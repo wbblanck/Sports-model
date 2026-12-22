@@ -72,4 +72,4 @@ By season, B0c vs T1c:
 - Disclosed: the grid result sits at the grid edge; power was computed at game level (above); the confirm seasons were a second look at games used by other simulator tests; results apply to the G2 configuration, not step C or the bundle.
 
 ## Where the code and data are
-Branch `claude/project-thread-88y4i3-code` (based on the unmerged simulator branch `claude/project-thread-x3edr9`, so it is not part of this docs-only PR): `src/nflbet/gamesim/tempo.py`, `scripts/gamesim_tempo.py`, `tests/test_gamesim_tempo.py`, the engine hook, `data/backtests/gamesim_tempo_*` (frozen choices, confirm and 2026 results, per-arm game tables, explore log).
+`src/nflbet/gamesim/tempo.py`, `scripts/gamesim_tempo.py`, `tests/test_gamesim_tempo.py`, the engine hook, `data/backtests/gamesim_tempo_*` (frozen choices, confirm and 2026 results, per-arm game tables, explore log). On main since 2026-12-22; the runs above were made on branch `claude/project-thread-88y4i3-code`, before the simulator and special-teams merges. Tempo is off unless a caller passes it.
