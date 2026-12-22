@@ -70,7 +70,11 @@ def blocks(d: pl.DataFrame, market: str, games: pl.DataFrame) -> dict:
     v1 = np.hstack([P, G])
     v2 = np.hstack([v1, E])
     v3 = np.hstack([v2, W])
-    return {"v1": v1, "v2": v2, "v3": v3, "int": np.hstack([v3, inter]), "open": np.hstack([P[:, no_depth], G, E])}
+    out = {"v1": v1, "v2": v2, "v3": v3, "int": np.hstack([v3, inter]), "open": np.hstack([P[:, no_depth], G, E])}
+    if "OA" in mh:
+        OA, MKT = mh["OA"][0], mh["MKT"][0]
+        out.update(oa=np.hstack([v3, OA]), mkt=np.hstack([v3, MKT]), all=np.hstack([v3, OA, MKT]))
+    return out
 
 
 def b3(d: pl.DataFrame, market: str) -> np.ndarray:

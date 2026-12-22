@@ -108,3 +108,21 @@ def test_simplex_weights_recover_a_known_mix():
     F = rng.normal(size=(500, 3))
     y = 0.7 * F[:, 0] + 0.3 * F[:, 2]
     np.testing.assert_allclose(AM.simplex_weights(F, y), [0.7, 0.0, 0.3], atol=1e-6)
+
+
+def test_past_line_and_opponent_ratings_are_seen_from_the_players_side():
+    cols = [*AM.SIGNED, *AM.GAME, *AM.WEATHER, "mkt_diff", "mkt_tot_sum"]
+    t = {c: [3.0, 3.0] for c in cols}
+    for c in (*AM.TEAM_G, *AM.TEAM_E):
+        t[f"home_{c}"], t[f"away_{c}"] = [1.0, 1.0], [2.0, 2.0]
+    for tag in ("all", "pass"):
+        for k in ("off", "def"):
+            t[f"oa_{tag}_h_{k}"], t[f"oa_{tag}_a_{k}"] = [0.1, 0.1], [0.2, 0.2]
+    for c in ("mkt", "mkt_tot"):
+        t[f"{c}_h"], t[f"{c}_a"] = [5.0, 5.0], [7.0, 7.0]
+    g = AM.game_inputs(pl.DataFrame(t), np.array([True, False]))
+    mkt, names = g["MKT"]
+    col = lambda n: mkt[:, names.index(n)].tolist()
+    assert col("mkt_diff") == [3.0, -3.0] and col("own_mkt") == [5.0, 7.0] and col("opp_mkt_tot") == [7.0, 5.0]
+    oa, names = g["OA"]
+    assert oa[:, names.index("own_oa_pass_def")].tolist() == [0.1, 0.2] and len(names) == 8

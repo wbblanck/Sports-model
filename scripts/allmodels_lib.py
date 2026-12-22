@@ -64,7 +64,14 @@ def game_inputs(table: pl.DataFrame, is_home: np.ndarray) -> dict[str, tuple[np.
     E = [(side(c, True), f"own_{c}") for c in TEAM_E] + [(side(c, False), f"opp_{c}") for c in TEAM_E]
     W = [(col(c), c) for c in WEATHER]
     pack = lambda L: (np.column_stack([a for a, _ in L]), [n for _, n in L])
-    return {"G": pack(G), "E": pack(E), "W": pack(W)}
+    out = {"G": pack(G), "E": pack(E), "W": pack(W)}
+    if "mkt_diff" in table.columns:
+        pair = lambda h, a, name: [(np.where(home, col(h), col(a)), f"own_{name}"), (np.where(home, col(a), col(h)), f"opp_{name}")]
+        OA = [x for tag in ("all", "pass") for k in ("off", "def") for x in pair(f"oa_{tag}_h_{k}", f"oa_{tag}_a_{k}", f"oa_{tag}_{k}")]
+        MKT = [(np.where(home, 1.0, -1.0) * col("mkt_diff"), "mkt_diff"), (col("mkt_tot_sum"), "mkt_tot_sum"),
+               *pair("mkt_h", "mkt_a", "mkt"), *pair("mkt_tot_h", "mkt_tot_a", "mkt_tot")]
+        out.update(OA=pack(OA), MKT=pack(MKT))
+    return out
 
 
 # ------------------------------------------------------------------------------------------ learners
