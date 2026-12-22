@@ -1,0 +1,185 @@
+{
+ "B-1.0": {
+  "pass_cmp": {
+   "rows": 1089,
+   "chosen": "beta-binomial",
+   "score": 3.6643401248353134
+  },
+  "tds": {
+   "rows": 5992,
+   "chosen": "hurdle",
+   "score": 0.5410835200265864,
+   "tried": {
+    "nb": 0.542430699381384,
+    "hurdle": 0.5410835200265864
+   }
+  },
+  "pass_td": {
+   "rows": 1088,
+   "chosen": "nb",
+   "score": 0.556991533987654,
+   "tried": {
+    "nb": 0.556991533987654,
+    "hurdle": 0.5810565747263879
+   }
+  },
+  "pass_int": {
+   "rows": 1088,
+   "chosen": "nb",
+   "score": 0.4237866787666336,
+   "tried": {
+    "nb": 0.4237866787666336,
+    "hurdle": 0.4417741835731062
+   }
+  },
+  "long_rec": {
+   "rows": 4738,
+   "chosen": "quantile+zero",
+   "score": 6.825667286368193,
+   "tried": {
+    "quantile": 6.86032862922119,
+    "quantile+zero": 6.825667286368193
+   }
+  },
+  "long_rush": {
+   "rows": 2029,
+   "chosen": "quantile+zero",
+   "score": 5.65636862463036,
+   "tried": {
+    "quantile": 5.6786087969443075,
+    "quantile+zero": 5.65636862463036
+   }
+  },
+  "long_cmp": {
+   "rows": 1088,
+   "chosen": "quantile",
+   "score": 8.134774929170495,
+   "tried": {
+    "quantile": 8.134774929170495,
+    "quantile+zero": 8.191500308478862
+   }
+  }
+ },
+ "B-1.1": {
+  "pass_cmp": {
+   "rows": 1089,
+   "chosen": "beta-binomial",
+   "score": 3.6732280094852596
+  },
+  "tds": {
+   "rows": 5992,
+   "chosen": "hurdle",
+   "score": 0.541299489882846,
+   "tried": {
+    "nb": 0.5426358649484745,
+    "hurdle": 0.541299489882846
+   }
+  },
+  "pass_td": {
+   "rows": 1088,
+   "chosen": "nb",
+   "score": 0.555762539660974,
+   "tried": {
+    "nb": 0.555762539660974,
+    "hurdle": 0.580125477495915
+   }
+  },
+  "pass_int": {
+   "rows": 1088,
+   "chosen": "nb",
+   "score": 0.4237307637540329,
+   "tried": {
+    "nb": 0.4237307637540329,
+    "hurdle": 0.44185027844257285
+   }
+  },
+  "long_rec": {
+   "rows": 4738,
+   "chosen": "quantile+zero",
+   "score": 6.828965789811102,
+   "tried": {
+    "quantile": 6.861782876846771,
+    "quantile+zero": 6.828965789811102
+   }
+  },
+  "long_rush": {
+   "rows": 2029,
+   "chosen": "quantile+zero",
+   "score": 5.659624936575899,
+   "tried": {
+    "quantile": 5.68131897618901,
+    "quantile+zero": 5.659624936575899
+   }
+  },
+  "long_cmp": {
+   "rows": 1088,
+   "chosen": "quantile",
+   "score": 8.138427580422794,
+   "tried": {
+    "quantile": 8.138427580422794,
+    "quantile+zero": 8.187434228056066
+   }
+  }
+ },
+ "B-1.2": {
+  "pass_cmp": {
+   "rows": 1089,
+   "chosen": "beta-binomial",
+   "score": 4.090604734325149
+  },
+  "tds": {
+   "rows": 5992,
+   "chosen": "hurdle",
+   "score": 0.5418030173680553,
+   "tried": {
+    "nb": 0.5434724594672279,
+    "hurdle": 0.5418030173680553
+   }
+  },
+  "pass_td": {
+   "rows": 1088,
+   "chosen": "nb",
+   "score": 0.560527282387722,
+   "tried": {
+    "nb": 0.560527282387722,
+    "hurdle": 0.5847919011749202
+   }
+  },
+  "pass_int": {
+   "rows": 1088,
+   "chosen": "nb",
+   "score": 0.43192618773815517,
+   "tried": {
+    "nb": 0.43192618773815517,
+    "hurdle": 0.4466189455974008
+   }
+  },
+  "long_rec": {
+   "rows": 4738,
+   "chosen": "quantile+zero",
+   "score": 6.844360927751689,
+   "tried": {
+    "quantile": 6.861997343380645,
+    "quantile+zero": 6.844360927751689
+   }
+  },
+  "long_rush": {
+   "rows": 2029,
+   "chosen": "quantile+zero",
+   "score": 5.676398829934697,
+   "tried": {
+    "quantile": 5.698644229916215,
+    "quantile+zero": 5.676398829934697
+   }
+  },
+  "long_cmp": {
+   "rows": 1088,
+   "chosen": "quantile+zero",
+   "score": 8.38212609409467,
+   "tried": {
+    "quantile": 8.480412604434742,
+    "quantile+zero": 8.38212609409467
+   }
+  }
+ }
+}

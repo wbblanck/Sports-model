@@ -63,6 +63,11 @@ Score: log loss for anytime touchdown, CRPS for the rest.
 | c1w, c2w, c3w, c6w | c1, c2, c3, c6 with tabpfn_v2_wk |
 | r_lgbm, r_tft, r_lgbm_tft | equal mean: oa_mkt with lgbm; with tft_v1; with both |
 
+**Not run (Will, 2026-12-22):** tabpfn_v2_wk, c1w, c2w, c3w, c6w. One weekly-sized TabPFN run took 143 seconds on this
+machine and 2022-2023 with its past misses needs 1,320 of them; Will chose to skip the five for now. 43 of the 48 are run.
+
+tabpfn_v2 uses TabPFN v2 weights with Market Hawk's 4 estimators and at most 4,000 context rows.
+
 Where a Market Hawk setting was chosen for game points (pseudo-Huber slope, LightGBM leaf size, transformer size), it is
 carried over unchanged unless the 2022-2023 log shows it was re-chosen there.
 
