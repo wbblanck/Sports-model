@@ -191,3 +191,40 @@ Tables: [fair_price_rerun_tables.md](fair_price_rerun_tables.md). Logged departu
 - **Recipe rule applied:** R5 (power) has a log loss below R1's with the whole range below zero on props where DraftKings and FanDuel share a line, so it stays the candidate fair price. On props where Pinnacle
   has the line too, no recipe separates from R1. Nine recipes were compared, so this is a hypothesis for 2027.
 - **Sample:** week 13 gave no matched price, because no DraftKings, FanDuel or Pinnacle price was within 15 minutes of any of its Novig books. Week 12 has no Novig books.
+
+---
+
+# Amendment 2 (2026-12-22): Novig's price from its public trades
+
+Will said "Go" on 2026-12-22. Committed before any fair price was compared with a trade price. The reason: our saved Novig books and sportsbook prices are often more than 15
+minutes apart (week 13 gave no matched price), which left 14 flags. Novig's public trade files give its price at any time someone bet.
+
+**Already seen:** every table of the Amendment 1 rerun and Part A of the maker test, on the same weeks. So this is a second look at used weeks, exploratory, and cannot confirm
+anything. Weeks 5-9 have saved sportsbook prices but no saved Novig catalog, and the public files carry no player names, so they stay out.
+
+## Novig's price at a moment
+- A TAKER row is a bet someone placed at a posted price. At the time of each such trade (straight bets, six markets, before kickoff, matched to our catalogs as in the maker test):
+  over price = the latest over bet's price, under price = the latest under bet's price, both from the last 15 minutes. Both are needed. Their no-vig chance is Novig's
+  price. Same screen as before (the two add up to between 98% and 110%).
+- Only a side that was actually bet at that moment can be flagged, at the price paid plus today's fee. The other side's older price only helps set Novig's no-vig chance.
+- Everything else is as in Amendment 1: real sportsbook price ages, 15 minutes, two sources, same lines, all recipes R1-R11, 3% edge, 14% cap.
+
+## Tests
+- **G1, corrected form:** gap at the first moment with a fair price; the move runs from the next Novig price whose 15-minute window does not overlap (15+ minutes later) to the
+  last one (15+ minutes after that). No trade is used twice.
+- **G2, T1, T2:** as in Amendment 1. Novig's close for T2 is the last trade price in the closing window. Also reported: closing-line value against that Novig close, which uses none of
+  the trades that made the flag if it is 15+ minutes later.
+- **Variants of R1 reported:** thresholds 2% and 5%, freshness 5 and 30 minutes, closing window 60 minutes, at most 1, 3 or 5 flags a game, and only trades of $5 or more staked.
+- **Speed of the gap closing:** as before, only for pairs 15+ minutes apart, with the first price's noise flagged.
+- **Splits of R1:** week, market, side, and 3+ hours before kickoff or later.
+
+## Maker offers on the larger set
+- One offer per player, market, side, game and edge (2, 3, 5 cents): at the first moment before kickoff when a sportsbook read gives a fair price on a line Novig listed (line closest to 50%).
+- Skipped if the last bet on that side in the previous 15 minutes was at our price or lower, because our offer would have matched at once instead of resting. The best resting price is unknown here,
+  so the "at least the best bid" rule is dropped.
+- Same three lifetimes, fill rule (10 contracts traded strictly below our price), allowed price levels and measures as Amendment 1.
+
+## Limits
+- A trade shows a price someone got. The amount left at that price is unknown.
+- Moments without bets on both sides are missing, so busy props are over-represented.
+- The same games feed many rows; ranges resample games.
