@@ -165,7 +165,7 @@ def news(r, team, snaps, skill) -> bool | None:
 
 # ---------------------------------------------------------------- maker Part B
 
-def maker_b(st, oc, extra, tr) -> tuple[str, list]:
+def maker_b(st, oc, extra, tr, make=None) -> tuple[str, list]:
     mk = tr.filter(pl.col("side") == "MAKER", pl.col("qty") > 0).with_columns(p=pl.col("cost") / pl.col("qty")).sort("ts")
     want = {i for b in extra for i in (b["over_id"], b["under_id"])}
     by = {k[0]: list(zip(g["ts"], g["p"], g["qty"])) for k, g in mk.filter(pl.col("outcomeId").is_in(list(want))).group_by("outcomeId", maintain_order=True)}
@@ -175,10 +175,10 @@ def maker_b(st, oc, extra, tr) -> tuple[str, list]:
         kick=pl.col("marketId").replace_strict({k: st.kick[b["key"][0]] for k, b in ids.items()}, return_dtype=pl.Datetime("us", "UTC")))
     j = j.with_columns(mins=(pl.col("kick") - pl.col("ts")).dt.total_seconds() / 60, price=pl.col("cost") / pl.col("qty")).filter(pl.col("qty") > 0)
     cl = {r["marketId"]: r for r in M.closes(j).iter_rows(named=True)}
-    ticks = sorted({float(p) for b in SNAPS for x in b["books"].values() for o in x["orders"].values() for p in {y["price"] for y in o}})
+    ticks = [] if make else sorted({float(p) for b in SNAPS for x in b["books"].values() for o in x["orders"].values() for p in {y["price"] for y in o}})
     rows, log = [], []
     for edge in (.02, .03, .05):
-        off = [o for o in A.offers(st, R1, extra, edge, ticks) if (st.kick[o["game_id"]] - o["t"]).total_seconds() > 600]
+        off = [o for o in (make(edge, ticks) if make else A.offers(st, R1, extra, edge, ticks)) if (st.kick[o["game_id"]] - o["t"]).total_seconds() > 600]
         for label, life in (("30 min", dt.timedelta(minutes=30)), ("2 h", dt.timedelta(hours=2)), ("to 10 min before", None)):
             got = []
             for o in off:

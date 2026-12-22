@@ -127,6 +127,7 @@ def add_closes(store, recipe, rows, window=F.CLOSE_MIN):
         kick = store.kick[key[0]]
         lo = max(kick - window * MIN, r["flag_utc"] + dt.timedelta(seconds=1))
         late = [b for b in store.novig.get((*key, r["line"]), []) if lo <= b[0] < kick]
+        r["novig_gap_s"] = (max(late)[0] - r["flag_utc"]).total_seconds() if late else None
         nov = F.side_p(max(late)[3] / (max(late)[3] + max(late)[4]), r["side"]) if late else None
         r["novig_close_p"] = nov
         r["t2"] = (nov - r["novig_p"]) - (r["ref_p"] - r["close_p"]) if full and nov is not None else None
@@ -151,7 +152,7 @@ def unflagged(store, recipe, flagged_keys: set, threshold=F.THRESHOLD) -> list[d
                 continue
             for side, cost, avg, p in (("over", co, ao, got[0]), ("under", cu, au, got[1])):
                 k = (gid, nkey, market, side)
-                if k in flagged_keys or p / cost - 1 >= threshold:
+                if cost >= 1 or k in flagged_keys or p / cost - 1 >= threshold:
                     continue
                 nov = avg / (ao + au)
                 rank = (rd[(gid, nkey, market)][t], abs(nov - 0.5), line)
@@ -159,7 +160,8 @@ def unflagged(store, recipe, flagged_keys: set, threshold=F.THRESHOLD) -> list[d
                     first[k] = (rank, {"game_id": gid, "week": store.week[gid], "nkey": nkey, "market": market, "line": line, "side": side,
                                        "flag_utc": t, "cost": cost, "novig_p": nov, "ref_p": p, "venues": "+".join(got[2]),
                                        "edge": p / cost - 1})
-            break
+            if max(co, cu) < 1:                      # with trade prices only one side is on offer at a time
+                break
     return [r for _, r in first.values()]
 
 

@@ -228,3 +228,9 @@ anything. Weeks 5-9 have saved sportsbook prices but no saved Novig catalog, and
 - A trade shows a price someone got. The amount left at that price is unknown.
 - Moments without bets on both sides are missing, so busy props are over-represented.
 - The same games feed many rows; ranges resample games.
+
+## Note after the Amendment 2 run (2026-12-22)
+
+Tables: [fair_price_trades_tables.md](fair_price_trades_tables.md). The R1 flags (71, and 2 set aside) were recounted from the raw trades with separate code and match. Of the closing-line gap against Novig's later
+close, today's fee is 1.6% of cost and half the spread 0.4% on average. Two features of the maker test to keep in mind: an offer left "to 10 minutes before kickoff" can rest for days on an old fair price, and because
+both sides of a prop are offered, all offers together return about the chosen edge by construction. What matters is the filled ones.
