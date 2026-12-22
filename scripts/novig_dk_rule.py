@@ -130,7 +130,7 @@ def pair(dk: list[dict], nov: list[dict], apart: dt.timedelta = APART, method: s
         if key not in best or (d["read_t"], d["dk_t"]) > (best[key]["read_t"], best[key]["dk_t"]):
             p_dk = devig_over(implied(d["over"]), implied(d["under"]), method)
             p_novig = devig_over(n["cost_o"], n["cost_u"], method)
-            gap = (p_novig - p_dk) * 100
+            gap = round((p_novig - p_dk) * 100, 9)          # so that exactly 3 points is 3 under every method
             side = "over" if gap > 0 else "under"
             best[key] = {**d, "novig_t": n["novig_t"], "p_novig": p_novig, "p_dk": p_dk, "side": side, "gap": abs(gap), "odds": d[side]}
     return [best[k] for k in sorted(best)]
@@ -157,21 +157,26 @@ def bets(pairs: list[dict]) -> list[dict]:
 
 
 def closing(rows: list[dict], dk: list[dict], method: str) -> list[dict]:
-    """Adds `clv` to each bet: DraftKings' fair chance of the side at its last saved price on the same line before kickoff, over the break-even
-    chance of the price taken, minus 1. None when DraftKings has no price on that line downloaded after the one bet."""
+    """Adds `clv` and `moved` to each bet, from DraftKings' last download before kickoff that has the player and stat, if it came after the one bet.
+    Same line there: clv = fair chance of the side / break-even chance of the price taken - 1. Only another line there: clv is None and moved is
+    +1 if the line moved the bet's way (up for an over), -1 if against it. No later download: both None."""
     last: dict = {}
     for d in dk:
-        key = (d["season"], d["week"], d["game"], d["nkey"], d["market"], d["line"])
-        if d["read_t"] < d["kick"] and (key not in last or d["read_t"] > last[key]["read_t"]):
-            last[key] = d
+        if d["read_t"] < d["kick"]:
+            last.setdefault((d["season"], d["week"], d["game"], d["nkey"], d["market"]), {}).setdefault(d["read_t"], {})[d["line"]] = d
     out = []
     for r in rows:
-        c = last.get((r["season"], r["week"], r["game"], r["nkey"], r["market"], r["line"]))
-        clv = None
-        if c and c["read_t"] > r["read_t"]:
-            p = devig_over(implied(c["over"]), implied(c["under"]), method)
-            clv = (p if r["side"] == "over" else 1 - p) / implied(r["odds"]) - 1
-        out.append({**r, "clv": clv})
+        reads = last.get((r["season"], r["week"], r["game"], r["nkey"], r["market"]), {})
+        t, clv, moved = max(reads, default=None), None, None
+        if t and t > r["read_t"]:
+            c = reads[t].get(r["line"])
+            if c:
+                p = devig_over(implied(c["over"]), implied(c["under"]), method)
+                clv = (p if r["side"] == "over" else 1 - p) / implied(r["odds"]) - 1
+            else:
+                near = min(reads[t], key=lambda x: (abs(x - r["line"]), x))
+                moved = 1 if (near > r["line"]) == (r["side"] == "over") else -1
+        out.append({**r, "clv": clv, "moved": moved})
     return out
 
 
@@ -265,14 +270,15 @@ def run(final: bool) -> int:
             if weeks is TEST:
                 judged[m] = r
     L += ["", "**Reported, not judged.** \"Novig seen first\" keeps the bets whose Novig price was read before DraftKings' prices were downloaded. "
-          "Closing-line value compares the price taken with DraftKings' last saved price on the same line, where a later one exists.", "",
-          "| Weeks | House-cut method | Novig seen first: bets | Return | Bets with a later price | Closing-line value |", "|---|---|---|---|---|---|"]
+          "Closing-line value compares the price taken with DraftKings' last saved price on the same line, when that line was still the one offered; otherwise the line's move is counted.", "",
+          "| Weeks | House-cut method | Novig seen first: bets | Return | Later price, same line | Closing-line value | Line moved the bet's way | against it |", "|---|---|---|---|---|---|---|---|"]
     for name, weeks in (("2026 weeks 10-15", LOOKBACK), ("Test weeks", TEST)):
         for m in DEVIG:
             here = [r for r in by[m] if (r["season"], r["week"]) in weeks]
             first = grade([r for r in here if r["novig_t"] <= r["read_t"]], stats, snaps)
             clv = [r["clv"] for r in here if r["clv"] is not None]
-            L.append(f"| {name} | {m} | {len(first)} | {f'{np.mean([r["units"] for r in first]):+.1%}' if first else ''} | {len(clv)} | {f'{np.mean(clv):+.1%}' if clv else ''} |")
+            L.append(f"| {name} | {m} | {len(first)} | {f'{np.mean([r["units"] for r in first]):+.1%}' if first else ''} | {len(clv)} | {f'{np.mean(clv):+.1%}' if clv else ''} | "
+                     f"{sum(r['moved'] == 1 for r in here)} | {sum(r['moved'] == -1 for r in here)} |")
     if final:
         L += ["", *(f"**{m}: {v}**  " for m, v in verdicts(judged).items())]
     (VERDICT if final else REPORT).write_text("\n".join(L) + "\n")

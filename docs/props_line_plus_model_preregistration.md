@@ -61,7 +61,8 @@ Longest reception, longest rush and longest completion have no saved 2024-2025 l
 - Run once.
 
 **Results:** graded as in `docs/props_all_models_test_preregistration.md`. Players who did not play are void. Whole-number lines, prices with one side missing, a house
-cut of 10% or more, and lines with a no-vig chance outside 35-65% are left out.
+cut of 10% or more, and lines with a proportional no-vig chance outside 35-65% are left out (the same props
+for all four methods).
 
 **One weight per model over all 12 stats.** A model that helps on one stat only can be missed by this. Its per-stat weights are shown but not judged.
 

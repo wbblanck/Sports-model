@@ -91,9 +91,11 @@ look-back of the first version (proportional, seven stats, weeks 10-15: 195 bets
 2. **Two stats added:** passing + rushing yards and rushing + receiving yards. Both venues' saved prices have them; copying E1's seven had left them out.
    Anytime touchdown, passing touchdowns, interceptions and the three longest stats stay out: our DraftKings download does not ask for them.
 3. **Reported beside the verdict, not judged:** (a) the bets whose Novig price was read before DraftKings' prices were downloaded, which a bettor could have
-   acted on; (b) closing-line value against DraftKings' last saved price on the same line, where one was downloaded after the price taken.
+   acted on; (b) closing-line value against DraftKings' last saved price on the same line, from its last
+   download before kickoff. If that download only has another line, the bet has no closing-line value and is counted as moved the bet's way or against it. If there was
+   no later download, it is left out. So this number covers only part of the bets, and not a random part.
 
-**Counts, weeks 10-15, nine stats (no result read).** Sides flagged: proportional 197, additive 220, power 225, Shin 216. For the first version's 195: the largest
+**Counts, weeks 10-15, nine stats (no result read).** Sides flagged: proportional 197, additive 220, power 225, Shin 220. For the first version's 195: the largest
 gap is 8.6 points, and one is above 8; the price was downloaded a median of 107 minutes before kickoff, 20 of them more than a day before; 97 had Novig read after
 DraftKings' download.
 
@@ -102,3 +104,7 @@ DraftKings' download.
 | Bets | 300 | 600 | 1,000 | 1,500 |
 |---|---|---|---|---|
 | Return | 22.7% | 16.0% | 12.4% | 10.1% |
+
+**Fresh review of this amendment, before the look-back was rerun.** The formulas, the Holm steps, the combined stats and the counts were recomputed and matched. Changed
+because of it: a gap of exactly 3 points now counts under every method (rounding noise had dropped four Shin bets, 216 before, 220 now), and closing-line value no longer
+falls back to an earlier price after the line moved. Not checked: DraftKings' and Novig's own rules for combined stats, overtime and voids.

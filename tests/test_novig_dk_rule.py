@@ -111,7 +111,7 @@ def _run(monkeypatch, tmp_path, final, played, rows):
     monkeypatch.setattr(N, "schedule", lambda _: s), monkeypatch.setattr(N, "schedule_index", lambda _: {})
     monkeypatch.setattr(N, "load", lambda _: ([], [])), monkeypatch.setattr(N, "pair", lambda *_, **__: [])
     monkeypatch.setattr(N, "bets", lambda _: rows), monkeypatch.setattr(N, "results", lambda _: (None, None))
-    monkeypatch.setattr(N, "grade", lambda b, *_: b), monkeypatch.setattr(N, "closing", lambda b, *_: [{**r, "novig_t": 0, "read_t": 0, "clv": None} for r in b])
+    monkeypatch.setattr(N, "grade", lambda b, *_: b), monkeypatch.setattr(N, "closing", lambda b, *_: [{**r, "novig_t": 0, "read_t": 0, "clv": None, "moved": None} for r in b])
     return N.run(final)
 
 
@@ -158,7 +158,9 @@ def test_closing_line_value():
     later = dk(10, 120, -150)                                    # the under's fair chance is now 0.5690
     assert N.closing(b, [dk(60, -110, -110), later], "proportional")[0]["clv"] == pytest.approx((0.6 / (0.6 + 1 / 2.2)) / (110 / 210) - 1)
     assert N.closing(b, [dk(60, -110, -110)], "proportional")[0]["clv"] is None
-    assert N.closing(b, [dk(60, -110, -110), {**later, "line": 9.5}], "proportional")[0]["clv"] is None
+    for line, way in ((b[0]["line"] - 1, 1), (b[0]["line"] + 1, -1)):                    # an under: a lower line is the bet's way
+        r = N.closing(b, [dk(60, -110, -110), dk(30, 120, -150), {**later, "line": line}], "proportional")[0]
+        assert (r["clv"], r["moved"]) == (None, way)
     assert N.closing(b, [dk(60, -110, -110), {**later, "read_t": later["kick"]}], "proportional")[0]["clv"] is None
 
 
@@ -169,3 +171,9 @@ def test_combined_stats_are_sums():
     sn = pl.DataFrame(schema={"season": pl.Int64, "week": pl.Int64, "team": pl.Utf8, "nkey": pl.Utf8})
     got = {m: N.grade([{**r, "market": m, "line": 0.5}], st, sn)[0]["actual"] for m in ("pass_rush_yds", "rush_rec_yds", "rush_yds")}
     assert got == {"pass_rush_yds": 231, "rush_rec_yds": 38, "rush_yds": 31}
+
+
+def test_exactly_three_points_counts_under_every_method():
+    for m in N.DEVIG:
+        assert len(N.bets(N.pair([dk(60, -110, -110)], [nov(55, 0.47)], method=m))) == 1 == len(N.bets(N.pair([dk(60, -110, -110)], [nov(55, 0.53)], method=m)))
+        assert not N.bets(N.pair([dk(60, -110, -110)], [nov(55, 0.4701)], method=m))
