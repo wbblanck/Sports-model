@@ -32,3 +32,20 @@ Verdicts that change with Holm over all 20 tests of Test N and N2: B-1.0|rush_re
 | prop simulator | 45.0663 | 24.3712 |
 | game simulator (team volume) | 53.7200 | 24.9365 |
 | game simulator (player by player) | 48.4878 | 23.7158 |
+
+## Checks after the run
+A fresh reviewer recomputed the means, row counts, Holm verdicts, the side-by-side table and the baseline scores with
+their own code, and matched the outcomes to nflverse weekly stats: all agree. The points below were looked at after the
+results were seen, so they are not tests.
+- **Holm over all 20 tests of Test N and N2:** the five listed verdicts all go from PASS to NOT SHOWN: rushing +
+  receiving for B-1.0, B-1.2 and B-1.1, and Engine A's interceptions and longest rush. B-1.0 misses narrowly (p 0.0052
+  against a level of 0.0050).
+- **The passing + rushing baseline used here is not the strongest one in Test N.** The frozen rule gave these rows the
+  Engine B baseline (B3, chosen on the tune seasons; mean 52.99). Engine A's baseline for the same market (E3) scores
+  48.78 on the same rows. Against E3: B-1.0 -3.60 (-6.03 to -1.17) and B-1.2 -2.19 (-3.73 to -0.66) still lead; the prop
+  simulator +3.00 (+0.94 to +4.97) and the team-volume simulator +10.76 (+7.97 to +13.38) are behind it; the
+  player-by-player simulator +4.98 (-0.02 to +9.52).
+- **Rushing + receiving:** the Engine B lead is mostly 2025 (B-1.0: 2024 -0.20, 2025 -1.37; B-1.2: 2024 -0.30, 2025
+  -1.02).
+- B-1.2's missing rows are week 1 (all 16 passing + rushing, 43 of 51 rushing + receiving).
+- The simulators' rows come from players with a stat line in the game (see "Known limits" in the pre-registration).
