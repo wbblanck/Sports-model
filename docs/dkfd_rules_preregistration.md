@@ -50,3 +50,6 @@ Written and committed before any result is computed with the changed code. Will 
 - **Seen before this was written:** only the committed interim (4 weeks: D1 +21.6% on 83 bets, D2 +21.8% on 22).
 - **Not changed:** the rules, prices, screens, grading, weeks and pass criteria. The confirm report shows the code as first frozen beside the
   amended one; only the amended one carries a verdict.
+- **Known and left as frozen (review, 2026-12-22):** "before kickoff" uses the start time the books list. One snapshot, saved at 21:25 UTC on
+  2026-11-22, holds two games scheduled for 21:25 (JAX-NYG, DEN-LV) that the books list a few minutes later, so 62 props (39 before this
+  amendment) have quotes up to 31 seconds past the scheduled start. With scheduled times the D1 and D2 bets and results so far are identical.

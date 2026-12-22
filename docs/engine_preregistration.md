@@ -247,3 +247,9 @@ Written and committed before the rebuilt forecast is made for this record. Will 
   0.7603 as first built and 0.7580 rebuilt, B 0.7469 and 0.7353, DraftKings 0.6921. The change follows the frozen rule, but it was made
   knowing it lowers both engines' loss.
 - **Not changed:** engines, level, statistic, sample, screens and matching. Weeks 11, 12 and 14 already use the latest snapshot (checked).
+- **Correction, added 2026-12-22 after the rebuild and its review:** "Only the injury snapshot differs" holds for Engine B but not fully for
+  Engine A. The 2010-2025 history was downloaded again on 2026-12-22, and A's numbers move slightly even for KC@LA, whose snapshot did not change
+  (the likely cause is nflverse's revised players table; not proven). Week 13 log loss for A: 0.7603 as first built, 0.7598 rebuilt with the
+  old snapshots, 0.7580 as it now stands. All of B's change (0.7469 to 0.7353) comes from the snapshots.
+- **Grading code fixed the same day:** the `--grade` run would have stopped on an undefined name after computing and before saving. It now
+  saves first. The statistic is untouched.

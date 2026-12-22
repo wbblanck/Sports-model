@@ -32,3 +32,5 @@ teams are two games.
   exploration is not rerun with the change.
 - **Not changed:** the rules, prices, screens, grading, weeks and pass criteria. The confirm report shows the code as first frozen beside the
   amended one; only the amended one carries a verdict.
+- **Also found (review, 2026-12-22):** 7 of the added rows are week-9 games last quoted in files saved in week 8, which the exploration also read;
+  none reaches the 3-point gap. In the exploration, 24 of 3,978 rows carried the wrong week; none is an E1 or E2 bet.
