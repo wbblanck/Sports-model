@@ -15,7 +15,7 @@ sends exactly one request, the same for every job:
 That is one run: a gate job, then the feeds, the engine stage, the Agreement ledger and one Pages build (docs/refresh_all.md).
 No workflow has a `schedule:` trigger, nothing polls or sleeps, and nothing else may be pointed at a timer.
 
-Since 2026-12-22 no workflow except CI runs on a push (37 did, with path filters), and CI runs on pull requests and main only.
+Since 2026-12-22 no workflow except CI runs on a push (38 did, with path filters), and CI runs on pull requests and main only.
 The probes and fetch jobs are dispatched when wanted, on a branch with `gh workflow run <file> --ref <branch>` (the workflow must
 already be on main). `tests/test_timer_gate.py` fails if a schedule or push trigger comes back. A branch cut before this change
 keeps its old triggers until it takes main. The one-off `pinnradar-harvest.yml` (four chained jobs of about 6 hours) was removed.
