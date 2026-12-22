@@ -4,9 +4,6 @@ name: Social coverage scan
 # nothing from it is vendored. Output: docs/evidence/social_coverage/<UTC stamp>/.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['.github/workflows/social-coverage-scan.yml']
 permissions:
   contents: write
 concurrency:

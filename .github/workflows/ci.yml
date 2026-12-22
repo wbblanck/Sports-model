@@ -1,6 +1,8 @@
 name: CI
+# Tests run on pull requests and on main only (2026-12-22): running them on every branch push too doubled the runs.
 on:
   push:
+    branches: [main]
   pull_request:
 jobs:
   test:

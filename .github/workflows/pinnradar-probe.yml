@@ -1,9 +1,6 @@
 name: PinnRadar probe
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/pinnradar_probe.py', '.github/workflows/pinnradar-probe.yml']
 permissions:
   contents: write
 jobs:

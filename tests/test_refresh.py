@@ -166,9 +166,13 @@ def test_workflow_is_manual_only():
     assert list(wf[True]) == ["workflow_dispatch"]                      # no schedule, no push, no workflow_run
     text = (R.ROOT / ".github" / "workflows" / "refresh-all.yml").read_text()
     assert "schedule:" not in text.replace("# ", "#").split("on:")[1].split("jobs:")[0]
-    assert set(wf["jobs"]) == {"main", "engine", "agreement", "pages"}
-    assert wf["jobs"]["engine"]["needs"] == "main" and wf["jobs"]["agreement"]["needs"] == ["main", "engine"]
-    assert wf["jobs"]["pages"]["needs"] == ["main", "engine", "agreement"]
+    assert set(wf["jobs"]) == {"gate", "main", "engine", "agreement", "pages"}
+    assert wf["jobs"]["main"]["needs"] == "gate" and wf["jobs"]["engine"]["needs"] == ["gate", "main"]
+    assert wf["jobs"]["agreement"]["needs"] == ["gate", "main", "engine"]
+    assert wf["jobs"]["pages"]["needs"] == ["gate", "main", "engine", "agreement"]
+    for name in ("main", "engine", "agreement", "pages"):               # nothing runs unless the gate says so
+        assert "needs.gate.outputs.go == 'true'" in wf["jobs"][name]["if"]
+    assert wf[True]["workflow_dispatch"]["inputs"]["manual"]["default"] is False   # left out = timer run, with limits
 
 
 def test_novig_books_step_gets_more_than_the_default_time_limit():

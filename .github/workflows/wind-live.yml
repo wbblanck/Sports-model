@@ -9,9 +9,6 @@ on:
         description: "record (before kickoff) or grade"
         required: true
         default: "record"
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/wind_live.py', 'src/nflbet/execution/wind.py', '.github/workflows/wind-live.yml']
 permissions:
   contents: write
 concurrency:

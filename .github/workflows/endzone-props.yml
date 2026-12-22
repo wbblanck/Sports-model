@@ -8,9 +8,6 @@ on:
         description: "Week (blank = latest completed)"
         required: false
         default: ""
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/fetch/endzone_props.py', '.github/workflows/endzone-props.yml']
 permissions:
   contents: write
 concurrency:

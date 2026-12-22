@@ -3,9 +3,6 @@ name: Props probe
 # Commits docs/evidence/props/<UTC stamp>/.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/props_probe.py', 'scripts/audit/an_endpoint_probe.py', '.github/workflows/props-probe.yml']
 
 permissions:
   contents: write

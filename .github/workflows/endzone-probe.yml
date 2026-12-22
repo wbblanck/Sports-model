@@ -2,9 +2,6 @@ name: EndzoneAPI probe
 # Evidence only: what an EndzoneAPI historical prop backfill returns and costs. About 20 credits.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/endzone_probe.py', '.github/workflows/endzone-probe.yml']
 permissions:
   contents: write
 concurrency:

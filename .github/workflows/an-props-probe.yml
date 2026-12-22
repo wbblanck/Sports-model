@@ -2,9 +2,6 @@ name: Action Network props probe
 # Evidence only: Action Network props response shape (keyless).
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/an_props_probe.py', '.github/workflows/an-props-probe.yml']
 permissions:
   contents: write
 concurrency:

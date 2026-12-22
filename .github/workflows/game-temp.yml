@@ -1,11 +1,8 @@
 name: Game temperature fetch
 # docs/gamesim_weather_preregistration.md (Amendment 1). Fetches game-time temperature and wind from Open-Meteo (the sandbox cannot reach it).
-# Starts on a push to a non-main branch that touches the fetch script, or by hand. Resumable: a rerun skips finished stadium-seasons.
+# Started by hand only (docs/scheduler.md). Resumable: a rerun skips finished stadium-seasons.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/fetch/game_temp.py', '.github/workflows/game-temp.yml']
 permissions:
   contents: write
 concurrency:

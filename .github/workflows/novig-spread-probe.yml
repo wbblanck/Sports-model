@@ -2,9 +2,6 @@ name: Novig spread probe
 # Evidence only: Novig's NFL game-spread markets and two order books (keyless public catalog).
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/novig_spread_probe.py', '.github/workflows/novig-spread-probe.yml']
 permissions:
   contents: write
 concurrency:
