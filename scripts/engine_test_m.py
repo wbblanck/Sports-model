@@ -92,8 +92,13 @@ def match(props: pl.DataFrame, fc: pl.DataFrame, players: pl.DataFrame) -> tuple
     return props.with_columns(pl.Series("player_id", pids, dtype=pl.Utf8)).filter(pl.col("player_id").is_not_null()), drop
 
 
-def week_rows(week: int, players: pl.DataFrame, pw: pl.DataFrame | None) -> tuple[pl.DataFrame, dict, pl.DataFrame]:
+FIRST_BUILT = "as_first_built"      # a week's replaced forecast, kept beside the one that counts (amendment 2026-12-22)
+
+
+def week_rows(week: int, players: pl.DataFrame, pw: pl.DataFrame | None, first_built: bool = False) -> tuple[pl.DataFrame, dict, pl.DataFrame]:
     d = FC / f"{SEASON}_w{week:02d}"
+    if first_built and (d / FIRST_BUILT / "manifest.json").exists():
+        d = d / FIRST_BUILT
     man = json.loads((d / "manifest.json").read_text())
     fc = pl.read_parquet(d / "forecasts.parquet")
     kick = {g: u["kickoff_et"] for g, u in man["games"].items() if u.get("injury_snapshot")}
@@ -124,13 +129,24 @@ def log_loss(p: np.ndarray, y: np.ndarray) -> np.ndarray:
     return -(y * np.log(p) + (1 - y) * np.log(1 - p))
 
 
-def compute(weeks, players) -> tuple[dict, pl.DataFrame]:
+def first_built_lines(weeks, players) -> list[str]:
+    """The same statistic with every replaced week as it was first built: shown beside the result, never a verdict."""
+    old = [w for w in weeks if (FC / f"{SEASON}_w{w:02d}" / FIRST_BUILT / "manifest.json").exists()]
+    if not old:
+        return []
+    r, _ = compute(weeks, players, first_built=True)
+    return ["", f"With week {', '.join(map(str, old))} as first built (replaced by the amendment of 2026-12-22; not the verdict): {r['props']:,} props, DraftKings "
+            f"{r['dk_log_loss']:.4f}, " + ", ".join(f"{e} {x['log_loss']:.4f} (minus DraftKings {x['diff'][0]:+.4f}, {x['diff'][1]:+.4f} to {x['diff'][2]:+.4f})"
+                                                   for e, x in r["engines"].items()) + "."]
+
+
+def compute(weeks, players, first_built: bool = False) -> tuple[dict, pl.DataFrame]:
     """The Test M statistic on the given weeks (verdicts only if all sample weeks are in)."""
     import nflreadpy as nr
     pw, _ = PW.build(nr.load_player_stats([SEASON]), nr.load_snap_counts([SEASON]), players)
     frames, drops = [], Counter()
     for w in weeks:
-        props, man, fc = week_rows(w, players, pw)
+        props, man, fc = week_rows(w, players, pw, first_built)
         for e in ENGINES:
             props = props.with_columns(pl.Series(f"p_{e}", engine_p(props, fc, e)))
         drops.update(man["drops"])
@@ -191,6 +207,7 @@ def interim(players) -> int:
     L += [f"| {w} | {r['n']:,} | {r['dk']:.4f} | {r['A']:.4f} | {r['B']:.4f} |" for w, r in res["by_week"].items()]
     L += ["", "| Market | Props | DraftKings | A | B |", "|---|---|---|---|---|"]
     L += [f"| {m} | {r['n']:,} | {r['dk']:.4f} | {r['A']:.4f} | {r['B']:.4f} |" for m, r in res["by_market"].items()]
+    L += first_built_lines(weeks, players)
     INTERIM_MD.write_text("\n".join(L) + "\n")
     print("\n".join(L))
     return 0
@@ -232,6 +249,7 @@ def main() -> int:
     L += ["", f"A minus B (reported, not tested): {res['a_minus_b'][0]:+.4f} ({res['a_minus_b'][1]:+.4f} to {res['a_minus_b'][2]:+.4f}).", "",
           "| Market | Props | DraftKings | A | B |", "|---|---|---|---|---|"]
     L += [f"| {m} | {r['n']:,} | {r['dk']:.4f} | {r['A']:.4f} | {r['B']:.4f} |" for m, r in res["by_market"].items()]
+    L += first_built_lines(WEEKS, players)
     L += ["", "Dropped: " + "; ".join(f"{k} {v:,}" for k, v in sorted(drops.items())) + "."]
     RESULT.write_text(json.dumps(res, indent=1) + "\n")
     REPORT.write_text("\n".join(L) + "\n")
