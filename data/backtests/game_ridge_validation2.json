@@ -1,0 +1,16 @@
+{
+ "scramble": {
+  "games_up_to_cut_week": 147,
+  "max_abs_diff_up_to_cut_week": 0.0,
+  "games_after": 122,
+  "after_changed": 122
+ },
+ "injury": {
+  "game": "2020_12_HOU_DET",
+  "prediction_time": "2020-11-25 17:30:00+00:00",
+  "starter": "00-0026498",
+  "diff_when_dated_after": 0.0,
+  "diff_when_dated_before": 7.46397919230111
+ },
+ "pass": true
+}

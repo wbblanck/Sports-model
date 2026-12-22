@@ -38,21 +38,24 @@ TRACKERS = {
     "M": ("Props mix", "units", "1 unit per pick at the DraftKings price recorded with the pick (data/live/mix_record_2026.csv). "
                                 "Closing-line value is the pick's expected return at that price if Pinnacle's close is the truth."),
     "S1PA": ("S1 on ParlayAPI lines", "units", "1 unit per pick at the DraftKings price recorded with the pick (s1pa_record_2026.csv), "
-                                               "from week 9. Kept apart from the Action Network record, as on the S1 tab."),
-    "S1": ("S1 on Action Network lines", "units", "1 unit per pick (s1_record_2026.csv), weeks 1-4 only: Action Network stopped serving props."),
-    "A": ("Engine A paper fills at Novig", "$", "Profit in dollars per fill on a $10 payout, ROI on the cost (engine_paper/*/fills.csv, weeks 11+). "
+                                               "from week 5. From week 9 official S1 uses the same lines, so its picks from then on are the same picks as in the Official S1 row: "
+                                               "do not add the two rows together."),
+    "S1": ("Official S1", "units", "1 unit per pick (s1_record_2026.csv): week 4 on Action Network lines, weeks 9 on from ParlayAPI's DraftKings and FanDuel lines. "
+                                     "Weeks 5 to 8 have no official pick because Action Network stopped serving props after week 4."),
+    "A": ("Engine A-1.0 paper fills at Novig", "$", "Profit in dollars per fill on a $10 payout, ROI on the cost (engine_paper/*/fills.csv, weeks 11+). "
                                                 "Closing-line value at the fill's own cost, from the Agreement ledger."),
-    "A_main": ("Engine A, main lines only", "$", "The same fills, kept only where the fill is the player's main line for that stat: the Novig line "
+    "A_main": ("Engine A-1.0, main lines only", "$", "The same fills, kept only where the fill is the player's main line for that stat: the Novig line "
                                                  "closest to 50/50 (the Engine tab's definition). Closing-line value as above."),
-    "B": ("Engine B paper fills at Novig", "$", "Same as Engine A."),
-    "B_main": ("Engine B, main lines only", "$", "The same fills, main lines only (see Engine A, main lines only)."),
+    "B": ("Engine B live paper fills at Novig", "$", "Same rules and sources as Engine A-1.0. B-1.1, except that pass attempts and passing yards come from "
+                                                      "B-1.2 from week 16 on."),
+    "B_main": ("Engine B live, main lines only", "$", "The same fills, main lines only (see Engine A-1.0, main lines only)."),
     "B12": ("Engine B-1.2 paper fills at Novig", "$", "Separate paper record for Engine B-1.2 (engine_paper_b12t2/*/fills.csv, from MIN at NE on 2026-12-10), "
-                                                      "rules in docs/engine/paper_rules_b12_t2.md. Same $10 fills and 0.03 edge bar as Engine B above, on the same games. Closing-line value against Pinnacle's close, as on the Agreement tab, where a close exists."),
+                                                      "rules in docs/engine/paper_rules_b12_t2.md. Same $10 fills and 0.03 edge bar as Engine B live above, but not the same weeks: compare them only on weeks both rows cover (listed under each title). Closing-line value against Pinnacle's close, as on the Agreement tab, where a close exists."),
     "B12_main": ("Engine B-1.2, main lines only", "$", "The same B-1.2 fills, main lines only."),
     "T2": ("T-props-2 paper fills at Novig", "$", "Separate paper record for T-props-2 (TabPFN on B-1.2 inputs), all six markets, same rules and games as B-1.2 above "
                                                                             "(docs/engine/paper_rules_b12_t2.md). Closing-line value against Pinnacle's close, as on the Agreement tab, where a close exists."),
     "T2_main": ("T-props-2, main lines only", "$", "The same T-props-2 fills, main lines only."),
-    "T": ("TabPFN rule", "units", "Prop sides the TabPFN rule flagged (pass and rush attempts only), 1 unit at the recorded cost, from the "
+    "T": ("TabPFN rule (T-props-1)", "units", "Prop sides the TabPFN rule flagged (pass and rush attempts only), 1 unit at the recorded cost, from the "
                                   "Agreement ledger. TabPFN's forecasts themselves are not bets: see the note below."),
     "O": ("Outliers (props only)", "units", "Prop sides the outliers tracker recorded, 1 unit at the recorded cost, from the Agreement ledger "
                                             "(game lines are not in it). Includes weeks 11-12, which the Agreement tab treats as descriptive."),
@@ -217,7 +220,8 @@ def breakdown(rows: list[dict]) -> dict:
     for m in sorted({r["market"] for r in rows} - set(MARKETS)):               # a market we have no label for is still shown
         by_m[m] = cell([r for r in rows if r["market"] == m])
     by_g = {g: cell([r for r in rows if r["market"] in ms]) for g, ms in GROUPS.items() if any(r["market"] in ms for r in rows)}
-    return {"all": cell(rows), "by_market": by_m, "by_group": by_g}
+    weeks = sorted({int(float(r["week"])) for r in rows if r.get("week") not in (None, "")})
+    return {"all": cell(rows), "by_market": by_m, "by_group": by_g, "weeks": weeks}
 
 
 # ---------------------------------------------------------------------------------------------- drawing
@@ -326,7 +330,8 @@ def detail(k: str, b: dict, logloss: dict | None = None) -> str:
     rows = [row(LABEL.get(m, m), c, ll=ll(m)) for m, c in b["by_market"].items()]
     rows += [row(g + " (all)", c, "grp") for g, c in b["by_group"].items()]
     rows.append(row("All props", b["all"], "grp"))
-    return (f'<div class="card"><h3>{esc(label)}</h3><p class="note" style="margin-top:2px">{esc(source)}</p>'
+    return (f'<div class="card"><h3>{esc(label)}</h3><p class="note" style="margin-top:2px">'
+            + (f'Week{"s" if len(b["weeks"]) > 1 else ""} {", ".join(map(str, b["weeks"]))}. ' if b.get("weeks") else "") + f'{esc(source)}</p>'
             '<div class="tablewrap"><table class="pt-table"><thead><tr>' + head + '</tr></thead><tbody>' + "".join(rows)
             + '</tbody></table></div></div>')
 
@@ -379,7 +384,7 @@ def section(data: dict) -> str:
 # ---------------------------------------------------------------------------------------------- agreement heat map
 
 AG_FLAGS = ("M", "A", "B", "T", "O")
-AG_NAME = {"M": "Props mix", "A": "Engine A", "B": "Engine B", "T": "TabPFN rule", "O": "Outliers"}
+AG_NAME = {"M": "Props mix", "A": "Engine A-1.0", "B": "Engine B-1.1", "T": "TabPFN rule", "O": "Outliers"}
 AG_COLS = ["rec", "rec_yds", "rush_att", "rush_yds", "pass_att", "pass_yds"]       # the rest (completions, TDs, ints) are a handful of picks
 
 

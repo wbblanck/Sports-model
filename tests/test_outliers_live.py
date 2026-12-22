@@ -65,4 +65,4 @@ def test_outliers_tab_renders_empty_and_graded():
     s = {"recorded": 3, "graded": 2, "no_close": 1, "open": 0, "mean_clv": 0.012, "share_pos": 0.5, "ci": [-0.01, 0.03],
          "by_week": {"11": {"n": 1, "mean_clv": 0.02, "share_pos": 1.0}, "12": {"n": 1, "mean_clv": 0.004, "share_pos": 0.0}}}
     h = D.outliers_section({"out_sum": s, "out_cur": pl.DataFrame({"poll_utc": ["2026-11-20T01:00:00Z"]})}, None)
-    assert "Nothing qualifies" in h and "+1.2%" in h and "-1.0% to +3.0%" in h
+    assert "Nothing qualified" in h and "+1.2%" in h and "-1.0% to +3.0%" in h

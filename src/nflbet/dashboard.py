@@ -26,6 +26,7 @@ from nflbet.ui import nav as Nv
 from nflbet.ui import proptypes as Pt
 from nflbet.ui import settle as Sl
 from nflbet.ui import trends as Tr
+from nflbet.ui import weather as Wx
 from nflbet.quant.odds import implied as break_even
 from nflbet.sources.ids import TEAM_FIX
 from nflbet.props import bestprice as Bp
@@ -341,6 +342,25 @@ def yv_price(r: dict) -> str:
             f'{odds:+.0f}</b> {esc(how)}{esc(size)}; break-even {float(y["yv_cost"]):.1%}.</span></div>')
 
 
+def px_line(raw, best_cost: float | None) -> str:
+    """ProphetX's price at the pick's line and side, from the newest OpenMarkets snapshot at that run (props/bestprice.py). Shown
+    beside the recorded best price and never part of it: the recorded best and every frozen rule leave ProphetX out."""
+    if raw in (None, ""):
+        return ""
+    try:
+        c, sz, asof = json.loads(raw)
+        c, sz = float(c), float(sz)
+    except (ValueError, TypeError):
+        return ""
+    if not 0 < c < 0.97 or sz < Bp.MIN_SIZE:
+        return ""
+    beats = best_cost is not None and c < best_cost - 1e-9
+    note = f"{(best_cost - c) * 100:.1f}¢ per $1 cheaper than the best price above" if beats else "not cheaper than the best price above"
+    return (f'<div class="news">{chip("win", "ProphetX cheaper") if beats else ""}<span class="detail" title="From the OpenMarkets snapshot, not live. '
+            f'Record only: the recorded best price and the frozen rules leave ProphetX out.">ProphetX {Bp.american(c):+.0f} '
+            f'({c * 100:.1f}%, ${sz:,.0f}, after its 2% commission, seen {esc(fmt_dt(asof))} ET): {note}.</span></div>')
+
+
 def best_price(r: dict) -> str:
     """One line: the cheapest all-in price at the pick's line and side at that run, and how it compares with DK."""
     b = r.get("_best")
@@ -356,7 +376,8 @@ def best_price(r: dict) -> str:
     vs = "same as DraftKings" if abs(edge) < 0.005 else f"{edge:+.1f}¢ per $1 vs DraftKings"
     flag = chip("warn", "Check quote", "Edge over 10 cents vs DraftKings: usually a stale or stray quote") if b.get("check") else ""
     return (f'<div class="news">{flag}<span class="detail" title="{esc(tip)}">Best price at this line: {esc(b["best_venue"])} '
-            f'{float(b["best_odds"]):+.0f}{esc(size)} ({esc(vs)}; {int(b["n_venues"])} venues, after fees). Record only.</span></div>')
+            f'{float(b["best_odds"]):+.0f}{esc(size)} ({esc(vs)}; {int(b["n_venues"])} venues, after fees). Record only.</span></div>'
+            + px_line(b.get("prophetx"), _f(b.get("best_cost"))))
 
 
 def second_source(r: dict) -> str:
@@ -412,12 +433,12 @@ def polymarket_card(pm: dict | None) -> str:
         rows.append([bk, str(b["sides"]), f'{b["gross_cheaper"]:.0%}', f'{b["gross_mean_cents"]:+.2f}¢',
                      f'{b["net_cheaper"]:.0%}', f'{b["net_mean_cents"]:+.2f}¢', pct(pm.get("book_hold_median", {}).get(bk))])
     rows.append(["Polymarket US", "–", "–", "–", "–", "–", pct(pm.get("polymarket_hold_median"))])
-    return ('<div class="card"><h3>Polymarket US vs DraftKings and FanDuel</h3>' +
+    return (f'<div class="card"><h3>Polymarket US vs DraftKings and FanDuel, one look on {esc(fmt_date(pm["run_utc"]) if pm.get("run_utc") else "an unrecorded date")}</h3>' +
             table(["Book", "Sides", "Polymarket cheaper, gross", "Mean, gross", "Cheaper after fee", "Mean, after fee", "Hold (median)"], rows, "num") +
             f'<p class="note">{esc(pm.get("player_lines", 0))} player-lines, {esc(pm.get("quoted_compared", 0))} threshold markets quoted and compared; '
             f'{esc(pm.get("not_compared", 0))} unquoted and left out. Price = each side\'s quoted price. Fee: Polymarket\'s taker formula '
             f'fee = Θ × C × p × (1 − p), Θ = {esc(pm.get("fee_rate"))} (Polymarket US fee schedule, sports included). '
-            'One snapshot, unvalidated. Polymarket US only; the best-price line on each pick also covers Kalshi and Novig.</p></div>')
+            'One snapshot, not updated since, unvalidated. Polymarket US only; the best-price line on each pick also covers Kalshi and Novig.</p></div>')
 
 
 BEST_VENUES = ("DraftKings and FanDuel (ParlayAPI; BetMGM, BetRivers and Caesars from Action Network only through week 4, when it stopped serving props), "
@@ -651,10 +672,24 @@ def official_note(o: dict) -> str:
             f'{esc(o.get("best_book") or "")} · {esc(o["label"])}</p>')
 
 
-def ats_card(r: dict, now: dt.datetime) -> str:
+def ats_state(r: dict, g: dict | None, locked: bool) -> str:
+    """The card's status pill: nothing before kickoff, "Kicked off" until the game is graded, then the official pick's result at
+    the official number (the one the tracker is graded on, which can differ from the number at your venues)."""
+    if not locked:
+        return ""
+    if not g or g.get("result_ats") not in ("W", "L", "P"):
+        return '<span class="chip state">Kicked off · locked</span>'
+    res, clv = g["result_ats"], _f(g.get("clv"))
+    line = fmt_line(side_view(g["best_line"], g["side_is_home"] in (True, "true")))
+    tip = f"The official pick, {g['side']} {line}, " + {"W": "covered", "L": "did not cover", "P": "pushed"}[res]
+    return chip({"W": "win", "L": "loss"}.get(res, "idle"), f"{RESULT_ICON[res]} {res} at {line}",
+                tip + (f". Closing-line value {clv:+.1f} points" if clv is not None else ""))
+
+
+def ats_card(r: dict, now: dt.datetime, graded: dict | None = None) -> str:
     if r.get("_yv") == "none":
         locked = Lv.parse_ts(r["start_time"]) <= now
-        state = '<span class="chip state">Kicked off · locked</span>' if locked else ""
+        state = ats_state(r, graded, locked)
         return (f'<article class="ats-card lab-none{" locked" if locked else ""}"><header class="ats-head"><div>'
                 f'<p class="ats-game">{esc(r["away"])} at {esc(r["home"])} · {esc(fmt_dt(r["start_time"]))} ET</p>'
                 f'<p class="ats-pick"><span class="ats-team">{esc(r["side"])}</span></p></div>'
@@ -692,8 +727,10 @@ def ats_card(r: dict, now: dt.datetime) -> str:
              ("Edge", f"{gap:.1f} pts" if gap is not None else "–"),
              ("Expected CLV", f"{clv:+.2f} pts" if clv is not None else "–"),
              ("Key number", ("crosses " + ", ".join(fmt_line(k).replace("+", "") for k in kc)) if kc else "no")]
+    if locked and graded and graded.get("result_ats") in ("W", "L", "P") and _f(graded.get("clv")) is not None:
+        facts.append(("Actual CLV, official pick", f'{_f(graded["clv"]):+.1f} pts'))
     qb = f'<p class="ats-qb"><span class="chip warn">QB news</span> {esc(r["qb_note"])}</p>' if r.get("qb_note") else ""
-    state = '<span class="chip state">Kicked off · locked</span>' if locked else ""
+    state = ats_state(r, graded, locked)
     lab_cls = {"Bet Now": "bet", "Wait": "wait", "Monitor": "mon", "No Value": "none"}.get(label, "none")
     return (f'<article class="ats-card lab-{lab_cls}{" locked" if locked else ""}">'
             f'<header class="ats-head"><div><p class="ats-game">{esc(r["away"])} at {esc(r["home"])} · {esc(fmt_dt(r["start_time"]))} ET</p>'
@@ -771,8 +808,10 @@ def ats_section(runs: pl.DataFrame, rec: pl.DataFrame, now: dt.datetime, yv: pl.
         body += (f'<details class="old"><summary>{"No Value or no line at your venues" if has_yv else "No Value"}: {len(none_)} game{"s" if len(none_) != 1 else ""}</summary>'
                  '<ul class="ats-brief">' + "".join(ats_row_brief(r) for r in none_) + "</ul></details>")
     if done:
-        body += (f'<details class="old"><summary>Kicked off: {len(done)} game{"s" if len(done) != 1 else ""}, labels locked</summary>'
-                 '<div class="ats-grid">' + "".join(ats_card(r, now) for r in done) + "</div></details>")
+        gr = {g["game_id"]: g for g in rec.iter_rows(named=True)} if rec.height else {}
+        n_fin = sum(1 for r in done if (gr.get(r["game_id"]) or {}).get("result_ats") in ("W", "L", "P"))
+        body += (f'<details class="old"><summary>Kicked off: {len(done)} game{"s" if len(done) != 1 else ""}, labels locked, {n_fin} final</summary>'
+                 '<div class="ats-grid">' + "".join(ats_card(r, now, gr.get(r["game_id"])) for r in done) + "</div></details>")
     last = max(r["run_utc"] for r in latest)
     graded = rec.filter(pl.col("result_ats").is_in(["W", "L", "P"])) if rec.height else rec
     rec_html = ""
@@ -1412,6 +1451,7 @@ CLV_SRC = {"pinnacle": "Pin", "dk": "DK", "fd": "FD"}
 def with_pinnacle(cur: pl.DataFrame, pinn: pl.DataFrame | None, clv: pl.DataFrame | None) -> pl.DataFrame:
     """Display only (docs/props_clv_rules.md): Pinnacle's latest pre-kickoff line and no-vig P(over) for each pick, and the
     pick's closing-line value per close source once a close snapshot exists. Never changes a pick."""
+    from nflbet.props.clv import same_game
     from nflbet.sources.ids import game_key, norm_name
 
     if not cur.height:
@@ -1419,7 +1459,9 @@ def with_pinnacle(cur: pl.DataFrame, pinn: pl.DataFrame | None, clv: pl.DataFram
     d = cur.with_columns(pl.struct("home", "away").map_elements(lambda r: game_key(r["home"], r["away"]), return_dtype=pl.Utf8).alias("_g"),
                          pl.col("player").map_elements(norm_name, return_dtype=pl.Utf8).alias("_n"))
     if pinn is not None and pinn.height:
-        pz = pinn.filter(pl.col("fair_over").is_not_null() & (pl.col("fair_over") != "")).sort("snap_utc") \
+        start = {r["_g"]: r["start_time"] for r in d.select("_g", "start_time").unique().iter_rows(named=True)}
+        this = [same_game(k, start.get(g)) for g, k in zip(pinn["game"], pinn["kickoff"])]        # not the rivals' other meeting
+        pz = pinn.filter(pl.Series(this, dtype=pl.Boolean) & pl.col("fair_over").is_not_null() & (pl.col("fair_over") != "")).sort("snap_utc") \
             .group_by(["game", "nkey", "market"], maintain_order=True).last() \
             .select(pl.col("game").alias("_g"), pl.col("nkey").alias("_n"), "market", pl.col("line").cast(pl.Float64).alias("pinn_line"),
                     pl.col("fair_over").cast(pl.Float64).alias("pinn_over"), pl.col("snap_utc").alias("pinn_snap"),
@@ -1571,6 +1613,7 @@ def live_line(r: dict, p_mkt: float) -> str:
 
 
 def mix_row(r: dict, locked: bool, matchup: str = "") -> str:
+    """One pick. `matchup` is kept as data: MIX_JS writes it on the row when it copies the picks into the one-list view."""
     be = break_even(float(r["odds"]))
     p_mkt = float(r["p_over_dk"]) if r["side"] == "over" else 1 - float(r["p_over_dk"])
     p = float(r["p_side"])
@@ -1600,9 +1643,9 @@ def mix_row(r: dict, locked: bool, matchup: str = "") -> str:
              f'aria-label="Market EV {mev * 100:+.1f}%">Mkt {mev * 100:+.1f}%</span>')
     return (
         f'<li class="pick mixp" data-edge="{edge:.4f}" data-edgeb="{edge_b:.4f}" data-ev="{ev_b:.4f}" data-mev="{mev:.4f}" '
-        f'data-nv="{nv}" data-book="{esc(book)}" data-up="{"0" if locked else "1"}">'
+        f'data-nv="{nv}" data-book="{esc(book)}" data-up="{"0" if locked else "1"}" data-match="{esc(matchup)}">'
         f'<div class="who"><span class="name">{esc(r["player"])}</span><span class="team">{esc(r["team"] or "")}</span>'
-        + (f'<span class="team">{esc(matchup)}</span>' if matchup else "") + '</div>'
+        + '</div>'
         f'<div class="bet"><span class="side-pill {esc(r["side"])}">{esc(r["side"])}</span> '
         f'<span class="line">{float(r["line"]):g}</span> <span class="mkt">{esc(MARKET.get(r["market"], r["market"]))}</span></div>'
         f'<div class="price"><span class="bk">{esc("DK" if book == "DraftKings" else book)}</span> {bo:+.0f}'
@@ -1617,7 +1660,7 @@ def mix_row(r: dict, locked: bool, matchup: str = "") -> str:
         + (f'<span class="actual">actual {float(r["actual"]):g}</span>' if r.get("actual") not in (None, "") else "")
         + '</div>'
         f'<div class="evc">{ev_pill(ev_b, where)}{mpill}</div>'
-        + venue_row(q, book, fair)
+        + venue_row(q, book, fair) + px_line(r.get("prophetx"), cost_b)
         + f'<div class="news">{echip}{pinn_chips(r)}</div>'
         + ("" if locked else live_line(r, p_mkt))
         + '</li>')
@@ -1630,7 +1673,8 @@ def mix_section(data: dict, now: dt.datetime) -> str:
             '<p class="lede">DraftKings\' price blended with the game simulator, using weights fit on 2024 '
             '(<a href="' + REPO + 'docs/mix_live_rules.md">rules</a>). A pick is a side the mix gives 55% or more. On 2025 the mix '
             'beat DraftKings\' own price on log loss, but mostly by recalibrating that price, and its 55%+ sides returned −0.3% at '
-            'DraftKings odds. Picks are sorted by edge (mix minus break-even). Judged after week 18 on weeks 10-18.</p>'
+            'DraftKings odds. Picks are sorted by edge (mix minus break-even). Judged after week 18 on weeks 10-18; the record above also '
+            'includes week 9, which does not count in that test.</p>'
             '<p class="note"><b>Model EV</b> (the green pill) is our estimate of the return per $1 staked at the best price shown: '
             'the mix probability divided by that price\'s implied probability (fees included), minus 1. A 55% side at +100 '
             '(50% implied) shows 10.0% EV. It is only as good as the mix probability, which has not beaten DraftKings on '
@@ -1677,7 +1721,7 @@ def mix_section(data: dict, now: dt.datetime) -> str:
     mb = data.get("mix_best")
     if cur.height and mb is not None and mb.height:                   # each venue's quote on both sides, same run
         keys = ["run_utc", "an_game_id", "player_id", "market", "side"]
-        vcols = ["venues"] + (["venues_opp"] if "venues_opp" in mb.columns else [])
+        vcols = ["venues"] + [c for c in ("venues_opp", "prophetx") if c in mb.columns]
         cur = cur.join(mb.select(*keys, *vcols).unique(keys, keep="last"), on=keys, how="left")
     try:
         cur = with_pinnacle(cur, data.get("pinn_runs"), data.get("mix_clv"))
@@ -1698,16 +1742,12 @@ def mix_section(data: dict, now: dt.datetime) -> str:
         rows = cur.filter(pl.col("an_game_id") == g["an_game_id"]).sort("edge", descending=True).to_dicts() if cur.height else []
         locked = Lv.parse_ts(g["start_time"]) <= now
         fin = g["an_game_id"] in final
-        body = "".join(mix_row(dict(x, _final=fin), locked) for x in rows) if rows else '<li class="none">No side at 55% or more.</li>'
+        body = "".join(mix_row(dict(x, _final=fin), locked, f'{g["away"]} at {g["home"]}') for x in rows) if rows else '<li class="none">No side at 55% or more.</li>'
         blocks.append(game_block(g, rows, now, body, final))
     colhead = ('<div class="colhead mixh" aria-hidden="true"><span>Player</span><span>Bet</span><span class="r">Best price</span>'
                '<span class="p"><span title="Break-even for DraftKings\' price">BE</span><span title="DraftKings, de-vigged">Mkt</span>'
                '<span title="Market + simulator mix">Mix</span></span><span class="r">Result</span><span class="r">Model EV</span></div>')
     allrows = cur.sort("edge", descending=True).to_dicts() if cur.height else []
-    gi = {g["an_game_id"]: g for g in games}
-    flat = "".join(mix_row(dict(x, _final=x["an_game_id"] in final), Lv.parse_ts(gi[x["an_game_id"]]["start_time"]) <= now if x["an_game_id"] in gi else True,
-                           f'{gi[x["an_game_id"]]["away"]} at {gi[x["an_game_id"]]["home"]}' if x["an_game_id"] in gi else "")
-                   for x in allrows)
     books = sorted({mix_book(x)[0] for x in allrows}, key=lambda b: (b != "DraftKings", b))
 
     def evs(x: dict) -> tuple[float, float]:
@@ -1739,7 +1779,7 @@ def mix_section(data: dict, now: dt.datetime) -> str:
                 f'above 0, {n_both} with both. "Venues quoting" counts venues with a usable price on the pick\'s side.</p>'
                 + '<p class="note" id="mixcount" aria-live="polite"></p></div>')
     flatview = (f'<div class="games" id="mixflat" hidden><section class="game"><header><h3 id="mixflath">All picks, highest edge first</h3></header>'
-                f'<ul class="picks">{flat or "<li class=none>No picks.</li>"}</ul></section></div>')
+                '<ul class="picks"></ul></section></div>')
     vt = Mx.venue_table(data.get("mix_best"))
     venues = ""
     if vt.height:
@@ -1787,7 +1827,17 @@ MIX_JS = """
   if(!document.querySelector('button[data-mix="sort"][data-val="'+st.sort+'"]'))st.sort='game';
   if(!document.querySelector('button[data-mix="nv"][data-val="'+st.nv+'"]'))st.nv='0';
   if(!document.querySelector('button[data-mix="up"][data-val="'+st.up+'"]'))st.up='all';
+  // the one-list view is copied from the by-game view the first time a sort needs it, so the page does not carry every pick twice
+  function fill(ul){
+    if(ul.firstChild)return;
+    document.querySelectorAll('#mixgames .pick').forEach(function(p){
+      var c=p.cloneNode(true),w=c.querySelector('.who'),m=p.getAttribute('data-match');
+      c.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id')});
+      if(w&&m){var s=document.createElement('span');s.className='team';s.textContent=m;w.appendChild(s)}
+      ul.appendChild(c)});
+  }
   function apply(){
+    if(st.sort!=='game')fill(document.querySelector('#mixflat .picks'));
     var done=window.fxFlip?fxFlip(document.getElementById('tab-mix'),'.pick'):null;
     bs.forEach(function(b){b.setAttribute('aria-pressed',st[b.getAttribute('data-mix')]===b.getAttribute('data-val')?'true':'false')});
     var g=document.getElementById('mixgames'),f=document.getElementById('mixflat');
@@ -1819,7 +1869,15 @@ MIX_JS = """
 
 
 # ------------------------------------------------------------------------------------------------ engine (phase 9)
-ENGINE_NAMES = {"A": "Engine A (replication)", "B": "Engine B (challenger)"}
+ENGINE_NAMES = {"A": "Engine A-1.0 (replication)", "B": "Engine B-1.1 (challenger)"}          # Test M: frozen versions
+LIVE_NAMES = {"A": "Engine A-1.0 (replication)", "B": "Engine B live (challenger)"}           # pre-game view and paper fills
+LIVE_NOTE = ("Engine B live is B-1.1, except that from week 16 its pass attempts and passing yards come from B-1.2 (Will, 2026-12-22; "
+             "docs/engine/paper_rules.md). Test M and the Agreement tab stay on B-1.1 in every market.")
+
+
+def _shown(df: pl.DataFrame) -> pl.DataFrame:
+    """Without the "B11" rows: B-1.1's sides kept only for the Agreement ledger (engine.paper.portfolios)."""
+    return df.filter(pl.col("engine") != "B11") if df.height and "engine" in df.columns else df
 
 
 def engine_fills(folder: Path) -> pl.DataFrame:
@@ -1827,7 +1885,7 @@ def engine_fills(folder: Path) -> pl.DataFrame:
     files = sorted(folder.glob("2026_w*/fills.csv")) if folder.exists() else []
     frames = [pl.read_csv(f, infer_schema_length=0) for f in files if f.stat().st_size]
     frames = [f for f in frames if f.height]
-    return pl.concat(frames, how="diagonal_relaxed") if frames else pl.DataFrame()
+    return _shown(pl.concat(frames, how="diagonal_relaxed")) if frames else pl.DataFrame()
 
 
 def engine_fills_main(fills: pl.DataFrame, books: Path | None) -> pl.DataFrame:
@@ -1849,7 +1907,7 @@ def engine_preview(folder: Path, books: Path | None = None) -> tuple[pl.DataFram
     if not files:
         return pl.DataFrame(), None
     f = files[-1]
-    df = pl.read_csv(f, infer_schema_length=0) if f.stat().st_size else pl.DataFrame()
+    df = _shown(pl.read_csv(f, infer_schema_length=0)) if f.stat().st_size else pl.DataFrame()
     if books is not None and df.height and {"market_id", "book_stamp"} <= set(df.columns):
         ids = ML.main_ids_for_snapshots([books / st for st in sorted(df["book_stamp"].drop_nulls().unique().to_list())])
         df = df.with_columns(pl.col("market_id").is_in(list(ids)).alias("main"))
@@ -1859,10 +1917,21 @@ def engine_preview(folder: Path, books: Path | None = None) -> tuple[pl.DataFram
 SHADOW_NAMES = {"B12": "Engine B-1.2 (shadow)", "T2": "T-props-2 (TabPFN on B-1.2 inputs)"}
 
 
-def preview_section(pv: tuple[pl.DataFrame, dict | None] | None, names: dict | None = None, shadow: bool = False) -> str:
+def skipped_note(run: dict | None, now: dt.datetime) -> str:
+    """Upcoming games the last engine run has no sides for, each with the reason the run recorded (games_without_sides)."""
+    et = now.astimezone(ET).strftime("%Y-%m-%d %H:%M")
+    miss = [g for g in (run or {}).get("games_without_sides") or [] if str(g.get("kickoff_et") or "") > et]
+    if not miss:
+        return ""
+    items = "".join(f'<li>{esc(" at ".join(str(g["game_id"]).split("_")[2:4]))}, {esc(g.get("kickoff_et"))} ET: {esc(g.get("why"))}</li>' for g in miss)
+    return f'<details class="tview"><summary>Upcoming games with no sides: {len(miss)}, and why</summary><ul class="note">{items}</ul></details>'
+
+
+def preview_section(pv: tuple[pl.DataFrame, dict | None] | None, names: dict | None = None, shadow: bool = False,
+                    now: dt.datetime | None = None) -> str:
     """Pre-game view: each engine's sides with a 0.03+ edge at the latest recorded Novig book. Provisional.
     shadow=True is the B-1.2 / T-props-2 view (docs/engine/paper_rules_b12_t2.md): same layout, worded for models."""
-    names = names or ENGINE_NAMES
+    names = names or LIVE_NAMES
     unit = "model" if shadow else "engine"
     head = ('<section class="block"><div class="sechead"><div><p class="eyebrow">Provisional · paper only · unvalidated</p>'
             f'<h2>{"B-1.2 and T-props-2 sides before kickoff" if shadow else "Engine sides before kickoff"}</h2></div></div>'
@@ -1871,14 +1940,23 @@ def preview_section(pv: tuple[pl.DataFrame, dict | None] | None, names: dict | N
                if shadow else 'refreshed after every Novig recorder run (the recorder is started by hand, not on a timer). ')
             + 'Books are saved only within the hours the recorder was started with (6 by default, or up to 120 for an early look), so a game\'s sides '
             'appear from then. Sides can come and go as prices and injury news change; the official fills use the last book '
-            'before kickoff and are graded after the week.</p>')
+            'before kickoff and are graded after the week.' + ("" if shadow else " " + esc(LIVE_NOTE)) + '</p>')
     df, run = pv if pv else (pl.DataFrame(), None)
     if not df.height:
         when = f' Last run {esc(fmt_dt(run["run_utc"].replace("+00:00", "Z")))} ET.' if run else ""
         return head + f'<p class="waiting">No {unit} sides yet this week.{when}</p></section>'
     df = df.with_columns(pl.col("edge").cast(pl.Float64))
     wk = int(df["week"].cast(pl.Int64).max())
+    et = (now or Lv.now_utc()).astimezone(ET).strftime("%Y-%m-%d %H:%M")
+    past, df = df.filter(pl.col("kickoff_et") <= et), df.filter(pl.col("kickoff_et") > et)
     out = head + (f'<p class="note">Week {wk}. Last run {esc(fmt_dt(run["run_utc"].replace("+00:00", "Z")))} ET.</p>' if run else "")
+    if past.height:
+        out += (f'<p class="note">{past.height:,} sides in {past["game_id"].n_unique()} game{"s" if past["game_id"].n_unique() != 1 else ""} that '
+                'have kicked off are left out here. They count only once the week is graded: see the paper fills '
+                + ('on the Prop types tab' if shadow else 'below') + '.</p>')
+    out += skipped_note(run, now or Lv.now_utc())
+    if not df.height:
+        return out + f'<p class="waiting">No {unit} sides for a game still to come.</p></section>'
     out += Cd.engine_overview(df, names, MARKET, unit=unit)
     both = Cd.both_keys(df)
     has_main = "main" in df.columns
@@ -1930,11 +2008,23 @@ def outliers_section(data: dict, now: dt.datetime) -> str:
            'than the next best, Pinnacle included, and at least 3% better than Pinnacle\'s no-vig price under both de-vig '
            'methods. Pinnacle is polled only when someone starts the Outliers job by hand, once per start (the job skips a start that is under 15 minutes after the last poll, and stops at 55 PinnRadar calls a day); nothing polls on a timer, so the table is as old as its poll time. Each side is recorded the '
            'first time it qualifies and graded on closing-line value against Pinnacle\'s last quote before kickoff.</p>')
+    out += ('<p class="note"><b>This test could not be judged in 2026</b> (recorded 2026-12-22). It needs rows with a Pinnacle close from 5 or '
+            'more weeks, and at most 4 weeks can have them by week 18. Under the rule as first written, too few weeks counts as a fail; Will chose on '
+            '2026-12-22, after seeing the week count, to record it as not judged. The record keeps running, for information only.</p>')
     cur = data.get("out_cur")
-    if cur is None or not cur.height:
+    if cur is not None and cur.height and "starts" in cur.columns:       # a game that has started is not "right now"
+        stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        n_all, polled, cur = cur.height, cur["poll_utc"][0], cur.filter(pl.col("starts") > stamp)
+        if not cur.height:
+            out += f'<p class="empty">All {n_all} sides from the newest poll ({esc(fmt_dt(polled))} ET) are in games that have kicked off.</p>'
+            cur = None
+    elif cur is None or not cur.height:
         out += '<p class="waiting">No poll yet.</p>'
+        cur = None
+    if cur is None:
+        pass
     elif "side_id" not in cur.columns:
-        out += f'<p class="empty">Nothing qualifies at the newest poll ({esc(cur["poll_utc"][0])} UTC).</p>'
+        out += f'<p class="empty">Nothing qualified at the newest poll ({esc(fmt_dt(cur["poll_utc"][0]))} ET).</p>'
     else:
         f = cur.with_columns([pl.col(c).cast(pl.Float64, strict=False) for c in
                               ("gap_next", "best_cost", "best_depth", "edge_power", "edge_mult", "fair_power", "move_pp")])
@@ -1947,20 +2037,20 @@ def outliers_section(data: dict, now: dt.datetime) -> str:
             mv = "–" if r["move_pp"] is None else f'{r["move_pp"]:+.1f}'
             rows.append([esc(r["game"]), esc(r["kind"]), esc(r["side"]), esc(r["venue"]), esc(_am(c)), esc(nxt),
                          fmt_pct(g, 1), esc(_am(r["fair_power"])), fmt_pct(r["edge_power"], 1), fmt_pct(r["edge_mult"], 1),
-                         dep, mv, esc(str(r["starts"]).replace("T", " ").replace(":00Z", " UTC"))])
-        out += (f'<p class="note">Poll at {esc(cur["poll_utc"][0])} UTC · {f.height} sides. Book prices come from the newest '
+                         dep, mv, esc(fmt_dt(r["starts"]))])
+        out += (f'<p class="note">Poll at {esc(fmt_dt(cur["poll_utc"][0]))} ET · {f.height} sides. Book prices come from the newest '
                 'DraftKings/FanDuel snapshot and count only when it is under 60 minutes old. Move = Pinnacle no-vig change '
                 'in points since the side was first seen.</p>'
                 + Cd.outliers_overview(f, fmt_dt)
                 + '<details class="tview"><summary>Table view (sortable, searchable)</summary>'
                 + table(["Game", "Market", "Side", "Best at", "Price", "Next best", "Gap", "Pinnacle fair", "Edge (power)",
-                         "Edge (prop.)", "Depth", "Move", "Kickoff"], rows) + '</details>')
+                         "Edge (prop.)", "Depth", "Move", "Kickoff (ET)"], rows) + '</details>')
     out += '</section>'
     out += ('<section class="block"><div class="sechead"><div><p class="eyebrow">Descriptive until week 18</p>'
             '<h2>Closing-line value of recorded outliers</h2></div></div>'
             '<p class="lede">CLV = Pinnacle\'s closing no-vig chance (power method) divided by the recorded price, minus 1. '
             'A row has no close when this job has no Pinnacle quote within 30 minutes of kickoff or the line moved. '
-            'The one look after week 18 passes only with 30+ graded rows from 5+ weeks and a week-clustered 95% interval above zero.</p>')
+            'The planned look after week 18 needed 30+ graded rows from 5+ weeks and a week-clustered 95% interval above zero; 2026 cannot reach 5 weeks.</p>')
     s = data.get("out_sum")
     if not s or not s.get("recorded"):
         return out + '<p class="waiting">Nothing recorded yet.</p></section>'
@@ -1978,12 +2068,12 @@ def outliers_section(data: dict, now: dt.datetime) -> str:
     rec = data.get("out_rec")
     if rec is not None and rec.height:
         last = rec.sort("first_utc", descending=True).head(40)
-        rows = [[esc(r["first_utc"]), esc(r["game"]), esc(r["side"]), esc(r["venue"]),
+        rows = [[esc(fmt_dt(r["first_utc"])), esc(r["game"]), esc(str(r["kind"]).removeprefix("Prop ")), esc(r["side"]), esc(r["venue"]),
                  esc(_am(float(r["best_cost"]))) if r["best_cost"] else "–",
                  fmt_pct(float(r["edge_power"]), 1) if r["edge_power"] else "–", esc(r["status"]),
                  fmt_pct(float(r["clv_power"]), 1, sign=True) if r.get("clv_power") else "–"] for r in last.to_dicts()]
         out += ('<p class="note">Latest recorded rows (up to 40).</p>'
-                + table(["Recorded (UTC)", "Game", "Side", "Venue", "Price", "Edge", "Status", "CLV"], rows))
+                + table(["Recorded (ET)", "Game", "Market", "Side", "Venue", "Price", "Edge", "Status", "CLV"], rows))
     return out + '</section>'
 
 
@@ -1993,7 +2083,7 @@ def agreement_section(data: dict, now: dt.datetime | None = None) -> str:
     s = data.get("agree_sum")
     out = ('<section class="block"><div class="sechead"><div><p class="eyebrow">Record only · unvalidated · not advice</p>'
            '<h2>Where the trackers agree</h2></div></div>'
-           '<p class="lede">Each prop side that the props mix (M), Engine A (A), Engine B (B), the TabPFN rule (T) or the outliers tracker (O) '
+           '<p class="lede">Each prop side that the props mix (M), Engine A-1.0 (A), Engine B-1.1 (B), the TabPFN rule on T-props-1 forecasts (T) or the outliers tracker (O) '
            'recorded is matched to the others on the exact player, stat, line and side. The letters on a card show who flagged it. '
            'Game lines are not here. Nothing on this tab is a new pick except the TabPFN rule (a forecast that beats the best DraftKings/FanDuel '
            'price by 3%+, pass and rush attempts only). Engine sides are provisional until the week is run. The list is as old as the last '
@@ -2011,7 +2101,7 @@ def agreement_section(data: dict, now: dt.datetime | None = None) -> str:
         cur = data.get("agree_cur")
         cur = cur.filter(pl.col("kickoff") > stamp) if cur is not None and cur.height else cur
         fin = None
-    out += (f'<p class="note">Ledger built {esc(s["built_utc"])} UTC · {s["rows"]:,} sides · '
+    out += (f'<p class="note">Ledger built {esc(fmt_dt(s["built_utc"]))} ET · {s["rows"]:,} sides · '
             f'{s["unmatched_outliers"]:,} outlier players left out because no single roster match was found.</p>')
     out += '<h3 class="subh">Sides flagged by two or more trackers</h3>'
     if (cur is None or not cur.height) and (fin is None or not fin.height):
@@ -2076,7 +2166,7 @@ def tabpfn_section(data: dict) -> str:
     (docs/props_tracking_rules.md, amendments 2-3)."""
     fc, man = data.get("tabpfn") or (pl.DataFrame(), None)
     head = ('<section class="block"><div class="sechead"><div><p class="eyebrow">TabPFN forecasts · forecasts only · unvalidated</p>'
-            '<h2>Pass and rush attempt forecasts</h2></div></div>'
+            '<h2>Pass and rush attempt forecasts, T-props-1</h2></div></div>'
             '<p class="lede">The best model per market (docs/props_bakeoff.md, docs/props_tracking_rules.md): TabPFN for pass and rush attempts, '
             'which also beat the frozen baseline on 2024-2025. Passing, rushing and receiving yards and receptions are tracked as Engine B-1.1 '
             '(TabPFN and TabICLv2 did not beat it on 2024-2025), so they have no card here. Each row is a range, not a bet: the middle half of outcomes sits '
@@ -2086,11 +2176,13 @@ def tabpfn_section(data: dict) -> str:
             'asked to play; a game is listed once and its forecast is never rewritten.</p>')
     if not man or not fc.height:
         return head + '<p class="waiting">No forecasts saved yet. The first sample week is week 13 (games that have not kicked off when their forecast is committed).</p></section>'
-    out = head + f'<p class="note">{esc(str(man["season"]) + " week " + str(man["week"]))} · forecast run {esc(man["run_utc"][:16].replace("T", " "))} UTC.</p>'
+    out = head + (f'<p class="note">{esc(str(man["season"]) + " week " + str(man["week"]))} · {esc(man.get("version") or "T-props-1")} · forecast run '
+                  f'{esc(fmt_dt(man["run_utc"].replace("+00:00", "Z")))} ET. T-props-1 was built on the faulty active-quarterback input found on 2026-12-09, which '
+                  'pulls some starters\' pass attempts too low. It stays frozen for its test; T-props-2 is the version on the corrected input (Engine tab, Prop types tab).</p>')
     return out + _forecast_cards(fc, TABPFN_MARKETS) + '</section>'
 
 
-def engine_section(data: dict) -> str:
+def engine_section(data: dict, now: dt.datetime | None = None) -> str:
     """Engine tab: Test M interim log loss (descriptive) and the paper fills at Novig (docs/engine/paper_rules.md)."""
     head = ('<section class="block"><div class="sechead"><div><p class="eyebrow">Player-prop engine · unvalidated, interim</p>'
             '<h2>Test M so far</h2></div></div>'
@@ -2111,34 +2203,34 @@ def engine_section(data: dict) -> str:
         body = (f'<p class="note">{esc(span)} of 11-18 · {tm["props"]:,} props. The interval is week-clustered and appears '
                 'from two weeks on; it is descriptive.</p>'
                 + table(["Engine", "Log loss", "DraftKings", "Engine − DraftKings"], rows)
-                + table(["Week", "Props", "DraftKings", "A", "B"],
+                + table(["Week", "Props", "DraftKings", "A-1.0", "B-1.1"],
                         [[esc(w), f'{r["n"]:,}', _ll(r["dk"]), _ll(r.get("A")), _ll(r.get("B"))] for w, r in tm.get("by_week", {}).items()])
-                + table(["Market", "Props", "DraftKings", "A", "B"],
-                        [[esc(m), f'{r["n"]:,}', _ll(r["dk"]), _ll(r.get("A")), _ll(r.get("B"))] for m, r in tm.get("by_market", {}).items()]))
-    out = (preview_section(data.get("engine_preview")) + preview_section(data.get("engine_preview_b12t2"), SHADOW_NAMES, True)
+                + table(["Market", "Props", "DraftKings", "A-1.0", "B-1.1"],
+                        [[esc(MARKET.get(m, m)), f'{r["n"]:,}', _ll(r["dk"]), _ll(r.get("A")), _ll(r.get("B"))] for m, r in tm.get("by_market", {}).items()]))
+    out = (preview_section(data.get("engine_preview"), now=now) + preview_section(data.get("engine_preview_b12t2"), SHADOW_NAMES, True, now)
            + head + body + '</section>')
 
     out += ('<section class="block"><div class="sechead"><div><p class="eyebrow">Paper only · no orders · unvalidated</p>'
             '<h2>Paper fills at Novig</h2></div></div>'
             '<p class="lede">For each Novig contract with a recorded book before kickoff, an engine takes the side whose chance '
             'beats its all-in cost (after fees, at 1,000 contracts) by 0.03 or more. Profit is per fill on a $10 payout; a player '
-            'who did not play is void. Each engine is scored on its own.</p>')
+            'who did not play is void. Each engine is scored on its own. ' + esc(LIVE_NOTE) + '</p>')
     ps = data.get("engine_paper")
     if not ps or not any(r["fills"] for r in ps["engines"].values()):
         return out + '<p class="waiting">No paper fills yet. They are recorded when the Engine Test M job is started by hand after a sample week (weeks 11-18).</p></section>'
     rows = []
     for e, r in ps["engines"].items():
         roi = "–" if r["roi"] is None else fmt_pct(r["roi"], 1, sign=True)
-        ci = r.get("roi_interval_per_fill")
-        rows.append([esc(ENGINE_NAMES.get(e, e)), f'{r["fills"]:,}', f'{r["void"]:,}', f'${r["cost"]:,.2f}',
+        ci = r.get("roi_interval")
+        rows.append([esc(LIVE_NAMES.get(e, e)), f'{r["fills"]:,}', f'{r["void"]:,}', f'${r["cost"]:,.2f}',
                      f'{"+" if r["profit"] >= 0 else "−"}${abs(r["profit"]):,.2f}', roi,
-                     esc(f"{ci[1]:+.1%} to {ci[2]:+.1%}") if ci else "–", "–" if r["mean_edge"] is None else f'{r["mean_edge"]:.3f}'])
+                     esc(f"{ci[0]:+.1%} to {ci[1]:+.1%}") if ci else "after week 18", "–" if r["mean_edge"] is None else f'{r["mean_edge"]:.3f}'])
     out += table(["Engine", "Fills", "Void", "Cost", "Profit", "ROI", "ROI interval (by week)", "Mean edge"], rows)
     f = data.get("engine_fills")
     if f is not None and f.height:
         wk = int(f["week"].cast(pl.Int64).max())
         cur = f.filter(pl.col("week").cast(pl.Int64) == wk).with_columns(pl.col("edge").cast(pl.Float64)).sort("edge", descending=True)
-        lines = [[esc(r["engine"]), esc(r["player"]), esc(r["market"]), esc(r["line"]), esc(r["side"]), esc(r["p"]),
+        lines = [[esc(r["engine"]), esc(r["player"]), esc(MARKET.get(r["market"], r["market"])), esc(r["line"]), esc(r["side"]), esc(r["p"]),
                   esc(r["all_in"]), esc(f'{r["edge"]:.3f}'), esc(r["result"] or "open"), esc(r["profit"])] for r in cur.head(60).to_dicts()]
         out += (f'<p class="note">Week {wk}: {cur.height:,} fills, largest edges first' + (" (first 60 shown)" if cur.height > 60 else "") + '.</p>'
                 + table(["Engine", "Player", "Market", "Line", "Side", "Chance", "All-in", "Edge", "Result", "Profit"], lines))
@@ -2156,10 +2248,11 @@ def settle_note(st: dict | None) -> str:
     if not st["ok"]:
         return ("<b>Results not refreshed:</b> nflverse could not be read when this page was built, so picks show the saved record only "
                 f"({esc(st['error'])}).")
-    n, a = st["newly"], st.get("agree", 0)
-    if not n and not a:
+    n, a, g = st["newly"], st.get("agree", 0), st.get("ats", 0)
+    if not n and not a and not g:
         return "Results: no finished game had picks still ungraded."
-    parts = ([f"{n} pick{'s' if n != 1 else ''}"] if n else []) + ([f"{a:,} Agreement-tab side{'s' if a != 1 else ''}"] if a else [])
+    parts = (([f"{n} pick{'s' if n != 1 else ''}"] if n else []) + ([f"{a:,} Agreement-tab side{'s' if a != 1 else ''}"] if a else [])
+             + ([f"{g} spread{'s' if g != 1 else ''}"] if g else []))
     return (f"<b>Results:</b> {' and '.join(parts)} in finished games graded when this page was built from nflverse "
             "(✓ correct, ✗ incorrect). The saved record catches up when the grade job is run; a pick already graded there is never changed here.")
 
@@ -2170,11 +2263,14 @@ def pages_banner(pg: dict | None) -> str:
         return ""
     when = lambda t: fmt_dt(t.strftime("%Y-%m-%dT%H:%M:%SZ")) + " ET"
     dk = f'DraftKings and FanDuel from the tracker pull at {when(pg["snap_at"])}' if pg.get("snap_at") else "no DraftKings/FanDuel pull saved"
-    return (f'<div class="note pagesbar"><b>Live page.</b> Exchange prices (Novig, Polymarket US, Kalshi) fetched '
-            f'{when(pg["refreshed"])} for {pg["n"]} open props-mix picks, shown as "Live now" under each pick; {esc(dk)}. '
-            'Nothing refreshes it on a timer: it updates only when you click Refresh now. '
-            f'<a href="{esc(pg["actions"])}">Refresh now</a> (sign in to GitHub, press Run workflow, then reload this page in about 2 minutes). '
-            'Records and grades use each pick\'s own run, not these prices. ' + settle_note(pg.get("settle")) + '</div>')
+    return (f'<div class="note pagesbar"><b>Live page.</b> Built with prices from {when(pg["refreshed"])}. '
+            f'<a href="{esc(pg["actions"])}">Refresh now</a> · <a href="{esc(REDRAW)}">Redraw only</a> '
+            + settle_note(pg.get("settle"))
+            + '<details class="tview"><summary>How this page updates</summary>'
+            f'Exchange prices (Novig, Polymarket US, Kalshi) were fetched then for {pg["n"]} open props-mix picks, shown as "Live now" under each pick; {esc(dk)}. '
+            'Records and grades use each pick\'s own run, not these prices. Refresh now opens the "Refresh all" job, which pulls new prices, runs the '
+            'trackers, grades and rebuilds this page; recent runs took from 6 minutes to nearly 2 hours. Redraw only opens the Pages job, which '
+            'rebuilds the page from data already saved. For either: sign in to GitHub, press Run workflow, then reload this page when the run is done.</details></div>')
 
 
 def build(data: dict, now: dt.datetime | None = None) -> str:
@@ -2365,14 +2461,14 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
         '</ul></footer>')
 
     return (
-        '<title>S1 Live Tracker</title>'
+        '<title>NFL model trackers 2026</title>'
         '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">'
         f'<style>{CSS}{Tr.TABLE_CSS}{Tr.CSS}{Fx.css()}{Cd.CSS}{Ag.CSS}{Pt.CSS}{Nv.CSS}</style>'
         '<div class="wrap">'
-        f'<header class="top"><div><h1>S1 Live Tracker</h1><p class="sub">2026 NFL player props · rule S1, all four signals agree</p></div>'
+        f'<header class="top"><div><h1>NFL model trackers</h1><p class="sub">2026 season · player props, spreads and weather totals, one tab per tracker</p></div>'
         f'<div class="stamp">{esc(stamp)} {Nv.SEARCH_BUTTON}<button type="button" class="themebtn" id="themebtn" aria-label="Switch between dark and light theme">Theme</button></div></header>'
-        '<div class="notice">Unvalidated rule. These are tracker records of what S1 selected, not recommendations.</div>'
+        '<div class="notice">Unvalidated trackers. Every tab records what a rule or model selected; none is a recommendation.</div>'
         f'{pages_banner(data.get("pages"))}'
         '<nav class="tabs" role="tablist"><button type="button" role="tab" data-tab="s1" aria-selected="true">Player props (S1)</button>'
         '<button type="button" role="tab" data-tab="ats" aria-selected="false">Spreads (ATS)</button>'
@@ -2382,9 +2478,11 @@ def build(data: dict, now: dt.datetime | None = None) -> str:
         '<button type="button" role="tab" data-tab="outliers" aria-selected="false">Outliers</button>'
         '<button type="button" role="tab" data-tab="agreement" aria-selected="false">Agreement</button>'
         '<button type="button" role="tab" data-tab="proptypes" aria-selected="false">Prop types</button>'
+        '<button type="button" role="tab" data-tab="weather" aria-selected="false">Weather totals</button>'
         '<button type="button" role="tab" data-tab="trends" aria-selected="false">Trends</button></nav>'
         f'<div class="tabpane" id="tab-trends" hidden>{Tr.section(data, now)}</div>'
-        f'<div class="tabpane" id="tab-engine" hidden>{engine_section(data)}</div>'
+        f'<div class="tabpane" id="tab-weather" hidden>{Wx.section(now)}</div>'
+        f'<div class="tabpane" id="tab-engine" hidden>{engine_section(data, now)}</div>'
         f'<div class="tabpane" id="tab-tabpfn" hidden>{tabpfn_section(data)}</div>'
         f'<div class="tabpane" id="tab-outliers" hidden>{outliers_section(data, now)}</div>'
         f'<div class="tabpane" id="tab-agreement" hidden>{agreement_section(data, now)}</div>'
@@ -2408,7 +2506,8 @@ def write(now: dt.datetime | None = None, out: Path | None = None) -> Path:
 # committed files under data/live/. This only re-prices this week's open props-mix picks at the venues right now, so
 # the public page can show a "Live now" line under each pick: Novig, Polymarket US and Kalshi are fetched at build time;
 # DraftKings and FanDuel come from the newest saved ParlayAPI snapshot (no new ParlayAPI request).
-ACTIONS = "https://github.com/wbblanck/Sports-model/actions/workflows/pages.yml"
+ACTIONS = "https://github.com/wbblanck/Sports-model/actions/workflows/refresh-all.yml"
+REDRAW = "https://github.com/wbblanck/Sports-model/actions/workflows/pages.yml"
 
 
 def snapshot_time(snap: Path | None) -> dt.datetime | None:

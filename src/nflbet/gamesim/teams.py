@@ -116,3 +116,29 @@ def factors(gs: pl.DataFrame, lg: dict, h: float, k: float, r: float) -> pl.Data
                 hist.setdefault(row["team"], []).append(row)
         prior = {t: {kk: r * v for kk, v in est(t).items()} for t in hist}
     return pl.DataFrame(rows)
+
+
+# Part A settings (docs/gamesim_inputs_preregistration.md, confirmed once on 2022-2025, docs/gamesim_inputs_confirm.md): one (half-life, prior weight,
+# offseason carry) per prediction target instead of the single (8, 8, 0.7). OFF unless a caller asks for it; the default `factors` is unchanged.
+TARGET_COLS = {"sack": ("osack", "dsack"), "scr": ("oscr", "dscr"), "int": ("oint", "dint"), "comp": ("ocomp", "dcomp"),
+               "ypc": ("oypc", "dypc"), "ypr": ("oypr", "dypr"), "proe": ("oproe", "dproe")}
+
+
+def factors_by_target(gs: pl.DataFrame, lg: dict, cfg: dict) -> pl.DataFrame:
+    """Same output as `factors`, with each target's offense and defense columns taken from the run at cfg[target] = (h, k, r)."""
+    runs = {c: factors(gs, lg, float(c[0]), float(c[1]), float(c[2])) for c in {tuple(v) for v in cfg.values()}}
+    base = runs[tuple(next(iter(cfg.values())))]
+    out = base.clone()
+    for t, cols in TARGET_COLS.items():
+        r = runs[tuple(cfg[t])]
+        for c in cols:
+            out = out.with_columns(pl.Series(c, r[c].to_numpy()))
+    return out
+
+
+def part_a_settings(path=None) -> dict:
+    """The frozen Part A settings {target: (h, k, r)} from data/backtests/gamesim_partA_settings.json."""
+    import json
+    from pathlib import Path
+    p = Path(path) if path else Path(__file__).resolve().parents[3] / "data" / "backtests" / "gamesim_partA_settings.json"
+    return {t: tuple(v) for t, v in json.loads(p.read_text())["settings"].items()}

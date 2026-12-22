@@ -35,3 +35,41 @@ def test_d1_needs_dk_high_and_projection_gap():
 def test_screen_drops_junk():
     q = pl.DataFrame({"over": [220.0, -115.0, -150.0], "under": [-300.0, -115.0, -150.0]})
     assert D.screen(q)["over"].to_list() == [-115.0]               # +220/-300: P(over) 0.30; -150/-150: hold 20%
+
+
+def _run(monkeypatch, tmp_path, files):
+    """Write fake ParlayAPI snapshots: name -> (kickoff, DraftKings line)."""
+    import gzip
+    import json
+    (tmp_path / "parlay").mkdir()
+    for name, (kick, line) in files.items():
+        raw = [{"home_team": "New Orleans Saints", "away_team": "Carolina Panthers", "commence_time": kick, "line": line}]
+        (tmp_path / "parlay" / name).write_bytes(gzip.compress(json.dumps(raw).encode()))
+    monkeypatch.setattr(D.SS, "LIVE", tmp_path)
+
+    def parse(raw):
+        return pl.DataFrame([{"game": "CAR|NO", "nkey": "p", "market": "rec", "book": b, "line": raw[0]["line"] + d, "over": -110.0, "under": -110.0}
+                             for b, d in (("dk", 0.0), ("fd", 1.0))])
+    monkeypatch.setattr(D.parlay, "parse", parse)
+
+
+def test_a_rematch_is_two_games_and_the_week_is_the_games_own(monkeypatch, tmp_path):
+    _run(monkeypatch, tmp_path, {"20261110T1500Z_w9.json.gz": ("2026-11-15T18:00:00Z", 3.5),        # week 10 game, file named week 9
+                                 "20261213T1500Z_w14.json.gz": ("2026-12-13T18:00:00Z", 4.5)})
+    x = D.pairs().sort("week")
+    assert x["week"].to_list() == [10, 14] and x["dk_line"].to_list() == [3.5, 4.5]
+    old = D.pairs(amended=False)
+    assert old["week"].to_list() == [14]                              # the code as first frozen lost the first meeting
+    assert D.pairs(weeks=range(9, 11))["week"].to_list() == [10]
+
+
+def test_the_last_snapshot_before_kickoff_still_wins(monkeypatch, tmp_path):
+    _run(monkeypatch, tmp_path, {"20261110T1500Z_w9.json.gz": ("2026-11-15T18:00:00Z", 3.5), "20261115T1700Z_w10.json.gz": ("2026-11-15T18:00:00Z", 5.5),
+                                 "20261115T1900Z_w10.json.gz": ("2026-11-15T18:00:00Z", 9.5)})
+    assert D.pairs()["dk_line"].to_list() == [5.5]
+
+
+def test_game_week_runs_tuesday_to_monday_eastern():
+    import datetime as dt
+    f = lambda s: D.SS.game_week(dt.datetime.fromisoformat(s))  # noqa: E731
+    assert f("2026-09-11T00:20:00+00:00") == 1 and f("2026-12-22T01:15:00+00:00") == 15 and f("2026-12-25T01:15:00+00:00") == 16

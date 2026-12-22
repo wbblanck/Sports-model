@@ -231,6 +231,29 @@ injury report. Nothing below was chosen from those numbers; it only says how the
 - **Operational:** the Engine Test M workflow is not dispatched until this amendment is committed on `main`. Weeks 15-18 need a
   DraftKings and an injury snapshot stamped before each game's kickoff; a game without them leaves the sample.
 
+## Amendment 2026-12-22: week 13 rebuilt with the latest injury snapshot (Will approved)
+Written and committed before the rebuilt forecast is made for this record. Will chose "Fix both" on 2026-12-22.
+
+- **What was wrong:** week 13 was forecast on Thursday 2026-12-03 at 23:06 UTC. The frozen rule is the latest injury snapshot stamped before
+  each kickoff (at most 72 hours old), with forecasts "computed after each week". For 11 Sunday games the saved forecast used
+  `20261203T2300Z_w13.json.gz` although `20261206T1729Z_w13.json.gz` is also before their kickoffs. HOU@PIT and DAL@SEA were not
+  forecast because no snapshot was saved yet; with later snapshots they can be, but they have no DraftKings snapshot, so no prop of
+  theirs enters.
+- **Change:** week 13 is forecast once more with `scripts/engine_forecast.py 2026 13`, unchanged, from the week's saved nflverse inputs. Only
+  the injury snapshot differs. Those inputs were saved on 2026-12-03, so a depth chart published after that and before Sunday is not in them.
+- **The first version is kept** in `data/live/engine_forecasts/2026_w13/as_first_built/`. The interim and the single `--grade` run show the
+  statistic with both versions; the verdict uses the rebuilt one.
+- **Seen before this was written:** the interim through week 14, and a reviewer's trial rebuild on 2026-12-22 (same 260 props): log loss A
+  0.7603 as first built and 0.7580 rebuilt, B 0.7469 and 0.7353, DraftKings 0.6921. The change follows the frozen rule, but it was made
+  knowing it lowers both engines' loss.
+- **Not changed:** engines, level, statistic, sample, screens and matching. Weeks 11, 12 and 14 already use the latest snapshot (checked).
+- **Correction, added 2026-12-22 after the rebuild and its review:** "Only the injury snapshot differs" holds for Engine B but not fully for
+  Engine A. The 2010-2025 history was downloaded again on 2026-12-22, and A's numbers move slightly even for KC@LA, whose snapshot did not change
+  (the likely cause is nflverse's revised players table; not proven). Week 13 log loss for A: 0.7603 as first built, 0.7598 rebuilt with the
+  old snapshots, 0.7580 as it now stands. All of B's change (0.7469 to 0.7353) comes from the snapshots.
+- **Grading code fixed the same day:** the `--grade` run would have stopped on an undefined name after computing and before saving. It now
+  saves first. The statistic is untouched.
+
 ## Amendment 2026-12-22: the new prop markets (Test N) and one descriptive price look
 Will asked for the newly added markets to be backtested. `docs/engine_newmarkets_preregistration.md` holds a separate
 accuracy test of them on 2024-2025 (its own family of 10; Test S, M and E above are unchanged). Will also chose a

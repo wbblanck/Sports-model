@@ -24,3 +24,12 @@ the downloads made today; their saved inputs are in each week's `inputs/`.
 
 Week 13's `counts.json` was also written now (it had no counts file). Run with `PYTHONPATH=scripts python scripts/engine_forecast.py 2026 <week>`
 then `scripts/engine_test_m.py --counts <week>`, at commit 37fc458 plus this change. The weekly interim and paper-fill steps were not run.
+
+## Added 2026-12-22: week 13 used an early injury snapshot (since rebuilt by the amendment of 2026-12-22)
+The week 13 forecast was built on Thursday 2026-12-03 (23:06 UTC), before Sunday's injury snapshot existed. For its 11 Sunday games
+(kickoffs 2026-12-06, 1 PM ET on) `data/live/engine_forecasts/2026_w13/manifest.json` names `20261203T2300Z_w13.json.gz`, but
+`20261206T1729Z_w13.json.gz` was saved later and is also before each of those kickoffs. The frozen rule asks for the latest snapshot
+before kickoff. Of weeks 11 to 14 only week 13 is affected. The weekly job skips a week that already has a manifest, so the single
+grading run after week 18 would use the early one unless a dated amendment allows a rebuild.
+Disclosure: a reviewer rebuilt week 13 on 2026-12-22 and saw its log loss (same 260 props): Engine A 0.7603 as saved, 0.7580 rebuilt;
+Engine B 0.7469 as saved, 0.7353 rebuilt. Nothing was replaced.

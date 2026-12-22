@@ -9,8 +9,10 @@ from __future__ import annotations
 
 import datetime as dt
 import gzip
+import itertools
 import json
 import sys
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import polars as pl
@@ -33,17 +35,25 @@ def _run_time(name: str) -> dt.datetime:
     return dt.datetime.strptime(name[:14], "%Y%m%dT%H%MZ").replace(tzinfo=dt.timezone.utc)
 
 
+def game_week(kick: dt.datetime) -> int:
+    """The 2026 regular-season week a kickoff belongs to (weeks run Tuesday to Monday, Eastern; week 1 starts 2026-09-08). Checked
+    against all 272 games of the nflverse schedule on 2026-12-22."""
+    return (kick.astimezone(ZoneInfo("America/New_York")).date() - dt.date(2026, 9, 8)).days // 7 + 1
+
+
 def _profit(odds: float) -> float:
     return odds / 100 if odds > 0 else 100 / -odds
 
 
-def candidates(weeks: range) -> pl.DataFrame:
-    """One row per (venue, game, player, market, line): the last same-run pair before kickoff."""
+def candidates(weeks: range, amended: bool = True) -> pl.DataFrame:
+    """One row per (venue, game, player, market, line): the last same-run pair before kickoff. A game is one meeting in its own week
+    (amendment 2026-12-22, docs/sharp_soft_confirm.md); amended=False is the code as first frozen, which took the week from the file name
+    and kept only the last meeting of two teams."""
     rows = []
     for f in sorted((LIVE / "openmarkets").glob("*.csv.gz")):
         wk = int(f.name.split("_w")[1].split(".")[0])
         pf = LIVE / "parlay" / f.name.replace(".csv.gz", ".json.gz")
-        if wk not in weeks or not pf.exists():
+        if (not amended and wk not in weeks) or not pf.exists():
             continue
         t = _run_time(f.name)
         raw = json.loads(gzip.open(pf).read())
@@ -60,15 +70,19 @@ def candidates(weeks: range) -> pl.DataFrame:
             k = kick.get(r["game"])
             if k is None or t >= k:
                 continue
+            if amended and game_week(k) not in weeks:
+                continue
             ex = r["p_over"] / (r["p_over"] + r["p_under"])
             book = no_vig_over(r["over"], r["under"])
             gap = (ex - book) * 100
             side = "over" if gap > 0 else "under"
-            rows.append({"run": t, "week": wk, "venue": r["venue"], "game": r["game"], "nkey": r["nkey"], "market": r["market"],
+            rows.append({"run": t, "week": game_week(k) if amended else wk, "venue": r["venue"], "game": r["game"], "nkey": r["nkey"], "market": r["market"],
                          "line": r["line"], "side": side, "gap": abs(gap), "odds": r["over"] if side == "over" else r["under"],
                          "avail": r["avail_over"] if side == "over" else r["avail_under"]})
     d = pl.DataFrame(rows)
-    return d.sort("run").group_by("venue", "game", "nkey", "market", "line", maintain_order=True).last()
+    if not d.height:
+        return d
+    return d.sort("run").group_by(*(["week"] if amended else []), "venue", "game", "nkey", "market", "line", maintain_order=True).last()
 
 
 def grade(c: pl.DataFrame) -> pl.DataFrame:
@@ -111,11 +125,11 @@ def select(g: pl.DataFrame, venue: str, t: float, size: float) -> pl.DataFrame:
     if venue != "any":
         return x.filter(pl.col("venue") == venue)
     # one bet per prop: the largest gap across venues
-    return x.sort("gap", descending=True).unique(["game", "nkey", "market", "line"], keep="first")
+    return x.sort("gap", descending=True).unique(["week", "game", "nkey", "market", "line"], keep="first")
 
 
 def explore() -> None:
-    g = grade(candidates(range(5, 9)))
+    g = grade(candidates(range(5, 9), amended=False))        # the exploration stays as it was run
     L = [f"Sharp vs soft, explore 2026 weeks 5-8 (docs/five_signals_preregistration.md). Graded candidates: {g.height}; "
          f"pushes {g.filter(pl.col('result') == 'push').height}. ROI per bet; interval week-clustered 95% (descriptive).", ""]
     L.append(f"{'venue':<11}{'T':>4}{'size':>6}{'bets':>7}{'weeks':>7}{'won':>8}{'ROI':>9}   interval")
@@ -139,19 +153,20 @@ RULES = [("E1_kalshi_gap3_size20", "kalshi", 3, 20), ("E2_bettoredge_gap3", "bet
 def confirm(interim: bool = False) -> None:
     """Weeks 9-18 with the frozen RULES. PASS: n >= 30 in >= 5 weeks and the week-clustered ROI interval
     (one-sided 0.025 / len(RULES)) has its lower end above 0. With interim=True the table is descriptive."""
-    g = grade(candidates(range(9, 19)))
+    sets = {"": candidates(range(9, 19)), " (code as first frozen, not the verdict)": candidates(range(9, 19), amended=False)}
     L = [f"# Sharp vs soft: {'INTERIM (descriptive only)' if interim else 'confirm'} 2026 weeks 9-18", "",
-         "Rules frozen in docs/sharp_soft_confirm.md. Interval: week-clustered, one-sided 0.025/2.", "",
+         "Rules frozen in docs/sharp_soft_confirm.md, amended 2026-12-22 (each game in its own week). Interval: week-clustered, one-sided 0.025/2.", "",
          "| Rule | Bets | Weeks | Won | ROI | Interval | Verdict |", "|---|---|---|---|---|---|---|"]
-    for name, v, t, size in RULES:
+    for (tag, c), (name, v, t, size) in itertools.product([(k, grade(x) if x.height else x) for k, x in sets.items()], RULES):
+        g, first = c, bool(tag)
         b = select(g, v, t, size).filter(pl.col("result") != "push") if g.height else g
         if b.height < 2:
-            L.append(f"| {name} | {b.height} | | | | | |")
+            L.append(f"| {name}{tag} | {b.height} | | | | | |")
             continue
         m, lo, hi = roi_ci(b, 0.025 / len(RULES))
         ok = b.height >= 30 and b["week"].n_unique() >= 5 and lo > 0
-        L.append(f"| {name} | {b.height} | {b['week'].n_unique()} | {(b['result'] == 'win').mean():.1%} | {m:+.1%} | "
-                 f"{lo:+.1%} to {hi:+.1%} | {'' if interim else ('**PASS**' if ok else '**FAIL**')} |")
+        L.append(f"| {name}{tag} | {b.height} | {b['week'].n_unique()} | {(b['result'] == 'win').mean():.1%} | {m:+.1%} | "
+                 f"{lo:+.1%} to {hi:+.1%} | {'' if interim or first else ('**PASS**' if ok else '**FAIL**')} |")
     (config.ROOT / "docs" / "sharp_soft_report.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

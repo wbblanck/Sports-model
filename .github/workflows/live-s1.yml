@@ -37,8 +37,9 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then STEP="${{ github.event.inputs.step }}";
           else case "${{ github.event.schedule }}" in "7 14 * * 1"|"33 15 * * 2"|"7 14 * * 3") STEP=grade;; *) STEP=run;; esac; fi
           python scripts/live_s1.py "$STEP"
-          [ "$STEP" = run ] && python scripts/live_s1.py grade || true
+          if [ "$STEP" = run ]; then python scripts/live_s1.py grade; fi
       - name: Props mix (docs/mix_live_rules.md)
+        id: mix
         # Unvalidated tracker; scores the ParlayAPI DraftKings snapshot this run just saved. Never stops the S1 run.
         if: always()
         continue-on-error: true
@@ -46,9 +47,12 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then STEP="${{ github.event.inputs.step }}";
           else case "${{ github.event.schedule }}" in "7 14 * * 1"|"33 15 * * 2"|"7 14 * * 3") STEP=grade;; *) STEP=run;; esac; fi
-          [ "$STEP" = run ] && python scripts/mix_live.py run || true
-          python scripts/mix_live.py grade
+          BAD=0
+          if [ "$STEP" = run ]; then python scripts/mix_live.py run || BAD=1; fi
+          python scripts/mix_live.py grade || BAD=1
+          exit $BAD
       - name: Pinnacle board and props CLV (docs/props_clv_rules.md)
+        id: pinn
         # Display and record only: Pinnacle's prop board for the dashboard column (1 PinnRadar request per run) and CLV
         # per mix pick from the close snapshots. Never reads into or changes a pick; never stops the run.
         if: always()
@@ -58,22 +62,20 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then STEP="${{ github.event.inputs.step }}";
           else case "${{ github.event.schedule }}" in "7 14 * * 1"|"33 15 * * 2"|"7 14 * * 3") STEP=grade;; *) STEP=run;; esac; fi
-          [ "$STEP" = run ] && python scripts/props_close.py board || true
-          python scripts/props_close.py clv
+          BAD=0
+          if [ "$STEP" = run ]; then python scripts/props_close.py board || BAD=1; fi
+          python scripts/props_close.py clv || BAD=1
+          exit $BAD
       - name: Weekly recap
         if: always() && (github.event.schedule == '33 15 * * 2' || github.event.schedule == '7 14 * * 3' || github.event.inputs.step == 'grade')
         continue-on-error: true
         run: python scripts/recap.py
-      - name: Dashboard page
-        if: always()
-        continue-on-error: true
-        run: python scripts/dashboard.py
       - name: Commit
         if: always()
         run: |
           git config user.name "nfl-betting-model"
           git config user.email "nfl-betting-model@users.noreply.github.com"
-          for f in data/live/s1_picks_2026.csv data/live/s1_runs_2026.csv data/live/s1_record_2026.csv data/live/s1pa_picks_2026.csv data/live/s1pa_runs_2026.csv data/live/s1pa_record_2026.csv data/live/ats_runs_2026.csv data/live/ats_record_2026.csv data/live/s1_bestprice_2026.csv data/live/s1_yv_2026.csv data/live/s1_yv_record_2026.csv data/live/ats_yv_runs_2026.csv data/live/ats_yv_record_2026.csv data/live/mix_props_2026.csv data/live/mix_runs_2026.csv data/live/mix_record_2026.csv data/live/mix_bestprice_2026.csv docs/mix_live.md docs/s1_live.md docs/s1_dashboard.html; do
+          for f in data/live/s1_picks_2026.csv data/live/s1_runs_2026.csv data/live/s1_record_2026.csv data/live/s1pa_picks_2026.csv data/live/s1pa_runs_2026.csv data/live/s1pa_record_2026.csv data/live/ats_runs_2026.csv data/live/ats_record_2026.csv data/live/s1_bestprice_2026.csv data/live/s1_yv_2026.csv data/live/s1_yv_record_2026.csv data/live/ats_yv_runs_2026.csv data/live/ats_yv_record_2026.csv data/live/mix_props_2026.csv data/live/mix_runs_2026.csv data/live/mix_record_2026.csv data/live/mix_bestprice_2026.csv docs/mix_live.md docs/s1_live.md; do
             [ -f "$f" ] && git add "$f"
           done
           [ -d data/live/close ] && git add data/live/close
@@ -88,7 +90,7 @@ jobs:
           [ -d docs/recaps ] && git add docs/recaps
           [ -f data/live/recap_ledger_2026.csv ] && git add data/live/recap_ledger_2026.csv
           git commit -m "S1 live: ${{ github.event.schedule || github.event.inputs.step }}" || exit 0
-          for i in 1 2 3 4; do git pull --rebase -X ours origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((2**i)); done
+          bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}" ours
       - name: Pages build (one dispatch, no wait)
         if: always() && github.event.inputs.pages == 'true'
         continue-on-error: true
@@ -99,4 +101,8 @@ jobs:
         if: always()
         run: |
           # The run itself carries on (other records, dashboard, commit); this step turns the job red so GitHub emails Will.
-          if [ -f data/live/tmp/ALERT ]; then cat data/live/tmp/ALERT; exit 1; fi
+          BAD=0
+          if [ -f data/live/tmp/ALERT ]; then cat data/live/tmp/ALERT; BAD=1; fi
+          if [ "${{ steps.mix.outcome }}" = failure ]; then echo "::error::props mix failed (run or grade)"; BAD=1; fi
+          if [ "${{ steps.pinn.outcome }}" = failure ]; then echo "::error::Pinnacle board or props CLV failed"; BAD=1; fi
+          exit $BAD

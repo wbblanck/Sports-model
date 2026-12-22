@@ -29,4 +29,4 @@ jobs:
           git config user.email "nfl-betting-model@users.noreply.github.com"
           git add data/live/sharp_coverage || exit 0
           git commit -m "sharp: coverage snapshot" || exit 0
-          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((2**i)); done
+          bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"

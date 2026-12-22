@@ -84,7 +84,7 @@ def test_build_with_results_and_empty(tmp_path):
     assert "Cumulative units" in page and "polyline" in page          # a graded pick draws the cumulative line
     empty = tmp_path / "empty"
     empty.mkdir()
-    assert "S1 Live Tracker" in D.build(D.load(empty), NOW)       # no files at all: a page, not a crash
+    assert "NFL model trackers" in D.build(D.load(empty), NOW)       # no files at all: a page, not a crash
 
 
 def test_coverage_context_only_from_tables_before_the_picks_week(tmp_path):
@@ -304,7 +304,7 @@ def test_engine_preview_section_provisional_and_escaped():
     df = pl.DataFrame({"engine": ["A"], "week": ["11"], "kickoff_et": ["2026-11-19 20:15"], "player": ["<y>"], "market": ["rec"],
                        "line": ["4.5"], "side": ["Under"], "p": ["0.6"], "all_in": ["0.5"], "edge": ["0.1"],
                        "book_fetched_utc": ["2026-11-19T22:00:00Z"]})
-    h = D.preview_section((df, {"run_utc": "2026-11-19T22:05:00+00:00"}))
+    h = D.preview_section((df, {"run_utc": "2026-11-19T22:05:00+00:00"}), now=dt.datetime(2026, 11, 19, 22, 10, tzinfo=dt.timezone.utc))
     assert "Provisional" in h and "&lt;y&gt;" in h and "1 sides" in h
 
 
@@ -388,9 +388,46 @@ def test_shadow_preview_is_worded_for_models_and_leaves_the_engine_view_alone():
             "market_id", "book_stamp", "book_fetched_utc"]
     df = pl.DataFrame(rows, schema=cols, orient="row")
     run = {"run_utc": "2026-12-11T00:41:00+00:00"}
-    h = D.preview_section((df, run), D.SHADOW_NAMES, True)
+    h = D.preview_section((df, run), D.SHADOW_NAMES, True, dt.datetime(2026, 12, 11, 0, 45, tzinfo=dt.timezone.utc))
     assert "B-1.2 and T-props-2 sides before kickoff" in h and "Both models agree" in h and "Engine B-1.2 (shadow)" in h
     assert "needs a Claude session" in h or "not refreshed by Refresh all" in h
-    e = D.preview_section((df.with_columns(pl.col("engine").replace({"B12": "A", "T2": "B"})), run))
+    e = D.preview_section((df.with_columns(pl.col("engine").replace({"B12": "A", "T2": "B"})), run), now=dt.datetime(2026, 12, 11, 0, 45, tzinfo=dt.timezone.utc))
     assert "Both engines agree" in e and "Engine sides before kickoff" in e and "Both models" not in e
     assert "No model sides yet" in D.preview_section((pl.DataFrame(), None), D.SHADOW_NAMES, True)
+
+
+def test_engine_preview_drops_games_that_kicked_off_and_says_why_a_game_has_no_sides():
+    base = {"engine": "A", "week": "15", "market": "rec", "line": "4.5", "side": "Under", "p": "0.6", "all_in": "0.5", "edge": "0.1",
+            "book_fetched_utc": "2026-12-20T17:00:00Z"}
+    df = pl.DataFrame([dict(base, game_id="g1", kickoff_et="2026-12-20 13:00", player="Early Man"),
+                       dict(base, game_id="g2", kickoff_et="2026-12-20 20:20", player="Late Man")])
+    run = {"run_utc": "2026-12-20T17:05:00+00:00", "games_without_sides": [
+        {"game_id": "2026_15_NE_KC", "kickoff_et": "2026-12-21 20:15", "newest_book_utc": None, "why": "injury report <too old>"},
+        {"game_id": "2026_15_AA_BB", "kickoff_et": "2026-12-20 13:00", "newest_book_utc": None, "why": "already played"}]}
+    h = D.preview_section((df, run), now=dt.datetime(2026, 12, 20, 21, 0, tzinfo=dt.timezone.utc))     # 4:00 PM ET
+    assert "Late Man" in h and "Early Man" not in h and "1 sides in 1 game that have kicked off" in h
+    assert "NE at KC" in h and "injury report &lt;too old&gt;" in h and "already played" not in h
+    h = D.preview_section((df, run), now=dt.datetime(2026, 12, 22, 12, 0, tzinfo=dt.timezone.utc))
+    assert "No engine sides for a game still to come" in h and "Late Man" not in h
+
+
+def test_ats_card_shows_the_official_result_only_after_kickoff():
+    g = {"game_id": "x", "result_ats": "W", "side": "PIT", "best_line": "2.5", "side_is_home": "true", "clv": "0.5"}
+    assert D.ats_state({}, g, False) == ""
+    assert "Kicked off" in D.ats_state({}, None, True) and "Kicked off" in D.ats_state({}, dict(g, result_ats="pending"), True)
+    h = D.ats_state({}, g, True)
+    assert "✓ W at −2.5" in h and "value +0.5 points" in h and "PIT −2.5, covered" in h
+
+
+def test_px_line_hand_cases():
+    raw = '[0.56633, 417.38, "2026-12-20T21:31:00Z"]'
+    assert "ProphetX cheaper" in D.px_line(raw, 0.56733) and "0.1¢ per $1 cheaper" in D.px_line(raw, 0.56733)
+    assert "not cheaper" in D.px_line(raw, 0.55) and "ProphetX cheaper" not in D.px_line(raw, 0.55)
+    assert D.px_line("", 0.5) == "" and D.px_line("junk", 0.5) == "" and D.px_line('[0.5, 2, "2026-12-20T21:31:00Z"]', 0.6) == ""   # $2 behind it
+
+
+def test_outliers_tab_leaves_out_started_games_and_says_2026_cannot_be_judged():
+    cur = pl.DataFrame({"poll_utc": ["2026-12-20T21:34:12Z"], "side_id": ["a"], "starts": ["2026-12-20T21:25:00Z"]})
+    h = D.outliers_section({"out_cur": cur}, dt.datetime(2026, 12, 21, tzinfo=dt.timezone.utc))
+    assert "All 1 sides from the newest poll" in h and "could not be judged in 2026" in h
+    assert "No poll yet" in D.outliers_section({"out_cur": pl.DataFrame()}, NOW)
