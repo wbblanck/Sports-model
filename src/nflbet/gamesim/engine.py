@@ -138,6 +138,10 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
         P_ = {k: np.zeros((N, 2, K), np.int16) for k in ("tgt", "rec", "ryd")}
         P_.update({k: np.zeros((N, 2, Kc), np.int16) for k in ("car", "uyd")})
         P_.update({k: np.zeros((N, 2), np.int16) for k in ("cmp", "pyd")})
+        # record only, from the same plays (no random number is drawn for them): touchdowns, interceptions, longest gains
+        P_.update({k: np.zeros((N, 2, K), np.int16) for k in ("rtd", "rlng")})
+        P_.update({k: np.zeros((N, 2, Kc), np.int16) for k in ("utd", "ulng")})
+        P_.update({k: np.zeros((N, 2), np.int16) for k in ("ptd", "int", "clng")})
     st_ = {k: 0.0 for k in ('snap', 'd3', 'c3', 'yds', 'td', 'fg', 'fga', 'punt', 'int', 'fum', 'sack', 'comp', 'inc', 'run', 'scr', 'pen', 'tod')}
     for _ in range(max_steps):
         act = ~done
@@ -343,6 +347,14 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
                     scored_td |= pick6
                 turnover |= intc
             td = play & ~intc & ~inc & (yards >= yl) & ~fum
+            if roster is not None:
+                for m_, k_lng, k_td, slot in ((comp, "rlng", "rtd", ri), (run, "ulng", "utd", ci), (scr, "ulng", "utd", np.zeros(N, int))):
+                    a_, b_, c_ = ar[m_], p[m_], slot[m_]
+                    P_[k_lng][a_, b_, c_] = np.maximum(P_[k_lng][a_, b_, c_], yi[m_])
+                    P_[k_td][ar[m_ & td], p[m_ & td], slot[m_ & td]] += 1
+                P_["clng"][ar[comp], p[comp]] = np.maximum(P_["clng"][ar[comp], p[comp]], yi[comp])
+                P_["ptd"][ar[comp & td], p[comp & td]] += 1
+                P_["int"][ar[intc], p[intc]] += 1
             safety = play & ~intc & (yl - yards >= 100)
             # fumble: other team at the spot
             fm = fum & ~td & ~safety

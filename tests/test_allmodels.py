@@ -146,3 +146,30 @@ def test_past_games_are_only_earlier_ones_and_the_transformer_learns_from_them()
     pred, epochs = TF.fit_predict(np.ones((len(rows), 2), np.float32), seq, mask, y, season, 2021, 0, False, max_epochs=30)
     te = season == 2021
     assert np.mean((pred - y[te]) ** 2) < 0.4 * np.var(y[te]) and epochs >= 1
+
+
+def test_simulator_events_follow_the_counts():
+    import sim_events as SE
+    rng = np.random.default_rng(0)
+    pool = np.arange(1.0, 41.0)
+    n = np.array([0] * 100 + [1] * 4000 + [8] * 4000)
+    best = SE.longest(rng, n, pool, pool.mean())
+    assert best[:100].max() == 0 and abs(best[100:4100].mean() - 20.5) < 1 and best[4100:].mean() > 33
+    smp = {"rec": np.full(4000, 6), "rush_att": np.full(4000, 10), "pass_att": np.full(4000, 40), "pass_cmp": np.full(4000, 25)}
+    pools = {("rec", "QB"): pool, ("rush", "QB"): pool, "cmp": pool}
+    ev = SE.add_events(smp, {"pos": "QB", "ypr": 20.5, "ypc": 20.5, "ypcmp": 20.5},
+                       {"rush": 0.1, "rec": 0.0, "pass": 0.08, "int": 0.025}, pools, rng)
+    assert abs(ev["tds"].mean() - 1.0) < 0.05 and abs(ev["pass_td"].mean() - 2.0) < 0.1 and abs(ev["pass_int"].mean() - 1.0) < 0.08
+    assert ev["long_cmp"].mean() > ev["long_rec"].mean()
+
+
+def test_play_simulator_records_scoring_without_changing_anything_else():
+    import sim_events as SE
+    sims = 3
+    res = {k: np.zeros((sims, 2, 2), np.int16) for k in ("rtd", "rlng", "utd", "ulng")}
+    res.update({k: np.zeros((sims, 2), np.int16) for k in ("ptd", "int", "clng")})
+    res["rtd"][:, 1, 0], res["utd"][:, 1, 0], res["rlng"][:, 1, 0], res["ulng"][:, 1, 0] = 1, 2, 30, -2
+    pair = ({"rec_ids": [], "rus_ids": [], "qb": "x"}, {"rec_ids": ["a"], "rus_ids": ["a"], "qb": "q"})
+    ev = SE.play_events(res, pair, 1, "a")
+    assert ev["tds"].tolist() == [3.0] * 3 and ev["long_rec"].tolist() == [30.0] * 3 and ev["long_rush"].tolist() == [0.0] * 3
+    assert SE.play_events(res, pair, 1, "nobody") == {}
