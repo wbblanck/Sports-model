@@ -46,5 +46,6 @@ Will (2026-12-06), on being told TabPFN's pass_yds and rush_yds also failed thei
 ## Amendment 4 (2026-12-22, before the graded run and before any week-18 game): the "after week 18" check
 The grader decided that week 18 was over from `data/live/props_track_forecasts/2026_w18/manifest.json`, a folder Amendment 3
 removed, so `--run-once` would always have refused. It now reads the nflverse schedule and refuses until one day after the last
-week-18 kickoff, whether or not any week-18 forecast was saved. Sample, statistic, comparisons and pass rule are unchanged.
-
+week-18 kickoff, whether or not any week-18 TabPFN forecast was saved. So that the one run is not used up on part of the data,
+it also refuses until Engine B-1.1 forecasts exist for each of weeks 14-18 and nflverse has player stats and snap counts for every
+game of those weeks. Sample, statistic, comparisons and pass rule are unchanged.

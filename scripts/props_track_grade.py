@@ -38,6 +38,19 @@ def week18_over(schedules: pl.DataFrame, now: dt.datetime) -> bool:
     return g.height > 0 and now - FO.kickoff_utc(g["kickoff"].max()) > dt.timedelta(days=1)
 
 
+def unready(schedules: pl.DataFrame, stats: pl.DataFrame, snaps: pl.DataFrame) -> list[str]:
+    """What the one graded run still lacks: engine forecasts for each week, stats and snap counts for each game. All of these can
+    be made or published later; a TabPFN forecast cannot, so a week without one does not hold the run."""
+    out = [f"no engine forecasts for week {w}" for w in WEEKS
+           if not (LIVE / "engine_forecasts" / f"{SEASON}_w{w:02d}" / "forecasts.parquet").exists()]
+    games = set(FA.games(schedules).filter((pl.col("season") == SEASON) & pl.col("week").is_in(WEEKS))["game_id"])
+    for name, t in (("player stats", stats), ("snap counts", snaps)):
+        gap = sorted(games - set(t["game_id"]))
+        if gap:
+            out.append(f"no {name} for {len(gap)} games, first {gap[0]}")
+    return out
+
+
 def hist_cdf(values: np.ndarray, counts: np.ndarray, kmax: int) -> np.ndarray:
     """CDF on 0..kmax from a histogram of simulated outcomes (value, count) for one player-game."""
     out = np.zeros(kmax + 1)
@@ -162,9 +175,14 @@ def main() -> int:
         return 2
     dirty = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     import nflreadpy as nr
-    late = week18_over(nr.load_schedules([SEASON]), dt.datetime.now(dt.timezone.utc))
+    schedules = nr.load_schedules([SEASON])
+    late = week18_over(schedules, dt.datetime.now(dt.timezone.utc))
     if RESULT.exists() or dirty or not late:
         print(f"REFUSED: result exists={RESULT.exists()}, uncommitted changes={bool(dirty)}, last week-18 kickoff over a day ago={late}")
+        return 1
+    lacking = unready(schedules, nr.load_player_stats([SEASON]), nr.load_snap_counts([SEASON]))
+    if lacking:
+        print("REFUSED: " + "; ".join(lacking))
         return 1
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     res, _ = run(WEEKS, N.read("players"))
