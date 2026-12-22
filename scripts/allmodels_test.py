@@ -223,8 +223,11 @@ def b11_runs():
 
 def stage_base() -> None:
     parts = []
+    n_frame = TN.frame(TEST)          # the eight new markets' baselines as Test N computed them: player history from 2023
     for m in MARKETS:
-        d = rows(m).select("player_id", "game_id").join(frame(), on=["player_id", "game_id"], how="left", maintain_order="left")
+        source = frame() if m in SIX or m == "pass_cmp" else n_frame
+        d = rows(m).select("player_id", "game_id").join(source, on=["player_id", "game_id"], how="left", maintain_order="left")
+        assert d["season"].null_count() == 0, m
         cdf = baseline_rows(m, d)
         parts.append(scored("baseline", m, d, cdf_score(m, cdf, truth(m, d))))
     runs, df, masks = b11_runs()
@@ -247,8 +250,12 @@ def stage_base() -> None:
         t = old.filter((pl.col("engine") == e) & (pl.col("market") == m))
         d = rows(m).select("player_id", "game_id").join(t, on=["player_id", "game_id"], how="left", maintain_order="left")
         assert d["engine_score"].null_count() == 0 and t.height == d.height, f"{m}: rows differ from Test N's"
-        base = float(parts[MARKETS.index(m)]["score"].mean())
-        assert DRY or abs(base - d["baseline_score"].mean()) < 1e-6, f"{m}: baseline differs from Test N's"
+        same = rows(m).select("player_id", "game_id", "outcome").join(n_frame, on=["player_id", "game_id"], how="left",
+                                                                        maintain_order="left")
+        real = cdf_score(m, baseline_rows(m, same), same["outcome"].to_numpy().astype(float))        # already recorded
+        gap = np.abs(real - d["baseline_score"].to_numpy())
+        print(f"{m}: baseline as recorded in Test N, largest row difference {gap.max():.1e}", flush=True)
+        assert gap.max() < 1e-6, f"{m}: baseline differs from Test N's"
         per = np.zeros(d.height) if DRY else d["engine_score"].to_numpy()
         parts.append(scored(f"{live_of(m)} live", m, d, per))
     save("base", parts)

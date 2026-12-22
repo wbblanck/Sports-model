@@ -123,3 +123,8 @@ reproduce Test S's recorded scores; R-props-1, CatBoost, Engine B's heads, B-G a
 2022-2023 explore numbers (each stage stops if not); a planted gain is found and noise is not (`tests/test_allmodels.py`);
 a fresh reviewer of the code. Then each stage is run once, then `report` once. A fault found after any score has been seen
 is fixed only by a dated amendment here, with both versions reported.
+
+## Note, 2026-12-22: one fix after the freeze, before any model's score existed
+The first comparator stage stopped on its own check: the frozen baselines of pass_rush_yds, rush_rec_yds and long_rec did
+not equal Test N's on 29 rows, because Test N built a player's history from 2023 on and this code from 2011 on. The eight
+new markets' baselines are now computed as Test N did. Only the `rows` stage (rows and outcomes) had been saved.
