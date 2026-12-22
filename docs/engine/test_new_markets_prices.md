@@ -42,3 +42,10 @@ carry no timestamps. No exchange fee. Paper side: engine probability at least 0.
 | Engine B-1.1 | rushing + receiving yards | 2025 | 159 | 91 | +12.2 | +7.7% (-7.2% to +23.0%) |
 
 Lines left out: fails the price screens 132; one side missing 4; prop: player has no forecast (not on the active list) 2,006. Lines of players without a forecast or who did not play: Engine A-1.0 (events-0.1) anytime TD 605; Engine A-1.0 (events-0.1) passing TDs 0; Engine A-1.0 (events-0.1) interceptions thrown 0; Engine A-1.0 (events-0.1) passing + rushing yards 0; Engine A-1.0 (events-0.1) rushing + receiving yards 1; Engine B-1.1 passing + rushing yards 652; Engine B-1.1 rushing + receiving yards 1,788.
+
+## Checks after the run (added 2026-12-22)
+- A fresh reviewer reproduced the sides, wins, profit, ROI and log-loss differences from the rows file.
+- **12 anytime TD rows are another player's line.** A player not on the active list was matched by last name and first
+  initial to a teammate or opponent (for example Jermar Jefferson's line on Justin Jefferson). Without them Engine A's
+  anytime TD is 2,295 sides, -289.3 units, -12.6% (table: 2,303, -297.3, -12.9%). The other fallback matches in this look
+  are nicknames. Test M uses the same name rule; its 27 fallback matches in the saved weeks are all nicknames.

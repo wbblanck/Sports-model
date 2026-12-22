@@ -47,3 +47,26 @@ Anytime TD: engine's average probability 27.7%, baseline's 27.4%, actual 28.5%. 
 | 60% to 100% | 19 | 62.4% | 57.9% |
 
 Anytime TD by position (rows, engine minus baseline): QB 323, +0.0065; RB 1,815, -0.0156; WR 2,766, -0.0064; TE 1,078, -0.0045.
+
+## Checks after the run (added 2026-12-22; descriptive, the verdicts above stand as registered)
+- A second fresh reviewer recomputed counts, means, differences and Holm from `data/backtests/engine_test_new_rows.csv.gz`
+  with its own code: the same 10 verdicts. It compared every outcome with nflverse: 3 of 1,115 longest completions differ
+  (plays with a lateral).
+- **"Baseline" does not always mean the player's own history.** For anytime TD, longest rush and longest completion
+  (E5) and interceptions (B5) the baseline chosen on 2022-2023 is an average over players of the same position and usage
+  level. None is a sportsbook price.
+- **Quarterback markets split by who threw first (a split chosen after seeing the result).** Engine minus baseline,
+  with a week-resampled 95% interval; negative favours the engine.
+
+| Engine | Market | Threw the team's first pass (rows) | Did not (rows) |
+|---|---|---|---|
+| A | passing TDs | -0.004 (-0.017 to +0.009), 1,011 | -0.330 (-0.427 to -0.220), 104 |
+| A | interceptions thrown | +0.000 (-0.009 to +0.010), 1,011 | -0.128 (-0.171 to -0.082), 104 |
+| A | longest completion | +0.083 (-0.086 to +0.254), 1,011 | -7.258 (-9.237 to -5.113), 104 |
+| A | passing + rushing yards | +1.684 (+0.064 to +3.335), 1,011 | -61.759 (-77.281 to -44.465), 104 |
+| B-1.1 | passing + rushing yards | -5.773 (-8.307 to -3.322), 297 | -38.604 (-64.276 to -14.755), 19 |
+
+  Engine A's passes in those four markets come from the rows of players who did not throw first. The engines are given
+  the game-day active list and the quarterback depth chart and the baselines are not; whether that is the reason was not
+  tested. The same split was not made for other positions.
+- The random seed used (as in the trackers' forecasts) is the same for every game of a season.
