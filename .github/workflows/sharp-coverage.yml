@@ -3,9 +3,6 @@ name: Sharp coverage snapshot
 # Tuesday after Monday night; scheduled runs only fire from main.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/fetch/sharp_coverage.py', '.github/workflows/sharp-coverage.yml']
 permissions:
   contents: write
 concurrency:

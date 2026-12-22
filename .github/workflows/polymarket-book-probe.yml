@@ -2,9 +2,6 @@ name: Polymarket book probe
 # Read-only: check the order book and BBO endpoints (scripts/audit/polymarket_book_probe.py).
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/polymarket_book_probe.py', '.github/workflows/polymarket-book-probe.yml']
 permissions:
   contents: write
 concurrency:

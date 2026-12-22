@@ -115,7 +115,8 @@ is not started until that file is committed. If the power file shows the confirm
 ## Prospective log (2026 weeks 16-18; record only, no test, no pick)
 Before each game's kickoff a manual run (no schedule, no pinger) saves the ESPN injury snapshot and the candidate
 probabilities from the frozen constants to `data/starter_prob/2026_wk<NN>.csv` (candidate, probability, status, kickoff
-time, snapshot time), committed. A game with no snapshot dated before its kickoff is excluded and counted. After week 18
+time, snapshot time), committed. (Dated note 2026-12-22, before the first log: the run may also be a step of the timer-started
+"Refresh all" run, on the first run of the week with a game within 90 minutes, docs/scheduler.md. Nothing else changes.) A game with no snapshot dated before its kickoff is excluded and counted. After week 18
 the same arms are graded against the realized dropback shares and the final margin. About 45 games contain only a few
 quarterback changes, so the log is descriptive: counts of games in which the dropback leader was not the top candidate,
 cross-entropy, Brier of the top candidate's probability, mean squared error of R, E, S, P, no p-value. The 2026 pbp for

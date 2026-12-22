@@ -2,9 +2,6 @@ name: OpenMarkets probe
 # Evidence only: public pages of openmarkets.ai (no login, no accounts).
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/openmarkets_props.py', '.github/workflows/openmarkets-probe.yml']
 permissions:
   contents: write
 jobs:

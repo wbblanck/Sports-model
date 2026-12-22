@@ -2,9 +2,6 @@ name: OddsPapi probe
 # Evidence only: Hard Rock Bet NFL spreads and player props via OddsPapi. Five requests of the free tier's 250/month.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/oddspapi_probe.py', '.github/workflows/oddspapi-probe.yml']
 permissions:
   contents: write
 concurrency:

@@ -2,9 +2,6 @@ name: Best price dry run
 # Read-only: the best-price record on live prices with this week's DK props as stand-in picks (no S1 record touched).
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/bestprice_dryrun.py', 'src/nflbet/props/bestprice.py', 'src/nflbet/sources/venues.py', 'src/nflbet/sources/http.py', 'src/nflbet/sources/ids.py', 'src/nflbet/quant/**', '.github/workflows/bestprice-dryrun.yml']
 permissions:
   contents: write
 concurrency:

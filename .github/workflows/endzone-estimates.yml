@@ -2,9 +2,6 @@ name: EndzoneAPI price check
 # Evidence only: estimate_only prices for prop-call variants (free; stops if anything is charged).
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/endzone_estimates.py', '.github/workflows/endzone-estimates.yml']
 permissions:
   contents: write
 concurrency:

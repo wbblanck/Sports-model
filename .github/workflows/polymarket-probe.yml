@@ -1,9 +1,6 @@
 name: Polymarket probe
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/polymarket_probe.py', 'scripts/polymarket_compare.py', '.github/workflows/polymarket-probe.yml']
 permissions:
   contents: write
 concurrency:

@@ -2,9 +2,6 @@ name: Kalshi probe
 # Read-only: Kalshi's public API vs OpenMarkets' Kalshi prices (scripts/audit/kalshi_probe.py). No Kalshi key.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/kalshi_probe.py', '.github/workflows/kalshi-probe.yml']
 permissions:
   contents: write
 concurrency:

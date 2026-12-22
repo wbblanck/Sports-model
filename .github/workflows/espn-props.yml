@@ -2,9 +2,6 @@ name: ESPN props
 # ESPN BET player props (open and final line) for 2024 and 2025 -> data/espn/espn_props_<season>.csv
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/fetch/espn_props.py', '.github/workflows/espn-props.yml']
 permissions:
   contents: write
 jobs:
