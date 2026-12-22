@@ -143,7 +143,8 @@ def bestprice_record(picks: pl.DataFrame, an_path, pa: pl.DataFrame | None, week
     try:
         quotes = Bp.fetch_quotes(picks, week, when, extra_lines=True)  # few picks: alternate lines are cheap
         yv_s1_record(picks, quotes, when)
-        rows = Bp.record(picks, an_path, pa, week, when, quotes=quotes)
+        rows = Bp.record(picks, an_path, pa, week, when, quotes=quotes,
+                         pickem=Pa.parse_pickem(_PA_ROWS) if _PA_ROWS else None)
         if rows is None or not rows.height:
             return
         Lv.append(rows, BEST)
