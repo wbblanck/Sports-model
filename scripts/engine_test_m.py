@@ -240,7 +240,7 @@ def main() -> int:
     res, df = compute(WEEKS, players)
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     res["commit"] = head
-    L = [f"# Test M: engines A-1.0 and B-1.0 vs DraftKings, {SEASON} weeks {WEEKS[0]}-{WEEKS[-1]}", "",
+    L = [f"# Test M: engines A-1.0 and B-1.1 vs DraftKings, {SEASON} weeks {WEEKS[0]}-{WEEKS[-1]}", "",
          "Pre-registration: docs/engine_preregistration.md (amendment of 2026-11-17). Written by `scripts/engine_test_m.py`",
          f"at commit `{head[:10]}`, once. {df.height:,} props over {res['weeks']} weeks; DraftKings log loss {res['dk_log_loss']:.4f}.", "",
          f"| Engine | Log loss | Engine minus DraftKings ({100 * (1 - LEVEL):.1f}% interval) | Verdict |", "|---|---|---|---|"]
@@ -249,9 +249,10 @@ def main() -> int:
     L += ["", f"A minus B (reported, not tested): {res['a_minus_b'][0]:+.4f} ({res['a_minus_b'][1]:+.4f} to {res['a_minus_b'][2]:+.4f}).", "",
           "| Market | Props | DraftKings | A | B |", "|---|---|---|---|---|"]
     L += [f"| {m} | {r['n']:,} | {r['dk']:.4f} | {r['A']:.4f} | {r['B']:.4f} |" for m, r in res["by_market"].items()]
+    L += ["", "Dropped: " + "; ".join(f"{k} {v:,}" for k, v in sorted(res["drops"].items())) + "."]
+    RESULT.write_text(json.dumps(res, indent=1) + "\n")          # the one run is saved before anything extra is computed
+    REPORT.write_text("\n".join(L) + "\n")
     L += first_built_lines(WEEKS, players)
-    L += ["", "Dropped: " + "; ".join(f"{k} {v:,}" for k, v in sorted(drops.items())) + "."]
-    RESULT.write_text(json.dumps(res, indent=1) + "\n")
     REPORT.write_text("\n".join(L) + "\n")
     print("\n".join(L))
     return 0
