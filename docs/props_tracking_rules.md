@@ -42,3 +42,9 @@ Will (2026-12-06), on being told TabPFN's pass_yds and rush_yds also failed thei
 - Grading: the four B-1.1 markets are compared with the baseline only; pass_att and rush_att with both the baseline and B-1.1. The Holm family for the baseline comparison is six markets; for the B-1.1 comparison, two.
 - The dashboard's TabPFN tab shows only pass and rush attempts. The other four are on the Engine tab as before.
 - Consequence: the tracking list is now two TabPFN markets plus a record of what B-1.1 already does. That is what the evidence supports. Amendments 1-3 supersede the table above where they differ.
+
+## Amendment 4 (2026-12-22, before the graded run and before any week-18 game): the "after week 18" check
+The grader decided that week 18 was over from `data/live/props_track_forecasts/2026_w18/manifest.json`, a folder Amendment 3
+removed, so `--run-once` would always have refused. It now reads the nflverse schedule and refuses until one day after the last
+week-18 kickoff, whether or not any week-18 forecast was saved. Sample, statistic, comparisons and pass rule are unchanged.
+

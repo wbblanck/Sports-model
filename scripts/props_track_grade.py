@@ -21,6 +21,7 @@ import engine_b_tune as T
 import props_ml_explore as E
 from nflbet.config import ROOT
 from nflbet.engine import forecast as FO, scoring as S
+from nflbet.engine.features import facts as FA
 
 SEASON, WEEKS = 2026, (14, 15, 16, 17, 18)
 LIVE = ROOT / "data" / "live"
@@ -29,6 +30,12 @@ SOURCES = {"pass_att": ("tabpfn_forecasts", "T-props-1"), "rush_att": ("tabpfn_f
 B11_ONLY = tuple(m for m, (f, _) in SOURCES.items() if f is None)   # tracked model is Engine B-1.1 itself
 MARKETS = tuple(SOURCES)
 RESULT, REPORT = ROOT / "data" / "backtests" / "props_track_grade.json", ROOT / "docs" / "props_tracking_result.md"
+
+
+def week18_over(schedules: pl.DataFrame, now: dt.datetime) -> bool:
+    """True from one day after the last week-18 kickoff on the nflverse schedule; False while it lists no week-18 game."""
+    g = FA.games(schedules).filter((pl.col("season") == SEASON) & (pl.col("week") == WEEKS[-1]))
+    return g.height > 0 and now - FO.kickoff_utc(g["kickoff"].max()) > dt.timedelta(days=1)
 
 
 def hist_cdf(values: np.ndarray, counts: np.ndarray, kmax: int) -> np.ndarray:
@@ -154,12 +161,10 @@ def main() -> int:
         print(__doc__)
         return 2
     dirty = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
-    kicks = [FO.kickoff_utc(u["kickoff_et"]) for u in
-             (json.loads((LIVE / "props_track_forecasts" / f"{SEASON}_w18" / "manifest.json").read_text())["games"].values()
-              if (LIVE / "props_track_forecasts" / f"{SEASON}_w18" / "manifest.json").exists() else [])]
-    late = bool(kicks) and dt.datetime.now(dt.timezone.utc) - max(kicks) > dt.timedelta(days=1)
+    import nflreadpy as nr
+    late = week18_over(nr.load_schedules([SEASON]), dt.datetime.now(dt.timezone.utc))
     if RESULT.exists() or dirty or not late:
-        print(f"REFUSED: result exists={RESULT.exists()}, uncommitted changes={bool(dirty)}, week-18 forecasts saved and over a day old={late}")
+        print(f"REFUSED: result exists={RESULT.exists()}, uncommitted changes={bool(dirty)}, last week-18 kickoff over a day ago={late}")
         return 1
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     res, _ = run(WEEKS, N.read("players"))

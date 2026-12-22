@@ -1,4 +1,5 @@
 """Known-answer checks for the tracking grader (docs/props_tracking_rules.md)."""
+import datetime as dt
 import sys
 
 import numpy as np
@@ -83,3 +84,37 @@ def test_crps_of_histogram_matches_samples_estimator():
 def test_four_markets_are_tracked_as_b11_and_two_as_tabpfn():
     assert set(G.B11_ONLY) == {"pass_yds", "rush_yds", "rec", "rec_yds"}
     assert G.SOURCES["pass_att"] == G.SOURCES["rush_att"] == ("tabpfn_forecasts", "T-props-1")
+
+
+def _sched(rows):
+    cols = ["game_id", "season", "week", "game_type", "gameday", "gametime", "home_team", "away_team"]
+    return pl.DataFrame([dict(zip(cols, r)) for r in rows])
+
+
+def test_week18_over_waits_a_day_after_the_last_kickoff():
+    s = _sched([("2026_17_A_B", 2026, 17, "REG", "2027-01-03", "13:00", "KC", "BUF"),
+                ("2026_18_A_B", 2026, 18, "REG", "2027-01-09", "16:30", "KC", "BUF"),
+                ("2026_18_C_D", 2026, 18, "REG", "2027-01-10", "20:20", "NE", "MIA")])
+    at = lambda t: dt.datetime.fromisoformat(t).replace(tzinfo=dt.timezone.utc)
+    assert not G.week18_over(s, at("2027-01-09T23:00"))          # only the first week-18 game has kicked off
+    assert not G.week18_over(s, at("2027-01-12T01:00"))          # under a day after 20:20 ET (01:20 UTC on the 11th + 24 h)
+    assert G.week18_over(s, at("2027-01-12T01:30"))
+    assert not G.week18_over(s.filter(pl.col("week") == 17), at("2027-02-01T00:00"))      # no week-18 game listed
+
+
+def test_run_once_does_not_need_saved_week18_forecasts(monkeypatch, tmp_path, capsys):
+    import nflreadpy as nr
+    from nflbet.engine.data import nflverse as N
+    ran = []
+    over = _sched([("2026_18_A_B", 2026, 18, "REG", "2020-01-05", "13:00", "KC", "BUF")])
+    monkeypatch.setattr(nr, "load_schedules", lambda seasons: over)
+    monkeypatch.setattr(N, "read", lambda table: None)
+    monkeypatch.setattr(G, "run", lambda weeks, players: (ran.append(weeks) or {"markets": {}, "drops": {}, "tests": {}}, {}))
+    monkeypatch.setattr(G.subprocess, "run", lambda *a, **k: type("P", (), {"stdout": ""})())
+    monkeypatch.setattr(G, "LIVE", tmp_path)                      # no saved forecast of any kind
+    monkeypatch.setattr(G, "RESULT", tmp_path / "grade.json")
+    monkeypatch.setattr(G, "REPORT", tmp_path / "grade.md")
+    monkeypatch.setattr(sys, "argv", ["props_track_grade.py", "--run-once"])
+    assert G.main() == 0 and ran == [G.WEEKS] and (tmp_path / "grade.json").exists()
+    assert G.main() == 1 and len(ran) == 1                        # refused the second time
+
