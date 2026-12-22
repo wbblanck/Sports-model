@@ -230,3 +230,10 @@ injury report. Nothing below was chosen from those numbers; it only says how the
   2027 replacement are not adopted; a 2027 test would need its own pre-registration.
 - **Operational:** the Engine Test M workflow is not dispatched until this amendment is committed on `main`. Weeks 15-18 need a
   DraftKings and an injury snapshot stamped before each game's kickoff; a game without them leaves the sample.
+
+## Amendment 2026-12-22: the new prop markets (Test N) and one descriptive price look
+Will asked for the newly added markets to be backtested. `docs/engine_newmarkets_preregistration.md` holds a separate
+accuracy test of them on 2024-2025 (its own family of 10; Test S, M and E above are unchanged). Will also chose a
+**descriptive** comparison with 2024-2025 DraftKings lines for five of those markets, an exception to "prices tested
+prospectively only" for that look alone: no pass or fail, nothing tuned or added from it. Committed before any
+forecast or score of either was made.

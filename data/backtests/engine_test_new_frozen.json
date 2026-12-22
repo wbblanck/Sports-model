@@ -1,0 +1,30 @@
+{
+ "baselines_sha256": "d8103a3bdaacbacdd90b7f5f060ecd6abfa2f8edb5681034461f8b7e578fe6bf",
+ "params_sha256": {
+  "engine_A-1.0_params.pkl.gz": "2582642f8b4f829da12a644b8d958e8f765475d50ca08312759e143b281affe3",
+  "engine_A-1.0_events_params.pkl.gz": "78ff83e046c8b370663aee8319e426f553e6b88f10fe539e677ec7fe223d1aa0",
+  "engine_B-1.1_params.pkl.gz": "ff31851652f4ba634810f670bc4cb626c5ab5fa5cfa06dc1f78fe6710aba1ba9"
+ },
+ "sims": 4000,
+ "alpha": 0.05,
+ "tests": [
+  "A|tds",
+  "A|pass_td",
+  "A|pass_int",
+  "A|long_rec",
+  "A|long_rush",
+  "A|long_cmp",
+  "A|pass_rush_yds",
+  "A|rush_rec_yds",
+  "B|pass_rush_yds",
+  "B|rush_rec_yds"
+ ],
+ "tune_seasons": [
+  2022,
+  2023
+ ],
+ "test_seasons": [
+  2024,
+  2025
+ ]
+}
