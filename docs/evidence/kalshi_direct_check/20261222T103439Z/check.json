@@ -1,0 +1,231 @@
+{
+ "stamp": "20261222T103439Z",
+ "kalshi_read_utc": "2026-12-22T10:34:45Z",
+ "parse": {
+  "open_markets": 904,
+  "parsed": 904,
+  "unparsed": 0,
+  "duplicate_keys": 0,
+  "by_series": {
+   "KXNFLREC": 29,
+   "KXNFLRECYDS": 550,
+   "KXNFLRSHYDS": 208,
+   "KXNFLRSHATT": 3,
+   "KXNFLPASSYDS": 102,
+   "KXNFLPASSATT": 6,
+   "KXNFLPASSCOMP": 6
+  },
+  "fee": [
+   "quadratic|1"
+  ],
+  "floor_strike_mismatch": 0,
+  "floor_strike_examples": [],
+  "unparsed_examples": []
+ },
+ "openmarkets_read_utc": "2026-12-22T10:34:39Z",
+ "vs_openmarkets": {
+  "quotes": 1715,
+  "om_key_unparsed": 0,
+  "key_found": 1715,
+  "ticker_same": 1715,
+  "ticker_other": 0,
+  "ticker_not_in_direct": 0,
+  "price_same": 1699,
+  "size_same": 1,
+  "compared": 1715,
+  "misses": [],
+  "price_or_size_diffs": [
+   {
+    "ticker": "KXNFLRSHYDS-26DEC24HOUPHI-HOUWMARKS4-60",
+    "side": "over",
+    "direct": [
+     0.17,
+     442.31
+    ],
+    "om": [
+     0.17,
+     75.19
+    ]
+   },
+   {
+    "ticker": "KXNFLRECYDS-26DEC24HOUPHI-HOUXHUTCHINSON19-20",
+    "side": "over",
+    "direct": [
+     0.69,
+     38.0
+    ],
+    "om": [
+     0.69,
+     26.22
+    ]
+   },
+   {
+    "ticker": "KXNFLPASSATT-26DEC24HOUPHI-PHITMCKEE16-32",
+    "side": "under",
+    "direct": [
+     0.54,
+     74.0
+    ],
+    "om": [
+     0.54,
+     39.96
+    ]
+   },
+   {
+    "ticker": "KXNFLRSHYDS-26DEC24HOUPHI-HOUCSTROUD7-25",
+    "side": "over",
+    "direct": [
+     0.25,
+     86.0
+    ],
+    "om": [
+     0.25,
+     21.5
+    ]
+   },
+   {
+    "ticker": "KXNFLRECYDS-26DEC24HOUPHI-HOUXHUTCHINSON19-10",
+    "side": "under",
+    "direct": [
+     0.22,
+     73.0
+    ],
+    "om": [
+     0.22,
+     16.06
+    ]
+   },
+   {
+    "ticker": "KXNFLRECYDS-26DEC24HOUPHI-HOUDSCHULTZ86-10",
+    "side": "under",
+    "direct": [
+     0.21,
+     149.0
+    ],
+    "om": [
+     0.21,
+     32.97
+    ]
+   },
+   {
+    "ticker": "KXNFLRECYDS-26DEC24HOUPHI-HOUTDELL1-30",
+    "side": "under",
+    "direct": [
+     0.53,
+     47.0
+    ],
+    "om": [
+     0.53,
+     24.91
+    ]
+   },
+   {
+    "ticker": "KXNFLPASSYDS-26DEC24HOUPHI-PHITMCKEE16-275",
+    "side": "under",
+    "direct": [
+     0.94,
+     25.0
+    ],
+    "om": [
+     0.94,
+     23.5
+    ]
+   },
+   {
+    "ticker": "KXNFLPASSYDS-26DEC24HOUPHI-HOUCSTROUD7-200",
+    "side": "under",
+    "direct": [
+     0.37,
+     25.0
+    ],
+    "om": [
+     0.37,
+     9.25
+    ]
+   },
+   {
+    "ticker": "KXNFLPASSYDS-26DEC24HOUPHI-HOUCSTROUD7-150",
+    "side": "under",
+    "direct": [
+     0.17,
+     75.0
+    ],
+    "om": [
+     0.17,
+     12.75
+    ]
+   },
+   {
+    "ticker": "KXNFLREC-26DEC24HOUPHI-HOUNCOLLINS12-11",
+    "side": "over",
+    "direct": [
+     0.06,
+     35.0
+    ],
+    "om": [
+     0.06,
+     2.1
+    ]
+   },
+   {
+    "ticker": "KXNFLRECYDS-26DEC24HOUPHI-HOUTDELL1-90",
+    "side": "under",
+    "direct": [
+     0.97,
+     25.0
+    ],
+    "om": [
+     0.97,
+     24.25
+    ]
+   },
+   {
+    "ticker": "KXNFLRSHYDS-26DEC24HOUPHI-HOUCSTROUD7-20",
+    "side": "under",
+    "direct": [
+     0.72,
+     88.5
+    ],
+    "om": [
+     0.72,
+     63.72
+    ]
+   },
+   {
+    "ticker": "KXNFLRECYDS-26DEC24HOUPHI-HOUDSCHULTZ86-20",
+    "side": "over",
+    "direct": [
+     0.6,
+     19.0
+    ],
+    "om": [
+     0.6,
+     11.4
+    ]
+   },
+   {
+    "ticker": "KXNFLRECYDS-26DEC24HOUPHI-HOUTDELL1-70",
+    "side": "over",
+    "direct": [
+     0.15,
+     87.0
+    ],
+    "om": [
+     0.15,
+     13.05
+    ]
+   }
+  ]
+ },
+ "vs_books": {
+  "snapshot": "20261220T2131Z_w15.json.gz",
+  "sides": 0,
+  "kalshi_cheapest": 0,
+  "edge_cents_vs_best_book": {
+   "median": null,
+   "p10": null,
+   "p90": null,
+   "over_10c": 0
+  }
+ }
+}
