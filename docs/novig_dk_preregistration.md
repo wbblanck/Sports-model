@@ -2,7 +2,7 @@
 
 Will asked for it on 2026-12-22, beside E1 (DraftKings vs Kalshi) and E2 (DraftKings vs BettorEdge) of `docs/sharp_soft_confirm.md`.
 Written and committed before any result of this rule was computed. Code: `scripts/novig_dk_rule.py`, tests `tests/test_novig_dk_rule.py`.
-**Amendment 1, at the end, changes the house-cut method, the stats and the verdict. Where it differs from the text below, it applies.**
+**Amendment 2, at the end, is the current rule. It replaces the verdict and the bets of Amendment 1 and of the text below; prices, stats, weeks and grading stay.**
 Uses prices already being saved. It records no picks and places no orders.
 
 ## Rule
@@ -108,3 +108,38 @@ DraftKings' download.
 **Fresh review of this amendment, before the look-back was rerun.** The formulas, the Holm steps, the combined stats and the counts were recomputed and matched. Changed
 because of it: a gap of exactly 3 points now counts under every method (rounding noise had dropped four Shin bets, 216 before, 220 now), and closing-line value no longer
 falls back to an earlier price after the line moved. Not checked: DraftKings' and Novig's own rules for combined stats, overtime and voids.
+
+## Amendment 2 (2026-12-22): judge the price, not the bets
+Will asked how an expert statistician and betting researcher would review the rules, and said yes to the changes. No game of the test weeks has been played with both
+prices saved. **Seen before this amendment:** the look-back of Amendment 1 (returns of -2.2% to -5.7% over the four methods). **Not computed before it:** the judged
+number below, on any week.
+
+**Why.** If Novig's fair chance is exactly right, the flagged bets of weeks 10-15 return about 2% on average. A test on returns needs about 27,000 bets to see that at
+the strictest step; the test weeks give about 1,000.
+
+1. **Judged: does Novig's price add to DraftKings'?** One logistic regression over every prop both have at the same line: log-odds(over) = intercept per stat + b x
+   log-odds(DraftKings) + **c** x (log-odds(Novig) - log-odds(DraftKings)). c is Novig's weight: 0 means its difference from DraftKings says nothing about results, 1 means
+   it is right in full. The test is one-sided for c above zero: the week-clustered t statistic of the score at c = 0, t with weeks - 1 degrees of freedom
+   (`src/nflbet/quant/line_test.py`). Stats with under 50 props share the intercept of the smallest stat that has 50.
+2. **Only prices a bettor could have seen.** Novig must have been read before DraftKings was downloaded, and at most 30 minutes from DraftKings' own update time. Before,
+   Novig could be read later, with later news. Each prop counts once in the judged test, at its last such look before kickoff.
+3. **Four house-cut methods, one verdict.** The largest of the four p-values must be at or below 0.025/4 (fourth venue tried). Needing all four takes no further correction.
+   - **NOVIG ADDS TO DRAFTKINGS' PRICE:** at least 1,000 props in at least 5 weeks, and that p-value.
+   - **NOT SHOWN:** the same minimum, without it. **CANNOT BE JUDGED:** fewer props or weeks.
+4. **Reported, not judged: the bets.** The 3-point rule at DraftKings' price, now taken at the **first** gap a bettor could have seen, not the last price. Beside each return:
+   the return of betting the under on the same props whatever Novig says, the average return if Novig were exactly right, and closing-line value as in Amendment 1. A
+   verdict that Novig adds is not a verdict that these bets make money.
+
+**Counts, weeks 10-15 (no result read).** 1,075 props: 206, 589, 0, 0, 260 and 20 by week. Sides flagged: proportional 133, additive 158, power 160, Shin 158; for
+proportional, 112 of 133 are unders. If Novig were exactly right they would return 1.8% to 2.0% on average.
+
+**Power** (results made up on the saved prices, 21 weeks, 200 runs each; `python scripts/novig_dk_rule.py power`):
+
+| Props | c = 0 | c = 0.5 | c = 1 |
+|---|---|---|---|
+| 3,000 | 0% | 6% | 15% |
+| 5,000 | 0% | 6% | 39% |
+| 7,000 | 0% | 10% | 56% |
+
+**What it needs.** The "Refresh all" run saves DraftKings first and Novig after it, so one run alone gives no prop a bettor could have seen in time; week 15 has 20 props for
+that reason. Unless DraftKings is also downloaded after Novig, the test weeks may end as CANNOT BE JUDGED.
