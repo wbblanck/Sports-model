@@ -6,6 +6,7 @@ side, a closed market or a different stat never compete. Nothing here changes a 
 """
 from __future__ import annotations
 
+import functools
 import gzip
 import json
 import re
@@ -46,6 +47,22 @@ def main_market_ids(markets: list[dict], books: dict[str, dict]) -> set[str]:
     return {r[2] for r in best.values()}
 
 
+@functools.lru_cache(maxsize=64)
+def _snapshot(folder: str) -> tuple[list[dict], list[dict]]:
+    """One saved Novig folder's markets and books, read once per process: the engine views share most of their folders."""
+    with gzip.open(Path(folder) / "markets.json.gz", "rt") as fh:
+        mk = json.load(fh)
+    with gzip.open(Path(folder) / "books.jsonl.gz", "rt") as fh:
+        bk = []
+        for line in fh:
+            if line.strip():
+                b = json.loads(line)
+                if "marketId" in b:             # keep only each side's best bid: the rest of the book is not used here
+                    best = {k: _bid(o) for k, o in (b.get("orders") or {}).items()}
+                    bk.append({"marketId": b["marketId"], "orders": {k: [{"price": p, "qty": 1}] for k, p in best.items() if p is not None}})
+        return mk, bk
+
+
 def main_ids_for_snapshots(folders: list[Path]) -> set[str]:
     """Main-line market ids over saved Novig snapshot folders, oldest first; a later snapshot's book for a market replaces an
     earlier one, as the pre-game view keeps each market's latest book. Unreadable folders are skipped."""
@@ -54,9 +71,7 @@ def main_ids_for_snapshots(folders: list[Path]) -> set[str]:
     for f in folders:
         f = Path(f)
         try:
-            mk = json.load(gzip.open(f / "markets.json.gz", "rt"))
-            with gzip.open(f / "books.jsonl.gz", "rt") as fh:
-                bk = [json.loads(line) for line in fh if line.strip()]
+            mk, bk = _snapshot(str(f))
         except (OSError, ValueError):
             continue
         markets.update({m["marketId"]: m for m in mk if "marketId" in m})

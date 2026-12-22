@@ -6,22 +6,23 @@ dashboard's tables are; a chart with fewer than two weeks of history says so ins
 """
 from __future__ import annotations
 
-import csv
 import datetime as dt
 import html
-import importlib.util
 import json
 import re
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import polars as pl
 
 from nflbet.execution import evalues as V
 from nflbet.gamesim import mix_live as Mx
 from nflbet.props import market_ev as Mev
+from nflbet.ui import settle as Sl
 
 ROOT = Path(__file__).resolve().parents[3]
 FIRST_WEEK = 9                                         # props mix and the DK/FD trackers start here
+ET = ZoneInfo("America/New_York")
 STALE_HOURS = 48                                       # display heuristic only; no tracker rule depends on it
 PASS_N, PASS_WEEKS = 30, 5                             # K vs Mo pass rule, docs/ev_rules_2026_preregistration.md
 
@@ -120,28 +121,24 @@ def venue_share_weekly(best: pl.DataFrame | None, min_size: float = 10.0) -> dic
     return out
 
 
-def tracker_units() -> tuple[dict, dict]:
-    """Season-cumulative units and E-value at each week's end, per tracker (the weekly evidence meter, descriptive)."""
-    live = ROOT / "data" / "live"
-    files = {"S1": "s1_record_2026.csv", "S1 (ParlayAPI)": "s1pa_record_2026.csv", "ATS Bet Now": "ats_record_2026.csv",
-             "Props mix": "mix_record_2026.csv"}
+def tracker_units(data: dict) -> tuple[dict, dict]:
+    """Season-cumulative units and E-value at each week's end, per tracker (the weekly evidence meter, descriptive).
+    Reads the records the rest of the page shows (`data`, graded at page build), so this chart and the tabs cannot disagree."""
+    recs = {"S1": "rec", "S1 (ParlayAPI)": "pa_rec", "ATS Bet Now": "ats_rec", "Props mix": "mix_rec"}
     series: dict[str, list[tuple[int, str, float]]] = {}
-    for name, f in files.items():
-        p = live / f
-        if not p.exists() or not p.stat().st_size:
+    for name, k in recs.items():
+        rec = data.get(k)
+        if rec is None or not rec.height:
             continue
-        with p.open() as fh:
-            for r in csv.DictReader(fh):
-                st = r.get("result_ats") or r.get("result") or ""
-                if st in ("", "pending", "void") or _f(r.get("units")) is None or not r.get("week"):
-                    continue
-                if f.startswith("ats_") and r.get("label") != "Bet Now":
-                    continue
-                series.setdefault(name, []).append((int(float(r["week"])), r.get("start_time") or r.get("run_utc") or "", float(r["units"])))
+        for r in rec.iter_rows(named=True):
+            st = r.get("result_ats") if k == "ats_rec" else r.get("result")
+            if st in (None, "", "pending", "void") or _f(r.get("units")) is None or not r.get("week"):
+                continue
+            if k == "ats_rec" and r.get("label") != "Bet Now":
+                continue
+            series.setdefault(name, []).append((int(float(r["week"])), str(r.get("start_time") or r.get("run_utc") or ""), float(r["units"])))
     try:                                                # same wind rows as scripts/evalues.py; needs the nflverse schedule
-        spec = importlib.util.spec_from_file_location("wind_live", ROOT / "scripts" / "wind_live.py")
-        wl = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(wl)
+        wl = Sl.script("wind_live")
         games = {g["game_id"]: g for g in wl.schedule()}
         for r in wl.grade_rows(wl.W.official(wl.read_records()), games):
             if r["pick"] == "under" and r["result"] in ("W", "L", "P"):
@@ -187,12 +184,29 @@ def freshness(data: dict, now: dt.datetime) -> list[dict]:
     if wind.exists() and wind.stat().st_size:
         w = pl.read_csv(wind, infer_schema_length=0)
         wl = str(w["run_utc"].max()) if w.height else None
+    fills = data.get("engine_fills")
+    fill_wk = f'week {max(int(w) for w in fills["week"].to_list())}' if fills is not None and fills.height else None
+    pv, tab = (data.get("engine_preview") or (None, None))[1], (data.get("tabpfn") or (None, None))[1]
+    tm, ats = data.get("engine_interim"), data.get("ats_runs")
+    cov = sorted((ROOT / "data" / "external").glob("coverage_fantasypoints_2026_w1-*.csv"), key=lambda f: int(f.stem.rsplit("-", 1)[1]))
+    drep = ROOT / "docs" / "dkfd_rules_report.md"
+    dwk = re.search(r"2026 weeks (\d+)-(\d+)", drep.read_text()) if drep.exists() else None
+    dn = max([d["weeks"] for d in d_rules()] or [0])
     items = [("Props mix run", last(data.get("mix_runs"), "run_utc")),
              ("Official S1 run", last(data.get("runs"), "run_utc")),
              ("Best-price snapshot", last(data.get("mix_best"), "run_utc")),
              ("Pinnacle snapshot", last(pq, "snap_utc")),
              ("Outliers poll", last(data.get("out_cur"), "poll_utc")),
-             ("Wind tracker run", wl)]
+             ("Wind tracker run", wl),
+             ("Spreads (ATS) run", last(ats, "run_utc")),
+             ("Engine sides before kickoff", (pv or {}).get("run_utc")),
+             ("TabPFN forecasts", (tab or {}).get("run_utc")),
+             ("Agreement ledger", (data.get("agree_sum") or {}).get("built_utc"))]
+    # sources saved per week, not per run: they carry the last week they cover instead of a time
+    weekly = [("Engine paper fills, graded through", fill_wk),
+              ("Engine Test M, graded weeks", ", ".join(map(str, tm["weeks_in"])) if tm and tm.get("weeks_in") else None),
+              ("D1 / D2 report", f"{dn} graded weeks of the {dwk.group(1)}-{dwk.group(2)} window" if dwk else None),
+              ("Defense coverage table (S1 notes)", f"weeks 1-{cov[-1].stem.rsplit('-', 1)[1]}" if cov else None)]
     out = []
     for name, ts in items:
         age = None
@@ -203,7 +217,7 @@ def freshness(data: dict, now: dt.datetime) -> list[dict]:
             except ValueError:
                 pass
         out.append({"name": name, "at": ts, "age": age, "stale": age is None or age > STALE_HOURS})
-    return out
+    return out + [{"name": n, "at": v, "age": None, "stale": None} for n, v in weekly]
 
 
 def payload(data: dict, now: dt.datetime) -> dict:
@@ -212,7 +226,7 @@ def payload(data: dict, now: dt.datetime) -> dict:
     eng = engine_weekly(data.get("engine_interim"))
     clv = clv_weekly(data.get("mix_clv"))
     vs = venue_share_weekly(data.get("mix_best"))
-    units, ev = tracker_units()
+    units, ev = tracker_units(data)
     top = max([FIRST_WEEK] + [w for d in (mix["W"], mix["dk"], km["K"], km["Mo"], eng["dk"], *clv.values(), *vs.values(),
                                            *units.values()) for w in d])
     cur = int(data["runs"]["week"].cast(pl.Int64).max()) if data.get("runs") is not None and data["runs"].height else FIRST_WEEK
@@ -230,7 +244,7 @@ def payload(data: dict, now: dt.datetime) -> dict:
          "note": f"Pre-registered test (PR #27): pass needs {PASS_N}+ bets over {PASS_WEEKS}+ weeks. So far K has {km['n']['K']} graded "
                  f"bets in {km['weeks']['K']} week(s), Mo {km['n']['Mo']} in {km['weeks']['Mo']}. Descriptive until week 18."},
         {"id": "eng", "title": "Engine Test M: log loss by week vs DraftKings no-vig", "type": "line", "fmt": "ll", "unit": "log loss",
-         "series": [S("DraftKings", eng["dk"]), S("Engine A", eng["A"]), S("Engine B", eng["B"])], "lower": True,
+         "series": [S("DraftKings", eng["dk"]), S("Engine A-1.0", eng["A"]), S("Engine B-1.1", eng["B"])], "lower": True,
          "note": "Lower is better. Interim and descriptive; the verdict is decided once after week 18. Appears after the "
                  "Test M job, started by hand, has graded a sample week."},
         {"id": "clv", "title": "Props CLV: mean closing-line value by week", "type": "bar", "fmt": "p", "unit": "EV points",
@@ -243,7 +257,7 @@ def payload(data: dict, now: dt.datetime) -> dict:
                  "price). Ties count for every tied venue, so a week's shares can add to more than 100%. Top five venues by total."},
         {"id": "units", "title": "All trackers: cumulative units", "type": "line", "fmt": "u", "unit": "units",
          "series": [S(k, d) for k, d in units.items()], "zero": True,
-         "note": "Each tracker's own graded bets, 1 unit each, as recorded. S1 and ATS started earlier than the others, so their "
+         "note": "Each tracker's own graded bets, 1 unit each, graded the same way as the tabs. S1 and ATS started earlier than the others, so their "
                  "history begins before week 9. Unvalidated trackers; no verdict is implied."},
         {"id": "evalue", "title": "Weekly evidence meter: E-value by tracker", "type": "line", "fmt": "e", "unit": "E",
          "series": [S(k, d) for k, d in ev.items()], "ref": {"y": 20, "label": "E = 20 (5% bar, one tracker)"},
@@ -272,9 +286,17 @@ def section(data: dict, now: dt.datetime) -> str:
     def age_txt(f: dict) -> str:
         return "–" if f["age"] is None else "%.1f h" % f["age"]
 
+    def when(f: dict) -> str:
+        if not f["at"] or f["age"] is None:
+            return f["at"] or "never"
+        t = dt.datetime.strptime(f["at"][:16], "%Y-%m-%dT%H:%M").replace(tzinfo=dt.timezone.utc).astimezone(ET)
+        return f"{t:%a %b} {t.day}, {t.hour % 12 or 12}:{t:%M} {'AM' if t.hour < 12 else 'PM'}"
+
     def age_chip(f: dict) -> str:
+        if f["stale"] is None:
+            return '<span class="chip" data-k="idle">weekly</span>'
         return '<span class="chip" data-k="bad">stale</span>' if f["stale"] else '<span class="chip" data-k="ok">fresh</span>'
-    fresh = "".join(f'<tr><td>{_esc(f["name"])}</td><td>{_esc(f["at"] or "never")}</td><td>{age_txt(f)}</td><td>{age_chip(f)}</td></tr>'
+    fresh = "".join(f'<tr><td>{_esc(f["name"])}</td><td>{_esc(when(f))}</td><td>{age_txt(f)}</td><td>{age_chip(f)}</td></tr>'
                     for f in p["fresh"])
     drows = "".join(
         f'<tr><td>{_esc(d["rule"])}</td><td>{d["bets"]}</td><td>{d["weeks"]}</td><td>{d["under"]:.1f}%</td><td>{d["roi"]:+.1f}%</td>'
@@ -282,7 +304,7 @@ def section(data: dict, now: dt.datetime) -> str:
         f'<td><span class="chip" data-k="{"ok" if d["bets"] >= PASS_N and d["weeks"] >= PASS_WEEKS else "idle"}">'
         f'{"enough bets" if d["bets"] >= PASS_N and d["weeks"] >= PASS_WEEKS else "pending"}</span></td></tr>' for d in p["d"])
     dtable = ('<div class="card"><h3>D1 / D2 trackers (DK and FanDuel rules)</h3>'
-              '<p class="note" style="margin-top:2px">From the committed interim report, weeks 9-18. Only the latest totals are saved, '
+              '<p class="note" style="margin-top:2px">From the committed interim report (docs/dkfd_rules_report.md); the week-18 test covers weeks 9-18 and the Weeks column is how many are in so far. Only the latest totals are saved, '
               'so there is no history to chart yet. Pass needs 30+ bets, 5+ weeks and an interval above zero (PR #8).</p>'
               '<div class="tablewrap"><table class="num"><thead><tr><th scope="col">Rule</th><th scope="col">Bets</th><th scope="col">Weeks</th>'
               '<th scope="col">Under won</th><th scope="col">ROI</th><th scope="col">Interval</th><th scope="col">Status</th></tr></thead>'
@@ -295,14 +317,14 @@ def section(data: dict, now: dt.datetime) -> str:
         f'<label>From <select id="tr-from">{opts(p["first"])}</select></label>'
         f'<label>To <select id="tr-to">{opts(p["last"])}</select></label>'
         '<button type="button" id="tr-reset">Reset</button></div></div>'
-        '<p class="lede">Every line is rebuilt from the saved tracker files at build time. Where a dataset has under two weeks of '
+        '<p class="lede">Every line is rebuilt from the saved tracker files when the page is built, with finished games graded the same way as on the other tabs. Where a dataset has under two weeks of '
         'history the chart says so rather than drawing a trend. These are descriptive records of unvalidated trackers, not advice.</p>'
         '<div class="grid2" id="tr-charts"></div>'
         f'<div class="stack">{dtable}'
         '<div class="card"><h3>Data freshness</h3>'
         f'<p class="note" style="margin-top:2px">Latest record in each source, at build time. Flagged stale after {STALE_HOURS} hours; '
         'that is a display cue, and off days between games are normal.</p>'
-        '<div class="tablewrap"><table class="num"><thead><tr><th scope="col">Source</th><th scope="col">Latest (UTC)</th>'
+        '<div class="tablewrap"><table class="num"><thead><tr><th scope="col">Source</th><th scope="col">Latest (ET)</th>'
         f'<th scope="col">Age</th><th scope="col">Status</th></tr></thead><tbody>{fresh}</tbody></table></div></div></div>'
         f'<script type="application/json" id="tr-data">{blob}</script></section>')
 

@@ -1,6 +1,8 @@
 import gzip
 import json
 
+import datetime as dt
+
 import polars as pl
 
 from nflbet import dashboard as D
@@ -53,11 +55,12 @@ def test_later_snapshot_replaces_book_and_unreadable_skipped(tmp_path):
 
 
 def test_dashboard_marks_main_rows_first_and_falls_back():
+    NOW = dt.datetime(2026, 12, 6, 15, 5, tzinfo=dt.timezone.utc)
     df = pl.DataFrame({"engine": ["A", "A"], "week": ["13", "13"], "kickoff_et": ["2026-12-06 13:00"] * 2, "player": ["<y>", "<y>"],
                        "market": ["rec", "rec"], "line": ["4.5", "5.5"], "side": ["Under", "Over"], "p": ["0.6", "0.7"],
                        "all_in": ["0.5", "0.5"], "edge": ["0.1", "0.2"], "book_fetched_utc": ["2026-12-06T14:00:00Z"] * 2,
                        "main": [True, False]})
-    h = D.preview_section((df, {"run_utc": "2026-12-06T15:00:00+00:00"}))
+    h = D.preview_section((df, {"run_utc": "2026-12-06T15:00:00+00:00"}), now=NOW)
     assert "1 on main lines" in h and h.count('class="mainrow"') == 1 and h.count('class="mainchip"') == 1
     assert h.index("mainrow") < h.index("Other lines: 1 sides") and "&lt;y&gt;" in h
-    assert "on main lines" not in D.preview_section((df.drop("main"), None))
+    assert "on main lines" not in D.preview_section((df.drop("main"), None), now=NOW)
