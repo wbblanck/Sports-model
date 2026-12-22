@@ -200,6 +200,8 @@ def run_b(P: dict, df: pl.DataFrame, seasons, masks_out: dict | None = None, col
     import engine_test_s_b as SB
     from nflbet.engine import forecast as FO
     from nflbet.engine.challenger import joint as J
+    from nflbet.engine.challenger import model as CM
+    assert CM.VERSION == "B-1.1", f"ENGINE_B_VERSION is {CM.VERSION}; this test is of B-1.1"
     PB = P["engine_B-1.1_params.pkl.gz"]["P"]
     bdf = TB.load(seasons)
     masks = TB.masks(bdf)
@@ -324,7 +326,7 @@ def test(mode: str) -> int:
                                       if (k := rows["position"].to_numpy() == pos).any()}})
         out[key] = o
         per_row.append(rows.select("player_id", "game_id", "season", "week", "position").with_columns(
-            pl.lit(eng).alias("engine"), pl.lit(m).alias("market"), pl.Series("outcome", y), pl.Series("engine_score", r["score"]),
+            pl.lit(eng).alias("engine"), pl.lit(m).alias("market"), pl.Series("outcome", y).cast(pl.Float64), pl.Series("engine_score", r["score"]),
             pl.Series("baseline_score", bs)))
     for key, (level, verdict) in NT.verdicts(tests, ALPHA).items():
         out[key].update({"holm_level": level, "verdict": verdict})
@@ -357,11 +359,13 @@ def test(mode: str) -> int:
     L += ["", "Anytime TD by position (rows, engine minus baseline): "
           + "; ".join(f"{k} {n:,}, {v:+.4f}" for k, (n, v) in a["by_position"].items()) + "."]
     print("\n".join(L))
+    table = pl.concat(per_row).write_csv().encode()              # built on a dry run too, so a fault shows before the run
+    result = json.dumps({"commit": head, "seasons": list(seasons), "frozen": frozen, "tests": out}, indent=1) + "\n"
     if mode == "--run-once":
-        RESULT.write_text(json.dumps({"commit": head, "seasons": list(seasons), "frozen": frozen, "tests": out}, indent=1) + "\n")
         with gzip.GzipFile(ROWS, "wb", mtime=0) as f:
-            f.write(pl.concat(per_row).write_csv().encode())
+            f.write(table)
         REPORT.write_text("\n".join(L) + "\n")
+        RESULT.write_text(result)                                # last: its presence is what refuses a second run
     return 0
 
 

@@ -5,6 +5,7 @@ five of the new markets. Descriptive only: no pass or fail, nothing is tuned or 
                                                          for 2023, printed and not written
   python scripts/engine_test_new_prices.py --run-once    once, after the accuracy test, with a clean working tree
 """
+import gzip
 import json
 import subprocess
 import sys
@@ -41,6 +42,10 @@ def lines(season: int) -> tuple[pl.DataFrame, dict]:
     """DraftKings lines of the five markets, screened. Anytime TD keeps the yes price; the rest need both sides, a
     half-point line, no-vig P(over) 0.35-0.65 and hold under 10%."""
     d = core.load_lines(season, where=(pl.col("book_id") == DK) & pl.col("market").is_in(list(MARKETS)))
+    # load_lines does not check anytime TD for duplicates: one "1 or more" yes price per player and game, or refuse.
+    atd = d.filter(pl.col("market") == "anytime_td")
+    assert atd.filter(pl.col("line").is_not_null() & ~pl.col("line").is_in([0.0, 0.5])).height == 0, "anytime TD row at another line"
+    assert atd.unique(["week", "an_game_id", "an_player_id"]).height == atd.height, "two anytime TD rows for one player and game"
     out, drop = [], {}
     for r in d.iter_rows(named=True):
         m = MARKETS[r["market"]]
@@ -182,13 +187,14 @@ def run(seasons, ln: pl.DataFrame, drops: dict, write: bool) -> int:
     L += ["", "Lines left out: " + "; ".join(f"{k} {v:,}" for k, v in drops.items() if v) + ". Lines of players without a forecast or who did not play: "
           + "; ".join(f"{TN.ENGINE[k.split('|')[0]]} {TN.LABEL[k.split('|')[1]]} {o['without_forecast_or_not_played']:,}" for k, o in out.items()) + "."]
     print("\n".join(L))
+    table = pl.concat(rows).write_csv().encode()                 # built on a dry run too, so a fault shows before the run
+    head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
+    result = json.dumps({"commit": head, "drops": drops, "markets": out}, indent=1) + "\n"
     if write:
-        head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
-        RESULT.write_text(json.dumps({"commit": head, "drops": drops, "markets": out}, indent=1) + "\n")
-        import gzip
         with gzip.GzipFile(ROWS, "wb", mtime=0) as f:
-            f.write(pl.concat(rows).write_csv().encode())
+            f.write(table)
         REPORT.write_text("\n".join(L) + "\n")
+        RESULT.write_text(result)                                # last: its presence is what refuses a second run
     return 0
 
 

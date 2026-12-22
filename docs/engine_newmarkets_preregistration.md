@@ -13,7 +13,8 @@ player's own past games? Outcomes only. No price is read.
 - **Engine B-1.1**, the two combined yardage markets, its joint runs of the two parts summed run by run.
 - Parameters are the saved files the trackers use (`data/backtests/engine_A-1.0_params.pkl.gz`,
   `engine_A-1.0_events_params.pkl.gz`, `engine_B-1.1_params.pkl.gz`), fitted on 2018-2021, refused unless they hash as
-  recorded. 4,000 runs per game, seeds fixed by game (Engine A as `scripts/engine_forecast.py`, B as its Test S).
+  recorded. 4,000 runs per game, seeds fixed (Engine A as `scripts/engine_forecast.py`, whose seed in practice depends
+  only on the season, so games of one season share a random stream; B as its Test S).
 - The engines are given the game-day active list and data from earlier games, as in Test S. The trackers' live
   forecasts use a projected list instead, so this test does not measure that difference.
 
