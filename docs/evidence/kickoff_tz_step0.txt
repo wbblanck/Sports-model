@@ -1,0 +1,121 @@
+columns: ['season', 'week', 'game_type', 'gameday', 'weekday', 'gametime', 'home_team', 'away_team', 'location']
+dtypes: {'season': 'int32', 'week': 'int32', 'game_type': 'str', 'gameday': 'str', 'weekday': 'str', 'gametime': 'str', 'home_team': 'str', 'away_team': 'str', 'location': 'str'}
+game types: {'REG': 7239, 'WC': 120, 'DIV': 108, 'CON': 54, 'SB': 27}
+REG rows: 7239 seasons 1999 2026
+missing gametime by season (REG): {1999: 248}
+
+Eastern-clock sanity: most common (weekday, gametime):
+weekday   gametime
+Sunday    13:00       3727
+          16:05        638
+          16:25        603
+          16:15        532
+          20:20        238
+Monday    20:30        166
+Sunday    20:30        163
+Monday    20:15        141
+Thursday  20:20        103
+Monday    09:00         97
+Thursday  20:15         87
+          20:25         68
+Saturday  13:00         41
+Sunday    09:30         36
+
+Location values: {'Home': 6916, 'Neutral': 75}
+
+Neutral-site rows (weeks, times):
+ season  week  weekday gametime home_team away_team location
+   2017     3   Sunday    21:30       JAX       BAL  Neutral
+   2017     4   Sunday    21:30       MIA        NO  Neutral
+   2017     7   Sunday    13:00        LA       ARI  Neutral
+   2017     8   Sunday    21:30       CLE       MIN  Neutral
+   2017    11   Sunday    16:25       OAK        NE  Neutral
+   2018     6   Sunday    13:00       OAK       SEA  Neutral
+   2018     7   Sunday    21:30       LAC       TEN  Neutral
+   2018     8   Sunday    21:30       JAX       PHI  Neutral
+   2019     5   Sunday    13:00       OAK       CHI  Neutral
+   2019     6   Sunday    09:30        TB       CAR  Neutral
+   2019     8   Sunday    13:00        LA       CIN  Neutral
+   2019     9   Sunday    09:30       JAX       HOU  Neutral
+   2019    11   Monday    20:15       LAC        KC  Neutral
+   2020    13   Monday    20:15        SF       BUF  Neutral
+   2020    14   Sunday    16:25        SF       WAS  Neutral
+   2020    17   Sunday    16:25        SF       SEA  Neutral
+   2021     1   Sunday    16:25        NO        GB  Neutral
+   2021     5   Sunday    09:30       ATL       NYJ  Neutral
+   2021     6   Sunday    09:30       JAX       MIA  Neutral
+   2022     4   Sunday    09:30        NO       MIN  Neutral
+   2022     5   Sunday    09:30        GB       NYG  Neutral
+   2022     8   Sunday    09:30       JAX       DEN  Neutral
+   2022    10   Sunday    09:30        TB       SEA  Neutral
+   2022    11   Sunday    13:00       BUF       CLE  Neutral
+   2022    11   Monday    20:15       ARI        SF  Neutral
+   2023     4   Sunday    09:30       JAX       ATL  Neutral
+   2023     5   Sunday    09:30       BUF       JAX  Neutral
+   2023     6   Sunday    09:30       TEN       BAL  Neutral
+   2023     9   Sunday    09:30        KC       MIA  Neutral
+   2023    10   Sunday    09:30        NE       IND  Neutral
+   2024     1   Friday    20:15       PHI        GB  Neutral
+   2024     5   Sunday    09:30       MIN       NYJ  Neutral
+   2024     6   Sunday    09:30       CHI       JAX  Neutral
+   2024     7   Sunday    09:30       JAX        NE  Neutral
+   2024    10   Sunday    09:30       CAR       NYG  Neutral
+   2025     1   Friday    20:00       LAC        KC  Neutral
+   2025     4   Sunday    09:30       PIT       MIN  Neutral
+   2025     5   Sunday    09:30       CLE       MIN  Neutral
+   2025     6   Sunday    09:30       NYJ       DEN  Neutral
+   2025     7   Sunday    09:30       JAX        LA  Neutral
+   2025    10   Sunday    09:30       IND       ATL  Neutral
+   2025    11   Sunday    09:30       MIA       WAS  Neutral
+   2026     1 Thursday    20:35        LA        SF  Neutral
+   2026     3   Sunday    16:25       DAL       BAL  Neutral
+   2026     4   Sunday    09:30       WAS       IND  Neutral
+   2026     5   Sunday    09:30       JAX       PHI  Neutral
+   2026     6   Sunday    09:30       JAX       HOU  Neutral
+   2026     7   Sunday    09:30        NO       PIT  Neutral
+   2026     9   Sunday    09:30       ATL       CIN  Neutral
+   2026    10   Sunday    09:30       DET        NE  Neutral
+   2026    11   Sunday    20:20        SF       MIN  Neutral
+
+team codes: ['ARI', 'ATL', 'BAL', 'BUF', 'CAR', 'CHI', 'CIN', 'CLE', 'DAL', 'DEN', 'DET', 'GB', 'HOU', 'IND', 'JAX', 'KC', 'LA', 'LAC', 'LV', 'MIA', 'MIN', 'NE', 'NO', 'NYG', 'NYJ', 'OAK', 'PHI', 'PIT', 'SD', 'SEA', 'SF', 'STL', 'TB', 'TEN', 'WAS']
+codes outside EAST/PACIFIC/other known: ['ARI', 'CHI', 'DAL', 'DEN', 'GB', 'HOU', 'KC', 'MIN', 'NO', 'STL', 'TEN']
+
+Eastern-vs-Pacific pairs, qualifying evening (>=20:00) and daytime (12:30-17:00), by season (REG):
+        pair  evening  day
+season                    
+2000      21        2   18
+2001      28        4   24
+2002      17        5   12
+2003      25        1   24
+2004      29        1   28
+2005      29        4   24
+2006      15        1   14
+2007      26        3   23
+2008      33        4   29
+2009      25        1   24
+2010      16        2   14
+2011      30        5   25
+2012      29        2   27
+2013      25        3   22
+2014      17        2   15
+2015      26        3   23
+2016      37        3   34
+2017      33        6   27
+2018      18        4   14
+2019      32        4   28
+2020      39        6   33
+2021      34        5   29
+2022      23        4   19
+2023      40       11   29
+2024      36       10   26
+2025      35        8   27
+2026      26        7   19
+
+1999-2011 qualifying evening games: 33 (must be <= 42 to match Smith's Set 2 n=42, 1995-2011)
+2012-2025 evening N = 71  daytime N = 353
+2026 (all weeks present in file) evening, day: {'evening': 7, 'day': 19}
+
+Evening games by weekday 2012-2025:
+{'Monday': 33, 'Saturday': 4, 'Sunday': 31, 'Thursday': 3}
+Evening games with kickoff 20:00 exactly, 2012-2025: 1
+Evening game clock values 2012-2025: {'20:20': 26, '20:15': 26, '20:30': 18, '20:00': 1}
