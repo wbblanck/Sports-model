@@ -27,6 +27,7 @@ GAP = 0.10            # P1's projection gap
 MAX_REL = 0.30        # line gap at most 30% of the lower line (docs/selective_props_confirm.md)
 UNDER_MAX = -120      # D2: under priced below -120
 MARKETS = list(SS.STAT)
+FIRST = " (code as first frozen, not the verdict)"
 
 
 def screen(q: pl.DataFrame) -> pl.DataFrame:
@@ -40,12 +41,14 @@ def screen(q: pl.DataFrame) -> pl.DataFrame:
     return pl.DataFrame(rows, schema=q.schema)
 
 
-def pairs(weeks=WEEKS) -> pl.DataFrame:
-    """One row per prop: DK and FD quotes from the last run before kickoff in which both quote it (screened)."""
+def pairs(weeks=WEEKS, amended: bool = True) -> pl.DataFrame:
+    """One row per prop: DK and FD quotes from the last run before kickoff in which both quote it (screened). A game is one meeting in its
+    own week (amendment 2026-12-22, docs/dkfd_rules_preregistration.md); amended=False is the code as first frozen, which took the week from
+    the file name and kept only the last meeting of two teams."""
     out = []
     for f in sorted((SS.LIVE / "parlay").glob("*.json.gz")):
         wk = int(f.name.split("_w")[1].split(".")[0])
-        if wk not in weeks:
+        if not amended and wk not in weeks:
             continue
         t = SS._run_time(f.name)
         raw = json.loads(gzip.open(f).read())
@@ -64,11 +67,15 @@ def pairs(weeks=WEEKS) -> pl.DataFrame:
                                                     pl.col("under").alias("fd_under"))
         j = dk.join(fd, on=k)
         if j.height:
-            out.append(j.with_columns(pl.lit(t).alias("run"), pl.lit(wk).alias("week")))
+            j = j.with_columns(pl.lit(t).alias("run"), pl.lit(wk).alias("week"))
+            if amended:
+                j = j.with_columns(week=pl.col("game").replace_strict({g: SS.game_week(k) for g, k in kick.items()}, return_dtype=pl.Int32))
+                j = j.filter(pl.col("week").is_in(list(weeks)))
+            out.append(j)
     if not out:
         return pl.DataFrame()
     d = pl.concat(out).sort("run")
-    return d.group_by("game", "nkey", "market", maintain_order=True).last()
+    return d.group_by(*(["week"] if amended else []), "game", "nkey", "market", maintain_order=True).last()
 
 
 def disagree(p: pl.DataFrame) -> pl.DataFrame:
@@ -107,10 +114,12 @@ def projections() -> pl.DataFrame:
 
 
 def report(interim: bool) -> None:
-    p = pairs()
-    sets = {"D1_p1_on_dk_fd": rule_d1(p, projections()) if p.height else p, "D2_under_below_-120_high_line": rule_d2(p) if p.height else p}
+    p, first = pairs(), pairs(amended=False)
+    pr = projections() if p.height or first.height else None
+    sets = {f"{n}{tag}": (f(q) if q.height else q) for tag, q in (("", p), (FIRST, first))
+            for n, f in (("D1_p1_on_dk_fd", lambda q: rule_d1(q, pr)), ("D2_under_below_-120_high_line", rule_d2))}
     L = [f"# DK/FD prop rules: {'INTERIM (descriptive only)' if interim else 'confirm'} 2026 weeks 9-18", "",
-         f"Pre-registration: docs/dkfd_rules_preregistration.md. Props with both books quoting: {p.height}. "
+         f"Pre-registration: docs/dkfd_rules_preregistration.md, amended 2026-12-22 (each game in its own week). Props with both books quoting: {p.height}. "
          "Interval: week-clustered, one-sided 0.025/2.", "", "| Rule | Bets | Weeks | Under won | ROI | Interval | Verdict |",
          "|---|---|---|---|---|---|---|"]
     for name, x in sets.items():
@@ -122,7 +131,7 @@ def report(interim: bool) -> None:
         m, lo, hi = SS.roi_ci(b, 0.025 / 2)
         ok = b.height >= 30 and b["week"].n_unique() >= 5 and lo > 0
         L.append(f"| {name} | {b.height} | {b['week'].n_unique()} | {(b['result'] == 'win').mean():.1%} | {m:+.1%} | "
-                 f"{lo:+.1%} to {hi:+.1%} | {'' if interim else ('**PASS**' if ok else '**FAIL**')} |")
+                 f"{lo:+.1%} to {hi:+.1%} | {'' if interim or FIRST in name else ('**PASS**' if ok else '**FAIL**')} |")
     (config.ROOT / "docs" / "dkfd_rules_report.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

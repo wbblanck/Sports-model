@@ -20,10 +20,9 @@ It changes no tracker rule and no saved record: each feed is the same script, ru
 | | Close snapshot | Props mix (CLV) | PinnRadar 1 call + ParlayAPI about 3 requests, only if a game kicks off within 60 minutes |
 | | Props CLV per pick | Props mix (CLV) | saved files |
 | | Outliers poll and grading | Outliers | PinnRadar 1 call, own cadence rule and 55-call daily cap |
-| | Wind-unders tracker | Trends (chart) and `docs/wind_live.md` | Open-Meteo, ESPN, nflverse (free) |
-| | Wind/rain tracker C1 | `docs/wind_rain_live.md` only; no dashboard tab or chart reads it (checked 2026-12-17; the run summary's own tab column still says "Trends") | Open-Meteo, ESPN, nflverse (free) |
+| | Wind-unders tracker | Weather totals, Trends (chart) and `docs/wind_live.md` | Open-Meteo, ESPN, nflverse (free) |
+| | Wind/rain tracker C1 | Weather totals and `docs/wind_rain_live.md` | Open-Meteo, ESPN, nflverse (free) |
 | | Weekly recap (tick "recap") | Player props | saved files |
-| | Dashboard HTML file | Player props | saved files |
 | 2 engine | ESPN injury snapshot | Engine | free |
 | | Novig books | Engine | Novig public catalog, no key. `novig_hours` (default 6) applies to the six engine markets only; other prop types stay at 6 h. Type 120 for an early look at the weekend (about 4,700 books, about 50 minutes; this step gets a 55-minute limit, every other step 25) |
 | | Engine paper pre-game view | Engine | saved books and nflverse; runs only if the Novig step ran |
@@ -48,6 +47,9 @@ other after-week jobs, and all probe/test workflows.
 * **plan_only** prints what would run or skip and spends nothing, commits nothing and deploys nothing.
 
 ## Failures and reporting
+
+A feed that ran but came back with nothing (the Pinnacle board, close snapshot and Outliers poll with no player props in the answer) shows as **EMPTY**, with
+what the answer held instead. It does not turn the run red. A save that fails after 4 tries does.
 
 Each feed is run on its own; a failure never stops the next one. A feed counts as failed if it exits non-zero, writes the S1
 alert file, or prints `::error::` or one of its known "unavailable" lines. The stage then ends red (GitHub emails) after

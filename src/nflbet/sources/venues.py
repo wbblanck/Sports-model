@@ -217,7 +217,7 @@ NV_SPREAD_OUT = re.compile(r"^([A-Z]{2,3}) ([+-]?\d+(?:\.\d+)?)$")       # 'CIN 
 def nv_spread_quotes(markets: list[dict], events: dict[str, dict]) -> list[dict]:
     """Novig spread sides for the your-venues ATS record: game, venue, home_line (positive = home favored), side
     ("home" / "away"), all-in cost per $1 of payout, dollars available. Buying one outcome takes the best resting bid
-    on the other: cost = 1 - that bid (+ fee where charged; none pregame), size = its contracts / 100."""
+    on the other: cost = 1 - that bid (+ the taker fee from nv_fee, charged before kickoff too from 2026-12-01), size = its contracts / 100."""
     out = []
     for m in markets:
         ev = events.get(m.get("eventId"))

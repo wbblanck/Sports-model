@@ -204,16 +204,21 @@ def histogram(edges: dict[str, list[float]], names: dict[str, str]) -> str:
 
 
 def market_mix(df: pl.DataFrame, names: dict[str, str], labels: dict[str, str]) -> str:
-    mk = sorted(df["market"].unique().to_list())
-    var = {m: f"--c{i + 1}" if i < 5 else "--muted" for i, m in enumerate(mk)}
+    """Sides per market, one row per market with a bar per engine in the same two colors as the edge chart. Every market is named on
+    its own row, so the chart holds however many markets the engines cover."""
+    eng = sorted(df["engine"].unique().to_list())
+    n = {(e, m): c for e, m, c in df.group_by("engine", "market").len().rows()}
+    mk = sorted(df["market"].unique().to_list(), key=lambda m: (-sum(n.get((e, m), 0) for e in eng), m))
+    top = max(n.values())
     rows = ""
-    for e in sorted(df["engine"].unique().to_list()):
-        d = df.filter(pl.col("engine") == e)
-        segs = "".join(f'<span class="seg" style="flex:{n};--vc:var({var[m]})" title="{esc(labels.get(m, m))}: {n}">{n}</span>'
-                       for m in mk if (n := d.filter(pl.col("market") == m).height))
-        rows += f'<div class="mrow"><span class="mname">{esc(names.get(e, e))}</span><div class="vbar">{segs}</div></div>'
-    leg = "".join(f'<span><i style="background:var({var[m]})"></i>{esc(labels.get(m, m))}</span>' for m in mk)
-    return f'<div class="card"><h3>What they are betting on</h3>{rows}<div class="vleg">{leg}</div></div>'
+    for m in mk:
+        bars = "".join(f'<span class="mb"><i class="e{j % 2}" style="width:{n.get((e, m), 0) / top * 100:.1f}%"></i><b>{n.get((e, m), 0)}</b></span>'
+                       for j, e in enumerate(eng))
+        text = ", ".join(f"{names.get(e, e)} {n.get((e, m), 0)}" for e in eng)
+        rows += (f'<div class="mkrow" role="img" aria-label="{esc(labels.get(m, m))}: {esc(text)}"><span class="mname">{esc(labels.get(m, m))}</span>'
+                 f'<span class="mbars">{bars}</span></div>')
+    leg = "".join(f'<span><i class="e{j % 2}"></i>{esc(names.get(e, e))}</span>' for j, e in enumerate(eng))
+    return f'<div class="card"><h3>What they are betting on</h3><div class="mkgrid">{rows}</div><div class="vleg">{leg}</div></div>'
 
 
 def engine_overview(df: pl.DataFrame, names: dict[str, str], labels: dict[str, str], run_label: str = "", unit: str = "engine") -> str:
@@ -232,7 +237,7 @@ def engine_overview(df: pl.DataFrame, names: dict[str, str], labels: dict[str, s
         tiles += (f'<div class="otile glow"><span class="k">Both {unit}s agree</span><span class="v">{len(both):,}</span>'
                   '<span class="s">same player, market, line and side</span></div>')
     edges = {e: d.filter(pl.col("engine") == e)["edge"].to_list() for e in engines}
-    return (f'<div class="otiles">{tiles}</div><div class="grid2">{histogram(edges, names)}{market_mix(d, names, labels)}</div>')
+    return (f'<div class="otiles">{tiles}</div><div class="grid2" style="align-items:start">{histogram(edges, names)}{market_mix(d, names, labels)}</div>')
 
 
 CSS = """
@@ -301,6 +306,9 @@ CSS = """
 .hb{position:relative;flex:1;max-width:26px;min-height:2px;border-radius:4px 4px 0 0}
 .hb em{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font:600 11px var(--mono);font-style:normal;color:var(--ink2)}
 .hb.e0,.vleg i.e0{background:var(--c1)}.hb.e1,.vleg i.e1{background:var(--c2)}
+.mkgrid{display:flex;flex-direction:column;gap:7px;margin:10px 0}.mkrow{display:grid;grid-template-columns:minmax(96px,138px) 1fr;gap:10px;align-items:center}
+.mkrow .mname{font-size:13px;color:var(--ink2)}.mbars{display:flex;flex-direction:column;gap:2px}.mb{display:flex;align-items:center;gap:6px}
+.mb i{display:block;height:8px;min-width:2px;border-radius:0 3px 3px 0}.mb i.e0{background:var(--c1)}.mb i.e1{background:var(--c2)}.mb b{font:600 11px var(--mono);color:var(--ink2)}
 .hl{font:10.5px var(--mono);color:var(--muted);margin-top:4px;white-space:nowrap}
 .cbar{display:flex;align-items:center;gap:8px}.ct{display:block;width:70px;height:7px;border-radius:4px;background:var(--idle-bg);flex:none}
 .ct i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--c3))}.cv{font:13px var(--mono);min-width:44px;text-align:right}

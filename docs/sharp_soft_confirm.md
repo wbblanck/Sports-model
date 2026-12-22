@@ -21,3 +21,16 @@ After 2026 week 18, on weeks 9-18 only: a rule PASSES if n ≥ 30 bets in ≥ 5 
 interval (one-sided 0.025 / 2) has its lower end above 0. Interim looks (`python scripts/sharp_soft.py interim`)
 are descriptive. Missed captures are absent games, never backfilled. Grading as in the explore step (nflverse
 player stats by name and team; no stat row but offensive snaps = 0; neither = void).
+
+## Amendment 2026-12-22: each game counts in its own week (Will approved)
+Written and committed before any result is computed with the changed code. The same fix, for the same reason, as in
+`docs/dkfd_rules_preregistration.md` (amendment of the same date): the week comes from the game's own kickoff, and two meetings of the same
+teams are two games.
+
+- **Effect in counts, weeks 9-15, nothing graded:** 10,250 candidate rows before, 10,323 after. 100 rows carried the wrong week.
+- **Seen before this was written:** the exploration above (weeks 5-8) and an interim note that the gap won about 69% in weeks 5-8. The
+  exploration is not rerun with the change.
+- **Not changed:** the rules, prices, screens, grading, weeks and pass criteria. The confirm report shows the code as first frozen beside the
+  amended one; only the amended one carries a verdict.
+- **Also found (review, 2026-12-22):** 7 of the added rows are week-9 games last quoted in files saved in week 8, which the exploration also read;
+  none reaches the 3-point gap. In the exploration, 24 of 3,978 rows carried the wrong week; none is an E1 or E2 bet.

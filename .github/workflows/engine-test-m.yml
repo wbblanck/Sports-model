@@ -49,4 +49,4 @@ jobs:
           git config user.email "nfl-betting-model@users.noreply.github.com"
           git add data/live/engine_forecasts data/live/engine_paper docs/engine || exit 0
           git commit -m "engine Test M: forecasts, counts, interim and paper fills" || exit 0
-          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((2**i)); done
+          bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"

@@ -115,9 +115,7 @@ def main(now: dt.datetime | None = None) -> int:
     log = out / "preview_log.csv"
     prev = pl.read_csv(log, schema=EV.COLS) if log.exists() and log.stat().st_size else pl.DataFrame(schema=EV.COLS)
     pl.concat([prev, new], how="vertical").write_csv(log)
-    (out / "preview_run.json").write_text(json.dumps({"run_utc": run_utc, "week": week, "rows": new.height,
-                                                     "games_with_a_book": books["game_id"].n_unique() if books.height else 0}, indent=1) + "\n")
-    print(f"week {week}: {new.height} provisional sides from {books['game_id'].n_unique() if books.height else 0} games with a book")
+    EV.report_run(out, run_utc, week, new, books, EV.missing_games(games, books, new, now))
     return 0
 
 

@@ -7,6 +7,7 @@ player props with prices (probe: docs/evidence/pinnradar/20261117T035156Z). Draf
 """
 from __future__ import annotations
 
+import collections
 import datetime as dt
 import json
 import math
@@ -32,7 +33,9 @@ UNITS = {"Passing Yards": "pass_yds", "Rushing Yards": "rush_yds", "Receiving Ya
 PINN_SCHEMA = {"game": pl.Utf8, "home": pl.Utf8, "away": pl.Utf8, "starts": pl.Utf8, "nkey": pl.Utf8, "player": pl.Utf8,
                "market": pl.Utf8, "line": pl.Float64, "over_dec": pl.Float64, "under_dec": pl.Float64,
                "max_risk": pl.Float64}
+EMPTY = "PINNACLE PROPS EMPTY"          # marker the Refresh all run looks for (execution/refresh.py)
 MAX_HOLD = 0.10
+SAME_GAME_H = 72.0                     # a quote belongs to a pick's game only if the two kickoffs are this close (flexed games move a day or two)
 CLOSE_MAX_MIN = 30.0                   # a close must be taken 30 minutes or less before kickoff
 SMALL = {"rec", "pass_att", "pass_cmp", "rush_att", "pass_td"}
 
@@ -75,6 +78,34 @@ def parse_pinnacle(board: dict) -> pl.DataFrame:
                         "player": mt.group(1), "market": m, "line": float(o["points"]), "over_dec": float(o["price"]),
                         "under_dec": float(u["price"]), "max_risk": float(mk["max_risk"]) if mk.get("max_risk") is not None else None})
     return pl.DataFrame(out, schema=PINN_SCHEMA).unique(["game", "nkey", "market"], keep="first", maintain_order=True)
+
+
+def board_shape(board: dict, when: dt.datetime) -> dict:
+    """What a fetched board holds, before any parsing: NFL entries, games, games kicking off within 24 hours, player-prop
+    entries, and the count per special category and unit. Lets an empty parse be told apart from an empty feed."""
+    nfl = [e for e in board.get("events") or [] if "nfl" in str(e.get("league_name", "")).lower()]
+    soon = 0
+    for g in (e for e in nfl if not e.get("parent_id")):
+        try:
+            k = dt.datetime.strptime(str(g.get("starts"))[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=dt.timezone.utc)
+        except ValueError:
+            continue
+        soon += 0 < (k - when).total_seconds() <= 86400
+    sp = [e for e in nfl if e.get("parent_id")]
+    return {"entries": len(nfl), "games": len(nfl) - len(sp), "games_24h": soon,
+            "player_props": sum(e.get("special_category") == "Player Props" for e in sp),
+            "categories": dict(collections.Counter(str(e.get("special_category")) for e in sp).most_common(8)),
+            "units": dict(collections.Counter(str(e.get("special_units")) for e in sp).most_common(8))}
+
+
+def empty_note(shape: dict, n_props: int) -> str | None:
+    """Text for a board that gave no usable player prop although a game starts within 24 hours; None if that is fine."""
+    if n_props or not shape["games_24h"]:
+        return None
+    why = "the feed sent no player props" if not shape["player_props"] else \
+        f"the feed sent {shape['player_props']} player-prop entries but none could be read (format change?)"
+    return (f"{EMPTY}: 0 usable props with {shape['games_24h']} game(s) in the next 24 h; {why}. "
+            f"{shape['entries']} NFL entries, categories {shape['categories']}, units {shape['units']}")
 
 
 # ------------------------------------------------------------------------------------------ quotes
@@ -139,18 +170,37 @@ def mae(pairs: pl.DataFrame, market: str, s: float | None) -> tuple[float, float
 
 # ------------------------------------------------------------------------------------------ CLV
 
+def utc(x) -> dt.datetime | None:
+    """A saved timestamp as aware UTC, or None if it is missing or unreadable."""
+    try:
+        t = dt.datetime.fromisoformat(str(x).strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+
+
+def same_game(a, b) -> bool:
+    """Two kickoff times of one team pair mean the same game. Division rivals play twice, so the team pair alone is not a game:
+    until 2026-12-22 a week-10 CAR-NO pick was given week 14's close. A missing time is never a match."""
+    a, b = utc(a), utc(b)
+    return a is not None and b is not None and abs((a - b).total_seconds()) <= SAME_GAME_H * 3600
+
+
 def last_close(rows: pl.DataFrame) -> pl.DataFrame:
-    """Per source, game, player and market: the last snapshot before kickoff, kept only if 30 minutes or less before."""
+    """Per source, game (team pair and kickoff), player and market: the last snapshot before kickoff, kept only if 30 minutes
+    or less before."""
     d = rows.filter((pl.col("lead_min") > 0) & (pl.col("lead_min") <= CLOSE_MAX_MIN))
-    return d.sort("snap_utc").group_by(["source", "game", "nkey", "market"], maintain_order=True).last()
+    return d.sort("snap_utc").group_by(["source", "game", "kickoff", "nkey", "market"], maintain_order=True).last()
 
 
 def pick_clv(picks: pl.DataFrame, closes: pl.DataFrame, s_by_market: dict) -> pl.DataFrame:
-    """One row per official pick and close source. picks need: game, nkey, market, side, line, odds (American),
+    """One row per official pick and close source. picks need: game, start_time, nkey, market, side, line, odds (American),
     p_over_dk (the pick run's DK no-vig P(over)), best_cost (optional). closes: last_close() output with
-    line, fair_over. s_by_market: market -> s for converted line moves (missing = no conversion)."""
+    kickoff, line, fair_over; a close counts only for the meeting it was taken before (same_game). s_by_market: market -> s for converted line moves (missing = no conversion)."""
     out = []
-    cl = {(r["source"], r["game"], r["nkey"], r["market"]): r for r in closes.iter_rows(named=True)}
+    cl = collections.defaultdict(list)
+    for r in closes.iter_rows(named=True):
+        cl[(r["source"], r["game"], r["nkey"], r["market"])].append(r)
     sources = sorted({k[0] for k in cl}) or ["pinnacle", "dk", "fd"]
     for p in picks.iter_rows(named=True):
         side, lp = p["side"], float(p["line"])
@@ -158,7 +208,8 @@ def pick_clv(picks: pl.DataFrame, closes: pl.DataFrame, s_by_market: dict) -> pl
         pov = float(p["p_over_dk"]) if p.get("p_over_dk") not in (None, "") else None
         p_pick = None if pov is None else (pov if side == "over" else 1 - pov)
         for src in sources:
-            c = cl.get((src, p["game"], p["nkey"], p["market"]))
+            hits = [x for x in cl.get((src, p["game"], p["nkey"], p["market"]), []) if same_game(x["kickoff"], p.get("start_time"))]
+            c = max(hits, key=lambda x: x["snap_utc"], default=None)         # a kickoff moved that day (JAX-NYG, week 11): the later close
             row = {**{k: p.get(k) for k in ("run_utc", "week", "an_game_id", "start_time", "home", "away", "player",
                                              "player_id", "market", "side", "line", "odds", "result")},
                    "source": src, "close_line": None, "close_fair_over": None, "close_lead_min": None, "line_move": None,

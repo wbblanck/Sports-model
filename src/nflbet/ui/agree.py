@@ -11,13 +11,35 @@ import polars as pl
 from nflbet.ui.cards import _f, am, esc, pct
 
 FLAGS = ("M", "A", "B", "T", "O")
-NAME = {"M": "Props mix", "A": "Engine A", "B": "Engine B", "T": "TabPFN rule", "O": "Outliers"}
+NAME = {"M": "Props mix", "A": "Engine A-1.0", "B": "Engine B-1.1", "T": "TabPFN rule", "O": "Outliers"}
 STAT = {"rec": "receptions", "rec_yds": "receiving yards", "rush_yds": "rushing yards", "rush_att": "rush attempts",
         "pass_att": "pass attempts", "pass_yds": "passing yards", "pass_cmp": "completions", "td": "touchdowns",
         "int": "interceptions", "pass_td": "TD passes", "pass_rush_yds": "pass + rush yards",
         "rush_rec_yds": "rush + rec yards", "long_rec": "longest reception", "long_rush": "longest rush", "long_cmp": "longest completion"}
 CLV_SCALE = 0.06          # a CLV bar is full at +/-6 points
 CAP = 200                 # cards on the page
+
+
+def one_per_prop(rows: list[dict]) -> list[dict]:
+    """One card per game, player, stat and side: the first row in the given order (outliers, then most flags), with the other lines
+    listed on it as `alts`. The engines take several lines of one prop, and those copies used to fill most of the cards."""
+    out: dict[tuple, dict] = {}
+    for r in rows:
+        k = (r["game"], r["kickoff"], r["player"], r["market"], r["side"])
+        if k in out:
+            out[k]["alts"].append(r)
+        else:
+            out[k] = dict(r, alts=[])
+    return list(out.values())
+
+
+def alt_lines(r: dict) -> str:
+    alts = sorted(r.get("alts") or [], key=lambda a: float(a["line"]))
+    if not alts:
+        return ""
+    txt = ", ".join(f'{float(a["line"]):g} ({"+".join(f for f in FLAGS if _f(a.get(f"cost_{f}")) is not None)}'
+                    + (f' {RES[a["result"]][1]}' if a.get("result") in RES else "") + ')' for a in alts)
+    return f'<details class="altl"><summary>{len(alts)} more line{"s" if len(alts) != 1 else ""} of this prop</summary><p>{esc(txt)}</p></details>'
 
 
 def chip(f: str, text: str = "") -> str:
@@ -76,7 +98,7 @@ def agree_card(r: dict, fmt_dt: Callable[[str], str], upcoming: bool = True) -> 
         f'<h4>{esc(r["player"])}</h4>'
         f'<p class="ogame"><b class="aside {"ov" if r["side"] == "Over" else "un"}">{esc(r["side"])} {_f(r["line"]):g}</b> · {esc(str(r["game"]).replace("|", " v "))}</p>'
         f'<div class="aflags">{"".join(chip(f, " " + NAME[f]) for f in flags)}</div>'
-        + price_tiles(r) + warn +
+        + price_tiles(r) + warn + alt_lines(r) +
         f'<footer><span>Kickoff {esc(fmt_dt(ko))} ET</span>'
         + (f'<span>actual {_f(r.get("y")):g}</span>' if not upcoming and _f(r.get("y")) is not None else f'<span>entry spread {spread:.1f}c</span>')
         + '</footer></article>')
@@ -141,11 +163,16 @@ def overview(cur: pl.DataFrame, fmt_dt: Callable[[str], str], fin: pl.DataFrame 
            + '<button type="button" id="aclear" class="aclear" hidden>Clear</button></div>')
     sorter = ('<label class="osort">Sort <select id="asort"><option value="rank">Outliers first</option><option value="n">Most flags</option>'
               '<option value="start">Kickoff</option></select></label>')
+    n_up, n_fin = len(rows), len(frows)
+    rows, frows = one_per_prop(rows), one_per_prop(frows)
     shown, fshown = rows[:CAP], frows[:CAP]
     cards = "".join(agree_card(r, fmt_dt) for r in shown) + "".join(agree_card(r, fmt_dt, upcoming=False) for r in fshown)
-    bits = ([f"{len(shown):,} of {len(rows):,} upcoming sides"] if len(rows) > CAP else []) \
-        + ([f"{len(fshown):,} of {len(frows):,} finished sides (newest games first)"] if len(frows) > CAP else [])
+    bits = ([f"{len(shown):,} of {len(rows):,} upcoming props"] if len(rows) > CAP else []) \
+        + ([f"{len(fshown):,} of {len(frows):,} finished props (newest games first)"] if len(frows) > CAP else [])
     note = f'<p class="note">Showing {"; ".join(bits)}.</p>' if bits else ""
+    if n_up + n_fin > len(rows) + len(frows):
+        note = (f'<p class="note">One card per prop: {n_up + n_fin:,} sides are on {len(rows) + len(frows):,} cards. The filters and the check marks use the '
+                'line shown; the other lines of the same prop are listed inside its card.</p>') + note
     return (tiles + f'<div class="octl">{chips}{sorter}<span class="tcount" id="acount" aria-live="polite"></span></div>{games}{tog}'
             f'<div class="ogrid" id="agrid">{cards}</div>{note}')
 
@@ -207,6 +234,7 @@ def compare_cards(comp: dict, min_arm: int, min_weeks: int) -> str:
 
 
 CSS = """
+.altl{margin:6px 0 0;font-size:13px}.altl summary{cursor:pointer;color:var(--ink2);font-size:13px}.altl p{margin:4px 0 0;font:12.5px var(--mono);color:var(--ink2)}
 /* ---- agreement tab */
 .fl{display:inline-flex;align-items:center;gap:5px;font:600 12px var(--display);letter-spacing:.05em;text-transform:uppercase;padding:1px 8px 1px 1px;border-radius:999px;
   border:1px solid color-mix(in srgb,var(--fc) 60%,var(--line));background:color-mix(in srgb,var(--fc) 13%,transparent);color:var(--ink);white-space:nowrap}

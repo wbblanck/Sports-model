@@ -312,3 +312,15 @@ def test_with_longest_adds_the_columns_and_is_a_noop_without_pbp():
                         "receiving_yards": [22], "rushing_yards": [None]}, schema_overrides={"passer_player_id": pl.Utf8, "rusher_player_id": pl.Utf8, "rushing_yards": pl.Int64})
     out = OC.with_longest(pw, pbp).sort("player_id")
     assert out["long_rec"].to_list() == [22, None]
+
+
+def test_b_flag_stays_on_b11_where_the_live_record_takes_b12():
+    from nflbet.engine import paper as PP
+    assert (AG.B12_FROM_WEEK, AG.B12_MARKETS) == (PP.LIVE_B12_FROM_WEEK, PP.LIVE_B12_MARKETS)       # two copies of one decision
+    row = lambda e, w, m, s: {"engine": e, "week": w, "game_id": f"2026_{w}_BUF_MIA", "player_id": "p", "player": "P", "market": m, "line": 30.5,  # noqa: E731
+                              "side": s, "all_in": 0.5, "book_fetched_utc": "2026-12-27T15:00:00Z" if w == 16 else "2026-12-20T15:00:00Z", "minutes_before_start": 180.0}
+    fills = pl.DataFrame([row("B", 16, "pass_att", "Over"), row("B11", 16, "pass_att", "Under"), row("B", 16, "rec", "Over"), row("A", 16, "pass_att", "Over"),
+                          row("B", 15, "pass_att", "Over")])
+    d = AG.load_engines(fills, pl.DataFrame())
+    got = {(r["src"], r["week"], r["market"], r["side"]) for r in d.iter_rows(named=True)}
+    assert got == {("B", 16, "pass_att", "Under"), ("B", 16, "rec", "Over"), ("A", 16, "pass_att", "Over"), ("B", 15, "pass_att", "Over")}

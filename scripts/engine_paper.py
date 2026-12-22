@@ -24,7 +24,7 @@ import polars as pl
 import engine_novig_quotes as NQ
 import engine_test_m as TM
 from nflbet.config import ROOT
-from nflbet.engine import forecast as FO, outcomes as OC, paper as PP, quotes as Q, scoring as S
+from nflbet.engine import forecast as FO, outcomes as OC, paper as PP, quotes as Q
 from nflbet.engine.data import nflverse as N, player_week as PW
 from nflbet.sources import ids
 
@@ -63,6 +63,8 @@ def last_books(week: int) -> pl.DataFrame:
     if not rows:
         return pl.DataFrame()
     df = pl.DataFrame(rows, infer_schema_length=None).with_columns(pl.col("game").replace_strict(keys).alias("game_id"))
+    early = [g for g, (_, ko) in games.items() if FO.kickoff_utc(ko) <= PP.EVENTS_FROM]
+    df = df.filter(~(pl.col("market").is_in(list(FO.EVENT_MARKETS)) & pl.col("game_id").is_in(early)))
     last = df.group_by("market_id").agg(pl.col("book_fetched_utc").max().alias("_last"))
     return df.join(last, on="market_id").filter(pl.col("book_fetched_utc") == pl.col("_last")).drop("_last")
 
@@ -85,7 +87,7 @@ def forecasts_for(week: int, books: pl.DataFrame, out: Path) -> dict:
         env = {**os.environ, "PYTHONPATH": str(ROOT / "scripts")}
         rc = subprocess.run([sys.executable, str(ROOT / "scripts" / "engine_forecast.py"), str(TM.SEASON), str(week),
                              f"--book-cutoffs={run / 'cutoffs.json'}", f"--out={run}",
-                             f"--inputs={TM.FC / f'{TM.SEASON}_w{week:02d}' / 'inputs'}", "--events"], env=env).returncode
+                             f"--inputs={TM.FC / f'{TM.SEASON}_w{week:02d}' / 'inputs'}", *PP.forecast_flags(week)], env=env).returncode
         if rc != 0:
             raise SystemExit(f"forecaster refused for paper run {r}")
         for g, n in cut.items():
@@ -136,8 +138,8 @@ def main() -> int:
                 y, unconf = OC.outcome(r0["market"], y_row.row(0, named=True), lr.row(0, named=True) if lr is not None and lr.height else None)
                 if unconf:
                     y = None          # a longest market with no such play: how a book grades it is not confirmed, so it is voided here and listed
-            for e in TM.ENGINES:
-                h = fc.filter((pl.col("engine") == e) & (pl.col("game_id") == r0["game_id"])
+            for e, src in PP.portfolios(week, r0["market"]):
+                h = fc.filter((pl.col("engine") == src) & (pl.col("game_id") == r0["game_id"])
                               & (pl.col("player_id") == r0["player_id"]) & (pl.col("market") == r0["market"]))
                 if not h.height:
                     continue
@@ -166,11 +168,22 @@ def main() -> int:
     return 0
 
 
-def summary() -> str:
-    """Season-to-date per engine and per week, from every fills.csv; writes summary.json."""
+def roi_interval(live: pl.DataFrame, reps: int = 10_000, seed: int = 7) -> list[float]:
+    """Week-clustered bootstrap 95% range of the season ROI, total profit over total cost (the ROI shown beside it). It used to be the
+    range of the average per-fill return, a different number that weights cheap fills more and could leave its own ROI outside."""
+    w = live.group_by("week").agg(pl.col("profit").sum(), pl.col("cost").sum()).sort("week")
+    p, c = w["profit"].to_numpy(), w["cost"].to_numpy()
+    pick = np.random.default_rng(seed).integers(0, len(p), size=(reps, len(p)))
+    return [float(x) for x in np.quantile(p[pick].sum(1) / c[pick].sum(1), (0.025, 0.975))]
+
+
+def summary(interval_from: int = 18) -> str:
+    """Season-to-date per engine and per week, from every fills.csv; writes summary.json. The rules (docs/engine/paper_rules.md) show an
+    interval only after week 18; the B-1.2 / T-props-2 record shows one from two weeks on (interval_from=0)."""
     files = sorted(OUT.glob("2026_w*/fills.csv"))
-    df = pl.concat([pl.read_csv(f, schema_overrides={"player_id": pl.Utf8, "market_id": pl.Utf8}) for f in files], how="diagonal_relaxed") \
-        if files else pl.DataFrame()
+    parts = [pl.read_csv(f, schema_overrides={"player_id": pl.Utf8, "market_id": pl.Utf8}) for f in files]
+    parts = [p for p in parts if p.height]             # a week with no book has a header only (week 12), which read as text and broke the sums
+    df = pl.concat(parts, how="diagonal_relaxed") if parts else pl.DataFrame()
     res = {"engines": {}, "weeks": sorted(int(f.parent.name[-2:]) for f in files)}
     for e in TM.ENGINES:
         d = df.filter(pl.col("engine") == e) if df.height else df
@@ -183,9 +196,8 @@ def summary() -> str:
                          for (w,), g in live.group_by(["week"], maintain_order=True)} if live.height else {},
              "by_market": {m: {"fills": g.height, "cost": float(g["cost"].sum()), "profit": float(g["profit"].sum())}
                            for (m,), g in live.group_by(["market"], maintain_order=True)} if live.height else {}}
-        if live.height >= 2 and live["week"].n_unique() >= 2:      # descriptive interval, week-clustered
-            ratio = (live["profit"] / live["cost"]).to_numpy()
-            r["roi_interval_per_fill"] = list(S.paired_bootstrap(ratio, live["week"].to_numpy(), level=0.05))
+        if live.height and max(res["weeks"]) >= interval_from and live["week"].n_unique() >= 2:      # description only
+            r["roi_interval"] = roi_interval(live)
         res["engines"][e] = r
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "summary.json").write_text(json.dumps(res, indent=1) + "\n")
