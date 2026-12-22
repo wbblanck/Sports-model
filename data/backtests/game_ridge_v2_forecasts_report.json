@@ -1,0 +1,54 @@
+{
+ "market_hawk_commit_checkout": "3d0b85f",
+ "market_hawk_commit_required": "3d0b85f",
+ "games": 1657,
+ "seconds": 80.0620527267456,
+ "reproduction_within_tol": true,
+ "tolerance": 0.02,
+ "per_season": {
+  "2018": {
+   "mae_margin": 9.990123343971952,
+   "mae_total": 11.040794241790895,
+   "diff_margin": -1.7763568394002505e-15,
+   "diff_total": 0.0,
+   "n": 267
+  },
+  "2019": {
+   "mae_margin": 10.535158315086704,
+   "mae_total": 10.940235630371216,
+   "diff_margin": -1.7763568394002505e-15,
+   "diff_total": 0.0,
+   "n": 267
+  },
+  "2020": {
+   "mae_margin": 10.037776649999193,
+   "mae_total": 10.65676211163603,
+   "diff_margin": 1.7763568394002505e-15,
+   "diff_total": 0.0,
+   "n": 269
+  },
+  "2021": {
+   "mae_margin": 11.106599898758756,
+   "mae_total": 11.064546364235483,
+   "diff_margin": 0.0,
+   "diff_total": 0.0,
+   "n": 285
+  },
+  "2022": {
+   "mae_margin": 8.900592116787017,
+   "mae_total": 10.614147779553791,
+   "diff_margin": -1.7763568394002505e-15,
+   "diff_total": 0.0,
+   "n": 284
+  },
+  "2023": {
+   "mae_margin": 10.423694361208582,
+   "mae_total": 10.416534736340125,
+   "diff_margin": 0.0,
+   "diff_total": -1.7763568394002505e-15,
+   "n": 285
+  }
+ },
+ "sha256": "798685a83c096f6fe49b497ff9f2c28ef6a199418159b3705649754b8c870970",
+ "missing_pred": 0
+}
