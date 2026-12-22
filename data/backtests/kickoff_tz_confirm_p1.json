@@ -1,0 +1,436 @@
+{
+ "n_before_filters": 424,
+ "n_missing_result_or_spread": 0,
+ "n_pushes_removed": 9,
+ "primary": {
+  "evening_mean": {
+   "point": 1.0797101449275361,
+   "lo95": -1.9042375779647318,
+   "hi95": 4.0636578678198045,
+   "p": 0.47274592565630785
+  },
+  "day_mean": {
+   "point": -0.05491329479768786,
+   "lo95": -1.5139890961756706,
+   "hi95": 1.404162506580295,
+   "p": 0.9410339974921543
+  },
+  "evening_minus_day": {
+   "point": 1.134623439725224,
+   "lo95": -2.175446179765462,
+   "hi95": 4.4446930592159095,
+   "p": 0.4981882479107361
+  },
+  "n_evening": 69,
+  "n_day": 346
+ },
+ "season_cluster_sensitivity": {
+  "evening_mean": {
+   "point": 1.0797101449275361,
+   "lo95": -1.9,
+   "hi95": 4.271994324045408,
+   "p": 0.5258685328667833
+  },
+  "day_mean": {
+   "point": -0.05491329479768786,
+   "lo95": -1.393525974025974,
+   "hi95": 1.3695254223343571,
+   "p": 0.9772556860784803
+  },
+  "evening_minus_day": {
+   "point": 1.134623439725224,
+   "lo95": -2.807478213929748,
+   "hi95": 5.3560323346445555,
+   "p": 0.633341664583854
+  },
+  "n_evening": 69,
+  "n_day": 346
+ },
+ "p1_p": 0.4981882479107361,
+ "p1_pass_intervals": false,
+ "by_season": {
+  "2012": {
+   "evening": {
+    "n": 2,
+    "mean_x": 6.0
+   },
+   "day": {
+    "n": 27,
+    "mean_x": -1.0
+   }
+  },
+  "2013": {
+   "evening": {
+    "n": 3,
+    "mean_x": 7.0
+   },
+   "day": {
+    "n": 22,
+    "mean_x": 0.13636363636363635
+   }
+  },
+  "2014": {
+   "evening": {
+    "n": 2,
+    "mean_x": -1.0
+   },
+   "day": {
+    "n": 15,
+    "mean_x": 3.2666666666666666
+   }
+  },
+  "2015": {
+   "evening": {
+    "n": 3,
+    "mean_x": -3.5
+   },
+   "day": {
+    "n": 22,
+    "mean_x": 1.6590909090909092
+   }
+  },
+  "2016": {
+   "evening": {
+    "n": 3,
+    "mean_x": 13.166666666666666
+   },
+   "day": {
+    "n": 32,
+    "mean_x": -3.015625
+   }
+  },
+  "2017": {
+   "evening": {
+    "n": 5,
+    "mean_x": 1.9
+   },
+   "day": {
+    "n": 27,
+    "mean_x": 2.462962962962963
+   }
+  },
+  "2018": {
+   "evening": {
+    "n": 4,
+    "mean_x": -9.25
+   },
+   "day": {
+    "n": 14,
+    "mean_x": 0.5
+   }
+  },
+  "2019": {
+   "evening": {
+    "n": 4,
+    "mean_x": -5.625
+   },
+   "day": {
+    "n": 26,
+    "mean_x": 1.5384615384615385
+   }
+  },
+  "2020": {
+   "evening": {
+    "n": 6,
+    "mean_x": 1.8333333333333333
+   },
+   "day": {
+    "n": 33,
+    "mean_x": -3.712121212121212
+   }
+  },
+  "2021": {
+   "evening": {
+    "n": 5,
+    "mean_x": -1.7
+   },
+   "day": {
+    "n": 29,
+    "mean_x": 3.7413793103448274
+   }
+  },
+  "2022": {
+   "evening": {
+    "n": 4,
+    "mean_x": 0.5
+   },
+   "day": {
+    "n": 18,
+    "mean_x": 0.8888888888888888
+   }
+  },
+  "2023": {
+   "evening": {
+    "n": 10,
+    "mean_x": 2.75
+   },
+   "day": {
+    "n": 28,
+    "mean_x": 0.7857142857142857
+   }
+  },
+  "2024": {
+   "evening": {
+    "n": 10,
+    "mean_x": -4.35
+   },
+   "day": {
+    "n": 26,
+    "mean_x": 0.2692307692307692
+   }
+  },
+  "2025": {
+   "evening": {
+    "n": 8,
+    "mean_x": 9.5
+   },
+   "day": {
+    "n": 27,
+    "mean_x": -4.7592592592592595
+   }
+  }
+ },
+ "smith_regression_evening": {
+  "const": {
+   "coef": -155.87383958577172,
+   "se": 394.691710229161
+  },
+  "year_since_2012": {
+   "coef": 0.1417880375800936,
+   "se": 0.5442537430913355
+  },
+  "pacific_home": {
+   "coef": -3.9946158362173727,
+   "se": 3.2029607418646417
+  },
+  "kickoff_clock": {
+   "coef": 7.795502955669034,
+   "se": 19.261707841048434
+  },
+  "abs_spread": {
+   "coef": -0.0343113607011869,
+   "se": 0.5067084003907478
+  }
+ },
+ "evening_by_pacific_home": {
+  "0.0": {
+   "n": 24,
+   "mean_x": 3.6458333333333335
+  },
+  "1.0": {
+   "n": 45,
+   "mean_x": -0.28888888888888886
+  }
+ },
+ "evening_by_weekday": {
+  "Monday": {
+   "n": 32,
+   "mean_x": 0.9375
+  },
+  "Saturday": {
+   "n": 4,
+   "mean_x": -1.125
+  },
+  "Sunday": {
+   "n": 30,
+   "mean_x": 1.5166666666666666
+  },
+  "Thursday": {
+   "n": 3,
+   "mean_x": 1.1666666666666667
+  }
+ },
+ "rest_control_regression": {
+  "const": {
+   "coef": 1.838378471366443,
+   "se": 0.9500967767556956
+  },
+  "evening": {
+   "coef": 1.9751574654457444,
+   "se": 1.7954808284564359
+  },
+  "pacific_home": {
+   "coef": -4.142012498395124,
+   "se": 1.3475220655664633
+  },
+  "rest_diff_pacific_minus_eastern": {
+   "coef": -0.16024408659005093,
+   "se": 0.23846565616465495
+  }
+ },
+ "denver_control": "not applicable: Denver is neither Eastern nor Pacific",
+ "within_team_evening_minus_day": {
+  "LA": {
+   "n_evening": 11,
+   "n_day": 46,
+   "diff": -7.141304347826087
+  },
+  "LAC": {
+   "n_evening": 13,
+   "n_day": 48,
+   "diff": 4.46875
+  },
+  "LV": {
+   "n_evening": 7,
+   "n_day": 39,
+   "diff": 5.593406593406593
+  },
+  "OAK": {
+   "n_evening": 2,
+   "n_day": 48,
+   "diff": -7.739583333333334
+  },
+  "SD": {
+   "n_evening": 3,
+   "n_day": 32,
+   "diff": -0.9479166666666666
+  },
+  "SEA": {
+   "n_evening": 16,
+   "n_day": 68,
+   "diff": 3.5404411764705883
+  },
+  "SF": {
+   "n_evening": 17,
+   "n_day": 65,
+   "diff": -0.42579185520361995
+  }
+ },
+ "variant_exclude_exactly_20_00": {
+  "evening_mean": {
+   "point": 0.9338235294117647,
+   "lo95": -2.080702701796101,
+   "hi95": 3.94834976061963,
+   "p": 0.5384656376745837
+  },
+  "day_mean": {
+   "point": -0.05491329479768786,
+   "lo95": -1.5139890961756706,
+   "hi95": 1.404162506580295,
+   "p": 0.9410339974921543
+  },
+  "evening_minus_day": {
+   "point": 0.9887368242094525,
+   "lo95": -2.348724270826486,
+   "hi95": 4.326197919245391,
+   "p": 0.5580893833296273
+  },
+  "n_evening": 68,
+  "n_day": 346
+ },
+ "variant_fixed_EST_reading": {
+  "evening_mean": {
+   "point": 1.7727272727272727,
+   "lo95": -2.147750315261505,
+   "hi95": 5.693204860716051,
+   "p": 0.3669107104649337
+  },
+  "day_mean": {
+   "point": -0.05491329479768786,
+   "lo95": -1.5139890961756706,
+   "hi95": 1.404162506580295,
+   "p": 0.9410339974921543
+  },
+  "evening_minus_day": {
+   "point": 1.8276405675249605,
+   "lo95": -2.3401251310332154,
+   "hi95": 5.995406266083137,
+   "p": 0.3834832825790781
+  },
+  "n_evening": 44,
+  "n_day": 346
+ },
+ "direction_table_all_pairs_2012_2025": {
+  "day|zones_visitor_travelled_west=-3": {
+   "n": 188,
+   "mean_visitor_cover_margin": 1.7898936170212767,
+   "visitor_cover_rate": 0.5638297872340425
+  },
+  "day|zones_visitor_travelled_west=-2": {
+   "n": 190,
+   "mean_visitor_cover_margin": -1.5736842105263158,
+   "visitor_cover_rate": 0.5105263157894737
+  },
+  "day|zones_visitor_travelled_west=-1": {
+   "n": 492,
+   "mean_visitor_cover_margin": 0.681910569105691,
+   "visitor_cover_rate": 0.516260162601626
+  },
+  "day|zones_visitor_travelled_west=0": {
+   "n": 1126,
+   "mean_visitor_cover_margin": -0.5679396092362344,
+   "visitor_cover_rate": 0.5
+  },
+  "day|zones_visitor_travelled_west=1": {
+   "n": 481,
+   "mean_visitor_cover_margin": -0.2972972972972973,
+   "visitor_cover_rate": 0.5093555093555093
+  },
+  "day|zones_visitor_travelled_west=2": {
+   "n": 165,
+   "mean_visitor_cover_margin": 0.41818181818181815,
+   "visitor_cover_rate": 0.5151515151515151
+  },
+  "day|zones_visitor_travelled_west=3": {
+   "n": 158,
+   "mean_visitor_cover_margin": 2.25,
+   "visitor_cover_rate": 0.569620253164557
+  },
+  "evening|zones_visitor_travelled_west=-3": {
+   "n": 24,
+   "mean_visitor_cover_margin": 3.6458333333333335,
+   "visitor_cover_rate": 0.625
+  },
+  "evening|zones_visitor_travelled_west=-2": {
+   "n": 32,
+   "mean_visitor_cover_margin": -0.4375,
+   "visitor_cover_rate": 0.4375
+  },
+  "evening|zones_visitor_travelled_west=-1": {
+   "n": 110,
+   "mean_visitor_cover_margin": 1.981818181818182,
+   "visitor_cover_rate": 0.5454545454545454
+  },
+  "evening|zones_visitor_travelled_west=0": {
+   "n": 296,
+   "mean_visitor_cover_margin": -0.3108108108108108,
+   "visitor_cover_rate": 0.5135135135135135
+  },
+  "evening|zones_visitor_travelled_west=1": {
+   "n": 126,
+   "mean_visitor_cover_margin": -1.1388888888888888,
+   "visitor_cover_rate": 0.48412698412698413
+  },
+  "evening|zones_visitor_travelled_west=2": {
+   "n": 63,
+   "mean_visitor_cover_margin": -2.8492063492063493,
+   "visitor_cover_rate": 0.38095238095238093
+  },
+  "evening|zones_visitor_travelled_west=3": {
+   "n": 45,
+   "mean_visitor_cover_margin": 0.28888888888888886,
+   "visitor_cover_rate": 0.4666666666666667
+  }
+ },
+ "vs_simulator_fair_2022_2025": {
+  "evening": {
+   "n": 29,
+   "mean_pacific_margin_minus_fair": 1.674172380874897
+  },
+  "day": {
+   "n": 96,
+   "mean_pacific_margin_minus_fair": -0.6758958244075378
+  }
+ },
+ "desc_2026_weeks_with_results": {
+  "max_week": 13,
+  "evening": {
+   "n": 5,
+   "mean_x": 4.9
+  },
+  "day": {
+   "n": 14,
+   "mean_x": -3.0
+  }
+ }
+}

@@ -1,0 +1,445 @@
+{
+ "context": {
+  "n": 272,
+  "real_total": 46.025735294117645,
+  "sim_total": 43.54314430147059,
+  "real_margin_abs": 11.150735294117647,
+  "corr_margin": 0.37755233567276664,
+  "corr_total": 0.24436981793406273,
+  "winner_agree": 0.6125461254612546
+ },
+ "examples": [
+  {
+   "game_id": "2025_01_DAL_PHI",
+   "week": 1,
+   "home": "PHI",
+   "away": "DAL",
+   "real_home": 24.0,
+   "real_away": 20.0,
+   "ot": false,
+   "sim_home_mean": 24.33805,
+   "sim_away_mean": 17.69705,
+   "sim_home_p10_p90": [
+    13.0,
+    37.0
+   ],
+   "sim_away_p10_p90": [
+    7.0,
+    28.0
+   ],
+   "p_home_win": 0.7046,
+   "sim_total_mean": 42.0351,
+   "sim_total_p10_p90": [
+    27.0,
+    58.0
+   ],
+   "real_total": 44.0,
+   "real_margin": 4.0,
+   "pct_total": 0.584,
+   "pct_margin": 0.42150000000000004,
+   "example_draws": [
+    [
+     22.0,
+     24.0
+    ],
+    [
+     24.0,
+     27.0
+    ],
+    [
+     17.0,
+     10.0
+    ]
+   ]
+  },
+  {
+   "game_id": "2025_03_ATL_CAR",
+   "week": 3,
+   "home": "CAR",
+   "away": "ATL",
+   "real_home": 30.0,
+   "real_away": 0.0,
+   "ot": false,
+   "sim_home_mean": 20.45625,
+   "sim_away_mean": 22.98985,
+   "sim_home_p10_p90": [
+    10.0,
+    32.0
+   ],
+   "sim_away_p10_p90": [
+    12.0,
+    34.0
+   ],
+   "p_home_win": 0.42095,
+   "sim_total_mean": 43.4461,
+   "sim_total_p10_p90": [
+    28.0,
+    60.0
+   ],
+   "real_total": 30.0,
+   "real_margin": 30.0,
+   "pct_total": 0.138375,
+   "pct_margin": 0.9936499999999999,
+   "example_draws": [
+    [
+     27.0,
+     17.0
+    ],
+    [
+     23.0,
+     20.0
+    ],
+    [
+     22.0,
+     21.0
+    ]
+   ]
+  },
+  {
+   "game_id": "2025_04_CIN_DEN",
+   "week": 4,
+   "home": "DEN",
+   "away": "CIN",
+   "real_home": 28.0,
+   "real_away": 3.0,
+   "ot": false,
+   "sim_home_mean": 24.0096,
+   "sim_away_mean": 17.9178,
+   "sim_home_p10_p90": [
+    13.0,
+    36.0
+   ],
+   "sim_away_p10_p90": [
+    7.0,
+    30.0
+   ],
+   "p_home_win": 0.6859500000000001,
+   "sim_total_mean": 41.9274,
+   "sim_total_p10_p90": [
+    26.0,
+    58.0
+   ],
+   "real_total": 31.0,
+   "real_margin": 25.0,
+   "pct_total": 0.19324999999999998,
+   "pct_margin": 0.927725,
+   "example_draws": [
+    [
+     23.0,
+     36.0
+    ],
+    [
+     37.0,
+     14.0
+    ],
+    [
+     47.0,
+     17.0
+    ]
+   ]
+  },
+  {
+   "game_id": "2025_05_LV_IND",
+   "week": 5,
+   "home": "IND",
+   "away": "LV",
+   "real_home": 40.0,
+   "real_away": 6.0,
+   "ot": false,
+   "sim_home_mean": 25.5333,
+   "sim_away_mean": 19.46255,
+   "sim_home_p10_p90": [
+    14.0,
+    38.0
+   ],
+   "sim_away_p10_p90": [
+    9.0,
+    31.0
+   ],
+   "p_home_win": 0.68875,
+   "sim_total_mean": 44.99585,
+   "sim_total_p10_p90": [
+    29.0,
+    61.0
+   ],
+   "real_total": 46.0,
+   "real_margin": 34.0,
+   "pct_total": 0.543175,
+   "pct_margin": 0.983125,
+   "example_draws": [
+    [
+     7.0,
+     13.0
+    ],
+    [
+     23.0,
+     20.0
+    ],
+    [
+     10.0,
+     23.0
+    ]
+   ]
+  },
+  {
+   "game_id": "2025_07_ATL_SF",
+   "week": 7,
+   "home": "SF",
+   "away": "ATL",
+   "real_home": 20.0,
+   "real_away": 10.0,
+   "ot": false,
+   "sim_home_mean": 21.60245,
+   "sim_away_mean": 23.79865,
+   "sim_home_p10_p90": [
+    10.0,
+    33.0
+   ],
+   "sim_away_p10_p90": [
+    13.0,
+    36.0
+   ],
+   "p_home_win": 0.433325,
+   "sim_total_mean": 45.4011,
+   "sim_total_p10_p90": [
+    30.0,
+    62.0
+   ],
+   "real_total": 30.0,
+   "real_margin": 10.0,
+   "pct_total": 0.107325,
+   "pct_margin": 0.83905,
+   "example_draws": [
+    [
+     15.0,
+     23.0
+    ],
+    [
+     38.0,
+     28.0
+    ],
+    [
+     34.0,
+     9.0
+    ]
+   ]
+  },
+  {
+   "game_id": "2025_07_GB_ARI",
+   "week": 7,
+   "home": "ARI",
+   "away": "GB",
+   "real_home": 23.0,
+   "real_away": 27.0,
+   "ot": false,
+   "sim_home_mean": 19.80515,
+   "sim_away_mean": 22.34255,
+   "sim_home_p10_p90": [
+    9.0,
+    31.0
+   ],
+   "sim_away_p10_p90": [
+    12.0,
+    34.0
+   ],
+   "p_home_win": 0.4167,
+   "sim_total_mean": 42.1477,
+   "sim_total_p10_p90": [
+    27.0,
+    58.0
+   ],
+   "real_total": 50.0,
+   "real_margin": -4.0,
+   "pct_total": 0.750025,
+   "pct_margin": 0.446575,
+   "example_draws": [
+    [
+     30.0,
+     31.0
+    ],
+    [
+     13.0,
+     24.0
+    ],
+    [
+     24.0,
+     21.0
+    ]
+   ]
+  },
+  {
+   "game_id": "2025_14_DEN_LV",
+   "week": 14,
+   "home": "LV",
+   "away": "DEN",
+   "real_home": 17.0,
+   "real_away": 24.0,
+   "ot": false,
+   "sim_home_mean": 16.5664,
+   "sim_away_mean": 22.73525,
+   "sim_home_p10_p90": [
+    6.0,
+    27.0
+   ],
+   "sim_away_p10_p90": [
+    12.0,
+    34.0
+   ],
+   "p_home_win": 0.30162500000000003,
+   "sim_total_mean": 39.30165,
+   "sim_total_p10_p90": [
+    25.0,
+    55.0
+   ],
+   "real_total": 41.0,
+   "real_margin": -7.0,
+   "pct_total": 0.57685,
+   "pct_margin": 0.458575,
+   "example_draws": [
+    [
+     22.0,
+     21.0
+    ],
+    [
+     16.0,
+     23.0
+    ],
+    [
+     26.0,
+     16.0
+    ]
+   ]
+  },
+  {
+   "game_id": "2025_14_HOU_KC",
+   "week": 14,
+   "home": "KC",
+   "away": "HOU",
+   "real_home": 10.0,
+   "real_away": 20.0,
+   "ot": false,
+   "sim_home_mean": 21.29405,
+   "sim_away_mean": 21.3947,
+   "sim_home_p10_p90": [
+    10.0,
+    33.0
+   ],
+   "sim_away_p10_p90": [
+    10.0,
+    33.0
+   ],
+   "p_home_win": 0.500525,
+   "sim_total_mean": 42.68875,
+   "sim_total_p10_p90": [
+    27.0,
+    59.0
+   ],
+   "real_total": 30.0,
+   "real_margin": -10.0,
+   "pct_total": 0.1592,
+   "pct_margin": 0.21184999999999998,
+   "example_draws": [
+    [
+     6.0,
+     13.0
+    ],
+    [
+     10.0,
+     33.0
+    ],
+    [
+     16.0,
+     26.0
+    ]
+   ]
+  },
+  {
+   "game_id": "2025_15_LV_PHI",
+   "week": 15,
+   "home": "PHI",
+   "away": "LV",
+   "real_home": 31.0,
+   "real_away": 0.0,
+   "ot": false,
+   "sim_home_mean": 24.63325,
+   "sim_away_mean": 15.6608,
+   "sim_home_p10_p90": [
+    13.0,
+    37.0
+   ],
+   "sim_away_p10_p90": [
+    6.0,
+    27.0
+   ],
+   "p_home_win": 0.7756500000000001,
+   "sim_total_mean": 40.29405,
+   "sim_total_p10_p90": [
+    26.0,
+    56.0
+   ],
+   "real_total": 31.0,
+   "real_margin": 31.0,
+   "pct_total": 0.2269,
+   "pct_margin": 0.96185,
+   "example_draws": [
+    [
+     41.0,
+     24.0
+    ],
+    [
+     28.0,
+     3.0
+    ],
+    [
+     44.0,
+     14.0
+    ]
+   ]
+  },
+  {
+   "game_id": "2025_16_LA_SEA",
+   "week": 16,
+   "home": "SEA",
+   "away": "LA",
+   "real_home": 38.0,
+   "real_away": 37.0,
+   "ot": true,
+   "sim_home_mean": 24.1447,
+   "sim_away_mean": 21.5926,
+   "sim_home_p10_p90": [
+    13.0,
+    36.0
+   ],
+   "sim_away_p10_p90": [
+    10.0,
+    34.0
+   ],
+   "p_home_win": 0.5860249999999999,
+   "sim_total_mean": 45.7373,
+   "sim_total_p10_p90": [
+    30.0,
+    63.0
+   ],
+   "real_total": 75.0,
+   "real_margin": 1.0,
+   "pct_total": 0.984275,
+   "pct_margin": 0.42979999999999996,
+   "example_draws": [
+    [
+     20.0,
+     27.0
+    ],
+    [
+     35.0,
+     10.0
+    ],
+    [
+     13.0,
+     27.0
+    ]
+   ]
+  }
+ ],
+ "sims_each": 20000,
+ "pick_seed": 20261209
+}
