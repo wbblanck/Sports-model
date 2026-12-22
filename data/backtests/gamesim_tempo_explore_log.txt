@@ -1,0 +1,59 @@
+explore games 1217 missing snaps 0
+grid best (4, 4, 0.5) loss 0.0035291651986869978 zero 0.0042811741108974505
+  clock 1.025 133.502 target 134.129
+  clock 0.9125 149.436 target 134.129
+  clock 0.9688 141.002 target 134.129
+  clock 0.9969 137.157 target 134.129
+  clock 1.011 135.295 target 134.129
+  clock 1.018 134.397 target 134.129
+  clock 1.0215 133.931 target 134.129
+B0c clock 1.0198
+  clock 1.025 133.126 target 134.129
+  clock 0.9125 149.055 target 134.129
+  clock 0.9688 140.638 target 134.129
+  clock 0.9969 136.764 target 134.129
+  clock 1.011 134.925 target 134.129
+  clock 1.018 134.025 target 134.129
+  clock 1.0145 134.463 target 134.129
+T1c clock 1.0162
+  clock 1.025 132.806 target 134.129
+  clock 0.9125 148.667 target 134.129
+  clock 0.9688 140.271 target 134.129
+  clock 0.9969 136.416 target 134.129
+  clock 1.011 134.586 target 134.129
+  clock 1.018 133.682 target 134.129
+  clock 1.0145 134.133 target 134.129
+T2c clock 1.0162
+  clock 1.025 133.025 target 134.129
+  clock 0.9125 148.947 target 134.129
+  clock 0.9688 140.531 target 134.129
+  clock 0.9969 136.675 target 134.129
+  clock 1.011 134.852 target 134.129
+  clock 1.018 133.923 target 134.129
+  clock 1.0145 134.376 target 134.129
+V1c clock 1.0162
+  clock 1.025 133.062 target 134.129
+  clock 0.9125 148.953 target 134.129
+  clock 0.9688 140.531 target 134.129
+  clock 0.9969 136.7 target 134.129
+  clock 1.011 134.842 target 134.129
+  clock 1.018 133.925 target 134.129
+  clock 1.0145 134.371 target 134.129
+O1c clock 1.0162
+  clock 1.025 133.161 target 134.129
+  clock 0.9125 149.043 target 134.129
+  clock 0.9688 140.634 target 134.129
+  clock 0.9969 136.795 target 134.129
+  clock 1.011 134.953 target 134.129
+  clock 1.018 134.051 target 134.129
+  clock 1.0145 134.492 target 134.129
+P1c clock 1.0162
+B0c {'snap_bias': 0.018, 'snap_mae': 7.306, 'total_bias': -2.721, 'total_mae': 11.16, 'snap_corr': 0.072, 'total_corr': 0.189, 'margin_mae': 10.593}
+T1c {'snap_bias': 0.131, 'snap_mae': 7.08, 'total_bias': -2.69, 'total_mae': 11.137, 'snap_corr': 0.257, 'total_corr': 0.203, 'margin_mae': 10.603}
+B0 {'snap_bias': 2.585, 'snap_mae': 7.766, 'total_bias': -1.835, 'total_mae': 11.061, 'snap_corr': 0.065, 'total_corr': 0.197, 'margin_mae': 10.586}
+T1 {'snap_bias': 2.244, 'snap_mae': 7.46, 'total_bias': -1.963, 'total_mae': 11.053, 'snap_corr': 0.26, 'total_corr': 0.206, 'margin_mae': 10.584}
+T2c {'snap_bias': -0.219, 'snap_mae': 7.122, 'total_bias': -2.803, 'total_mae': 11.113, 'snap_corr': 0.239, 'total_corr': 0.216, 'margin_mae': 10.594}
+V1c {'snap_bias': 0.032, 'snap_mae': 7.116, 'total_bias': -2.701, 'total_mae': 11.125, 'snap_corr': 0.242, 'total_corr': 0.205, 'margin_mae': 10.589}
+O1c {'snap_bias': 0.037, 'snap_mae': 5.485, 'total_bias': -2.703, 'total_mae': 11.044, 'snap_corr': 0.626, 'total_corr': 0.258, 'margin_mae': 10.641}
+P1c {'snap_bias': 0.149, 'snap_mae': 7.515, 'total_bias': -2.664, 'total_mae': 11.158, 'snap_corr': 0.009, 'total_corr': 0.184, 'margin_mae': 10.593}
+frozen written /tmp/code/data/backtests/gamesim_tempo_frozen.json
