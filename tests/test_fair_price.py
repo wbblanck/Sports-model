@@ -5,7 +5,7 @@ import math
 import numpy as np
 import polars as pl
 
-from nflbet.props import fairprice as F
+from nflbet.fairprice import core as F
 
 UTC = dt.timezone.utc
 KICK = dt.datetime(2026, 11, 15, 18, 0, tzinfo=UTC)

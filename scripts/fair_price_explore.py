@@ -17,8 +17,9 @@ import numpy as np
 import polars as pl
 
 from nflbet import config
-from nflbet.props import core, fairprice as F
-from nflbet.sources.ids import game_key, norm_name
+from nflbet.fairprice import core as F
+from nflbet.props import core
+from nflbet.sources.ids import norm_name
 
 ROOT = config.ROOT
 WEEKS = (10, 15)
