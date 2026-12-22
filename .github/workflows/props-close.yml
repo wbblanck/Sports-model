@@ -38,4 +38,4 @@ jobs:
           [ -d data/live/close ] && git add data/live/close
           for f in data/live/mix_clv_2026.csv docs/props_clv.md; do [ -f "$f" ] && git add "$f"; done
           git commit -m "props close: CLV" || exit 0
-          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((2**i)); done
+          bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"
