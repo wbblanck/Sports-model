@@ -2,6 +2,11 @@
 
 Written by `scripts/fair_price_explore.py`. Rules: [fair_price_preregistration.md](fair_price_preregistration.md). **Exploratory: nothing here is a result.** Intervals treat each week as one block; with this few weeks they are rough. CLV = closing fair chance / Novig cost at the flag - 1. Record is at the Novig cost, 1 unit a side.
 
+**CORRECTION (2026-12-22): do not rely on the tables below.** DraftKings and FanDuel prices were timed by download, but
+ParlayAPI can serve a price up to 60 minutes old (each row's `last_update` says how old), and weeks 10-12 predate Novig's
+pregame fee of December 1. With both fixed the default rule has 16 flags and 2 closes, not 53 and 22
+(`scripts/fair_price_review.py`). The pre-registered rule is unchanged; a dated amendment and a rerun are proposed.
+
 ## Choices made in code that the pre-registration did not spell out
 
 - Game lines: the recorder saves no order books for Novig spreads and totals, so their prices are the catalog's best
