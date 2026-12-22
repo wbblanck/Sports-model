@@ -106,3 +106,74 @@ Nothing found while exploring is a result. It is a candidate for the confirmatio
   split by which way the reference line moved.
 - **Needed before 2027:** a fresh reviewer for the frozen rules and code, a CLAUDE.md exception for recording, and an
   early and a late price read for each game window.
+
+
+---
+
+# Amendment 1 (2026-12-22): rule changes and a rerun of the explore step
+
+Approved by Will on 2026-12-22 ("Make all changes"), after the expert review and his house-cut list (proportional, additive,
+power, Shin). Committed before the rerun. The text above is kept as it was; where the two differ, this amendment applies.
+
+**What had been seen:** every table of the first explore run (its numbers are withdrawn), the review's checks
+(`scripts/fair_price_review.py`), the ladder counts, the house-cut comparison on prices, and Part A of the maker test.
+Weeks 10-15 are therefore well used. Everything below stays exploratory. Weeks 16-18 of 2026 are added as explore weeks when
+they are complete. Only 2027 can confirm anything.
+
+## Prices
+1. **Real price age.** A ParlayAPI price (DraftKings, FanDuel) is timed by its own `last_update`, not by our download. The
+   15-minute rule and the closing window use that time. `books_2026.csv` saved no such time, so its rows are left out, and put back in
+   one sensitivity row.
+2. **One fee.** Every week uses Novig's pregame fee in force since December 1: 0.03 x P x (1-P) per $1 contract, on the average
+   fill price. Variant: the fee in force at the time.
+3. **Novig's line ladder.** Novig prices several lines per player. When a sportsbook has a different line, its fair chance can be
+   moved to our line with the ladder: logit fair(L) = logit fair(L0) + logit Novig(L) - logit Novig(L0), both from the same Novig
+   snapshot (book times within 15 minutes of each other), and only up to a 10-point shift in chance. Used for (a) closing prices after the
+   line moved, in the default, and (b) a variant fair price, R1-ladder, where the sources may sit on different lines. It uses the shape of
+   Novig's prices, so it is reported apart from same-line results.
+
+## House-cut methods
+R1 (proportional) and R5 (power) stay. Added, each with the R1 venues: **R7** additive, **R8** Shin, **R9** odds ratio, **R10** probit.
+**R11** worst case takes, for each side, the lowest of the six fair chances; it can set flags but has no single fair price, so it has no log
+loss. On two-way prices R7 and R8 are the same number; both are listed because both were asked for. How a recipe wins is unchanged,
+except that games, not weeks, are resampled (six weeks are too few blocks).
+
+## Tests
+- **G1, main:** does the gap predict Novig's next move? For each player, market and game: the first Novig book with a fair price and the last
+  later pregame Novig book on the same line, at least 10 minutes later. Gap = fair - Novig no-vig, in chance of the over. G1 is the slope of Novig's move on the gap;
+  above zero means Novig moves toward the sportsbooks. The mirror slope (the sportsbooks' move on the gap, where they still have a price) is reported beside it. If
+  several lines qualify, the one closest to 50% at the first book is used.
+- **G2, second:** does the fair price add to Novig's own price in predicting results? One row per player, market and game, at the last Novig book
+  with a fair price (line closest to 50%). Logistic regression of the over on logit(fair) - logit(Novig) with logit(Novig) as a fixed offset, no intercept. The
+  coefficient is the weight on the fair price: 0 = Novig is enough, 1 = the fair price is enough. Pushes and voids are left out.
+- **T1, changed:** the close is taken from venues that did not create the flag: Kalshi, ProphetX, BettorEdge (`data/live/openmarkets/`, house cut removed in
+  proportion, same screen), and any of DraftKings, FanDuel and Pinnacle not used in the flag. Latest read in the last 30 minutes before kickoff and after the flag; at
+  least one. T1 is the mean closing-line value of flags minus that of comparable unflagged sides (same week and market, Novig price in the same 10-cent band, at the
+  same rule but with an edge below 3%). The old T1 is still reported.
+- **T2** unchanged. **T3** is judged only if T1 and T2 both pass.
+- **Judging in 2027 (to be frozen with the power figures):** Holm over G1, G2, T1, T2 at 0.05, using one-sided t-tests on weekly totals for T1 and T2 and game-resampled
+  p-values for G1 and G2.
+
+## Also reported
+- **Speed of the gap closing:** for all pairs of matched times of one line, the slope of the later gap on the earlier gap by time apart (under 1 h, 1-3, 3-6, 6-12, 12-24, over 24 h) and the half-life
+  from an exponential fit, with how much each side moved.
+- **Flags per game:** T1, T2 and the record with at most 1, 3 or 5 flags a game, first in time.
+- **Line gone at the close:** how far the sportsbooks' line moved, toward or away from the flagged side.
+- **Was the bet there?** From Novig's public trades: within 1-5 minutes after the flag, did anyone buy that side at our price or less?
+- **Injury news:** a flag is tagged when ESPN's saved injury status of the player, or of a teammate at QB, RB, WR or TE, differs between the last snapshot more than 6 hours before
+  the flag (or the latest one before it) and the first snapshot after it.
+
+## Fee changes during a season
+G1 and G2 use prices without fees, so a fee change does not touch them. Flags use the fee in the market's own record at that moment, and T1 is also reported
+at the fee in force in week 1. A fee change never restarts or re-tunes the test.
+
+## Maker Part B, settled details (docs/maker_preregistration.md)
+- Fair price: R1 with real price ages. One offer per player, market, side and game for each edge: at the first Novig book that qualifies, on the line closest to 50%.
+- The offer is the fair chance minus 2, 3 or 5 cents, rounded down to a tenth of a cent, and must be at least the best bid already resting on that side.
+- It rests for 30 minutes, 2 hours, or until 10 minutes before kickoff. It fills only if makers bought the same outcome strictly below our price, for 10+ contracts in total,
+  after the book was read and before it expires. No fee to the maker.
+- Reported for each of the 9 combinations: offers, fills, profit per contract, the move to the closing trades (both closes used in Part A), and the profit the unfilled offers would have had.
+
+## Still needed before 2027
+Price time saved with each closing price, a second Novig price 1-5 minutes after a flag, an early and a late run per window, a fresh reviewer, and Will's exception to record 2027 flags. These change live
+collection, so they are not part of this rerun.
