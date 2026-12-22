@@ -13,8 +13,9 @@ import json
 import math
 import re
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
+from statistics import NormalDist
 from zoneinfo import ZoneInfo
 
 import numpy as np
@@ -25,6 +26,7 @@ from nflbet.sources import parlay
 from nflbet.sources.ids import TEAMS, game_key, norm_name
 
 UTC = dt.timezone.utc
+NORM = NormalDist()
 SIX = ("pass_yds", "rush_yds", "rec_yds", "rec", "pass_att", "rush_att")
 HOLD_LO, HOLD_HI = -0.02, 0.10
 WINDOW = 900                      # seconds: how old a venue's read may be at the Novig book
@@ -38,7 +40,7 @@ class Recipe:
     name: str
     venues: tuple[str, ...] = ("dk", "fd", "pinn")
     need: int = 2
-    method: str = "prop"          # how the house cut is removed: 'prop' (in proportion) or 'power'
+    method: str = "prop"          # how the house cut is removed: one of METHODS, or 'worst' (lowest of all, per side)
     weighted: bool = False        # by 1/hold and quote age
 
 
@@ -50,6 +52,11 @@ RECIPES = (
     Recipe("R5", method="power"),
     Recipe("R6", weighted=True),
 )
+# Amendment 1: Will's four house-cut methods (R1 proportional, R5 power, R7 additive, R8 Shin) and three more
+RECIPES_A1 = (*RECIPES, Recipe("R7", method="additive"), Recipe("R8", method="shin"), Recipe("R9", method="odds_ratio"),
+              Recipe("R10", method="probit"), Recipe("R11", method="worst"))
+METHODS = ("prop", "power", "additive", "shin", "odds_ratio", "probit")
+FEE_NOW = 0.03                    # Novig's pregame taker fee since 2026-12-01: 0.03 x P x (1 - P) per $1 contract
 
 
 @dataclass
@@ -102,11 +109,33 @@ def devig(over_dec: float, under_dec: float, method: str = "prop") -> float:
     a, b = 1 / over_dec, 1 / under_dec
     if method == "prop":
         return a / (a + b)
-    lo, hi = 0.01, 100.0                      # solve a^k + b^k = 1; the sum falls as k rises
+    if method == "additive":
+        return min(max(a - (a + b - 1) / 2, 1e-6), 1 - 1e-6)
+    if method == "probit":
+        return NORM.cdf((NORM.inv_cdf(a) - NORM.inv_cdf(b)) / 2)
+    if method == "shin":
+        t = a + b
+        if t <= 1:                            # Shin's share of insiders is 0 at best; nothing to remove
+            return a / t
+        def p(z, q):
+            return (math.sqrt(z * z + 4 * (1 - z) * q * q / t) - z) / (2 * (1 - z))
+        z = _root(lambda z: p(z, a) + p(z, b) - 1, 0.0, 0.5)
+        return p(z, a)
+    if method == "odds_ratio":
+        def q(c, x):
+            return x / (c + x - c * x)
+        return q(_root(lambda c: q(c, a) + q(c, b) - 1, 0.01, 100.0), a)
+    if method != "power":
+        raise ValueError(method)
+    return a ** _root(lambda k: a ** k + b ** k - 1, 0.01, 100.0)
+
+
+def _root(f, lo: float, hi: float) -> float:
+    """Where f, falling in its argument, crosses zero."""
     for _ in range(100):
-        k = (lo + hi) / 2
-        lo, hi = (k, hi) if a ** k + b ** k > 1 else (lo, k)
-    return a ** k
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if f(mid) > 0 else (lo, mid)
+    return (lo + hi) / 2
 
 
 def venue_price(pairs: list, method: str) -> tuple[float, float]:
@@ -139,6 +168,17 @@ def fair(store: Store, recipe: Recipe, key, line: float, at: dt.datetime, window
     return combine(parts, recipe, at), tuple(v for v, *_ in parts)
 
 
+def fair_sides(store: Store, recipe: Recipe, key, line, at, window=WINDOW, screen=False):
+    """(fair P(over), fair P(under), venues used). They add to 1 except for the worst-case recipe."""
+    if recipe.method != "worst":
+        got = fair(store, recipe, key, line, at, window, screen)
+        return None if got is None else (got[0], 1 - got[0], got[1])
+    got = [fair(store, replace(recipe, method=m), key, line, at, window, screen) for m in METHODS]
+    if any(g is None for g in got):
+        return None
+    return min(g[0] for g in got), min(1 - g[0] for g in got), got[0][1]
+
+
 def side_p(p_over: float, side: str) -> float:
     return p_over if side == "over" else 1 - p_over
 
@@ -151,12 +191,11 @@ def flags(store: Store, recipe: Recipe, threshold=THRESHOLD, cap=CAP, window=WIN
                    key=lambda r: (r[0], r[1]))
     seen, out, aside = set(), [], []
     for t, (gid, nkey, market, line), co, cu, ao, au in books:
-        got = fair(store, recipe, (gid, nkey, market), line, t, window, screen)
+        got = fair_sides(store, recipe, (gid, nkey, market), line, t, window, screen)
         if got is None:
             continue
-        p_over, used = got
-        for side, cost, avg in (("over", co, ao), ("under", cu, au)):
-            p = side_p(p_over, side)
+        p_o, p_u, used = got
+        for side, cost, avg, p in (("over", co, ao, p_o), ("under", cu, au, p_u)):
             edge = p / cost - 1
             if edge < threshold or (gid, nkey, market, side) in seen:
                 continue
@@ -361,9 +400,9 @@ class Schedule:
             self.kick[r["game_id"]], self.week[r["game_id"]] = local.astimezone(UTC), r["week"]
             self.games[game_key(r["home_team"], r["away_team"])].append(r["game_id"])
 
-    def game_id(self, pair: str, start: dt.datetime) -> str | None:
-        """The game of this team pair that kicks off within 3 days of the venue's start time."""
-        near = [g for g in self.games.get(pair, []) if abs((self.kick[g] - start).total_seconds()) <= 3 * 86400]
+    def game_id(self, pair: str, start: dt.datetime, days=3) -> str | None:
+        """The one game of this team pair that kicks off within `days` days of the venue's start time."""
+        near = [g for g in self.games.get(pair, []) if abs((self.kick[g] - start).total_seconds()) <= days * 86400]
         return near[0] if len(near) == 1 else None
 
 
@@ -371,8 +410,9 @@ def _amer_dec(a: float) -> float:
     return 1 + (a / 100 if a > 0 else 100 / -a)
 
 
-def load_books(store: Store, sch: Schedule, root: Path) -> None:
-    """DraftKings, FanDuel and Pinnacle reads from every saved prop file."""
+def load_books(store: Store, sch: Schedule, root: Path, real_times=False, close_file=True) -> None:
+    """DraftKings, FanDuel and Pinnacle reads from every saved prop file. real_times: time a ParlayAPI price by its own
+    `last_update` (Amendment 1), not by the download. close_file: use books_2026.csv, which saved no price time."""
     for f in sorted(glob.glob(str(root / "data/live/parlay/*.json.gz"))):
         t = dt.datetime.strptime(Path(f).name[:14], "%Y%m%dT%H%MZ").replace(tzinfo=UTC)
         for r in json.load(gzip.open(f, "rt")):
@@ -387,13 +427,16 @@ def load_books(store: Store, sch: Schedule, root: Path) -> None:
                 continue
             o, u = r.get("over_price"), r.get("under_price")
             two = r.get("line") is not None and o and u
-            store.add_read(v, (gid, norm_name(r["player"]), m), t, r["line"] if two else None,
+            at = min(_ts(r["last_update"]), t) if real_times and r.get("last_update") else t
+            if real_times and not r.get("last_update"):
+                continue
+            store.add_read(v, (gid, norm_name(r["player"]), m), at, r["line"] if two else None,
                            _amer_dec(o) if two else None, _amer_dec(u) if two else None)
     close = root / "data/live/close"
     for name, venue in (("books_2026.csv", None), ("pinnacle_runs_2026.csv", "pinn"), ("pinnacle_2026.csv", "pinn")):
         for r in pl.read_csv(close / name, infer_schema_length=None).iter_rows(named=True):
             v = venue or r["source"]
-            if v not in ("dk", "fd", "pinn") or r["market"] not in SIX:
+            if v not in ("dk", "fd", "pinn") or r["market"] not in SIX or (venue is None and not close_file):
                 continue
             gid = sch.game_id(r["game"], _ts(r["kickoff"]))
             if gid:
@@ -482,7 +525,22 @@ def implied_points(snap: dict, sch: Schedule) -> dict:
     return out
 
 
-def load_novig(store: Store, sch: Schedule, snap: dict) -> None:
+def fee_now(avg: float) -> float:
+    return FEE_NOW * avg * (1 - avg)
+
+
+def load_open_markets(store: Store, sch: Schedule, root: Path) -> None:
+    """Kalshi, ProphetX and BettorEdge prices, used only as closes that did not create a flag (Amendment 1)."""
+    for f in sorted(glob.glob(str(root / "data/live/openmarkets/*.csv.gz"))):
+        t = dt.datetime.strptime(Path(f).name[:14], "%Y%m%dT%H%MZ").replace(tzinfo=UTC)
+        for r in pl.read_csv(f, infer_schema_length=None).iter_rows(named=True):
+            gid = sch.game_id(r["game"], t, days=8) if r["market"] in SIX else None
+            if gid and r["p_over"] and r["p_under"] and 0 < r["p_over"] < 1 and 0 < r["p_under"] < 1:
+                store.add_read(r["venue"], (gid, r["nkey"], r["market"]), t, r["line"], 1 / r["p_over"], 1 / r["p_under"])
+
+
+def load_novig(store: Store, sch: Schedule, snap: dict, same_fee=False, extra: list | None = None) -> None:
+    """same_fee: charge today's pregame fee in every week. extra: also collect ids and best resting bids per book."""
     by_type = registry.by_novig_type()
     events = {e["eventId"]: e for e in snap["events"]}
     cat = snap["summary"]["catalog_fetched_utc"]
@@ -500,5 +558,10 @@ def load_novig(store: Store, sch: Schedule, snap: dict) -> None:
             continue
         gid = sch.game_id(c.game, dt.datetime.fromtimestamp(c.starts_ms / 1000, UTC))
         if gid:
-            store.add_novig((gid, c.player_key, c.market), float(c.line), Q._utc(book["fetched_utc"]),
-                            o["all_in"], u["all_in"], o["avg_cost"], u["avg_cost"])
+            co, cu = ((x["avg_cost"] + fee_now(x["avg_cost"]) if same_fee else x["all_in"]) for x in (o, u))
+            at = Q._utc(book["fetched_utc"])
+            store.add_novig((gid, c.player_key, c.market), float(c.line), at, co, cu, o["avg_cost"], u["avg_cost"])
+            if extra is not None:
+                best = [max((float(x["price"]) for x in book["orders"].get(i) or []), default=None) for i in (c.over_id, c.under_id)]
+                extra.append({"key": (gid, c.player_key, c.market), "line": float(c.line), "t": at, "marketId": m["marketId"],
+                              "over_id": c.over_id, "under_id": c.under_id, "bid_over": best[0], "bid_under": best[1]})

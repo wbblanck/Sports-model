@@ -177,3 +177,17 @@ at the fee in force in week 1. A fee change never restarts or re-tunes the test.
 ## Still needed before 2027
 Price time saved with each closing price, a second Novig price 1-5 minutes after a flag, an early and a late run per window, a fresh reviewer, and Will's exception to record 2027 flags. These change live
 collection, so they are not part of this rerun.
+
+
+## Note after the rerun (2026-12-22)
+
+Tables: [fair_price_rerun_tables.md](fair_price_rerun_tables.md). Logged departures and additions, all made after the rules above were saved:
+- **G1 has a flaw and changes before 2027.** It uses Novig's first price in both the gap and the move, so an odd first price looks like Novig coming back
+  to the sportsbooks. As registered, R1's slope is +0.23 (0.05 to 0.40). On props with three saved Novig prices it is +0.17 (-0.05 to +0.38), and +0.07 (-0.08 to +0.27) when the move
+  starts at the next Novig price. The version frozen for 2027 will start the move at the next price. The mirror slope and the gap-speed table share the flaw.
+- Ranges are shown only for 10 or more games (5 or more for the slopes to be computed at all).
+- When several lines are read in one saved round (15 minutes), the line closest to 50% is used, for G2, the unflagged sides and the maker offers.
+- Maker offers are rounded down to a price level seen in Novig's saved books, not to a tenth of a cent, because Novig accepts only set levels.
+- **Recipe rule applied:** R5 (power) has a log loss below R1's with the whole range below zero on props where DraftKings and FanDuel share a line, so it stays the candidate fair price. On props where Pinnacle
+  has the line too, no recipe separates from R1. Nine recipes were compared, so this is a hypothesis for 2027.
+- **Sample:** week 13 gave no matched price, because no DraftKings, FanDuel or Pinnacle price was within 15 minutes of any of its Novig books. Week 12 has no Novig books.
