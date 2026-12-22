@@ -802,7 +802,7 @@ def markdown(out: dict) -> str:
         for r in mine:
             by.setdefault(r["model"], {})[r["against"]] = r
         live = live_of(m)
-        note = (" B-1.2 forecasts no week 1 game and only players on its list, so that comparison has fewer rows." if live == "B-1.2" else
+        note = (" B-1.2 forecasts no week 1 game and only players on its list, so that comparison has fewer rows. Its difference is taken on those rows, so it is not the gap between the two scores shown." if live == "B-1.2" else
                 " B-1.1 has the † input too." if live == "B-1.1" else "")
         L += [f"## {m}", "", f"Comparators: the frozen simple baseline" + (f" and Engine {live} (live today).{note}" if live else " (no engine is live for this market)."), "",
               "| Model | Rows | Score | Baseline | Difference (95%) | Verdict |" + (f" {live} | Difference (95%) | Verdict |" if live else ""),

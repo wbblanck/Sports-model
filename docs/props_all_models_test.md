@@ -5,9 +5,22 @@ Score: log loss for anytime touchdown, CRPS for every other market; lower is bet
 PASS: the model's score is lower and the difference survives Holm. WORSE: higher and survives. NOT SHOWN: neither.
 † One of the model's inputs is built from which players went on to play, which a forecast does not know.
 
+## Read with care (added after the run, from an independent check of the verdicts)
+- The check reproduced every difference and row count and the verdict counts with its own code.
+- **Verdicts close to the Holm line depend on the random seed.** The rules fix seed 0, and those verdicts stand. With five
+  other seeds, 7 to 10 verdicts changed per seed and 19 changed at least once (14 of them against live engines). In three of
+  the five a second pass against a live engine appeared, on long_rec (B-G or B-1.1 new heads, both †, against A-1.0).
+- **The one pass against a live engine (B-G on pass_yds, against B-1.2) is not evidence that B-G is better than B-1.2 in
+  live use.** B-G has the † input and B-1.2 does not. B-1.1, which has it too, is recorded at 41.85 on the same 1,115 rows
+  against B-G's 42.02. That does not prove the input is the whole difference: B-1.1 and B-1.2 also differ in rows, player
+  list and yard family.
+- **All three simulators, not only the † one, are scored only on players who have a stat row that week.** That depends on
+  what happened in the game (of the 65 rec rows of 2025 the team-volume simulator has no forecast for, 85% are zeros,
+  against 9% of all rows). Model and comparators are scored on the same rows, but those rows were selected by outcome.
+
 ## pass_att
 
-Comparators: the frozen simple baseline and Engine B-1.2 (live today). B-1.2 forecasts no week 1 game and only players on its list, so that comparison has fewer rows.
+Comparators: the frozen simple baseline and Engine B-1.2 (live today). B-1.2 forecasts no week 1 game and only players on its list, so that comparison has fewer rows. Its difference is taken on those rows, so it is not the gap between the two scores shown.
 
 | Model | Rows | Score | Baseline | Difference (95%) | Verdict | B-1.2 | Difference (95%) | Verdict |
 |---|---|---|---|---|---|---|---|---|
@@ -111,7 +124,7 @@ Comparators: the frozen simple baseline (no engine is live for this market).
 
 ## pass_yds
 
-Comparators: the frozen simple baseline and Engine B-1.2 (live today). B-1.2 forecasts no week 1 game and only players on its list, so that comparison has fewer rows.
+Comparators: the frozen simple baseline and Engine B-1.2 (live today). B-1.2 forecasts no week 1 game and only players on its list, so that comparison has fewer rows. Its difference is taken on those rows, so it is not the gap between the two scores shown.
 
 | Model | Rows | Score | Baseline | Difference (95%) | Verdict | B-1.2 | Difference (95%) | Verdict |
 |---|---|---|---|---|---|---|---|---|
