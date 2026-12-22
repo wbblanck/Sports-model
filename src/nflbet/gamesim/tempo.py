@@ -172,7 +172,8 @@ def persistence(tg: pl.DataFrame, seasons) -> dict:
 def v1c_switch(games: pl.DataFrame, pbp: pl.DataFrame, T: dict, frozen: dict | None = None) -> tuple[np.ndarray, float]:
     """Opt-in switch (docs/gamesim_tempo_preregistration.md, Amendment 3): the close-games-only tempo arm V1c with its frozen
     explore choices. Returns the (G, 2) `tempo` array for `run.simulate_games` and the frozen clock scalar to pass as `clock_mult`.
-    pbp must cover every season from 2015 through the last season of `games`; OFF unless a caller asks for it."""
+    T is the table the measure was registered against (data/backtests/gamesim_league.json). pbp must cover every season from 2009 through
+    the last season of `games` (docs/gamesim_tempo_preregistration.md, Amendments 5 and 6); OFF unless a caller asks for it."""
     import json
 
     from nflbet import config
