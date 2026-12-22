@@ -1,8 +1,10 @@
 # Refresh all (manual, one button)
 
 `.github/workflows/refresh-all.yml` (Actions tab > "Refresh all" > Run workflow) runs every dashboard feed that can run on
-GitHub Actions, in order, then rebuilds and deploys the page. Manual only: its only trigger is `workflow_dispatch`. There is no
-schedule, no push trigger, no loop and no wait, and nothing outside GitHub may be pointed at it: the cron-job.org jobs call only the per-window tracker workflows listed in docs/scheduler.md, never this one.
+GitHub Actions, in order, then rebuilds and deploys the page. Its only trigger is `workflow_dispatch`: no schedule, no push
+trigger, no loop and no wait. The cron-job.org timers of docs/scheduler.md start it, one per game window.
+**Starting it by hand: tick "manual".** Without the tick it is treated as a timer run and docs/scheduler.md's limits apply
+(it does nothing unless a game starts within 90 minutes).
 The logic is `src/nflbet/execution/refresh.py` (started by `scripts/refresh_all.py`); the workflow only sets up Python, commits and deploys.
 It changes no tracker rule and no saved record: each feed is the same script, run the same way, as its own workflow.
 
@@ -57,10 +59,9 @@ e-mail addresses from everything it prints. It never prints account output.
 
 ## Timing, honestly
 
-One button does not remove the need to click at the right time. Closing prices, the Outliers poll and the 30-hour wind
-records are only useful near kickoff; a game with no snapshot or poll near its kickoff has none, as in docs/scheduler.md.
-Suggested clicks: Thursday/Sunday/Monday about 20 minutes before each kickoff window (props close), once a day for the rest
-(lines and grading), Tuesday after Monday night with "recap" ticked.
+Closing prices, the Outliers poll and the 30-hour wind records are only useful near kickoff; a game with no run near its
+kickoff has none, and it is never filled in later. The timers of docs/scheduler.md start one run about 45 minutes before each
+window. By hand: tick "manual" and start it in the hour before kickoff, and on Tuesday also tick "recap".
 
 ## Commit step and same-minute snapshots (2026-12-11)
 On 2026-12-11 (run 48865412578) the main stage's commit step failed and the stage's data was lost: another job had pushed an ESPN injury snapshot

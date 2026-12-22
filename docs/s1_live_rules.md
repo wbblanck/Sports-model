@@ -132,3 +132,9 @@ and the Tuesday/Wednesday first-look runs are dropped; each run grades what has 
 window (final grade after week 18: dispatch `live-s1.yml` with `step=grade` once by hand). The dashboard is the GitHub Pages site, built
 at the end of each `live-s1` run and each engine preview; the Claude artifact is no longer republished. The rules, picks and grading above are unchanged;
 the official pick is still the last run that scored a game before kickoff.
+
+## Status note (2026-12-22): one Refresh all run per window
+Dated note only; it replaces the run mechanics of the 2026-12-17 note, whose `window.yml` was removed before any timer was
+switched on. Each cron-job.org timer starts one "Refresh all" run, limited by `scripts/timer_gate.py` (docs/scheduler.md). The S1
+run and grade happen inside it. The rules, picks and grading above are unchanged; the official pick is still the last run that
+scored a game before kickoff.
