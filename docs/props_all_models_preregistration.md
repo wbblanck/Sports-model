@@ -52,9 +52,9 @@ Score: log loss for anytime touchdown, CRPS for the rest.
 | lgbm | LightGBM (4 leaves, 100 trees, at least 100 rows a leaf) on P+G+E+W+OA+MKT |
 | tft_v1 | small Temporal Fusion Transformer over the player's last 16 games (hidden 16, dropout 0.3, 5 seeds); count markets use a Poisson output instead of the median |
 | tabpfn_v2, tabpfn_v2_wk | TabPFN on P+G+E+W, context sampled as T-props does; refit each season, or each week |
-| elo_v1 | a running rating per player plus one per opponent, both moved by the miss after each game, pulled toward the position mean between seasons; step sizes chosen on 2022-2023 |
-| kalman_gs_v1 | the player's level as a drifting value seen with noise; variances fitted on the training rows |
-| bayes_od_v1 | position mean + player effect + opponent effect with normal priors, updated weekly |
+| elo_v1 | a running rating per player plus one per opponent, both moved by the miss after each game, pulled toward the position mean between seasons; step sizes chosen on 2019-2021 |
+| kalman_gs_v1 | the player's level as a drifting value seen with noise; drift and variance ratios chosen on 2019-2021 (no opponent term) |
+| bayes_od_v1 | position mean + player effect + opponent effect with normal priors, refit weekly, older games weighted less; priors and half-life chosen on 2019-2021 |
 | stack_v2, stack_eq_v2 | weighted (weights from earlier seasons) and equal mean of the elo, kalman, ridge_v2 and xgb_v2 versions |
 | blend_rx2, rx3, rxe3 | equal mean: ridge_v3 with xgb_v2; with xgb_v3; with xgb_v3 and elo_v1 |
 | blend_rx, blend_oa | equal mean: ridge_v3 with xgb_v3_huber; oa with xgb_huber_oa |

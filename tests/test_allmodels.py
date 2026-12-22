@@ -72,3 +72,39 @@ def test_game_columns_are_seen_from_the_players_side():
     assert col("elo_diff") == [1.0, -2.0]
     assert col("own_elo") == [10.0, 20.0] and col("opp_elo") == [20.0, 10.0]
     assert g["E"][0].shape[1] == 2 * len(AM.TEAM_E)
+
+
+def league(n_players=40, n_weeks=60, seed=1):
+    """Two seasons of games, one row per player per week; each player has a level and each opponent an effect."""
+    g = np.random.default_rng(seed)
+    level, eff = g.uniform(20, 80, n_players), g.normal(0, 8, 8)
+    week = np.repeat(np.arange(n_weeks), n_players)
+    player = np.tile(np.arange(n_players), n_weeks)
+    opp = (player + week) % 8
+    season = 2000 + week // (n_weeks // 2)
+    game = week * 100 + opp
+    order = np.lexsort((player, game))
+    week, player, opp, season, game = (a[order] for a in (week, player, opp, season, game))
+    y = level[player] + eff[opp] + g.normal(0, 5, len(week))
+    return game, week, season, player, opp, y, np.ones(len(y), bool), np.full(len(y), 50.0)
+
+
+def test_rating_models_learn_the_players_and_never_see_the_game_they_forecast():
+    game, week, season, player, opp, y, use, prior = league()
+    late = week >= 40
+    base = ((y - prior)[late] ** 2).mean()
+    runs = {"elo": lambda z: AM.elo_means(game, season, player, opp, z, use, prior, 0.15, 0.03, 0.1),
+            "kalman": lambda z: AM.kalman_means(game, season, player, z, use, prior, 0.001, 4.0, 0.9, 1.0)[0],
+            "bayes": lambda z: AM.bayes_means(week, player, opp, z, use, prior, 0, 1.0, 5.0)}
+    for name, run in runs.items():
+        mean = run(y)
+        assert ((y - mean)[late] ** 2).mean() < base / 4, name
+        changed = y.copy()
+        changed[week == 50] += 1000                               # a game's own result must not move its forecast
+        np.testing.assert_allclose(run(changed)[week <= 50], mean[week <= 50], err_msg=name)
+
+
+def test_simplex_weights_recover_a_known_mix():
+    F = rng.normal(size=(500, 3))
+    y = 0.7 * F[:, 0] + 0.3 * F[:, 2]
+    np.testing.assert_allclose(AM.simplex_weights(F, y), [0.7, 0.0, 0.3], atol=1e-6)

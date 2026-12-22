@@ -130,3 +130,115 @@ def score(market: str, w: dict, mean: np.ndarray, y: np.ndarray) -> np.ndarray:
         return S.crps(cdf, y)
     x = mean[:, None] + w["q"][np.searchsorted(w["edges"], mean, side="right")]
     return S.crps_samples(x, y)
+
+
+# ------------------------------------------------------------------------------------------ rating models
+# Rows are in kickoff order. A game's forecasts are all made before any of its outcomes is used. `use` marks the rows
+# whose outcomes update the ratings (the player played). The starting level of a player is prior[row].
+
+def _games(game: np.ndarray):
+    start = 0
+    for i in range(1, len(game) + 1):
+        if i == len(game) or game[i] != game[start]:
+            yield range(start, i)
+            start = i
+
+
+def elo_means(game, season, player, opp, y, use, prior, k: float, k_opp: float, reg: float) -> np.ndarray:
+    """A rating per player plus one per opponent, both moved by the miss after each game."""
+    r, a, last_p, last_a = {}, {}, {}, {}
+    out = np.empty(len(y))
+    for rows in _games(game):
+        s = season[rows.start]
+        for i in rows:
+            p, o = player[i], opp[i]
+            if p not in r:
+                r[p] = prior[i]
+            elif last_p[p] != s:
+                r[p] = prior[i] + (r[p] - prior[i]) * (1 - reg) ** (s - last_p[p])
+            if o not in a:
+                a[o] = 0.0
+            elif last_a[o] != s:
+                a[o] *= (1 - reg) ** (s - last_a[o])
+            last_p[p] = last_a[o] = s
+            out[i] = r[p] + a[o]
+        for i in rows:
+            if use[i]:
+                e = y[i] - out[i]
+                r[player[i]] += k * e
+                a[opp[i]] += k_opp * e
+    return out
+
+
+def kalman_means(game, season, player, y, use, prior, q: float, p0: float, rho: float, s2: float) -> tuple[np.ndarray, float]:
+    """The player's level as a drifting value seen with noise. q: drift per game, p0: variance of a new player and of
+    one season's drift, rho: share of the distance from the position mean kept between seasons, s2: noise. All variances
+    are multiples of s2 = 1 except s2 itself. Returns forecasts and the mean squared one-step miss over used rows."""
+    x, P, last = {}, {}, {}
+    out = np.empty(len(y))
+    for rows in _games(game):
+        s = season[rows.start]
+        for i in rows:
+            p = player[i]
+            if p not in x:
+                x[p], P[p] = prior[i], p0
+            elif last[p] != s:
+                d = rho ** (s - last[p])
+                x[p] = prior[i] + d * (x[p] - prior[i])
+                P[p] = d * d * P[p] + p0 * (1 - d * d)
+            else:
+                P[p] += q
+            last[p] = s
+            out[i] = x[p]
+        for i in rows:
+            if use[i]:
+                p = player[i]
+                gain = P[p] / (P[p] + s2)
+                x[p] += gain * (y[i] - x[p])
+                P[p] *= 1 - gain
+    miss = (y - out)[use]
+    return out, float((miss ** 2).mean())
+
+
+def bayes_means(week, player, opp, y, use, prior, forecast_from: int, lam_p: float, lam_o: float,
+                half_life: float = np.inf, sweeps: int = 3) -> np.ndarray:
+    """position mean + player effect + opponent effect with normal priors (penalties lam = noise / prior variance),
+    refit before each week on every earlier row, warm-started; a row's weight halves every half_life game weeks, which
+    lets the effects drift. week: season * 100 + week. NaN before forecast_from."""
+    _, p = np.unique(player, return_inverse=True)
+    _, o = np.unique(opp, return_inverse=True)
+    a, d = np.zeros(p.max() + 1), np.zeros(o.max() + 1)
+    res = y - prior
+    out = np.full(len(y), np.nan)
+    _, clock = np.unique(week, return_inverse=True)                   # game weeks, counted across seasons
+    for w in np.unique(week[week >= forecast_from]):
+        past = (week < w) & use
+        pp, po, r = p[past], o[past], res[past]
+        g = 0.5 ** ((clock[week == w][0] - clock[past]) / half_life)
+        np_, no_ = np.bincount(pp, weights=g, minlength=len(a)), np.bincount(po, weights=g, minlength=len(d))
+        for _ in range(sweeps):
+            a = np.bincount(pp, weights=g * (r - d[po]), minlength=len(a)) / (np_ + lam_p)
+            d = np.bincount(po, weights=g * (r - a[pp]), minlength=len(d)) / (no_ + lam_o)
+        now = week == w
+        out[now] = prior[now] + a[p[now]] + d[o[now]]
+    return out
+
+
+def simplex_weights(F: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """Non-negative weights summing to 1 that minimise squared error (every set of active columns tried)."""
+    from itertools import combinations
+    best, bw = np.inf, None
+    n = F.shape[1]
+    for size in range(1, n + 1):
+        for cols in combinations(range(n), size):
+            A = F[:, cols]
+            K = np.zeros((size + 1, size + 1))
+            K[:size, :size], K[:size, size], K[size, :size] = A.T @ A, 1, 1
+            sol = np.linalg.lstsq(K, np.r_[A.T @ y, 1.0], rcond=None)[0][:size]
+            if (sol < -1e-9).any():
+                continue
+            sse = float(((A @ sol - y) ** 2).sum())
+            if sse < best:
+                best, bw = sse, np.zeros(n)
+                bw[list(cols)] = np.clip(sol, 0, None)
+    return bw / bw.sum()
