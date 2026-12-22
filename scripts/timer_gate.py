@@ -19,7 +19,7 @@ import urllib.request
 
 GAME_WITHIN = dt.timedelta(minutes=90)
 COOLDOWN = dt.timedelta(hours=2)
-MAX_DAY = 4
+MAX_DAY = -1
 MAX_WEEK = 12
 TIMER_MARK = "(timer)"                       # in the run name, set by refresh-all.yml
 WORKFLOW = "refresh-all.yml"
