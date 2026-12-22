@@ -87,6 +87,39 @@ def _season(p, seed, n=60, weeks=21):
 
 def test_planted_edge_found_and_noise_not():
     assert all(N.verdict(N.roi(_season(0.62, s))) == "PASS" for s in range(10))
-    assert sum(N.verdict(N.roi(_season(0.5238, s))) == "PASS" for s in range(60)) <= 3
     assert N.verdict(N.roi(_season(0.40, 1))) == "LOSES"
     assert N.verdict(N.roi(_season(0.9, 1, weeks=4))) == "CANNOT BE JUDGED"
+
+
+@pytest.mark.parametrize("weeks", [5, 8, 21])
+def test_false_pass_rate_is_the_stated_level(weeks):
+    hits = [N.roi(_season(110 / 210, s, n=60, weeks=weeks))["lo"] > 0 for s in range(4000)]
+    assert np.mean(hits) < N.LEVEL + 3 * np.sqrt(N.LEVEL / 4000)          # 0.625%, up to simulation noise
+
+
+def _run(monkeypatch, tmp_path, final, played, rows):
+    s = pl.DataFrame([{"season": y, "week": w, "result": 3 if played else None} for y, w in N.LOOKBACK + N.TEST])
+    monkeypatch.setattr(N, "REPORT", tmp_path / "report.md"), monkeypatch.setattr(N, "VERDICT", tmp_path / "verdict.md")
+    monkeypatch.setattr(N, "schedule", lambda _: s), monkeypatch.setattr(N, "schedule_index", lambda _: {})
+    monkeypatch.setattr(N, "load", lambda _: ([], [])), monkeypatch.setattr(N, "pair", lambda *_: [])
+    monkeypatch.setattr(N, "bets", lambda _: rows), monkeypatch.setattr(N, "results", lambda _: (None, None))
+    monkeypatch.setattr(N, "grade", lambda b, *_: b)
+    return N.run(final)
+
+
+def test_judged_once_and_only_when_over(monkeypatch, tmp_path):
+    rows = _season(0.62, 0, weeks=18)
+    for r in rows:
+        r["week"] += 1
+    with pytest.raises(SystemExit):
+        _run(monkeypatch, tmp_path, True, False, rows)
+    _run(monkeypatch, tmp_path, True, True, rows)
+    assert "**Verdict: PASS**" in (tmp_path / "verdict.md").read_text()
+    _run(monkeypatch, tmp_path, False, True, rows)               # a later look does not touch the verdict
+    with pytest.raises(SystemExit):
+        _run(monkeypatch, tmp_path, True, True, rows)
+
+
+def test_verdict_written_with_no_bets(monkeypatch, tmp_path):
+    _run(monkeypatch, tmp_path, True, True, [])
+    assert "**Verdict: CANNOT BE JUDGED**" in (tmp_path / "verdict.md").read_text()

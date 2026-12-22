@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 import polars as pl
+from scipy.stats import t as student
 
 from nflbet import config
 from nflbet.engine import contracts as K, quotes as Q, registry
@@ -23,7 +24,7 @@ from nflbet.sources import parlay
 from nflbet.sources.ids import TEAMS, game_key, norm_name
 
 LIVE = config.ROOT / "data" / "live"
-REPORT = config.ROOT / "docs" / "novig_dk_report.md"
+REPORT, VERDICT = config.ROOT / "docs" / "novig_dk_report.md", config.ROOT / "docs" / "novig_dk_verdict.md"
 UTC, ET = dt.timezone.utc, ZoneInfo("America/New_York")
 STAT = {"rec": "receptions", "rec_yds": "receiving_yards", "rush_yds": "rushing_yards", "rush_att": "carries",
         "pass_yds": "passing_yards", "pass_att": "attempts", "pass_cmp": "completions"}
@@ -31,7 +32,7 @@ GAP = 3.0                                   # points
 SIZE = 2_000                                # contracts: $20 of payout, fillable on both sides
 NOVIG_HOLD = (-0.02, 0.10)                  # Novig's two-side cost minus 1, before fees
 APART = dt.timedelta(minutes=30)            # DraftKings' own update time vs the Novig book's fetch time
-LEVEL = 0.025 / 3                           # one-sided; third venue tried for the same idea (E1, E2, N1)
+LEVEL = 0.025 / 4                           # one-sided; fourth venue tried for the same idea (Kalshi, ProphetX, BettorEdge, Novig)
 MIN_BETS, MIN_WEEKS = 30, 5
 LOOKBACK = [(2026, w) for w in range(10, 16)]
 TEST = [(2026, w) for w in range(16, 19)] + [(2027, w) for w in range(1, 19)]
@@ -187,15 +188,18 @@ def results(seasons) -> tuple[pl.DataFrame, pl.DataFrame]:
     return (st.with_columns(key).select("season", "week", "team", "nkey", *STAT.values()), sn.with_columns(key).select("season", "week", "team", "nkey"))
 
 
-def roi(g: list[dict], level: float = LEVEL, n: int = 10_000, seed: int = 0) -> dict:
-    """Return per unit bet and its range when whole weeks are resampled (one-sided `level` in each tail)."""
+def roi(g: list[dict], level: float = LEVEL) -> dict:
+    """Return per unit bet and its range, one-sided `level` in each tail: weeks are the independent units (week-clustered standard error of
+    total units / total bets, t distribution with weeks - 1 degrees of freedom)."""
     u = np.array([r["units"] for r in g])
     _, inv = np.unique([r["season"] * 100 + r["week"] for r in g], return_inverse=True)
     tot, cnt = np.bincount(inv, weights=u), np.bincount(inv).astype(float)
-    pick = np.random.default_rng(seed).integers(0, len(tot), size=(n, len(tot)))
-    m = tot[pick].sum(axis=1) / cnt[pick].sum(axis=1)
-    return {"bets": len(u), "weeks": len(tot), "won": float(np.mean([r["won"] for r in g])), "roi": float(u.mean()),
-            "lo": float(np.quantile(m, level)), "hi": float(np.quantile(m, 1 - level))}
+    out = {"bets": len(u), "weeks": len(tot), "won": float(np.mean([r["won"] for r in g])), "roi": float(u.mean()), "lo": -np.inf, "hi": np.inf}
+    if len(tot) > 1:
+        se = np.sqrt(len(tot) / (len(tot) - 1) * np.sum((tot - u.mean() * cnt) ** 2)) / len(u)
+        half = float(student.ppf(1 - level, len(tot) - 1) * se)
+        out |= {"lo": out["roi"] - half, "hi": out["roi"] + half}
+    return out
 
 
 def verdict(r: dict) -> str:
@@ -210,24 +214,22 @@ def run(final: bool) -> int:
         done = {(r["season"], r["week"]) for r in s.iter_rows(named=True)} - {(r["season"], r["week"]) for r in s.filter(pl.col("result").is_null()).iter_rows(named=True)}
         if not set(TEST) <= done:
             raise SystemExit("confirm runs once, after every 2027 regular-season game is final")
-        if REPORT.exists() and "**Verdict:" in REPORT.read_text():
+        if VERDICT.exists():
             raise SystemExit("already judged")
     b = bets(pair(*load(schedule_index(s))))
     stats, snaps = results({r["season"] for r in b})
     g = grade(b, stats, snaps)
     L = [f"# Rule N1, DraftKings price vs Novig: {'confirm' if final else 'INTERIM (descriptive only)'}", "",
-         "Rules: docs/novig_dk_preregistration.md. Range: whole weeks resampled, one-sided 0.025/3 in each tail.", "",
+         "Rules: docs/novig_dk_preregistration.md. Range: weeks as the independent units, one-sided 0.025/4 in each tail.", "",
          "| Weeks | Bets | Weeks with bets | Won | Return per unit bet | Range |", "|---|---|---|---|---|---|"]
     for name, weeks in (("2026 weeks 10-15 (look-back, never judged)", LOOKBACK), ("Test: 2026 weeks 16-18 and 2027 weeks 1-18", TEST)):
         x = [r for r in g if (r["season"], r["week"]) in weeks]
-        if len({(r["season"], r["week"]) for r in x}) < 2:
-            L.append(f"| {name} | {len(x)} | | | | |")
-            continue
-        r = roi(x)
-        L.append(f"| {name} | {r['bets']} | {r['weeks']} | {r['won']:.1%} | {r['roi']:+.1%} | {r['lo']:+.1%} to {r['hi']:+.1%} |")
-        if final and weeks is TEST:
-            L += ["", f"**Verdict: {verdict(r)}**"]
-    REPORT.write_text("\n".join(L) + "\n")
+        r = roi(x) if x else {"bets": 0, "weeks": 0}
+        L.append(f"| {name} | {r['bets']} | {r['weeks']} | {r['won']:.1%} | {r['roi']:+.1%} | {r['lo']:+.1%} to {r['hi']:+.1%} |" if r["weeks"] > 1
+                 else f"| {name} | {r['bets']} | {r['weeks']} | | | |")
+    if final:                                   # r is the test row, the last one
+        L += ["", f"**Verdict: {verdict(r)}**"]
+    (VERDICT if final else REPORT).write_text("\n".join(L) + "\n")
     print("\n".join(L))
     return 0
 
