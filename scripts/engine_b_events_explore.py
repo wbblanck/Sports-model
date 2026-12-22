@@ -143,10 +143,11 @@ def completions(M, P: dict, C, fit: pl.DataFrame, new: pl.DataFrame) -> np.ndarr
     return out / out.sum(axis=1, keepdims=True)
 
 
-def child(version: str) -> dict:
+def child(version: str, given: tuple | None = None) -> dict:
+    """given: (parameters, frame) of another Engine B variant (B-G) in place of the version's saved ones."""
     from nflbet.engine.challenger import counts as C, design as D, model as M, yardage as Y
     assert M.VERSION == ("B-1.2" if version == "B-1.2" else "B-1.1")
-    P, df = load_params(version), frame(version)
+    P, df = given if given else (load_params(version), frame(version))
     res = {}
     for i, market in enumerate(NEW):
         rng = np.random.default_rng([SEED, i])
