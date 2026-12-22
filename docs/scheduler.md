@@ -22,11 +22,14 @@ keeps its old triggers until it takes main. The one-off `pinnradar-harvest.yml` 
 
 ## Limits in the repository (`scripts/timer_gate.py`)
 Every run is a timer run unless the "manual" box (or "plan only") is ticked. A timer run:
-1. **Cap.** More than 4 timer runs in 24 hours, or 12 in 7 days: the run switches the Refresh all workflow off and turns red.
+1. **Cap.** More than 6 timer runs in 24 hours, or 18 in 7 days: the run switches the Refresh all workflow off and turns red.
    GitHub does not start a disabled workflow, so later calls create no run. To recover: stop the timer that repeated, then
    Actions > Refresh all > Enable workflow (the count starts again from that moment).
 2. **Game.** Nothing happens unless a game of the current week starts within 90 minutes (ESPN; if ESPN cannot be read, it goes on).
-3. **Gap.** Nothing happens if another timer run refreshed successfully in the last 2 hours.
+3. **Gap.** Nothing happens if another timer run refreshed in the last 2 hours. To retry a failed window, start it by hand.
+
+A timer run on any branch but main is refused. If GitHub's own run list cannot be read, the run goes on with a warning (a
+window's prices cannot be fetched later), so the cap and gap are off for that run.
 
 A skipped run still appears in the Actions list; it lasts seconds. A run started by hand has none of these limits and does not
 count. These limits cover only Refresh all: the timer's token can start any workflow, so a mistyped address is not stopped by them.
@@ -47,7 +50,9 @@ deployment, or publication of the software project", however rarely it runs. Whe
 
 Kickoffs: nflverse `games.csv` and ESPN's scoreboard, read 2026-12-17. Week 18 (Sun 2027-01-10) times were not final then:
 re-read them; a Saturday game or a non-1:00 PM slot needs a one-off job about 45 minutes before kickoff. Jobs 4-6 repeat every
-year unless disabled after they fire. Test a new job once only: every test run counts toward the caps.
+year unless disabled after they fire; jobs 1-3 should be disabled after week 18 (Sun 2027-01-10), since playoff games would pass
+the game check. Every test run counts toward the caps; if tests use them up, Disable then Enable the workflow to reset.
+Do not start a run by hand in the half hour before a timer: GitHub holds only one waiting run, and a second one replaces it.
 
 Runs per week from these jobs: 5 in a normal week, 10 in week 16.
 

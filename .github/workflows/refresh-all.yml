@@ -2,7 +2,7 @@ name: Refresh all
 # One run for every dashboard feed that can run on GitHub Actions (docs/refresh_all.md). Started by hand, or by the
 # cron-job.org timers of docs/scheduler.md, one per game window. The trigger is workflow_dispatch only: no schedule, no push
 # trigger, no loop and no wait. Unless the "manual" box is ticked the run is a timer run and scripts/timer_gate.py limits
-# it: a game must start within 90 minutes, 2 hours since the last timer refresh, and past 4 timer runs a day or 12 a week
+# it: a game must start within 90 minutes, 2 hours since the last timer refresh, and past 6 timer runs a day or 18 a week
 # the workflow switches itself off.
 # Stage 1 (main): S1/ATS/best prices, props mix, Pinnacle, outliers, weather trackers, dashboard file, starter log.
 # Stage 2 (engine): ESPN injuries, Novig books, engine paper preview (Python 3.13 and pinned packages).
@@ -91,7 +91,6 @@ jobs:
         run: python scripts/refresh_all.py main $PLAN $FORCE $RECAP
       - name: Starter probability log (first run of weeks 16-18)
         if: ${{ !cancelled() && !inputs.plan_only && needs.gate.outputs.starter_week != '' }}
-        continue-on-error: true
         timeout-minutes: 15
         run: python scripts/starter_prob_log.py 2026 "${{ needs.gate.outputs.starter_week }}"
       - name: Commit
