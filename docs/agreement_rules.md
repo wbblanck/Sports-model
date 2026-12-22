@@ -141,3 +141,9 @@ Will asked on 2026-12-18 that the Agreement tab show every market the engines no
 - **The one look does not change.** Rows in a market only the engines flag (the five above) and rows on `td`, `int` or `pass_td` that
   carry an Engine A or B flag get the phase `new_markets`: shown on the tab with their own label board, never counted in the nine
   comparisons. Outliers-only rows on `td`, `int` and `pass_td` stay in the sample as registered.
+
+## Note 2026-12-22 (before any week-16 game): the B flag stays on Engine B-1.1
+From week 16 the live Engine B paper record takes passing attempts and passing yards from Engine B-1.2 (docs/engine/paper_rules.md, amendment
+2026-12-22). This tracker's B flag is defined as Engine B-1.1 and sample results have already been seen, so the flag does not move: in those two
+markets the ledger skips the live `B` row and reads B-1.1's own side, which the paper record keeps beside it as `B11`. No rule, cutoff, market
+or comparison here changes.

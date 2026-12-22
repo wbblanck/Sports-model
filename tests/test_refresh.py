@@ -141,7 +141,7 @@ def test_plan_mode_runs_nothing_and_writes_nothing(tmp_path):
 
 def test_feed_lists_are_ordered_and_consistent():
     keys = [f.key for f in R.main_feeds()]
-    assert keys.index("s1_run") < keys.index("mix_run") < keys.index("dashboard_file")
+    assert keys.index("s1_run") < keys.index("mix_run") and "dashboard_file" not in keys
     assert keys.index("s1_grade") > keys.index("s1_run")
     assert "agreement" not in keys and [f.key for f in R.agreement_feeds()] == ["agreement"]   # runs after the engine stage
     assert [f.key for f in R.engine_feeds("6")] == ["injuries", "novig", "engine_preview"]

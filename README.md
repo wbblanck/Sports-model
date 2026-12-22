@@ -38,7 +38,7 @@ The dashboard is a static site at https://wbblanck.github.io/Sports-model/. It s
 the committed files (plus live exchange prices at load), so run `pages.yml` after a window's jobs have finished.
 
 Tabs (each linkable as `#name`): Player props (S1), Spreads (ATS), Props mix, Engine, TabPFN, Outliers, Agreement,
-Prop types, Trends. The TabPFN tab shows forecasts only, never picks. Design commitments are in `PRODUCT.md`.
+Prop types, Weather totals, Trends. The TabPFN tab shows forecasts only, never picks. Design commitments are in `PRODUCT.md`.
 
 ## What is tracked
 

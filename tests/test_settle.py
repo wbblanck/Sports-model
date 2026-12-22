@@ -3,6 +3,7 @@ Hand cases: the numbers below are worked out by hand, no network (nflverse table
 import datetime as dt
 
 import polars as pl
+import pytest
 
 from nflbet import dashboard as D
 from nflbet.props import core as P
@@ -223,3 +224,73 @@ def test_agreement_finished_list_keeps_the_newest_games_when_it_is_cut():
     html = Ag.overview(pl.DataFrame(), lambda s: s, led)
     assert "Newplayer" in html and "newest games first" in html
     assert html.count('class="ocard acard') == Ag.CAP
+
+
+# ---- Spreads, Outliers and the Trends chart use the same page-build grades
+
+SCHED = pl.DataFrame({"game_id": ["a", "b", "c"], "result": [7, 3, None], "spread_line": [3.0, 3.0, 1.0]})
+
+
+def ats_runs():
+    return pl.DataFrame([{"run_utc": "2026-10-10T16:00:00Z", "week": "5", "game_id": g, "start_time": "2026-10-11T17:00:00.000Z", "side": "HOM",
+                          "side_is_home": "true", "best_line": "2.5", "best_odds": "-110", "label": "Bet Now"} for g in ("a", "b", "c")])
+
+
+def test_ats_grades_adds_finished_games_and_keeps_saved_grades():
+    d = {"ats_runs": ats_runs(), "ats_rec": pl.DataFrame({"game_id": ["a"], "result_ats": ["L"], "units": ["-1.0"], "clv": ["0.0"],
+                                                         "start_time": ["2026-10-11T17:00:00.000Z"], "label": ["Bet Now"], "week": ["5"]})}
+    out = S.ats_grades(d, 2026, SCHED)
+    r = {x["game_id"]: x for x in out["ats_rec"].iter_rows(named=True)}
+    assert out["newly"] == 1 and set(r) == {"a", "b"}                 # c has no final score
+    assert r["a"]["result_ats"] == "L"                                # saved grade kept although the score says W
+    assert r["b"]["result_ats"] == "W" and float(r["b"]["units"]) == pytest.approx(100 / 110) and float(r["b"]["clv"]) == 0.5
+    assert S.ats_grades({"ats_runs": pl.DataFrame()}, 2026, SCHED) == {"newly": 0}
+
+
+def test_outlier_grades_closes_started_rows_with_the_jobs_own_step():
+    cols = S.script("outliers_live").REC_COLS
+    row = lambda **k: {c: k.get(c) for c in cols}  # noqa: E731
+    rec = pl.DataFrame([row(side_id="late", week="15", status="open", starts="2026-12-20T18:00:00Z", last_pin_utc="2026-12-20T15:00:00Z"),
+                        row(side_id="ok", week="15", status="open", starts="2026-12-20T18:00:00Z", last_pin_utc="2026-12-20T17:45:00Z",
+                            last_pin_price="2.0", last_pin_other="2.0", best_cost="0.4"),
+                        row(side_id="up", week="15", status="open", starts="2026-12-22T01:15:00Z")], schema={c: pl.Utf8 for c in cols})
+    out = S.outlier_grades({"out_rec": rec}, dt.datetime(2026, 12, 21, tzinfo=dt.timezone.utc))
+    r = {x["side_id"]: x for x in out["out_rec"].iter_rows(named=True)}
+    assert [r[k]["status"] for k in ("late", "ok", "up")] == ["no close", "graded", "open"] and out["newly"] == 2
+    assert float(r["ok"]["clv_power"]) == pytest.approx(0.25) and out["out_sum"]["open"] == 1
+    assert S.outlier_grades({"out_rec": pl.DataFrame()}, dt.datetime.now(dt.timezone.utc)) == {"newly": 0}
+
+
+def test_all_trackers_chart_reads_the_graded_records(monkeypatch):
+    from nflbet.ui import trends as Tr
+
+    def boom(name):
+        raise OSError("no nflverse")
+    monkeypatch.setattr(Tr.Sl, "script", boom)
+    row = {"week": 14, "start_time": "2026-12-13", "result": "W", "units": 0.9}
+    units, _ = Tr.tracker_units({"mix_rec": pl.DataFrame([row, dict(row, result="L", units=-1.0, week=15), dict(row, result="pending", units=0.0)]),
+                                 "ats_rec": pl.DataFrame({"week": ["15", "15"], "start_time": ["1", "2"], "result_ats": ["W", "W"], "units": ["0.9", "0.9"],
+                                                          "label": ["Bet Now", "Monitor"]})})
+    assert units["Props mix"] == {14: 0.9, 15: -0.1} and units["ATS Bet Now"] == {15: 0.9}
+
+
+def test_weather_tab_lists_official_unders_and_survives_no_scores(monkeypatch):
+    from nflbet.ui import weather as Wx
+    now = dt.datetime(2026, 12, 21, tzinfo=dt.timezone.utc)
+    real = S.script
+
+    def fake(name):
+        m = real(name)
+        m.schedule = lambda: [{"game_id": "2026_14_CHI_MIA", "home_score": 28, "away_score": 24, "roof": "outdoors"}]
+        return m
+    monkeypatch.setattr(Wx.Sl, "script", fake)
+    h = Wx.section(now)
+    assert "Wind unders, 8 to 15 knots" in h and "Wind and/or rain unders (C1)" in h and h.count("✗ L") == 2 and "0-1" in h
+    assert "Awaiting score" in h
+
+    def broken(name):
+        m = real(name)
+        m.schedule = lambda: (_ for _ in ()).throw(OSError("down"))
+        return m
+    monkeypatch.setattr(Wx.Sl, "script", broken)
+    assert "Results not shown" in Wx.section(now)

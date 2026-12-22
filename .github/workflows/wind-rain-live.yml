@@ -33,7 +33,7 @@ jobs:
         run: |
           STEP="${{ github.event.inputs.step }}"; STEP="${STEP:-record}"
           python scripts/wind_rain_live.py "$STEP"
-          [ "$STEP" = record ] && python scripts/wind_rain_live.py grade || true
+          if [ "$STEP" = record ]; then python scripts/wind_rain_live.py grade; fi
       - name: Commit
         if: always()
         run: |
@@ -41,4 +41,4 @@ jobs:
           git config user.email "nfl-betting-model@users.noreply.github.com"
           git add data/live/windrain docs/wind_rain_live.md || exit 0
           git commit -m "wind rain live: records" || exit 0
-          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((2**i)); done
+          bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"

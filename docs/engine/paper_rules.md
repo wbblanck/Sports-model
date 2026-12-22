@@ -67,3 +67,27 @@ any week-13 fill existed; first applies to week 13.
 No Novig order book was recorded between 2026-11-24 11:13 UTC (that run saved none) and 2026-12-03 23:25 UTC, so week 12
 (Nov 25-30) has no pre-kickoff book for any contract and therefore no fills; it is not backfilled. Week 13 was graded with
 the rules above unchanged. Descriptive tally: docs/engine/paper_tally_2026-12-10.md.
+
+## Amendment 2026-12-22 (Will approved): Engine B-1.2 live for passing attempts and passing yards, from week 16
+Made before any week-16 game (first kickoff Thursday 2026-12-24, 8:15 PM ET). Weeks 11-15 stay as recorded, on B-1.1.
+- **What changes.** In the Engine B portfolio (the pre-game view and the official fills), `pass_att` and `pass_yds` take their probability
+  from Engine B-1.2 (`engine_B-1.2_params.pkl.gz`, hash-checked, frozen 2026-12-09) from week 16 through week 18. B-1.2 forecasts only
+  players on its projected list, so a contract B-1.1 would have priced can have no Engine B side.
+- **What does not.** Every other market of Engine B stays on B-1.1, the combined passing + rushing yards market included. Engine A, the 0.03 edge
+  bar, the size, the fee and the grading are unchanged. **Test M stays on B-1.1 in every market**, and its forecasts never carry a B-1.2 row.
+- **Why.** B-1.1 was fitted on a quarterback input that live forecasts do not get, which pulls some starters' passing volume too low
+  (docs/engine/best_model_by_market.md). B-1.2 corrects it. In its own Test S on 2024-2025, B-1.2 passed on passing yards and **failed on passing
+  attempts**; the choice to use it there is Will's, not a test result. The comparison on 2026 weeks 2-13 was already seen when it was made.
+- **How it is saved.** The record's engine key stays `B`. B-1.1's own side in those two markets is still written beside it as `B11`, only
+  because the Agreement tracker's B flag is frozen on B-1.1. `B11` is in no total, table or tab. The season total for Engine B therefore mixes two
+  versions from week 16 in these two markets; the by-week and by-market numbers show where.
+- **Overlap.** The separate B-1.2 record (docs/engine/paper_rules_b12_t2.md) goes on unchanged and covers the same contracts, so the two
+  records must not be added together.
+
+## Record note 2026-12-22: weeks 12 and 14, the event markets and the ROI interval
+- Week 14 is graded, and week 12 now has its empty fills file. The weekly job had stopped at week 12: a week without a book saved a file with
+  only a header, and reading it broke the season summary. No fill rule changed.
+- `scripts/engine_paper.py` now leaves the eight event and combined markets out of every game that kicked off before their rules reached `main`
+  (2026-12-18 01:47 UTC), as docs/engine/paper_rules_events.md requires. The code did not enforce that date before.
+- The interval beside the ROI was the range of the average per-fill return, not of the ROI (profit / cost), so it could leave its own ROI
+  outside. It is now the week-clustered range of the ROI itself and, as the rules above say, it is shown only after week 18.

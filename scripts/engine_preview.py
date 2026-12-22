@@ -90,7 +90,7 @@ def forecasts(week: int, games: dict, books: pl.DataFrame, work: Path) -> dict:
         (run / "cutoffs.json").write_text(json.dumps({g: FO.stamp_utc(n).isoformat() for g, n in cut.items()}))
         env = {**os.environ, "PYTHONPATH": str(ROOT / "scripts")}
         rc = subprocess.run([sys.executable, str(ROOT / "scripts" / "engine_forecast.py"), str(TM.SEASON), str(week),
-                             f"--book-cutoffs={run / 'cutoffs.json'}", f"--out={run}", f"--inputs={work / 'inputs'}", "--events"],
+                             f"--book-cutoffs={run / 'cutoffs.json'}", f"--out={run}", f"--inputs={work / 'inputs'}", *PP.forecast_flags(week)],
                             env=env).returncode
         if rc != 0:
             raise SystemExit(f"forecaster refused for preview run {r}")
@@ -114,8 +114,8 @@ def sides(week: int, games: dict, books: pl.DataFrame, paths: dict, run_utc: str
         fc = cache.setdefault(path, pl.read_parquet(path))
         side = {r["side"]: r for r in c.iter_rows(named=True)}
         line = float(r0["line"])
-        for e in TM.ENGINES:
-            h = fc.filter((pl.col("engine") == e) & (pl.col("game_id") == r0["game_id"])
+        for e, src in PP.portfolios(week, r0["market"]):
+            h = fc.filter((pl.col("engine") == src) & (pl.col("game_id") == r0["game_id"])
                           & (pl.col("player_id") == r0["player_id"]) & (pl.col("market") == r0["market"]))
             if not h.height:
                 continue
@@ -140,6 +140,43 @@ def merge(old: pl.DataFrame, new: pl.DataFrame, games: dict, now: dt.datetime) -
     return pl.concat([keep.select(list(COLS)), new], how="vertical").sort("kickoff_et", "game_id", "engine", "edge", descending=[False, False, False, True])
 
 
+def missing_games(games: dict, books: pl.DataFrame, new: pl.DataFrame, now: dt.datetime) -> list[dict]:
+    """Games not started that this run gives no side for, each with the reason. A game used to drop out silently: NE at KC
+    in week 15 had only a book from 78 hours before kickoff, older than the 72-hour injury-report limit."""
+    names = sorted(p.name for p in EP.INJ.glob("*.json.gz"))
+    have = set(new["game_id"].to_list()) if new.height else set()
+    out = []
+    for g, (_, ko) in sorted(games.items(), key=lambda x: (x[1][1], x[0])):
+        start = FO.kickoff_utc(ko)
+        if start <= now or g in have:
+            continue
+        times = [dt.datetime.fromisoformat(t.replace("Z", "+00:00"))
+                 for t in (books.filter(pl.col("game_id") == g)["book_fetched_utc"].unique().to_list() if books.height else [])]
+        if not times:
+            why, last = "no Novig order book recorded yet", None
+        else:
+            last = max(times)
+            h = (start - last).total_seconds() / 3600
+            if all(FO.snapshot_at_or_before(names, ko, t) is None for t in times):
+                why = f"newest Novig book is {h:.0f} h before kickoff and no injury report within 72 h of kickoff was saved by then"
+            else:
+                why = "it has a book and an injury report, but no side reached the 0.03 edge or no player had a forecast"
+        out.append({"game_id": g, "kickoff_et": ko, "newest_book_utc": None if last is None else last.isoformat(timespec="seconds"),
+                    "why": why})
+    return out
+
+
+def report_run(out: Path, run_utc: str, week: int, new: pl.DataFrame, books: pl.DataFrame, missing: list[dict]) -> None:
+    """preview_run.json plus one printed warning per game that has a book but no side."""
+    n_book = books["game_id"].n_unique() if books.height else 0
+    n_side = new["game_id"].n_unique() if new.height else 0
+    (out / "preview_run.json").write_text(json.dumps({"run_utc": run_utc, "week": week, "rows": new.height, "games_with_a_book": n_book,
+                                                     "games_with_sides": n_side, "games_without_sides": missing}, indent=1) + "\n")
+    print(f"week {week}: {new.height} provisional sides from {n_side} games; {n_book} games not started have a book")
+    for m in missing:
+        print(("::warning::" if m["newest_book_utc"] else "") + f"no sides for {m['game_id']}: {m['why']}")
+
+
 def main(now: dt.datetime | None = None) -> int:
     import nflreadpy as nr
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -162,9 +199,7 @@ def main(now: dt.datetime | None = None) -> int:
     log = out / "preview_log.csv"
     prev = pl.read_csv(log, schema=COLS) if log.exists() and log.stat().st_size else pl.DataFrame(schema=COLS)
     pl.concat([prev, new], how="vertical").write_csv(log)
-    (out / "preview_run.json").write_text(json.dumps({"run_utc": run_utc, "week": week, "rows": new.height,
-                                                     "games_with_a_book": books["game_id"].n_unique() if books.height else 0}, indent=1) + "\n")
-    print(f"week {week}: {new.height} provisional sides from {books['game_id'].n_unique() if books.height else 0} games with a book")
+    report_run(out, run_utc, week, new, books, missing_games(games, books, new, now))
     return 0
 
 

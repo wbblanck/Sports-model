@@ -22,7 +22,8 @@ import polars as pl
 from nflbet.engine import baselines as BL
 from nflbet.engine.challenger import counts as C, design as D, yardage as Y
 
-# Which Engine B version this process runs. LIVE IS B-1.1: the default stays B-1.1 until Will decides the switch. The shadow paper fills
+# Which Engine B version this process runs. The default is B-1.1: Test M and the live forecaster run it. From week 16 the live paper record
+# also takes B-1.2 for two passing markets, loaded beside B-1.1 (engine.paper.portfolios, scripts/engine_forecast.py --live-b12). The shadow paper fills
 # (docs/engine/paper_rules_b12_t2.md) and the B-1.2 research scripts set ENGINE_B_VERSION=B-1.2 before importing this module.
 VERSION = os.environ.get("ENGINE_B_VERSION", "B-1.1")
 assert VERSION in ("B-1.1", "B-1.2"), f"unknown ENGINE_B_VERSION {VERSION!r}"

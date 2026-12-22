@@ -72,7 +72,7 @@ class Ctx:
 @dc.dataclass
 class Result:
     key: str
-    status: str            # ran, failed, skipped, planned
+    status: str            # ran, empty, failed, skipped, planned
     note: str = ""
     seconds: float = 0.0
 
@@ -91,6 +91,7 @@ class Feed:
     secrets: tuple = ()                                    # environment variables that must be set
     pinn: bool = False                                     # spends PinnRadar calls (daily soft cap)
     parlay: bool = False                                   # newest saved ParlayAPI snapshot also counts for the gap
+    empty_on: tuple = ()                                   # output text that means the script ran but its source had nothing
     alert_file: str | None = None                          # a file the script writes to say it could not do its job
     skip_marker: str | None = None                         # output text meaning "the script's own guard skipped"
     optional_flag: str | None = None                       # Ctx attribute that must be true for this feed to run
@@ -110,7 +111,7 @@ def read_ledger(ctx: Ctx) -> list[dict]:
 
 def write_ledger(ctx: Ctx, results: list[Result]) -> None:
     """Append this pass's real runs (skips and plans are not runs)."""
-    rows = [r for r in results if r.status in ("ran", "failed")]
+    rows = [r for r in results if r.status in ("ran", "empty", "failed")]
     if not rows:
         return
     p = ctx.ledger_path
@@ -121,7 +122,7 @@ def write_ledger(ctx: Ctx, results: list[Result]) -> None:
         if new:
             w.writerow(LEDGER_COLS)
         for r in rows:
-            w.writerow([ts(ctx.now), r.key, "ok" if r.status == "ran" else "fail", round(r.seconds, 1), r.note[:200]])
+            w.writerow([ts(ctx.now), r.key, {"ran": "ok", "empty": "empty"}.get(r.status, "fail"), round(r.seconds, 1), r.note[:200]])
 
 
 def last_run(ctx: Ctx, key: str, ok_only: bool) -> dt.datetime | None:
@@ -177,7 +178,7 @@ def skip_reason(feed: Feed, ctx: Ctx) -> str | None:
         return f"not requested (tick '{feed.optional_flag}')"
     for need in feed.needs:
         r = ctx.results.get(need)
-        if r is None or r.status not in ("ran", "planned"):
+        if r is None or r.status not in ("ran", "empty", "planned"):
             return f"waiting on {need}, which did not run"
     for name in feed.secrets:
         if not ctx.env.get(name):
@@ -210,7 +211,7 @@ def run_feed(feed: Feed, ctx: Ctx, timeout: int | None = None) -> Result:
     alert = ctx.root / feed.alert_file if feed.alert_file else None
     if alert and alert.exists():
         alert.unlink()
-    note, own_skip = "", False
+    note, own_skip, empty = "", False, None
     for cmd in feed.cmds:
         print(f"::group::{feed.key}: {' '.join(cmd)}", flush=True)
         try:
@@ -225,6 +226,7 @@ def run_feed(feed: Feed, ctx: Ctx, timeout: int | None = None) -> Result:
         print("::endgroup::", flush=True)
         if feed.skip_marker and any(feed.skip_marker in x for x in lines):
             own_skip = True
+        empty = empty or next((x for x in lines if any(m in x for m in feed.empty_on)), None)
         bad = next((x for x in lines if any(m in x for m in ("::error::", *feed.fail_on))), None)
         if bad and code == 0:
             return Result(feed.key, "failed", bad.strip()[:200], (dt.datetime.now(dt.timezone.utc) - started).total_seconds())
@@ -238,6 +240,8 @@ def run_feed(feed: Feed, ctx: Ctx, timeout: int | None = None) -> Result:
         return Result(feed.key, "failed", msg[:200], secs)
     if own_skip:
         return Result(feed.key, "skipped", "the tracker's own cadence rule said wait", secs)
+    if empty:
+        return Result(feed.key, "empty", empty.replace("::warning::", "").strip()[:200], secs)
     return Result(feed.key, "ran", note, secs)
 
 
@@ -255,7 +259,7 @@ def run_group(feeds: list[Feed], ctx: Ctx) -> list[Result]:
 
 def summary_md(group: str, feeds: list[Feed], results: list[Result], ctx: Ctx) -> str:
     by = {r.key: r for r in results}
-    icon = {"ran": "ran", "failed": "FAILED", "skipped": "skipped", "planned": "would run"}
+    icon = {"ran": "ran", "empty": "EMPTY", "failed": "FAILED", "skipped": "skipped", "planned": "would run"}
     head = f"### Refresh all: {group} stage" + (" (plan only, nothing run)" if ctx.plan else "")
     rows = ["| Feed | Tab | Result | Note |", "|---|---|---|---|"]
     for f in feeds:
@@ -285,21 +289,21 @@ def main_feeds() -> list[Feed]:
         Feed("mix_grade", "Props mix grading", "Props mix", [_py("scripts/mix_live.py", "grade")], gap=False),
         Feed("pinn_board", "Pinnacle prop board (1 PinnRadar call)", "Props mix, Player props",
              [_py("scripts/props_close.py", "board")], quota=True, pinn=True, secrets=("PINN_API",),
-             fail_on=("board unavailable",)),
+             fail_on=("board unavailable",), empty_on=("PINNACLE PROPS EMPTY",)),
         Feed("pinn_close", "Close snapshot, only for games within 60 min of kickoff (PinnRadar + ParlayAPI)",
              "Props mix (CLV)", [_py("scripts/props_close.py", "snapshot")], quota=True, pinn=True, gap_min=10,
-             secrets=("PINN_API",), skip_marker="no game kicks off within", fail_on=("snapshot failed",)),
+             secrets=("PINN_API",), skip_marker="no game kicks off within", fail_on=("snapshot failed",),
+             empty_on=("PINNACLE PROPS EMPTY",)),
         Feed("clv", "Props CLV per pick", "Props mix (CLV)", [_py("scripts/props_close.py", "clv")], gap=False),
         Feed("outliers", "Outliers poll and grading (PinnRadar, own 15-min / hourly rule, 55-call cap)", "Outliers",
              [_py("scripts/outliers_live.py", "run"), _py("scripts/outliers_live.py", "grade")], gap=False,
-             secrets=("PINN_API",), skip_marker=": skip ("),
-        Feed("wind", "Wind-unders tracker: record and grade", "Trends",
+             secrets=("PINN_API",), skip_marker=": skip (", empty_on=("PINNACLE PROPS EMPTY",)),
+        Feed("wind", "Wind-unders tracker: record and grade", "Weather totals",
              [_py("scripts/wind_live.py", "record"), _py("scripts/wind_live.py", "grade")]),
-        Feed("wind_rain", "Wind/rain tracker C1: record and grade", "Trends",
+        Feed("wind_rain", "Wind/rain tracker C1: record and grade", "Weather totals",
              [_py("scripts/wind_rain_live.py", "record"), _py("scripts/wind_rain_live.py", "grade")]),
         Feed("recap", "Weekly recap (tick 'recap' on Tuesday after Monday night)", "Player props",
              [_py("scripts/recap.py")], gap=False, optional_flag="recap"),
-        Feed("dashboard_file", "Dashboard HTML file in docs/", "Player props", [_py("scripts/dashboard.py")], gap=False),
     ]
 
 

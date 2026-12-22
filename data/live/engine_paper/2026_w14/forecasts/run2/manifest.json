@@ -1,0 +1,53 @@
+{
+ "accounting_violations": {},
+ "commit": "54b6e0c1e749fb627f2988ae23b14b4e26088bb0",
+ "engine_a_frozen_matches": true,
+ "engine_b_frozen_matches": true,
+ "engines": {
+  "A": "A-1.0",
+  "B": "B-1.1"
+ },
+ "fit_tune_features_match_reported": false,
+ "games": {
+  "2026_14_ATL_CLE": {
+   "absent_listed": 198,
+   "injury_snapshot": "20261213T1740Z_w14.json.gz",
+   "kickoff_et": "2026-12-13 13:00"
+  },
+  "2026_14_CHI_MIA": {
+   "absent_listed": 126,
+   "injury_snapshot": "20261213T1624Z_w14.json.gz",
+   "kickoff_et": "2026-12-13 13:00"
+  },
+  "2026_14_HOU_WAS": {
+   "absent_listed": 198,
+   "injury_snapshot": "20261213T1740Z_w14.json.gz",
+   "kickoff_et": "2026-12-13 13:00"
+  },
+  "2026_14_TB_BAL": {
+   "absent_listed": 126,
+   "injury_snapshot": "20261213T1624Z_w14.json.gz",
+   "kickoff_et": "2026-12-13 13:00"
+  },
+  "2026_14_TEN_DET": {
+   "absent_listed": 198,
+   "injury_snapshot": "20261213T1740Z_w14.json.gz",
+   "kickoff_et": "2026-12-13 13:00"
+  }
+ },
+ "games_without_snapshot": [],
+ "inputs_sha256": {
+  "depth": "42d889521edb8d0685a3f3a9d920136550a6dd71d6b1daf8d9741a7f3d664bf2",
+  "pbp": "a02c083d8a772057ac2c3d4097cb5b0457261262fb2f0d3be95f90821e126d77",
+  "rosters": "eaaac693e0ef713255f61ab27bd7e9b89d37e652df80eaf573d8abb01257a4d0",
+  "sched": "0370133c841815d7f0f30889e88133e6d9716560504fec56691fd578146c6a18",
+  "snaps": "78e654f99667fe1526051ecc2c8fb5b4736db66557e3a12a7b606df95afabfbf",
+  "stats": "95f2819cdc387a61c6514cb472c162c29c955b028ce97890720a4fa63898a0ff"
+ },
+ "player_games": 166,
+ "run_utc": "2026-12-22T02:32:40+00:00",
+ "season": 2026,
+ "sims": 4000,
+ "target_rows_sha256": "4350a6fe1f388f22d39c3c5497253dcf6829b036b0f90cfa027bdbcd490c6ebb",
+ "week": 14
+}

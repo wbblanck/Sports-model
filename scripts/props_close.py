@@ -93,6 +93,12 @@ def _with_meta(d: pl.DataFrame, source: str, when: dt.datetime, ko: dict) -> pl.
     return out
 
 
+def _say_empty(board: dict, when: dt.datetime, n: int) -> None:
+    note = C.empty_note(C.board_shape(board, when), n)
+    if note:
+        print(f"::warning::{note}")
+
+
 def snapshot(ko_table: pl.DataFrame | None = None) -> tuple[int, int]:
     """One snapshot now. Returns (pinnacle rows, book rows) saved. Each source fails on its own."""
     when = C.now_utc()
@@ -107,6 +113,7 @@ def snapshot(ko_table: pl.DataFrame | None = None) -> tuple[int, int]:
         d = _with_meta(C.parse_pinnacle(board), "pinnacle", when, ko)
         _append(d, PINN); n_p = d.height
         print(f"Pinnacle: {n_p} props for {len(ko)} game(s) {hdr}")
+        _say_empty(board, when, n_p)
     except Exception as e:  # noqa: BLE001
         print(f"Pinnacle snapshot failed: {type(e).__name__}: {str(e)[:200]}")
     try:
@@ -160,7 +167,7 @@ def _commit(msg: str) -> None:
     if not os.environ.get("GITHUB_ACTIONS"):
         return
     cmds = ["git add data/live/close", f'git commit -q -m "{msg}" || exit 0',
-            'for i in 1 2 3 4; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((2**i)); done']
+            'bash scripts/ci_commit_push.sh "$GITHUB_REF_NAME"']
     subprocess.run(" && ".join(cmds[:1]) + "; " + "; ".join(cmds[1:]), shell=True, check=False)
 
 
@@ -189,7 +196,8 @@ def watch(hours: float) -> None:
 
 def board() -> None:
     """Whole Pinnacle NFL props board now (all games not started), appended to PINN_RUNS for the dashboard's Pinnacle
-    column. Display only; 1 PinnRadar request. A failure prints and returns."""
+    column. Display only; 1 PinnRadar request. A failure prints and returns; a board with no usable prop on a game day
+    prints a warning with what the feed did send (it was empty for a week in December 2026 and looked fine)."""
     when = C.now_utc()
     try:
         b, hdr = C.fetch_pinnacle()
@@ -211,6 +219,7 @@ def board() -> None:
     out = pl.DataFrame(rows, infer_schema_length=None) if rows else pl.DataFrame()
     _append(out, PINN_RUNS)
     print(f"Pinnacle board: {out.height} props in {out['game'].n_unique() if out.height else 0} games {hdr}")
+    _say_empty(b, when, out.height)
 
 
 # ------------------------------------------------------------------------------------------ line-move check

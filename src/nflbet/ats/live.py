@@ -148,15 +148,18 @@ def official(runs: pl.DataFrame) -> pl.DataFrame:
     return r.join(last, on=["game_id", "run_utc"])
 
 
-def grade(runs: pl.DataFrame, season: int) -> pl.DataFrame:
+def grade(runs: pl.DataFrame, season: int, sched: pl.DataFrame | None = None) -> pl.DataFrame:
     """Official rows graded once final: CLV (points the closing spread moved toward the side from the recorded
     number; nflverse closing spread_line) and the ATS result at the recorded number and price (Bet Now / Wait /
-    Monitor rows only; No Value rows keep CLV for reference)."""
-    import nflreadpy as nfl
+    Monitor rows only; No Value rows keep CLV for reference). `sched`: nflverse schedule (default: fetched)."""
 
     off = official(runs).with_columns(pl.col("best_line").cast(pl.Float64), pl.col("best_odds").cast(pl.Float64),
                                       (pl.col("side_is_home").cast(pl.Utf8) == "true").alias("home_side"))
-    sch = nfl.load_schedules(seasons=[season]).select("game_id", "result", "spread_line")
+    if sched is None:
+        import nflreadpy as nfl
+
+        sched = nfl.load_schedules(seasons=[season])
+    sch = sched.select("game_id", "result", "spread_line")
     d = off.join(sch, on="game_id", how="left")
     res, units, clv = [], [], []
     for r in d.iter_rows(named=True):

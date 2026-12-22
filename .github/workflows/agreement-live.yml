@@ -31,5 +31,5 @@ jobs:
           python scripts/agreement_live.py build
           git add data/live/agreement
           if git commit -q -m "agreement live: rebuild ledger"; then
-            for i in 1 2 3 4; do git pull --rebase --quiet origin main && git push -q origin HEAD:main && break; sleep $((2**i)); done
+            bash scripts/ci_commit_push.sh main
           fi
