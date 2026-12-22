@@ -92,3 +92,49 @@ test. It runs after the accuracy test (`scripts/engine_test_new_prices.py --run-
 - Anytime TD has a yes price only, so the book's margin cannot be removed: only the yes side, with the engine's
   average probability, the price's average implied probability and the actual rate.
 - Nothing seen here may be used to tune an engine or to add a rule, market or filter to a tracker.
+
+## Addition 2026-12-22 (Test N2): the other models that can forecast the two combined markets as they are
+Will, after seeing Test N: "You should have back tested all the models". Test N covered Engine A-1.0 and B-1.1 only; that
+limit was Claude's, not Will's. **2024-2025 outcomes for these markets have already been looked at once (Test N, its side
+look and the splits after it), so this is a second look at the seasons**, though none of the models below was changed by
+it. Test N's verdicts stand as registered. Written before any of these forecasts is scored.
+
+Models and seasons (a model is tested only on seasons its settings were not chosen on):
+| Name | Code | Seasons | Why those seasons |
+|---|---|---|---|
+| Engine B-1.0 | saved parameters, joint runs of the parts summed | 2024-2025 | settings from 2022-2023 |
+| Engine B-1.2 | saved parameters, summed; its own rows (listed players, week 2 on) | 2024-2025 | settings from 2022-2023 |
+| Prop simulator | `nflbet.props.sim.Simulator`, fit on 2024, no opponent weight | 2025 | designed to fit on 2024 |
+| Game simulator, team-volume version (inside the props mix) | `nflbet.gamesim.props`, sizes 8 / 2 / 2 | 2025 | sizes chosen on 2024 |
+| Game simulator, player-by-player version | `nflbet.gamesim.players`, c = 10, 10,000 runs | 2025 | c chosen on 2024 |
+
+Known limits, to be read with any result:
+- The three simulators build their rows from players who have a stat line in the game being forecast, as their own
+  recorded tests did. So they know who recorded a stat that day, which the engines and the baseline do not. The
+  player-by-player version also splits team targets and carries over those players and picks the passer from them. This
+  can flatter all three, the player-by-player one most. A player who took a snap with no stat line gets no simulator row.
+- Seen in the dry run, before any outcome was scored: the player-by-player version forecasts 139 of 154 and 317 of 336
+  rows. It skips a whole game when it cannot build a roster for one of its teams, and it gives no passing line to a
+  quarterback it does not pick as the passer.
+- Not every choice was made blind to 2025 or 2024-2025: B-1.2's week-2-on rule was adopted after its 2024-2025 test
+  (week 1 of 2025 broke pass attempts), and the negative binomial and player-by-player simulators were designed after
+  the earlier simulator's 2025 results had been seen.
+
+- Markets: passing + rushing yards, rushing + receiving yards. Each model's two parts are added run by run.
+- Rows: Test N's Engine B rows (both parts eligible from earlier games, player took a snap), in the model's seasons and
+  where the model makes a forecast. Rows it cannot forecast are counted and reported.
+- Baseline: the same frozen Test N baseline for those rows (B3 for passing + rushing, E3 for rushing + receiving, with
+  the constants in `engine_test_new_baselines.json`). Statistic and p-value as in Test N (CRPS).
+- **Family: these 10 tests**, Holm at 0.05, same PASS / WORSE / NOT SHOWN rule. Also reported: whether any verdict changes
+  if Holm is taken over all 20 tests of Test N and N2.
+- Reported, not tested: every model side by side, with the baseline, on the 2025 rows that all of them forecast.
+- Checked before the run on the six original markets (already scored in Test S): B-1.0's saved parameters reproduce its
+  recorded 2024-2025 rows and scores exactly. B-1.2's reproduce them when week 1 is included, as it was when Test S ran
+  (passing exactly, rushing and receiving within 0.002 CRPS). For that check `scripts/engine_b12_features.py` had to be
+  repaired (an import sat above `from __future__`, so it would not start).
+- B-1.2 is forecast on its rebuilt feature table with its current rows (week 2 on).
+- Run once: `scripts/engine_test_new2.py --run-once`. `--dry-run` runs the same code with every outcome set to zero,
+  writes to a scratch folder and prints row counts.
+- Not in this addition (they cannot forecast these markets without new work): T-props-1, T-props-2, TabICLv2, CatBoost,
+  the P1 projection (a single number, no range), the props mix, and every model for touchdowns, interceptions and longest
+  plays other than Engine A-1.0.
