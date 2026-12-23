@@ -1,0 +1,59 @@
+{
+ "counts_before_any_result": {
+  "2024-2025|All": {
+   "bets_with_voids": 370,
+   "weeks": 14,
+   "smallest_detectable_return": 0.3974
+  },
+  "2024-2025|T1": {
+   "bets_with_voids": 331,
+   "weeks": 14,
+   "smallest_detectable_return": 0.429
+  },
+  "2024-2025|TO": {
+   "bets_with_voids": 211,
+   "weeks": 14,
+   "smallest_detectable_return": 0.5862
+  },
+  "2026|All": {
+   "bets_with_voids": 23,
+   "weeks": 4,
+   "smallest_detectable_return": 1.9763
+  },
+  "2026|T1": {
+   "bets_with_voids": 19,
+   "weeks": 4,
+   "smallest_detectable_return": 2.3343
+  },
+  "2026|TO": {
+   "bets_with_voids": 6,
+   "weeks": 3,
+   "smallest_detectable_return": 5.3527
+  },
+  "2023|All": {
+   "bets_with_voids": 548,
+   "weeks": 13,
+   "smallest_detectable_return": 0.3057
+  },
+  "2023|T1": {
+   "bets_with_voids": 474,
+   "weeks": 13,
+   "smallest_detectable_return": 0.3354
+  },
+  "2023|TO": {
+   "bets_with_voids": 367,
+   "weeks": 13,
+   "smallest_detectable_return": 0.3986
+  }
+ },
+ "sha256": {
+  "docs/props_tabfm_td_preregistration.md": "9c4ebf556d328d6cf8dc8920c4e60a1763cef209c9d7cdb9602bb96604c6f6ee",
+  "scripts/props_tabfm_td.py": "e9c5ebe78356409afb73147b20cf70607fc0539b6d4c3cff28ec001469ebc445",
+  "scripts/props_tabfm.py": "6c4350cc4dec680469ccc33919986aa3ae8d3c9c05619c6b9cdc437ddc32ff5b",
+  "data/backtests/props_tabfm_freeze.json": "26ee1685f8d6fd484a64775593a55bcf407f42848f2723facebf08230b62b1c6",
+  "src/nflbet/audit/core.py": "9eb103ea82d2b758bd34fc717d970562e3fda2cee1added782eaee4410e8c52b",
+  "scripts/edge_frame.py": "d0da3fce04d6e86f7349fce750704787a29d5d0fa80b773af6cc4ece95600dcb",
+  "data/cache/tabfm_td/offers.parquet": "c7db7c3a7ab58c75dc7d4ec5475b2418d3367a10181effa860ab0905bd1f4731"
+ },
+ "quotes.parquet (audit)": "e532bbaf0c7e72c6ef09673921415a166a40c49fb21ca781d0c7a757324c74c2"
+}
