@@ -157,4 +157,4 @@ Written before any week 16 game was played and before the first such download wa
 - It is a separate folder because D1, D2, Engine Test M, the T-props price test and the Agreement tab's TabPFN sides take the last file in `data/live/parlay/` before
   kickoff. Their prices do not change.
 - The folder starts with week 16, so the look-back over weeks 10-15 is unchanged.
-- No download is made when Novig was not read in that run, or when fewer than 200 of the month's free calls are left.
+- No download is made when the run read no Novig books, or when the trackers last recorded fewer than 200 of the month's free calls left.

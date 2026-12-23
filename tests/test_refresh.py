@@ -196,7 +196,7 @@ def test_second_draftkings_download_only_follows_a_novig_read_and_is_kept_apart(
     assert feeds["engine_preview"].needs == ("novig",)
     d = tmp_path / "data" / "live" / "parlay_after_novig"
     d.mkdir(parents=True)
-    (d / "20261210T175930Z.json.gz").write_bytes(b"")
+    (d / "20261210T1759Z_w14.json.gz").write_bytes(b"")
     assert R.newest_parlay(c) is None
     import yaml
     engine = yaml.safe_load((R.ROOT / ".github" / "workflows" / "refresh-all.yml").read_text())["jobs"]["engine"]["steps"]

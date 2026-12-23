@@ -15,6 +15,15 @@ ROW = {"bookmaker": "draftkings", "market_key": "player_receptions", "home_team"
 NOW = dt.datetime.now(dt.timezone.utc)
 
 
+@pytest.fixture(autouse=True)
+def novig(tmp_path):
+    """Two earlier Novig runs; the newest saved books."""
+    for name, n in (("20261227T1700Z", 0), ("20261227T1705Z", 40)):
+        d = tmp_path / "novig_books" / name
+        d.mkdir(parents=True)
+        (d / "summary.json").write_text(json.dumps({"books_saved": n}))
+
+
 def said(live: Path, *rows) -> None:
     (live / "parlay_compare_2026.csv").write_text("run_utc,credits_left\n" + "".join(f"{t:%Y-%m-%dT%H:%M:%SZ},{n}\n" for t, n in rows))
 
@@ -42,20 +51,31 @@ def test_a_failed_call_never_prints_the_address_that_holds_the_key(tmp_path, mon
     assert "SECRET" not in out.out + out.err and "OSError" in out.out
 
 
-def test_low_allowance_makes_no_call_and_is_shown_as_empty(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize("why", ["low", "no books"])
+def test_low_allowance_or_no_novig_books_makes_no_call_and_is_shown_as_empty(tmp_path, monkeypatch, capsys, why):
     from nflbet.execution import refresh as R
 
     monkeypatch.setattr(A.parlay, "fetch", lambda: pytest.fail("a call was made"))
-    said(tmp_path, (NOW, A.FLOOR - 1))
+    if why == "low":
+        said(tmp_path, (NOW, A.FLOOR - 1))
+    else:
+        d = tmp_path / "novig_books" / "20261227T1800Z"
+        d.mkdir()
+        (d / "summary.json").write_text('{"books_saved": 0}')
     assert A.main(tmp_path) == 0
     line = capsys.readouterr().out.strip()
     feed = next(f for f in R.engine_feeds("6") if f.key == "dk_after_novig")
     assert R.scrub(line) == line and any(m in line for m in feed.empty_on)
 
 
-def test_the_allowance_is_the_latest_one_of_this_month(tmp_path):
+def test_the_allowance_is_the_fewest_recorded_this_month(tmp_path):
     assert A.calls_left(tmp_path, NOW) is None
     said(tmp_path, (NOW - dt.timedelta(days=40), 5))
     assert A.calls_left(tmp_path, NOW) is None                         # it resets every month
     said(tmp_path, (NOW, 655), (NOW, ""))
+    assert A.calls_left(tmp_path, NOW) == 655
+    (tmp_path / "close").mkdir()
+    (tmp_path / "close" / "PARLAY_LOW").write_text(f"{NOW:%Y-%m} 150")
+    assert A.calls_left(tmp_path, NOW) == 150
+    (tmp_path / "close" / "PARLAY_LOW").write_text("2026-01 90")
     assert A.calls_left(tmp_path, NOW) == 655

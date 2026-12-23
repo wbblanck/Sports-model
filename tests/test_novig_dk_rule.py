@@ -221,3 +221,5 @@ def test_both_download_folders_are_read_and_the_later_one_pairs(tmp_path, monkey
     seen = N.looks(d, [{**BASE, "novig_t": dt.datetime(2026, 12, 27, 17, 5, 20, tzinfo=UTC), "cost_o": 0.55, "cost_u": 0.45}])
     (key, rows), = seen.items()
     assert key[:2] == (2026, 16) and [x["read_t"].strftime("%H:%M:%S") for x in rows] == ["17:05:40"]
+    late = {**BASE, "novig_t": dt.datetime(2026, 12, 27, 17, 5, 40, 500000, tzinfo=UTC), "cost_o": 0.55, "cost_u": 0.45}
+    assert N.looks(d, [late]) == {}                                    # read in the same second, after the request: not paired

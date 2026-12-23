@@ -9,8 +9,8 @@ the raw answer, as data/live/parlay/ holds it, stamped just before the request s
 It has its own folder on purpose. D1, D2, Engine Test M, the T-props price test and the Agreement tab's TabPFN sides read the last file in
 data/live/parlay/ before kickoff, so a second file there would change the prices those frozen rules use. Only N1 reads this folder.
 
-Saves nothing, and is not a failure, when fewer than FLOOR calls are left this month (the live trackers need them). Exits 1 if the call
-fails or the answer holds no DraftKings prices.
+Makes no call, and is not a failure, when the newest Novig run saved no books (no game was close enough), or when the trackers last
+recorded fewer than FLOOR calls left this month. Exits 1 if the call fails or the answer holds no DraftKings prices.
 """
 from __future__ import annotations
 
@@ -32,17 +32,30 @@ LOW = "DraftKings not downloaded again"            # execution/refresh.py shows 
 
 
 def calls_left(live: Path, now: dt.datetime) -> int | None:
-    """Calls left as the S1 run last saw them this calendar month, or None if it has not said."""
+    """The fewest calls left that the S1 run or the close snapshot recorded this calendar month, or None if neither did."""
+    seen = []
     f = live / "parlay_compare_2026.csv"
-    if not f.exists():
-        return None
-    with f.open(newline="") as h:
-        rows = [r for r in csv.DictReader(h) if r["run_utc"][:7] == f"{now:%Y-%m}" and (r["credits_left"] or "").isdigit()]
-    return int(max(rows, key=lambda r: r["run_utc"])["credits_left"]) if rows else None
+    if f.exists():
+        with f.open(newline="") as h:
+            seen = [int(r["credits_left"]) for r in csv.DictReader(h) if r["run_utc"][:7] == f"{now:%Y-%m}" and (r["credits_left"] or "").isdigit()]
+    low = live / "close" / "PARLAY_LOW"                              # "<month> <calls left>", written by scripts/props_close.py
+    if low.exists():
+        month, _, left = low.read_text().strip().partition(" ")
+        seen += [int(left)] if month == f"{now:%Y-%m}" and left.isdigit() else []
+    return min(seen, default=None)
+
+
+def novig_books(live: Path) -> int:
+    """Books saved by the newest Novig run."""
+    runs = sorted((live / "novig_books").glob("*/summary.json"))
+    return json.loads(runs[-1].read_text())["books_saved"] if runs else 0
 
 
 def main(live: Path = LIVE) -> int:
     now = dt.datetime.now(dt.timezone.utc)
+    if not novig_books(live):
+        print(f"{LOW}: the Novig run saved no books")
+        return 0
     left = calls_left(live, now)
     if left is not None and left < FLOOR:
         print(f"{LOW}: fewer than {FLOOR} free calls this month, kept for the live trackers")
