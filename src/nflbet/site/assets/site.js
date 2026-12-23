@@ -25,7 +25,9 @@ function openPick(id,from){
   var b=$(".dbody",drawer);b.textContent="";b.appendChild(t.content.cloneNode(true));lastOpen=from||null;
   if(!drawer.open)drawer.showModal();drawer.scrollTop=0;var h=$("h2",b);if(h)h.focus({preventScroll:true});return true}
 function back(id){var p=document.getElementById(id);return p&&p.closest(".eight")?MORE.address(p):"#"+id}
-function pick(id,from){var p=from.closest(".pane");if(p){var u="#"+p.id+"/pick-"+id;try{history[drawer.open?"replaceState":"pushState"]({pick:1},"",u)}catch(e){setUrl(u)}}openPick(id,from)}
+function pick(id,from){var p=from.closest(".pane");if(p){if(!drawer.open)place=scrollY;var u="#"+p.id+"/pick-"+id;try{history[drawer.open?"replaceState":"pushState"]({pick:1},"",u)}catch(e){setUrl(u)}}openPick(id,from)}
+var place=null;   /* where the list was when a pick opened. Going back in history would jump to the top of the page instead */
+function stay(){if(place===null)return;var y=place;place=null;scrollTo(0,y);requestAnimationFrame(function(){scrollTo(0,y)})}
 var closing=false;   /* the pick was closed by hand: its history entry goes too, and the page behind stays as it is */
 function route(){
   var h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
@@ -41,7 +43,7 @@ function land(id,m,h){
   if(drawn(id)){var fin=m&&!TR.has(m[2]);TR.go(fin?id:id+h.slice(h.split("/")[0].length));if(!fin){if(drawer.open)drawer.close();return}}
   var P=document.getElementById(id);if(P.closest(".eight")&&!m&&(h.indexOf("/")>0||was!==id))MORE.restore(P,h.split("/").slice(1));
   if(m){if(!openPick(m[2],lastOpen))gone(id)}else if(was!==id)window.scrollTo(0,0)}
-window.addEventListener("hashchange",function(){if(closing){closing=false;return}if(find.open)find.close();route()});
+window.addEventListener("hashchange",function(){if(closing){closing=false;stay();return}var shut=drawer.open&&!/\/pick-/.test(location.hash)&&location.hash.split("/")[0]==="#"+current;if(find.open)find.close();route();if(shut)stay();else place=null});
 document.addEventListener("click",function(e){
   var b=e.target.closest("button,a");if(!b||b.closest("#app,#note")&&!b.dataset.open&&!("search" in b.dataset))return;
   if(b.dataset.open)pick(b.dataset.open,b);
@@ -52,7 +54,7 @@ document.addEventListener("click",function(e){
   else if("share" in b.dataset){var done=function(t){b.textContent=t;setTimeout(function(){b.textContent="Copy link"},1600)};
     navigator.clipboard?navigator.clipboard.writeText(location.href).then(function(){done("Copied")},function(){done("Could not copy")}):done("Could not copy")}});
 [drawer,find].forEach(function(d){d.addEventListener("click",function(e){if(e.target===d)d.close()})});
-drawer.addEventListener("close",function(){if(/\/pick-/.test(location.hash)&&!(drawn(current)&&TR.has(decodeURIComponent(location.hash.split("/pick-")[1]))))if(history.state&&history.state.pick){closing=true;history.back()}else setUrl(back(current));if(lastOpen&&lastOpen.isConnected)lastOpen.focus({preventScroll:true});MORE.hide();lastOpen=null});
+drawer.addEventListener("close",function(){if(/\/pick-/.test(location.hash)&&!(drawn(current)&&TR.has(decodeURIComponent(location.hash.split("/pick-")[1]))))if(history.state&&history.state.pick){closing=true;history.back()}else{setUrl(back(current));stay()}if(lastOpen&&lastOpen.isConnected)lastOpen.focus({preventScroll:true});MORE.hide();lastOpen=null});
 function saved(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function prefs(){$$("[data-theme-set]").forEach(function(b){b.setAttribute("aria-pressed",String((saved("theme")||"dark")===b.dataset.themeSet))});
   $$(".set [data-calm]").forEach(function(b){b.setAttribute("aria-pressed",String((root.dataset.calm||"0")===b.dataset.calm))})}
