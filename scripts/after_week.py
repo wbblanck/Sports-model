@@ -27,6 +27,7 @@ SEASON = 2026
 SCHEDULE = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
 FIRST_WEEK = 15                       # the first week this runs; earlier ones were done by hand
 T2_WEEKS = range(14, 19)              # docs/engine/paper_rules_b12_t2.md
+EDGE_WEEKS = range(16, 19)            # docs/edge_forward_rules.md
 FORECAST_WEEKS = range(16, 19)        # Will restarted the TabPFN forecasts for weeks 16-18 (2026-12-22)
 FORECAST_HOURS = 6                    # forecasts are saved for games kicking off within this many hours
 DONE = ROOT / "data" / "live" / "after_week" / "done.json"
@@ -38,6 +39,7 @@ JOBS = {
     "d1_d2": [["scripts/dkfd_rules.py", "interim"]],
     "e1_e2": [["scripts/sharp_soft.py", "interim"]],
     "b12_t2_fills": [["scripts/engine_paper_b12t2.py", "{w}"], ["scripts/engine_paper_b12t2_clv.py"]],
+    "edge_forward": [["scripts/edge_forward.py", "record", str(SEASON)]],
 }
 REPORTS = {"d1_d2": "docs/dkfd_rules_report.md", "e1_e2": "docs/sharp_soft_report.md"}
 OUTPUTS = ["data/live", "docs"]        # where the jobs write
@@ -59,7 +61,8 @@ def done() -> dict:
 
 def pending(week: int) -> list[str]:
     have = done().get(str(week), [])
-    return [j for j in JOBS if j not in have and not (j == "b12_t2_fills" and week not in T2_WEEKS)]
+    return [j for j in JOBS if j not in have and not (j == "b12_t2_fills" and week not in T2_WEEKS)
+            and not (j == "edge_forward" and week not in EDGE_WEEKS)]
 
 
 def due_weeks(rows: list, now: dt.datetime) -> list[int]:
