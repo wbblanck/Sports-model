@@ -1,0 +1,221 @@
+strategy,model,group,bets,weeks,all_bets,all_weeks,price_edge,break_even
+All props,-,PRICE ONLY,1705,11,1705,11,0.01232,0.47331
+All props,-,NEITHER,6159,11,6159,11,-0.01742,0.51867
+Unders only (2024 exploration),-,PRICE ONLY,946,11,946,11,0.00815,0.49236
+Unders only (2024 exploration),-,NEITHER,3062,11,3062,11,-0.01740,0.51022
+Overs only,-,PRICE ONLY,1018,11,1018,11,0.01438,0.45616
+Overs only,-,NEITHER,3097,11,3097,11,-0.01743,0.52702
+H1: under at the highest line when books differ,-,PRICE ONLY,139,11,139,11,0.00694,0.52853
+H1: under at the highest line when books differ,-,NEITHER,629,11,629,11,-0.01564,0.53077
+R1: H1 with 3+ books,-,PRICE ONLY,6,3,6,3,0.00577,0.53304
+R1: H1 with 3+ books,-,NEITHER,72,4,72,4,-0.01940,0.53260
+R2: H1 priced below -120,-,PRICE ONLY,2,2,2,2,0.00410,0.56133
+R2: H1 priced below -120,-,NEITHER,46,11,46,11,-0.03307,0.59192
+"R3: H1, high line at BetRivers or BetMGM",-,PRICE ONLY,3,2,3,2,0.00684,0.54054
+"R3: H1, high line at BetRivers or BetMGM",-,NEITHER,27,4,27,4,-0.02468,0.54128
+"D2: under at the higher of DraftKings and FanDuel, below -120",-,PRICE ONLY,1,1,1,1,0.00156,0.56710
+"D2: under at the higher of DraftKings and FanDuel, below -120",-,NEITHER,36,11,36,11,-0.03430,0.60008
+"P1: DraftKings has the highest line, 10%+ above the projection",-,PRICE ONLY,39,10,39,10,0.00660,0.53025
+"P1: DraftKings has the highest line, 10%+ above the projection",-,NEITHER,94,11,94,11,-0.01220,0.53653
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",-,PRICE ONLY,39,10,39,10,0.00660,0.53025
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",-,NEITHER,92,11,92,11,-0.01202,0.53668
+Projection 5%+ from the line,-,PRICE ONLY,668,11,668,11,0.01430,0.49564
+Projection 5%+ from the line,-,NEITHER,3229,11,3229,11,-0.02166,0.56289
+Projection 10%+ from the line,-,PRICE ONLY,527,11,527,11,0.01559,0.49802
+Projection 10%+ from the line,-,NEITHER,2698,11,2698,11,-0.02219,0.56749
+Projection 20%+ from the line,-,PRICE ONLY,367,11,367,11,0.01877,0.50059
+Projection 20%+ from the line,-,NEITHER,1885,11,1885,11,-0.02279,0.57074
+Projection 30%+ from the line,-,PRICE ONLY,257,11,257,11,0.02298,0.50154
+Projection 30%+ from the line,-,NEITHER,1312,11,1312,11,-0.02263,0.57171
+Player simulator 5+ points from DraftKings,-,PRICE ONLY,324,11,324,11,0.01056,0.50307
+Player simulator 5+ points from DraftKings,-,NEITHER,1517,11,1517,11,-0.01600,0.52118
+S1 (V1): all four votes,-,PRICE ONLY,1,1,1,1,0.00444,0.61089
+S1 (V1): all four votes,-,NEITHER,17,9,17,9,-0.02707,0.60844
+"S1 V2: three votes, none against",-,PRICE ONLY,51,11,51,11,0.01100,0.54119
+"S1 V2: three votes, none against",-,NEITHER,306,11,306,11,-0.02429,0.56966
+"S1 V3: books, projection, simulator agree, price neutral",-,PRICE ONLY,39,11,39,11,0.01251,0.52930
+"S1 V3: books, projection, simulator agree, price neutral",-,NEITHER,123,11,123,11,-0.01431,0.53084
+"S1 V4: projection, simulator, price agree, books level",-,PRICE ONLY,10,6,10,6,0.00668,0.57799
+"S1 V4: projection, simulator, price agree, books level",-,NEITHER,153,11,153,11,-0.03185,0.59292
+S1 V5: projection 15%,-,PRICE ONLY,0,0,0,0,,
+S1 V5: projection 15%,-,NEITHER,14,9,14,9,-0.03056,0.61179
+S1 V6: simulator 8 points,-,PRICE ONLY,1,1,1,1,0.00444,0.61089
+S1 V6: simulator 8 points,-,NEITHER,16,9,16,9,-0.02613,0.60746
+S1 V7: price below -110,-,PRICE ONLY,34,11,34,11,0.01249,0.53327
+S1 V7: price below -110,-,NEITHER,129,11,129,11,-0.01698,0.54190
+S1 V8: price below -130,-,PRICE ONLY,1,1,1,1,0.00444,0.61089
+S1 V8: price below -130,-,NEITHER,15,8,15,8,-0.02736,0.61549
+S1 V9: DraftKings against FanDuel only,-,PRICE ONLY,1,1,1,1,0.00444,0.61089
+S1 V9: DraftKings against FanDuel only,-,NEITHER,15,7,15,7,-0.02680,0.61339
+S1 V10: unders only,-,PRICE ONLY,1,1,1,1,0.00444,0.61089
+S1 V10: unders only,-,NEITHER,11,7,11,7,-0.02251,0.60832
+"S1 V11: V2, unders only",-,PRICE ONLY,46,11,46,11,0.00660,0.54227
+"S1 V11: V2, unders only",-,NEITHER,209,11,209,11,-0.02077,0.57116
+S1 V12: price no worse than -120,-,PRICE ONLY,39,11,39,11,0.01251,0.52930
+S1 V12: price no worse than -120,-,NEITHER,123,11,123,11,-0.01431,0.53084
+S1 V13: any price,-,PRICE ONLY,40,11,40,11,0.01231,0.53134
+S1 V13: any price,-,NEITHER,140,11,140,11,-0.01586,0.54027
+P1 at any venue posting DraftKings' line,-,PRICE ONLY,44,10,44,10,0.00666,0.52739
+P1 at any venue posting DraftKings' line,-,NEITHER,94,11,94,11,-0.00995,0.53449
+D1 at any venue posting DraftKings' line,-,PRICE ONLY,44,10,44,10,0.00666,0.52739
+D1 at any venue posting DraftKings' line,-,NEITHER,92,11,92,11,-0.01005,0.53491
+S1 (V1) at any venue posting DraftKings' line,-,PRICE ONLY,1,1,1,1,0.00444,0.61089
+S1 (V1) at any venue posting DraftKings' line,-,NEITHER,17,9,17,9,-0.01805,0.60030
+E1: Kalshi 3+ points above DraftKings,-,PRICE ONLY,104,11,104,11,0.00736,0.50694
+E1: Kalshi 3+ points above DraftKings,-,NEITHER,87,11,87,11,0.00175,0.52820
+E2: BettorEdge 3+ points above DraftKings,-,PRICE ONLY,86,11,86,11,0.00747,0.50454
+E2: BettorEdge 3+ points above DraftKings,-,NEITHER,70,11,70,11,0.00201,0.51926
+ProphetX 3+ points above DraftKings,-,PRICE ONLY,84,11,84,11,0.00904,0.50728
+ProphetX 3+ points above DraftKings,-,NEITHER,86,11,86,11,-0.00172,0.52218
+N1 as a bet: Novig 3+ points above DraftKings,-,PRICE ONLY,26,4,26,4,0.01020,0.52956
+N1 as a bet: Novig 3+ points above DraftKings,-,NEITHER,27,4,27,4,-0.00868,0.53695
+Market EV M2: 3%+ better than the other books' fair price,-,PRICE ONLY,79,11,79,11,0.02108,0.47266
+Market EV M2: 3%+ better than the other books' fair price,-,NEITHER,46,11,46,11,0.02002,0.47354
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",-,PRICE ONLY,70,11,70,11,0.02108,0.47704
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",-,NEITHER,39,11,39,11,0.02045,0.48083
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",-,PRICE ONLY,10,5,10,5,0.01935,0.46841
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",-,NEITHER,4,4,4,4,0.02053,0.44275
+"Market EV M1: any better price, two or more other books",-,PRICE ONLY,912,11,912,11,0.00743,0.46786
+"Market EV M1: any better price, two or more other books",-,NEITHER,5125,11,5125,11,-0.01636,0.51761
+"Screener: one or more signals, none against",-,PRICE ONLY,159,11,159,11,0.01094,0.53631
+"Screener: one or more signals, none against",-,NEITHER,1392,11,1392,11,-0.02590,0.55159
+"Screener: two or more signals, none against",-,PRICE ONLY,119,11,119,11,0.01169,0.53787
+"Screener: two or more signals, none against",-,NEITHER,890,11,890,11,-0.02530,0.55444
+Screener: the 3 strongest each week,-,PRICE ONLY,2,2,2,2,0.00280,0.57289
+Screener: the 3 strongest each week,-,NEITHER,14,11,14,11,-0.02476,0.59809
+Screener: the 5 strongest each week,-,PRICE ONLY,2,2,2,2,0.00280,0.57289
+Screener: the 5 strongest each week,-,NEITHER,27,11,27,11,-0.02399,0.58696
+Screener: the 10 strongest each week,-,PRICE ONLY,8,6,8,6,0.01015,0.54145
+Screener: the 10 strongest each week,-,NEITHER,55,11,55,11,-0.02229,0.56643
+Screener: the 20 strongest each week,-,PRICE ONLY,23,11,23,11,0.00892,0.53951
+Screener: the 20 strongest each week,-,NEITHER,107,11,107,11,-0.02070,0.55996
+Fair-price flags: Novig 3%+ better than two or more books,-,PRICE ONLY,20,4,20,4,0.01977,0.45234
+Fair-price flags: Novig 3%+ better than two or more books,-,NEITHER,12,4,12,4,0.01958,0.44751
+Teammate out: overs for the players left,-,PRICE ONLY,108,10,108,10,0.00877,0.45515
+Teammate out: overs for the players left,-,NEITHER,395,11,395,11,-0.01745,0.52358
+All props,TabFM,BOTH,692,11,692,11,0.00913,0.47589
+All props,TabFM,MODEL ONLY,3920,11,3920,11,-0.01130,0.48814
+Unders only (2024 exploration),TabFM,BOTH,465,11,465,11,0.00830,0.49061
+Unders only (2024 exploration),TabFM,MODEL ONLY,2548,11,2548,11,-0.01126,0.49491
+Overs only,TabFM,BOTH,231,11,231,11,0.01082,0.44684
+Overs only,TabFM,MODEL ONLY,1388,11,1388,11,-0.01118,0.47534
+H1: under at the highest line when books differ,TabFM,BOTH,68,11,68,11,0.00687,0.52911
+H1: under at the highest line when books differ,TabFM,MODEL ONLY,545,11,545,11,-0.01523,0.53051
+R1: H1 with 3+ books,TabFM,BOTH,3,3,3,3,0.00313,0.53051
+R1: H1 with 3+ books,TabFM,MODEL ONLY,57,4,57,4,-0.01539,0.53474
+R2: H1 priced below -120,TabFM,BOTH,2,2,2,2,0.00410,0.56133
+R2: H1 priced below -120,TabFM,MODEL ONLY,56,11,56,11,-0.02500,0.59659
+"R3: H1, high line at BetRivers or BetMGM",TabFM,BOTH,0,0,0,0,,
+"R3: H1, high line at BetRivers or BetMGM",TabFM,MODEL ONLY,17,4,17,4,-0.02162,0.54447
+"D2: under at the higher of DraftKings and FanDuel, below -120",TabFM,BOTH,1,1,1,1,0.00156,0.56710
+"D2: under at the higher of DraftKings and FanDuel, below -120",TabFM,MODEL ONLY,42,11,42,11,-0.02500,0.60386
+"P1: DraftKings has the highest line, 10%+ above the projection",TabFM,BOTH,23,9,23,9,0.00652,0.53137
+"P1: DraftKings has the highest line, 10%+ above the projection",TabFM,MODEL ONLY,99,11,99,11,-0.01296,0.53954
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",TabFM,BOTH,23,9,23,9,0.00652,0.53137
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",TabFM,MODEL ONLY,94,11,94,11,-0.01233,0.53919
+Projection 5%+ from the line,TabFM,BOTH,280,11,280,11,0.00913,0.49406
+Projection 5%+ from the line,TabFM,MODEL ONLY,2352,11,2352,11,-0.01683,0.53707
+Projection 10%+ from the line,TabFM,BOTH,210,11,210,11,0.00957,0.49491
+Projection 10%+ from the line,TabFM,MODEL ONLY,1901,11,1901,11,-0.01781,0.54366
+Projection 20%+ from the line,TabFM,BOTH,131,10,131,10,0.01097,0.49184
+Projection 20%+ from the line,TabFM,MODEL ONLY,1257,11,1257,11,-0.01808,0.54544
+Projection 30%+ from the line,TabFM,BOTH,83,10,83,10,0.01305,0.48451
+Projection 30%+ from the line,TabFM,MODEL ONLY,831,11,831,11,-0.01795,0.54646
+Player simulator 5+ points from DraftKings,TabFM,BOTH,171,11,171,11,0.00907,0.50065
+Player simulator 5+ points from DraftKings,TabFM,MODEL ONLY,1439,11,1439,11,-0.01486,0.51999
+S1 (V1): all four votes,TabFM,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1): all four votes,TabFM,MODEL ONLY,22,9,22,9,-0.02496,0.60937
+"S1 V2: three votes, none against",TabFM,BOTH,29,10,29,10,0.01302,0.53999
+"S1 V2: three votes, none against",TabFM,MODEL ONLY,273,11,273,11,-0.02080,0.56309
+"S1 V3: books, projection, simulator agree, price neutral",TabFM,BOTH,22,8,22,8,0.01580,0.53052
+"S1 V3: books, projection, simulator agree, price neutral",TabFM,MODEL ONLY,116,11,116,11,-0.01176,0.53009
+"S1 V4: projection, simulator, price agree, books level",TabFM,BOTH,5,3,5,3,0.00483,0.56206
+"S1 V4: projection, simulator, price agree, books level",TabFM,MODEL ONLY,122,11,122,11,-0.02871,0.58239
+S1 V5: projection 15%,TabFM,BOTH,0,0,0,0,,
+S1 V5: projection 15%,TabFM,MODEL ONLY,16,8,16,8,-0.02928,0.61779
+S1 V6: simulator 8 points,TabFM,BOTH,1,1,1,1,0.00444,0.61089
+S1 V6: simulator 8 points,TabFM,MODEL ONLY,20,9,20,9,-0.02379,0.60776
+S1 V7: price below -110,TabFM,BOTH,21,8,21,8,0.01623,0.53521
+S1 V7: price below -110,TabFM,MODEL ONLY,128,11,128,11,-0.01433,0.54447
+S1 V8: price below -130,TabFM,BOTH,1,1,1,1,0.00444,0.61089
+S1 V8: price below -130,TabFM,MODEL ONLY,20,9,20,9,-0.02606,0.61455
+S1 V9: DraftKings against FanDuel only,TabFM,BOTH,1,1,1,1,0.00444,0.61089
+S1 V9: DraftKings against FanDuel only,TabFM,MODEL ONLY,20,9,20,9,-0.02466,0.61043
+S1 V10: unders only,TabFM,BOTH,1,1,1,1,0.00444,0.61089
+S1 V10: unders only,TabFM,MODEL ONLY,19,9,19,9,-0.02363,0.60539
+"S1 V11: V2, unders only",TabFM,BOTH,27,10,27,10,0.00607,0.54039
+"S1 V11: V2, unders only",TabFM,MODEL ONLY,211,11,211,11,-0.02033,0.56533
+S1 V12: price no worse than -120,TabFM,BOTH,22,8,22,8,0.01580,0.53052
+S1 V12: price no worse than -120,TabFM,MODEL ONLY,116,11,116,11,-0.01176,0.53009
+S1 V13: any price,TabFM,BOTH,23,8,23,8,0.01530,0.53402
+S1 V13: any price,TabFM,MODEL ONLY,138,11,138,11,-0.01387,0.54273
+P1 at any venue posting DraftKings' line,TabFM,BOTH,27,10,27,10,0.00677,0.52694
+P1 at any venue posting DraftKings' line,TabFM,MODEL ONLY,100,11,100,11,-0.00953,0.53626
+D1 at any venue posting DraftKings' line,TabFM,BOTH,27,10,27,10,0.00677,0.52694
+D1 at any venue posting DraftKings' line,TabFM,MODEL ONLY,95,11,95,11,-0.00943,0.53642
+S1 (V1) at any venue posting DraftKings' line,TabFM,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1) at any venue posting DraftKings' line,TabFM,MODEL ONLY,24,9,24,9,-0.01829,0.60163
+E1: Kalshi 3+ points above DraftKings,TabFM,BOTH,48,10,48,10,0.00706,0.51185
+E1: Kalshi 3+ points above DraftKings,TabFM,MODEL ONLY,79,11,79,11,0.00158,0.52681
+E2: BettorEdge 3+ points above DraftKings,TabFM,BOTH,38,10,38,10,0.00752,0.50960
+E2: BettorEdge 3+ points above DraftKings,TabFM,MODEL ONLY,63,11,63,11,0.00234,0.52901
+ProphetX 3+ points above DraftKings,TabFM,BOTH,31,10,31,10,0.00787,0.51165
+ProphetX 3+ points above DraftKings,TabFM,MODEL ONLY,59,11,59,11,0.00128,0.52671
+N1 as a bet: Novig 3+ points above DraftKings,TabFM,BOTH,10,3,10,3,0.01057,0.53921
+N1 as a bet: Novig 3+ points above DraftKings,TabFM,MODEL ONLY,19,4,19,4,0.00263,0.54272
+Market EV M2: 3%+ better than the other books' fair price,TabFM,BOTH,32,10,32,10,0.02181,0.47569
+Market EV M2: 3%+ better than the other books' fair price,TabFM,MODEL ONLY,33,10,33,10,0.02113,0.47572
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",TabFM,BOTH,29,10,29,10,0.02136,0.47500
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",TabFM,MODEL ONLY,29,10,29,10,0.02136,0.47500
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",TabFM,BOTH,3,3,3,3,0.01684,0.43889
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",TabFM,MODEL ONLY,3,3,3,3,0.01684,0.43889
+T1: the model sees 3%+,TabFM,BOTH,644,11,644,11,0.00913,0.47585
+T1: the model sees 3%+,TabFM,PRICE ONLY,644,11,644,11,0.00913,0.47585
+T1: the model sees 3%+,TabFM,MODEL ONLY,3571,11,3571,11,-0.01116,0.48687
+T1: the model sees 3%+,TabFM,NEITHER,1844,11,1844,11,-0.01544,0.50615
+TO: outlier price and the model sees 3%+,TabFM,BOTH,25,9,25,9,0.02190,0.47300
+TO: outlier price and the model sees 3%+,TabFM,PRICE ONLY,25,9,25,9,0.02190,0.47300
+TO: outlier price and the model sees 3%+,TabFM,MODEL ONLY,25,9,25,9,0.02190,0.47300
+TO: outlier price and the model sees 3%+,TabFM,NEITHER,14,9,14,9,0.02202,0.49359
+Engine paper rule: model 3+ points above the cost,TabFM,BOTH,586,11,586,11,0.00910,0.47664
+Engine paper rule: model 3+ points above the cost,TabFM,PRICE ONLY,586,11,586,11,0.00910,0.47664
+Engine paper rule: model 3+ points above the cost,TabFM,MODEL ONLY,3188,11,3188,11,-0.01109,0.48701
+Engine paper rule: model 3+ points above the cost,TabFM,NEITHER,1644,11,1644,11,-0.01540,0.50761
+Engine paper rule at Novig only,TabFM,BOTH,118,4,118,4,0.01188,0.46266
+Engine paper rule at Novig only,TabFM,PRICE ONLY,118,4,118,4,0.01188,0.46266
+Engine paper rule at Novig only,TabFM,MODEL ONLY,409,4,409,4,-0.00718,0.48505
+Engine paper rule at Novig only,TabFM,NEITHER,211,4,211,4,-0.01273,0.49824
+"Engine paper rule on passing TDs, interceptions and combined yards",TabFM,BOTH,14,4,14,4,0.01107,0.46692
+"Engine paper rule on passing TDs, interceptions and combined yards",TabFM,PRICE ONLY,14,4,14,4,0.01107,0.46692
+"Engine paper rule on passing TDs, interceptions and combined yards",TabFM,MODEL ONLY,96,10,96,10,-0.01525,0.50091
+"Engine paper rule on passing TDs, interceptions and combined yards",TabFM,NEITHER,49,9,49,9,-0.01699,0.50496
+Model at 55%+ (props mix rule),TabFM,BOTH,438,11,438,11,0.00911,0.49747
+Model at 55%+ (props mix rule),TabFM,PRICE ONLY,441,11,441,11,0.00909,0.49807
+Model at 55%+ (props mix rule),TabFM,MODEL ONLY,3265,11,3265,11,-0.01422,0.52323
+Model at 55%+ (props mix rule),TabFM,NEITHER,2209,11,2209,11,-0.02178,0.56451
+K: model at 55%+ and the price beats fair,TabFM,BOTH,209,11,209,11,0.00828,0.50505
+K: model at 55%+ and the price beats fair,TabFM,PRICE ONLY,211,11,211,11,0.00825,0.50584
+K: model at 55%+ and the price beats fair,TabFM,MODEL ONLY,305,11,305,11,0.00328,0.51590
+K: model at 55%+ and the price beats fair,TabFM,NEITHER,165,11,165,11,0.00234,0.51973
+Mo: model at 55%+ and above the price,TabFM,BOTH,438,11,438,11,0.00911,0.49747
+Mo: model at 55%+ and above the price,TabFM,PRICE ONLY,438,11,438,11,0.00911,0.49747
+Mo: model at 55%+ and above the price,TabFM,MODEL ONLY,3265,11,3265,11,-0.01422,0.52323
+Mo: model at 55%+ and above the price,TabFM,NEITHER,1681,11,1681,11,-0.01865,0.54141
+"Market EV M1: any better price, two or more other books",TabFM,BOTH,356,11,356,11,0.00700,0.46795
+"Market EV M1: any better price, two or more other books",TabFM,MODEL ONLY,3292,11,3292,11,-0.01372,0.49482
+"Screener: one or more signals, none against",TabFM,BOTH,78,11,78,11,0.01008,0.53484
+"Screener: one or more signals, none against",TabFM,MODEL ONLY,1140,11,1140,11,-0.02315,0.54637
+"Screener: two or more signals, none against",TabFM,BOTH,66,11,66,11,0.01087,0.53612
+"Screener: two or more signals, none against",TabFM,MODEL ONLY,808,11,808,11,-0.02193,0.54882
+Screener: the 3 strongest each week,TabFM,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,TabFM,MODEL ONLY,26,11,26,11,-0.02211,0.58995
+Screener: the 5 strongest each week,TabFM,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,TabFM,MODEL ONLY,43,11,43,11,-0.02043,0.58057
+Screener: the 10 strongest each week,TabFM,BOTH,7,6,7,6,0.01186,0.54460
+Screener: the 10 strongest each week,TabFM,MODEL ONLY,86,11,86,11,-0.02197,0.56711
+Screener: the 20 strongest each week,TabFM,BOTH,17,9,17,9,0.00874,0.54034
+Screener: the 20 strongest each week,TabFM,MODEL ONLY,166,11,166,11,-0.02099,0.55959
+Fair-price flags: Novig 3%+ better than two or more books,TabFM,BOTH,7,4,7,4,0.01783,0.46227
+Fair-price flags: Novig 3%+ better than two or more books,TabFM,MODEL ONLY,7,4,7,4,0.01783,0.46227
+Teammate out: overs for the players left,TabFM,BOTH,18,9,18,9,0.00711,0.45827
+Teammate out: overs for the players left,TabFM,MODEL ONLY,101,11,101,11,-0.01116,0.47470

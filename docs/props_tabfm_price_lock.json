@@ -1,0 +1,54 @@
+{
+ "counts_before_any_result": {
+  "old|All props": {
+   "bets": 529,
+   "weeks": 34,
+   "smallest_detectable_return": 0.1407
+  },
+  "old|T1: the model sees 3%+": {
+   "bets": 484,
+   "weeks": 34,
+   "smallest_detectable_return": 0.1471
+  },
+  "old|TO: outlier price and the model sees 3%+": {
+   "bets": 63,
+   "weeks": 23,
+   "smallest_detectable_return": 0.4077
+  },
+  "2026|All props": {
+   "bets": 360,
+   "weeks": 11,
+   "smallest_detectable_return": 0.1706
+  },
+  "2026|T1: the model sees 3%+": {
+   "bets": 328,
+   "weeks": 11,
+   "smallest_detectable_return": 0.1787
+  },
+  "2026|TO: outlier price and the model sees 3%+": {
+   "bets": 25,
+   "weeks": 9,
+   "smallest_detectable_return": 0.6472
+  }
+ },
+ "player_results": "d1032703e2e289d5d9d6806ff2dd5af6c0627ce36b671635207bad0520a274a9",
+ "sha256": {
+  "docs/props_tabfm_price_preregistration.md": "a2844b92d47a033798a39247a9cec272ae7246bd272dc6b29f63bd0757261054",
+  "scripts/props_tabfm_price.py": "2761dca911d62c9c724f63eea3529a853eb43679475bb4d4399ab3eeddaa7365",
+  "scripts/props_tabfm.py": "6c4350cc4dec680469ccc33919986aa3ae8d3c9c05619c6b9cdc437ddc32ff5b",
+  "src/nflbet/propsml/tabfm.py": "2277cb9195000ad8768c21f7c2a4e77795aab8d3ce5daff60b4d1274d50e8e47",
+  "data/backtests/props_tabfm_freeze.json": "26ee1685f8d6fd484a64775593a55bcf407f42848f2723facebf08230b62b1c6",
+  "scripts/edge_run.py": "41feefbc3c08eb6b9502faade1a26c698da58468ca9658393906b878477d3f11",
+  "scripts/edge_frame.py": "d0da3fce04d6e86f7349fce750704787a29d5d0fa80b773af6cc4ece95600dcb",
+  "src/nflbet/audit/core.py": "9eb103ea82d2b758bd34fc717d970562e3fda2cee1added782eaee4410e8c52b",
+  "src/nflbet/quant/line_test.py": "9b80144dc36a42ca7ddd97df7d3992138f8dd662d39e10c05c2837f8d68889eb",
+  "data/cache/tabfm_price/offers_old.parquet": "01085ef6d97f1cc69192422cb4e3801b210c3208450eb24e0b0b0d2d288e32ef",
+  "data/cache/tabfm_price/offers_2026.parquet": "507c87c9f75f1bc0c7acc610f9e5ccfb7bcbbdcd574a73bf82980e665272bd8b",
+  "data/cache/tabfm_price/offers_2026_early.parquet": "b42a9297ae7b5abf20b1fe6b569ed8d8efffe86ca16347e5bdb6b397ef9e475a",
+  "data/cache/tabfm_price/lines.parquet": "cb333e3bade8b5f29e200f32eceabba4cca16f3b2cec0975e4362d3f1d5aa92a",
+  "data/cache/tabfm_price/chances_old.parquet": "03c99294b2ddabad787b1dc901fe34e2a6bcffb520881550e0b176b1d4c3d6a9",
+  "data/cache/tabfm_price/chances_2026.parquet": "31880d88b1e7cd35154f5af806d0e7a9b6c43c42c3170ab17081e2e8ca19dd2d",
+  "data/cache/tabfm_price/chances_old_part2.parquet": "0e244bcca509e97febc565cc2a59a30b1cefba84972395ebba615e8832bc9d74",
+  "data/cache/tabfm_price/chances_2026_part2.parquet": "276be838721eb71bc8a44f3115629e39a55976171cb74d550bbb4fff54d375b4"
+ }
+}
