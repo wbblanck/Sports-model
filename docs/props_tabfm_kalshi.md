@@ -6,6 +6,15 @@ Yes only, at Kalshi's ask plus its fee. A bet in the six tests needs a good pric
 average) AND TabFM. **2025's sportsbook prices have no times**, and 2025 is not a fresh season: TabFM's results on it were
 already seen at sportsbook prices.
 
+## Read this first (added by hand after the run)
+
+- **One of the six tests had enough bets, 2025 "All", and it did not pass:** 119 bets, -20.7%. The other five can't tell.
+  The smallest return that test could detect was 64%, so this does not show the picks lose.
+- **TabFM predicted touchdowns less accurately than Kalshi's price.** Log loss, TabFM minus Kalshi (above zero means Kalshi
+  is closer): +0.018 in 2025 (95% range 0.008 to 0.028) and +0.018 in 2026 (0.012 to 0.025).
+- **The 2026 rows could not pass:** timed sportsbook prices cover weeks 8-11 only.
+- **"Good price" still includes the sportsbooks' house cut**, so it is weaker than beating a fair price.
+
 Kalshi markets in the regular seasons: 10,530; matched to a player 9,050 (1,480 not: team
 defenses, "No Touchdown" entries and names not on that game's player list); with a usable price 8,721. 2026's sportsbook prices are the Endzone
 archive's (BetMGM, BetOnline, Bovada, DraftKings, FanDuel, Pinnacle); Kalshi's price is taken no later than the earliest of them.
@@ -93,3 +102,33 @@ TabFM only (3%+ above the cost, no price condition, every week with a price):
 |---|---|---|---|
 | 2025 | 279 | -7.2% | -28.0% to +13.6% |
 | 2026 | 379 | -8.9% | -40.9% to +23.2% |
+
+## After the run: a fresh reviewer's checks
+
+A reviewer rebuilt all six bet lists from the raw prices with their own code: the same bets and returns, all six results
+confirmed, and no disagreement with Kalshi's own settlement on any bet. The points below were then recomputed. The run
+above is unchanged.
+
+**1. The code reads the price rule differently from the words.** The rules say: take the last hourly price before kickoff,
+and use it only if ask minus bid is 10 cents or less. The code steps back to the latest earlier hour that meets that. Read
+word for word, no result changes:
+
+| Season | Rule | Bets | Won | Return |
+|---|---|---|---|---|
+| 2025 | good price, TabFM above the cost | 114 | 22 | -20.1% |
+| 2025 | good price, TabFM 3%+ above the cost | 91 | 14 | -23.2% |
+| 2025 | 5%+ above the best sportsbook, TabFM 3%+ | 20 | 3 | -13.4% |
+
+The 2026 rows are the same either way.
+
+**2. "Price alone" above includes players TabFM never rated.** On TabFM's players only: 2025 889 bets -13.9% (first two
+rules) and 196, -8.5% (third); 2026 136, -22.7% and 25, +7.5%.
+
+**3. 2025 rests on thin sportsbook prices.** 35 of the 119 "All" bets and 13 of the 23 third-rule bets compare Kalshi with
+a single sportsbook.
+
+**4. Matching.** The 1,480 unmatched markets include real players, mostly ones who did not play, and a few nicknames
+(Hollywood Brown). One 2026 bet, on Brown in week 8, was lost this way; it lost, and no result changes.
+
+**5. Small points.** In 2026 the Kalshi price is never newer than the sportsbook capture it is compared with.
+The lock file does not fingerprint the shared settlement and name-matching code.
