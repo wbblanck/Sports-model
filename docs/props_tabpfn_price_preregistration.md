@@ -153,3 +153,11 @@ market or statistic changes. This commit precedes the week-13 forecasts, which u
 (the latest saved); injury news after it is not in them, as for the engines' Test M. Sunday and Monday games get that snapshot
 unless a later one is committed before the forecast is saved. The "8 or more prospective weeks" condition cannot be met
 within 2026 (weeks 13-18 are six); the verdict is judged when it is, in 2027, and weekly looks report counts only.
+
+## Amendment (2026-12-23, before any week-16 forecast or price of this sample exists): forecasts made on GitHub
+This replaces "Where it runs" above. From week 16 the Refresh all workflow makes the forecasts on GitHub (tabpfn 10.3.0, torch
+2.15.0, the same weights file, the same frozen record check; a run that fails the check saves nothing), for games kicking off
+within 6 hours, started by the cron-job.org timers of docs/scheduler.md or by hand. The numbers differ a little from the ones
+made in the sandbox of the freeze: on 2026-12-22 (2026 week 16, HOU at PHI, 8 rows) the largest gap was 0.023 in a cumulative
+probability and 0.48 passing attempts in a mean. Weeks 14-15 were made in a session and weeks 16-18 on GitHub; the manifest
+records `made_on` per run. The sample, the tests, the models and the pass rules are unchanged.

@@ -253,3 +253,8 @@ Written and committed before the rebuilt forecast is made for this record. Will 
   old snapshots, 0.7580 as it now stands. All of B's change (0.7469 to 0.7353) comes from the snapshots.
 - **Grading code fixed the same day:** the `--grade` run would have stopped on an undefined name after computing and before saving. It now
   saves first. The statistic is untouched.
+
+## Amendment (2026-12-23): where the weekly Test M job runs
+`scripts/engine_test_m_weekly.py`, unchanged, now runs inside Refresh all in the first run after a week ends
+(docs/refresh_all.md); `engine-test-m.yml` stays as a by-hand fallback. Engines, level, statistic, sample and pass rules are
+unchanged.

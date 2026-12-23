@@ -6,7 +6,7 @@
 Same machinery as scripts/engine_preview.py (latest book per contract, fresh nflverse inputs, injury snapshot at or before the book's
 fetch time) and the same models and rules as scripts/engine_paper_b12t2.py. Rows of games that have started are kept as they stood at
 their last pre-game run. The official fills are computed only by scripts/engine_paper_b12t2.py after the games.
-Needs the T-props-2 setup (TabPFN weights), so it is run in a Claude session after each Novig recorder run, not on GitHub.
+Needs the T-props-2 setup (TabPFN weights). "Refresh all" runs it after each run's Novig books.
 Writes data/live/engine_paper_b12t2/2026_wNN/preview.csv (current view), preview_log.csv and preview_run.json.
 """
 import os as _os; _os.environ.setdefault("ENGINE_B_VERSION", "B-1.2")   # shadow: B-1.2 (live default is B-1.1, model.py)
