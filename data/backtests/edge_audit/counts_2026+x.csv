@@ -75,6 +75,20 @@ Market EV M2: 3%+ better than the other books' fair price,-,NEITHER,46,11,46,11,
 "O1: outlier price (5%+ over the next book, 3%+ over fair)",-,NEITHER,39,11,39,11,0.02045,0.48083
 "Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",-,PRICE ONLY,10,5,10,5,0.01935,0.46841
 "Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",-,NEITHER,4,4,4,4,0.02053,0.44275
+"Market EV M1: any better price, two or more other books",-,PRICE ONLY,912,11,912,11,0.00743,0.46786
+"Market EV M1: any better price, two or more other books",-,NEITHER,5125,11,5125,11,-0.01636,0.51761
+"Screener: one or more signals, none against",-,PRICE ONLY,159,11,159,11,0.01094,0.53631
+"Screener: one or more signals, none against",-,NEITHER,1392,11,1392,11,-0.02590,0.55159
+"Screener: two or more signals, none against",-,PRICE ONLY,119,11,119,11,0.01169,0.53787
+"Screener: two or more signals, none against",-,NEITHER,890,11,890,11,-0.02530,0.55444
+Screener: the 3 strongest each week,-,PRICE ONLY,2,2,2,2,0.00280,0.57289
+Screener: the 3 strongest each week,-,NEITHER,14,11,14,11,-0.02476,0.59809
+Screener: the 5 strongest each week,-,PRICE ONLY,2,2,2,2,0.00280,0.57289
+Screener: the 5 strongest each week,-,NEITHER,27,11,27,11,-0.02399,0.58696
+Screener: the 10 strongest each week,-,PRICE ONLY,8,6,8,6,0.01015,0.54145
+Screener: the 10 strongest each week,-,NEITHER,55,11,55,11,-0.02229,0.56643
+Screener: the 20 strongest each week,-,PRICE ONLY,23,11,23,11,0.00892,0.53951
+Screener: the 20 strongest each week,-,NEITHER,107,11,107,11,-0.02070,0.55996
 Fair-price flags: Novig 3%+ better than two or more books,-,PRICE ONLY,20,4,20,4,0.01977,0.45234
 Fair-price flags: Novig 3%+ better than two or more books,-,NEITHER,12,4,12,4,0.01958,0.44751
 Teammate out: overs for the players left,-,PRICE ONLY,108,10,108,10,0.00877,0.45515
@@ -187,6 +201,20 @@ Mo: model at 55%+ and above the price,A-1.0,BOTH,383,11,383,11,0.00945,0.49568
 Mo: model at 55%+ and above the price,A-1.0,PRICE ONLY,383,11,383,11,0.00945,0.49568
 Mo: model at 55%+ and above the price,A-1.0,MODEL ONLY,3075,11,3075,11,-0.01429,0.52509
 Mo: model at 55%+ and above the price,A-1.0,NEITHER,1557,11,1557,11,-0.01877,0.54083
+"Market EV M1: any better price, two or more other books",A-1.0,BOTH,326,11,326,11,0.00685,0.46405
+"Market EV M1: any better price, two or more other books",A-1.0,MODEL ONLY,3276,11,3276,11,-0.01383,0.48970
+"Screener: one or more signals, none against",A-1.0,BOTH,68,11,68,11,0.01026,0.53446
+"Screener: one or more signals, none against",A-1.0,MODEL ONLY,1059,11,1059,11,-0.02320,0.54559
+"Screener: two or more signals, none against",A-1.0,BOTH,51,11,51,11,0.01151,0.53686
+"Screener: two or more signals, none against",A-1.0,MODEL ONLY,713,11,713,11,-0.02239,0.54890
+Screener: the 3 strongest each week,A-1.0,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,A-1.0,MODEL ONLY,23,10,23,10,-0.02213,0.58215
+Screener: the 5 strongest each week,A-1.0,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,A-1.0,MODEL ONLY,38,10,38,10,-0.02257,0.57595
+Screener: the 10 strongest each week,A-1.0,BOTH,7,7,7,7,0.01164,0.54097
+Screener: the 10 strongest each week,A-1.0,MODEL ONLY,78,11,78,11,-0.02253,0.56303
+Screener: the 20 strongest each week,A-1.0,BOTH,13,9,13,9,0.00915,0.53806
+Screener: the 20 strongest each week,A-1.0,MODEL ONLY,152,11,152,11,-0.02214,0.55790
 Fair-price flags: Novig 3%+ better than two or more books,A-1.0,BOTH,5,3,5,3,0.02374,0.43091
 Fair-price flags: Novig 3%+ better than two or more books,A-1.0,MODEL ONLY,5,3,5,3,0.02374,0.43091
 Teammate out: overs for the players left,A-1.0,BOTH,25,9,25,9,0.00647,0.45616
@@ -299,6 +327,20 @@ Mo: model at 55%+ and above the price,B-1.1 (as run live),BOTH,394,11,394,11,0.0
 Mo: model at 55%+ and above the price,B-1.1 (as run live),PRICE ONLY,394,11,394,11,0.00919,0.49724
 Mo: model at 55%+ and above the price,B-1.1 (as run live),MODEL ONLY,2941,11,2941,11,-0.01423,0.52281
 Mo: model at 55%+ and above the price,B-1.1 (as run live),NEITHER,1481,11,1481,11,-0.01843,0.53806
+"Market EV M1: any better price, two or more other books",B-1.1 (as run live),BOTH,320,11,320,11,0.00698,0.46626
+"Market EV M1: any better price, two or more other books",B-1.1 (as run live),MODEL ONLY,3026,11,3026,11,-0.01381,0.49299
+"Screener: one or more signals, none against",B-1.1 (as run live),BOTH,81,11,81,11,0.00990,0.53397
+"Screener: one or more signals, none against",B-1.1 (as run live),MODEL ONLY,1131,11,1131,11,-0.02314,0.54602
+"Screener: two or more signals, none against",B-1.1 (as run live),BOTH,67,11,67,11,0.01073,0.53465
+"Screener: two or more signals, none against",B-1.1 (as run live),MODEL ONLY,804,11,804,11,-0.02224,0.54934
+Screener: the 3 strongest each week,B-1.1 (as run live),BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,B-1.1 (as run live),MODEL ONLY,28,11,28,11,-0.02241,0.58510
+Screener: the 5 strongest each week,B-1.1 (as run live),BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,B-1.1 (as run live),MODEL ONLY,44,11,44,11,-0.02147,0.57878
+Screener: the 10 strongest each week,B-1.1 (as run live),BOTH,9,7,9,7,0.01035,0.54147
+Screener: the 10 strongest each week,B-1.1 (as run live),MODEL ONLY,90,11,90,11,-0.02236,0.56506
+Screener: the 20 strongest each week,B-1.1 (as run live),BOTH,21,11,21,11,0.00786,0.53761
+Screener: the 20 strongest each week,B-1.1 (as run live),MODEL ONLY,180,11,180,11,-0.02106,0.55890
 Fair-price flags: Novig 3%+ better than two or more books,B-1.1 (as run live),BOTH,4,3,4,3,0.01874,0.46437
 Fair-price flags: Novig 3%+ better than two or more books,B-1.1 (as run live),MODEL ONLY,4,3,4,3,0.01874,0.46437
 Teammate out: overs for the players left,B-1.1 (as run live),BOTH,17,7,17,7,0.00972,0.46544
@@ -411,6 +453,20 @@ Mo: model at 55%+ and above the price,B-1.2,BOTH,389,11,389,11,0.00887,0.49959
 Mo: model at 55%+ and above the price,B-1.2,PRICE ONLY,389,11,389,11,0.00887,0.49959
 Mo: model at 55%+ and above the price,B-1.2,MODEL ONLY,3040,11,3040,11,-0.01444,0.52757
 Mo: model at 55%+ and above the price,B-1.2,NEITHER,1535,11,1535,11,-0.01867,0.54154
+"Market EV M1: any better price, two or more other books",B-1.2,BOTH,355,11,355,11,0.00694,0.46488
+"Market EV M1: any better price, two or more other books",B-1.2,MODEL ONLY,3235,11,3235,11,-0.01379,0.49396
+"Screener: one or more signals, none against",B-1.2,BOTH,79,11,79,11,0.00981,0.53368
+"Screener: one or more signals, none against",B-1.2,MODEL ONLY,1162,11,1162,11,-0.02348,0.54513
+"Screener: two or more signals, none against",B-1.2,BOTH,66,11,66,11,0.01042,0.53417
+"Screener: two or more signals, none against",B-1.2,MODEL ONLY,823,11,823,11,-0.02256,0.54836
+Screener: the 3 strongest each week,B-1.2,BOTH,0,0,0,0,,
+Screener: the 3 strongest each week,B-1.2,MODEL ONLY,25,11,25,11,-0.02370,0.58328
+Screener: the 5 strongest each week,B-1.2,BOTH,2,2,2,2,0.02278,0.53042
+Screener: the 5 strongest each week,B-1.2,MODEL ONLY,40,11,40,11,-0.02215,0.57876
+Screener: the 10 strongest each week,B-1.2,BOTH,9,9,9,9,0.01067,0.53202
+Screener: the 10 strongest each week,B-1.2,MODEL ONLY,91,11,91,11,-0.02220,0.56278
+Screener: the 20 strongest each week,B-1.2,BOTH,19,11,19,11,0.00849,0.53459
+Screener: the 20 strongest each week,B-1.2,MODEL ONLY,182,11,182,11,-0.02152,0.55696
 Fair-price flags: Novig 3%+ better than two or more books,B-1.2,BOTH,7,3,7,3,0.01945,0.44678
 Fair-price flags: Novig 3%+ better than two or more books,B-1.2,MODEL ONLY,7,3,7,3,0.01945,0.44678
 Teammate out: overs for the players left,B-1.2,BOTH,16,7,16,7,0.00859,0.46137
@@ -523,6 +579,20 @@ Mo: model at 55%+ and above the price,B-1.2 + game forecasts,BOTH,403,11,403,11,
 Mo: model at 55%+ and above the price,B-1.2 + game forecasts,PRICE ONLY,403,11,403,11,0.00894,0.49949
 Mo: model at 55%+ and above the price,B-1.2 + game forecasts,MODEL ONLY,3028,11,3028,11,-0.01436,0.52686
 Mo: model at 55%+ and above the price,B-1.2 + game forecasts,NEITHER,1527,11,1527,11,-0.01856,0.54104
+"Market EV M1: any better price, two or more other books",B-1.2 + game forecasts,BOTH,355,11,355,11,0.00691,0.46501
+"Market EV M1: any better price, two or more other books",B-1.2 + game forecasts,MODEL ONLY,3230,11,3230,11,-0.01373,0.49387
+"Screener: one or more signals, none against",B-1.2 + game forecasts,BOTH,78,11,78,11,0.00989,0.53361
+"Screener: one or more signals, none against",B-1.2 + game forecasts,MODEL ONLY,1146,11,1146,11,-0.02344,0.54516
+"Screener: two or more signals, none against",B-1.2 + game forecasts,BOTH,65,11,65,11,0.01053,0.53409
+"Screener: two or more signals, none against",B-1.2 + game forecasts,MODEL ONLY,818,11,818,11,-0.02253,0.54820
+Screener: the 3 strongest each week,B-1.2 + game forecasts,BOTH,0,0,0,0,,
+Screener: the 3 strongest each week,B-1.2 + game forecasts,MODEL ONLY,25,11,25,11,-0.02370,0.58328
+Screener: the 5 strongest each week,B-1.2 + game forecasts,BOTH,2,2,2,2,0.02278,0.53042
+Screener: the 5 strongest each week,B-1.2 + game forecasts,MODEL ONLY,39,11,39,11,-0.02164,0.57760
+Screener: the 10 strongest each week,B-1.2 + game forecasts,BOTH,8,8,8,8,0.01109,0.53166
+Screener: the 10 strongest each week,B-1.2 + game forecasts,MODEL ONLY,88,11,88,11,-0.02228,0.56277
+Screener: the 20 strongest each week,B-1.2 + game forecasts,BOTH,18,11,18,11,0.00855,0.53457
+Screener: the 20 strongest each week,B-1.2 + game forecasts,MODEL ONLY,179,11,179,11,-0.02155,0.55686
 Fair-price flags: Novig 3%+ better than two or more books,B-1.2 + game forecasts,BOTH,7,3,7,3,0.01945,0.44678
 Fair-price flags: Novig 3%+ better than two or more books,B-1.2 + game forecasts,MODEL ONLY,7,3,7,3,0.01945,0.44678
 Teammate out: overs for the players left,B-1.2 + game forecasts,BOTH,16,7,16,7,0.00810,0.45858
@@ -635,6 +705,20 @@ Mo: model at 55%+ and above the price,CatBoost,BOTH,483,11,483,11,0.00928,0.4976
 Mo: model at 55%+ and above the price,CatBoost,PRICE ONLY,483,11,483,11,0.00928,0.49765
 Mo: model at 55%+ and above the price,CatBoost,MODEL ONLY,3306,11,3306,11,-0.01383,0.51359
 Mo: model at 55%+ and above the price,CatBoost,NEITHER,1703,11,1703,11,-0.01776,0.52685
+"Market EV M1: any better price, two or more other books",CatBoost,BOTH,353,11,353,11,0.00675,0.46890
+"Market EV M1: any better price, two or more other books",CatBoost,MODEL ONLY,3401,11,3401,11,-0.01419,0.49078
+"Screener: one or more signals, none against",CatBoost,BOTH,91,11,91,11,0.00988,0.53438
+"Screener: one or more signals, none against",CatBoost,MODEL ONLY,1163,11,1163,11,-0.02246,0.54617
+"Screener: two or more signals, none against",CatBoost,BOTH,76,11,76,11,0.01047,0.53565
+"Screener: two or more signals, none against",CatBoost,MODEL ONLY,814,11,814,11,-0.02150,0.54954
+Screener: the 3 strongest each week,CatBoost,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,CatBoost,MODEL ONLY,30,11,30,11,-0.02321,0.58818
+Screener: the 5 strongest each week,CatBoost,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,CatBoost,MODEL ONLY,48,11,48,11,-0.02205,0.57964
+Screener: the 10 strongest each week,CatBoost,BOTH,8,7,8,7,0.01124,0.54312
+Screener: the 10 strongest each week,CatBoost,MODEL ONLY,98,11,98,11,-0.02256,0.56524
+Screener: the 20 strongest each week,CatBoost,BOTH,19,11,19,11,0.00820,0.53918
+Screener: the 20 strongest each week,CatBoost,MODEL ONLY,189,11,189,11,-0.02168,0.56003
 Fair-price flags: Novig 3%+ better than two or more books,CatBoost,BOTH,7,3,7,3,0.01945,0.44678
 Fair-price flags: Novig 3%+ better than two or more books,CatBoost,MODEL ONLY,7,3,7,3,0.01945,0.44678
 Teammate out: overs for the players left,CatBoost,BOTH,10,8,10,8,0.01051,0.48558
@@ -747,6 +831,20 @@ Mo: model at 55%+ and above the price,P1 projection,BOTH,414,11,414,11,0.00909,0
 Mo: model at 55%+ and above the price,P1 projection,PRICE ONLY,414,11,414,11,0.00909,0.50154
 Mo: model at 55%+ and above the price,P1 projection,MODEL ONLY,3129,11,3129,11,-0.01414,0.52803
 Mo: model at 55%+ and above the price,P1 projection,NEITHER,1592,11,1592,11,-0.01828,0.54132
+"Market EV M1: any better price, two or more other books",P1 projection,BOTH,351,11,351,11,0.00710,0.46817
+"Market EV M1: any better price, two or more other books",P1 projection,MODEL ONLY,3257,11,3257,11,-0.01377,0.49571
+"Screener: one or more signals, none against",P1 projection,BOTH,94,11,94,11,0.00793,0.53418
+"Screener: one or more signals, none against",P1 projection,MODEL ONLY,1300,11,1300,11,-0.02334,0.54506
+"Screener: two or more signals, none against",P1 projection,BOTH,77,11,77,11,0.00812,0.53577
+"Screener: two or more signals, none against",P1 projection,MODEL ONLY,929,11,929,11,-0.02263,0.54938
+Screener: the 3 strongest each week,P1 projection,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,P1 projection,MODEL ONLY,31,11,31,11,-0.02295,0.58986
+Screener: the 5 strongest each week,P1 projection,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,P1 projection,MODEL ONLY,52,11,52,11,-0.02284,0.58256
+Screener: the 10 strongest each week,P1 projection,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,P1 projection,MODEL ONLY,106,11,106,11,-0.02267,0.56720
+Screener: the 20 strongest each week,P1 projection,BOTH,20,11,20,11,0.00795,0.53819
+Screener: the 20 strongest each week,P1 projection,MODEL ONLY,210,11,210,11,-0.02205,0.56128
 Fair-price flags: Novig 3%+ better than two or more books,P1 projection,BOTH,8,3,8,3,0.02251,0.43931
 Fair-price flags: Novig 3%+ better than two or more books,P1 projection,MODEL ONLY,8,3,8,3,0.02251,0.43931
 Teammate out: overs for the players left,P1 projection,BOTH,13,8,13,8,0.01159,0.48253
@@ -859,6 +957,20 @@ Mo: model at 55%+ and above the price,R-props-1,BOTH,468,11,468,11,0.00877,0.497
 Mo: model at 55%+ and above the price,R-props-1,PRICE ONLY,468,11,468,11,0.00877,0.49797
 Mo: model at 55%+ and above the price,R-props-1,MODEL ONLY,3231,11,3231,11,-0.01421,0.51125
 Mo: model at 55%+ and above the price,R-props-1,NEITHER,1657,11,1657,11,-0.01783,0.52513
+"Market EV M1: any better price, two or more other books",R-props-1,BOTH,349,11,349,11,0.00701,0.46893
+"Market EV M1: any better price, two or more other books",R-props-1,MODEL ONLY,3353,11,3353,11,-0.01412,0.48769
+"Screener: one or more signals, none against",R-props-1,BOTH,86,11,86,11,0.00827,0.53458
+"Screener: one or more signals, none against",R-props-1,MODEL ONLY,1151,11,1151,11,-0.02287,0.54653
+"Screener: two or more signals, none against",R-props-1,BOTH,73,11,73,11,0.00849,0.53511
+"Screener: two or more signals, none against",R-props-1,MODEL ONLY,804,11,804,11,-0.02192,0.54998
+Screener: the 3 strongest each week,R-props-1,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,R-props-1,MODEL ONLY,30,11,30,11,-0.02331,0.58921
+Screener: the 5 strongest each week,R-props-1,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,R-props-1,MODEL ONLY,47,11,47,11,-0.02152,0.57996
+Screener: the 10 strongest each week,R-props-1,BOTH,8,7,8,7,0.01124,0.54312
+Screener: the 10 strongest each week,R-props-1,MODEL ONLY,96,11,96,11,-0.02255,0.56554
+Screener: the 20 strongest each week,R-props-1,BOTH,19,11,19,11,0.00820,0.53918
+Screener: the 20 strongest each week,R-props-1,MODEL ONLY,187,11,187,11,-0.02201,0.56024
 Fair-price flags: Novig 3%+ better than two or more books,R-props-1,BOTH,5,2,5,2,0.02429,0.44990
 Fair-price flags: Novig 3%+ better than two or more books,R-props-1,MODEL ONLY,5,2,5,2,0.02429,0.44990
 Teammate out: overs for the players left,R-props-1,BOTH,13,7,13,7,0.00783,0.45010
@@ -971,6 +1083,20 @@ Mo: model at 55%+ and above the price,average of every model,BOTH,394,11,394,11,
 Mo: model at 55%+ and above the price,average of every model,PRICE ONLY,394,11,394,11,0.00897,0.50197
 Mo: model at 55%+ and above the price,average of every model,MODEL ONLY,2989,11,2989,11,-0.01394,0.52789
 Mo: model at 55%+ and above the price,average of every model,NEITHER,1514,11,1514,11,-0.01826,0.54060
+"Market EV M1: any better price, two or more other books",average of every model,BOTH,346,11,346,11,0.00692,0.46846
+"Market EV M1: any better price, two or more other books",average of every model,MODEL ONLY,3192,11,3192,11,-0.01354,0.49303
+"Screener: one or more signals, none against",average of every model,BOTH,88,11,88,11,0.00790,0.53466
+"Screener: one or more signals, none against",average of every model,MODEL ONLY,1231,11,1231,11,-0.02305,0.54533
+"Screener: two or more signals, none against",average of every model,BOTH,71,11,71,11,0.00811,0.53550
+"Screener: two or more signals, none against",average of every model,MODEL ONLY,875,11,875,11,-0.02233,0.54864
+Screener: the 3 strongest each week,average of every model,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,average of every model,MODEL ONLY,30,11,30,11,-0.02321,0.58818
+Screener: the 5 strongest each week,average of every model,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,average of every model,MODEL ONLY,47,11,47,11,-0.02129,0.57891
+Screener: the 10 strongest each week,average of every model,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,average of every model,MODEL ONLY,99,11,99,11,-0.02186,0.56391
+Screener: the 20 strongest each week,average of every model,BOTH,19,11,19,11,0.00834,0.53859
+Screener: the 20 strongest each week,average of every model,MODEL ONLY,195,11,195,11,-0.02164,0.55885
 Fair-price flags: Novig 3%+ better than two or more books,average of every model,BOTH,6,3,6,3,0.01960,0.44707
 Fair-price flags: Novig 3%+ better than two or more books,average of every model,MODEL ONLY,6,3,6,3,0.01960,0.44707
 Teammate out: overs for the players left,average of every model,BOTH,11,7,11,7,0.00976,0.46816
@@ -1083,6 +1209,20 @@ Mo: model at 55%+ and above the price,average of the 42 models,BOTH,395,11,395,1
 Mo: model at 55%+ and above the price,average of the 42 models,PRICE ONLY,395,11,395,11,0.00902,0.50166
 Mo: model at 55%+ and above the price,average of the 42 models,MODEL ONLY,2989,11,2989,11,-0.01391,0.52834
 Mo: model at 55%+ and above the price,average of the 42 models,NEITHER,1522,11,1522,11,-0.01825,0.54110
+"Market EV M1: any better price, two or more other books",average of the 42 models,BOTH,346,11,346,11,0.00689,0.46831
+"Market EV M1: any better price, two or more other books",average of the 42 models,MODEL ONLY,3173,11,3173,11,-0.01353,0.49508
+"Screener: one or more signals, none against",average of the 42 models,BOTH,84,11,84,11,0.00807,0.53470
+"Screener: one or more signals, none against",average of the 42 models,MODEL ONLY,1219,11,1219,11,-0.02311,0.54543
+"Screener: two or more signals, none against",average of the 42 models,BOTH,68,11,68,11,0.00835,0.53553
+"Screener: two or more signals, none against",average of the 42 models,MODEL ONLY,860,11,860,11,-0.02227,0.54877
+Screener: the 3 strongest each week,average of the 42 models,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,average of the 42 models,MODEL ONLY,30,11,30,11,-0.02321,0.58818
+Screener: the 5 strongest each week,average of the 42 models,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,average of the 42 models,MODEL ONLY,46,11,46,11,-0.02153,0.58001
+Screener: the 10 strongest each week,average of the 42 models,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,average of the 42 models,MODEL ONLY,98,11,98,11,-0.02198,0.56428
+Screener: the 20 strongest each week,average of the 42 models,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,average of the 42 models,MODEL ONLY,192,11,192,11,-0.02181,0.55907
 Fair-price flags: Novig 3%+ better than two or more books,average of the 42 models,BOTH,6,3,6,3,0.01960,0.44707
 Fair-price flags: Novig 3%+ better than two or more books,average of the 42 models,MODEL ONLY,6,3,6,3,0.01960,0.44707
 Teammate out: overs for the players left,average of the 42 models,BOTH,11,7,11,7,0.00976,0.46816
@@ -1195,6 +1335,20 @@ Mo: model at 55%+ and above the price,bayes_od_v1,BOTH,413,11,413,11,0.00877,0.5
 Mo: model at 55%+ and above the price,bayes_od_v1,PRICE ONLY,413,11,413,11,0.00877,0.50114
 Mo: model at 55%+ and above the price,bayes_od_v1,MODEL ONLY,3182,11,3182,11,-0.01434,0.52738
 Mo: model at 55%+ and above the price,bayes_od_v1,NEITHER,1590,11,1590,11,-0.01859,0.54119
+"Market EV M1: any better price, two or more other books",bayes_od_v1,BOTH,360,11,360,11,0.00681,0.47074
+"Market EV M1: any better price, two or more other books",bayes_od_v1,MODEL ONLY,3279,11,3279,11,-0.01391,0.49844
+"Screener: one or more signals, none against",bayes_od_v1,BOTH,94,11,94,11,0.00801,0.53553
+"Screener: one or more signals, none against",bayes_od_v1,MODEL ONLY,1278,11,1278,11,-0.02306,0.54609
+"Screener: two or more signals, none against",bayes_od_v1,BOTH,76,11,76,11,0.00826,0.53682
+"Screener: two or more signals, none against",bayes_od_v1,MODEL ONLY,913,11,913,11,-0.02242,0.55017
+Screener: the 3 strongest each week,bayes_od_v1,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,bayes_od_v1,MODEL ONLY,30,11,30,11,-0.02331,0.58921
+Screener: the 5 strongest each week,bayes_od_v1,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,bayes_od_v1,MODEL ONLY,49,11,49,11,-0.02254,0.57990
+Screener: the 10 strongest each week,bayes_od_v1,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,bayes_od_v1,MODEL ONLY,99,11,99,11,-0.02220,0.56454
+Screener: the 20 strongest each week,bayes_od_v1,BOTH,19,11,19,11,0.00835,0.53883
+Screener: the 20 strongest each week,bayes_od_v1,MODEL ONLY,196,11,196,11,-0.02193,0.56015
 Fair-price flags: Novig 3%+ better than two or more books,bayes_od_v1,BOTH,7,4,7,4,0.01783,0.46227
 Fair-price flags: Novig 3%+ better than two or more books,bayes_od_v1,MODEL ONLY,7,4,7,4,0.01783,0.46227
 Teammate out: overs for the players left,bayes_od_v1,BOTH,13,7,13,7,0.01076,0.48141
@@ -1307,6 +1461,20 @@ Mo: model at 55%+ and above the price,bias2,BOTH,393,11,393,11,0.00895,0.49891
 Mo: model at 55%+ and above the price,bias2,PRICE ONLY,393,11,393,11,0.00895,0.49891
 Mo: model at 55%+ and above the price,bias2,MODEL ONLY,3101,11,3101,11,-0.01455,0.53109
 Mo: model at 55%+ and above the price,bias2,NEITHER,1588,11,1588,11,-0.01887,0.54251
+"Market EV M1: any better price, two or more other books",bias2,BOTH,344,11,344,11,0.00718,0.46889
+"Market EV M1: any better price, two or more other books",bias2,MODEL ONLY,3229,11,3229,11,-0.01388,0.49915
+"Screener: one or more signals, none against",bias2,BOTH,77,11,77,11,0.00813,0.53525
+"Screener: one or more signals, none against",bias2,MODEL ONLY,1184,11,1184,11,-0.02312,0.54625
+"Screener: two or more signals, none against",bias2,BOTH,62,11,62,11,0.00840,0.53680
+"Screener: two or more signals, none against",bias2,MODEL ONLY,843,11,843,11,-0.02250,0.54988
+Screener: the 3 strongest each week,bias2,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,bias2,MODEL ONLY,30,11,30,11,-0.02331,0.58921
+Screener: the 5 strongest each week,bias2,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,bias2,MODEL ONLY,45,11,45,11,-0.02185,0.58029
+Screener: the 10 strongest each week,bias2,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,bias2,MODEL ONLY,98,11,98,11,-0.02233,0.56456
+Screener: the 20 strongest each week,bias2,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,bias2,MODEL ONLY,190,11,190,11,-0.02176,0.55981
 Fair-price flags: Novig 3%+ better than two or more books,bias2,BOTH,5,3,5,3,0.02440,0.45990
 Fair-price flags: Novig 3%+ better than two or more books,bias2,MODEL ONLY,5,3,5,3,0.02440,0.45990
 Teammate out: overs for the players left,bias2,BOTH,15,8,15,8,0.00822,0.46088
@@ -1419,6 +1587,20 @@ Mo: model at 55%+ and above the price,blend_oa,BOTH,379,11,379,11,0.00891,0.5006
 Mo: model at 55%+ and above the price,blend_oa,PRICE ONLY,379,11,379,11,0.00891,0.50068
 Mo: model at 55%+ and above the price,blend_oa,MODEL ONLY,3039,11,3039,11,-0.01460,0.53048
 Mo: model at 55%+ and above the price,blend_oa,NEITHER,1545,11,1545,11,-0.01868,0.54252
+"Market EV M1: any better price, two or more other books",blend_oa,BOTH,337,11,337,11,0.00695,0.47095
+"Market EV M1: any better price, two or more other books",blend_oa,MODEL ONLY,3206,11,3206,11,-0.01379,0.49885
+"Screener: one or more signals, none against",blend_oa,BOTH,82,11,82,11,0.00812,0.53486
+"Screener: one or more signals, none against",blend_oa,MODEL ONLY,1185,11,1185,11,-0.02330,0.54595
+"Screener: two or more signals, none against",blend_oa,BOTH,67,11,67,11,0.00832,0.53557
+"Screener: two or more signals, none against",blend_oa,MODEL ONLY,840,11,840,11,-0.02246,0.54904
+Screener: the 3 strongest each week,blend_oa,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,blend_oa,MODEL ONLY,30,11,30,11,-0.02321,0.58818
+Screener: the 5 strongest each week,blend_oa,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,blend_oa,MODEL ONLY,46,11,46,11,-0.02153,0.58001
+Screener: the 10 strongest each week,blend_oa,BOTH,10,9,10,9,0.01005,0.53991
+Screener: the 10 strongest each week,blend_oa,MODEL ONLY,99,11,99,11,-0.02168,0.56398
+Screener: the 20 strongest each week,blend_oa,BOTH,19,11,19,11,0.00870,0.53905
+Screener: the 20 strongest each week,blend_oa,MODEL ONLY,191,11,191,11,-0.02177,0.55914
 Fair-price flags: Novig 3%+ better than two or more books,blend_oa,BOTH,5,3,5,3,0.01926,0.45349
 Fair-price flags: Novig 3%+ better than two or more books,blend_oa,MODEL ONLY,5,3,5,3,0.01926,0.45349
 Teammate out: overs for the players left,blend_oa,BOTH,11,7,11,7,0.00976,0.46816
@@ -1531,6 +1713,20 @@ Mo: model at 55%+ and above the price,blend_rx,BOTH,390,11,390,11,0.00882,0.5003
 Mo: model at 55%+ and above the price,blend_rx,PRICE ONLY,390,11,390,11,0.00882,0.50036
 Mo: model at 55%+ and above the price,blend_rx,MODEL ONLY,3050,11,3050,11,-0.01442,0.52983
 Mo: model at 55%+ and above the price,blend_rx,NEITHER,1552,11,1552,11,-0.01864,0.54240
+"Market EV M1: any better price, two or more other books",blend_rx,BOTH,339,11,339,11,0.00694,0.47085
+"Market EV M1: any better price, two or more other books",blend_rx,MODEL ONLY,3207,11,3207,11,-0.01373,0.49854
+"Screener: one or more signals, none against",blend_rx,BOTH,81,11,81,11,0.00813,0.53486
+"Screener: one or more signals, none against",blend_rx,MODEL ONLY,1196,11,1196,11,-0.02321,0.54619
+"Screener: two or more signals, none against",blend_rx,BOTH,66,11,66,11,0.00834,0.53559
+"Screener: two or more signals, none against",blend_rx,MODEL ONLY,842,11,842,11,-0.02242,0.54941
+Screener: the 3 strongest each week,blend_rx,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,blend_rx,MODEL ONLY,30,11,30,11,-0.02321,0.58818
+Screener: the 5 strongest each week,blend_rx,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,blend_rx,MODEL ONLY,46,11,46,11,-0.02153,0.58001
+Screener: the 10 strongest each week,blend_rx,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,blend_rx,MODEL ONLY,98,11,98,11,-0.02198,0.56428
+Screener: the 20 strongest each week,blend_rx,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,blend_rx,MODEL ONLY,188,11,188,11,-0.02188,0.55945
 Fair-price flags: Novig 3%+ better than two or more books,blend_rx,BOTH,5,3,5,3,0.01926,0.45349
 Fair-price flags: Novig 3%+ better than two or more books,blend_rx,MODEL ONLY,5,3,5,3,0.01926,0.45349
 Teammate out: overs for the players left,blend_rx,BOTH,11,7,11,7,0.00976,0.46816
@@ -1643,6 +1839,20 @@ Mo: model at 55%+ and above the price,blend_rx2,BOTH,389,11,389,11,0.00877,0.500
 Mo: model at 55%+ and above the price,blend_rx2,PRICE ONLY,389,11,389,11,0.00877,0.50028
 Mo: model at 55%+ and above the price,blend_rx2,MODEL ONLY,3016,11,3016,11,-0.01424,0.52921
 Mo: model at 55%+ and above the price,blend_rx2,NEITHER,1544,11,1544,11,-0.01838,0.54126
+"Market EV M1: any better price, two or more other books",blend_rx2,BOTH,340,11,340,11,0.00686,0.47094
+"Market EV M1: any better price, two or more other books",blend_rx2,MODEL ONLY,3172,11,3172,11,-0.01363,0.49781
+"Screener: one or more signals, none against",blend_rx2,BOTH,83,11,83,11,0.00798,0.53468
+"Screener: one or more signals, none against",blend_rx2,MODEL ONLY,1191,11,1191,11,-0.02317,0.54596
+"Screener: two or more signals, none against",blend_rx2,BOTH,68,11,68,11,0.00815,0.53534
+"Screener: two or more signals, none against",blend_rx2,MODEL ONLY,841,11,841,11,-0.02230,0.54914
+Screener: the 3 strongest each week,blend_rx2,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,blend_rx2,MODEL ONLY,30,11,30,11,-0.02321,0.58818
+Screener: the 5 strongest each week,blend_rx2,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,blend_rx2,MODEL ONLY,46,11,46,11,-0.02153,0.58001
+Screener: the 10 strongest each week,blend_rx2,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,blend_rx2,MODEL ONLY,98,11,98,11,-0.02198,0.56428
+Screener: the 20 strongest each week,blend_rx2,BOTH,19,11,19,11,0.00834,0.53859
+Screener: the 20 strongest each week,blend_rx2,MODEL ONLY,191,11,191,11,-0.02167,0.55897
 Fair-price flags: Novig 3%+ better than two or more books,blend_rx2,BOTH,5,3,5,3,0.01926,0.45349
 Fair-price flags: Novig 3%+ better than two or more books,blend_rx2,MODEL ONLY,5,3,5,3,0.01926,0.45349
 Teammate out: overs for the players left,blend_rx2,BOTH,11,7,11,7,0.00976,0.46816
@@ -1755,6 +1965,20 @@ Mo: model at 55%+ and above the price,blend_rx3,BOTH,387,11,387,11,0.00882,0.500
 Mo: model at 55%+ and above the price,blend_rx3,PRICE ONLY,387,11,387,11,0.00882,0.50007
 Mo: model at 55%+ and above the price,blend_rx3,MODEL ONLY,3011,11,3011,11,-0.01436,0.52996
 Mo: model at 55%+ and above the price,blend_rx3,NEITHER,1533,11,1533,11,-0.01841,0.54118
+"Market EV M1: any better price, two or more other books",blend_rx3,BOTH,342,11,342,11,0.00686,0.47037
+"Market EV M1: any better price, two or more other books",blend_rx3,MODEL ONLY,3186,11,3186,11,-0.01371,0.49849
+"Screener: one or more signals, none against",blend_rx3,BOTH,81,11,81,11,0.00813,0.53486
+"Screener: one or more signals, none against",blend_rx3,MODEL ONLY,1187,11,1187,11,-0.02322,0.54576
+"Screener: two or more signals, none against",blend_rx3,BOTH,66,11,66,11,0.00834,0.53559
+"Screener: two or more signals, none against",blend_rx3,MODEL ONLY,844,11,844,11,-0.02236,0.54889
+Screener: the 3 strongest each week,blend_rx3,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,blend_rx3,MODEL ONLY,30,11,30,11,-0.02321,0.58818
+Screener: the 5 strongest each week,blend_rx3,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,blend_rx3,MODEL ONLY,46,11,46,11,-0.02153,0.58001
+Screener: the 10 strongest each week,blend_rx3,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,blend_rx3,MODEL ONLY,98,11,98,11,-0.02198,0.56428
+Screener: the 20 strongest each week,blend_rx3,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,blend_rx3,MODEL ONLY,189,11,189,11,-0.02170,0.55925
 Fair-price flags: Novig 3%+ better than two or more books,blend_rx3,BOTH,5,3,5,3,0.01926,0.45349
 Fair-price flags: Novig 3%+ better than two or more books,blend_rx3,MODEL ONLY,5,3,5,3,0.01926,0.45349
 Teammate out: overs for the players left,blend_rx3,BOTH,11,7,11,7,0.00976,0.46816
@@ -1867,6 +2091,20 @@ Mo: model at 55%+ and above the price,blend_rxe3,BOTH,391,11,391,11,0.00862,0.50
 Mo: model at 55%+ and above the price,blend_rxe3,PRICE ONLY,391,11,391,11,0.00862,0.50176
 Mo: model at 55%+ and above the price,blend_rxe3,MODEL ONLY,3054,11,3054,11,-0.01462,0.53075
 Mo: model at 55%+ and above the price,blend_rxe3,NEITHER,1543,11,1543,11,-0.01886,0.54462
+"Market EV M1: any better price, two or more other books",blend_rxe3,BOTH,348,11,348,11,0.00683,0.47103
+"Market EV M1: any better price, two or more other books",blend_rxe3,MODEL ONLY,3203,11,3203,11,-0.01374,0.49798
+"Screener: one or more signals, none against",blend_rxe3,BOTH,91,11,91,11,0.00781,0.53613
+"Screener: one or more signals, none against",blend_rxe3,MODEL ONLY,1241,11,1241,11,-0.02291,0.54615
+"Screener: two or more signals, none against",blend_rxe3,BOTH,74,11,74,11,0.00798,0.53727
+"Screener: two or more signals, none against",blend_rxe3,MODEL ONLY,886,11,886,11,-0.02206,0.54958
+Screener: the 3 strongest each week,blend_rxe3,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,blend_rxe3,MODEL ONLY,31,11,31,11,-0.02295,0.58986
+Screener: the 5 strongest each week,blend_rxe3,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,blend_rxe3,MODEL ONLY,48,11,48,11,-0.02117,0.58019
+Screener: the 10 strongest each week,blend_rxe3,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,blend_rxe3,MODEL ONLY,100,11,100,11,-0.02179,0.56468
+Screener: the 20 strongest each week,blend_rxe3,BOTH,19,11,19,11,0.00834,0.53859
+Screener: the 20 strongest each week,blend_rxe3,MODEL ONLY,196,11,196,11,-0.02146,0.55941
 Fair-price flags: Novig 3%+ better than two or more books,blend_rxe3,BOTH,5,3,5,3,0.01931,0.47149
 Fair-price flags: Novig 3%+ better than two or more books,blend_rxe3,MODEL ONLY,5,3,5,3,0.01931,0.47149
 Teammate out: overs for the players left,blend_rxe3,BOTH,11,7,11,7,0.00976,0.46816
@@ -1979,6 +2217,20 @@ Mo: model at 55%+ and above the price,c4,BOTH,420,11,420,11,0.00923,0.49810
 Mo: model at 55%+ and above the price,c4,PRICE ONLY,420,11,420,11,0.00923,0.49810
 Mo: model at 55%+ and above the price,c4,MODEL ONLY,3093,11,3093,11,-0.01396,0.52670
 Mo: model at 55%+ and above the price,c4,NEITHER,1565,11,1565,11,-0.01835,0.54084
+"Market EV M1: any better price, two or more other books",c4,BOTH,360,11,360,11,0.00688,0.46985
+"Market EV M1: any better price, two or more other books",c4,MODEL ONLY,3229,11,3229,11,-0.01361,0.49650
+"Screener: one or more signals, none against",c4,BOTH,89,11,89,11,0.01003,0.53451
+"Screener: one or more signals, none against",c4,MODEL ONLY,1205,11,1205,11,-0.02298,0.54584
+"Screener: two or more signals, none against",c4,BOTH,71,11,71,11,0.01089,0.53544
+"Screener: two or more signals, none against",c4,MODEL ONLY,850,11,850,11,-0.02198,0.54891
+Screener: the 3 strongest each week,c4,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,c4,MODEL ONLY,29,11,29,11,-0.02287,0.58980
+Screener: the 5 strongest each week,c4,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,c4,MODEL ONLY,46,11,46,11,-0.02172,0.58181
+Screener: the 10 strongest each week,c4,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,c4,MODEL ONLY,96,11,96,11,-0.02178,0.56487
+Screener: the 20 strongest each week,c4,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,c4,MODEL ONLY,187,11,187,11,-0.02178,0.55972
 Fair-price flags: Novig 3%+ better than two or more books,c4,BOTH,6,3,6,3,0.01960,0.44707
 Fair-price flags: Novig 3%+ better than two or more books,c4,MODEL ONLY,6,3,6,3,0.01960,0.44707
 Teammate out: overs for the players left,c4,BOTH,11,7,11,7,0.00937,0.47521
@@ -2091,6 +2343,20 @@ Mo: model at 55%+ and above the price,c5,BOTH,403,11,403,11,0.00867,0.49974
 Mo: model at 55%+ and above the price,c5,PRICE ONLY,403,11,403,11,0.00867,0.49974
 Mo: model at 55%+ and above the price,c5,MODEL ONLY,3065,11,3065,11,-0.01422,0.52897
 Mo: model at 55%+ and above the price,c5,NEITHER,1557,11,1557,11,-0.01820,0.54113
+"Market EV M1: any better price, two or more other books",c5,BOTH,347,11,347,11,0.00696,0.47004
+"Market EV M1: any better price, two or more other books",c5,MODEL ONLY,3200,11,3200,11,-0.01362,0.49843
+"Screener: one or more signals, none against",c5,BOTH,84,11,84,11,0.00816,0.53478
+"Screener: one or more signals, none against",c5,MODEL ONLY,1185,11,1185,11,-0.02312,0.54593
+"Screener: two or more signals, none against",c5,BOTH,68,11,68,11,0.00835,0.53553
+"Screener: two or more signals, none against",c5,MODEL ONLY,839,11,839,11,-0.02215,0.54890
+Screener: the 3 strongest each week,c5,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,c5,MODEL ONLY,29,11,29,11,-0.02287,0.58980
+Screener: the 5 strongest each week,c5,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,c5,MODEL ONLY,45,11,45,11,-0.02127,0.58087
+Screener: the 10 strongest each week,c5,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,c5,MODEL ONLY,97,11,97,11,-0.02186,0.56451
+Screener: the 20 strongest each week,c5,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,c5,MODEL ONLY,186,11,186,11,-0.02164,0.55954
 Fair-price flags: Novig 3%+ better than two or more books,c5,BOTH,5,3,5,3,0.01926,0.45349
 Fair-price flags: Novig 3%+ better than two or more books,c5,MODEL ONLY,5,3,5,3,0.01926,0.45349
 Teammate out: overs for the players left,c5,BOTH,10,7,10,7,0.00980,0.46497
@@ -2203,6 +2469,20 @@ Mo: model at 55%+ and above the price,constant_v1,BOTH,515,11,515,11,0.00885,0.4
 Mo: model at 55%+ and above the price,constant_v1,PRICE ONLY,515,11,515,11,0.00885,0.48176
 Mo: model at 55%+ and above the price,constant_v1,MODEL ONLY,3531,11,3531,11,-0.01351,0.49679
 Mo: model at 55%+ and above the price,constant_v1,NEITHER,1789,11,1789,11,-0.01777,0.52570
+"Market EV M1: any better price, two or more other books",constant_v1,BOTH,371,11,371,11,0.00664,0.46441
+"Market EV M1: any better price, two or more other books",constant_v1,MODEL ONLY,3452,11,3452,11,-0.01380,0.48522
+"Screener: one or more signals, none against",constant_v1,BOTH,65,11,65,11,0.01025,0.53407
+"Screener: one or more signals, none against",constant_v1,MODEL ONLY,1067,11,1067,11,-0.02334,0.54422
+"Screener: two or more signals, none against",constant_v1,BOTH,52,11,52,11,0.01112,0.53505
+"Screener: two or more signals, none against",constant_v1,MODEL ONLY,710,11,710,11,-0.02220,0.54676
+Screener: the 3 strongest each week,constant_v1,BOTH,0,0,0,0,,
+Screener: the 3 strongest each week,constant_v1,MODEL ONLY,18,9,18,9,-0.02561,0.58771
+Screener: the 5 strongest each week,constant_v1,BOTH,1,1,1,1,0.04173,0.52381
+Screener: the 5 strongest each week,constant_v1,MODEL ONLY,31,11,31,11,-0.02447,0.58120
+Screener: the 10 strongest each week,constant_v1,BOTH,4,4,4,4,0.01324,0.52545
+Screener: the 10 strongest each week,constant_v1,MODEL ONLY,61,11,61,11,-0.02442,0.56279
+Screener: the 20 strongest each week,constant_v1,BOTH,11,8,11,8,0.00971,0.53531
+Screener: the 20 strongest each week,constant_v1,MODEL ONLY,126,11,126,11,-0.02207,0.55602
 Fair-price flags: Novig 3%+ better than two or more books,constant_v1,BOTH,6,3,6,3,0.01860,0.43697
 Fair-price flags: Novig 3%+ better than two or more books,constant_v1,MODEL ONLY,6,3,6,3,0.01860,0.43697
 Teammate out: overs for the players left,constant_v1,BOTH,24,10,24,10,0.00761,0.46315
@@ -2315,6 +2595,20 @@ Mo: model at 55%+ and above the price,elo_v1,BOTH,421,11,421,11,0.00877,0.50086
 Mo: model at 55%+ and above the price,elo_v1,PRICE ONLY,421,11,421,11,0.00877,0.50086
 Mo: model at 55%+ and above the price,elo_v1,MODEL ONLY,3162,11,3162,11,-0.01445,0.52841
 Mo: model at 55%+ and above the price,elo_v1,NEITHER,1585,11,1585,11,-0.01883,0.54369
+"Market EV M1: any better price, two or more other books",elo_v1,BOTH,340,11,340,11,0.00710,0.47057
+"Market EV M1: any better price, two or more other books",elo_v1,MODEL ONLY,3257,11,3257,11,-0.01387,0.49784
+"Screener: one or more signals, none against",elo_v1,BOTH,89,11,89,11,0.00777,0.53574
+"Screener: one or more signals, none against",elo_v1,MODEL ONLY,1282,11,1282,11,-0.02320,0.54699
+"Screener: two or more signals, none against",elo_v1,BOTH,73,11,73,11,0.00818,0.53714
+"Screener: two or more signals, none against",elo_v1,MODEL ONLY,911,11,911,11,-0.02229,0.55052
+Screener: the 3 strongest each week,elo_v1,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,elo_v1,MODEL ONLY,31,11,31,11,-0.02295,0.58986
+Screener: the 5 strongest each week,elo_v1,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,elo_v1,MODEL ONLY,50,11,50,11,-0.02218,0.58106
+Screener: the 10 strongest each week,elo_v1,BOTH,10,9,10,9,0.01005,0.53991
+Screener: the 10 strongest each week,elo_v1,MODEL ONLY,104,11,104,11,-0.02188,0.56561
+Screener: the 20 strongest each week,elo_v1,BOTH,21,11,21,11,0.00792,0.53803
+Screener: the 20 strongest each week,elo_v1,MODEL ONLY,203,11,203,11,-0.02152,0.56089
 Fair-price flags: Novig 3%+ better than two or more books,elo_v1,BOTH,8,4,8,4,0.02110,0.45287
 Fair-price flags: Novig 3%+ better than two or more books,elo_v1,MODEL ONLY,8,4,8,4,0.02110,0.45287
 Teammate out: overs for the players left,elo_v1,BOTH,9,6,9,6,0.01432,0.48315
@@ -2427,6 +2721,20 @@ Mo: model at 55%+ and above the price,game_sim_props,BOTH,565,11,565,11,0.01049,
 Mo: model at 55%+ and above the price,game_sim_props,PRICE ONLY,565,11,565,11,0.01049,0.50231
 Mo: model at 55%+ and above the price,game_sim_props,MODEL ONLY,4125,11,4125,11,-0.01478,0.51270
 Mo: model at 55%+ and above the price,game_sim_props,NEITHER,2064,11,2064,11,-0.01795,0.52732
+"Market EV M1: any better price, two or more other books",game_sim_props,BOTH,457,11,457,11,0.00728,0.47010
+"Market EV M1: any better price, two or more other books",game_sim_props,MODEL ONLY,4431,11,4431,11,-0.01431,0.48967
+"Screener: one or more signals, none against",game_sim_props,BOTH,123,11,123,11,0.00929,0.53543
+"Screener: one or more signals, none against",game_sim_props,MODEL ONLY,1707,11,1707,11,-0.02340,0.54869
+"Screener: two or more signals, none against",game_sim_props,BOTH,102,11,102,11,0.00989,0.53725
+"Screener: two or more signals, none against",game_sim_props,MODEL ONLY,1302,11,1302,11,-0.02325,0.55312
+Screener: the 3 strongest each week,game_sim_props,BOTH,2,2,2,2,0.00280,0.57289
+Screener: the 3 strongest each week,game_sim_props,MODEL ONLY,32,11,32,11,-0.02344,0.59247
+Screener: the 5 strongest each week,game_sim_props,BOTH,2,2,2,2,0.00280,0.57289
+Screener: the 5 strongest each week,game_sim_props,MODEL ONLY,53,11,53,11,-0.02528,0.58574
+Screener: the 10 strongest each week,game_sim_props,BOTH,8,6,8,6,0.01015,0.54145
+Screener: the 10 strongest each week,game_sim_props,MODEL ONLY,107,11,107,11,-0.02335,0.56923
+Screener: the 20 strongest each week,game_sim_props,BOTH,22,10,22,10,0.00900,0.53972
+Screener: the 20 strongest each week,game_sim_props,MODEL ONLY,214,11,214,11,-0.02174,0.56668
 Fair-price flags: Novig 3%+ better than two or more books,game_sim_props,BOTH,9,4,9,4,0.02287,0.45132
 Fair-price flags: Novig 3%+ better than two or more books,game_sim_props,MODEL ONLY,9,4,9,4,0.02287,0.45132
 Teammate out: overs for the players left,game_sim_props,BOTH,22,8,22,8,0.01512,0.45992
@@ -2539,6 +2847,20 @@ Mo: model at 55%+ and above the price,kalman_gs_v1,BOTH,411,11,411,11,0.00910,0.
 Mo: model at 55%+ and above the price,kalman_gs_v1,PRICE ONLY,411,11,411,11,0.00910,0.50076
 Mo: model at 55%+ and above the price,kalman_gs_v1,MODEL ONLY,3085,11,3085,11,-0.01429,0.52703
 Mo: model at 55%+ and above the price,kalman_gs_v1,NEITHER,1562,11,1562,11,-0.01870,0.54103
+"Market EV M1: any better price, two or more other books",kalman_gs_v1,BOTH,370,11,370,11,0.00689,0.46867
+"Market EV M1: any better price, two or more other books",kalman_gs_v1,MODEL ONLY,3250,11,3250,11,-0.01364,0.49472
+"Screener: one or more signals, none against",kalman_gs_v1,BOTH,92,11,92,11,0.00800,0.53503
+"Screener: one or more signals, none against",kalman_gs_v1,MODEL ONLY,1264,11,1264,11,-0.02328,0.54513
+"Screener: two or more signals, none against",kalman_gs_v1,BOTH,75,11,75,11,0.00819,0.53615
+"Screener: two or more signals, none against",kalman_gs_v1,MODEL ONLY,916,11,916,11,-0.02267,0.54908
+Screener: the 3 strongest each week,kalman_gs_v1,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,kalman_gs_v1,MODEL ONLY,30,11,30,11,-0.02321,0.58818
+Screener: the 5 strongest each week,kalman_gs_v1,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,kalman_gs_v1,MODEL ONLY,48,11,48,11,-0.02173,0.57985
+Screener: the 10 strongest each week,kalman_gs_v1,BOTH,10,9,10,9,0.01005,0.53991
+Screener: the 10 strongest each week,kalman_gs_v1,MODEL ONLY,100,11,100,11,-0.02134,0.56362
+Screener: the 20 strongest each week,kalman_gs_v1,BOTH,21,11,21,11,0.00792,0.53803
+Screener: the 20 strongest each week,kalman_gs_v1,MODEL ONLY,193,11,193,11,-0.02114,0.55824
 Fair-price flags: Novig 3%+ better than two or more books,kalman_gs_v1,BOTH,9,4,9,4,0.02078,0.44199
 Fair-price flags: Novig 3%+ better than two or more books,kalman_gs_v1,MODEL ONLY,9,4,9,4,0.02078,0.44199
 Teammate out: overs for the players left,kalman_gs_v1,BOTH,14,8,14,8,0.01084,0.48000
@@ -2651,6 +2973,20 @@ Mo: model at 55%+ and above the price,lgbm,BOTH,433,11,433,11,0.00915,0.49582
 Mo: model at 55%+ and above the price,lgbm,PRICE ONLY,433,11,433,11,0.00915,0.49582
 Mo: model at 55%+ and above the price,lgbm,MODEL ONLY,3188,11,3188,11,-0.01381,0.52357
 Mo: model at 55%+ and above the price,lgbm,NEITHER,1621,11,1621,11,-0.01815,0.53874
+"Market EV M1: any better price, two or more other books",lgbm,BOTH,349,11,349,11,0.00688,0.46958
+"Market EV M1: any better price, two or more other books",lgbm,MODEL ONLY,3259,11,3259,11,-0.01365,0.49594
+"Screener: one or more signals, none against",lgbm,BOTH,86,11,86,11,0.01018,0.53457
+"Screener: one or more signals, none against",lgbm,MODEL ONLY,1196,11,1196,11,-0.02309,0.54534
+"Screener: two or more signals, none against",lgbm,BOTH,68,11,68,11,0.01111,0.53556
+"Screener: two or more signals, none against",lgbm,MODEL ONLY,843,11,843,11,-0.02216,0.54840
+Screener: the 3 strongest each week,lgbm,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,lgbm,MODEL ONLY,28,11,28,11,-0.02276,0.58729
+Screener: the 5 strongest each week,lgbm,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,lgbm,MODEL ONLY,44,11,44,11,-0.02143,0.58024
+Screener: the 10 strongest each week,lgbm,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,lgbm,MODEL ONLY,94,11,94,11,-0.02165,0.56377
+Screener: the 20 strongest each week,lgbm,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,lgbm,MODEL ONLY,183,11,183,11,-0.02166,0.55873
 Fair-price flags: Novig 3%+ better than two or more books,lgbm,BOTH,7,3,7,3,0.01945,0.44678
 Fair-price flags: Novig 3%+ better than two or more books,lgbm,MODEL ONLY,7,3,7,3,0.01945,0.44678
 Teammate out: overs for the players left,lgbm,BOTH,13,7,13,7,0.01079,0.48137
@@ -2763,6 +3099,20 @@ Mo: model at 55%+ and above the price,mkt,BOTH,369,11,369,11,0.00912,0.49907
 Mo: model at 55%+ and above the price,mkt,PRICE ONLY,369,11,369,11,0.00912,0.49907
 Mo: model at 55%+ and above the price,mkt,MODEL ONLY,3043,11,3043,11,-0.01447,0.53070
 Mo: model at 55%+ and above the price,mkt,NEITHER,1552,11,1552,11,-0.01886,0.54374
+"Market EV M1: any better price, two or more other books",mkt,BOTH,336,11,336,11,0.00707,0.46837
+"Market EV M1: any better price, two or more other books",mkt,MODEL ONLY,3210,11,3210,11,-0.01373,0.49782
+"Screener: one or more signals, none against",mkt,BOTH,76,11,76,11,0.00801,0.53495
+"Screener: one or more signals, none against",mkt,MODEL ONLY,1164,11,1164,11,-0.02352,0.54606
+"Screener: two or more signals, none against",mkt,BOTH,62,11,62,11,0.00832,0.53617
+"Screener: two or more signals, none against",mkt,MODEL ONLY,832,11,832,11,-0.02272,0.54954
+Screener: the 3 strongest each week,mkt,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,mkt,MODEL ONLY,29,11,29,11,-0.02359,0.58745
+Screener: the 5 strongest each week,mkt,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,mkt,MODEL ONLY,44,11,44,11,-0.02200,0.57892
+Screener: the 10 strongest each week,mkt,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,mkt,MODEL ONLY,96,11,96,11,-0.02215,0.56388
+Screener: the 20 strongest each week,mkt,BOTH,19,11,19,11,0.00834,0.53859
+Screener: the 20 strongest each week,mkt,MODEL ONLY,188,11,188,11,-0.02187,0.55941
 Fair-price flags: Novig 3%+ better than two or more books,mkt,BOTH,4,3,4,3,0.01951,0.47811
 Fair-price flags: Novig 3%+ better than two or more books,mkt,MODEL ONLY,4,3,4,3,0.01951,0.47811
 Teammate out: overs for the players left,mkt,BOTH,13,8,13,8,0.00940,0.46297
@@ -2875,6 +3225,20 @@ Mo: model at 55%+ and above the price,oa,BOTH,371,11,371,11,0.00899,0.49765
 Mo: model at 55%+ and above the price,oa,PRICE ONLY,371,11,371,11,0.00899,0.49765
 Mo: model at 55%+ and above the price,oa,MODEL ONLY,3031,11,3031,11,-0.01448,0.52950
 Mo: model at 55%+ and above the price,oa,NEITHER,1564,11,1564,11,-0.01892,0.54317
+"Market EV M1: any better price, two or more other books",oa,BOTH,342,11,342,11,0.00695,0.46935
+"Market EV M1: any better price, two or more other books",oa,MODEL ONLY,3213,11,3213,11,-0.01367,0.49768
+"Screener: one or more signals, none against",oa,BOTH,73,11,73,11,0.00802,0.53570
+"Screener: one or more signals, none against",oa,MODEL ONLY,1160,11,1160,11,-0.02346,0.54638
+"Screener: two or more signals, none against",oa,BOTH,60,11,60,11,0.00838,0.53694
+"Screener: two or more signals, none against",oa,MODEL ONLY,828,11,828,11,-0.02276,0.55009
+Screener: the 3 strongest each week,oa,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,oa,MODEL ONLY,29,11,29,11,-0.02359,0.58745
+Screener: the 5 strongest each week,oa,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,oa,MODEL ONLY,44,11,44,11,-0.02200,0.57892
+Screener: the 10 strongest each week,oa,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,oa,MODEL ONLY,96,11,96,11,-0.02215,0.56388
+Screener: the 20 strongest each week,oa,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,oa,MODEL ONLY,187,11,187,11,-0.02185,0.55954
 Fair-price flags: Novig 3%+ better than two or more books,oa,BOTH,4,3,4,3,0.01951,0.47811
 Fair-price flags: Novig 3%+ better than two or more books,oa,MODEL ONLY,4,3,4,3,0.01951,0.47811
 Teammate out: overs for the players left,oa,BOTH,14,7,14,7,0.01061,0.47134
@@ -2987,6 +3351,20 @@ Mo: model at 55%+ and above the price,oa_mkt,BOTH,371,11,371,11,0.00908,0.49860
 Mo: model at 55%+ and above the price,oa_mkt,PRICE ONLY,371,11,371,11,0.00908,0.49860
 Mo: model at 55%+ and above the price,oa_mkt,MODEL ONLY,3052,11,3052,11,-0.01461,0.53022
 Mo: model at 55%+ and above the price,oa_mkt,NEITHER,1561,11,1561,11,-0.01898,0.54284
+"Market EV M1: any better price, two or more other books",oa_mkt,BOTH,338,11,338,11,0.00696,0.46996
+"Market EV M1: any better price, two or more other books",oa_mkt,MODEL ONLY,3214,11,3214,11,-0.01373,0.49802
+"Screener: one or more signals, none against",oa_mkt,BOTH,73,11,73,11,0.00802,0.53570
+"Screener: one or more signals, none against",oa_mkt,MODEL ONLY,1153,11,1153,11,-0.02356,0.54626
+"Screener: two or more signals, none against",oa_mkt,BOTH,60,11,60,11,0.00838,0.53694
+"Screener: two or more signals, none against",oa_mkt,MODEL ONLY,825,11,825,11,-0.02280,0.54997
+Screener: the 3 strongest each week,oa_mkt,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,oa_mkt,MODEL ONLY,29,11,29,11,-0.02359,0.58745
+Screener: the 5 strongest each week,oa_mkt,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,oa_mkt,MODEL ONLY,44,11,44,11,-0.02200,0.57892
+Screener: the 10 strongest each week,oa_mkt,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,oa_mkt,MODEL ONLY,96,11,96,11,-0.02215,0.56388
+Screener: the 20 strongest each week,oa_mkt,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,oa_mkt,MODEL ONLY,188,11,188,11,-0.02194,0.55943
 Fair-price flags: Novig 3%+ better than two or more books,oa_mkt,BOTH,4,3,4,3,0.01951,0.47811
 Fair-price flags: Novig 3%+ better than two or more books,oa_mkt,MODEL ONLY,4,3,4,3,0.01951,0.47811
 Teammate out: overs for the players left,oa_mkt,BOTH,14,8,14,8,0.00952,0.46104
@@ -3099,6 +3477,20 @@ Mo: model at 55%+ and above the price,player_sim,BOTH,574,11,574,11,0.01257,0.50
 Mo: model at 55%+ and above the price,player_sim,PRICE ONLY,574,11,574,11,0.01257,0.50095
 Mo: model at 55%+ and above the price,player_sim,MODEL ONLY,4366,11,4366,11,-0.01458,0.52271
 Mo: model at 55%+ and above the price,player_sim,NEITHER,2194,11,2194,11,-0.01820,0.53343
+"Market EV M1: any better price, two or more other books",player_sim,BOTH,463,11,463,11,0.00738,0.47069
+"Market EV M1: any better price, two or more other books",player_sim,MODEL ONLY,4421,11,4421,11,-0.01418,0.49700
+"Screener: one or more signals, none against",player_sim,BOTH,122,11,122,11,0.01114,0.53609
+"Screener: one or more signals, none against",player_sim,MODEL ONLY,1931,11,1931,11,-0.02446,0.54761
+"Screener: two or more signals, none against",player_sim,BOTH,107,11,107,11,0.01200,0.53765
+"Screener: two or more signals, none against",player_sim,MODEL ONLY,1505,11,1505,11,-0.02417,0.55173
+Screener: the 3 strongest each week,player_sim,BOTH,2,2,2,2,0.00280,0.57289
+Screener: the 3 strongest each week,player_sim,MODEL ONLY,33,11,33,11,-0.02292,0.58855
+Screener: the 5 strongest each week,player_sim,BOTH,2,2,2,2,0.00280,0.57289
+Screener: the 5 strongest each week,player_sim,MODEL ONLY,55,11,55,11,-0.02559,0.58554
+Screener: the 10 strongest each week,player_sim,BOTH,8,6,8,6,0.01015,0.54145
+Screener: the 10 strongest each week,player_sim,MODEL ONLY,110,11,110,11,-0.02361,0.56897
+Screener: the 20 strongest each week,player_sim,BOTH,23,11,23,11,0.00892,0.53951
+Screener: the 20 strongest each week,player_sim,MODEL ONLY,220,11,220,11,-0.02193,0.56640
 Fair-price flags: Novig 3%+ better than two or more books,player_sim,BOTH,9,4,9,4,0.02287,0.45132
 Fair-price flags: Novig 3%+ better than two or more books,player_sim,MODEL ONLY,9,4,9,4,0.02287,0.45132
 Teammate out: overs for the players left,player_sim,BOTH,24,9,24,9,0.01444,0.45922
@@ -3211,6 +3603,20 @@ Mo: model at 55%+ and above the price,player_sim_recalibrated,BOTH,500,11,500,11
 Mo: model at 55%+ and above the price,player_sim_recalibrated,PRICE ONLY,500,11,500,11,0.00991,0.50188
 Mo: model at 55%+ and above the price,player_sim_recalibrated,MODEL ONLY,3674,11,3674,11,-0.01489,0.50864
 Mo: model at 55%+ and above the price,player_sim_recalibrated,NEITHER,1825,11,1825,11,-0.01793,0.52556
+"Market EV M1: any better price, two or more other books",player_sim_recalibrated,BOTH,470,11,470,11,0.00715,0.46688
+"Market EV M1: any better price, two or more other books",player_sim_recalibrated,MODEL ONLY,4393,11,4393,11,-0.01416,0.48311
+"Screener: one or more signals, none against",player_sim_recalibrated,BOTH,118,11,118,11,0.00934,0.53607
+"Screener: one or more signals, none against",player_sim_recalibrated,MODEL ONLY,1638,11,1638,11,-0.02301,0.54650
+"Screener: two or more signals, none against",player_sim_recalibrated,BOTH,99,11,99,11,0.01016,0.53761
+"Screener: two or more signals, none against",player_sim_recalibrated,MODEL ONLY,1262,11,1262,11,-0.02287,0.55039
+Screener: the 3 strongest each week,player_sim_recalibrated,BOTH,2,2,2,2,0.00280,0.57289
+Screener: the 3 strongest each week,player_sim_recalibrated,MODEL ONLY,30,11,30,11,-0.02163,0.58640
+Screener: the 5 strongest each week,player_sim_recalibrated,BOTH,2,2,2,2,0.00280,0.57289
+Screener: the 5 strongest each week,player_sim_recalibrated,MODEL ONLY,47,11,47,11,-0.02337,0.58011
+Screener: the 10 strongest each week,player_sim_recalibrated,BOTH,8,6,8,6,0.01015,0.54145
+Screener: the 10 strongest each week,player_sim_recalibrated,MODEL ONLY,102,11,102,11,-0.02243,0.56517
+Screener: the 20 strongest each week,player_sim_recalibrated,BOTH,23,11,23,11,0.00892,0.53951
+Screener: the 20 strongest each week,player_sim_recalibrated,MODEL ONLY,211,11,211,11,-0.02132,0.56442
 Fair-price flags: Novig 3%+ better than two or more books,player_sim_recalibrated,BOTH,9,4,9,4,0.02287,0.45132
 Fair-price flags: Novig 3%+ better than two or more books,player_sim_recalibrated,MODEL ONLY,9,4,9,4,0.02287,0.45132
 Teammate out: overs for the players left,player_sim_recalibrated,BOTH,19,8,19,8,0.01725,0.45009
@@ -3323,6 +3729,20 @@ Mo: model at 55%+ and above the price,r_lgbm,BOTH,397,11,397,11,0.00894,0.49786
 Mo: model at 55%+ and above the price,r_lgbm,PRICE ONLY,397,11,397,11,0.00894,0.49786
 Mo: model at 55%+ and above the price,r_lgbm,MODEL ONLY,3035,11,3035,11,-0.01439,0.52865
 Mo: model at 55%+ and above the price,r_lgbm,NEITHER,1539,11,1539,11,-0.01837,0.54070
+"Market EV M1: any better price, two or more other books",r_lgbm,BOTH,338,11,338,11,0.00692,0.47010
+"Market EV M1: any better price, two or more other books",r_lgbm,MODEL ONLY,3168,11,3168,11,-0.01362,0.49783
+"Screener: one or more signals, none against",r_lgbm,BOTH,80,11,80,11,0.00809,0.53486
+"Screener: one or more signals, none against",r_lgbm,MODEL ONLY,1187,11,1187,11,-0.02328,0.54578
+"Screener: two or more signals, none against",r_lgbm,BOTH,64,11,64,11,0.00842,0.53574
+"Screener: two or more signals, none against",r_lgbm,MODEL ONLY,841,11,841,11,-0.02257,0.54917
+Screener: the 3 strongest each week,r_lgbm,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,r_lgbm,MODEL ONLY,30,11,30,11,-0.02321,0.58818
+Screener: the 5 strongest each week,r_lgbm,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,r_lgbm,MODEL ONLY,46,11,46,11,-0.02153,0.58001
+Screener: the 10 strongest each week,r_lgbm,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,r_lgbm,MODEL ONLY,97,11,97,11,-0.02213,0.56462
+Screener: the 20 strongest each week,r_lgbm,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,r_lgbm,MODEL ONLY,188,11,188,11,-0.02190,0.55951
 Fair-price flags: Novig 3%+ better than two or more books,r_lgbm,BOTH,5,3,5,3,0.01926,0.45349
 Fair-price flags: Novig 3%+ better than two or more books,r_lgbm,MODEL ONLY,5,3,5,3,0.01926,0.45349
 Teammate out: overs for the players left,r_lgbm,BOTH,12,7,12,7,0.01127,0.47336
@@ -3435,6 +3855,20 @@ Mo: model at 55%+ and above the price,recalibrated projection,BOTH,418,11,418,11
 Mo: model at 55%+ and above the price,recalibrated projection,PRICE ONLY,418,11,418,11,0.00898,0.50249
 Mo: model at 55%+ and above the price,recalibrated projection,MODEL ONLY,3227,11,3227,11,-0.01422,0.52667
 Mo: model at 55%+ and above the price,recalibrated projection,NEITHER,1618,11,1618,11,-0.01829,0.54058
+"Market EV M1: any better price, two or more other books",recalibrated projection,BOTH,349,11,349,11,0.00711,0.47064
+"Market EV M1: any better price, two or more other books",recalibrated projection,MODEL ONLY,3290,11,3290,11,-0.01386,0.49710
+"Screener: one or more signals, none against",recalibrated projection,BOTH,97,11,97,11,0.00782,0.53534
+"Screener: one or more signals, none against",recalibrated projection,MODEL ONLY,1336,11,1336,11,-0.02327,0.54676
+"Screener: two or more signals, none against",recalibrated projection,BOTH,78,11,78,11,0.00809,0.53675
+"Screener: two or more signals, none against",recalibrated projection,MODEL ONLY,945,11,945,11,-0.02252,0.55096
+Screener: the 3 strongest each week,recalibrated projection,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,recalibrated projection,MODEL ONLY,31,11,31,11,-0.02295,0.58986
+Screener: the 5 strongest each week,recalibrated projection,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,recalibrated projection,MODEL ONLY,52,11,52,11,-0.02284,0.58256
+Screener: the 10 strongest each week,recalibrated projection,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,recalibrated projection,MODEL ONLY,106,11,106,11,-0.02267,0.56720
+Screener: the 20 strongest each week,recalibrated projection,BOTH,20,11,20,11,0.00795,0.53819
+Screener: the 20 strongest each week,recalibrated projection,MODEL ONLY,208,11,208,11,-0.02209,0.56107
 Fair-price flags: Novig 3%+ better than two or more books,recalibrated projection,BOTH,8,3,8,3,0.02251,0.43931
 Fair-price flags: Novig 3%+ better than two or more books,recalibrated projection,MODEL ONLY,8,3,8,3,0.02251,0.43931
 Teammate out: overs for the players left,recalibrated projection,BOTH,12,8,12,8,0.01222,0.48632
@@ -3547,6 +3981,20 @@ Mo: model at 55%+ and above the price,ridge_v1,BOTH,375,11,375,11,0.00883,0.5002
 Mo: model at 55%+ and above the price,ridge_v1,PRICE ONLY,375,11,375,11,0.00883,0.50023
 Mo: model at 55%+ and above the price,ridge_v1,MODEL ONLY,3062,11,3062,11,-0.01461,0.52946
 Mo: model at 55%+ and above the price,ridge_v1,NEITHER,1553,11,1553,11,-0.01889,0.54350
+"Market EV M1: any better price, two or more other books",ridge_v1,BOTH,334,11,334,11,0.00718,0.46861
+"Market EV M1: any better price, two or more other books",ridge_v1,MODEL ONLY,3211,11,3211,11,-0.01368,0.49692
+"Screener: one or more signals, none against",ridge_v1,BOTH,81,11,81,11,0.00792,0.53501
+"Screener: one or more signals, none against",ridge_v1,MODEL ONLY,1193,11,1193,11,-0.02312,0.54589
+"Screener: two or more signals, none against",ridge_v1,BOTH,64,11,64,11,0.00823,0.53622
+"Screener: two or more signals, none against",ridge_v1,MODEL ONLY,846,11,846,11,-0.02247,0.54955
+Screener: the 3 strongest each week,ridge_v1,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,ridge_v1,MODEL ONLY,30,11,30,11,-0.02331,0.58921
+Screener: the 5 strongest each week,ridge_v1,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,ridge_v1,MODEL ONLY,46,11,46,11,-0.02159,0.58068
+Screener: the 10 strongest each week,ridge_v1,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,ridge_v1,MODEL ONLY,98,11,98,11,-0.02195,0.56502
+Screener: the 20 strongest each week,ridge_v1,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,ridge_v1,MODEL ONLY,188,11,188,11,-0.02159,0.56035
 Fair-price flags: Novig 3%+ better than two or more books,ridge_v1,BOTH,5,3,5,3,0.02440,0.45990
 Fair-price flags: Novig 3%+ better than two or more books,ridge_v1,MODEL ONLY,5,3,5,3,0.02440,0.45990
 Teammate out: overs for the players left,ridge_v1,BOTH,13,8,13,8,0.00864,0.46297
@@ -3659,6 +4107,20 @@ Mo: model at 55%+ and above the price,ridge_v2,BOTH,380,11,380,11,0.00867,0.4994
 Mo: model at 55%+ and above the price,ridge_v2,PRICE ONLY,380,11,380,11,0.00867,0.49943
 Mo: model at 55%+ and above the price,ridge_v2,MODEL ONLY,3063,11,3063,11,-0.01455,0.52967
 Mo: model at 55%+ and above the price,ridge_v2,NEITHER,1549,11,1549,11,-0.01878,0.54303
+"Market EV M1: any better price, two or more other books",ridge_v2,BOTH,337,11,337,11,0.00717,0.46977
+"Market EV M1: any better price, two or more other books",ridge_v2,MODEL ONLY,3200,11,3200,11,-0.01370,0.49733
+"Screener: one or more signals, none against",ridge_v2,BOTH,76,11,76,11,0.00822,0.53523
+"Screener: one or more signals, none against",ridge_v2,MODEL ONLY,1179,11,1179,11,-0.02321,0.54581
+"Screener: two or more signals, none against",ridge_v2,BOTH,61,11,61,11,0.00837,0.53658
+"Screener: two or more signals, none against",ridge_v2,MODEL ONLY,836,11,836,11,-0.02253,0.54953
+Screener: the 3 strongest each week,ridge_v2,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,ridge_v2,MODEL ONLY,30,11,30,11,-0.02331,0.58921
+Screener: the 5 strongest each week,ridge_v2,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,ridge_v2,MODEL ONLY,45,11,45,11,-0.02185,0.58029
+Screener: the 10 strongest each week,ridge_v2,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,ridge_v2,MODEL ONLY,97,11,97,11,-0.02208,0.56467
+Screener: the 20 strongest each week,ridge_v2,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,ridge_v2,MODEL ONLY,188,11,188,11,-0.02172,0.55998
 Fair-price flags: Novig 3%+ better than two or more books,ridge_v2,BOTH,5,3,5,3,0.02440,0.45990
 Fair-price flags: Novig 3%+ better than two or more books,ridge_v2,MODEL ONLY,5,3,5,3,0.02440,0.45990
 Teammate out: overs for the players left,ridge_v2,BOTH,13,8,13,8,0.00864,0.46297
@@ -3771,6 +4233,20 @@ Mo: model at 55%+ and above the price,ridge_v2_open,BOTH,386,11,386,11,0.00882,0
 Mo: model at 55%+ and above the price,ridge_v2_open,PRICE ONLY,386,11,386,11,0.00882,0.49963
 Mo: model at 55%+ and above the price,ridge_v2_open,MODEL ONLY,3065,11,3065,11,-0.01447,0.52931
 Mo: model at 55%+ and above the price,ridge_v2_open,NEITHER,1554,11,1554,11,-0.01875,0.54292
+"Market EV M1: any better price, two or more other books",ridge_v2_open,BOTH,339,11,339,11,0.00717,0.46982
+"Market EV M1: any better price, two or more other books",ridge_v2_open,MODEL ONLY,3211,11,3211,11,-0.01374,0.49743
+"Screener: one or more signals, none against",ridge_v2_open,BOTH,79,11,79,11,0.00817,0.53527
+"Screener: one or more signals, none against",ridge_v2_open,MODEL ONLY,1190,11,1190,11,-0.02314,0.54565
+"Screener: two or more signals, none against",ridge_v2_open,BOTH,64,11,64,11,0.00830,0.53656
+"Screener: two or more signals, none against",ridge_v2_open,MODEL ONLY,843,11,843,11,-0.02247,0.54933
+Screener: the 3 strongest each week,ridge_v2_open,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,ridge_v2_open,MODEL ONLY,29,11,29,11,-0.02364,0.59131
+Screener: the 5 strongest each week,ridge_v2_open,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,ridge_v2_open,MODEL ONLY,45,11,45,11,-0.02177,0.58029
+Screener: the 10 strongest each week,ridge_v2_open,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,ridge_v2_open,MODEL ONLY,97,11,97,11,-0.02204,0.56467
+Screener: the 20 strongest each week,ridge_v2_open,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,ridge_v2_open,MODEL ONLY,189,11,189,11,-0.02168,0.55978
 Fair-price flags: Novig 3%+ better than two or more books,ridge_v2_open,BOTH,5,3,5,3,0.02440,0.45990
 Fair-price flags: Novig 3%+ better than two or more books,ridge_v2_open,MODEL ONLY,5,3,5,3,0.02440,0.45990
 Teammate out: overs for the players left,ridge_v2_open,BOTH,13,8,13,8,0.00864,0.46297
@@ -3883,6 +4359,20 @@ Mo: model at 55%+ and above the price,ridge_v3,BOTH,379,11,379,11,0.00897,0.4994
 Mo: model at 55%+ and above the price,ridge_v3,PRICE ONLY,379,11,379,11,0.00897,0.49940
 Mo: model at 55%+ and above the price,ridge_v3,MODEL ONLY,3054,11,3054,11,-0.01449,0.53023
 Mo: model at 55%+ and above the price,ridge_v3,NEITHER,1553,11,1553,11,-0.01874,0.54298
+"Market EV M1: any better price, two or more other books",ridge_v3,BOTH,339,11,339,11,0.00718,0.47049
+"Market EV M1: any better price, two or more other books",ridge_v3,MODEL ONLY,3203,11,3203,11,-0.01375,0.49765
+"Screener: one or more signals, none against",ridge_v3,BOTH,78,11,78,11,0.00808,0.53511
+"Screener: one or more signals, none against",ridge_v3,MODEL ONLY,1169,11,1169,11,-0.02326,0.54625
+"Screener: two or more signals, none against",ridge_v3,BOTH,62,11,62,11,0.00841,0.53655
+"Screener: two or more signals, none against",ridge_v3,MODEL ONLY,832,11,832,11,-0.02261,0.55000
+Screener: the 3 strongest each week,ridge_v3,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,ridge_v3,MODEL ONLY,30,11,30,11,-0.02331,0.58921
+Screener: the 5 strongest each week,ridge_v3,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,ridge_v3,MODEL ONLY,45,11,45,11,-0.02185,0.58029
+Screener: the 10 strongest each week,ridge_v3,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,ridge_v3,MODEL ONLY,97,11,97,11,-0.02208,0.56467
+Screener: the 20 strongest each week,ridge_v3,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,ridge_v3,MODEL ONLY,189,11,189,11,-0.02184,0.55992
 Fair-price flags: Novig 3%+ better than two or more books,ridge_v3,BOTH,5,3,5,3,0.02440,0.45990
 Fair-price flags: Novig 3%+ better than two or more books,ridge_v3,MODEL ONLY,5,3,5,3,0.02440,0.45990
 Teammate out: overs for the players left,ridge_v3,BOTH,12,7,12,7,0.00914,0.46936
@@ -3995,6 +4485,20 @@ Mo: model at 55%+ and above the price,ridge_v3_int,BOTH,380,11,380,11,0.00903,0.
 Mo: model at 55%+ and above the price,ridge_v3_int,PRICE ONLY,380,11,380,11,0.00903,0.49869
 Mo: model at 55%+ and above the price,ridge_v3_int,MODEL ONLY,3083,11,3083,11,-0.01454,0.53001
 Mo: model at 55%+ and above the price,ridge_v3_int,NEITHER,1573,11,1573,11,-0.01882,0.54292
+"Market EV M1: any better price, two or more other books",ridge_v3_int,BOTH,338,11,338,11,0.00720,0.46956
+"Market EV M1: any better price, two or more other books",ridge_v3_int,MODEL ONLY,3217,11,3217,11,-0.01376,0.49806
+"Screener: one or more signals, none against",ridge_v3_int,BOTH,78,11,78,11,0.00802,0.53503
+"Screener: one or more signals, none against",ridge_v3_int,MODEL ONLY,1176,11,1176,11,-0.02337,0.54609
+"Screener: two or more signals, none against",ridge_v3_int,BOTH,61,11,61,11,0.00845,0.53634
+"Screener: two or more signals, none against",ridge_v3_int,MODEL ONLY,832,11,832,11,-0.02280,0.54973
+Screener: the 3 strongest each week,ridge_v3_int,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,ridge_v3_int,MODEL ONLY,29,11,29,11,-0.02359,0.58745
+Screener: the 5 strongest each week,ridge_v3_int,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,ridge_v3_int,MODEL ONLY,45,11,45,11,-0.02264,0.57894
+Screener: the 10 strongest each week,ridge_v3_int,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,ridge_v3_int,MODEL ONLY,97,11,97,11,-0.02244,0.56405
+Screener: the 20 strongest each week,ridge_v3_int,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,ridge_v3_int,MODEL ONLY,190,11,190,11,-0.02202,0.55992
 Fair-price flags: Novig 3%+ better than two or more books,ridge_v3_int,BOTH,5,3,5,3,0.02440,0.45990
 Fair-price flags: Novig 3%+ better than two or more books,ridge_v3_int,MODEL ONLY,5,3,5,3,0.02440,0.45990
 Teammate out: overs for the players left,ridge_v3_int,BOTH,13,8,13,8,0.00864,0.46297
@@ -4107,6 +4611,20 @@ Mo: model at 55%+ and above the price,stack_eq_v2,BOTH,393,11,393,11,0.00901,0.5
 Mo: model at 55%+ and above the price,stack_eq_v2,PRICE ONLY,393,11,393,11,0.00901,0.50235
 Mo: model at 55%+ and above the price,stack_eq_v2,MODEL ONLY,3057,11,3057,11,-0.01449,0.53078
 Mo: model at 55%+ and above the price,stack_eq_v2,NEITHER,1533,11,1533,11,-0.01900,0.54516
+"Market EV M1: any better price, two or more other books",stack_eq_v2,BOTH,348,11,348,11,0.00682,0.47015
+"Market EV M1: any better price, two or more other books",stack_eq_v2,MODEL ONLY,3200,11,3200,11,-0.01376,0.49827
+"Screener: one or more signals, none against",stack_eq_v2,BOTH,92,11,92,11,0.00775,0.53571
+"Screener: one or more signals, none against",stack_eq_v2,MODEL ONLY,1269,11,1269,11,-0.02316,0.54594
+"Screener: two or more signals, none against",stack_eq_v2,BOTH,74,11,74,11,0.00792,0.53705
+"Screener: two or more signals, none against",stack_eq_v2,MODEL ONLY,910,11,910,11,-0.02252,0.54977
+Screener: the 3 strongest each week,stack_eq_v2,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,stack_eq_v2,MODEL ONLY,31,11,31,11,-0.02295,0.58986
+Screener: the 5 strongest each week,stack_eq_v2,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,stack_eq_v2,MODEL ONLY,49,11,49,11,-0.02159,0.58108
+Screener: the 10 strongest each week,stack_eq_v2,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,stack_eq_v2,MODEL ONLY,101,11,101,11,-0.02200,0.56526
+Screener: the 20 strongest each week,stack_eq_v2,BOTH,20,11,20,11,0.00795,0.53819
+Screener: the 20 strongest each week,stack_eq_v2,MODEL ONLY,199,11,199,11,-0.02169,0.55998
 Fair-price flags: Novig 3%+ better than two or more books,stack_eq_v2,BOTH,6,3,6,3,0.01965,0.46207
 Fair-price flags: Novig 3%+ better than two or more books,stack_eq_v2,MODEL ONLY,6,3,6,3,0.01965,0.46207
 Teammate out: overs for the players left,stack_eq_v2,BOTH,12,8,12,8,0.00978,0.48681
@@ -4219,6 +4737,20 @@ Mo: model at 55%+ and above the price,stack_v2,BOTH,384,11,384,11,0.00878,0.5013
 Mo: model at 55%+ and above the price,stack_v2,PRICE ONLY,384,11,384,11,0.00878,0.50131
 Mo: model at 55%+ and above the price,stack_v2,MODEL ONLY,3024,11,3024,11,-0.01473,0.53217
 Mo: model at 55%+ and above the price,stack_v2,NEITHER,1521,11,1521,11,-0.01894,0.54526
+"Market EV M1: any better price, two or more other books",stack_v2,BOTH,344,11,344,11,0.00697,0.47088
+"Market EV M1: any better price, two or more other books",stack_v2,MODEL ONLY,3187,11,3187,11,-0.01379,0.49879
+"Screener: one or more signals, none against",stack_v2,BOTH,85,11,85,11,0.00797,0.53623
+"Screener: one or more signals, none against",stack_v2,MODEL ONLY,1238,11,1238,11,-0.02339,0.54692
+"Screener: two or more signals, none against",stack_v2,BOTH,69,11,69,11,0.00818,0.53734
+"Screener: two or more signals, none against",stack_v2,MODEL ONLY,887,11,887,11,-0.02262,0.55087
+Screener: the 3 strongest each week,stack_v2,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,stack_v2,MODEL ONLY,31,11,31,11,-0.02295,0.58986
+Screener: the 5 strongest each week,stack_v2,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,stack_v2,MODEL ONLY,47,11,47,11,-0.02139,0.58129
+Screener: the 10 strongest each week,stack_v2,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,stack_v2,MODEL ONLY,98,11,98,11,-0.02206,0.56540
+Screener: the 20 strongest each week,stack_v2,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,stack_v2,MODEL ONLY,195,11,195,11,-0.02187,0.56060
 Fair-price flags: Novig 3%+ better than two or more books,stack_v2,BOTH,6,3,6,3,0.02342,0.45742
 Fair-price flags: Novig 3%+ better than two or more books,stack_v2,MODEL ONLY,6,3,6,3,0.02342,0.45742
 Teammate out: overs for the players left,stack_v2,BOTH,13,7,13,7,0.00895,0.47418
@@ -4331,6 +4863,20 @@ Mo: model at 55%+ and above the price,w6,BOTH,374,11,374,11,0.00901,0.49994
 Mo: model at 55%+ and above the price,w6,PRICE ONLY,374,11,374,11,0.00901,0.49994
 Mo: model at 55%+ and above the price,w6,MODEL ONLY,3030,11,3030,11,-0.01461,0.53007
 Mo: model at 55%+ and above the price,w6,NEITHER,1541,11,1541,11,-0.01886,0.54361
+"Market EV M1: any better price, two or more other books",w6,BOTH,336,11,336,11,0.00729,0.46864
+"Market EV M1: any better price, two or more other books",w6,MODEL ONLY,3195,11,3195,11,-0.01376,0.49726
+"Screener: one or more signals, none against",w6,BOTH,76,11,76,11,0.00821,0.53504
+"Screener: one or more signals, none against",w6,MODEL ONLY,1167,11,1167,11,-0.02349,0.54600
+"Screener: two or more signals, none against",w6,BOTH,61,11,61,11,0.00845,0.53634
+"Screener: two or more signals, none against",w6,MODEL ONLY,827,11,827,11,-0.02275,0.54970
+Screener: the 3 strongest each week,w6,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,w6,MODEL ONLY,30,11,30,11,-0.02331,0.58921
+Screener: the 5 strongest each week,w6,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,w6,MODEL ONLY,45,11,45,11,-0.02185,0.58029
+Screener: the 10 strongest each week,w6,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,w6,MODEL ONLY,98,11,98,11,-0.02233,0.56456
+Screener: the 20 strongest each week,w6,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,w6,MODEL ONLY,189,11,189,11,-0.02204,0.55997
 Fair-price flags: Novig 3%+ better than two or more books,w6,BOTH,5,3,5,3,0.02440,0.45990
 Fair-price flags: Novig 3%+ better than two or more books,w6,MODEL ONLY,5,3,5,3,0.02440,0.45990
 Teammate out: overs for the players left,w6,BOTH,14,7,14,7,0.00890,0.46466
@@ -4443,6 +4989,20 @@ Mo: model at 55%+ and above the price,win10,BOTH,376,11,376,11,0.00907,0.50014
 Mo: model at 55%+ and above the price,win10,PRICE ONLY,376,11,376,11,0.00907,0.50014
 Mo: model at 55%+ and above the price,win10,MODEL ONLY,3090,11,3090,11,-0.01451,0.52965
 Mo: model at 55%+ and above the price,win10,NEITHER,1561,11,1561,11,-0.01883,0.54234
+"Market EV M1: any better price, two or more other books",win10,BOTH,337,11,337,11,0.00728,0.46977
+"Market EV M1: any better price, two or more other books",win10,MODEL ONLY,3227,11,3227,11,-0.01381,0.49774
+"Screener: one or more signals, none against",win10,BOTH,77,11,77,11,0.00809,0.53529
+"Screener: one or more signals, none against",win10,MODEL ONLY,1163,11,1163,11,-0.02326,0.54620
+"Screener: two or more signals, none against",win10,BOTH,62,11,62,11,0.00829,0.53663
+"Screener: two or more signals, none against",win10,MODEL ONLY,830,11,830,11,-0.02255,0.54971
+Screener: the 3 strongest each week,win10,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,win10,MODEL ONLY,30,11,30,11,-0.02331,0.58921
+Screener: the 5 strongest each week,win10,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,win10,MODEL ONLY,46,11,46,11,-0.02248,0.58028
+Screener: the 10 strongest each week,win10,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,win10,MODEL ONLY,99,11,99,11,-0.02261,0.56471
+Screener: the 20 strongest each week,win10,BOTH,19,11,19,11,0.00834,0.53859
+Screener: the 20 strongest each week,win10,MODEL ONLY,189,11,189,11,-0.02184,0.55919
 Fair-price flags: Novig 3%+ better than two or more books,win10,BOTH,5,3,5,3,0.02440,0.45990
 Fair-price flags: Novig 3%+ better than two or more books,win10,MODEL ONLY,5,3,5,3,0.02440,0.45990
 Teammate out: overs for the players left,win10,BOTH,13,7,13,7,0.00928,0.46679
@@ -4555,6 +5115,20 @@ Mo: model at 55%+ and above the price,wins,BOTH,382,11,382,11,0.00908,0.49994
 Mo: model at 55%+ and above the price,wins,PRICE ONLY,382,11,382,11,0.00908,0.49994
 Mo: model at 55%+ and above the price,wins,MODEL ONLY,3066,11,3066,11,-0.01461,0.53112
 Mo: model at 55%+ and above the price,wins,NEITHER,1556,11,1556,11,-0.01885,0.54362
+"Market EV M1: any better price, two or more other books",wins,BOTH,340,11,340,11,0.00718,0.47039
+"Market EV M1: any better price, two or more other books",wins,MODEL ONLY,3197,11,3197,11,-0.01381,0.49799
+"Screener: one or more signals, none against",wins,BOTH,78,11,78,11,0.00808,0.53511
+"Screener: one or more signals, none against",wins,MODEL ONLY,1167,11,1167,11,-0.02325,0.54618
+"Screener: two or more signals, none against",wins,BOTH,62,11,62,11,0.00841,0.53655
+"Screener: two or more signals, none against",wins,MODEL ONLY,832,11,832,11,-0.02258,0.54989
+Screener: the 3 strongest each week,wins,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,wins,MODEL ONLY,30,11,30,11,-0.02331,0.58921
+Screener: the 5 strongest each week,wins,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,wins,MODEL ONLY,45,11,45,11,-0.02185,0.58029
+Screener: the 10 strongest each week,wins,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,wins,MODEL ONLY,97,11,97,11,-0.02208,0.56467
+Screener: the 20 strongest each week,wins,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,wins,MODEL ONLY,188,11,188,11,-0.02166,0.55969
 Fair-price flags: Novig 3%+ better than two or more books,wins,BOTH,5,3,5,3,0.02440,0.45990
 Fair-price flags: Novig 3%+ better than two or more books,wins,MODEL ONLY,5,3,5,3,0.02440,0.45990
 Teammate out: overs for the players left,wins,BOTH,12,7,12,7,0.00914,0.46936
@@ -4667,6 +5241,20 @@ Mo: model at 55%+ and above the price,xgb_huber_oa,BOTH,407,11,407,11,0.00926,0.
 Mo: model at 55%+ and above the price,xgb_huber_oa,PRICE ONLY,407,11,407,11,0.00926,0.49701
 Mo: model at 55%+ and above the price,xgb_huber_oa,MODEL ONLY,3148,11,3148,11,-0.01417,0.52705
 Mo: model at 55%+ and above the price,xgb_huber_oa,NEITHER,1595,11,1595,11,-0.01820,0.54039
+"Market EV M1: any better price, two or more other books",xgb_huber_oa,BOTH,354,11,354,11,0.00688,0.46992
+"Market EV M1: any better price, two or more other books",xgb_huber_oa,MODEL ONLY,3263,11,3263,11,-0.01377,0.49788
+"Screener: one or more signals, none against",xgb_huber_oa,BOTH,85,11,85,11,0.01023,0.53475
+"Screener: one or more signals, none against",xgb_huber_oa,MODEL ONLY,1198,11,1198,11,-0.02310,0.54592
+"Screener: two or more signals, none against",xgb_huber_oa,BOTH,69,11,69,11,0.01096,0.53552
+"Screener: two or more signals, none against",xgb_huber_oa,MODEL ONLY,842,11,842,11,-0.02196,0.54867
+Screener: the 3 strongest each week,xgb_huber_oa,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,xgb_huber_oa,MODEL ONLY,29,11,29,11,-0.02287,0.58980
+Screener: the 5 strongest each week,xgb_huber_oa,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,xgb_huber_oa,MODEL ONLY,46,11,46,11,-0.02172,0.58181
+Screener: the 10 strongest each week,xgb_huber_oa,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,xgb_huber_oa,MODEL ONLY,96,11,96,11,-0.02178,0.56487
+Screener: the 20 strongest each week,xgb_huber_oa,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,xgb_huber_oa,MODEL ONLY,187,11,187,11,-0.02179,0.55967
 Fair-price flags: Novig 3%+ better than two or more books,xgb_huber_oa,BOTH,6,3,6,3,0.01960,0.44707
 Fair-price flags: Novig 3%+ better than two or more books,xgb_huber_oa,MODEL ONLY,6,3,6,3,0.01960,0.44707
 Teammate out: overs for the players left,xgb_huber_oa,BOTH,11,7,11,7,0.01146,0.48642
@@ -4779,6 +5367,20 @@ Mo: model at 55%+ and above the price,xgb_v1,BOTH,414,11,414,11,0.00924,0.49779
 Mo: model at 55%+ and above the price,xgb_v1,PRICE ONLY,414,11,414,11,0.00924,0.49779
 Mo: model at 55%+ and above the price,xgb_v1,MODEL ONLY,3115,11,3115,11,-0.01399,0.52581
 Mo: model at 55%+ and above the price,xgb_v1,NEITHER,1587,11,1587,11,-0.01834,0.53948
+"Market EV M1: any better price, two or more other books",xgb_v1,BOTH,360,11,360,11,0.00679,0.46862
+"Market EV M1: any better price, two or more other books",xgb_v1,MODEL ONLY,3251,11,3251,11,-0.01368,0.49684
+"Screener: one or more signals, none against",xgb_v1,BOTH,89,11,89,11,0.01000,0.53461
+"Screener: one or more signals, none against",xgb_v1,MODEL ONLY,1224,11,1224,11,-0.02302,0.54543
+"Screener: two or more signals, none against",xgb_v1,BOTH,73,11,73,11,0.01065,0.53530
+"Screener: two or more signals, none against",xgb_v1,MODEL ONLY,861,11,861,11,-0.02196,0.54843
+Screener: the 3 strongest each week,xgb_v1,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,xgb_v1,MODEL ONLY,29,11,29,11,-0.02287,0.58980
+Screener: the 5 strongest each week,xgb_v1,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,xgb_v1,MODEL ONLY,46,11,46,11,-0.02172,0.58181
+Screener: the 10 strongest each week,xgb_v1,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,xgb_v1,MODEL ONLY,96,11,96,11,-0.02178,0.56487
+Screener: the 20 strongest each week,xgb_v1,BOTH,19,11,19,11,0.00835,0.53883
+Screener: the 20 strongest each week,xgb_v1,MODEL ONLY,190,11,190,11,-0.02175,0.55952
 Fair-price flags: Novig 3%+ better than two or more books,xgb_v1,BOTH,6,3,6,3,0.01960,0.44707
 Fair-price flags: Novig 3%+ better than two or more books,xgb_v1,MODEL ONLY,6,3,6,3,0.01960,0.44707
 Teammate out: overs for the players left,xgb_v1,BOTH,12,7,12,7,0.01091,0.47982
@@ -4891,6 +5493,20 @@ Mo: model at 55%+ and above the price,xgb_v2,BOTH,417,11,417,11,0.00923,0.49734
 Mo: model at 55%+ and above the price,xgb_v2,PRICE ONLY,417,11,417,11,0.00923,0.49734
 Mo: model at 55%+ and above the price,xgb_v2,MODEL ONLY,3103,11,3103,11,-0.01406,0.52707
 Mo: model at 55%+ and above the price,xgb_v2,NEITHER,1583,11,1583,11,-0.01841,0.54069
+"Market EV M1: any better price, two or more other books",xgb_v2,BOTH,357,11,357,11,0.00691,0.46882
+"Market EV M1: any better price, two or more other books",xgb_v2,MODEL ONLY,3235,11,3235,11,-0.01367,0.49678
+"Screener: one or more signals, none against",xgb_v2,BOTH,86,11,86,11,0.01020,0.53475
+"Screener: one or more signals, none against",xgb_v2,MODEL ONLY,1218,11,1218,11,-0.02314,0.54575
+"Screener: two or more signals, none against",xgb_v2,BOTH,70,11,70,11,0.01085,0.53548
+"Screener: two or more signals, none against",xgb_v2,MODEL ONLY,854,11,854,11,-0.02200,0.54868
+Screener: the 3 strongest each week,xgb_v2,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,xgb_v2,MODEL ONLY,28,11,28,11,-0.02264,0.58857
+Screener: the 5 strongest each week,xgb_v2,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,xgb_v2,MODEL ONLY,45,11,45,11,-0.02155,0.58087
+Screener: the 10 strongest each week,xgb_v2,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,xgb_v2,MODEL ONLY,95,11,95,11,-0.02170,0.56424
+Screener: the 20 strongest each week,xgb_v2,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,xgb_v2,MODEL ONLY,188,11,188,11,-0.02190,0.55945
 Fair-price flags: Novig 3%+ better than two or more books,xgb_v2,BOTH,6,3,6,3,0.01960,0.44707
 Fair-price flags: Novig 3%+ better than two or more books,xgb_v2,MODEL ONLY,6,3,6,3,0.01960,0.44707
 Teammate out: overs for the players left,xgb_v2,BOTH,10,7,10,7,0.00982,0.48201
@@ -5003,6 +5619,20 @@ Mo: model at 55%+ and above the price,xgb_v3,BOTH,423,11,423,11,0.00911,0.49721
 Mo: model at 55%+ and above the price,xgb_v3,PRICE ONLY,423,11,423,11,0.00911,0.49721
 Mo: model at 55%+ and above the price,xgb_v3,MODEL ONLY,3097,11,3097,11,-0.01403,0.52572
 Mo: model at 55%+ and above the price,xgb_v3,NEITHER,1571,11,1571,11,-0.01843,0.54103
+"Market EV M1: any better price, two or more other books",xgb_v3,BOTH,357,11,357,11,0.00695,0.46847
+"Market EV M1: any better price, two or more other books",xgb_v3,MODEL ONLY,3229,11,3229,11,-0.01369,0.49608
+"Screener: one or more signals, none against",xgb_v3,BOTH,87,11,87,11,0.01011,0.53463
+"Screener: one or more signals, none against",xgb_v3,MODEL ONLY,1201,11,1201,11,-0.02294,0.54546
+"Screener: two or more signals, none against",xgb_v3,BOTH,70,11,70,11,0.01085,0.53548
+"Screener: two or more signals, none against",xgb_v3,MODEL ONLY,848,11,848,11,-0.02196,0.54853
+Screener: the 3 strongest each week,xgb_v3,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,xgb_v3,MODEL ONLY,29,11,29,11,-0.02287,0.58980
+Screener: the 5 strongest each week,xgb_v3,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,xgb_v3,MODEL ONLY,46,11,46,11,-0.02172,0.58181
+Screener: the 10 strongest each week,xgb_v3,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,xgb_v3,MODEL ONLY,96,11,96,11,-0.02178,0.56487
+Screener: the 20 strongest each week,xgb_v3,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,xgb_v3,MODEL ONLY,186,11,186,11,-0.02167,0.55966
 Fair-price flags: Novig 3%+ better than two or more books,xgb_v3,BOTH,6,3,6,3,0.01960,0.44707
 Fair-price flags: Novig 3%+ better than two or more books,xgb_v3,MODEL ONLY,6,3,6,3,0.01960,0.44707
 Teammate out: overs for the players left,xgb_v3,BOTH,12,7,12,7,0.01091,0.47982
@@ -5115,6 +5745,20 @@ Mo: model at 55%+ and above the price,xgb_v3_deep,BOTH,416,11,416,11,0.00944,0.4
 Mo: model at 55%+ and above the price,xgb_v3_deep,PRICE ONLY,416,11,416,11,0.00944,0.49802
 Mo: model at 55%+ and above the price,xgb_v3_deep,MODEL ONLY,3161,11,3161,11,-0.01402,0.52875
 Mo: model at 55%+ and above the price,xgb_v3_deep,NEITHER,1611,11,1611,11,-0.01838,0.54066
+"Market EV M1: any better price, two or more other books",xgb_v3_deep,BOTH,350,11,350,11,0.00693,0.46999
+"Market EV M1: any better price, two or more other books",xgb_v3_deep,MODEL ONLY,3252,11,3252,11,-0.01388,0.49929
+"Screener: one or more signals, none against",xgb_v3_deep,BOTH,89,11,89,11,0.00969,0.53529
+"Screener: one or more signals, none against",xgb_v3_deep,MODEL ONLY,1199,11,1199,11,-0.02286,0.54634
+"Screener: two or more signals, none against",xgb_v3_deep,BOTH,72,11,72,11,0.01031,0.53627
+"Screener: two or more signals, none against",xgb_v3_deep,MODEL ONLY,848,11,848,11,-0.02181,0.54936
+Screener: the 3 strongest each week,xgb_v3_deep,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,xgb_v3_deep,MODEL ONLY,29,11,29,11,-0.02287,0.58980
+Screener: the 5 strongest each week,xgb_v3_deep,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,xgb_v3_deep,MODEL ONLY,45,11,45,11,-0.02200,0.58218
+Screener: the 10 strongest each week,xgb_v3_deep,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,xgb_v3_deep,MODEL ONLY,95,11,95,11,-0.02234,0.56587
+Screener: the 20 strongest each week,xgb_v3_deep,BOTH,19,11,19,11,0.00835,0.53883
+Screener: the 20 strongest each week,xgb_v3_deep,MODEL ONLY,187,11,187,11,-0.02200,0.56024
 Fair-price flags: Novig 3%+ better than two or more books,xgb_v3_deep,BOTH,6,3,6,3,0.01960,0.44707
 Fair-price flags: Novig 3%+ better than two or more books,xgb_v3_deep,MODEL ONLY,6,3,6,3,0.01960,0.44707
 Teammate out: overs for the players left,xgb_v3_deep,BOTH,9,7,9,7,0.01035,0.47139
@@ -5227,6 +5871,20 @@ Mo: model at 55%+ and above the price,xgb_v3_huber,BOTH,415,11,415,11,0.00920,0.
 Mo: model at 55%+ and above the price,xgb_v3_huber,PRICE ONLY,415,11,415,11,0.00920,0.49682
 Mo: model at 55%+ and above the price,xgb_v3_huber,MODEL ONLY,3149,11,3149,11,-0.01405,0.52666
 Mo: model at 55%+ and above the price,xgb_v3_huber,NEITHER,1587,11,1587,11,-0.01826,0.54017
+"Market EV M1: any better price, two or more other books",xgb_v3_huber,BOTH,352,11,352,11,0.00697,0.46975
+"Market EV M1: any better price, two or more other books",xgb_v3_huber,MODEL ONLY,3255,11,3255,11,-0.01378,0.49825
+"Screener: one or more signals, none against",xgb_v3_huber,BOTH,85,11,85,11,0.01027,0.53473
+"Screener: one or more signals, none against",xgb_v3_huber,MODEL ONLY,1204,11,1204,11,-0.02300,0.54578
+"Screener: two or more signals, none against",xgb_v3_huber,BOTH,68,11,68,11,0.01108,0.53562
+"Screener: two or more signals, none against",xgb_v3_huber,MODEL ONLY,844,11,844,11,-0.02200,0.54869
+Screener: the 3 strongest each week,xgb_v3_huber,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,xgb_v3_huber,MODEL ONLY,29,11,29,11,-0.02287,0.58980
+Screener: the 5 strongest each week,xgb_v3_huber,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,xgb_v3_huber,MODEL ONLY,46,11,46,11,-0.02172,0.58181
+Screener: the 10 strongest each week,xgb_v3_huber,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,xgb_v3_huber,MODEL ONLY,97,11,97,11,-0.02163,0.56451
+Screener: the 20 strongest each week,xgb_v3_huber,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,xgb_v3_huber,MODEL ONLY,186,11,186,11,-0.02177,0.55993
 Fair-price flags: Novig 3%+ better than two or more books,xgb_v3_huber,BOTH,6,3,6,3,0.01960,0.44707
 Fair-price flags: Novig 3%+ better than two or more books,xgb_v3_huber,MODEL ONLY,6,3,6,3,0.01960,0.44707
 Teammate out: overs for the players left,xgb_v3_huber,BOTH,10,7,10,7,0.00982,0.48201
@@ -5339,6 +5997,20 @@ Mo: model at 55%+ and above the price,xgb_v3_huber_35,BOTH,420,11,420,11,0.00916
 Mo: model at 55%+ and above the price,xgb_v3_huber_35,PRICE ONLY,420,11,420,11,0.00916,0.49645
 Mo: model at 55%+ and above the price,xgb_v3_huber_35,MODEL ONLY,3165,11,3165,11,-0.01407,0.52479
 Mo: model at 55%+ and above the price,xgb_v3_huber_35,NEITHER,1604,11,1604,11,-0.01851,0.53998
+"Market EV M1: any better price, two or more other books",xgb_v3_huber_35,BOTH,351,11,351,11,0.00683,0.46886
+"Market EV M1: any better price, two or more other books",xgb_v3_huber_35,MODEL ONLY,3259,11,3259,11,-0.01373,0.49669
+"Screener: one or more signals, none against",xgb_v3_huber_35,BOTH,87,11,87,11,0.01005,0.53463
+"Screener: one or more signals, none against",xgb_v3_huber_35,MODEL ONLY,1229,11,1229,11,-0.02312,0.54534
+"Screener: two or more signals, none against",xgb_v3_huber_35,BOTH,69,11,69,11,0.01093,0.53562
+"Screener: two or more signals, none against",xgb_v3_huber_35,MODEL ONLY,854,11,854,11,-0.02217,0.54846
+Screener: the 3 strongest each week,xgb_v3_huber_35,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,xgb_v3_huber_35,MODEL ONLY,30,11,30,11,-0.02321,0.58818
+Screener: the 5 strongest each week,xgb_v3_huber_35,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,xgb_v3_huber_35,MODEL ONLY,48,11,48,11,-0.02173,0.57985
+Screener: the 10 strongest each week,xgb_v3_huber_35,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,xgb_v3_huber_35,MODEL ONLY,97,11,97,11,-0.02175,0.56436
+Screener: the 20 strongest each week,xgb_v3_huber_35,BOTH,19,11,19,11,0.00835,0.53883
+Screener: the 20 strongest each week,xgb_v3_huber_35,MODEL ONLY,189,11,189,11,-0.02149,0.55906
 Fair-price flags: Novig 3%+ better than two or more books,xgb_v3_huber_35,BOTH,5,3,5,3,0.01926,0.45349
 Fair-price flags: Novig 3%+ better than two or more books,xgb_v3_huber_35,MODEL ONLY,5,3,5,3,0.01926,0.45349
 Teammate out: overs for the players left,xgb_v3_huber_35,BOTH,11,7,11,7,0.01146,0.48642
@@ -5451,6 +6123,20 @@ Mo: model at 55%+ and above the price,xgb_v3_shallow,BOTH,417,11,417,11,0.00933,
 Mo: model at 55%+ and above the price,xgb_v3_shallow,PRICE ONLY,417,11,417,11,0.00933,0.49791
 Mo: model at 55%+ and above the price,xgb_v3_shallow,MODEL ONLY,3107,11,3107,11,-0.01400,0.52716
 Mo: model at 55%+ and above the price,xgb_v3_shallow,NEITHER,1566,11,1566,11,-0.01837,0.54035
+"Market EV M1: any better price, two or more other books",xgb_v3_shallow,BOTH,358,11,358,11,0.00684,0.46992
+"Market EV M1: any better price, two or more other books",xgb_v3_shallow,MODEL ONLY,3202,11,3202,11,-0.01366,0.49790
+"Screener: one or more signals, none against",xgb_v3_shallow,BOTH,87,11,87,11,0.01023,0.53468
+"Screener: one or more signals, none against",xgb_v3_shallow,MODEL ONLY,1214,11,1214,11,-0.02316,0.54607
+"Screener: two or more signals, none against",xgb_v3_shallow,BOTH,70,11,70,11,0.01100,0.53554
+"Screener: two or more signals, none against",xgb_v3_shallow,MODEL ONLY,857,11,857,11,-0.02212,0.54917
+Screener: the 3 strongest each week,xgb_v3_shallow,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,xgb_v3_shallow,MODEL ONLY,29,11,29,11,-0.02287,0.58980
+Screener: the 5 strongest each week,xgb_v3_shallow,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,xgb_v3_shallow,MODEL ONLY,46,11,46,11,-0.02172,0.58181
+Screener: the 10 strongest each week,xgb_v3_shallow,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,xgb_v3_shallow,MODEL ONLY,97,11,97,11,-0.02222,0.56548
+Screener: the 20 strongest each week,xgb_v3_shallow,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,xgb_v3_shallow,MODEL ONLY,187,11,187,11,-0.02183,0.56015
 Fair-price flags: Novig 3%+ better than two or more books,xgb_v3_shallow,BOTH,7,3,7,3,0.01945,0.44678
 Fair-price flags: Novig 3%+ better than two or more books,xgb_v3_shallow,MODEL ONLY,7,3,7,3,0.01945,0.44678
 Teammate out: overs for the players left,xgb_v3_shallow,BOTH,11,7,11,7,0.00898,0.46429
@@ -5563,6 +6249,20 @@ Mo: model at 55%+ and above the price,props mix,BOTH,58,11,58,11,0.00769,0.54634
 Mo: model at 55%+ and above the price,props mix,PRICE ONLY,58,11,58,11,0.00769,0.54634
 Mo: model at 55%+ and above the price,props mix,MODEL ONLY,464,11,464,11,-0.01440,0.55920
 Mo: model at 55%+ and above the price,props mix,NEITHER,223,11,223,11,-0.01400,0.55648
+"Market EV M1: any better price, two or more other books",props mix,BOTH,243,11,243,11,0.00778,0.48053
+"Market EV M1: any better price, two or more other books",props mix,MODEL ONLY,1153,11,1153,11,-0.00929,0.51545
+"Screener: one or more signals, none against",props mix,BOTH,37,10,37,10,0.00893,0.53533
+"Screener: one or more signals, none against",props mix,MODEL ONLY,334,11,334,11,-0.02005,0.53699
+"Screener: two or more signals, none against",props mix,BOTH,30,8,30,8,0.00899,0.53739
+"Screener: two or more signals, none against",props mix,MODEL ONLY,238,11,238,11,-0.01940,0.53838
+Screener: the 3 strongest each week,props mix,BOTH,1,1,1,1,0.00117,0.53488
+Screener: the 3 strongest each week,props mix,MODEL ONLY,4,4,4,4,-0.01458,0.53564
+Screener: the 5 strongest each week,props mix,BOTH,1,1,1,1,0.00117,0.53488
+Screener: the 5 strongest each week,props mix,MODEL ONLY,9,5,9,5,-0.02282,0.54161
+Screener: the 10 strongest each week,props mix,BOTH,3,3,3,3,0.00651,0.52749
+Screener: the 10 strongest each week,props mix,MODEL ONLY,25,10,25,10,-0.01813,0.53747
+Screener: the 20 strongest each week,props mix,BOTH,10,5,10,5,0.00818,0.53896
+Screener: the 20 strongest each week,props mix,MODEL ONLY,52,11,52,11,-0.01531,0.54141
 Fair-price flags: Novig 3%+ better than two or more books,props mix,BOTH,9,4,9,4,0.02344,0.45243
 Fair-price flags: Novig 3%+ better than two or more books,props mix,MODEL ONLY,9,4,9,4,0.02344,0.45243
 Teammate out: overs for the players left,props mix,BOTH,26,9,26,9,0.00777,0.46025
@@ -5675,6 +6375,20 @@ Mo: model at 55%+ and above the price,two thirds of the models,BOTH,322,11,322,1
 Mo: model at 55%+ and above the price,two thirds of the models,PRICE ONLY,322,11,322,11,0.00898,0.50406
 Mo: model at 55%+ and above the price,two thirds of the models,MODEL ONLY,2521,11,2521,11,-0.01417,0.53100
 Mo: model at 55%+ and above the price,two thirds of the models,NEITHER,1287,11,1287,11,-0.01830,0.54207
+"Market EV M1: any better price, two or more other books",two thirds of the models,BOTH,315,11,315,11,0.00704,0.46842
+"Market EV M1: any better price, two or more other books",two thirds of the models,MODEL ONLY,2737,11,2737,11,-0.01316,0.49480
+"Screener: one or more signals, none against",two thirds of the models,BOTH,78,11,78,11,0.00808,0.53448
+"Screener: one or more signals, none against",two thirds of the models,MODEL ONLY,1090,11,1090,11,-0.02311,0.54564
+"Screener: two or more signals, none against",two thirds of the models,BOTH,63,11,63,11,0.00829,0.53515
+"Screener: two or more signals, none against",two thirds of the models,MODEL ONLY,793,11,793,11,-0.02228,0.54879
+Screener: the 3 strongest each week,two thirds of the models,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,two thirds of the models,MODEL ONLY,30,11,30,11,-0.02321,0.58818
+Screener: the 5 strongest each week,two thirds of the models,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,two thirds of the models,MODEL ONLY,46,11,46,11,-0.02153,0.58001
+Screener: the 10 strongest each week,two thirds of the models,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,two thirds of the models,MODEL ONLY,97,11,97,11,-0.02213,0.56462
+Screener: the 20 strongest each week,two thirds of the models,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,two thirds of the models,MODEL ONLY,185,11,185,11,-0.02185,0.55984
 Fair-price flags: Novig 3%+ better than two or more books,two thirds of the models,BOTH,4,3,4,3,0.01951,0.47811
 Fair-price flags: Novig 3%+ better than two or more books,two thirds of the models,MODEL ONLY,4,3,4,3,0.01951,0.47811
 Teammate out: overs for the players left,two thirds of the models,BOTH,10,7,10,7,0.00980,0.46497
@@ -5787,6 +6501,20 @@ Mo: model at 55%+ and above the price,A-1.0 and B-1.1 both,BOTH,232,11,232,11,0.
 Mo: model at 55%+ and above the price,A-1.0 and B-1.1 both,PRICE ONLY,232,11,232,11,0.00997,0.49982
 Mo: model at 55%+ and above the price,A-1.0 and B-1.1 both,MODEL ONLY,1811,11,1811,11,-0.01409,0.53131
 Mo: model at 55%+ and above the price,A-1.0 and B-1.1 both,NEITHER,926,11,926,11,-0.01875,0.54575
+"Market EV M1: any better price, two or more other books",A-1.0 and B-1.1 both,BOTH,218,11,218,11,0.00742,0.46419
+"Market EV M1: any better price, two or more other books",A-1.0 and B-1.1 both,MODEL ONLY,2030,11,2030,11,-0.01335,0.48963
+"Screener: one or more signals, none against",A-1.0 and B-1.1 both,BOTH,57,11,57,11,0.01085,0.53433
+"Screener: one or more signals, none against",A-1.0 and B-1.1 both,MODEL ONLY,784,11,784,11,-0.02218,0.54461
+"Screener: two or more signals, none against",A-1.0 and B-1.1 both,BOTH,46,11,46,11,0.01174,0.53594
+"Screener: two or more signals, none against",A-1.0 and B-1.1 both,MODEL ONLY,566,11,566,11,-0.02160,0.54749
+Screener: the 3 strongest each week,A-1.0 and B-1.1 both,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,A-1.0 and B-1.1 both,MODEL ONLY,22,10,22,10,-0.02161,0.58067
+Screener: the 5 strongest each week,A-1.0 and B-1.1 both,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,A-1.0 and B-1.1 both,MODEL ONLY,34,10,34,10,-0.02051,0.57612
+Screener: the 10 strongest each week,A-1.0 and B-1.1 both,BOTH,7,6,7,6,0.01164,0.54227
+Screener: the 10 strongest each week,A-1.0 and B-1.1 both,MODEL ONLY,70,11,70,11,-0.02176,0.56151
+Screener: the 20 strongest each week,A-1.0 and B-1.1 both,BOTH,13,9,13,9,0.00923,0.53841
+Screener: the 20 strongest each week,A-1.0 and B-1.1 both,MODEL ONLY,138,11,138,11,-0.02100,0.55724
 Fair-price flags: Novig 3%+ better than two or more books,A-1.0 and B-1.1 both,BOTH,3,3,3,3,0.01881,0.47083
 Fair-price flags: Novig 3%+ better than two or more books,A-1.0 and B-1.1 both,MODEL ONLY,3,3,3,3,0.01881,0.47083
 Teammate out: overs for the players left,A-1.0 and B-1.1 both,BOTH,13,6,13,6,0.00926,0.46526
@@ -5899,6 +6627,20 @@ Mo: model at 55%+ and above the price,"A-1.0, B-1.1 and props mix all",BOTH,14,6
 Mo: model at 55%+ and above the price,"A-1.0, B-1.1 and props mix all",PRICE ONLY,14,6,14,6,0.00740,0.54095
 Mo: model at 55%+ and above the price,"A-1.0, B-1.1 and props mix all",MODEL ONLY,131,11,131,11,-0.01467,0.54290
 Mo: model at 55%+ and above the price,"A-1.0, B-1.1 and props mix all",NEITHER,64,11,64,11,-0.01289,0.54251
+"Market EV M1: any better price, two or more other books","A-1.0, B-1.1 and props mix all",BOTH,50,10,50,10,0.00962,0.48965
+"Market EV M1: any better price, two or more other books","A-1.0, B-1.1 and props mix all",MODEL ONLY,278,11,278,11,-0.00978,0.51500
+"Screener: one or more signals, none against","A-1.0, B-1.1 and props mix all",BOTH,22,9,22,9,0.00836,0.53537
+"Screener: one or more signals, none against","A-1.0, B-1.1 and props mix all",MODEL ONLY,172,11,172,11,-0.01770,0.53365
+"Screener: two or more signals, none against","A-1.0, B-1.1 and props mix all",BOTH,18,7,18,7,0.00781,0.53609
+"Screener: two or more signals, none against","A-1.0, B-1.1 and props mix all",MODEL ONLY,129,11,129,11,-0.01722,0.53474
+Screener: the 3 strongest each week,"A-1.0, B-1.1 and props mix all",BOTH,0,0,0,0,,
+Screener: the 3 strongest each week,"A-1.0, B-1.1 and props mix all",MODEL ONLY,4,3,4,3,-0.02261,0.54661
+Screener: the 5 strongest each week,"A-1.0, B-1.1 and props mix all",BOTH,0,0,0,0,,
+Screener: the 5 strongest each week,"A-1.0, B-1.1 and props mix all",MODEL ONLY,8,4,8,4,-0.02316,0.54144
+Screener: the 10 strongest each week,"A-1.0, B-1.1 and props mix all",BOTH,2,2,2,2,0.00506,0.53051
+Screener: the 10 strongest each week,"A-1.0, B-1.1 and props mix all",MODEL ONLY,23,9,23,9,-0.01819,0.53708
+Screener: the 20 strongest each week,"A-1.0, B-1.1 and props mix all",BOTH,5,3,5,3,0.00742,0.53773
+Screener: the 20 strongest each week,"A-1.0, B-1.1 and props mix all",MODEL ONLY,40,11,40,11,-0.01672,0.53883
 Fair-price flags: Novig 3%+ better than two or more books,"A-1.0, B-1.1 and props mix all",BOTH,2,2,2,2,0.02000,0.46250
 Fair-price flags: Novig 3%+ better than two or more books,"A-1.0, B-1.1 and props mix all",MODEL ONLY,2,2,2,2,0.02000,0.46250
 Teammate out: overs for the players left,"A-1.0, B-1.1 and props mix all",BOTH,2,2,2,2,0.00823,0.46549
@@ -6011,6 +6753,20 @@ Mo: model at 55%+ and above the price,projection and player simulator both,BOTH,
 Mo: model at 55%+ and above the price,projection and player simulator both,PRICE ONLY,269,11,269,11,0.00919,0.50432
 Mo: model at 55%+ and above the price,projection and player simulator both,MODEL ONLY,2021,11,2021,11,-0.01398,0.53058
 Mo: model at 55%+ and above the price,projection and player simulator both,NEITHER,1037,11,1037,11,-0.01831,0.54247
+"Market EV M1: any better price, two or more other books",projection and player simulator both,BOTH,248,11,248,11,0.00737,0.46762
+"Market EV M1: any better price, two or more other books",projection and player simulator both,MODEL ONLY,2219,11,2219,11,-0.01346,0.49303
+"Screener: one or more signals, none against",projection and player simulator both,BOTH,82,11,82,11,0.00798,0.53432
+"Screener: one or more signals, none against",projection and player simulator both,MODEL ONLY,1047,11,1047,11,-0.02252,0.54340
+"Screener: two or more signals, none against",projection and player simulator both,BOTH,72,11,72,11,0.00812,0.53528
+"Screener: two or more signals, none against",projection and player simulator both,MODEL ONLY,837,11,837,11,-0.02216,0.54682
+Screener: the 3 strongest each week,projection and player simulator both,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,projection and player simulator both,MODEL ONLY,31,11,31,11,-0.02295,0.58986
+Screener: the 5 strongest each week,projection and player simulator both,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,projection and player simulator both,MODEL ONLY,52,11,52,11,-0.02284,0.58256
+Screener: the 10 strongest each week,projection and player simulator both,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,projection and player simulator both,MODEL ONLY,106,11,106,11,-0.02267,0.56720
+Screener: the 20 strongest each week,projection and player simulator both,BOTH,20,11,20,11,0.00795,0.53819
+Screener: the 20 strongest each week,projection and player simulator both,MODEL ONLY,210,11,210,11,-0.02205,0.56128
 Fair-price flags: Novig 3%+ better than two or more books,projection and player simulator both,BOTH,6,3,6,3,0.02342,0.45742
 Fair-price flags: Novig 3%+ better than two or more books,projection and player simulator both,MODEL ONLY,6,3,6,3,0.02342,0.45742
 Teammate out: overs for the players left,projection and player simulator both,BOTH,9,7,9,7,0.01076,0.46748

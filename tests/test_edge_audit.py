@@ -299,3 +299,28 @@ def test_old_rules_keep_their_limits():
 def test_contrast_without_spread_does_not_crash():
     c = C.contrast(np.array([-1.0, -1.0, -1.0, -1.0]), np.array([True, True, False, False]), np.array([1, 2, 3, 4]))
     assert c["diff"] == 0 and np.isnan(c["p"])
+
+
+def test_a_two_way_player_keeps_his_stats(monkeypatch):
+    """Travis Hunter: a cornerback in the stats file, a receiver in the snap counts. A cornerback without offensive snaps stays out."""
+    import edge_frame as EF
+    from nflbet.engine.data import nflverse as N, player_week as PW
+    base = {"season": 2025, "week": 7, "season_type": "REG", "game_id": "g", "team": "JAX", "opponent_team": "LA"}
+    st = pl.DataFrame([{**base, "player_id": i, "position": p, **{c: 0 for c in PW.STATS}, "receptions": r, "receiving_yards": y} for i, p, r, y in (("H", "CB", 8, 101), ("C", "CB", 1, 5), ("W", "WR", 3, 30))])
+    sn = pl.DataFrame([{"season": 2025, "week": 7, "game_type": "REG", "game_id": "g", "team": "JAX", "opponent": "LA", "pfr_player_id": i, "position": "WR", "offense_snaps": 40, "offense_pct": 0.7} for i in ("pH", "pW")])
+    ids = pl.DataFrame({"pfr_id": ["pH", "pC", "pW"], "gsis_id": ["H", "C", "W"]})
+    monkeypatch.setattr(N, "read", lambda name, seasons=None: {"player_stats": st, "snap_counts": sn, "players": ids}[name])
+    got = dict(EF.value(EF.stats([2025]), "rec_yds").select("player_id", "y").iter_rows())
+    assert got == {"H": 101.0, "W": 30.0}
+
+
+def test_screener_takes_the_strongest_each_week():
+    import edge_run as ER
+    n = 4                                                               # four props: under signals 3, 2, 1, and none
+    d = pl.DataFrame({"season": [2025] * n, "week": [1] * n, "market": ["rec_yds"] * n, "venue": ["DraftKings"] * n, "side": ["under"] * n, "line": [50.5] * n, "dk_line": [50.5] * n,
+                      "hi": [50.5] * n, "lo": [48.5, 50.5, 50.5, 50.5], "proj": [40.0, 40.0, 50.0, 50.0], "p_sim": [0.6, 0.6, 0.6, 0.5], "nv_dk": [0.5] * n, "dk_under": [-110.0] * n, "dk_over": [-110.0] * n}).with_row_index("i")
+    s = ER.STRATEGIES
+    assert d.filter(s["Screener: one or more signals, none against"])["i"].to_list() == [0, 1, 2]
+    assert d.filter(s["Screener: two or more signals, none against"])["i"].to_list() == [0, 1]
+    assert d.filter(ER.week_rank <= 2)["i"].to_list() == [0, 1]
+    assert d.filter(s["Screener: the 3 strongest each week"])["i"].to_list() == [0, 1, 2]

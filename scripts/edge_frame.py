@@ -24,7 +24,19 @@ MARKETS = ("pass_att", "pass_cmp", "pass_yds", "pass_td", "pass_int", "rush_att"
 def stats(seasons) -> pl.DataFrame:
     """The repo's own settlement table: one row per player who took an offensive snap or has a stat row; no row means void."""
     PW.POSITIONS = ("QB", "RB", "WR", "TE", "FB", "HB")
-    return PW.build(N.read("player_stats", seasons), N.read("snap_counts", seasons), N.read("players"))[0]
+    st, sn, pl_ = N.read("player_stats", seasons), N.read("snap_counts", seasons), N.read("players")
+    return PW.build(as_played(st, sn, pl_), sn, pl_)[0]
+
+
+def as_played(st: pl.DataFrame, sn: pl.DataFrame, players: pl.DataFrame) -> pl.DataFrame:
+    """A player the stats file lists at another position (Travis Hunter, CB) keeps his stat row when he took offensive snaps at one of ours that week.
+    Without this his row is dropped and he is graded zero (docs/edge_audit/amendments.md, version 3)."""
+    ids = players.filter(pl.col("pfr_id").is_not_null(), pl.col("gsis_id").is_not_null()).select("pfr_id", pl.col("gsis_id").alias("player_id")).unique("pfr_id", keep="none")
+    at = (sn.filter(pl.col("position").is_in(PW.POSITIONS), pl.col("offense_snaps") > 0).join(ids, left_on="pfr_player_id", right_on="pfr_id")
+          .select("player_id", pl.col("season").cast(st.schema["season"]), pl.col("week").cast(st.schema["week"]), pl.col("position").alias("_at")).unique(["player_id", "season", "week"], keep="first", maintain_order=True))
+    st = st.join(at, on=["player_id", "season", "week"], how="left", maintain_order="left")
+    keep = pl.col("position").is_in(PW.POSITIONS)
+    return st.with_columns(pl.when(keep.fill_null(False)).then(pl.col("position")).otherwise(pl.coalesce("_at", "position")).alias("position")).drop("_at")
 
 
 def shapes() -> dict:

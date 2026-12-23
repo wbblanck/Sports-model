@@ -59,6 +59,11 @@ high_under = under & differ & at_hi & nine & pl.col("venue").is_in(RULE_BOOKS)
 p1 = under & differ & at_hi & at_dk & nine & (rel <= 0.30) & (gap >= 0.10)
 d1 = under & at_dk & seven & two_rel & (pl.col("dk_line") > pl.col("fd_line")) & (gap >= 0.10)
 two_others = pl.col("n_ind") >= 2
+# the signal screener (docs/screener_explore.txt): DraftKings props ranked each week by signals for the side minus signals against, then by the simulator's edge
+n_against = sum((x.fill_null(False).cast(pl.Int8) for x in ((under & differ & at_lo) | (over & differ & at_hi), sign(-gap) <= -0.10, (pl.col("p_sim") - pl.col("nv_dk")) <= -0.05,
+                 pl.when(under).then(pl.col("dk_over") < -120).otherwise(pl.col("dk_under") < -120))), pl.lit(0, pl.Int8))
+strength = votes - n_against
+week_rank = pl.when(s1 & (strength > 0)).then(strength + (pl.col("p_sim") - pl.col("nv_dk")).abs().fill_null(0)).rank("ordinal", descending=True).over("season", "week")
 dk_side = pl.when(under).then(pl.col("dk_under")).otherwise(pl.col("dk_over"))
 
 STRATEGIES = {                                                  # name: which offers the old rule allowed; the four groups are then taken inside it
@@ -108,6 +113,10 @@ STRATEGIES = {                                                  # name: which of
     "Model at 55%+ (props mix rule)": pl.col("p") >= 0.55,
     "K: model at 55%+ and the price beats fair": (pl.col("p") >= 0.55) & (market_ev > 0),
     "Mo: model at 55%+ and above the price": (pl.col("p") >= 0.55) & (model_ev > 0),
+    "Market EV M1: any better price, two or more other books": two_others,
+    "Screener: one or more signals, none against": s1 & (votes >= 1) & ~against,
+    "Screener: two or more signals, none against": s1 & (votes >= 2) & ~against,
+    **{f"Screener: the {k} strongest each week": week_rank <= k for k in (3, 5, 10, 20)},
     "Fair-price flags: Novig 3%+ better than two or more books": (pl.col("venue") == "Novig") & (pl.col("n_ind") >= 2) & (market_ev >= 0.03),
     "Teammate out: overs for the players left": over & (pl.col("q") >= 0.10) & pl.col("market").is_in(["rec", "rec_yds", "rush_rec_yds", "rush_att", "rush_yds"]),
 }

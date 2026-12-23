@@ -46,7 +46,7 @@ S25|1|old+x|D2: under at the higher of DraftKings and FanDuel, below -120|averag
 S26|1|2026|E1: Kalshi 3+ points above DraftKings|average of every model
 S27|1|2026|E2: BettorEdge 3+ points above DraftKings|average of every model
 S28|1|2026|ProphetX 3+ points above DraftKings|average of every model
-S29|1|old|All props|average of every model
+S29|1|old|Market EV M1: any better price, two or more other books|average of every model
 S30|1|old|Market EV M2: 3%+ better than the other books' fair price|average of every model
 S31|1|old|Model at 55%+ (props mix rule)|props mix
 S31|2|old|Model at 55%+ (props mix rule)|average of the 42 models
@@ -107,3 +107,11 @@ G27|1|games|All spreads|kalman
 G27|2|games|All spreads|ridge_rating
 G27|3|games|All spreads|elo_qb_expected_starter
 G27|4|games|All spreads|elo_market_start
+S59|1|old|Screener: one or more signals, none against|average of every model
+S59|2|old|Screener: two or more signals, none against|average of every model
+S60|1|old|Screener: the 5 strongest each week|average of every model
+S60|2|old|Screener: the 20 strongest each week|average of every model
+S61|1|old|T1: the model sees 3%+|B-1.2
+S61|2|old|T1: the model sees 3%+|T-props-2
+S62|1|2026|S1 (V1): all four votes|average of the 42 models
+S62|2|2026|S1 (V1) at any venue posting DraftKings' line|average of the 42 models
