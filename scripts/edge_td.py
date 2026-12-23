@@ -46,7 +46,8 @@ def prepare() -> None:
 
 
 def priced() -> None:
-    """The slow models take minutes per thousand rows and answer each row on its own, and only priced player-games are ever judged."""
+    """The slow models take minutes per thousand rows, and only priced player-games are ever judged. Asked for fewer players, T-props-1 moves no more than it does
+    from one run to the next (docs/edge_audit/anytime_td.md)."""
     o = pl.read_parquet(HERE / "offers.parquet").select("game_id", "player_id").unique()
     d = pl.read_parquet(HERE / "lines.parquet").join(o, on=["game_id", "player_id"], how="semi")
     d.write_parquet(HERE / "lines.parquet")

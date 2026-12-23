@@ -206,6 +206,7 @@ def volumes(season: int, week: int) -> None:
     out, att, car = ML.game_volumes(season, week, data)
     assert att.mean(1).std(0).min() > 0.3, "the teams' strengths did not reach the simulator"
     (W / "sims").mkdir(exist_ok=True)
+    (W / "sims" / f"volumes_{season}.npz").unlink(missing_ok=True)        # it may be a link to the audit's file, which must not change
     np.savez_compressed(W / "sims" / f"volumes_{season}.npz", att=att.astype(np.int16), car=car.astype(np.int16), week=out["week"].to_numpy(), home=out["home_team"].to_numpy(), away=out["away_team"].to_numpy())
 
 
