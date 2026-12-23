@@ -89,3 +89,11 @@ NOT SHOWN.
 
 **Checks before the run.** Hand cases and a planted signal and noise (`tests/test_edge_td.py`); touchdown results against the audit's own counts for 11,476 player-games (0 differ); the price table before the dropped weeks against the TabFM test's own code
 (22,539 prices, all equal). The run needs its committed lock, refuses a second run, and a fresh reviewer checks the verdicts.
+
+## Part 3: how the paper rule is chosen from this test (written before any result)
+
+Will chose on 2026-12-23 to record anytime touchdown on paper as its own fourth rule, beside F1, F2 and F4, written and locked after this test and before the first game it counts. So that the choice is not made by picking the
+best-looking row afterwards, it is fixed here:
+- If any model x rule cell for 2024-2025 is a PASS, the paper rule uses the passing cell with the smallest corrected p.
+- If none passes, it uses F1's own idea: the average of every quick model, rule "All" (a good price, and the model's chance above the price's break-even). Its bets that also meet T1 and TO are counted apart.
+- Either way it is one rule, yes side only, $5 on paper, no orders, with its own record. The test results are not evidence for the paper rule beyond their verdicts.
