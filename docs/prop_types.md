@@ -41,7 +41,7 @@ for a tracker would be a new rule with its own pre-registration; a per-prop cut 
   is why this is descriptive only.
 
 ## Checks run
-Totals reproduce the dashboard's own numbers (mix 336-244, -18.55 units; Engine A 2,745 fills +$116.04 and Engine B 1,741 fills
+Totals reproduce the dashboard's own numbers (mix 336-244, -18.55 units; Engine A 2,745 fills +$116.04 (before the 2026-12-23 regrade) and Engine B 1,741 fills
 -$39.58 against `engine_paper/summary.json`; S1 24 graded, +0.88 units). Planted signal found, noise not: on fair coins the
 range excludes zero in about 8 of 200 draws. Tests: `tests/test_proptypes.py`.
 

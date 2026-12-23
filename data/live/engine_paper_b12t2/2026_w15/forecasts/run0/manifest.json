@@ -1,0 +1,103 @@
+{
+ "accounting_violations": {},
+ "commit": "39a03145b43067115064fda381946a1c01516834",
+ "engine_a_frozen_matches": true,
+ "engine_b_frozen_matches": true,
+ "engines": {
+  "A": "A-1.0",
+  "B": "B-1.2"
+ },
+ "fit_tune_features_match_reported": false,
+ "games": {
+  "2026_15_ATL_WAS": {
+   "absent_listed": 108,
+   "injury_snapshot": "20261218T1759Z_w15.json.gz",
+   "kickoff_et": "2026-12-20 13:00"
+  },
+  "2026_15_BAL_PIT": {
+   "absent_listed": 108,
+   "injury_snapshot": "20261218T1759Z_w15.json.gz",
+   "kickoff_et": "2026-12-20 13:00"
+  },
+  "2026_15_CHI_BUF": {
+   "absent_listed": 132,
+   "injury_snapshot": "20261219T2117Z_w15.json.gz",
+   "kickoff_et": "2026-12-19 20:20"
+  },
+  "2026_15_CIN_CAR": {
+   "absent_listed": 108,
+   "injury_snapshot": "20261218T1759Z_w15.json.gz",
+   "kickoff_et": "2026-12-20 13:00"
+  },
+  "2026_15_CLE_NYG": {
+   "absent_listed": 108,
+   "injury_snapshot": "20261218T1759Z_w15.json.gz",
+   "kickoff_et": "2026-12-20 13:00"
+  },
+  "2026_15_DAL_LA": {
+   "absent_listed": 207,
+   "injury_snapshot": "20261220T1801Z_w15.json.gz",
+   "kickoff_et": "2026-12-20 16:25"
+  },
+  "2026_15_DEN_LV": {
+   "absent_listed": 207,
+   "injury_snapshot": "20261220T1801Z_w15.json.gz",
+   "kickoff_et": "2026-12-20 16:25"
+  },
+  "2026_15_DET_MIN": {
+   "absent_listed": 239,
+   "injury_snapshot": "20261220T2135Z_w15.json.gz",
+   "kickoff_et": "2026-12-20 20:20"
+  },
+  "2026_15_IND_TEN": {
+   "absent_listed": 108,
+   "injury_snapshot": "20261218T1759Z_w15.json.gz",
+   "kickoff_et": "2026-12-20 13:00"
+  },
+  "2026_15_JAX_HOU": {
+   "absent_listed": 108,
+   "injury_snapshot": "20261218T1759Z_w15.json.gz",
+   "kickoff_et": "2026-12-20 13:00"
+  },
+  "2026_15_MIA_GB": {
+   "absent_listed": 108,
+   "injury_snapshot": "20261218T1759Z_w15.json.gz",
+   "kickoff_et": "2026-12-20 13:00"
+  },
+  "2026_15_NO_TB": {
+   "absent_listed": 108,
+   "injury_snapshot": "20261218T1759Z_w15.json.gz",
+   "kickoff_et": "2026-12-20 13:00"
+  },
+  "2026_15_NYJ_ARI": {
+   "absent_listed": 207,
+   "injury_snapshot": "20261220T1801Z_w15.json.gz",
+   "kickoff_et": "2026-12-20 16:05"
+  },
+  "2026_15_SEA_PHI": {
+   "absent_listed": 132,
+   "injury_snapshot": "20261219T2117Z_w15.json.gz",
+   "kickoff_et": "2026-12-19 17:00"
+  },
+  "2026_15_SF_LAC": {
+   "absent_listed": 89,
+   "injury_snapshot": "20261217T2218Z_w15.json.gz",
+   "kickoff_et": "2026-12-17 20:15"
+  }
+ },
+ "games_without_snapshot": [],
+ "inputs_sha256": {
+  "depth": "50e0d98f36a009fe927b92bfee57ba23062a1289f5fa7c8775fd7c5050c9aa68",
+  "pbp": "550e4ee052dc535f285b244959663e26a5ea38d31c0ad5a949a64114d87ba9b5",
+  "rosters": "d0b5add56696057b7e58dba64d1611a90573f6d83f7293760bb36df50579a872",
+  "sched": "d977f5bb3901d224de925a73d3fd7eafb396d7694196b31180dcd93852cb740b",
+  "snaps": "fe9d4482f4166310397a0d944918d5ae4df1910a90e8e64dccac572443e0d143",
+  "stats": "df91761399ccdbc51ff7c8c40af8a487305ab5e5aadb2e6920562a0eb02c6116"
+ },
+ "player_games": 549,
+ "run_utc": "2026-12-23T07:47:36+00:00",
+ "season": 2026,
+ "sims": 4000,
+ "target_rows_sha256": "8ff07001307c6b71b3facff4e27eb760385e5010fab0e7549c0c7d7c9bb80bf5",
+ "week": 15
+}

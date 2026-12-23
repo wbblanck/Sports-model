@@ -1,0 +1,18 @@
+[
+ {
+  "engine": "A",
+  "market_id": "01a276b0-b201-7d31-bf4f-02a50ac74bfb",
+  "player": "James Cook",
+  "market": "long_rec",
+  "line": 7.5,
+  "side": "Under"
+ },
+ {
+  "engine": "A",
+  "market_id": "01a28516-2a82-7f20-8ca4-b045e6bbaf53",
+  "player": "Tutu Atwell",
+  "market": "long_rec",
+  "line": 15.5,
+  "side": "Under"
+ }
+]

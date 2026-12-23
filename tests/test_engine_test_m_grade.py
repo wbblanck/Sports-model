@@ -28,7 +28,7 @@ def season(tmp_path, monkeypatch):
     import nflreadpy as nr
     monkeypatch.setattr(nr, "load_player_stats", lambda *a: None)
     monkeypatch.setattr(nr, "load_snap_counts", lambda *a: None)
-    monkeypatch.setattr(TM.PW, "build", lambda *a: (None, None))
+    monkeypatch.setattr(TM.PW, "graded", lambda *a: (None, None))
     rng = np.random.default_rng(0)
 
     def rows(week, players, pw, first_built=False):

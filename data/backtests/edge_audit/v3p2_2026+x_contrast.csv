@@ -1,0 +1,185 @@
+strategy,model,liked,not_liked,roi_liked,roi_not,diff,se,p,lo,hi
+All props,T-props-1,575,552,-0.019113,-0.006951,-0.012162,0.064216,0.573215,-0.155245,0.130920
+All props,T-props-2,571,556,-0.008248,-0.018197,0.009949,0.058905,0.434620,-0.121299,0.141198
+All props,TabICLv2,589,538,0.015477,-0.044504,0.059981,0.062296,0.179164,-0.078822,0.198785
+All props,"A-1.0, B-1.1 and T-props-2 all",349,705,-0.065829,0.016640,-0.082468,0.093207,0.801477,-0.290146,0.125210
+Unders only (2024 exploration),T-props-1,480,186,-0.047313,0.029447,-0.076760,0.065144,0.867024,-0.221909,0.068390
+Unders only (2024 exploration),T-props-2,460,206,-0.055586,0.040467,-0.096053,0.062759,0.921554,-0.235889,0.043783
+Unders only (2024 exploration),TabICLv2,466,200,-0.032006,-0.011591,-0.020416,0.061248,0.627117,-0.156884,0.116052
+Unders only (2024 exploration),"A-1.0, B-1.1 and T-props-2 all",300,309,-0.087773,0.056686,-0.144459,0.115175,0.880862,-0.401085,0.112167
+Overs only,T-props-1,174,467,0.052002,-0.019535,0.071537,0.059731,0.129335,-0.061553,0.204627
+Overs only,T-props-2,193,448,0.090903,-0.039328,0.130230,0.053117,0.017077,0.011879,0.248582
+Overs only,TabICLv2,201,440,0.126306,-0.057868,0.184174,0.076928,0.018847,0.012767,0.355580
+Overs only,"A-1.0, B-1.1 and T-props-2 all",98,519,-0.004255,-0.000894,-0.003361,0.092570,0.514124,-0.209620,0.202898
+H1: under at the highest line when books differ,T-props-1,80,26,-0.056750,0.239218,-0.295968,0.234022,0.882672,-0.817400,0.225465
+H1: under at the highest line when books differ,T-props-2,73,33,-0.017743,0.090148,-0.107891,0.168382,0.731954,-0.483069,0.267288
+H1: under at the highest line when books differ,TabICLv2,75,31,-0.067197,0.216755,-0.283952,0.174432,0.932694,-0.672611,0.104708
+H1: under at the highest line when books differ,"A-1.0, B-1.1 and T-props-2 all",47,59,-0.114354,0.119564,-0.233917,0.201552,0.863615,-0.683003,0.215169
+R1: H1 with 3+ books,T-props-1,3,1,,,,,,,
+R1: H1 with 3+ books,T-props-2,2,2,-0.053571,-0.057522,0.003951,1.416681,0.499014,-6.091535,6.099437
+R1: H1 with 3+ books,TabICLv2,4,0,,,,,,,
+R1: H1 with 3+ books,"A-1.0, B-1.1 and T-props-2 all",2,2,-0.053571,-0.057522,0.003951,1.416681,0.499014,-6.091535,6.099437
+R2: H1 priced below -120,T-props-1,2,0,,,,,,,
+R2: H1 priced below -120,T-props-2,2,0,,,,,,,
+R2: H1 priced below -120,TabICLv2,1,1,,,,,,,
+R2: H1 priced below -120,"A-1.0, B-1.1 and T-props-2 all",1,1,,,,,,,
+"R3: H1, high line at BetRivers or BetMGM",T-props-1,0,2,,,,,,,
+"R3: H1, high line at BetRivers or BetMGM",T-props-2,0,2,,,,,,,
+"R3: H1, high line at BetRivers or BetMGM",TabICLv2,1,1,,,,,,,
+"R3: H1, high line at BetRivers or BetMGM","A-1.0, B-1.1 and T-props-2 all",0,2,,,,,,,
+"D2: under at the higher of DraftKings and FanDuel, below -120",T-props-1,1,0,,,,,,,
+"D2: under at the higher of DraftKings and FanDuel, below -120",T-props-2,1,0,,,,,,,
+"D2: under at the higher of DraftKings and FanDuel, below -120",TabICLv2,1,0,,,,,,,
+"D2: under at the higher of DraftKings and FanDuel, below -120","A-1.0, B-1.1 and T-props-2 all",1,0,,,,,,,
+"P1: DraftKings has the highest line, 10%+ above the projection",T-props-1,27,0,,,,,,,
+"P1: DraftKings has the highest line, 10%+ above the projection",T-props-2,26,1,,,,,,,
+"P1: DraftKings has the highest line, 10%+ above the projection",TabICLv2,25,2,-0.175581,-0.065217,-0.110363,0.772135,0.555254,-1.857053,1.636327
+"P1: DraftKings has the highest line, 10%+ above the projection","A-1.0, B-1.1 and T-props-2 all",18,9,-0.167422,-0.167372,-0.000050,0.446169,0.500044,-1.009355,1.009254
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",T-props-1,27,0,,,,,,,
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",T-props-2,26,1,,,,,,,
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",TabICLv2,25,2,-0.175581,-0.065217,-0.110363,0.772135,0.555254,-1.857053,1.636327
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection","A-1.0, B-1.1 and T-props-2 all",18,9,-0.167422,-0.167372,-0.000050,0.446169,0.500044,-1.009355,1.009254
+Projection 5%+ from the line,T-props-1,280,138,0.017782,-0.059301,0.077082,0.138382,0.294879,-0.231251,0.385416
+Projection 5%+ from the line,T-props-2,282,136,0.007089,-0.038264,0.045353,0.124837,0.361972,-0.232801,0.323507
+Projection 5%+ from the line,TabICLv2,261,157,0.011605,-0.039704,0.051309,0.106168,0.319654,-0.185249,0.287867
+Projection 5%+ from the line,"A-1.0, B-1.1 and T-props-2 all",183,202,0.005890,0.013260,-0.007370,0.094147,0.530427,-0.217144,0.202403
+Projection 10%+ from the line,T-props-1,208,93,0.051863,0.038611,0.013252,0.144286,0.464318,-0.308238,0.334742
+Projection 10%+ from the line,T-props-2,210,91,0.046157,0.051489,-0.005333,0.141909,0.514618,-0.321527,0.310861
+Projection 10%+ from the line,TabICLv2,190,111,0.028148,0.081354,-0.053207,0.124015,0.661503,-0.329530,0.223116
+Projection 10%+ from the line,"A-1.0, B-1.1 and T-props-2 all",137,143,0.059214,0.066430,-0.007217,0.063171,0.544346,-0.147971,0.133537
+Projection 20%+ from the line,T-props-1,134,50,0.014476,0.215711,-0.201235,0.185558,0.846828,-0.620997,0.218526
+Projection 20%+ from the line,T-props-2,136,48,0.006214,0.247505,-0.241291,0.147896,0.931389,-0.575854,0.093273
+Projection 20%+ from the line,TabICLv2,118,66,-0.014184,0.218168,-0.232352,0.153147,0.918234,-0.578794,0.114091
+Projection 20%+ from the line,"A-1.0, B-1.1 and T-props-2 all",92,83,0.006531,0.183380,-0.176849,0.093506,0.954427,-0.388376,0.034677
+Projection 30%+ from the line,T-props-1,80,24,0.084043,0.116773,-0.032730,0.201982,0.562575,-0.489644,0.424184
+Projection 30%+ from the line,T-props-2,86,18,0.056547,0.259050,-0.202503,0.181984,0.852674,-0.614180,0.209174
+Projection 30%+ from the line,TabICLv2,79,25,0.063581,0.180124,-0.116543,0.216800,0.698042,-0.606979,0.373892
+Projection 30%+ from the line,"A-1.0, B-1.1 and T-props-2 all",62,37,0.066149,0.179677,-0.113528,0.131499,0.794816,-0.410999,0.183943
+Player simulator 5+ points from DraftKings,T-props-1,172,51,-0.069642,0.132229,-0.201871,0.213835,0.816303,-0.678324,0.274583
+Player simulator 5+ points from DraftKings,T-props-2,171,52,-0.039992,0.030847,-0.070839,0.176526,0.651679,-0.464164,0.322485
+Player simulator 5+ points from DraftKings,TabICLv2,175,48,-0.016374,-0.049359,0.032985,0.188044,0.432129,-0.386003,0.451972
+Player simulator 5+ points from DraftKings,"A-1.0, B-1.1 and T-props-2 all",116,91,-0.042855,-0.024503,-0.018353,0.150232,0.547404,-0.353089,0.316384
+S1 (V1): all four votes,T-props-1,1,0,,,,,,,
+S1 (V1): all four votes,T-props-2,1,0,,,,,,,
+S1 (V1): all four votes,TabICLv2,1,0,,,,,,,
+S1 (V1): all four votes,"A-1.0, B-1.1 and T-props-2 all",1,0,,,,,,,
+"S1 V2: three votes, none against",T-props-1,33,1,,,,,,,
+"S1 V2: three votes, none against",T-props-2,32,2,-0.363357,-1.000000,0.636643,0.213005,0.006800,0.162037,1.111248
+"S1 V2: three votes, none against",TabICLv2,31,3,-0.342821,-1.000000,0.657179,0.225676,0.007755,0.154343,1.160016
+"S1 V2: three votes, none against","A-1.0, B-1.1 and T-props-2 all",22,12,-0.411726,-0.380789,-0.030938,0.356247,0.533745,-0.824705,0.762830
+"S1 V3: books, projection, simulator agree, price neutral",T-props-1,26,1,,,,,,,
+"S1 V3: books, projection, simulator agree, price neutral",T-props-2,25,2,-0.398193,-1.000000,0.601807,0.223322,0.011257,0.104216,1.099398
+"S1 V3: books, projection, simulator agree, price neutral",TabICLv2,24,3,-0.373118,-1.000000,0.626882,0.237477,0.012372,0.097751,1.156014
+"S1 V3: books, projection, simulator agree, price neutral","A-1.0, B-1.1 and T-props-2 all",17,10,-0.445818,-0.437591,-0.008227,0.486818,0.506575,-1.092925,1.076472
+"S1 V4: projection, simulator, price agree, books level",T-props-1,5,0,,,,,,,
+"S1 V4: projection, simulator, price agree, books level",T-props-2,5,0,,,,,,,
+"S1 V4: projection, simulator, price agree, books level",TabICLv2,5,0,,,,,,,
+"S1 V4: projection, simulator, price agree, books level","A-1.0, B-1.1 and T-props-2 all",3,2,-0.414141,-0.096774,-0.317367,0.782216,0.637884,-3.682973,3.048239
+S1 V6: simulator 8 points,T-props-1,1,0,,,,,,,
+S1 V6: simulator 8 points,T-props-2,1,0,,,,,,,
+S1 V6: simulator 8 points,TabICLv2,1,0,,,,,,,
+S1 V6: simulator 8 points,"A-1.0, B-1.1 and T-props-2 all",1,0,,,,,,,
+S1 V7: price below -110,T-props-1,25,0,,,,,,,
+S1 V7: price below -110,T-props-2,24,1,,,,,,,
+S1 V7: price below -110,TabICLv2,23,2,-0.429228,-1.000000,0.570772,0.205261,0.009713,0.113422,1.028121
+S1 V7: price below -110,"A-1.0, B-1.1 and T-props-2 all",17,8,-0.558608,-0.296989,-0.261619,0.487514,0.698375,-1.347867,0.824629
+S1 V8: price below -130,T-props-1,1,0,,,,,,,
+S1 V8: price below -130,T-props-2,1,0,,,,,,,
+S1 V8: price below -130,TabICLv2,1,0,,,,,,,
+S1 V8: price below -130,"A-1.0, B-1.1 and T-props-2 all",1,0,,,,,,,
+S1 V9: DraftKings against FanDuel only,T-props-1,1,0,,,,,,,
+S1 V9: DraftKings against FanDuel only,T-props-2,1,0,,,,,,,
+S1 V9: DraftKings against FanDuel only,TabICLv2,1,0,,,,,,,
+S1 V9: DraftKings against FanDuel only,"A-1.0, B-1.1 and T-props-2 all",1,0,,,,,,,
+S1 V10: unders only,T-props-1,1,0,,,,,,,
+S1 V10: unders only,T-props-2,1,0,,,,,,,
+S1 V10: unders only,TabICLv2,1,0,,,,,,,
+S1 V10: unders only,"A-1.0, B-1.1 and T-props-2 all",1,0,,,,,,,
+"S1 V11: V2, unders only",T-props-1,30,0,,,,,,,
+"S1 V11: V2, unders only",T-props-2,29,1,,,,,,,
+"S1 V11: V2, unders only",TabICLv2,29,1,,,,,,,
+"S1 V11: V2, unders only","A-1.0, B-1.1 and T-props-2 all",20,10,-0.352899,-0.256946,-0.095953,0.404372,0.591388,-0.996950,0.805045
+S1 V12: price no worse than -120,T-props-1,26,1,,,,,,,
+S1 V12: price no worse than -120,T-props-2,25,2,-0.398193,-1.000000,0.601807,0.223322,0.011257,0.104216,1.099398
+S1 V12: price no worse than -120,TabICLv2,24,3,-0.373118,-1.000000,0.626882,0.237477,0.012372,0.097751,1.156014
+S1 V12: price no worse than -120,"A-1.0, B-1.1 and T-props-2 all",17,10,-0.445818,-0.437591,-0.008227,0.486818,0.506575,-1.092925,1.076472
+S1 V13: any price,T-props-1,27,1,,,,,,,
+S1 V13: any price,T-props-2,26,2,-0.421339,-1.000000,0.578661,0.219820,0.012529,0.088872,1.068450
+S1 V13: any price,TabICLv2,25,3,-0.398193,-1.000000,0.601807,0.235524,0.014304,0.077026,1.126588
+S1 V13: any price,"A-1.0, B-1.1 and T-props-2 all",18,10,-0.476606,-0.437591,-0.039015,0.470380,0.532233,-1.087086,1.009057
+P1 at any venue posting DraftKings' line,T-props-1,31,0,,,,,,,
+P1 at any venue posting DraftKings' line,T-props-2,30,1,,,,,,,
+P1 at any venue posting DraftKings' line,TabICLv2,29,2,-0.151994,-0.065217,-0.086776,0.746531,0.544992,-1.775546,1.601994
+P1 at any venue posting DraftKings' line,"A-1.0, B-1.1 and T-props-2 all",20,11,-0.147749,-0.143934,-0.003815,0.407495,0.503633,-0.925633,0.918002
+D1 at any venue posting DraftKings' line,T-props-1,31,0,,,,,,,
+D1 at any venue posting DraftKings' line,T-props-2,30,1,,,,,,,
+D1 at any venue posting DraftKings' line,TabICLv2,29,2,-0.151994,-0.065217,-0.086776,0.746531,0.544992,-1.775546,1.601994
+D1 at any venue posting DraftKings' line,"A-1.0, B-1.1 and T-props-2 all",20,11,-0.147749,-0.143934,-0.003815,0.407495,0.503633,-0.925633,0.918002
+S1 (V1) at any venue posting DraftKings' line,T-props-1,1,0,,,,,,,
+S1 (V1) at any venue posting DraftKings' line,T-props-2,1,0,,,,,,,
+S1 (V1) at any venue posting DraftKings' line,TabICLv2,1,0,,,,,,,
+S1 (V1) at any venue posting DraftKings' line,"A-1.0, B-1.1 and T-props-2 all",1,0,,,,,,,
+E1: Kalshi 3+ points above DraftKings,T-props-1,50,21,0.091444,-0.212183,0.303627,0.182145,0.063244,-0.102216,0.709471
+E1: Kalshi 3+ points above DraftKings,T-props-2,48,23,0.097813,-0.199072,0.296885,0.185767,0.070546,-0.117031,0.710800
+E1: Kalshi 3+ points above DraftKings,TabICLv2,49,22,0.132291,-0.289360,0.421651,0.163568,0.013759,0.057198,0.786104
+E1: Kalshi 3+ points above DraftKings,"A-1.0, B-1.1 and T-props-2 all",29,34,0.002529,0.010363,-0.007834,0.208005,0.514651,-0.471297,0.455630
+E2: BettorEdge 3+ points above DraftKings,T-props-1,39,20,0.152427,-0.269962,0.422389,0.238317,0.053370,-0.108615,0.953393
+E2: BettorEdge 3+ points above DraftKings,T-props-2,37,22,0.163985,-0.251003,0.414987,0.251756,0.065147,-0.145959,0.975934
+E2: BettorEdge 3+ points above DraftKings,TabICLv2,41,18,0.162310,-0.339407,0.501717,0.238291,0.030754,-0.029228,1.032661
+E2: BettorEdge 3+ points above DraftKings,"A-1.0, B-1.1 and T-props-2 all",22,29,-0.034282,0.055481,-0.089763,0.297439,0.615501,-0.752498,0.572971
+ProphetX 3+ points above DraftKings,T-props-1,32,19,-0.199846,0.011579,-0.211425,0.242570,0.796963,-0.760156,0.337306
+ProphetX 3+ points above DraftKings,T-props-2,30,21,-0.146503,-0.084762,-0.061741,0.209455,0.612571,-0.535561,0.412080
+ProphetX 3+ points above DraftKings,TabICLv2,35,16,-0.155545,-0.045688,-0.109858,0.329001,0.626953,-0.854109,0.634394
+ProphetX 3+ points above DraftKings,"A-1.0, B-1.1 and T-props-2 all",21,24,-0.353795,0.144022,-0.497817,0.290164,0.939817,-1.154214,0.158580
+N1 as a bet: Novig 3+ points above DraftKings,T-props-1,14,3,-0.090428,0.244745,-0.335173,0.782208,0.644987,-3.700741,3.030395
+N1 as a bet: Novig 3+ points above DraftKings,T-props-2,12,5,0.061167,-0.253153,0.314320,0.209103,0.135834,-0.585376,1.214016
+N1 as a bet: Novig 3+ points above DraftKings,TabICLv2,16,1,,,,,,,
+N1 as a bet: Novig 3+ points above DraftKings,"A-1.0, B-1.1 and T-props-2 all",9,5,-0.193975,0.087456,-0.281431,0.832917,0.616190,-3.865185,3.302324
+Market EV M2: 3%+ better than the other books' fair price,T-props-1,28,24,0.054916,-0.194799,0.249715,0.226187,0.147721,-0.254261,0.753690
+Market EV M2: 3%+ better than the other books' fair price,T-props-2,28,24,-0.009492,-0.119656,0.110164,0.211967,0.307283,-0.362128,0.582456
+Market EV M2: 3%+ better than the other books' fair price,TabICLv2,30,22,-0.163655,0.080550,-0.244205,0.231452,0.841898,-0.759913,0.271503
+Market EV M2: 3%+ better than the other books' fair price,"A-1.0, B-1.1 and T-props-2 all",19,29,-0.224034,0.093430,-0.317464,0.310505,0.834659,-1.009313,0.374384
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",T-props-1,28,19,0.054916,-0.207856,0.262772,0.244368,0.153748,-0.281715,0.807258
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",T-props-2,27,20,0.027193,-0.157292,0.184485,0.217521,0.208103,-0.300181,0.669151
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",TabICLv2,29,18,-0.134815,0.083223,-0.218038,0.259129,0.790112,-0.795415,0.359338
+"O1: outlier price (5%+ over the next book, 3%+ over fair)","A-1.0, B-1.1 and T-props-2 all",18,25,-0.180925,0.097416,-0.278340,0.328009,0.792016,-1.009190,0.452510
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",T-props-1,3,1,,,,,,,
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",T-props-2,3,1,,,,,,,
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",TabICLv2,3,1,,,,,,,
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle","A-1.0, B-1.1 and T-props-2 all",1,1,,,,,,,
+"Market EV M1: any better price, two or more other books",T-props-1,310,331,0.052353,-0.018053,0.070406,0.100681,0.250154,-0.153926,0.294738
+"Market EV M1: any better price, two or more other books",T-props-2,310,331,0.047348,-0.013366,0.060713,0.099960,0.278570,-0.162010,0.283437
+"Market EV M1: any better price, two or more other books",TabICLv2,330,311,0.096651,-0.069586,0.166236,0.090031,0.047298,-0.034364,0.366837
+"Market EV M1: any better price, two or more other books","A-1.0, B-1.1 and T-props-2 all",181,417,0.066760,-0.000357,0.067117,0.134926,0.314819,-0.233517,0.367751
+"Screener: one or more signals, none against",T-props-1,90,17,-0.167364,0.091915,-0.259279,0.349990,0.762080,-1.039106,0.520548
+"Screener: one or more signals, none against",T-props-2,86,21,-0.128732,-0.115678,-0.013053,0.250052,0.520302,-0.570205,0.544098
+"Screener: one or more signals, none against",TabICLv2,83,24,-0.119691,-0.148576,0.028885,0.236181,0.452542,-0.497359,0.555129
+"Screener: one or more signals, none against","A-1.0, B-1.1 and T-props-2 all",55,47,-0.285387,0.072753,-0.358139,0.181650,0.961529,-0.762882,0.046603
+"Screener: two or more signals, none against",T-props-1,74,10,-0.191892,0.093241,-0.285133,0.339593,0.789632,-1.041794,0.471528
+"Screener: two or more signals, none against",T-props-2,70,14,-0.145714,-0.219114,0.073399,0.186367,0.350982,-0.341852,0.488651
+"Screener: two or more signals, none against",TabICLv2,67,17,-0.080211,-0.464319,0.384108,0.240561,0.070707,-0.151896,0.920112
+"Screener: two or more signals, none against","A-1.0, B-1.1 and T-props-2 all",46,34,-0.228403,-0.074640,-0.153763,0.143516,0.845418,-0.473536,0.166010
+Screener: the 3 strongest each week,T-props-1,1,0,,,,,,,
+Screener: the 3 strongest each week,T-props-2,1,0,,,,,,,
+Screener: the 3 strongest each week,TabICLv2,1,0,,,,,,,
+Screener: the 3 strongest each week,"A-1.0, B-1.1 and T-props-2 all",1,0,,,,,,,
+Screener: the 5 strongest each week,T-props-1,1,0,,,,,,,
+Screener: the 5 strongest each week,T-props-2,1,0,,,,,,,
+Screener: the 5 strongest each week,TabICLv2,1,0,,,,,,,
+Screener: the 5 strongest each week,"A-1.0, B-1.1 and T-props-2 all",1,0,,,,,,,
+Screener: the 10 strongest each week,T-props-1,5,0,,,,,,,
+Screener: the 10 strongest each week,T-props-2,5,0,,,,,,,
+Screener: the 10 strongest each week,TabICLv2,5,0,,,,,,,
+Screener: the 10 strongest each week,"A-1.0, B-1.1 and T-props-2 all",3,2,-1.000000,-0.096774,-0.903226,0.737481,0.845966,-3.250219,1.443767
+Screener: the 20 strongest each week,T-props-1,16,1,,,,,,,
+Screener: the 20 strongest each week,T-props-2,16,1,,,,,,,
+Screener: the 20 strongest each week,TabICLv2,14,3,-0.476682,-1.000000,0.523318,0.198099,0.012331,0.081927,0.964709
+Screener: the 20 strongest each week,"A-1.0, B-1.1 and T-props-2 all",11,6,-0.668142,-0.387331,-0.280812,0.515890,0.700928,-1.430287,0.868663
+Fair-price flags: Novig 3%+ better than two or more books,T-props-1,4,8,-0.397590,-0.201886,-0.195704,0.173268,0.829578,-0.747122,0.355713
+Fair-price flags: Novig 3%+ better than two or more books,T-props-2,4,8,-0.397590,-0.201886,-0.195704,0.173268,0.829578,-0.747122,0.355713
+Fair-price flags: Novig 3%+ better than two or more books,TabICLv2,4,8,-0.438202,-0.181580,-0.256622,0.174166,0.881471,-0.810897,0.297653
+Fair-price flags: Novig 3%+ better than two or more books,"A-1.0, B-1.1 and T-props-2 all",2,8,-1.000000,-0.201886,-0.798114,0.248143,0.975640,-1.587816,-0.008412
+Teammate out: overs for the players left,T-props-1,15,42,-0.050677,0.318487,-0.369165,0.404103,0.807611,-1.283308,0.544979
+Teammate out: overs for the players left,T-props-2,14,43,0.017131,0.287825,-0.270693,0.451878,0.718041,-1.292912,0.751525
+Teammate out: overs for the players left,TabICLv2,18,39,0.286238,0.191385,0.094853,0.281237,0.371823,-0.541349,0.731055
+Teammate out: overs for the players left,"A-1.0, B-1.1 and T-props-2 all",10,47,0.003998,0.267581,-0.263584,0.462186,0.708785,-1.309121,0.781953

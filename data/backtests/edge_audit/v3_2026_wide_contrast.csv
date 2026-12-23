@@ -1,0 +1,545 @@
+strategy,model,liked,not_liked,roi_liked,roi_not,diff,se,p,lo,hi
+All props,A-1.0,9,10,-0.185151,0.453929,-0.639081,0.825096,0.765991,-2.658017,1.379856
+All props,B-1.1 (as run live),11,7,0.229049,0.193341,0.035708,0.347771,0.460783,-0.815257,0.886673
+All props,B-1.2,12,7,0.126628,0.193341,-0.066713,0.353915,0.571650,-0.932712,0.799286
+All props,B-1.2 + game forecasts,12,7,0.126628,0.193341,-0.066713,0.353915,0.571650,-0.932712,0.799286
+All props,CatBoost,12,7,-0.043904,0.485682,-0.529586,0.741176,0.749128,-2.343180,1.284007
+All props,P1 projection,14,5,0.181025,0.067717,0.113308,0.482302,0.411037,-1.066844,1.293459
+All props,R-props-1,11,8,-0.075739,0.463257,-0.538996,0.656063,0.778630,-2.144323,1.066332
+All props,average of every model,14,5,-0.163899,1.033504,-1.197403,0.507304,0.971871,-2.438731,0.043925
+All props,average of the 42 models,14,5,-0.163899,1.033504,-1.197403,0.507304,0.971871,-2.438731,0.043925
+All props,bayes_od_v1,13,6,0.013975,0.448542,-0.434567,0.391654,0.845167,-1.392911,0.523777
+All props,bias2,14,5,-0.163899,1.033504,-1.197403,0.507304,0.971871,-2.438731,0.043925
+All props,blend_oa,13,6,-0.099584,0.694586,-0.794170,0.639089,0.869823,-2.357964,0.769624
+All props,blend_rx,14,5,0.054570,0.421791,-0.367222,0.420556,0.791931,-1.396286,0.661843
+All props,blend_rx2,13,6,-0.099584,0.694586,-0.794170,0.639089,0.869823,-2.357964,0.769624
+All props,blend_rx3,13,6,-0.099584,0.694586,-0.794170,0.639089,0.869823,-2.357964,0.769624
+All props,blend_rxe3,15,4,-0.015735,0.777239,-0.792974,0.322614,0.975372,-1.582382,-0.003567
+All props,c4,13,6,-0.099584,0.694586,-0.794170,0.639089,0.869823,-2.357964,0.769624
+All props,c5,13,6,-0.099584,0.694586,-0.794170,0.639089,0.869823,-2.357964,0.769624
+All props,constant_v1,10,9,0.086322,0.223301,-0.136978,0.158118,0.790194,-0.523879,0.249923
+All props,elo_v1,13,6,0.031841,0.409832,-0.377991,0.402219,0.808193,-1.362185,0.606203
+All props,game_sim_props,12,12,-0.282729,0.343849,-0.626578,0.525396,0.860974,-1.912176,0.659019
+All props,kalman_gs_v1,13,6,0.017341,0.441249,-0.423908,0.398472,0.835833,-1.398935,0.551119
+All props,lgbm,13,6,-0.099584,0.694586,-0.794170,0.639089,0.869823,-2.357964,0.769624
+All props,mkt,14,5,0.054570,0.421791,-0.367222,0.420556,0.791931,-1.396286,0.661843
+All props,oa,14,5,-0.163899,1.033504,-1.197403,0.507304,0.971871,-2.438731,0.043925
+All props,oa_mkt,14,5,0.054570,0.421791,-0.367222,0.420556,0.791931,-1.396286,0.661843
+All props,player_sim,12,12,0.084308,-0.023187,0.107495,0.642196,0.436283,-1.463903,1.678893
+All props,player_sim_recalibrated,12,12,-0.518832,0.579952,-1.098784,0.409222,0.981855,-2.100115,-0.097453
+All props,r_lgbm,14,5,-0.163899,1.033504,-1.197403,0.507304,0.971871,-2.438731,0.043925
+All props,recalibrated projection,13,6,0.247476,-0.057377,0.304853,0.456677,0.264624,-0.812595,1.422300
+All props,ridge_v1,15,4,-0.015735,0.777239,-0.792974,0.322614,0.975372,-1.582382,-0.003567
+All props,ridge_v2,15,4,-0.015735,0.777239,-0.792974,0.322614,0.975372,-1.582382,-0.003567
+All props,ridge_v2_open,15,4,-0.015735,0.777239,-0.792974,0.322614,0.975372,-1.582382,-0.003567
+All props,ridge_v3,15,4,-0.015735,0.777239,-0.792974,0.322614,0.975372,-1.582382,-0.003567
+All props,ridge_v3_int,15,4,-0.015735,0.777239,-0.792974,0.322614,0.975372,-1.582382,-0.003567
+All props,stack_eq_v2,15,4,-0.015735,0.777239,-0.792974,0.322614,0.975372,-1.582382,-0.003567
+All props,stack_v2,15,4,-0.015735,0.777239,-0.792974,0.322614,0.975372,-1.582382,-0.003567
+All props,w6,14,5,-0.163899,1.033504,-1.197403,0.507304,0.971871,-2.438731,0.043925
+All props,win10,15,4,-0.015735,0.777239,-0.792974,0.322614,0.975372,-1.582382,-0.003567
+All props,wins,15,4,-0.015735,0.777239,-0.792974,0.322614,0.975372,-1.582382,-0.003567
+All props,xgb_huber_oa,14,5,-0.070593,0.772248,-0.842841,0.787815,0.837087,-2.770555,1.084873
+All props,xgb_v1,14,5,-0.070593,0.772248,-0.842841,0.787815,0.837087,-2.770555,1.084873
+All props,xgb_v2,14,5,-0.070593,0.772248,-0.842841,0.787815,0.837087,-2.770555,1.084873
+All props,xgb_v3,13,6,-0.099584,0.694586,-0.794170,0.639089,0.869823,-2.357964,0.769624
+All props,xgb_v3_deep,14,5,-0.070593,0.772248,-0.842841,0.787815,0.837087,-2.770555,1.084873
+All props,xgb_v3_huber,15,4,0.071350,0.450669,-0.379319,0.560876,0.737975,-1.751733,0.993095
+All props,xgb_v3_huber_35,15,4,0.071350,0.450669,-0.379319,0.560876,0.737975,-1.751733,0.993095
+All props,xgb_v3_shallow,13,6,-0.099584,0.694586,-0.794170,0.639089,0.869823,-2.357964,0.769624
+All props,props mix,0,1,,,,,,,
+All props,two thirds of the models,13,6,-0.099584,0.694586,-0.794170,0.639089,0.869823,-2.357964,0.769624
+All props,A-1.0 and B-1.1 both,7,11,0.047662,0.321754,-0.274091,0.810279,0.626658,-2.256772,1.708589
+All props,projection and player simulator both,8,11,0.265389,0.068165,0.197224,0.615538,0.379761,-1.308943,1.703392
+Unders only (2024 exploration),A-1.0,4,5,0.044260,0.317905,-0.273645,0.328360,0.781726,-1.077112,0.529823
+Unders only (2024 exploration),B-1.1 (as run live),6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),B-1.2,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),B-1.2 + game forecasts,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),CatBoost,7,2,0.188079,0.225004,-0.036925,0.203724,0.568931,-0.535418,0.461569
+Unders only (2024 exploration),P1 projection,6,3,0.161086,0.266682,-0.105596,0.244945,0.659273,-0.704955,0.493764
+Unders only (2024 exploration),R-props-1,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),average of every model,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),average of the 42 models,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),bayes_od_v1,6,3,0.161086,0.266682,-0.105596,0.244945,0.659273,-0.704955,0.493764
+Unders only (2024 exploration),bias2,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),blend_oa,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),blend_rx,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),blend_rx2,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),blend_rx3,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),blend_rxe3,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),c4,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),c5,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),constant_v1,4,5,0.088490,0.282521,-0.194031,0.365754,0.692591,-1.088999,0.700936
+Unders only (2024 exploration),elo_v1,5,4,0.132048,0.276581,-0.144534,0.292490,0.680616,-0.860230,0.571163
+Unders only (2024 exploration),game_sim_props,6,7,-0.091557,0.163663,-0.255220,0.438024,0.709329,-1.327026,0.816587
+Unders only (2024 exploration),kalman_gs_v1,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),lgbm,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),mkt,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),oa,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),oa_mkt,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),player_sim,8,5,0.039570,0.055948,-0.016378,0.420445,0.514905,-1.045171,1.012415
+Unders only (2024 exploration),player_sim_recalibrated,4,9,-0.345645,0.219875,-0.565520,0.356979,0.917878,-1.439017,0.307977
+Unders only (2024 exploration),r_lgbm,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),recalibrated projection,6,3,0.108227,0.372401,-0.264173,0.235080,0.847972,-0.839393,0.311046
+Unders only (2024 exploration),ridge_v1,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),ridge_v2,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),ridge_v2_open,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),ridge_v3,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),ridge_v3_int,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),stack_eq_v2,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),stack_v2,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),w6,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),win10,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),wins,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),xgb_huber_oa,7,2,0.188079,0.225004,-0.036925,0.203724,0.568931,-0.535418,0.461569
+Unders only (2024 exploration),xgb_v1,7,2,0.188079,0.225004,-0.036925,0.203724,0.568931,-0.535418,0.461569
+Unders only (2024 exploration),xgb_v2,7,2,0.188079,0.225004,-0.036925,0.203724,0.568931,-0.535418,0.461569
+Unders only (2024 exploration),xgb_v3,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),xgb_v3_deep,7,2,0.188079,0.225004,-0.036925,0.203724,0.568931,-0.535418,0.461569
+Unders only (2024 exploration),xgb_v3_huber,7,2,0.188079,0.225004,-0.036925,0.203724,0.568931,-0.535418,0.461569
+Unders only (2024 exploration),xgb_v3_huber_35,7,2,0.188079,0.225004,-0.036925,0.203724,0.568931,-0.535418,0.461569
+Unders only (2024 exploration),xgb_v3_shallow,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),two thirds of the models,6,3,0.168379,0.252096,-0.083717,0.242424,0.629185,-0.676908,0.509474
+Unders only (2024 exploration),A-1.0 and B-1.1 both,4,5,0.044260,0.317905,-0.273645,0.328360,0.781726,-1.077112,0.529823
+Unders only (2024 exploration),projection and player simulator both,6,3,0.161086,0.266682,-0.105596,0.244945,0.659273,-0.704955,0.493764
+Overs only,A-1.0,5,5,-0.368681,0.589954,-0.958634,1.516101,0.719236,-5.168007,3.250738
+Overs only,B-1.1 (as run live),5,4,0.301853,0.149275,0.152578,0.466731,0.382609,-1.332768,1.637924
+Overs only,B-1.2,6,4,0.084878,0.149275,-0.064398,0.515091,0.546731,-1.494521,1.365726
+Overs only,B-1.2 + game forecasts,6,4,0.084878,0.149275,-0.064398,0.515091,0.546731,-1.494521,1.365726
+Overs only,CatBoost,5,5,-0.368681,0.589954,-0.958634,1.171767,0.770386,-4.211981,2.294712
+Overs only,P1 projection,8,2,0.195978,-0.230731,0.426709,0.938372,0.336443,-2.178630,3.032048
+Overs only,R-props-1,5,5,-0.368681,0.589954,-0.958634,1.110317,0.781690,-4.041369,2.124100
+Overs only,average of every model,8,2,-0.413108,2.205615,-2.618723,0.384711,0.998783,-3.686852,-1.550594
+Overs only,average of the 42 models,8,2,-0.413108,2.205615,-2.618723,0.384711,0.998783,-3.686852,-1.550594
+Overs only,bayes_od_v1,7,3,-0.112120,0.630402,-0.742523,0.754735,0.809548,-2.838003,1.352958
+Overs only,bias2,8,2,-0.413108,2.205615,-2.618723,0.384711,0.998783,-3.686852,-1.550594
+Overs only,blend_oa,7,3,-0.329266,1.137077,-1.466343,1.111626,0.871209,-4.552713,1.620027
+Overs only,blend_rx,8,2,-0.030788,0.676334,-0.707122,1.052887,0.730685,-3.630404,2.216160
+Overs only,blend_rx2,7,3,-0.329266,1.137077,-1.466343,1.111626,0.871209,-4.552713,1.620027
+Overs only,blend_rx3,7,3,-0.329266,1.137077,-1.466343,1.111626,0.871209,-4.552713,1.620027
+Overs only,blend_rxe3,9,1,,,,,,,
+Overs only,c4,7,3,-0.329266,1.137077,-1.466343,1.111626,0.871209,-4.552713,1.620027
+Overs only,c5,7,3,-0.329266,1.137077,-1.466343,1.111626,0.871209,-4.552713,1.620027
+Overs only,constant_v1,6,4,0.084878,0.149275,-0.064398,0.432114,0.555629,-1.264139,1.135344
+Overs only,elo_v1,8,2,-0.030788,0.676334,-0.707122,1.182847,0.708918,-3.991232,2.576988
+Overs only,game_sim_props,7,6,0.127349,0.574547,-0.447198,1.088450,0.650904,-3.245148,2.350753
+Overs only,kalman_gs_v1,7,3,-0.112120,0.630402,-0.742523,0.754735,0.809548,-2.838003,1.352958
+Overs only,lgbm,7,3,-0.329266,1.137077,-1.466343,1.111626,0.871209,-4.552713,1.620027
+Overs only,mkt,8,2,-0.030788,0.676334,-0.707122,1.052887,0.730685,-3.630404,2.216160
+Overs only,oa,8,2,-0.413108,2.205615,-2.618723,0.384711,0.998783,-3.686852,-1.550594
+Overs only,oa_mkt,8,2,-0.030788,0.676334,-0.707122,1.052887,0.730685,-3.630404,2.216160
+Overs only,player_sim,5,8,0.885997,-0.011407,0.897404,1.094627,0.224807,-1.916423,3.711231
+Overs only,player_sim_recalibrated,9,4,-0.123173,1.361820,-1.484993,0.758556,0.946195,-3.434923,0.464937
+Overs only,r_lgbm,8,2,-0.413108,2.205615,-2.618723,0.384711,0.998783,-3.686852,-1.550594
+Overs only,recalibrated projection,7,3,0.366832,-0.487154,0.853986,0.796936,0.172128,-1.358664,3.066636
+Overs only,ridge_v1,9,1,,,,,,,
+Overs only,ridge_v2,9,1,,,,,,,
+Overs only,ridge_v2_open,9,1,,,,,,,
+Overs only,ridge_v3,9,1,,,,,,,
+Overs only,ridge_v3_int,9,1,,,,,,,
+Overs only,stack_eq_v2,9,1,,,,,,,
+Overs only,stack_v2,9,1,,,,,,,
+Overs only,w6,8,2,-0.413108,2.205615,-2.618723,0.384711,0.998783,-3.686852,-1.550594
+Overs only,win10,9,1,,,,,,,
+Overs only,wins,9,1,,,,,,,
+Overs only,xgb_huber_oa,7,3,-0.329266,1.137077,-1.466343,1.111626,0.871209,-4.552713,1.620027
+Overs only,xgb_v1,7,3,-0.329266,1.137077,-1.466343,1.111626,0.871209,-4.552713,1.620027
+Overs only,xgb_v2,7,3,-0.329266,1.137077,-1.466343,1.111626,0.871209,-4.552713,1.620027
+Overs only,xgb_v3,7,3,-0.329266,1.137077,-1.466343,1.111626,0.871209,-4.552713,1.620027
+Overs only,xgb_v3_deep,7,3,-0.329266,1.137077,-1.466343,1.111626,0.871209,-4.552713,1.620027
+Overs only,xgb_v3_huber,8,2,-0.030788,0.676334,-0.707122,1.052887,0.730685,-3.630404,2.216160
+Overs only,xgb_v3_huber_35,8,2,-0.030788,0.676334,-0.707122,1.052887,0.730685,-3.630404,2.216160
+Overs only,xgb_v3_shallow,7,3,-0.329266,1.137077,-1.466343,1.111626,0.871209,-4.552713,1.620027
+Overs only,props mix,0,1,,,,,,,
+Overs only,two thirds of the models,7,3,-0.329266,1.137077,-1.466343,1.111626,0.871209,-4.552713,1.620027
+Overs only,A-1.0 and B-1.1 both,3,6,0.052199,0.324961,-0.272762,1.531658,0.564998,-5.147181,4.601656
+Overs only,projection and player simulator both,2,8,0.578298,-0.006279,0.584577,1.465717,0.355195,-3.484906,4.654061
+Projection 5%+ from the line,A-1.0,4,5,0.833409,0.375352,0.458057,0.328596,0.111052,-0.386624,1.302739
+Projection 5%+ from the line,B-1.1 (as run live),6,3,0.694479,0.347841,0.346637,0.222295,0.089828,-0.224791,0.918065
+Projection 5%+ from the line,B-1.2,6,3,0.694479,0.347841,0.346637,0.222295,0.089828,-0.224791,0.918065
+Projection 5%+ from the line,B-1.2 + game forecasts,6,3,0.694479,0.347841,0.346637,0.222295,0.089828,-0.224791,0.918065
+Projection 5%+ from the line,CatBoost,7,2,0.639022,0.368622,0.270399,0.191132,0.108148,-0.220922,0.761721
+Projection 5%+ from the line,P1 projection,6,3,0.687186,0.362427,0.324759,0.229511,0.108110,-0.265218,0.914735
+Projection 5%+ from the line,R-props-1,6,3,0.694479,0.347841,0.346637,0.222295,0.089828,-0.224791,0.918065
+Projection 5%+ from the line,average of every model,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,average of the 42 models,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,bayes_od_v1,6,3,0.687186,0.362427,0.324759,0.229511,0.108110,-0.265218,0.914735
+Projection 5%+ from the line,bias2,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,blend_oa,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,blend_rx,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,blend_rx2,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,blend_rx3,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,blend_rxe3,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,c4,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,c5,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,constant_v1,4,5,0.877639,0.339968,0.537671,0.327555,0.080812,-0.304336,1.379678
+Projection 5%+ from the line,elo_v1,6,3,0.725896,0.285008,0.440888,0.235863,0.060265,-0.165418,1.047194
+Projection 5%+ from the line,game_sim_props,7,7,0.229608,0.209094,0.020514,0.432253,0.481844,-1.037170,1.078198
+Projection 5%+ from the line,kalman_gs_v1,6,3,0.694479,0.347841,0.346637,0.222295,0.089828,-0.224791,0.918065
+Projection 5%+ from the line,lgbm,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,mkt,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,oa,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,oa_mkt,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,player_sim,10,4,0.301169,0.014805,0.286364,0.505988,0.295974,-0.951745,1.524473
+Projection 5%+ from the line,player_sim_recalibrated,5,9,0.154804,0.255211,-0.100407,0.531929,0.571748,-1.401991,1.201177
+Projection 5%+ from the line,r_lgbm,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,recalibrated projection,6,3,0.634327,0.468146,0.166181,0.276894,0.287281,-0.545597,0.877959
+Projection 5%+ from the line,ridge_v1,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,ridge_v2,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,ridge_v2_open,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,ridge_v3,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,ridge_v3_int,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,stack_eq_v2,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,stack_v2,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,w6,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,win10,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,wins,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,xgb_huber_oa,8,1,,,,,,,
+Projection 5%+ from the line,xgb_v1,8,1,,,,,,,
+Projection 5%+ from the line,xgb_v2,8,1,,,,,,,
+Projection 5%+ from the line,xgb_v3,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,xgb_v3_deep,8,1,,,,,,,
+Projection 5%+ from the line,xgb_v3_huber,8,1,,,,,,,
+Projection 5%+ from the line,xgb_v3_huber_35,8,1,,,,,,,
+Projection 5%+ from the line,xgb_v3_shallow,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,props mix,0,1,,,,,,,
+Projection 5%+ from the line,two thirds of the models,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 5%+ from the line,A-1.0 and B-1.1 both,4,5,0.833409,0.375352,0.458057,0.328596,0.111052,-0.386624,1.302739
+Projection 5%+ from the line,projection and player simulator both,6,3,0.687186,0.362427,0.324759,0.229511,0.108110,-0.265218,0.914735
+Projection 10%+ from the line,A-1.0,4,5,0.833409,0.375352,0.458057,0.328596,0.111052,-0.386624,1.302739
+Projection 10%+ from the line,B-1.1 (as run live),6,3,0.694479,0.347841,0.346637,0.222295,0.089828,-0.224791,0.918065
+Projection 10%+ from the line,B-1.2,6,3,0.694479,0.347841,0.346637,0.222295,0.089828,-0.224791,0.918065
+Projection 10%+ from the line,B-1.2 + game forecasts,6,3,0.694479,0.347841,0.346637,0.222295,0.089828,-0.224791,0.918065
+Projection 10%+ from the line,CatBoost,7,2,0.639022,0.368622,0.270399,0.191132,0.108148,-0.220922,0.761721
+Projection 10%+ from the line,P1 projection,6,3,0.687186,0.362427,0.324759,0.229511,0.108110,-0.265218,0.914735
+Projection 10%+ from the line,R-props-1,6,3,0.694479,0.347841,0.346637,0.222295,0.089828,-0.224791,0.918065
+Projection 10%+ from the line,average of every model,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,average of the 42 models,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,bayes_od_v1,6,3,0.687186,0.362427,0.324759,0.229511,0.108110,-0.265218,0.914735
+Projection 10%+ from the line,bias2,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,blend_oa,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,blend_rx,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,blend_rx2,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,blend_rx3,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,blend_rxe3,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,c4,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,c5,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,constant_v1,4,5,0.877639,0.339968,0.537671,0.327555,0.080812,-0.304336,1.379678
+Projection 10%+ from the line,elo_v1,6,3,0.725896,0.285008,0.440888,0.235863,0.060265,-0.165418,1.047194
+Projection 10%+ from the line,game_sim_props,7,7,0.229608,0.209094,0.020514,0.432253,0.481844,-1.037170,1.078198
+Projection 10%+ from the line,kalman_gs_v1,6,3,0.694479,0.347841,0.346637,0.222295,0.089828,-0.224791,0.918065
+Projection 10%+ from the line,lgbm,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,mkt,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,oa,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,oa_mkt,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,player_sim,10,4,0.301169,0.014805,0.286364,0.505988,0.295974,-0.951745,1.524473
+Projection 10%+ from the line,player_sim_recalibrated,5,9,0.154804,0.255211,-0.100407,0.531929,0.571748,-1.401991,1.201177
+Projection 10%+ from the line,r_lgbm,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,recalibrated projection,6,3,0.634327,0.468146,0.166181,0.276894,0.287281,-0.545597,0.877959
+Projection 10%+ from the line,ridge_v1,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,ridge_v2,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,ridge_v2_open,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,ridge_v3,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,ridge_v3_int,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,stack_eq_v2,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,stack_v2,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,w6,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,win10,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,wins,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,xgb_huber_oa,8,1,,,,,,,
+Projection 10%+ from the line,xgb_v1,8,1,,,,,,,
+Projection 10%+ from the line,xgb_v2,8,1,,,,,,,
+Projection 10%+ from the line,xgb_v3,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,xgb_v3_deep,8,1,,,,,,,
+Projection 10%+ from the line,xgb_v3_huber,8,1,,,,,,,
+Projection 10%+ from the line,xgb_v3_huber_35,8,1,,,,,,,
+Projection 10%+ from the line,xgb_v3_shallow,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,props mix,0,1,,,,,,,
+Projection 10%+ from the line,two thirds of the models,7,2,0.672202,0.252493,0.419709,0.220842,0.057895,-0.147983,0.987401
+Projection 10%+ from the line,A-1.0 and B-1.1 both,4,5,0.833409,0.375352,0.458057,0.328596,0.111052,-0.386624,1.302739
+Projection 10%+ from the line,projection and player simulator both,6,3,0.687186,0.362427,0.324759,0.229511,0.108110,-0.265218,0.914735
+Projection 20%+ from the line,A-1.0,2,4,0.330589,0.337451,-0.006862,0.069636,0.537332,-0.185867,0.172144
+Projection 20%+ from the line,B-1.1 (as run live),3,3,0.322486,0.347841,-0.025355,0.090543,0.604667,-0.258103,0.207392
+Projection 20%+ from the line,B-1.2,3,3,0.322486,0.347841,-0.025355,0.090543,0.604667,-0.258103,0.207392
+Projection 20%+ from the line,B-1.2 + game forecasts,3,3,0.322486,0.347841,-0.025355,0.090543,0.604667,-0.258103,0.207392
+Projection 20%+ from the line,CatBoost,4,2,0.318435,0.368622,-0.050188,0.132000,0.640298,-0.389505,0.289129
+Projection 20%+ from the line,P1 projection,3,3,0.307900,0.362427,-0.054527,0.087931,0.718825,-0.280562,0.171507
+Projection 20%+ from the line,R-props-1,3,3,0.322486,0.347841,-0.025355,0.090543,0.604667,-0.258103,0.207392
+Projection 20%+ from the line,average of every model,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,average of the 42 models,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,bayes_od_v1,3,3,0.307900,0.362427,-0.054527,0.087931,0.718825,-0.280562,0.171507
+Projection 20%+ from the line,bias2,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,blend_oa,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,blend_rx,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,blend_rx2,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,blend_rx3,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,blend_rxe3,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,c4,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,c5,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,constant_v1,1,5,,,,,,,
+Projection 20%+ from the line,elo_v1,3,3,0.385320,0.285008,0.100312,0.079461,0.131239,-0.103948,0.304573
+Projection 20%+ from the line,game_sim_props,5,6,-0.215260,0.157966,-0.373226,0.414619,0.798643,-1.387763,0.641311
+Projection 20%+ from the line,kalman_gs_v1,3,3,0.322486,0.347841,-0.025355,0.090543,0.604667,-0.258103,0.207392
+Projection 20%+ from the line,lgbm,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,mkt,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,oa,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,oa_mkt,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,player_sim,7,4,-0.026818,0.014805,-0.041623,0.458375,0.534699,-1.163226,1.079980
+Projection 20%+ from the line,player_sim_recalibrated,4,7,-0.345645,0.179154,-0.524799,0.431478,0.865224,-1.580588,0.530991
+Projection 20%+ from the line,r_lgbm,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,recalibrated projection,4,2,0.280602,0.444288,-0.163686,0.077471,0.955850,-0.362833,0.035460
+Projection 20%+ from the line,ridge_v1,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,ridge_v2,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,ridge_v2_open,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,ridge_v3,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,ridge_v3_int,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,stack_eq_v2,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,stack_v2,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,w6,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,win10,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,wins,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,xgb_huber_oa,5,1,,,,,,,
+Projection 20%+ from the line,xgb_v1,5,1,,,,,,,
+Projection 20%+ from the line,xgb_v2,5,1,,,,,,,
+Projection 20%+ from the line,xgb_v3,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,xgb_v3_deep,5,1,,,,,,,
+Projection 20%+ from the line,xgb_v3_huber,5,1,,,,,,,
+Projection 20%+ from the line,xgb_v3_huber_35,5,1,,,,,,,
+Projection 20%+ from the line,xgb_v3_shallow,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,props mix,0,1,,,,,,,
+Projection 20%+ from the line,two thirds of the models,4,2,0.376499,0.252493,0.124007,0.066692,0.061032,-0.047430,0.295443
+Projection 20%+ from the line,A-1.0 and B-1.1 both,2,4,0.330589,0.337451,-0.006862,0.069636,0.537332,-0.185867,0.172144
+Projection 20%+ from the line,projection and player simulator both,3,3,0.307900,0.362427,-0.054527,0.087931,0.718825,-0.280562,0.171507
+Projection 30%+ from the line,A-1.0,1,2,,,,,,,
+Projection 30%+ from the line,B-1.1 (as run live),2,1,,,,,,,
+Projection 30%+ from the line,B-1.2,2,1,,,,,,,
+Projection 30%+ from the line,B-1.2 + game forecasts,2,1,,,,,,,
+Projection 30%+ from the line,CatBoost,2,1,,,,,,,
+Projection 30%+ from the line,P1 projection,2,1,,,,,,,
+Projection 30%+ from the line,R-props-1,2,1,,,,,,,
+Projection 30%+ from the line,average of every model,2,1,,,,,,,
+Projection 30%+ from the line,average of the 42 models,2,1,,,,,,,
+Projection 30%+ from the line,bayes_od_v1,2,1,,,,,,,
+Projection 30%+ from the line,bias2,2,1,,,,,,,
+Projection 30%+ from the line,blend_oa,2,1,,,,,,,
+Projection 30%+ from the line,blend_rx,2,1,,,,,,,
+Projection 30%+ from the line,blend_rx2,2,1,,,,,,,
+Projection 30%+ from the line,blend_rx3,2,1,,,,,,,
+Projection 30%+ from the line,blend_rxe3,2,1,,,,,,,
+Projection 30%+ from the line,c4,2,1,,,,,,,
+Projection 30%+ from the line,c5,2,1,,,,,,,
+Projection 30%+ from the line,constant_v1,1,2,,,,,,,
+Projection 30%+ from the line,elo_v1,2,1,,,,,,,
+Projection 30%+ from the line,game_sim_props,3,4,-0.127526,0.014805,-0.142332,0.670703,0.578842,-2.004500,1.719837
+Projection 30%+ from the line,kalman_gs_v1,2,1,,,,,,,
+Projection 30%+ from the line,lgbm,2,1,,,,,,,
+Projection 30%+ from the line,mkt,2,1,,,,,,,
+Projection 30%+ from the line,oa,2,1,,,,,,,
+Projection 30%+ from the line,oa_mkt,2,1,,,,,,,
+Projection 30%+ from the line,player_sim,3,4,-0.127526,0.014805,-0.142332,0.670703,0.578842,-2.004500,1.719837
+Projection 30%+ from the line,player_sim_recalibrated,3,4,-0.127526,0.014805,-0.142332,0.670703,0.578842,-2.004500,1.719837
+Projection 30%+ from the line,r_lgbm,2,1,,,,,,,
+Projection 30%+ from the line,recalibrated projection,3,0,,,,,,,
+Projection 30%+ from the line,ridge_v1,2,1,,,,,,,
+Projection 30%+ from the line,ridge_v2,2,1,,,,,,,
+Projection 30%+ from the line,ridge_v2_open,2,1,,,,,,,
+Projection 30%+ from the line,ridge_v3,2,1,,,,,,,
+Projection 30%+ from the line,ridge_v3_int,2,1,,,,,,,
+Projection 30%+ from the line,stack_eq_v2,2,1,,,,,,,
+Projection 30%+ from the line,stack_v2,2,1,,,,,,,
+Projection 30%+ from the line,w6,2,1,,,,,,,
+Projection 30%+ from the line,win10,2,1,,,,,,,
+Projection 30%+ from the line,wins,2,1,,,,,,,
+Projection 30%+ from the line,xgb_huber_oa,2,1,,,,,,,
+Projection 30%+ from the line,xgb_v1,2,1,,,,,,,
+Projection 30%+ from the line,xgb_v2,2,1,,,,,,,
+Projection 30%+ from the line,xgb_v3,2,1,,,,,,,
+Projection 30%+ from the line,xgb_v3_deep,2,1,,,,,,,
+Projection 30%+ from the line,xgb_v3_huber,2,1,,,,,,,
+Projection 30%+ from the line,xgb_v3_huber_35,2,1,,,,,,,
+Projection 30%+ from the line,xgb_v3_shallow,2,1,,,,,,,
+Projection 30%+ from the line,props mix,0,1,,,,,,,
+Projection 30%+ from the line,two thirds of the models,2,1,,,,,,,
+Projection 30%+ from the line,A-1.0 and B-1.1 both,1,2,,,,,,,
+Projection 30%+ from the line,projection and player simulator both,2,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,A-1.0,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,B-1.1 (as run live),5,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,B-1.2,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,B-1.2 + game forecasts,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,CatBoost,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,P1 projection,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,R-props-1,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,average of every model,7,0,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,average of the 42 models,7,0,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,bayes_od_v1,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,bias2,7,0,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,blend_oa,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,blend_rx,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,blend_rx2,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,blend_rx3,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,blend_rxe3,7,0,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,c4,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,c5,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,constant_v1,4,3,-0.621035,-0.564573,-0.056461,0.473161,0.544616,-1.370165,1.257243
+Market EV M2: 3%+ better than the other books' fair price,elo_v1,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,game_sim_props,5,2,-0.738744,-0.242069,-0.496675,0.664035,0.751971,-2.340332,1.346982
+Market EV M2: 3%+ better than the other books' fair price,kalman_gs_v1,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,lgbm,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,mkt,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,oa,7,0,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,oa_mkt,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,player_sim,4,3,-0.294465,-1.000000,0.705535,0.396575,0.074923,-0.395535,1.806605
+Market EV M2: 3%+ better than the other books' fair price,player_sim_recalibrated,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,r_lgbm,7,0,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,recalibrated projection,5,2,-0.738744,-0.242069,-0.496675,0.664035,0.751971,-2.340332,1.346982
+Market EV M2: 3%+ better than the other books' fair price,ridge_v1,7,0,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,ridge_v2,7,0,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,ridge_v2_open,7,0,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,ridge_v3,7,0,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,ridge_v3_int,7,0,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,stack_eq_v2,7,0,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,stack_v2,7,0,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,w6,7,0,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,win10,7,0,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,wins,7,0,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,xgb_huber_oa,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,xgb_v1,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,xgb_v2,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,xgb_v3,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,xgb_v3_deep,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,xgb_v3_huber,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,xgb_v3_huber_35,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,xgb_v3_shallow,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,two thirds of the models,6,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,A-1.0 and B-1.1 both,4,2,-0.621035,-0.346860,-0.274174,0.607815,0.658729,-2.208513,1.660164
+Market EV M2: 3%+ better than the other books' fair price,projection and player simulator both,4,3,-0.294465,-1.000000,0.705535,0.396575,0.074923,-0.395535,1.806605
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",A-1.0,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",B-1.1 (as run live),5,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",B-1.2,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",B-1.2 + game forecasts,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",CatBoost,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",P1 projection,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",R-props-1,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",average of every model,7,0,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",average of the 42 models,7,0,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",bayes_od_v1,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",bias2,7,0,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",blend_oa,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",blend_rx,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",blend_rx2,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",blend_rx3,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",blend_rxe3,7,0,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",c4,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",c5,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",constant_v1,4,3,-0.621035,-0.564573,-0.056461,0.473161,0.544616,-1.370165,1.257243
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",elo_v1,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",game_sim_props,5,2,-0.738744,-0.242069,-0.496675,0.664035,0.751971,-2.340332,1.346982
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",kalman_gs_v1,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",lgbm,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",mkt,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",oa,7,0,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",oa_mkt,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",player_sim,4,3,-0.294465,-1.000000,0.705535,0.396575,0.074923,-0.395535,1.806605
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",player_sim_recalibrated,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",r_lgbm,7,0,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",recalibrated projection,5,2,-0.738744,-0.242069,-0.496675,0.664035,0.751971,-2.340332,1.346982
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",ridge_v1,7,0,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",ridge_v2,7,0,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",ridge_v2_open,7,0,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",ridge_v3,7,0,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",ridge_v3_int,7,0,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",stack_eq_v2,7,0,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",stack_v2,7,0,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",w6,7,0,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",win10,7,0,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",wins,7,0,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",xgb_huber_oa,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",xgb_v1,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",xgb_v2,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",xgb_v3,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",xgb_v3_deep,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",xgb_v3_huber,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",xgb_v3_huber_35,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",xgb_v3_shallow,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",two thirds of the models,6,1,,,,,,,
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",A-1.0 and B-1.1 both,4,2,-0.621035,-0.346860,-0.274174,0.607815,0.658729,-2.208513,1.660164
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",projection and player simulator both,4,3,-0.294465,-1.000000,0.705535,0.396575,0.074923,-0.395535,1.806605
+"Market EV M1: any better price, two or more other books",A-1.0,9,7,-0.185151,0.857251,-1.042402,0.622625,0.927443,-2.565909,0.481105
+"Market EV M1: any better price, two or more other books",B-1.1 (as run live),10,5,0.351954,0.362970,-0.011016,0.440938,0.509561,-1.089951,1.067920
+"Market EV M1: any better price, two or more other books",B-1.2,11,5,0.229049,0.362970,-0.133921,0.441421,0.614080,-1.214038,0.946197
+"Market EV M1: any better price, two or more other books",B-1.2 + game forecasts,11,5,0.229049,0.362970,-0.133921,0.441421,0.614080,-1.214038,0.946197
+"Market EV M1: any better price, two or more other books",CatBoost,11,5,0.043014,0.772248,-0.729234,0.843615,0.789715,-2.793486,1.335018
+"Market EV M1: any better price, two or more other books",P1 projection,12,4,0.377862,-0.049988,0.427851,0.543511,0.230560,-0.902073,1.757774
+"Market EV M1: any better price, two or more other books",R-props-1,10,6,0.016687,0.694586,-0.677899,0.707873,0.812392,-2.410001,1.054203
+"Market EV M1: any better price, two or more other books",average of every model,11,5,-0.075739,1.033504,-1.109242,0.606106,0.941515,-2.592330,0.373845
+"Market EV M1: any better price, two or more other books",average of the 42 models,11,5,-0.075739,1.033504,-1.109242,0.606106,0.941515,-2.592330,0.373845
+"Market EV M1: any better price, two or more other books",bayes_od_v1,11,5,0.198334,0.430543,-0.232209,0.562367,0.652990,-1.608271,1.143853
+"Market EV M1: any better price, two or more other books",bias2,11,5,-0.075739,1.033504,-1.109242,0.606106,0.941515,-2.592330,0.373845
+"Market EV M1: any better price, two or more other books",blend_oa,10,6,0.016687,0.694586,-0.677899,0.707873,0.812392,-2.410001,1.054203
+"Market EV M1: any better price, two or more other books",blend_rx,11,5,0.202312,0.421791,-0.219479,0.485894,0.666324,-1.408420,0.969462
+"Market EV M1: any better price, two or more other books",blend_rx2,10,6,0.016687,0.694586,-0.677899,0.707873,0.812392,-2.410001,1.054203
+"Market EV M1: any better price, two or more other books",blend_rx3,10,6,0.016687,0.694586,-0.677899,0.707873,0.812392,-2.410001,1.054203
+"Market EV M1: any better price, two or more other books",blend_rxe3,12,4,0.102120,0.777239,-0.675120,0.445193,0.909905,-1.764467,0.414228
+"Market EV M1: any better price, two or more other books",c4,10,6,0.016687,0.694586,-0.677899,0.707873,0.812392,-2.410001,1.054203
+"Market EV M1: any better price, two or more other books",c5,10,6,0.016687,0.694586,-0.677899,0.707873,0.812392,-2.410001,1.054203
+"Market EV M1: any better price, two or more other books",constant_v1,8,8,0.357903,0.183896,0.174007,0.330383,0.308654,-0.634412,0.982426
+"Market EV M1: any better price, two or more other books",elo_v1,10,6,0.187540,0.409832,-0.222293,0.528607,0.655626,-1.515748,1.071163
+"Market EV M1: any better price, two or more other books",game_sim_props,10,7,-0.139275,0.675305,-0.814580,0.673202,0.864110,-2.461846,0.832686
+"Market EV M1: any better price, two or more other books",kalman_gs_v1,11,5,0.202312,0.421791,-0.219479,0.554837,0.646949,-1.577115,1.138157
+"Market EV M1: any better price, two or more other books",lgbm,10,6,0.016687,0.694586,-0.677899,0.707873,0.812392,-2.410001,1.054203
+"Market EV M1: any better price, two or more other books",mkt,11,5,0.202312,0.421791,-0.219479,0.485894,0.666324,-1.408420,0.969462
+"Market EV M1: any better price, two or more other books",oa,11,5,-0.075739,1.033504,-1.109242,0.606106,0.941515,-2.592330,0.373845
+"Market EV M1: any better price, two or more other books",oa_mkt,11,5,0.202312,0.421791,-0.219479,0.485894,0.666324,-1.408420,0.969462
+"Market EV M1: any better price, two or more other books",player_sim,10,7,0.147315,0.265891,-0.118576,0.692110,0.565200,-1.812107,1.574956
+"Market EV M1: any better price, two or more other books",player_sim_recalibrated,9,8,-0.358442,0.820047,-1.178489,0.558784,0.960260,-2.545783,0.188805
+"Market EV M1: any better price, two or more other books",r_lgbm,11,5,-0.075739,1.033504,-1.109242,0.606106,0.941515,-2.592330,0.373845
+"Market EV M1: any better price, two or more other books",recalibrated projection,12,4,0.351432,0.029300,0.322132,0.521133,0.279601,-0.953033,1.597297
+"Market EV M1: any better price, two or more other books",ridge_v1,12,4,0.102120,0.777239,-0.675120,0.445193,0.909905,-1.764467,0.414228
+"Market EV M1: any better price, two or more other books",ridge_v2,12,4,0.102120,0.777239,-0.675120,0.445193,0.909905,-1.764467,0.414228
+"Market EV M1: any better price, two or more other books",ridge_v2_open,12,4,0.102120,0.777239,-0.675120,0.445193,0.909905,-1.764467,0.414228
+"Market EV M1: any better price, two or more other books",ridge_v3,12,4,0.102120,0.777239,-0.675120,0.445193,0.909905,-1.764467,0.414228
+"Market EV M1: any better price, two or more other books",ridge_v3_int,12,4,0.102120,0.777239,-0.675120,0.445193,0.909905,-1.764467,0.414228
+"Market EV M1: any better price, two or more other books",stack_eq_v2,12,4,0.102120,0.777239,-0.675120,0.445193,0.909905,-1.764467,0.414228
+"Market EV M1: any better price, two or more other books",stack_v2,12,4,0.102120,0.777239,-0.675120,0.445193,0.909905,-1.764467,0.414228
+"Market EV M1: any better price, two or more other books",w6,11,5,-0.075739,1.033504,-1.109242,0.606106,0.941515,-2.592330,0.373845
+"Market EV M1: any better price, two or more other books",win10,12,4,0.102120,0.777239,-0.675120,0.445193,0.909905,-1.764467,0.414228
+"Market EV M1: any better price, two or more other books",wins,12,4,0.102120,0.777239,-0.675120,0.445193,0.909905,-1.764467,0.414228
+"Market EV M1: any better price, two or more other books",xgb_huber_oa,11,5,0.043014,0.772248,-0.729234,0.838616,0.791020,-2.781254,1.322786
+"Market EV M1: any better price, two or more other books",xgb_v1,11,5,0.043014,0.772248,-0.729234,0.838616,0.791020,-2.781254,1.322786
+"Market EV M1: any better price, two or more other books",xgb_v2,11,5,0.043014,0.772248,-0.729234,0.838616,0.791020,-2.781254,1.322786
+"Market EV M1: any better price, two or more other books",xgb_v3,10,6,0.016687,0.694586,-0.677899,0.707873,0.812392,-2.410001,1.054203
+"Market EV M1: any better price, two or more other books",xgb_v3_deep,11,5,0.043014,0.772248,-0.729234,0.838616,0.791020,-2.781254,1.322786
+"Market EV M1: any better price, two or more other books",xgb_v3_huber,12,4,0.210976,0.450669,-0.239693,0.601513,0.647966,-1.711542,1.232156
+"Market EV M1: any better price, two or more other books",xgb_v3_huber_35,12,4,0.210976,0.450669,-0.239693,0.601513,0.647966,-1.711542,1.232156
+"Market EV M1: any better price, two or more other books",xgb_v3_shallow,10,6,0.016687,0.694586,-0.677899,0.707873,0.812392,-2.410001,1.054203
+"Market EV M1: any better price, two or more other books",two thirds of the models,10,6,0.016687,0.694586,-0.677899,0.707873,0.812392,-2.410001,1.054203
+"Market EV M1: any better price, two or more other books",A-1.0 and B-1.1 both,7,8,0.047662,0.625094,-0.577432,0.687638,0.783381,-2.260023,1.105159
+"Market EV M1: any better price, two or more other books",projection and player simulator both,8,8,0.265389,0.276409,-0.011020,0.616050,0.506846,-1.518439,1.496399
+"Screener: one or more signals, none against",game_sim_props,0,1,,,,,,,
+"Screener: one or more signals, none against",player_sim,0,1,,,,,,,
+"Screener: one or more signals, none against",player_sim_recalibrated,0,1,,,,,,,
+"Screener: one or more signals, none against",props mix,0,1,,,,,,,
+"Screener: two or more signals, none against",game_sim_props,0,1,,,,,,,
+"Screener: two or more signals, none against",player_sim,0,1,,,,,,,
+"Screener: two or more signals, none against",player_sim_recalibrated,0,1,,,,,,,
+"Screener: two or more signals, none against",props mix,0,1,,,,,,,
+Screener: the 3 strongest each week,game_sim_props,0,1,,,,,,,
+Screener: the 3 strongest each week,player_sim,0,1,,,,,,,
+Screener: the 3 strongest each week,player_sim_recalibrated,0,1,,,,,,,
+Screener: the 3 strongest each week,props mix,0,1,,,,,,,
+Screener: the 5 strongest each week,game_sim_props,0,1,,,,,,,
+Screener: the 5 strongest each week,player_sim,0,1,,,,,,,
+Screener: the 5 strongest each week,player_sim_recalibrated,0,1,,,,,,,
+Screener: the 5 strongest each week,props mix,0,1,,,,,,,
+Screener: the 10 strongest each week,game_sim_props,0,1,,,,,,,
+Screener: the 10 strongest each week,player_sim,0,1,,,,,,,
+Screener: the 10 strongest each week,player_sim_recalibrated,0,1,,,,,,,
+Screener: the 10 strongest each week,props mix,0,1,,,,,,,
+Screener: the 20 strongest each week,game_sim_props,0,1,,,,,,,
+Screener: the 20 strongest each week,player_sim,0,1,,,,,,,
+Screener: the 20 strongest each week,player_sim_recalibrated,0,1,,,,,,,
+Screener: the 20 strongest each week,props mix,0,1,,,,,,,
+Teammate out: overs for the players left,game_sim_props,0,1,,,,,,,
+Teammate out: overs for the players left,player_sim,0,1,,,,,,,
+Teammate out: overs for the players left,player_sim_recalibrated,0,1,,,,,,,
+Teammate out: overs for the players left,props mix,0,1,,,,,,,

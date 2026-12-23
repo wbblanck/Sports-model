@@ -135,7 +135,7 @@ def compare(frames: dict, level_markets: dict | None = None) -> dict:
 def run(weeks, players) -> tuple[dict, dict]:
     import nflreadpy as nr
     from nflbet.engine.data import player_week as PW
-    pw, _ = PW.build(nr.load_player_stats([SEASON]), nr.load_snap_counts([SEASON]), players)
+    pw, _ = PW.graded(nr.load_player_stats([SEASON]), nr.load_snap_counts([SEASON]), players)
     saved = load_saved(weeks)
     frames, drops, summary = {}, {}, {}
     for m in MARKETS:
