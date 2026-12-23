@@ -65,3 +65,10 @@ Engine tab shows it under the existing pre-game view as **provisional**. It is n
 use the last book before kickoff and are computed and graded after the games by `scripts/engine_paper_b12t2.py`. T-props-2 needs the TabPFN
 setup, so the view is refreshed by running the script in a Claude session after a Novig recorder run (Refresh all does not run it). No
 order is placed. Books are saved only within `novig_hours` of a kickoff (Refresh all input, default 6), so a game's sides appear from then.
+
+## Amendment (2026-12-23): where the fills and the pre-game view run
+This replaces "it is run in a Claude session" and "Refresh all does not run it" above. Both scripts now run inside Refresh all
+on GitHub, with the same pinned versions: the fills and the closing-line value in the first run after a week ends (from week
+15), the pre-game view after each run's Novig books. T-props-2 numbers made on GitHub are not identical to ones made in a
+session (see docs/props_tracking_rules.md, amendment 2026-12-23, measured on T-props-1); week 14's fills were made in a
+session. No other rule changes.

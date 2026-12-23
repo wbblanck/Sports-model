@@ -30,7 +30,7 @@ A game with no run before its kickoff has no recorded pick, close or poll, and i
 | Props closing-line value | `props-close.yml` | one snapshot per dispatch |
 | Everything above in one run | `refresh-all.yml` | by hand (tick "manual"), or one limited cron-job.org job per game window (`docs/scheduler.md`) |
 | Dashboard | `pages.yml` | builds from `main` and deploys to GitHub Pages |
-| Engine Test M forecasts | `engine-test-m.yml` | manual, run after each sample week; verdict after week 18 |
+| Engine Test M forecasts | `engine-test-m.yml` | inside Refresh all after each week (or by hand); verdict after week 18 |
 | Other feeds | `starter-prob-log.yml`, `injury-snapshot.yml`, `sharp-coverage.yml`, `endzone-props.yml`, `fetch-props.yml` | manual |
 | Probes (`*-probe.yml`, docs and comparison jobs) | | one-off checks of a data source; not part of any tracker |
 

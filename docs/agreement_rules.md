@@ -147,3 +147,9 @@ From week 16 the live Engine B paper record takes passing attempts and passing y
 2026-12-22). This tracker's B flag is defined as Engine B-1.1 and sample results have already been seen, so the flag does not move: in those two
 markets the ledger skips the live `B` row and reads B-1.1's own side, which the paper record keeps beside it as `B11`. No rule, cutoff, market
 or comparison here changes.
+
+## Amendment (2026-12-23): who starts the runs
+This replaces the first two sentences of "Operations" above. Since 2026-12-22 the ledger is rebuilt inside Refresh all, which
+is started by hand or by the owner's cron-job.org jobs, one run per game window (docs/scheduler.md). From week 16 the same run
+also saves the TabPFN forecasts the TabPFN side rule reads, on GitHub (docs/props_tracking_rules.md, amendment 2026-12-23).
+The rules, the flags, the sample and the one look are unchanged.

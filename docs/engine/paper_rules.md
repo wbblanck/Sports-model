@@ -91,3 +91,8 @@ Made before any week-16 game (first kickoff Thursday 2026-12-24, 8:15 PM ET). We
   (2026-12-18 01:47 UTC), as docs/engine/paper_rules_events.md requires. The code did not enforce that date before.
 - The interval beside the ROI was the range of the average per-fill return, not of the ROI (profit / cost), so it could leave its own ROI
   outside. It is now the week-clustered range of the ROI itself and, as the rules above say, it is shown only after week 18.
+
+## Amendment (2026-12-23): where the weekly job runs
+The weekly job (Test M forecasts, counts, interim and paper fills) now runs inside Refresh all, in the first run after a week
+ends (`scripts/after_week.py`), the same script with the same pinned versions; `engine-test-m.yml` stays as a by-hand
+fallback. It waits until nflverse has stats and snap counts for every game of the week. No rule above changes.

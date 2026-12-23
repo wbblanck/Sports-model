@@ -49,3 +49,12 @@ removed, so `--run-once` would always have refused. It now reads the nflverse sc
 week-18 kickoff, whether or not any week-18 TabPFN forecast was saved. So that the one run is not used up on part of the data,
 it also refuses until Engine B-1.1 forecasts exist for each of weeks 14-18 and nflverse has player stats and snap counts for every
 game of those weeks. Sample, statistic, comparisons and pass rule are unchanged.
+
+## Amendment (2026-12-23): where the runs happen
+Will (2026-12-22): the hand-run jobs are to run with Refresh all. This replaces "Runs are started by hand" above; the sample,
+the saving rule, the models and the grading are unchanged. From week 16 the TabPFN forecasts are saved by the Refresh all
+workflow (cron-job.org timers or by hand), on GitHub's machines, for games kicking off within 6 hours of the run, with an ESPN
+injury snapshot fetched in the same run. The frozen record check passes there, but the numbers are not identical to the ones
+made in a Claude session: in a test on 2026-12-22 (2026 week 16, HOU at PHI, 8 forecast rows) the largest gap was 0.023 in a
+cumulative probability and 0.48 passing attempts in a mean. A repeat on the same machine, with 4 and with 2 threads, was
+identical. Each run records `made_on` (github or session) in the manifest.
