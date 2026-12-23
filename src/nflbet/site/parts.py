@@ -258,12 +258,15 @@ def dl(items: list[tuple[str, str]]) -> str:
     return '<dl class="facts">' + "".join(f"<div><dt>{esc(k)}</dt><dd>{v}</dd></div>" for k, v in items) + "</dl>"
 
 
-def table(headers: list[str], rows: list[list[str]], left: int = 1, cls: str = "", row_cls: list[str] | None = None) -> str:
-    """A ledger table: the first `left` columns are text, the rest right-aligned figures."""
-    th = "".join(f'<th scope="col"{" class=l" if i < left else ""}>{h}</th>' for i, h in enumerate(headers))
-    tr = "".join(f'<tr class="{(row_cls or [""] * len(rows))[k]}">' + "".join(f'<td{" class=l" if i < left else ""}>{c}</td>' for i, c in enumerate(r)) + "</tr>"
+def table(headers: list[str], rows: list[list[str]], left: int = 1, cls: str = "", row_cls: list[str] | None = None, tight: bool = False, cap: int = 0) -> str:
+    """A ledger table: the first `left` columns are text, the rest right-aligned figures. On a phone each row stacks into labelled figures, unless it is
+    `tight`: a few short columns that are read down, which stay a table and fit the screen. `cap` shows that many rows first, behind a button for the rest."""
+    kind = "ft" if tight else "st" if (len(rows) <= 6 and not cap) or cls else "st ln"
+    th = "".join(f'<th scope="col" role="columnheader"{" class=l" if i < left else ""}>{h}</th>' for i, h in enumerate(headers))
+    tr = "".join(f'<tr role="row" class="{(row_cls or [""] * len(rows))[k]}">' + "".join(f'<td role="cell"{" class=l" if i < left else ""} data-l="{esc(headers[i])}">{c}</td>' for i, c in enumerate(r)) + "</tr>"
                  for k, r in enumerate(rows))
-    return f'<div class="tw" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="{cls}"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
+    cut = f' data-cap="{cap}"' if cap and len(rows) > cap + 3 else ""
+    return f'<div class="tw {kind}"{cut}><table role="table" class="{cls}"><thead role="rowgroup"><tr role="row">{th}</tr></thead><tbody role="rowgroup">{tr}</tbody></table></div>'
 
 
 def winbar(win: float | None, be: float | None) -> str:
