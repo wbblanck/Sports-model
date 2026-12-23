@@ -34,3 +34,8 @@ Spreads and totals: Market Hawk bias2, tabpfn_v2, c1, c2, c3, c6, and TabPFN wit
 on props and games with r_tft and r_lgbm_tft. They follow under a lock of their own.
 *One stop in part 2.* `games` stopped before writing anything, because part 1 had no spread or total row with enough bets in the judged seasons and so had saved no list of them. An empty list was saved in its place and
 `games` was run again. No code, rule or chance changed; the other six tables had already finished.
+
+**The last models, written 2026-12-23 before any of their results (`lock_v3bp2.json`).** The forecasts named above as unfinished are now done: tabpfn_v2 on props with c1, c2, c3 and c6, and the transformer (tft_v1) on props and on
+spreads and totals, with r_tft and r_lgbm_tft, plus its "line", "qb" and "both" versions for games. The run is called `v3bp2`. It holds every part 2 model again plus these, so that one correction covers all of them. `lock_v3b.json` is a
+copy of `lock_v3.json` under a new name, because the locked code finds part 1 by the run's name; part 1 itself is neither changed nor rerun. The rows `v3p2` already had must come out the same, and that is checked. No rule, price or code changed.
+*What had been seen:* all of part 1 and part 2. *What the forecasts do not cover:* the game transformer has forecasts for 2015-2024 only (2025 is Market Hawk's locked holdout and its 2026 inputs are not saved).

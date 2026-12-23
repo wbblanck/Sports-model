@@ -1,0 +1,141 @@
+{
+ "version": "v3bp2",
+ "locked_utc": "2026-12-23T10:35:06+00:00",
+ "universes": {
+  "old": {
+   "models": 12,
+   "strategies": 55,
+   "rows": 1606,
+   "both_rows": 660
+  },
+  "2026": {
+   "models": 12,
+   "strategies": 55,
+   "rows": 1606,
+   "both_rows": 660
+  },
+  "2026_early": {
+   "models": 12,
+   "strategies": 55,
+   "rows": 1606,
+   "both_rows": 660
+  },
+  "games": {
+   "models": 15,
+   "strategies": 28,
+   "rows": 1120,
+   "both_rows": 420
+  },
+  "old+x": {
+   "models": 12,
+   "strategies": 55,
+   "rows": 1606,
+   "both_rows": 660
+  },
+  "2026+x": {
+   "models": 12,
+   "strategies": 55,
+   "rows": 1606,
+   "both_rows": 660
+  },
+  "games+x": {
+   "models": 15,
+   "strategies": 28,
+   "rows": 1120,
+   "both_rows": 420
+  }
+ },
+ "thresholds": {
+  "price_edge_above": 0.0,
+  "model_edge_above": 0.0,
+  "grid": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.02
+   ],
+   [
+    0.0,
+    0.03
+   ],
+   [
+    0.0,
+    0.05
+   ],
+   [
+    0.01,
+    0.0
+   ],
+   [
+    0.01,
+    0.02
+   ],
+   [
+    0.01,
+    0.03
+   ],
+   [
+    0.01,
+    0.05
+   ],
+   [
+    0.02,
+    0.0
+   ],
+   [
+    0.02,
+    0.02
+   ],
+   [
+    0.02,
+    0.03
+   ],
+   [
+    0.02,
+    0.05
+   ],
+   [
+    0.03,
+    0.0
+   ],
+   [
+    0.03,
+    0.02
+   ],
+   [
+    0.03,
+    0.03
+   ],
+   [
+    0.03,
+    0.05
+   ]
+  ],
+  "min_bets": 100,
+  "min_weeks": 10,
+  "judged_seasons": {
+   "old": [
+    2024,
+    2025
+   ],
+   "old_wide": [
+    2024,
+    2025
+   ],
+   "games": [
+    2022,
+    2026
+   ]
+  }
+ },
+ "sha256": {
+  "scripts/edge_slow.py": "88f7596cd9a6aa9316ebf6e068c9f7c2d80d154b7687b51b02be25b323e6f485",
+  "scripts/edge_game_models.py": "6e2d81cbfcbfb4485b65e8ec2e961ee7ed8c0a163ff5f7b7ca6f9c34a9333337",
+  "data/cache/edge_audit/chances_2026_part2.parquet": "1a641ad9aaace6ef68e5d722c4be8a81004bf769b727c43b63d288da1ed6335f",
+  "data/cache/edge_audit/chances_games_part2.parquet": "1dc1ca1d4ebc0e3d59d0f8da44db36d8eaca52978ada9400ad925f0f47b9141d",
+  "data/cache/edge_audit/chances_old_part2.parquet": "cbfd963c5f212ffccfd1312dc6a48b584e78ee9f500232123b607d9f3af57797"
+ }
+}
