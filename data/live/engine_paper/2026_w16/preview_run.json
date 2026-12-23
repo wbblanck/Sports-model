@@ -1,99 +1,75 @@
 {
- "run_utc": "2026-12-22T13:35:45+00:00",
+ "run_utc": "2026-12-23T06:33:16+00:00",
  "week": 16,
- "rows": 0,
- "games_with_a_book": 0,
- "games_with_sides": 0,
+ "rows": 1020,
+ "games_with_a_book": 15,
+ "games_with_sides": 4,
  "games_without_sides": [
-  {
-   "game_id": "2026_16_HOU_PHI",
-   "kickoff_et": "2026-12-24 20:15",
-   "newest_book_utc": null,
-   "why": "no Novig order book recorded yet"
-  },
-  {
-   "game_id": "2026_16_GB_CHI",
-   "kickoff_et": "2026-12-25 13:00",
-   "newest_book_utc": null,
-   "why": "no Novig order book recorded yet"
-  },
-  {
-   "game_id": "2026_16_BUF_DEN",
-   "kickoff_et": "2026-12-25 16:30",
-   "newest_book_utc": null,
-   "why": "no Novig order book recorded yet"
-  },
-  {
-   "game_id": "2026_16_LA_SEA",
-   "kickoff_et": "2026-12-25 20:15",
-   "newest_book_utc": null,
-   "why": "no Novig order book recorded yet"
-  },
   {
    "game_id": "2026_16_CIN_IND",
    "kickoff_et": "2026-12-26 16:30",
-   "newest_book_utc": null,
-   "why": "no Novig order book recorded yet"
+   "newest_book_utc": "2026-12-23T06:10:38+00:00",
+   "why": "newest Novig book is 87 h before kickoff and no injury report within 72 h of kickoff was saved by then"
   },
   {
    "game_id": "2026_16_WAS_MIN",
    "kickoff_et": "2026-12-26 20:00",
-   "newest_book_utc": null,
-   "why": "no Novig order book recorded yet"
+   "newest_book_utc": "2026-12-23T06:13:55+00:00",
+   "why": "newest Novig book is 91 h before kickoff and no injury report within 72 h of kickoff was saved by then"
   },
   {
    "game_id": "2026_16_ARI_NO",
    "kickoff_et": "2026-12-27 13:00",
-   "newest_book_utc": null,
-   "why": "no Novig order book recorded yet"
+   "newest_book_utc": "2026-12-23T06:25:01+00:00",
+   "why": "newest Novig book is 108 h before kickoff and no injury report within 72 h of kickoff was saved by then"
   },
   {
    "game_id": "2026_16_CAR_PIT",
    "kickoff_et": "2026-12-27 13:00",
-   "newest_book_utc": null,
-   "why": "no Novig order book recorded yet"
+   "newest_book_utc": "2026-12-23T06:23:40+00:00",
+   "why": "newest Novig book is 108 h before kickoff and no injury report within 72 h of kickoff was saved by then"
   },
   {
    "game_id": "2026_16_CLE_BAL",
    "kickoff_et": "2026-12-27 13:00",
-   "newest_book_utc": null,
-   "why": "no Novig order book recorded yet"
+   "newest_book_utc": "2026-12-23T06:25:17+00:00",
+   "why": "newest Novig book is 108 h before kickoff and no injury report within 72 h of kickoff was saved by then"
   },
   {
    "game_id": "2026_16_LAC_MIA",
    "kickoff_et": "2026-12-27 13:00",
-   "newest_book_utc": null,
-   "why": "no Novig order book recorded yet"
+   "newest_book_utc": "2026-12-23T06:25:35+00:00",
+   "why": "newest Novig book is 108 h before kickoff and no injury report within 72 h of kickoff was saved by then"
   },
   {
    "game_id": "2026_16_NE_NYJ",
    "kickoff_et": "2026-12-27 13:00",
-   "newest_book_utc": null,
-   "why": "no Novig order book recorded yet"
+   "newest_book_utc": "2026-12-23T06:25:01+00:00",
+   "why": "newest Novig book is 108 h before kickoff and no injury report within 72 h of kickoff was saved by then"
   },
   {
    "game_id": "2026_16_TB_ATL",
    "kickoff_et": "2026-12-27 13:00",
-   "newest_book_utc": null,
-   "why": "no Novig order book recorded yet"
+   "newest_book_utc": "2026-12-23T06:25:35+00:00",
+   "why": "newest Novig book is 108 h before kickoff and no injury report within 72 h of kickoff was saved by then"
   },
   {
    "game_id": "2026_16_TEN_LV",
    "kickoff_et": "2026-12-27 16:05",
-   "newest_book_utc": null,
-   "why": "no Novig order book recorded yet"
+   "newest_book_utc": "2026-12-23T06:27:05+00:00",
+   "why": "newest Novig book is 111 h before kickoff and no injury report within 72 h of kickoff was saved by then"
   },
   {
    "game_id": "2026_16_SF_KC",
    "kickoff_et": "2026-12-27 16:25",
-   "newest_book_utc": null,
-   "why": "no Novig order book recorded yet"
+   "newest_book_utc": "2026-12-23T06:30:04+00:00",
+   "why": "newest Novig book is 111 h before kickoff and no injury report within 72 h of kickoff was saved by then"
   },
   {
    "game_id": "2026_16_JAX_DAL",
    "kickoff_et": "2026-12-27 20:20",
-   "newest_book_utc": null,
-   "why": "no Novig order book recorded yet"
+   "newest_book_utc": "2026-12-23T06:33:11+00:00",
+   "why": "newest Novig book is 115 h before kickoff and no injury report within 72 h of kickoff was saved by then"
   },
   {
    "game_id": "2026_16_NYG_DET",

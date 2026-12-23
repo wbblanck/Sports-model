@@ -16,6 +16,7 @@ import sys
 import nflreadpy as nr
 import polars as pl
 
+import after_week as AW
 import engine_forecast as EF
 import engine_paper as EP
 import engine_test_m as TM
@@ -55,6 +56,9 @@ def main() -> int:
         rc = rc or TM.main()
     for w in TM.WEEKS:
         if (TM.FC / f"{TM.SEASON}_w{w:02d}" / "manifest.json").exists() and not (EP.OUT / f"{TM.SEASON}_w{w:02d}" / "fills.csv").exists():
+            if missing := AW.stats_missing(w):              # a game with no stats yet would be graded void, for good
+                print(f"::warning::week {w} paper fills wait for nflverse: {', '.join(missing)}")
+                continue
             sys.argv = ["engine_paper.py", str(w)]
             rc = rc or EP.main()
     return rc

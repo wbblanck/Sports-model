@@ -1,0 +1,34 @@
+{
+ "accounting_violations": {},
+ "commit": "39a03145b43067115064fda381946a1c01516834",
+ "engine_a_frozen_matches": true,
+ "engine_b_frozen_matches": true,
+ "engines": {
+  "A": "A-1.0",
+  "B": "B-1.1"
+ },
+ "events_six_markets_unchanged": true,
+ "fit_tune_features_match_reported": false,
+ "games": {
+  "2026_15_SEA_PHI": {
+   "absent_listed": 132,
+   "injury_snapshot": "20261219T2117Z_w15.json.gz",
+   "kickoff_et": "2026-12-19 17:00"
+  }
+ },
+ "games_without_snapshot": [],
+ "inputs_sha256": {
+  "depth": "50e0d98f36a009fe927b92bfee57ba23062a1289f5fa7c8775fd7c5050c9aa68",
+  "pbp": "550e4ee052dc535f285b244959663e26a5ea38d31c0ad5a949a64114d87ba9b5",
+  "rosters": "d0b5add56696057b7e58dba64d1611a90573f6d83f7293760bb36df50579a872",
+  "sched": "d977f5bb3901d224de925a73d3fd7eafb396d7694196b31180dcd93852cb740b",
+  "snaps": "fe9d4482f4166310397a0d944918d5ae4df1910a90e8e64dccac572443e0d143",
+  "stats": "df91761399ccdbc51ff7c8c40af8a487305ab5e5aadb2e6920562a0eb02c6116"
+ },
+ "player_games": 36,
+ "run_utc": "2026-12-23T07:11:33+00:00",
+ "season": 2026,
+ "sims": 4000,
+ "target_rows_sha256": "7b5ab4ae0d2fa6137c0be0363661c627e256efd564bacccba126513b8ede494e",
+ "week": 15
+}

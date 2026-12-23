@@ -131,10 +131,10 @@ def test_mde_formula():
     assert np.isclose(S.mde(0.001), (2.58 + 0.84) * 0.001)
 
 
-# ---------------------------------------------------------------- engine hand cases (need the `start` patch on the simulator branch)
+# ---------------------------------------------------------------- engine hand cases (need the engine `start` switch)
 eng = pytest.importorskip("nflbet.gamesim.engine")
 RU = pytest.importorskip("nflbet.gamesim.rules")
-pytestmark_engine = pytest.mark.skipif("start" not in inspect.signature(eng.simulate).parameters, reason="engine lacks the start switch (scripts/gamesim_state_start.patch)")
+pytestmark_engine = pytest.mark.skipif("start" not in inspect.signature(eng.simulate).parameters, reason="engine lacks the start switch")
 
 
 @pytest.fixture(scope="module")

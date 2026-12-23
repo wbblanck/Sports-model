@@ -65,7 +65,8 @@ LOC_EDGES = np.array([1, 2, 3, 4, 6, 11, 21, 31, 41, 51, 61, 71, 81, 91, 100])
 def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, season: np.ndarray, hfa: float,
              seed: int = 0, clock_mult: float = 1.0, max_steps: int = 600, stats: dict | None = None,
              counts: dict | None = None, roster: dict | None = None,
-             cover: dict | None = None, ext=None, stm: dict | None = None, tempo: np.ndarray | None = None):
+             cover: dict | None = None, ext=None, stm: dict | None = None, tempo: np.ndarray | None = None,
+             start: dict | None = None):
     """off[f] / dfn[f]: arrays (N, 2) of log-odds shifts (sack, scr, int, comp, proe) or log yard scales (ypc, ypr)
     for each element's home (0) and away (1) team. kick: (pools, ids): kickoff start pools (yardline_100 of the
     receiving team) and each element's pool index; xp: (N,) extra-point rate. Returns home and away points, arrays (N,).
@@ -92,7 +93,10 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
 
     tempo (optional, docs/gamesim_tempo_preregistration.md): (N, 2) log multipliers on the seconds of every scrimmage snap,
       by the side on offense (column 0 = home, 1 = away), applied before the clock scalar. None = engine unchanged. With counts,
-      counts['snaps'] (N,) holds each element's scrimmage snap count (pass, run, accepted-penalty snaps; no kneels or spikes)."""
+      counts['snaps'] (N,) holds each element's scrimmage snap count (pass, run, accepted-penalty snaps; no kneels or spikes).
+
+    start (optional, docs/gamesim_state_preregistration.md): begin from a real mid-game state in regulation instead of the opening
+      kickoff: score, sec, pos, recv1, half2, yl, down, togo, tos and rc (clock running after the previous snap). None = engine unchanged."""
     rng = np.random.default_rng(seed)
     N = len(xp)
     ar = np.arange(N)
@@ -210,6 +214,10 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
         P_.update({k: np.zeros((N, 2, Kc), np.int16) for k in ("utd", "ulng")})
         P_.update({k: np.zeros((N, 2), np.int16) for k in ("ptd", "int", "clng")})
     st_ = {k: 0.0 for k in ('snap', 'd3', 'c3', 'yds', 'td', 'fg', 'fga', 'punt', 'int', 'fum', 'sack', 'comp', 'inc', 'run', 'scr', 'pen', 'tod')}
+    if start is not None:
+        score[:], sec[:], pos[:], recv1[:] = start["score"], start["sec"], start["pos"], start["recv1"]
+        half2[:], yl[:], down[:], togo[:], tos[:] = start["half2"], start["yl"], start["down"], start["togo"], start["tos"]
+        rc[:], rc_team[:] = start.get("rc", False), start["pos"]
     for _ in range(max_steps):
         act = ~done
         if not act.any():
@@ -607,6 +615,10 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             tbc, sc1 = RU.b_tb(qtr, half_sec, ot), stopped.astype(int)
             pa = ext.to_a[sc1, tbc, cc, tos[ar, tA]]
             pb = ext.to_b[sc1, tbc, cc, tos[ar, tB]]
+            if ext.to_late != 1.0:         # timeout repair: last five minutes of the fourth quarter only
+                late = (qtr == 4) & ~ot & (gsec <= 300)
+                pa = np.where(late, np.minimum(pa * ext.to_late, 1.0), pa)
+                pb = np.where(late, np.minimum(pb * ext.to_late, 1.0 - pa), pb)
             u = rng.random(N)
             callA = callm & (u < pa)
             callB = callm & ~callA & (u < pa + pb)
@@ -614,6 +626,8 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             tos[ar[callB], tB[callB]] -= 1
             called = callA | callB
             xc["to"] += called.sum()
+            # record only: toA = trailing team (offense if tied), toB = the other team, toK = the defense after a kneel-down
+            xc["toA"], xc["toB"] = xc.get("toA", 0.0) + callA.sum(), xc.get("toB", 0.0) + callB.sum()
             cls = np.where(called & ~stopped, 2, np.where(stopped, 1, 0))
             dt = ext.secs[cls, sit] * (0.75 + 0.5 * rng.random(N)) * cmv * ext.clock_mult
             dt = np.where(spk, ext.spike_secs, dt)
@@ -621,6 +635,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
                 kto = kneel & (tos[ar, 1 - p] > 0) & (gsec > 3)
                 tos[ar[kto], 1 - p[kto]] -= 1
                 xc["kneel"] += kneel.sum()
+                xc["toK"] = xc.get("toK", 0.0) + kto.sum()
                 dt = np.where(kneel, np.where(kto, 3.0, 40.0), dt)
             for c_, nm in ((0, "0"), (1, "1"), (2, "2")):
                 mm = act & play & (cls == c_)

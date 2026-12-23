@@ -64,4 +64,7 @@ GitHub or cron-job.org delays by more than about 20 minutes can miss its window.
 keeps its close and Novig books only if that run is not delayed.
 Recent hand-run Refresh all runs took 14 to 27 minutes on game
 days. Grading happens inside each run; there is no separate grading or first-look run. The starter probability log runs inside
-the first run of weeks 16-18. The weekly recap and after-week jobs stay by hand. After week 18, grade once by hand.
+the first run of weeks 16-18. The TabPFN forecasts and the after-week jobs (Test M, paper fills, recap, D1/D2, E1/E2, B-1.2 and
+T-props-2) run inside it too (added 2026-12-23, docs/refresh_all.md); no extra job is needed. Those slow parts run after the
+dashboard is deployed, so a run now takes longer to finish. After week 18, start one run by hand for week 18's after-week jobs,
+and grade once by hand.

@@ -131,8 +131,10 @@ def _placebo_week(teams_opp: dict, season: int, week: int) -> dict:
 
 
 def factors_adj(gs: pl.DataFrame, lg: dict, h: float, k: float, r: float, lam: dict | float, mode: str = "seq", placebo: bool = False,
-                stats: dict | None = None) -> pl.DataFrame:
-    """Pre-game opponent-adjusted factors for every team-game in gs (same columns and rows as teams.factors). lam: one value or {target: value}."""
+                stats: dict | None = None, prior_by_season: dict | None = None) -> pl.DataFrame:
+    """Pre-game opponent-adjusted factors for every team-game in gs (same columns and rows as teams.factors). lam: one value or {target: value}.
+    prior_by_season {season: {team: {key: value}}} replaces the carried prior (r x last season's final factor) of that season, as in
+    wintotal.factors_with_prior. stats, if given, also receives "raw" {season: {team: end-of-season factors before r}}."""
     assert mode in ("seq", "joint")
     names = RATE_F + YARD_F
     lamd = {t: float(lam) for t in names} if not isinstance(lam, dict) else {t: float(lam.get(t, 0.0)) for t in names}
@@ -141,11 +143,13 @@ def factors_adj(gs: pl.DataFrame, lg: dict, h: float, k: float, r: float, lam: d
     cs = _consts(lg, k)
     opp = gs.select(*TM.KEYS, pl.col("team").alias("opp"), *[pl.col(c).alias("d_" + c) for c in OPP_COLS])
     x = gs.join(opp, on=[*TM.KEYS, "opp"], how="left")
-    rows, prior, passes = [], {}, []
+    rows, prior, passes, raw = [], {}, [], {}
     zr, zy = np.zeros(8), np.zeros(4)
     for season in sorted(x["season"].unique().to_list()):
         s = x.filter(pl.col("season") == season)
         hist: dict[str, _Team] = {}
+        for t, v in (prior_by_season or {}).get(season, {}).items():
+            prior[t] = dict(v)
         pregame: dict = {}       # (week, team) -> (x_r, x_y) at that game's prediction time (seq)
 
         def prior_of(t):
@@ -222,9 +226,10 @@ def factors_adj(gs: pl.DataFrame, lg: dict, h: float, k: float, r: float, lam: d
                 end[t] = est_t(t, _adj_from_opps(tm, vecs))
         else:
             end = joint_solve(sorted(hist))
-        prior = {t: {kk: r * v for kk, v in _vec_to_names(*end[t]).items()} for t in hist}
+        raw[int(season)] = {t: _vec_to_names(*end[t]) for t in hist}
+        prior = {t: {kk: r * v for kk, v in e.items()} for t, e in raw[int(season)].items()}
     if stats is not None:
-        stats["joint_passes"] = passes
+        stats["joint_passes"], stats["raw"] = passes, raw
     return pl.DataFrame(rows)
 
 

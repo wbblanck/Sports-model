@@ -1,4 +1,4 @@
-# Refresh all (manual, one button)
+# Refresh all (one button)
 
 `.github/workflows/refresh-all.yml` (Actions tab > "Refresh all" > Run workflow) runs every dashboard feed that can run on
 GitHub Actions, in order, then rebuilds and deploys the page. Its only trigger is `workflow_dispatch`: no schedule, no push
@@ -29,9 +29,21 @@ It changes no tracker rule and no saved record: each feed is the same script, ru
 | | Engine paper pre-game view | Engine | saved books and nflverse; runs only if the Novig step ran |
 | 3 agreement | Agreement ledger (after stages 1 and 2, so it sees the engine preview) | Agreement | saved records only, no fetch |
 | 4 pages | Rebuild and deploy | all tabs | live exchange prices (free), no secrets |
+| beside 2-4 (tabpfn) | TabPFN forecasts (ESPN injury snapshot first) | Prop types, TabPFN | games starting within 6 hours, weeks 16-18, each saved once. About 13 minutes; no quota |
+| beside 3-4 (late) | B-1.2 and T-props-2 pre-game view | Engine | saved books and nflverse; runs only with the engine stage |
+| then (late) | After-week jobs, in the first run after a week ends: engine Test M, engine paper fills, recap, D1/D2 and E1/E2 interim reports, B-1.2 and T-props-2 fills | Engine, Prop types, `docs/` | nflverse (free); no quota. 26 minutes for week 15 in a test |
+| last (finish) | Agreement ledger again, then rebuild and deploy again | all tabs | |
 
-Not in it: D1/D2's interim report (`fetch-props.yml`, manual), TabPFN forecasts (need a Claude session with tabpfn 10.3.0 and torch 2.15.0), the engine Test M weekly job and the
-other after-week jobs, and all probe/test workflows.
+Not in it: the one-time final grades after week 18 (started once by hand), and all probe/test workflows.
+
+## After-week jobs and TabPFN (added 2026-12-23)
+`scripts/after_week.py` decides, in the gate job, what is due. A week is due a day after its last kickoff, from week 15 on;
+its jobs wait until nflverse has stats, snap counts and play-by-play for every game (and the recap until every S1 pick is graded). Finished
+jobs are marked in `data/live/after_week/done.json`; a failed one is tried again at the next run. No timer run follows week 18
+(no game starts), so start week 18's run by hand: tick "manual". The "engine" tick also covers the TabPFN forecasts and the
+B-1.2/T-props-2 view. The dashboard does not wait for the slow jobs; it is deployed a second time when they finish, so a run can take about an hour in
+all. The pre-game view skips games that have already kicked off when it gets there.
+The weights are downloaded from Hugging Face without a key and cached; the forecasters check their hash and the pinned versions.
 
 ## Guards
 

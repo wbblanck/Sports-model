@@ -7,9 +7,12 @@ name: Refresh all
 # Stage 1 (main): S1/ATS/best prices, props mix, Pinnacle, outliers, weather trackers, dashboard file, starter log.
 # Stage 2 (engine): ESPN injuries, Novig books, engine paper preview (Python 3.13 and pinned packages).
 # Stage 3 (agreement): the Agreement ledger, after stages 1 and 2 so it sees their new records.
-# Stage 4 (pages): rebuild and deploy the public dashboard, always last. Each feed skips itself if it ran in the last 15
-# minutes (tick "force" to override) and one failing feed never stops the others. TabPFN forecasts are not here: they
-# need a Claude session.
+# Stage 4 (pages): rebuild and deploy the public dashboard. Nothing slow is in its way.
+# Beside those: tabpfn saves the TabPFN forecasts of games starting within 6 hours (weeks 16-18); late runs the B-1.2 /
+# T-props-2 pre-game view and then, in the first run after a week ends, the after-week jobs (engine Test M, engine paper
+# fills, recap, D1/D2, E1/E2, B-1.2 and T-props-2 fills). finish then rebuilds the Agreement ledger and deploys again.
+# Each feed skips itself if it ran in the last 15 minutes (tick "force" to override) and one failing feed never stops the
+# others.
 run-name: "Refresh all ${{ (inputs.manual || inputs.plan_only) && '(by hand)' || '(timer)' }}"
 on:
   workflow_dispatch:
@@ -58,6 +61,8 @@ jobs:
     outputs:
       go: ${{ steps.gate.outputs.go }}
       starter_week: ${{ steps.gate.outputs.starter_week }}
+      after_week: ${{ steps.due.outputs.after_week }}
+      forecast_week: ${{ steps.due.outputs.forecast_week }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,6 +72,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           MANUAL: ${{ inputs.manual || inputs.plan_only }}
         run: python3 scripts/timer_gate.py
+      - id: due
+        if: ${{ steps.gate.outputs.go == 'true' }}
+        run: python3 scripts/after_week.py check
   main:
     needs: gate
     if: ${{ needs.gate.outputs.go == 'true' }}
@@ -140,6 +148,53 @@ jobs:
           [ -d data/live/parlay_after_novig ] && git add data/live/parlay_after_novig
           git commit -m "Refresh all: engine stage" || exit 0
           bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"
+  tabpfn:
+    needs: gate
+    if: ${{ needs.gate.outputs.go == 'true' && inputs.engine && !inputs.plan_only && needs.gate.outputs.forecast_week != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      # The frozen TabPFN and engine records were made with these versions; the forecasters refuse to run on others.
+      - run: pip install -e . "polars==2.1.0" "numpy==2.5.3" "scipy==1.18.1" "xgboost==3.4.1" "nflreadpy==0.1.5" "pyarrow==26.0.1" "tabpfn==10.3.0" "torch==2.15.0" "scikit-learn==1.9.1"
+      - uses: actions/cache@v4
+        with:
+          path: data/cache/engine
+          key: engine-warehouse-2010-2025-v1
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/tabpfn
+          key: tabpfn-v2-weights
+      - name: Warehouse and TabPFN weights
+        env:
+          TABPFN_NO_BROWSER: "1"
+        run: |
+          set -o pipefail
+          python scripts/engine_ingest.py 2010-2025 | tail -1
+          python scripts/tabpfn_weights.py
+      - name: Forecast games starting within 6 hours
+        env:
+          TABPFN_NO_BROWSER: "1"
+          PYTHONPATH: scripts
+          WEEK: ${{ needs.gate.outputs.forecast_week }}
+        run: |
+          python scripts/fetch/injury_snapshot.py
+          python scripts/props_ml_forecast.py 2026 "$WEEK" --within=6
+      - name: Commit
+        if: ${{ always() }}
+        run: |
+          git config user.name "nfl-betting-model"
+          git config user.email "nfl-betting-model@users.noreply.github.com"
+          git add -A data/live/tabpfn_forecasts data/live/injuries
+          git commit -m "Refresh all: TabPFN forecasts" || exit 0
+          bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"
   agreement:
     needs: [gate, main, engine]
     if: ${{ !cancelled() && needs.gate.outputs.go == 'true' }}
@@ -166,6 +221,7 @@ jobs:
           git add -A data/live/agreement data/live/refresh
           git commit -m "Refresh all: agreement stage" || exit 0
           bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"
+
   pages:
     needs: [gate, main, engine, agreement]
     if: ${{ !cancelled() && needs.gate.outputs.go == 'true' && inputs.pages && !inputs.plan_only }}
@@ -193,3 +249,118 @@ jobs:
       - id: deploy_retry          # one retry, only if the first attempt failed (no loop)
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
+
+  late:
+    needs: [gate, main, engine]
+    if: ${{ !cancelled() && needs.gate.outputs.go == 'true' && !inputs.plan_only && (inputs.engine || needs.gate.outputs.after_week != '') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      # The frozen TabPFN and engine records were made with these versions; the forecasters refuse to run on others.
+      - run: pip install -e . "polars==2.1.0" "numpy==2.5.3" "scipy==1.18.1" "xgboost==3.4.1" "nflreadpy==0.1.5" "pyarrow==26.0.1" "tabpfn==10.3.0" "torch==2.15.0" "scikit-learn==1.9.1"
+      - uses: actions/cache@v4
+        with:
+          path: data/cache/engine
+          key: engine-warehouse-2010-2025-v1
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/tabpfn
+          key: tabpfn-v2-weights
+      - name: Warehouse and TabPFN weights
+        env:
+          TABPFN_NO_BROWSER: "1"
+        run: |
+          set -o pipefail
+          python scripts/engine_ingest.py 2010-2025 | tail -1
+          python scripts/tabpfn_weights.py
+      - name: B-1.2 and T-props-2 pre-game view
+        id: view
+        if: ${{ inputs.engine }}
+        continue-on-error: true
+        env:
+          TABPFN_NO_BROWSER: "1"
+          PYTHONPATH: scripts
+        run: python scripts/engine_preview_b12t2.py
+      - name: Commit the view
+        if: ${{ !cancelled() }}
+        env:
+          VIEW: ${{ steps.view.outcome }}
+        run: |
+          git config user.name "nfl-betting-model"
+          git config user.email "nfl-betting-model@users.noreply.github.com"
+          if [ "$VIEW" = success ]; then
+            git add -A data/live/engine_paper_b12t2
+            git commit -m "Refresh all: B-1.2 and T-props-2 view" && bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"
+          fi
+          git checkout -q -- . && git clean -fdq data docs      # a failed view leaves nothing behind
+          if [ "$VIEW" = failure ]; then echo "::error::the B-1.2 and T-props-2 view failed"; fi
+      - name: After-week jobs
+        if: ${{ !cancelled() && needs.gate.outputs.after_week != '' }}
+        env:
+          TABPFN_NO_BROWSER: "1"
+          WEEKS: ${{ needs.gate.outputs.after_week }}
+        run: python scripts/after_week.py run "$WEEKS"
+      - name: Commit the after-week jobs
+        if: ${{ always() }}
+        run: |
+          git config user.name "nfl-betting-model"
+          git config user.email "nfl-betting-model@users.noreply.github.com"
+          git commit -m "Refresh all: after-week jobs" || exit 0     # only what after_week.py staged: the jobs that succeeded
+          git checkout -q -- . && git clean -fdq data docs
+          bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"
+  finish:
+    needs: [gate, tabpfn, pages, late]
+    if: ${{ !cancelled() && needs.gate.outputs.go == 'true' && !inputs.plan_only && (needs.tabpfn.result != 'skipped' || needs.late.result != 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy_retry.outputs.page_url || steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -e .
+      - name: Rebuild the Agreement ledger with what the slow jobs saved
+        env:
+          PLAN: ""
+        run: python scripts/refresh_all.py agreement --force
+      - name: Commit
+        if: ${{ always() }}
+        run: |
+          git config user.name "nfl-betting-model"
+          git config user.email "nfl-betting-model@users.noreply.github.com"
+          git add -A data/live/agreement data/live/refresh
+          git commit -m "Refresh all: finish" || exit 0
+          bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"
+      - run: python scripts/pages_build.py site
+        if: ${{ !cancelled() && inputs.pages }}
+      - uses: actions/configure-pages@v5
+        if: ${{ !cancelled() && inputs.pages }}
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ !cancelled() && inputs.pages }}
+        with:
+          path: site
+          name: github-pages-late          # a run cannot hold two artifacts of one name
+      - id: deploy
+        if: ${{ !cancelled() && inputs.pages }}
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-late
+        continue-on-error: true   # GitHub's deploy step sometimes answers "Deployment failed, try again later."
+      - id: deploy_retry          # one retry, only if the first attempt failed (no loop)
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-late

@@ -1,0 +1,45 @@
+{
+ "count": {
+  "seasons": [
+   2019,
+   2021,
+   2022
+  ],
+  "real": {
+   "timeouts": 1.8099467140319716,
+   "kneels": 1.2069271758436946,
+   "spikes": 0.13898756660746003,
+   "onside": 0.14564831261101244
+  },
+  "step_c": {
+   "timeouts": 1.8229569271758437,
+   "after_snaps": 1.5218845470692717,
+   "after_kneels": 0.3010723801065719,
+   "kneels": 1.2923134991119005,
+   "spikes": 0.09842495559502662,
+   "onside": 0.12968960923623443,
+   "states": 2252
+  }
+ },
+ "recount_registered_test": {
+  "arm": "R1",
+  "seasons": [
+   2019,
+   2021,
+   2023,
+   2024
+  ],
+  "late_states": 3023,
+  "real": 1.8465,
+  "old_count_sim": 1.5344,
+  "full_count_sim": 1.8436,
+  "full_minus_real": {
+   "mean": -0.0029,
+   "lo": -0.0912,
+   "hi": 0.0853,
+   "p_t_test": 0.9479,
+   "p_bootstrap": 0.947
+  },
+  "note": "same seed; toA, toB and win chances identical to the registered run, only the missing kneel-down timeouts added"
+ }
+}
