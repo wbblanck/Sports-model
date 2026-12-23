@@ -93,10 +93,16 @@ function list(c){
   else{flat.hidden=false;all.slice().sort(function(a,b){return +b.r.dataset[so]-+a.r.dataset[so]}).forEach(function(x){if(!x.tag){x.tag=el("small",{"class":"mt"}," "+x.g.dataset.n);$(".bt",x.r).appendChild(x.tag)}flat.appendChild(x.li)})}
   L.classList.toggle("isflat",so!=="game");
   $$(".gm",L).forEach(function(g){g.hidden=so!=="game"||!$(".rows > li:not([hidden])",g)});
+  cut(L,$$(".row",L).map(function(r){return r.parentNode}).filter(function(x){return!x.hidden}));$$(".gm",L).forEach(function(g){g.hidden=so!=="game"||!$(".rows > li:not([hidden])",g)});
   var t=$('[data-cnt="'+L.id+'"]');if(t)t.textContent=n===all.length?"":n?n+" of "+all.length+" sides shown":"No side matches these filters.";
   $$("[data-when]",c.closest(".pane")).forEach(function(x){x.hidden=x.dataset.when.split(" ").indexOf(v.src)<0});var ax=$(".axg",L);if(ax&&!n)ax.hidden=true;else if(ax&&!ax.dataset.when)ax.hidden=false;
   var cb=$("[data-clear]",t.parentNode);if(!n&&!cb)t.parentNode.insertBefore(el("button",{type:"button","class":"btn","data-clear":""},"Clear filters"),t.nextSibling);else if(cb)cb.hidden=!!n;
   if(L._go)enter(L.closest(".pane"));L._go=1}
+/* a long list shows its first rows and a button for the rest */
+function cut(L,vis){var N=+L.dataset.cap;if(!N)return;var b=L._cut,long=!L._open&&vis.length>N+3;
+  if(long)vis.slice(N).forEach(function(x){x.hidden=true});
+  if(!b&&long){b=L._cut=el("button",{type:"button","class":"btn rest"});L.parentNode.insertBefore(b,L.nextSibling);b.onclick=function(){L._open=1;b.hidden=true;var a=L._cutoff||[];a.forEach(function(x){x.hidden=false;var g=x.closest(".gm");if(g)g.hidden=false});if(a[0]){var f=$("button,a",a[0])||a[0];if(f===a[0])f.tabIndex=-1;f.focus({preventScroll:true})}}}
+  if(b){b.hidden=!long;if(long){L._cutoff=vis.slice(N);b.textContent="Show all "+vis.length}}}
 function clear(p){$$(".ctl .seg",p).forEach(function(s){var b=$("button[data-v=all]",s);if(b)$$("button",s).forEach(function(x){x.setAttribute("aria-pressed",String(x===b))})});$$(".ctl[data-list] select",p).forEach(function(s){s.selectedIndex=0});$$("[data-list]",p).forEach(list)}
 function weekf(p){var s=$("[data-week]",p);if(!s)return;var v={};$$(".ctl [aria-pressed=true]",p).forEach(function(b){v[b.dataset.f]=b.dataset.v});
   $$(".wk",p).forEach(function(w){w.hidden=w.dataset.w!==s.value;$$(".row",w).forEach(function(r){r.parentNode.hidden=!((v.res==="all"||r.dataset.res===v.res)&&(v.news==="all"||r.dataset.news===v.news))});
@@ -173,6 +179,6 @@ function charts(p){wide(p);$$(".ch",p).forEach(function(f){if(f._w!==f.clientWid
 var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){charts(document.getElementById(current))},120)});
 document.addEventListener("toggle",function(e){if(e.target.open)charts(document.getElementById(current))},true);
 
-$$("[data-list]").forEach(function(c){list(c)});prefs();route();
+$$(".tw[data-cap]").forEach(function(t){cut(t,$$("tbody tr",t))});$$("[data-list]").forEach(function(c){list(c)});prefs();route();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){charts(document.getElementById(current))});
 })();
