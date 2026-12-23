@@ -14,9 +14,9 @@
 | Originally MODEL ONLY | 35 |
 | Originally NEITHER | 24 |
 | Label: Promising | 2 |
-| Label: Inconclusive | 11 |
+| Label: Inconclusive | 10 |
 | Label: Negative evidence | 0 |
-| Label: CAN'T TELL — INSUFFICIENT EVIDENCE | 70 |
+| Label: CAN'T TELL — INSUFFICIENT EVIDENCE | 71 |
 | Label: Validated candidate | 0 |
 | Label: Unusable | 13 |
 | CAN'T TELL on the judged seasons, but Promising when every season is counted | 5 |
@@ -308,9 +308,9 @@
 | S36 | Engine B-1.2 and T-props-2 paper bets | MODEL ONLY | Full | 58 | -3.7% | -64.4% to +57.1% | CAN'T TELL — INSUFFICIENT EVIDENCE | 58, -3.7% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | S37 | Event-market paper bets | MODEL ONLY | Partial | 11 | -43.4% | under 20 bets | CAN'T TELL — INSUFFICIENT EVIDENCE | 11, -43.4% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | S38 | Engines on new markets (Test N side look) | MODEL ONLY | Full | 87 | +13.1% | -15.0% to +41.2% | CAN'T TELL — INSUFFICIENT EVIDENCE | 135, +4.7% | Inconclusive |
-| S39 | T1: TabPFN sees 3%+ | MODEL ONLY | Full | 510 | -0.3% | -8.0% to +7.4% | Inconclusive | 1,069, +3.5% | Inconclusive |
+| S39 | T1: TabPFN sees 3%+ | MODEL ONLY | Full | 94 | +7.9% | -10.3% to +26.0% | CAN'T TELL — INSUFFICIENT EVIDENCE | 209, +0.6% | Inconclusive |
 | S40 | O1: outlier price | PRICE ONLY | Full | 61 | +4.3% | -22.9% to +31.6% | CAN'T TELL — INSUFFICIENT EVIDENCE | 145, +9.2% | Inconclusive |
-| S41 | TO: outlier price and TabPFN agrees (Will's idea) | BOTH | Full | 57 | -8.5% | -31.5% to +14.6% | CAN'T TELL — INSUFFICIENT EVIDENCE | 133, +7.4% | Inconclusive |
+| S41 | TO: outlier price and TabPFN agrees (Will's idea) | BOTH | Full | 3 | +35.3% | under 20 bets | CAN'T TELL — INSUFFICIENT EVIDENCE | 15, +7.6% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | S42 | Outliers tracker | PRICE ONLY | Partial | 3 | -25.0% | under 20 bets | CAN'T TELL — INSUFFICIENT EVIDENCE | 3, -25.0% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | S43 | Agreement tracker | NEITHER | Partial | 19 | -10.8% | under 20 bets | CAN'T TELL — INSUFFICIENT EVIDENCE | 19, -10.8% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | S44 | Model added to DraftKings' line, money replay | MODEL ONLY | Full | 625 | +1.6% | -7.5% to +10.7% | Inconclusive | 625, +1.6% | Inconclusive |

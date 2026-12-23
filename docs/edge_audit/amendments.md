@@ -41,3 +41,12 @@ copy of `lock_v3.json` under a new name, because the locked code finds part 1 by
 *What had been seen:* all of part 1 and part 2. *What the forecasts do not cover:* the game transformer has forecasts for 2015-2024 only (2025 is Market Hawk's locked holdout and its 2026 inputs are not saved).
 *Checked after the run:* every row `v3p2` had came out the same in `v3bp2`. Only the corrections worked out over the longer list moved, and the name of the best market where two were tied. The copies of part 1's files made for the new name are not
 kept in the repo (`cp docs/edge_audit/lock_v3.json docs/edge_audit/lock_v3b.json`, and the `v3_*_series.npz` and `v3_*_results.csv` files under the name `v3b_`).
+
+**After the third review, 2026-12-23 (`review_3.md`).** No table of `v3bp2` was rerun.
+1. *T1 and TO on their own stats.* The strategy list says "Pass and rush attempts" for S39 and S41, and `methodology_v1.md` lets each old rule keep its stats, but the locked run read both on all 11. `scripts/edge_own_stats.py` reads the
+   same bets on the two stats only (`v3bp2_own_stats.csv`): T1 94 bets, +7.9% (2024-25) and 50 bets, -16.2% (2026); TO 3 and 5 bets. Both are CAN'T TELL. The labels of S39 and S41 and the counts now use those rows (10 Inconclusive,
+   71 CAN'T TELL); the all-11 numbers stand beside them in the report. The set of example games T-props-1 was frozen with covers four stats; for the other seven the audit applied the same recipe to 2018-2021.
+2. *Not run, and not said before:* the slow models on alternate lines. The averages and "two thirds of the models" are built from part 1's models only, and so are F1 and F2.
+3. *Corrections to `model_inventory.psv`, which stays as locked:* the game `tabpfn_v2` and `tft_v1` are refitted once a season, not each week, and TabPFN sees the eight seasons before.
+4. *One thing that does not reproduce:* some saved `tabpfn_v2` prop forecasts (interceptions 2019 and 2024) differ from a new fit by up to 0.03 interceptions. The cause is unknown.
+5. The part 2 lock covers two scripts and the chance files. It does not cover the model code (`allmodels_*.py`, Market Hawk's `tft.py`) or the raw forecasts.

@@ -48,6 +48,10 @@ def main() -> None:
     head = {}
     for r in pl.read_csv(ER.OUT / f"{v}_headline.csv", infer_schema_length=None).sort("id", "rank").iter_rows(named=True):
         head.setdefault(r["id"], []).append(r)
+    own_stats = ER.OUT / f"{v}_own_stats.csv"                            # T1 and TO on the two stats their old rules covered (scripts/edge_own_stats.py)
+    if own_stats.exists():
+        for r in pl.read_csv(own_stats, infer_schema_length=None).filter(pl.col("stats") == "own", pl.col("universe") == "old").iter_rows(named=True):
+            head[r["id"]] = [{**{k: r.get(k) for k in head[r["id"]][0]}, "strategy": r["strategy"] + ", pass and rush attempts"}]
     inv, out = psv("strategy_inventory.psv"), []
     for s in inv:
         i = s["id"]
