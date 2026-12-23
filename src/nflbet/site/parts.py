@@ -155,7 +155,7 @@ def meter(k: str, n: int, of: int) -> str:
     on = min(10, int(n / of * 10)) if of else 0
     seg_ = '<i class="on"></i>' * on + "<i></i>" * (10 - on)
     return (f'<div class="mt" role="progressbar" aria-valuemin="0" aria-valuemax="{of}" aria-valuenow="{min(n, of)}" aria-label="{esc(k)}">'
-            f'<span>{esc(k)}</span><span class="sg">{seg_}</span><b>{n:,} of {of:,}</b></div>')
+            f'<span>{esc(k)}</span><span class="sg">{seg_}</span><b>{n:,}</b><small>needs {of:,}</small></div>')
 
 
 def forest(rows: list[dict], span: float, unit: str = "bets", fmt=pct, axf=None, left: str = "Losing", right: str = "Winning", label: str = "Return") -> str:
@@ -171,7 +171,7 @@ def forest(rows: list[dict], span: float, unit: str = "bets", fmt=pct, axf=None,
 
 # ------------------------------------------------------------------------------------------------ rows and details
 
-EDGE = 0.18          # right edge of the edge track: 18 percentage points better than the price needs
+EDGE = 0.15          # right edge of the edge track: 15 percentage points better than the price needs
 
 
 def edge(be: float, mk: float, md: float) -> str:
@@ -182,11 +182,11 @@ def edge(be: float, mk: float, md: float) -> str:
     side = "up" if m > 0 else "dn"
     return (f'<span class="tr {side}" role="img" aria-label="Price needs {share(be, 1)}. Model {share(md, 1)}, {pts(m)} points. Market {share(mk, 1)}, {pts(k)} points.">'
             f'<i class="bar" style="left:{lo:.2f}%;width:{hi - lo:.2f}%"></i><i class="mk" style="left:{at(k, EDGE):.2f}%"></i>'
-            f'<em style="{f"left:{x:.2f}%" if m > 0 else f"right:{100 - x:.2f}%"}">{pts(m)}</em></span>')
+            f'<em style="{f"left:{max(x, at(k, EDGE)):.2f}%" if m > 0 else f"right:{100 - min(x, at(k, EDGE)):.2f}%"}">{pts(m)}</em></span>')
 
 
 def edge_axis() -> str:
-    return axis(EDGE, lambda v: signed(v * 100, 0), "Price costs more than the chance", "Price costs less")
+    return axis(EDGE, lambda v: signed(v * 100, 0), "Costs more than it should", "Costs less than it should")
 
 
 def legend_probs(be: float, mk: float, md: float) -> str:

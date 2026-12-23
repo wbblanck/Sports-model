@@ -344,11 +344,12 @@ def ats(c: Ctx) -> str:
         u = float(x["units"].cast(pl.Float64).sum())
         by.append({"lab": lb, "w": w, "l": l, "p": p, "n": w + l, "u": u, "clv": float(clv.mean()) if clv.len() else None})
     bn = by[0]
+    cl_ = Pt.cell([{"game": r["game_id"], "result": r["result_ats"], "profit": float(r["units"]), "stake": 1.0} for r in g.filter(pl.col("label") == "Bet Now", pl.col("result_ats") != "P").iter_rows(named=True)]) if g.height else Pt.cell([])
     wk = int(runs["week"].cast(pl.Int64).max())
     bnw = g.filter(pl.col("label") == "Bet Now")["week"].n_unique()
     out += P.evidence(P.record(bn["w"], bn["l"], bn["p"]), "Bet Now games, 2026 season",
                       [("Units", P.signed(bn["u"], 2), "1 unit each, at the recorded number and price"), ("Beat the close by", P.signed(bn["clv"], 2) + " pts" if bn["clv"] is not None else "–", "mean, against nflverse's closing spread"),
-                       ("Backtest", "No edge", "the rating does not beat closing spreads, 2022 to 2025")],
+                       ("Backtest", "No edge", "the rating does not beat closing spreads, 2022 to 2025")], (cl_["roi"], cl_["lo"], cl_["hi"], "Range resamples games."),
                       foot=P.meter("Bet Now games graded", bn["n"] + bn["p"], 30) + P.meter("Weeks", bnw, 10) + '<p class="cap">The season-end test uses Bet Now games only.</p>')
     cur = runs.filter(pl.col("week").cast(pl.Int64) == wk)
     latest = cur.sort("run_utc", descending=True).unique("game_id", keep="first").sort(["start_time", "game_id"]).to_dicts()
@@ -393,8 +394,10 @@ def ats_row(c: Ctx, r: dict, g: dict | None) -> str:
     if best is not None:
         x = P.at(best - fair, GAP)
         up = best >= fair
+        z = P.at((cons if cons is not None else best) - fair, GAP)
+        z = max(x, z) if up else min(x, z)
         marks += (f'<i class="bar" style="left:{min(P.LINE, x):.2f}%;width:{abs(x - P.LINE):.2f}%"></i>'
-                  f'<em style="{f"left:{x:.2f}%" if up else f"right:{100 - x:.2f}%"}">{P.signed(best - fair, 1)}</em>')
+                  f'<em style="{f"left:{z:.2f}%" if up else f"right:{100 - z:.2f}%"}">{P.signed(best - fair, 1)}</em>')
     if cons is not None:
         marks += f'<i class="mk" style="left:{P.at(cons - fair, GAP):.2f}%"></i>'
     track = (f'<span class="tr {"up" if best is not None and best >= fair else "dn"}" role="img" aria-label="Our number {esc(D.fmt_line(round(fair, 1)))}, market {esc(D.fmt_line(cons))}, best {esc(D.fmt_line(best))}">{marks}</span>')
@@ -1001,7 +1004,7 @@ SRC = {"S1": ("Player props, rule S1", "S1"), "Mix": ("Props mix", "Mix"), "ATS"
 
 
 def board(c: Ctx) -> str:
-    out = P.head("This week", "NFL sides our trackers have recorded for games still to come, measured against the price you would pay.", [UNVAL])
+    out = P.head("This week", "Every side our trackers have recorded for games still to come, against the price you would pay.", [UNVAL])
     m: dict[tuple, dict] = {}
     for b in sorted(c.board, key=lambda b: b["src"] != "Mix"):       # the mix entry carries the best price, so it leads when S1 has the same side
         if b["key"] in m:
@@ -1018,8 +1021,8 @@ def board(c: Ctx) -> str:
         o = ""
         for b in sorted(g, key=lambda b: ("ATS" not in b["srcs"], -((b["p"][2] - b["p"][0]) if b.get("p") else 0))):
             tags = "".join(f'<span class="tg">{SRC[s][1]}</span>' for s in b["srcs"])
-            right = f'<b>{b["to"]}</b><small>good to</small>' if b.get("to") else ""
-            o += P.row(b["open"], b["name"], b["team"], b["bet"], b["price"], P.venue(b["ven"]), b["track"], right + tags, b["flags"], f'data-src="{" ".join(b["srcs"])} all{" both" if b.get("both") else ""}" data-edge="{(b["p"][2] - b["p"][0]) * 100 if b.get("p") else 0:.2f}"')
+            right = f'<small>good to</small><b>{b["to"]}</b>' if b.get("to") else tags
+            o += P.row(b["open"], b["name"], b["team"], b["bet"] + (tags if b.get("to") else ""), b["price"], P.venue(b["ven"]), b["track"], right, b["flags"], f'data-src="{" ".join(b["srcs"])} all{" both" if b.get("both") else ""}" data-edge="{(b["p"][2] - b["p"][0]) * 100 if b.get("p") else 0:.2f}"')
         return o
     if not rows:
         return out + P.empty("No tracker has a side for a game still to come. Runs are started by hand before each game window. The records are in the tabs.")
@@ -1027,7 +1030,7 @@ def board(c: Ctx) -> str:
     games = sorted({(b["start"], b["away"], b["home"]) for b in rows})
     sel = '<label class="sel">Game <select data-sel="game"><option value="all">All games</option>' + "".join(f'<option value="{esc(a)}{esc(h)}">{esc(a)} at {esc(h)}, {short(t)}</option>' for t, a, h in games) + "</select></label>"
     srt = '<label class="sel">Sort <select data-sort><option value="game">By kickoff</option><option value="edge">Largest edge</option></select></label>'
-    out += (f'<div class="ctl main" data-list="boardl">{seg}{sel}{srt}</div>' + P.key() + f'<div id="boardl" class="list" data-first="{first}">{by_game(rows, render, c)}{AXIS}</div><p class="cnt" aria-live="polite" data-cnt="boardl"></p>')
+    out += (f'<div class="ctl main" data-list="boardl">{seg}<div class="two">{sel}{srt}</div></div>' + P.key() + f'<div id="boardl" class="list" data-first="{first}">{by_game(rows, render, c)}{AXIS}</div><p class="cnt" aria-live="polite" data-cnt="boardl"></p>')
     out += ('<div class="notes"><p><b>Both checks</b> means the props mix rates the side above its price, and so does the median of the other venues. <b>Good to</b> is the worst price at which both still hold.</p>'
             "<p>This page adds no picks. It lists what each tracker's own rule already recorded. None of the rules has passed a test on new games, and the records in each tab show how they are doing.</p></div>")
     c.records["board"] = {"rec": "", "open": len(rows)}

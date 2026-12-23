@@ -16,7 +16,7 @@ function show(id,quiet){
   if(id===current)return;current=id;
   panes.forEach(function(p){p.hidden=p.id!==id});
   $$("[data-to]").forEach(function(a){a.dataset.to===id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
-  var a=$('.rail [data-to="'+id+'"]'),h=$(".here");h.firstElementChild.textContent=a.firstElementChild.textContent;h.lastElementChild.textContent=a.lastElementChild.textContent||"All pages";
+  var a=$('.rail [data-to="'+id+'"]'),h=$(".here");h.firstElementChild.textContent=a.firstElementChild.textContent;h.lastElementChild.textContent=a.lastElementChild.innerHTML.replace(/<[^>]+>/g," ")||"All pages";
   document.title=a.firstElementChild.textContent+" · NFL betting research";
   var p=document.getElementById(id);charts(p);if(!quiet)enter(p)}
 function openPick(id,from){
@@ -147,7 +147,7 @@ map:function(f,d){var b=box(f,Math.min(460,Math.max(340,f.clientWidth*.5))),l=46
   sv("text",{x:r,y:H+40,"text-anchor":"end"},b.s,"Market EV, right is better");sv("text",{x:l+8,y:24},b.s,"Model EV, up is better");
   d.forEach(function(p){var ok=p[0]>0&&p[1]>0,c=sv("circle",{cx:x(p[0]),cy:y(p[1]),r:ok?8:5.5,"class":"dot",role:"button",fill:ok?"var(--model)":"var(--sheet)",stroke:ok?"var(--sheet)":"var(--ring)","stroke-width":2},b.s);
     hover(c,[p[2],p[3]+" at "+p[4],"Model EV "+sgn(p[1],1,"%")+", market EV "+sgn(p[0],1,"%")],function(){hide();openPick(p[5],c)})});
-  var T=d.filter(function(p){return p[0]>0&&p[1]>0}).sort(function(p,q){return q[1]-p[1]}),used=[];T.forEach(function(p){var py=y(p[1])+5,px=x(p[0])+13,n=p[2].split(" ").slice(1).join(" ")||p[2],w=n.length*8;if(px+w>r){px=x(p[0])-13-w}if(used.some(function(u){return Math.abs(u[1]-py)<16&&px<u[0]+u[2]&&u[0]<px+w}))return;used.push([px,py,w]);sv("text",{x:px,y:py,"class":"v"},b.s,n)})},
+  var T=d.filter(function(p){return p[0]>0&&p[1]>0}).sort(function(p,q){return q[1]-p[1]}),used=[];T.forEach(function(p,k){var py=y(p[1])+(k%2?18:-9),px=x(p[0])+13,n=p[2].split(" ").slice(1).join(" ")||p[2],w=n.length*8;if(px+w>r){px=x(p[0])-13-w}if(px<l)return;for(var g=0;g<4&&used.some(function(u){return Math.abs(u[1]-py)<17&&px<u[0]+u[2]+4&&u[0]<px+w+4});g++)py-=17;used.push([px,py,w]);sv("text",{x:px,y:py,"class":"v"},b.s,n)})},
 wind:function(f,d){var b=box(f,340),l=46,r=b.w-8,Y=d.map(function(p){return p[1]}).concat(0),ny=nice(Math.min.apply(null,Y),Math.max.apply(null,Y),5),X=d.map(function(p){return p[0]}),a=Math.min(6,Math.floor(Math.min.apply(null,X))),z=Math.max(17,Math.ceil(Math.max.apply(null,X))),H=290,x=function(v){return l+(v-a)/(z-a)*(r-l)},y=function(v){return 8+(ny.b-v)/(ny.b-ny.a)*(H-8)};
   sv("rect",{x:x(8),y:8,width:x(15)-x(8),height:H-8,fill:"var(--press)"},b.s);yax(b,ny,y,function(v){return sgn(v,0)},l,r);for(var v=a;v<=z;v+=(z-a>14?2:1))sv("text",{x:x(v),y:H+18,"text-anchor":"middle"},b.s,v);
   sv("text",{x:r,y:H+40,"text-anchor":"end"},b.s,"Forecast wind, knots");sv("text",{x:l+8,y:24},b.s,"Points under the total");
