@@ -28,3 +28,7 @@ It is rebuilt from ridge_v3's saved forecasts (its own recipe) and runs with par
 3. *Left undone on purpose, from the first review:* books are still merged at 60% identical quotes (at 50% the strongest spread row has 82 bets, +27.7%), Betradar and Fantasy911 still count as books, and the
    season check inside "Promising" does almost nothing with two judged seasons. All three are locked rules, so they are stated beside the results instead of changed.
 4. *One more stated difference:* in the screener's "strongest each week" rows, props without a chance from the model are dropped before the weekly ranking.
+
+**Part 2, locked as `lock_v3p2.json` before any of its results.** Same rules, prices and code as version 3; only models are added. Props: T-props-1, T-props-2, TabICLv2, and the strategies that name T-props-1 (T1, and TO, Will's idea).
+Spreads and totals: Market Hawk bias2, tabpfn_v2, c1, c2, c3, c6, and TabPFN with "line", "qb" and "both". Not in it, because their forecasts are not finished: tabpfn_v2 on props with its blends c1, c2, c3 and c6, and the transformer (tft_v1)
+on props and games with r_tft and r_lgbm_tft. They follow under a lock of their own.
