@@ -147,3 +147,8 @@ Weight c: 0 = nothing beyond the line. "Worth betting": props where the fitted c
 | xgb_huber_oa | -0.29 | -0.36 | -0.28 | +0.02 | +0.10 | -0.08 | -0.17 | +0.74 | +0.11 | +0.24 | -0.20 | +0.47 |
 | lgbm | -0.22 | -0.33 | -0.33 | +0.02 | +0.11 | -0.08 | -0.16 | +0.43 | +0.10 | +0.21 | -0.21 | +0.53 |
 | xgb_v1 | -0.27 | -0.34 | -0.12 | +0.02 | +0.11 | -0.09 | -0.20 | +0.27 | +0.08 | +0.20 | -0.27 | +0.61 |
+
+## Independent check (2026-12-22)
+A fresh reviewer recomputed the weights, unadjusted p-values and all 21,320 results with separate code: they match, and the verdicts stand. A planted effect passes.
+95% ranges for c: average of the 42 models -0.137 to +0.065, A-1.0 -0.034 to +0.113, B-1.2 -0.105 to +0.052. So this is "not shown", not proof of zero, and a gain on a single stat
+could be missed. 2025 replay ranges: A-1.0 +3.4% (-4.0% to +10.8%), price only -0.5% (-8.8% to +7.7%). Not recomputed: the Romano-Wolf p-values and the forecasts themselves.
