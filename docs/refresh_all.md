@@ -25,6 +25,7 @@ It changes no tracker rule and no saved record: each feed is the same script, ru
 | | Weekly recap (tick "recap") | Player props | saved files |
 | 2 engine | ESPN injury snapshot | Engine | free |
 | | Novig books | Engine | Novig public catalog, no key. `novig_hours` (default 6) applies to the six engine markets only; other prop types stay at 6 h. Type 120 for an early look at the weekend (about 4,700 books, about 50 minutes; this step gets a 55-minute limit, every other step 25) |
+| | DraftKings once more, after Novig | none (test N1) | ParlayAPI, about 3 of 1,000 monthly requests; runs only if the Novig step ran. Saved in `data/live/parlay_after_novig/`, which only N1 reads: D1, D2, Test M, the T-props price test and the Agreement tab's TabPFN sides take the last file in `data/live/parlay/`, so a second file there would change their prices. Not made (EMPTY) with fewer than 200 requests left in the month |
 | | Engine paper pre-game view | Engine | saved books and nflverse; runs only if the Novig step ran |
 | 3 agreement | Agreement ledger (after stages 1 and 2, so it sees the engine preview) | Agreement | saved records only, no fetch |
 | 4 pages | Rebuild and deploy | all tabs | live exchange prices (free), no secrets |

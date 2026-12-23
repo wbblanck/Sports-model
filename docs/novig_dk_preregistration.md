@@ -2,7 +2,8 @@
 
 Will asked for it on 2026-12-22, beside E1 (DraftKings vs Kalshi) and E2 (DraftKings vs BettorEdge) of `docs/sharp_soft_confirm.md`.
 Written and committed before any result of this rule was computed. Code: `scripts/novig_dk_rule.py`, tests `tests/test_novig_dk_rule.py`.
-**Amendment 2, at the end, is the current rule. It replaces the verdict and the bets of Amendment 1 and of the text below; prices, stats, weeks and grading stay.**
+**Amendment 2, near the end, is the current rule. It replaces the verdict and the bets of Amendment 1 and of the text below; prices, stats, weeks and grading stay.
+Amendment 3 adds a second folder of DraftKings downloads and changes nothing else.**
 Uses prices already being saved. It records no picks and places no orders.
 
 ## Rule
@@ -144,3 +145,16 @@ proportional, 112 of 133 are unders. If Novig were exactly right they would retu
 
 **What it needs.** The "Refresh all" run saves DraftKings first and Novig after it, so one run alone gives no prop a bettor could have seen in time; week 15 has 20 props for
 that reason. Unless DraftKings is also downloaded after Novig, the test weeks may end as CANNOT BE JUDGED.
+
+## Amendment 3 (2026-12-23): DraftKings is also downloaded after Novig
+
+Written before any week 16 game was played and before the first such download was made.
+
+- "Refresh all" now downloads DraftKings a second time, right after the Novig books are read (`scripts/fetch/dk_after_novig.py`), into
+  `data/live/parlay_after_novig/`. N1 reads both folders, and each file is one DraftKings download. Pairing, the 30-minute limit, the judged test, the bets, the
+  closing-line value and the pass mark are those of Amendment 2.
+- The new files are stamped to the second, just before the request. The files in `data/live/parlay/` are stamped to the minute.
+- It is a separate folder because D1, D2, Engine Test M, the T-props price test and the Agreement tab's TabPFN sides take the last file in `data/live/parlay/` before
+  kickoff. Their prices do not change.
+- The folder starts with week 16, so the look-back over weeks 10-15 is unchanged.
+- No download is made when Novig was not read in that run, or when fewer than 200 of the month's free calls are left.

@@ -198,3 +198,26 @@ def test_exactly_three_points_counts_under_every_method():
     for m in N.DEVIG:
         assert len(bets([dk(55, -110, -110)], [nov(60, 0.47)], m)) == 1 == len(bets([dk(55, -110, -110)], [nov(60, 0.53)], m))
         assert not bets([dk(55, -110, -110)], [nov(60, 0.4701)], m)
+
+
+def test_both_download_folders_are_read_and_the_later_one_pairs(tmp_path, monkeypatch):
+    """Refresh all: DraftKings 17:00, Novig 17:05:20, DraftKings again 17:05:40 in its own folder. Only the second download makes a look."""
+    import gzip
+    import json
+
+    assert N.download_time("20261227T1700Z_w16.json.gz") == dt.datetime(2026, 12, 27, 17, 0, tzinfo=UTC)
+    assert N.download_time("20261227T170540Z.json.gz") == dt.datetime(2026, 12, 27, 17, 5, 40, tzinfo=UTC)
+    row = {"bookmaker": "draftkings", "market_key": "player_receptions", "home_team": "New York Jets", "away_team": "Buffalo Bills", "player": "A Player",
+           "line": 4.5, "over_price": -110, "under_price": -110, "commence_time": "2026-12-27T18:00:00Z", "last_update": "2026-12-27T17:00:00Z"}
+    for name in ("parlay/20261227T1700Z_w16.json.gz", "parlay_after_novig/20261227T170540Z.json.gz"):
+        f = tmp_path / name
+        f.parent.mkdir()
+        with gzip.open(f, "wt") as h:
+            json.dump([row], h)
+    (tmp_path / "novig_books").mkdir()
+    monkeypatch.setattr(N, "LIVE", tmp_path)
+    d, _ = N.load({("BUF|NYJ", "2026-12-27"): (2026, 16, KICK)})
+    assert [x["read_t"].strftime("%H:%M:%S") for x in d] == ["17:00:00", "17:05:40"]
+    seen = N.looks(d, [{**BASE, "novig_t": dt.datetime(2026, 12, 27, 17, 5, 20, tzinfo=UTC), "cost_o": 0.55, "cost_u": 0.45}])
+    (key, rows), = seen.items()
+    assert key[:2] == (2026, 16) and [x["read_t"].strftime("%H:%M:%S") for x in rows] == ["17:05:40"]

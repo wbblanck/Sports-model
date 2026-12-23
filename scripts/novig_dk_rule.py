@@ -155,11 +155,17 @@ def bets(seen: dict, method: str) -> list[dict]:
     return out
 
 
+def download_time(name: str) -> dt.datetime:
+    """From the file name: to the minute in data/live/parlay/, to the second in data/live/parlay_after_novig/ (Amendment 3)."""
+    stamp = name.split("Z")[0]
+    return dt.datetime.strptime(stamp, "%Y%m%dT%H%M%S" if len(stamp) == 15 else "%Y%m%dT%H%M").replace(tzinfo=UTC)
+
+
 def load(idx: dict, since: dt.datetime = dt.datetime(2026, 11, 10, tzinfo=UTC)) -> tuple[list[dict], list[dict]]:
     """Every saved DraftKings and Novig price. A Novig folder whose books file is cut short is left out and named."""
     dk, nov = [], []
-    for f in sorted((LIVE / "parlay").glob("*.json.gz")):
-        t = dt.datetime.strptime(f.name[:14], "%Y%m%dT%H%MZ").replace(tzinfo=UTC)
+    for f in [*sorted((LIVE / "parlay").glob("*.json.gz")), *sorted((LIVE / "parlay_after_novig").glob("*.json.gz"))]:
+        t = download_time(f.name)
         if t >= since:
             dk += dk_quotes(json.loads(gzip.open(f).read()), t, idx)
     for d in sorted((LIVE / "novig_books").iterdir()):

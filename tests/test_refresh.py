@@ -144,7 +144,7 @@ def test_feed_lists_are_ordered_and_consistent():
     assert keys.index("s1_run") < keys.index("mix_run") and "dashboard_file" not in keys
     assert keys.index("s1_grade") > keys.index("s1_run")
     assert "agreement" not in keys and [f.key for f in R.agreement_feeds()] == ["agreement"]   # runs after the engine stage
-    assert [f.key for f in R.engine_feeds("6")] == ["injuries", "novig", "engine_preview"]
+    assert [f.key for f in R.engine_feeds("6")] == ["injuries", "novig", "dk_after_novig", "engine_preview"]
     for f in R.main_feeds() + R.engine_feeds("6") + R.agreement_feeds():
         for need in f.needs:
             assert need in keys or need == "novig"
@@ -180,3 +180,25 @@ def test_novig_books_step_gets_more_than_the_default_time_limit():
     assert feeds["novig"].timeout == R.NOVIG_TIMEOUT >= 50 * 60       # 5,000 books at ~0.6 s each; 25 min cut a 120 h run off at 2,418
     assert feeds["novig"].timeout < 60 * 60                           # books older than 60 min after the catalog read are rejected
     assert feeds["injuries"].timeout == 1500
+
+
+def test_second_draftkings_download_only_follows_a_novig_read_and_is_kept_apart(tmp_path):
+    feeds = {f.key: f for f in R.engine_feeds("6")}
+    f, c = feeds["dk_after_novig"], ctx(tmp_path)
+    assert "waiting on novig" in R.skip_reason(f, c)
+    c.results["novig"] = R.Result("novig", "skipped")
+    assert "waiting on novig" in R.skip_reason(f, c)                   # no new Novig prices, no call spent
+    c.results["novig"] = R.Result("novig", "ran")
+    assert R.skip_reason(f, c) is None
+    c.env.pop("PARLAY_API_KEY")
+    assert "PARLAY_API_KEY is not set" in R.skip_reason(f, c)
+    # the page's engine view does not depend on it, and its files never count as the S1 run's own download
+    assert feeds["engine_preview"].needs == ("novig",)
+    d = tmp_path / "data" / "live" / "parlay_after_novig"
+    d.mkdir(parents=True)
+    (d / "20261210T175930Z.json.gz").write_bytes(b"")
+    assert R.newest_parlay(c) is None
+    import yaml
+    engine = yaml.safe_load((R.ROOT / ".github" / "workflows" / "refresh-all.yml").read_text())["jobs"]["engine"]["steps"]
+    assert "PARLAY_API_KEY" in next(s for s in engine if s.get("name") == "Refresh feeds")["env"]
+    assert "[ -d data/live/parlay_after_novig ] && git add data/live/parlay_after_novig" in next(s for s in engine if s.get("name") == "Commit")["run"]
