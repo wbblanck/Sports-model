@@ -3,6 +3,8 @@ import importlib.util
 import json
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("after_week", ROOT / "scripts" / "after_week.py")
 A = importlib.util.module_from_spec(spec)
@@ -16,6 +18,11 @@ SCHEDULE = """game_id,season,game_type,week,gameday,gametime
 2026_19_I_J,2026,WC,19,2027-01-16,16:30
 2025_15_K_L,2025,REG,15,2025-12-14,13:00
 """
+
+
+@pytest.fixture(autouse=True)
+def off_github(monkeypatch):
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)    # CI sets it; only the test that stages with git turns it on
 
 
 def utc(s):
@@ -112,7 +119,6 @@ def test_a_failed_job_leaves_nothing_behind_on_github(tmp_path, monkeypatch):
 def test_test_m_is_marked_only_when_the_week_was_built(tmp_path, monkeypatch):
     monkeypatch.setattr(A, "DONE", tmp_path / "done.json")
     monkeypatch.setattr(A, "ROOT", tmp_path)
-    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
     (tmp_path / "ok.py").write_text("")
     monkeypatch.setattr(A, "JOBS", {"engine_test_m": [["ok.py"]]})
     monkeypatch.setattr(A, "stats_missing", lambda w: [])
