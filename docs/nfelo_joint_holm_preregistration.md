@@ -146,3 +146,6 @@ Will asked for a fresh review on 2026-12-22. A reviewer that had not seen the ea
 - "Its Monte Carlo noise is as large as the p-value itself" holds for p-values resting on 0 or 1 draw. For 10 draws the noise is about a third of p. The flag and its cutoff are unchanged.
 
 **5. Not checked by the review.** Tests 3, 5 (Part A), 13 and 14 have no committed per-game data, so their check p-values lean on published intervals or standard deviations. No simulation was rerun and upstream data were not re-examined for leakage. Test 18's Amendment 3 is in the same commit as its results, so git history cannot show that it was written first.
+
+## 14. Note J4 (2026-12-23): T18.B-timeouts rests on a counting gap
+The simulator's timeout counter left out timeouts taken after kneel-downs, while the real count includes them. Recounted on the same runs, the difference is -0.003 per late situation (p 0.95), not -0.312. The registered p-value, the family size and every decision in the table stay as registered, because a p-value is not replaced after the fact; but **this rejection should be read as an error in the test, not as a finding about the simulator**. With its p-value set to 1, the other eight rejections stand and nothing new enters (checked in `tests/test_joint_holm.py`).

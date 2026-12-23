@@ -1,6 +1,6 @@
 """Feasibility check: can the engine start from a mid-game state? (docs/gamesim_state_preregistration.md, Step 0)
 Hand cases on synthetic states, zero team factors, no play-by-play outcomes read. Needs the `start` switch in
-engine.simulate (scripts/gamesim_state_start.patch) on branch claude/project-thread-x3edr9.
+engine.simulate (now part of the engine; first written as scripts/gamesim_state_start.patch).
 Usage: PYTHONPATH=src python scripts/gamesim_state_feasibility.py"""
 import json
 import numpy as np

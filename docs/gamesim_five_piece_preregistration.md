@@ -123,3 +123,14 @@ Computer time: one timing run (32 games, inputs set to zero, no accuracy looked 
 - Win totals before 2025 have no recorded source, only one date per season (August 30).
 - Every piece was chosen because it did well on 2012-2015 or 2022-2025. That is why those seasons are not the main test.
 - A pass does not switch anything on. Whether the package goes into the simulator is Will's decision, and any spread, total or prop betting test needs its own plan that says whether it requires a good price, a model's pick, or both.
+
+## Amendment 1 (2026-12-23, after the code and its known-answer tests, before 2006-2008 play-by-play was fetched and before any 2007-2011 game was simulated or scored)
+1. **The timeout piece is out: there is no shortage to repair.** The earlier count (1.53 simulated against 1.85 real) left out timeouts the defense takes after a kneel-down. The engine used them but its counter did not record them. Counted fully on the fit seasons (2019, 2021, 2022; 2,252 late situations), step C uses **1.823 timeouts per situation against 1.810 real**. That is inside the 0.10 line, so by the rule above no repair is made, nothing was fitted, and the 2023-2024 check was not run. The package is **four pieces**: pace, opponent adjustment, win totals, punting. The main test has six runs, not seven. Numbers: `data/backtests/gamesim_timeout_repair.json`.
+2. **Details the text left open, fixed now:**
+   - The history season keeps a zero prior in every run; win totals enter from the first scored season on.
+   - "Last season's number" for the win-total piece comes from the opponent-adjusted pass that carries (8, 8, 0.7) without win totals, the way arm B was built in its own test.
+   - The earlier-weeks punt expectation needs a season before it. The history season has none, so it uses its own full-season means. No scored game does.
+   - Punts per team-game, a fixed constant of the punt number, is its registered 2016-2021 value (4.214, `gamesim_five_piece_constants.json`).
+   - A team with no close-game snaps in a game has no pace row for it and gets 0, as V1c was frozen. This happened once in the shakedown's 2,592 team-games.
+   - Runs are split into parts for speed. Each part starts at the seed one whole run would have reached there, so the numbers are the same.
+3. **"Mixed" cannot occur.** The 95% interval and the p-value come from the same t-test, so an interval entirely on the worse side is also a Holm rejection once the other statistic is rejected, and the verdict is then "Worse". The rules are unchanged.
