@@ -169,7 +169,7 @@ wind:function(f,d){var b=box(f,340),l=46,r=b.w-8,Y=d.map(function(p){return p[1]
 function draw(f){try{C[f.dataset.chart](f,f._d||(f._d=JSON.parse(f.dataset.d)))}catch(e){console.error(e);f.textContent=f.getAttribute("aria-label")}}
 function wide(p){$$(".tw",p).forEach(function(t){var o=t.scrollWidth>t.clientWidth+4,n=t._n;if(o&&!n){n=t._n=el("p",{"class":"swipe"},"Scroll the table sideways for more columns.");t.parentNode.insertBefore(n,t);t.tabIndex=0;t.setAttribute("role","region");t.setAttribute("aria-label","Table, scrolls sideways")}if(n&&t.clientWidth)n.hidden=!o})}
 function charts(p){wide(p);$$(".ch",p).forEach(function(f){if(f._w!==f.clientWidth&&f.clientWidth)draw(f)});
-  $$(".ev .t",p).forEach(function(t){var a=$(".axis",t);if(a&&a.offsetTop)t.style.setProperty("--lh",a.offsetTop+"px")})}
+  $$(".ev > .g > .t",p).forEach(function(t){var a=$(".axis",t);if(a&&a.offsetTop)t.style.setProperty("--lh",a.offsetTop+"px")})}
 var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){charts(document.getElementById(current))},120)});
 document.addEventListener("toggle",function(e){if(e.target.open)charts(document.getElementById(current))},true);
 

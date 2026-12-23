@@ -83,6 +83,8 @@ def head(title: str, line: str, badges: list[str]) -> str:
 
 def section(title: str, body: str, note: str = "", cls: str = "", sid: str = "") -> str:
     """A titled section with its caveats directly under the title, never at the foot of the page."""
+    if not title:           # the page's opening panel: the page title is its title
+        return f'<section class="sec {cls}"' + (f' id="{sid}"' if sid else "") + f">{body}</section>"
     return (f'<section class="sec {cls}"' + (f' id="{sid}"' if sid else "") + f'><div class="sh"><h2>{esc(title)}</h2>'
             + (f'<div class="nt">{note}</div>' if note else "") + f'</div>{body}</section>')
 
@@ -148,6 +150,12 @@ def evidence(rec: str, rec_note: str, cells: list[tuple[str, str, str]], roi=Non
               f'<p class="cap">{luck}{cap}</p></div>')
     return (f'<div class="ev {cls}"><div class="g"><div class="l"><p class="rec">{rec}</p><p class="s">{rec_note}</p></div>{iv}</div><dl class="ks">{c}</dl>'
             + (f'<div class="evf">{foot}</div>' if foot else "") + "</div>")
+
+
+def finding(figures: list[tuple[str, str]], body: str, foot: str = "", attr: str = "") -> str:
+    """The page's main finding on the dark ground: one or two large figures, the rows they come from, then what qualifies them."""
+    f = "".join(f'<div><p class="rec">{v}</p><p class="s">{n}</p></div>' for v, n in figures)
+    return f'<div class="ev fo" {attr}><div class="fh2">{f}</div>{body}' + (f'<div class="evf">{foot}</div>' if foot else "") + "</div>"
 
 
 def meter(k: str, n: int, of: int) -> str:

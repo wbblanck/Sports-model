@@ -628,8 +628,10 @@ def engine(c: Ctx) -> str:
     per = c.per
     if ps and any(r["fills"] for r in ps["engines"].values()):
         rows = [frow(k, per[k]["all"], sub=("main lines only, " if k.endswith("_main") else "every line, ") + f'{per[k]["all"]["n"]:,} fills', unit="fills", cls="sub" if k.endswith("_main") else "") for k in ("A", "A_main", "B", "B_main") if k in per]
-        out += P.section("Paper fills so far", P.forest(rows, 0.3, "fills"),
-                         "<p>Return on cost after Novig fees, measured from break-even. Ranges resample whole games. Most fills are alternate lines of the same player and stat, so the main-lines rows are the fairer count.</p><p>" + esc(D.LIVE_NOTE) + "</p>", sid="fills")
+        figs = [(pct(per[k]["all"]["roi"]), f'{nm}: return after Novig fees on {per[k]["all"]["n"]:,} paper fills') for k, nm in (("A", "Engine A-1.0"), ("B", "Engine B live")) if k in per]
+        out += P.section("", P.finding(figs, P.forest(rows, 0.3, "fills"),
+                         '<p class="cap">Return on cost, measured from break-even. Ranges resample whole games. Most fills are alternate lines of the same player and stat, so the main-lines rows are the fairer count.</p><p class="cap">' + esc(D.LIVE_NOTE) + "</p>")
+                         if rows else P.empty("No fill is graded yet."), sid="fills")
         t = []
         for e, r in ps["engines"].items():
             ci = r.get("roi_interval")
@@ -718,7 +720,14 @@ def tabpfn(c: Ctx) -> str:
                    f'<span class="fct" role="img" aria-label="Expected {r["mean"]:.1f}. Middle half {r["q25"]} to {r["q75"]}, middle 80 percent {r["q10"]} to {r["q90"]}"><i class="w80" style="left:{w(r["q10"]):.1f}%;width:{w(r["q90"] - r["q10"]):.1f}%"></i>'
                    f'<i class="w50" style="left:{w(r["q25"]):.1f}%;width:{w(r["q75"] - r["q25"]):.1f}%"></i><i class="wm" style="left:{w(r["q50"]):.1f}%"></i></span>'
                    f'<span class="fcv"><b>{r["mean"]:.1f}</b><small>{r["q25"]} to {r["q75"]}</small></span></li>')
-        out += P.section(label, f'<ul class="fcl">{li}</ul><p class="key"><span><i class="w80"></i>Middle 80%</span><span><i class="w50"></i>Middle half</span><span><i class="wm"></i>Median</span><span>The number is the expected {unit}, with the middle half under it.</span></p>')
+        games = sorted({tuple(r["game_id"].split("_")[2:4]) for r in x})
+        body = f'<ul class="fcl">{li}</ul><p class="key"><span><i class="w80"></i>Middle 80%</span><span><i class="w50"></i>Middle half</span><span><i class="wm"></i>Median</span><span>The number is the expected {unit}, with the middle half under it.</span></p>'
+        if m == "pass_att":
+            late = int(man["week"]) < c.week
+            note = (", ".join(f"{esc(a)} at {esc(h)}" for a, h in games[:3]) + (f" and {len(games) - 3} more games" if len(games) > 3 else "")
+                    + f'. Saved {when(man["run_utc"].replace("+00:00", "Z"))} ET.' + (f" No week {c.week} forecast is saved yet." if late else ""))
+            body = P.finding([(f'Week {esc(man["week"])}', note)], f"<h2>{label}</h2>" + body)
+        out += P.section("" if m == "pass_att" else label, body)
     return out + P.appendix(f'<ul class="why"><li>{esc(man["season"])} week {esc(man["week"])}, {esc(man.get("version") or "T-props-1")}, run {when(man["run_utc"].replace("+00:00", "Z"))} ET.</li>'
                             "<li>T-props-1 was built on the faulty active-quarterback input found on 2026-12-09, which pulls some starters' pass attempts too low. It stays frozen for its test. T-props-2 is the version on the corrected input (Engine and Prop types tabs).</li>"
                             "<li>Accuracy is graded once, after week 18. Each run is started by hand, and a game that kicks off before its forecast is saved is dropped, not filled in later. Backups appear with small numbers because they may be asked to play.</li>"
@@ -845,9 +854,13 @@ def heat(rows: list[tuple[str, str, list[dict | None]]], cols: list[str], first:
             + f'</tr></thead><tbody>{body}</tbody></table></div><p class="cap">Return on money staked, with the bet count under it. Blue is a gain and red a loss, stronger up to 30%. Outlined: the whole 95% range is on one side of break-even. Faded: under {Pt.MIN_BETS} bets or {Pt.MIN_GAMES} games, too few to read.</p>')
 
 
+AGREE_NOTE = ('<p class="cap">If agreement helps, the top two rows should sit to the right of the bottom one. All graded sides from week 11 on, 1 unit each. The cheapest price flatters rows with more trackers, because they get the best of '
+              "several prices. If a row only looks good on one setting, the price is doing the work. With this many rows a few will look good by luck.</p>")
+
+
 def agreement(c: Ctx) -> str:
     d, s, led = c.d, c.d.get("agree_sum"), c.d.get("agree_led")
-    out = P.head("Agreement", "Which trackers flagged the same player, stat, line and side, and whether that has paid.", [UNVAL, P.badge("Record only"), P.badge("In-sample")])
+    out = P.head("Agreement", "What happened when trackers flagged the same player, stat, line and side. Descriptive, not advice, and not the one-time verdict after week 18.", [UNVAL, P.badge("Record only"), P.badge("In-sample")])
     c.records["agreement"] = {"rec": "–", "open": 0, "tag": ""}
     if not s or not s.get("rows") or led is None or not led.height:
         return out + P.empty("No ledger yet.")
@@ -866,11 +879,14 @@ def agreement(c: Ctx) -> str:
         if basis == "cheap" and fr:
             c.records["agreement"] = {"rec": pct(fr[0]["v"]), "open": 0, "tag": "2+ return"}
     pr = P.seg("basis", [("cheap", "Cheapest price among them"), ("dear", "Dearest price among them")], "Price each side at")
-    roll = "".join(f'<div data-b="{b}"{"" if b == "cheap" else " hidden"}>{P.forest([r for r in tabs[b][0] if r["cls"] == "roll"], 0.3, "sides")}</div>' for b in tabs)
+    roll = ""
+    for b in tabs:
+        rr = [r for r in tabs[b][0] if r["cls"] == "roll"]
+        figs = [(pct(r["v"]), f"return when {w}") for nm, w in (("Two or more agree", "two or more trackers agree"), ("One tracker alone", "one tracker stands alone")) for r in rr if r["name"] == nm]
+        roll += P.finding(figs, P.forest(rr, 0.3, "sides"), AGREE_NOTE, attr=f'data-b="{b}"' + ("" if b == "cheap" else " hidden")) if rr else ""
     combo = "".join(f'<div data-b="{b}"{"" if b == "cheap" else " hidden"}>{P.forest([r for r in tabs[b][0] if r["cls"] == "combo"], 0.6, "sides")}</div>' for b in tabs)
     heats = "".join(f'<div data-b="{b}"{"" if b == "cheap" else " hidden"}>{heat(tabs[b][1], [Pt.LABEL[m] for m in Pt.AG_COLS] + ["Other props", "All props"], "Flagged by", 7)}</div>' for b in tabs)
-    out += P.section("Does agreement pay?", f'<div class="ctl">{pr}</div>' + roll,
-                     "<p>Descriptive, not advice: a look at what happened, not the one-time verdict after week 18. With this many rows a few will look good by luck.</p><p>If agreement helps, the top two rows should sit to the right of the bottom one. All graded sides from week 11 on, 1 unit each.</p><p>The cheapest price flatters rows with more trackers, because they get the best of several prices. If a row only looks good on one setting, the price is doing the work.</p>", sid="pay")
+    out += P.section("", f'<div class="ctl">{pr}</div>' + roll, sid="pay")
     out += P.section("Every combination", names + combo, "<p>Lit letters are the trackers that flagged the side, and only those. Many sides are the same player at several lines, so the counts overstate the evidence. The range counts games and does not.</p>")
     out += P.section("By prop", heats, "<p>With this many cells a few will look good by luck. Read whole rows first.</p>")
     stamp = c.now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -934,6 +950,14 @@ def proptypes(c: Ctx) -> str:
             rows.append({**frow(k, x, "All props" if m == "all" else Pt.LABEL.get(m, m), f'{P.record(x["W"], x["L"], x["P"])}, {P.signed(x["profit"], 2) + " units" if unit == "units" else ("+" if x["profit"] >= 0 else "−") + "$" + format(abs(x["profit"]), ",.0f")}{extra}'), "cls": "roll" if m == "all" else ""})
         wk = ", ".join(map(str, b["weeks"]))
         panes += f'<div data-t="{k}"{"" if i == 0 else " hidden"}>{P.forest(rows, 0.6)}<p class="cap">Weeks {wk}. {esc(Pt.TRACKERS[k][2])}</p></div>'
+    cells = [(k, m, x) for k in order if k in per for m, x in per[k]["by_market"].items() if Pt.verdict(x) in ("pos", "neg", "flat")]
+    hit = {v: [(k, m, x) for k, m, x in cells if Pt.verdict(x) == v] for v in ("pos", "neg")}
+    if cells:
+        full = lambda k: ", ".join(q for q in tr_name(k) if q)
+        hrows = [frow(k, x, Pt.LABEL.get(m, m), f'{full(k)}. {x["n"]:,} bets, {P.record(x["W"], x["L"])}') for v in ("pos", "neg") for k, m, x in sorted(hit[v], key=lambda t: -abs(t[2]["roi"]))]
+        out += P.section("", P.finding([(str(len(hit["pos"])), f"of {len(cells)} tracker and prop pairs with enough bets sit entirely above break-even"), (str(len(hit["neg"])), "sit entirely below it")],
+                                       P.forest(hrows, 0.6) if hrows else "",
+                                       f'<p class="cap">A pair counts here with {Pt.MIN_BETS} or more graded bets. With this many pairs some clear the line by luck alone, and the trackers share many of the same sides. A clear range is a reason to look again, not a result.</p>'), sid="clear")
     out += P.section("One tracker at a time", f'<div class="ctl"><label class="sel big">Tracker <select data-tracker>{"".join(opts)}</select></label></div>{panes}',
                      "<p>Most of these are noise this early. A coin-flip bet moves the return by about 14 points at 50 bets, so read the range, not the dot. A prop earns a second look only when its whole range clears the line.</p><p>Dropping or adding a prop for a tracker would be a new rule with its own test.</p>", sid="one")
     cols = [m for m in Pt.MARKETS if any(m in b["by_market"] for b in per.values())]
@@ -999,7 +1023,7 @@ def weather(c: Ctx) -> str:
 
 def trends(c: Ctx) -> str:
     d, t = c.d, c.trend
-    out = P.head("Trends", "Every record on one line, and how each got there.", [UNVAL, P.badge("Descriptive")])
+    out = P.head("Trends", "Every record on one line, and how each got there. Descriptive records of unvalidated trackers, not advice.", [UNVAL, P.badge("Descriptive")])
     rows = []
     for k, nm, tab in (("S1", "Player props, rule S1", "props"), ("S1PA", "S1 on ParlayAPI lines", "props"), ("M", "Props mix", "mix"), ("A", "Engine A-1.0", "engine"), ("B", "Engine B live", "engine"), ("B12", "Engine B-1.2, shadow", "engine"), ("T2", "T-props-2, shadow", "engine"), ("T", "TabPFN rule", "agreement"), ("O", "Outliers, props only", "outliers")):
         if k in c.per and c.per[k]["all"]["n"]:
@@ -1010,7 +1034,10 @@ def trends(c: Ctx) -> str:
         x = Pt.cell([{"game": r["game_id"], "result": r["result_ats"], "profit": float(r["units"]), "stake": 1.0} for r in g.iter_rows(named=True)])
         r = frow("M", x, "Spreads, Bet Now")
         rows.insert(3, {**r, "name": f'<a href="#ats">{r["name"]}</a>'})
-    out += P.section("Every tracker, measured the same way", P.forest(rows, 0.6) if rows else P.empty("No bet is graded yet. Records appear here after a tracker's first graded game."), "<p>Descriptive records of unvalidated trackers, not advice. Return per $1 staked at each tracker's own recorded price, with a 95% range that resamples whole games. Bigger samples have shorter ranges.</p><p>None of these is a verdict. Each tracker has its own test, judged once.</p>", sid="all")
+    clear = sum(1 for r in rows if not r["thin"] and r["lo"] is not None and r["lo"] > 0)
+    out += P.section("", P.finding([(f"{clear} of {len(rows)}", "records below have a whole 95% range above break-even")], P.forest(rows, 0.6),
+                     "<p class=\"cap\">Return per $1 staked at each tracker's own recorded price, with a 95% range that resamples whole games. Bigger samples have shorter ranges. None of these is a verdict: each tracker has its own test, judged once.</p>")
+                     if rows else P.empty("No bet is graded yet. Records appear here after a tracker's first graded game."), sid="all")
     wk = list(range(t["first"], t["last"] + 1))
     op = lambda s: "".join(f'<option value="{w}"{" selected" if w == s else ""}>{w}</option>' for w in wk)
     ch = "".join(f'<div class="tc"><h3>{esc(x["title"])}</h3>{P.chart("lines", x, x["title"])}<p class="cap">{esc(x["note"])}</p></div>' for x in t["charts"])
