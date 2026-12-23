@@ -96,3 +96,12 @@ Made before any week-16 game (first kickoff Thursday 2026-12-24, 8:15 PM ET). We
 The weekly job (Test M forecasts, counts, interim and paper fills) now runs inside Refresh all, in the first run after a week
 ends (`scripts/after_week.py`), the same script with the same pinned versions; `engine-test-m.yml` stays as a by-hand
 fallback. It waits until nflverse has stats and snap counts for every game of the week. No rule above changes.
+
+## Amendment 2026-12-23 (Will approved: "Fix the grading only"): results of a player the stats list at another position
+nflverse's stats list Travis Hunter as a cornerback while the snap counts list him at receiver. The table results are graded on dropped his stat
+row and then added him back with zeros, so every prop of his was graded as if he had no catch. Results now come from `player_week.graded`, which takes
+the position from the snap counts in a week he took offensive snaps at QB, RB, WR or TE. The engines' inputs still come from `player_week.build`:
+nothing in a frozen engine or its forecasts changes. In 2026 he is the only player affected.
+- **What it changed here.** One fill of 25,194 regraded: Engine A, week 11, Hunter receptions under 0.5 (he had 1), from a win (+$6.17) to a loss
+  (-$3.83). Engine A's season goes from -$3,088.79 to -$3,098.79. The other fills keep their result; 192 week-15 fills on the event markets were not in that
+  check, and Hunter has none among them. The same table now grades the B-1.2 and T-props-2 fills (docs/engine/paper_rules_b12_t2.md), where no result changed.

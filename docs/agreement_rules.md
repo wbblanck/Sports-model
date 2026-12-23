@@ -153,3 +153,11 @@ This replaces the first two sentences of "Operations" above. Since 2026-12-22 th
 is started by hand or by the owner's cron-job.org jobs, one run per game window (docs/scheduler.md). From week 16 the same run
 also saves the TabPFN forecasts the TabPFN side rule reads, on GitHub (docs/props_tracking_rules.md, amendment 2026-12-23).
 The rules, the flags, the sample and the one look are unchanged.
+
+## Amendment 2026-12-23 (Will approved: "Fix the grading only"): results of a player the stats list at another position
+nflverse's stats list Travis Hunter as a cornerback while the snap counts list him at receiver. The table results are graded on dropped his stat
+row and then added him back with zeros, so every prop of his was graded as if he had no catch. Results now come from `player_week.graded`, which takes
+the position from the snap counts in a week he took offensive snaps at QB, RB, WR or TE. The engines' inputs still come from `player_week.build`:
+nothing in a frozen engine or its forecasts changes. In 2026 he is the only player affected.
+- **What it changed here.** The ledger is graded afresh at each rebuild, so the next Refresh all corrects it: the same week-11 side (receptions under 0.5) turns
+  from a win into a loss. No flag, cost, closing-line value, sample or comparison changes.

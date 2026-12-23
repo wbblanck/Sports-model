@@ -58,3 +58,10 @@ injury snapshot fetched in the same run. The frozen record check passes there, b
 made in a Claude session: in a test on 2026-12-22 (2026 week 16, HOU at PHI, 8 forecast rows) the largest gap was 0.023 in a
 cumulative probability and 0.48 passing attempts in a mean. A repeat on the same machine, with 4 and with 2 threads, was
 identical. Each run records `made_on` (github or session) in the manifest.
+
+## Amendment 2026-12-23 (Will approved: "Fix the grading only"): results of a player the stats list at another position
+nflverse's stats list Travis Hunter as a cornerback while the snap counts list him at receiver. The table results are graded on dropped his stat
+row and then added him back with zeros, so every prop of his was graded as if he had no catch. Results now come from `player_week.graded`, which takes
+the position from the snap counts in a week he took offensive snaps at QB, RB, WR or TE. The engines' inputs still come from `player_week.build`:
+nothing in a frozen engine or its forecasts changes. In 2026 he is the only player affected.
+- **What it changed here.** Nothing so far: the scores of weeks 13-15 are the same in all six markets with the old and the new table.
