@@ -93,3 +93,14 @@ here with both versions reported. A fresh reviewer checks the verdicts before th
   is. A price-and-model test of TabFM needs its own locked rules (to be agreed with the running fair-price audit) before any
   price is joined to a TabFM chance. TabFM's full range is saved for every scored row so that test can be run.
 - No live forecasts, no dashboard entry, no pick list, no order code, no schedule.
+
+## Amendment 2026-12-23 (1): same outcomes for every model (before any 2024-2025 data is fetched)
+In the confirm, TabFM and TabPFN are scored on the outcomes the 2026-12-22 run recorded
+(`all_models_cache_2026-12-22/test/rows/`), the same numbers the baseline and engine scores were graded on. Rows where today's
+nflverse gives a different outcome are counted and reported. A script stage `report` that writes the result page from the two
+record files was added. Nothing else changes.
+
+## Freeze record, 2026-12-23
+`data/backtests/props_tabfm_freeze.json`: each market's version by the one rule, the 2022-2023 scores, the leak check (45 of 45
+cells passed) and the smallest detectable differences. TabPFN, run by the same code on the six markets it had been explored on
+before, gave the recorded scores (largest gap 0.03%).

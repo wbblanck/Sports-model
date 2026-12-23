@@ -6,6 +6,7 @@
   python scripts/props_tabfm.py tabpfn explore|confirm    TabPFN T-props-2 on the same rows (needs tabpfn)
   python scripts/props_tabfm.py freeze                    pick each market's arm on 2022-2023, write the freeze record
   python scripts/props_tabfm.py confirm                   2024-2025, once: needs the committed freeze record
+  python scripts/props_tabfm.py report                    docs/props_tabfm.md from the two records
 """
 from __future__ import annotations
 
@@ -366,6 +367,17 @@ def others(market: str, r: dict) -> dict:
     return out
 
 
+def recorded_outcomes(market: str, r: dict) -> np.ndarray:
+    """The outcomes the 2026-12-22 run scored on, in the rows' order: every forecast is scored on these, so that all models
+    are graded against the same numbers if nflverse has revised a stat since."""
+    import polars as pl
+    keys = pl.DataFrame({"player_id": r["player"], "game_id": r["game"]})
+    d = pl.read_parquet(OTHER.parent / "rows" / f"{market}.parquet").select("player_id", "game_id", "outcome")
+    j = keys.join(d, on=["player_id", "game_id"], how="left", maintain_order="left")
+    assert j.height == keys.height and j["outcome"].null_count() == 0, f"{market}: a row the 2026-12-22 run did not have"
+    return j["outcome"].to_numpy().astype(float)
+
+
 def stage_confirm() -> None:
     fz = frozen()
     assert not RESULT.exists(), "the confirm has been reported; it is not run twice"
@@ -374,11 +386,14 @@ def stage_confirm() -> None:
     for m in MARKETS:
         r, arm = rows("confirm", m), fz["markets"][m]["arm"]
         cdf = arm_cdfs("confirm", m, (arm,))[arm]
-        mine = score(m, cdf, r["yt"])
-        pfn = np.load(CACHE / "confirm" / f"tabpfn_{m}.npz")["score"]
+        y = recorded_outcomes(m, r)
+        revised = int((y != r["yt"]).sum())
+        mine = score(m, cdf, y)
+        z = np.load(CACHE / "confirm" / f"tabpfn_{m}.npz")
         if m in SIX:
             want = recorded[m]["crps"]["T-props-2"]
-            assert abs(pfn.mean() - want) < 0.005 * want, f"{m}: TabPFN {pfn.mean():.4f}, recorded {want:.4f}"
+            assert abs(z["score"].mean() - want) < 0.005 * want, f"{m}: TabPFN {z['score'].mean():.4f}, recorded {want:.4f}"
+        pfn = score(m, z["cdf"].astype(float), y)
         cache = others(m, r)
         comp = {"baseline": cache["baseline"], "T-props-2": pfn}
         if engine_of(m):
@@ -387,7 +402,7 @@ def stage_confirm() -> None:
             assert len(v) == len(mine)
             tests[f"{m}|{c}"] = boot(mine - v, r["week"])
         ranked = {k: float(v.mean()) for k, v in cache.items() if k != "baseline"}
-        info[m] = {"arm": arm, "rows": int(len(mine)), "weeks": int(len(np.unique(r["week"]))), "tabfm": float(mine.mean()),
+        info[m] = {"arm": arm, "revised_outcomes": revised, "rows": int(len(mine)), "weeks": int(len(np.unique(r["week"]))), "tabfm": float(mine.mean()),
                    "scores": {c: float(v.mean()) for c, v in comp.items()},
                    "rank": 1 + sum(v < mine.mean() for v in ranked.values()), "ranked_among": len(ranked) + 1,
                    "best_other": min(ranked, key=ranked.get), "best_other_score": min(ranked.values())}
@@ -402,9 +417,61 @@ def stage_confirm() -> None:
                                   "other_scores_sha256": {p.name: sha(p) for p in sorted(OTHER.glob("*.parquet"))}}, indent=1) + "\n")
 
 
+# ------------------------------------------------------------------------------------------ report
+
+NAMES = {"pass_att": "Pass attempts", "pass_yds": "Passing yards", "rush_att": "Rush attempts", "rush_yds": "Rushing yards",
+         "rec": "Receptions", "rec_yds": "Receiving yards", "pass_cmp": "Completions", "pass_rush_yds": "Pass + rush yards",
+         "rush_rec_yds": "Rush + receiving yards", "tds": "Anytime touchdown", "pass_td": "Passing touchdowns",
+         "pass_int": "Interceptions", "long_rec": "Longest reception", "long_rush": "Longest rush", "long_cmp": "Longest completion"}
+
+
+def stage_report() -> None:
+    fz, res = frozen(), json.loads(RESULT.read_text())
+    t = res["tests"]
+    count = lambda c, v: sum(1 for k, x in t.items() if k.endswith("|" + c) and x["verdict"] == v)
+    n_of = lambda c: sum(1 for k in t if k.endswith("|" + c))
+    L = ["# TabFM on the 15 player-prop markets", "",
+         "Rules: `docs/props_tabfm_preregistration.md`. Written by `scripts/props_tabfm.py report`. No price is used, so nothing here",
+         "says a bet would make money. TabFM's weights are licensed for non-commercial use only.", "",
+         "**Score:** lower is better (log loss for anytime touchdown, CRPS for the rest). **PASS:** TabFM is better and the gap",
+         f"survives the correction for {res['family']} tests. **WORSE:** TabFM is worse and the gap survives. **NOT SHOWN:** neither.", "",
+         "## 2024-2025 (the confirm, run once)", "",
+         "| Compared with | Markets | PASS | NOT SHOWN | WORSE |", "|---|---|---|---|---|"]
+    for c, name in (("baseline", "The simple baseline"), ("engine", "The engine used today"), ("T-props-2", "TabPFN")):
+        L.append(f"| {name} | {n_of(c)} | {count(c, 'PASS')} | {count(c, 'NOT SHOWN')} | {count(c, 'WORSE')} |")
+    L += ["", "| Market | TabFM version | Rows | TabFM | Baseline | Engine today | TabPFN | Rank among models |", "|---|---|---|---|---|---|---|---|"]
+    for m in MARKETS:
+        i = res["markets"][m]
+        def cell(c):
+            if f"{m}|{c}" not in t:
+                return "none"
+            return f"{i['scores'][c]:.4f} ({t[f'{m}|{c}']['verdict']})"
+        L.append(f"| {NAMES[m]} | {i['arm']} | {i['rows']:,} | {i['tabfm']:.4f} | {cell('baseline')} | {cell('engine')} | {cell('T-props-2')} | {i['rank']} of {i['ranked_among']} |")
+    L += ["", "In brackets: TabFM's verdict against that column. Rank counts TabFM and every model of the 2026-12-22 run that forecast all of",
+          "the same rows; it is not a test.", "", "## Differences (TabFM minus the other, negative = TabFM better)", "",
+          "| Market | Compared with | Difference | 95% range | p |", "|---|---|---|---|---|"]
+    for k, x in t.items():
+        m, c = k.split("|")
+        L.append(f"| {NAMES[m]} | {'TabPFN' if c == 'T-props-2' else 'engine' if c == 'engine' else 'baseline'} | {x['mean']:+.4f} | {x['lo']:+.4f} to {x['hi']:+.4f} | {x['p']:.5f} |")
+    L += ["", "## 2022-2023 (exploration: how each version was chosen, not a result)", "",
+          "| Market | Rows | F-reg | F-cls | F-avg | Frozen | TabPFN | Baseline |", "|---|---|---|---|---|---|---|---|"]
+    for m in MARKETS:
+        v = fz["markets"][m]
+        s = v["score_2022_23"]
+        L.append(f"| {NAMES[m]} | {v['rows_2022_23']:,} | {s['F-reg']:.4f} | {s['F-cls']:.4f} | {s['F-avg']:.4f} | {v['arm']} | {s['T-props-2']:.4f} | {s['baseline']:.4f} |")
+    L += ["", "F-reg: TabFM's one number plus its own past misses. F-cls: TabFM's chances of up to 10 outcome classes. F-avg: the average of the two.",
+          "", "## Checks", "",
+          f"- Leak check (context outcomes shuffled): {sum(v['passed'] for v in fz['placebo'].values())} of {len(fz['placebo'])} market and version cells passed.",
+          f"- Outcomes revised by nflverse since the 2026-12-22 run (scored on that run's numbers): {sum(i['revised_outcomes'] for i in res['markets'].values())} rows.",
+          "", "## Smallest difference the test could detect (80% power, first Holm step), from 2022-2023", "",
+          "| Market | vs baseline | vs TabPFN |", "|---|---|---|"]
+    L += [f"| {NAMES[m]} | {fz['markets'][m]['detectable']['baseline']:.4f} | {fz['markets'][m]['detectable']['T-props-2']:.4f} |" for m in MARKETS]
+    REPORT.write_text("\n".join(L) + "\n")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("stage", choices=("rows", "run", "placebo", "tabpfn", "freeze", "confirm"))
+    ap.add_argument("stage", choices=("rows", "run", "placebo", "tabpfn", "freeze", "confirm", "report"))
     ap.add_argument("era", nargs="?", choices=tuple(ERAS))
     ap.add_argument("--budget", type=float, default=1e9)
     ap.add_argument("--seeds", type=int, nargs="+", default=[5])
@@ -424,6 +491,8 @@ def main() -> int:
         done = stage_tabpfn(a.era, a.budget)
     elif a.stage == "freeze":
         stage_freeze()
+    elif a.stage == "report":
+        stage_report()
     else:
         stage_confirm()
     print("DONE" if done else "MORE LEFT: run the same command again", flush=True)
