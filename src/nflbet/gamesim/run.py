@@ -68,13 +68,15 @@ def chunk_inputs(gg: pl.DataFrame, sims: int, shift: dict | None):
 def simulate_games(games: pl.DataFrame, fac: pl.DataFrame, tb: E.Tables, kicks, xps, hfa: float, sims: int = 400,
                    seed: int = 0, chunk: int = 60000, shift: dict | None = None,
                    want_counts: bool = False, cover: tuple | None = None, ext=None, stm_fac: pl.DataFrame | None = None,
-                   tempo: np.ndarray | None = None, want_snaps: bool = False, clock_mult: float = 1.0):
+                   tempo: np.ndarray | None = None, want_snaps: bool = False, clock_mult: float = 1.0,
+                   draws: dict | None = None):
     """games: season, week, game_id, home_team, away_team, neutral. fac: per team-game factors (o*/d*).
     shift: optional extra per-team-game factor shifts {(game_id, team): {factor: value}} (personnel layer).
     cover: optional (coverage dict from nflbet.gamesim.coverage.pregame, k_cov) for the coverage layer.
     stm_fac: optional special-teams numbers per team-game (columns game_id, team and the six of special_teams.ALL_NUMS), see engine.simulate `stm`.
     tempo: optional (G, 2) log multipliers on snap seconds (home, away offense), docs/gamesim_tempo_preregistration.md.
     clock_mult: the engine's league-wide clock scalar (default 1.0 = as before).
+    draws: optional dict that receives every simulated total, draws['totals'] (G, sims), next to the margins returned.
     want_snaps: add `sim_snaps` (mean scrimmage snaps per game over the simulations) to the output.
     Returns per game: mean home margin (fair), mean total, P(margin > x) is left to the caller via `margins`."""
     g, pools, pidx, xp = prep(games, fac, kicks, xps)
@@ -118,6 +120,8 @@ def simulate_games(games: pl.DataFrame, fac: pl.DataFrame, tb: E.Tables, kicks, 
         totals[sl] = (hh + aa).reshape(-1, sims)
     out = g.select("season", "week", "game_id", "home_team", "away_team").with_columns(
         pl.Series("fair", margins.mean(1).astype(float)), pl.Series("sim_total", totals.mean(1).astype(float)))
+    if draws is not None:
+        draws["totals"] = totals
     if want_snaps:
         out = out.with_columns(pl.Series("sim_snaps", snp.mean(1).astype(float)))
     if want_counts:
