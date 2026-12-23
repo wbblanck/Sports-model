@@ -73,6 +73,27 @@ def expected(season: int, week: int, targets: pl.DataFrame, now: dt.datetime) ->
     return who, {"injury_file": name, "listed_absent": len(absent)}
 
 
+def dry_until_known(g: pl.DataFrame, season: int, week: int) -> pl.DataFrame:
+    """Market Hawk's game columns with rain or snow (a 0/1 column) set to 0 where a game is outdoors and not played yet. The column is empty for a coming game and
+    for one training game; the ridge models learn a "missing" weight from that single game and would add it to every outdoor player. Any other column that
+    is empty in the coming week but almost never in training (under 1% of games) stops the run for the same reason."""
+    ahead = (pl.col("season") == season) & (pl.col("game_week") >= week)
+    g = g.with_columns(pl.when(ahead & (pl.col("wx_outdoor") == 1)).then(pl.col("wx_precip").fill_nan(None).fill_null(0.0)).otherwise(pl.col("wx_precip")).alias("wx_precip"))
+    num = [c for c in g.columns if g[c].dtype.is_numeric()]
+    x = g.select("season", "game_week", *[pl.col(c).cast(pl.Float64).fill_nan(None).alias(f"_{c}") for c in num])
+    new, old = x.filter((pl.col("season") == season) & (pl.col("game_week") == week)), x.filter(pl.col("season").is_between(2012, season - 1))
+    odd = [c for c in num if new[f"_{c}"].null_count() and old[f"_{c}"].null_count() < 0.01 * old.height]
+    assert not odd, f"empty in the coming week but almost never in training: {odd}"
+    return g
+
+
+def weather(season: int, week: int) -> None:
+    f = work(season, week) / "mh_game_inputs.parquet"
+    g = dry_until_known(pl.read_parquet(f), season, week)
+    f.unlink()                                                            # it may be a link to the audit's file, which must not change
+    g.write_parquet(f)
+
+
 def prepare(season: int, week: int) -> None:
     import engine_b12_features as B12
     import engine_feature_check as FC
@@ -120,6 +141,8 @@ def prepare(season: int, week: int) -> None:
     blank = [c for c in ("home_score", "away_score", "result", "total", "overtime") if c in sched.columns]
     put("schedules", sched.with_columns([pl.when(later).then(None).otherwise(pl.col(c)).alias(c) for c in blank]), "all.parquet")
     who.write_parquet(W / "players.parquet")
+    if not REPLAY:
+        weather(season, week)
     # features, built by the engines' own builders on all seasons
     N.DIR = eng
     (eng / "features").mkdir(exist_ok=True)
@@ -319,6 +342,7 @@ def save(season: int, week: int) -> None:
     W, now = work(season, week), dt.datetime.now(dt.timezone.utc)
     info = json.loads((W / "info.json").read_text())
     d = gathered(season, week)
+    assert (W / "mh_game_inputs.parquet").stat().st_mtime < min(f.stat().st_mtime for f in (W / "2026" / "scores").glob("mh*.parquet")), "the game inputs are newer than the forecasts made from them"
     key = ["market", "game_id", "player_id", "line"]
     out = average(d).join(d.filter(pl.col("model") == "T-props-1").select(*key, pl.col("p").alias("p_tprops1")), on=key, how="full", coalesce=True)
     kick = {g: FO.kickoff_utc(k) for g, k in F.games(N.read("schedules")).filter(pl.col("game_id").is_in(info["games"])).select("game_id", "kickoff").iter_rows()}
@@ -346,7 +370,7 @@ def main() -> int:
     if what == "inputs":
         inputs(season, week, a[3], a[4])
         return 0
-    {"volumes": volumes, "prepare": prepare, "frame": frame, "all": run_all, "check": check, "save": save}[what](season, week) if what != "stage" else stage(season, week, a[3:])
+    {"volumes": volumes, "weather": weather, "prepare": prepare, "frame": frame, "all": run_all, "check": check, "save": save}[what](season, week) if what != "stage" else stage(season, week, a[3:])
     return 0
 
 

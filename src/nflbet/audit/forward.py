@@ -55,7 +55,7 @@ def with_chances(o: pl.DataFrame, saved: list[tuple[dt.datetime, pl.DataFrame]])
         return o.with_columns(*[pl.lit(None, dtype=pl.Float64).alias(c) for c in cols], pl.lit(None, dtype=pl.Datetime("us", "UTC")).alias("forecast_utc"))
     f = pl.concat(parts)
     games = f.select("game_id", "forecast_utc").unique().sort("forecast_utc")
-    o = o.sort("moment").join_asof(games.rename({"forecast_utc": "_at"}).with_columns(pl.col("_at").alias("forecast_utc")).sort("_at"), left_on="moment", right_on="_at", by="game_id", strategy="backward")
+    o = o.sort("moment").join_asof(games.rename({"forecast_utc": "_at"}).with_columns(pl.col("_at").alias("forecast_utc")).sort("_at"), left_on="moment", right_on="_at", by="game_id", strategy="backward", allow_exact_matches=False)
     o = o.drop("_at", strict=False).join(f, on=[*KEY, "line", "forecast_utc"], how="left", maintain_order="left")
     return o.with_columns([pl.when(pl.col("side") == "under").then(1 - pl.col(c)).otherwise(pl.col(c)).alias(c) for c in cols])
 
@@ -72,32 +72,38 @@ def bets(o: pl.DataFrame) -> pl.DataFrame:
 
 
 def closing(b: pl.DataFrame, q: pl.DataFrame, kick: dict, move) -> pl.DataFrame:
-    """Adds close_<method>, close_books, close_utc and clv. The close: the last moment of the final 60 minutes before kickoff at which a venue other than the bet's own
-    had a price, 30+ minutes after the bet; every such venue's nearest line, moved to the bet's line by `move(market, line0, p0, line1)`, averaged.
-    clv = that chance of the bet's side (mean of the four house-cut methods) over the break-even chance, minus 1."""
+    """Adds close_<method>, close_books, close_utc and clv, the judged closing value: only venues other than the bet's own. The close is the last quote of the final 60
+    minutes before kickoff, 30+ minutes after the bet, with every venue's quotes of the 15 minutes up to it: each venue's nearest line (within 1 or 25% of the bet's
+    line), moved to the bet's line by `move(market, line0, p0, line1)`, averaged. clv = that chance of the bet's side (mean of the four house-cut methods) over the
+    break-even chance, minus 1. clv_all (the bet's own venue counted too) and clv_pinnacle (Pinnacle alone) are only reported."""
     q = C.screen(q)
     F = C.fair_first(1 / q["over"].to_numpy(), 1 / q["under"].to_numpy()) if q.height else np.zeros((4, 0))
     by: dict = {}
     for i, r in enumerate(q.select(*KEY, "venue", "line", "t").iter_rows()):
         by.setdefault(r[:3], []).append((r[5], r[3], r[4], F[:, i]))
+
+    def close(r: dict, wanted) -> tuple | None:
+        end = kick[r["game_id"]]
+        x = [v for v in by.get((r["game_id"], r["player_id"], r["market"]), []) if wanted(v[1])
+             and end - dt.timedelta(minutes=CLOSE_WITHIN) <= v[0] < end and v[0] >= r["moment"] + dt.timedelta(minutes=CLOSE_AFTER)]
+        if not x:
+            return None
+        last, got = max(v[0] for v in x), {}
+        for _, venue, line, f in sorted((v for v in x if v[0] >= last - dt.timedelta(minutes=WINDOW)), key=lambda v: v[0]):
+            d = abs(line - r["line"])
+            if d <= max(1.0, 0.25 * r["line"]) and (venue not in got or d <= got[venue][0]):      # nearest line; the newest of equals
+                got[venue] = (d, line, f)
+        if not got:
+            return None
+        p = np.mean([[fm if line == r["line"] else move(r["market"], line, float(fm), r["line"]) for fm in f] for _, line, f in got.values()], axis=0)
+        return [float(v if r["side"] == "over" else 1 - v) for v in p], len(got), last
+
     rows = []
     for r in b.iter_rows(named=True):
-        end, x = kick[r["game_id"]], [v for v in by.get((r["game_id"], r["player_id"], r["market"]), []) if v[1] != r["venue"]]
-        x = [v for v in x if end - dt.timedelta(minutes=CLOSE_WITHIN) <= v[0] < end and v[0] >= r["moment"] + dt.timedelta(minutes=CLOSE_AFTER)]
-        got: dict = {}
-        if x:
-            last = max(v[0] for v in x)
-            for t, venue, line, f in sorted((v for v in x if v[0] >= last - dt.timedelta(minutes=WINDOW)), key=lambda v: v[0]):
-                d = abs(line - r["line"])
-                if d <= max(1.0, 0.25 * r["line"]) and (venue not in got or d <= got[venue][0]):      # nearest line; the newest of equals
-                    got[venue] = (d, line, f)
-        if not got:
-            rows.append((*[None] * 4, 0, None))
-            continue
-        p = np.mean([[fm if line == r["line"] else move(r["market"], line, float(fm), r["line"]) for fm in f] for _, line, f in got.values()], axis=0)
-        rows.append((*[float(v if r["side"] == "over" else 1 - v) for v in p], len(got), last))
+        c, *more = (close(r, w) for w in (lambda v: v != r["venue"], lambda v: True, lambda v: v == "Pinnacle"))  # noqa: B023
+        rows.append((*(c[0] if c else [None] * 4), c[1] if c else 0, c[2] if c else None, *[np.mean(m[0]) / r["be"] - 1 if m else None for m in more]))
     names = [f"close_{m}" for m in C.METHODS]
-    c = pl.DataFrame(rows, schema={**{n: pl.Float64 for n in names}, "close_books": pl.Int64, "close_utc": pl.Datetime("us", "UTC")}, orient="row")
+    c = pl.DataFrame(rows, schema={**{n: pl.Float64 for n in names}, "close_books": pl.Int64, "close_utc": pl.Datetime("us", "UTC"), "clv_all": pl.Float64, "clv_pinnacle": pl.Float64}, orient="row")
     return pl.concat([b, c], how="horizontal").with_columns((pl.mean_horizontal(names) / pl.col("be") - 1).alias("clv"))
 
 
@@ -121,7 +127,7 @@ def tally(b: pl.DataFrame) -> dict:
            "wins": done.filter(pl.col("result") == "win").height, "losses": done.filter(pl.col("result") == "loss").height, "net_usd": round(C.STAKE * float(done["profit"].sum() or 0), 2)}
     c = done.filter(pl.col("clv").is_not_null())
     out["with_close"], out["close_weeks"] = c.height, len(np.unique(week(c)))
-    for name, d, col in (("clv", c, "clv"), ("roi", done, "profit")):
+    for name, d, col in (("clv", c, "clv"), ("roi", done, "profit"), *((k, done.filter(pl.col(k).is_not_null()), k) for k in ("clv_all", "clv_pinnacle") if k in done.columns)):
         if d.height:
             out[name] = {("mean" if k == "roi" else k): v for k, v in C.cluster_t(d[col].to_numpy(), week(d)).items()}
     return out

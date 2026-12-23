@@ -126,3 +126,44 @@ def test_planted_signal_is_found_and_noise_is_not():
             d = pl.DataFrame({"season": [2027] * n, "week": rng.integers(1, 19, n), "clv": rng.normal(edge, 0.06, n), "profit": rng.choice([-1.0, 1.0], n), "result": ["win"] * n})
             found[edge] += FW.tally(d)["clv"]["p"] < 0.05 / 3
     assert found[0.03] > 190 and found[0.0] < 12
+
+
+def test_other_closes_are_reported_apart():
+    q = table(quote("DraftKings", *EVEN), quote("FanDuel", *EVEN, 1), quote("Novig", 2.10, 1.80, 2))
+    late = KICK - dt.timedelta(minutes=20)
+    end = pl.concat([q, table(quote("DraftKings", 1.80, 2.00, t=late), quote("Novig", 2.00, 2.00, t=late), quote("Pinnacle", 1.60, 2.40, t=late))])
+    c = FW.closing(made(q, chances(0.55)), end, {"g": KICK}, MOVE)
+    assert c["close_books"][0] == 2                                           # DraftKings and Pinnacle
+    assert c["clv_pinnacle"][0] == pytest.approx(np.mean(C.fair_first([1 / 1.6], [1 / 2.4])) * 2.10 - 1)
+    assert c["clv_all"][0] < c["clv"][0]                                      # Novig's own 50% pulls the average down
+
+
+def recorder():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import edge_forward
+    return edge_forward
+
+
+def test_a_rebuild_may_not_change_or_add_to_a_graded_game():
+    EF = recorder()
+    row = {"rule": "F1", "season": 2026, "week": 16, "game_id": "g", "player_id": "p1", "market": "rec", "line": 4.5, "side": "over", "venue": "Novig", "moment": "a", "forecast_utc": "b", "be": 0.47, "p": 0.5,
+           "result": "win", "clv": 0.01, "player": "A"}
+    old = pl.DataFrame([row])
+    EF.unchanged(old, old, {"g"})
+    EF.unchanged(pl.DataFrame([row, row | {"game_id": "later"}]), old, {"g"})      # a new game may come in
+    EF.unchanged(pl.DataFrame([row | {"result": "loss"}]), old, {"g"})             # a corrected stat is printed, not refused
+    for new in ([row | {"line": 5.5}], [row, row | {"player_id": "p2"}]):
+        with pytest.raises(AssertionError):
+            EF.unchanged(pl.DataFrame(new), old, {"g"})
+
+
+def test_unknown_weather_is_dry_and_other_gaps_stop_the_run():
+    recorder()
+    import edge_week as EW
+    g = pl.DataFrame({"season": [2025] * 200 + [2026] * 3, "game_week": [1] * 200 + [15, 16, 16], "wx_outdoor": [1] * 202 + [0], "wx_precip": [None] + [0.0] * 199 + [None, None, 0.0], "elo": [1.0] * 203})
+    out = EW.dry_until_known(g, 2026, 16)
+    assert out["wx_precip"][201] == 0 and out["wx_precip"][200] is None and out["wx_precip"][0] is None      # only the coming week is filled
+    with pytest.raises(AssertionError, match="elo"):
+        EW.dry_until_known(g.with_columns(pl.when(pl.col("game_week") == 16).then(None).otherwise(pl.col("elo")).alias("elo")), 2026, 16)
