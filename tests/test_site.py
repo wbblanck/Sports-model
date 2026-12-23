@@ -248,3 +248,8 @@ def test_plain_tables_stay_when_the_drawn_pages_fail(data, monkeypatch):
     monkeypatch.setattr(trade, "payload", broken)
     h = page.html(data, NOW)
     assert 'id="trade-data">{}<' in h and "could not be built" not in h and h.count('class="plain"') == 2
+
+
+def test_the_previous_dashboard_links_back(data, tmp_path):
+    page.write(tmp_path, data, NOW)
+    assert (tmp_path / "classic.html").read_text().count('<a href="index.html"') == 1 and 'href="classic.html"' in (tmp_path / "index.html").read_text()

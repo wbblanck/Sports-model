@@ -114,6 +114,10 @@ def html(data: dict, now: dt.datetime) -> str:
             f'<script>{text("trade.js")}</script><script>{text("site.js")}</script></body></html>')
 
 
+BACK = ('<a href="index.html" style="position:fixed;right:16px;bottom:16px;z-index:99;padding:13px 18px;background:#12161b;color:#fff;'
+        'font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 0 0 1px #fff">Back to the new dashboard</a>')
+
+
 def build_site(out_dir: Path, now: dt.datetime | None = None, fetch: bool = True) -> Path:
     """Write index.html (this dashboard) and classic.html (the previous one, from the same data)."""
     now = now or Lv.now_utc()
@@ -141,7 +145,7 @@ def write(out_dir: Path, data: dict, now: dt.datetime) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / "index.html"
     try:
-        (out_dir / "classic.html").write_text(D.page(D.build(data, now)))
+        (out_dir / "classic.html").write_text(D.page(D.build(data, now)).replace("<body>", "<body>" + BACK, 1))
     except Exception as e:  # noqa: BLE001 - the new page does not depend on the old one
         print(f"previous dashboard not built: {type(e).__name__}: {e}")
     out.write_text(html(data, now))
