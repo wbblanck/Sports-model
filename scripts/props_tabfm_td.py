@@ -198,7 +198,7 @@ def pick(o: pl.DataFrame, rule: str, group: str) -> pl.DataFrame:
 
 def results() -> pl.DataFrame:
     """Touchdowns a book pays "anytime" on: rushing, receiving and returns, not passing. No snap and no stat row: no row, void."""
-    pw = EF.stats([2024, 2025, 2026])
+    pw = EF.stats([2023, 2024, 2025, 2026])
     return pw.select("player_id", "game_id", pl.lit("tds").alias("market"), pl.sum_horizontal([pl.col(c).fill_null(0) for c in TD_COLUMNS]).cast(pl.Float64).alias("y"))
 
 

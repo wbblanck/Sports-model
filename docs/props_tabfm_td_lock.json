@@ -47,8 +47,8 @@
   }
  },
  "sha256": {
-  "docs/props_tabfm_td_preregistration.md": "9c4ebf556d328d6cf8dc8920c4e60a1763cef209c9d7cdb9602bb96604c6f6ee",
-  "scripts/props_tabfm_td.py": "e9c5ebe78356409afb73147b20cf70607fc0539b6d4c3cff28ec001469ebc445",
+  "docs/props_tabfm_td_preregistration.md": "aa0cbb89560f08552e929ee34f35c5d12d53f9c16f5903256ffb281401b9340e",
+  "scripts/props_tabfm_td.py": "b95669e2907309002849fe4ceee23b4dddc9ac5482bb5464dbe901a5ecee7f5a",
   "scripts/props_tabfm.py": "6c4350cc4dec680469ccc33919986aa3ae8d3c9c05619c6b9cdc437ddc32ff5b",
   "data/backtests/props_tabfm_freeze.json": "26ee1685f8d6fd484a64775593a55bcf407f42848f2723facebf08230b62b1c6",
   "src/nflbet/audit/core.py": "9eb103ea82d2b758bd34fc717d970562e3fda2cee1added782eaee4410e8c52b",

@@ -70,3 +70,8 @@ scoring rates in the section above. No TabFM anytime TD bet, return or accuracy 
 1. Hand cases for the price edge, the screen, the pick and the settlement.
 2. Grading against the model rows' own touchdown outcomes for the same player-games.
 3. The run refuses to start without its committed lock and refuses a second run. A fresh reviewer checks the verdicts.
+
+## Amendment 1 (2026-12-23, before any result was written or shown)
+The first run stopped with an error and wrote and printed nothing: 2023 touchdown results were not being loaded, so 2023 had
+no graded players. One line fixed (`results()` now loads 2023) and the lock made again; bet counts, rules and prices are
+unchanged. The grading check before the lock had shown this (2,782 rows ungraded, all of 2023) and Claude missed it.
