@@ -6,13 +6,14 @@ var panes=$$(".pane"),order=panes.map(function(p){return p.id}),alias=JSON.parse
 var drawer=$("#drawer"),navs=$("#navs"),find=$("#find"),tip=$("#tip"),current="",lastOpen=null;
 function el(n,a,t){var e=document.createElement(n);for(var k in a||{})e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
 function sv(n,a,p,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;if(p)p.appendChild(e);return e}
+function setUrl(u){try{history.replaceState(null,"",u)}catch(e){}}   /* some embedded previews forbid it; the page works without */
 function keep(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
 function sgn(v,d,s){var r=Math.abs(v).toFixed(d);return(+r===0?"":v>0?"+":"−")+r+(s||"")}
 
 /* pages and links */
 function enter(p){p.classList.remove("enter");$$(".rows,.dbody",p).forEach(function(u){$$(":scope > li",u).slice(0,24).forEach(function(l,i){l.style.setProperty("--i",i)})});void p.offsetWidth;p.classList.add("enter");
   clearTimeout(p._t);p._t=setTimeout(function(){p.classList.remove("enter")},1800)}
-function gone(id){var p=document.getElementById(id),o=$(".gone",p);if(o)o.remove();var n=el("p",{"class":"alert gone",role:"status"},"That pick is no longer on the page. It may have been replaced by a newer run.");p.insertBefore(n,p.children[1]||null);history.replaceState(null,"","#"+id)}
+function gone(id){var p=document.getElementById(id),o=$(".gone",p);if(o)o.remove();var n=el("p",{"class":"alert gone",role:"status"},"That pick is no longer on the page. It may have been replaced by a newer run.");p.insertBefore(n,p.children[1]||null);setUrl("#"+id)}
 function show(id,quiet){
   if(id===current)return;current=id;
   panes.forEach(function(p){p.hidden=p.id!==id});
@@ -24,7 +25,7 @@ function openPick(id,from){
   var t=document.getElementById("d-"+id);if(!t)return false;
   var b=$(".dbody",drawer);b.textContent="";b.appendChild(t.content.cloneNode(true));lastOpen=from||null;
   if(!drawer.open)drawer.showModal();drawer.scrollTop=0;enter(b);var h=$("h2",b);if(h)h.focus({preventScroll:true});return true}
-function pick(id,from){history.replaceState(null,"","#"+from.closest(".pane").id+"/pick-"+id);openPick(id,from)}
+function pick(id,from){setUrl("#"+from.closest(".pane").id+"/pick-"+id);openPick(id,from)}
 function route(){
   var h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
   if(h==="main"&&current){$("#main").focus();return}
@@ -32,7 +33,7 @@ function route(){
   if(alias[id])id=alias[id];
   if(!m&&drawer.open)drawer.close();
   if(!id||id==="main"){show("board");return}
-  if(order.indexOf(id)<0){var e=document.getElementById(id),p=e&&e.closest(".pane");if(p){show(p.id);e.scrollIntoView();return}show("board");history.replaceState(null,"","#board");return}
+  if(order.indexOf(id)<0){var e=document.getElementById(id),p=e&&e.closest(".pane");if(p){show(p.id);e.scrollIntoView();return}show("board");setUrl("#board");return}
   var was=current;show(id);
   if(m){if(!openPick(m[2],lastOpen))gone(id)}else if(was!==id)window.scrollTo(0,0)}
 window.addEventListener("hashchange",function(){if(navs.open)navs.close();if(find.open)find.close();route()});
@@ -53,7 +54,7 @@ document.addEventListener("click",function(e){
   else if(b.dataset.f)press(b)});
 document.addEventListener("click",function(e){var m=$("#menu");if(!m.hidden&&!e.target.closest(".pop")){m.hidden=true;$("[data-pop]").setAttribute("aria-expanded","false")}});
 [drawer,navs,find].forEach(function(d){d.addEventListener("click",function(e){if(e.target===d)d.close()})});
-drawer.addEventListener("close",function(){if(/\/pick-/.test(location.hash))history.replaceState(null,"","#"+current);if(lastOpen&&lastOpen.isConnected)lastOpen.focus({preventScroll:true});hide();lastOpen=null});
+drawer.addEventListener("close",function(){if(/\/pick-/.test(location.hash))setUrl("#"+current);if(lastOpen&&lastOpen.isConnected)lastOpen.focus({preventScroll:true});hide();lastOpen=null});
 function prefs(){$$("[data-theme-set]").forEach(function(b){b.setAttribute("aria-pressed",String((root.dataset.theme||"")===b.dataset.themeSet))});
   $$(".menu [data-calm]").forEach(function(b){b.setAttribute("aria-pressed",String((root.dataset.calm||"0")===b.dataset.calm))})}
 
