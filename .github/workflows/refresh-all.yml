@@ -129,6 +129,7 @@ jobs:
           PLAN: ${{ inputs.plan_only && '--plan' || '' }}
           FORCE: ${{ inputs.force && '--force' || '' }}
           HOURS: ${{ inputs.novig_hours }}
+          PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY || secrets.PARLAY_API }}
         run: python scripts/refresh_all.py engine $PLAN $FORCE --hours "$HOURS"
       - name: Commit
         if: ${{ always() && !inputs.plan_only }}
@@ -136,6 +137,7 @@ jobs:
           git config user.name "nfl-betting-model"
           git config user.email "nfl-betting-model@users.noreply.github.com"
           git add -A data/live/novig_books data/live/injuries data/live/engine_paper data/live/refresh
+          [ -d data/live/parlay_after_novig ] && git add data/live/parlay_after_novig
           git commit -m "Refresh all: engine stage" || exit 0
           bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"
   agreement:
