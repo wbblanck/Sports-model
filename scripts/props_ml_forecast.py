@@ -4,7 +4,7 @@ what was known before each kickoff. Reads no price. Markets: pass_att and rush_a
 
   python scripts/props_ml_forecast.py 2026 13              writes data/live/tabpfn_forecasts/2026_w13/
   python scripts/props_ml_forecast.py 2026 12 --dry-run    the same, to $PROPS_ML_DRY (default /tmp), for checks
-  python scripts/props_ml_forecast.py 2026 16 --within=10  only games kicking off within 10 hours (the Refresh all job)
+  python scripts/props_ml_forecast.py 2026 16 --within=6   only games kicking off within 6 hours (the Refresh all job)
 
 The run also saves baselines.parquet: the frozen baseline's mean for every eligible player-game in all six markets (docs/props_tracking_rules.md,
 amendments 1-3), so the tracked models can be graded without rebuilding features after the games.
@@ -144,7 +144,7 @@ def main() -> int:
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     man = {"season": season, "week": week, "version": FZ.VERSION, "run_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
            "commit": head, "frozen_record_matches": True, "made_on": "github" if os.environ.get("GITHUB_ACTIONS") else "session", "games": old_man.get("games", {}) | fresh, "games_without_snapshot": no_snap,
-           "player_games": rows.height + old_man.get("player_games", 0), "forecast_rows": fc.height,
+           "player_games": rows.filter(pl.col("game_id").is_in(list(fresh))).height + old_man.get("player_games", 0), "forecast_rows": fc.height,
            "runs": old_man.get("runs", []) + [{"saved_utc": stamp, "commit": head, "made_on": "github" if os.environ.get("GITHUB_ACTIONS") else "session", "games_added": sorted(fresh), "target_rows_sha256": FE.sha(rows),
                                                 "inputs_sha256": {n: FE.sha(df) for n, df in cur.items()}}],
            "note": "each game is saved once, before its kickoff, and never rewritten; built only from nflverse rows before the target week, the projected active list and the latest injury snapshot before each kickoff"}
