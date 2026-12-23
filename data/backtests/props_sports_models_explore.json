@@ -1,0 +1,92 @@
+{
+ "pass_att": {
+  "P1 projection": 6.2234023102291385,
+  "recalibrated projection": 6.199338857300106,
+  "rows": 1089,
+  "no projection, forecasts 2019-2023": 84
+ },
+ "pass_cmp": {
+  "P1 projection": 4.182512719209679,
+  "recalibrated projection": 4.192033569629489,
+  "rows": 1089,
+  "no projection, forecasts 2019-2023": 84
+ },
+ "pass_yds": {
+  "P1 projection": 47.68034584506227,
+  "recalibrated projection": 47.50952107231512,
+  "rows": 1089,
+  "no projection, forecasts 2019-2023": 84
+ },
+ "rush_att": {
+  "P1 projection": 3.064688747748452,
+  "recalibrated projection": 3.061446909993125,
+  "rows": 2029,
+  "no projection, forecasts 2019-2023": 142
+ },
+ "rush_yds": {
+  "P1 projection": 17.536100939180145,
+  "recalibrated projection": 17.521945213115224,
+  "rows": 2029,
+  "no projection, forecasts 2019-2023": 142
+ },
+ "rec": {
+  "P1 projection": 1.2068355238813935,
+  "recalibrated projection": 1.2083876468086818,
+  "rows": 4738,
+  "no projection, forecasts 2019-2023": 505
+ },
+ "rec_yds": {
+  "P1 projection": 16.456226522742245,
+  "recalibrated projection": 16.48303033487233,
+  "rows": 4738,
+  "no projection, forecasts 2019-2023": 505
+ },
+ "pass_rush_yds": {
+  "P1 projection": 46.85660401692463,
+  "recalibrated projection": 46.88268300587932,
+  "rows": 266,
+  "no projection, forecasts 2019-2023": 7
+ },
+ "rush_rec_yds": {
+  "P1 projection": 22.475980951607156,
+  "recalibrated projection": 22.543497502476797,
+  "rows": 775,
+  "no projection, forecasts 2019-2023": 29
+ },
+ "tds": {
+  "P1 projection": 0.6007662126396147,
+  "recalibrated projection": 0.6065016522933294,
+  "rows": 5992,
+  "no projection, forecasts 2019-2023": 618
+ },
+ "pass_td": {
+  "P1 projection": 0.5808469313494423,
+  "recalibrated projection": 0.5820101031581266,
+  "rows": 1088,
+  "no projection, forecasts 2019-2023": 84
+ },
+ "pass_int": {
+  "P1 projection": 0.454720722879263,
+  "recalibrated projection": 0.45605601576558114,
+  "rows": 1088,
+  "no projection, forecasts 2019-2023": 84
+ },
+ "long_rec": {
+  "P1 projection": 7.029238213882676,
+  "recalibrated projection": 7.047602325242917,
+  "rows": 4738,
+  "no projection, forecasts 2019-2023": 505
+ },
+ "long_rush": {
+  "P1 projection": 5.8688497404379465,
+  "recalibrated projection": 5.853641561892586,
+  "rows": 2029,
+  "no projection, forecasts 2019-2023": 142
+ },
+ "long_cmp": {
+  "P1 projection": 8.847565569888706,
+  "recalibrated projection": 8.829973229805907,
+  "rows": 1088,
+  "no projection, forecasts 2019-2023": 84
+ }
+}

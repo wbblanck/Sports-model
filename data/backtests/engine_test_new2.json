@@ -1,0 +1,220 @@
+{
+ "commit": "fc475c42734924e8149ed404769a3f06849c68b8",
+ "tests": {
+  "B-1.0|pass_rush_yds": {
+   "rows": 316,
+   "rows_wanted": 316,
+   "seasons": [
+    2024,
+    2025
+   ],
+   "weeks": 36,
+   "model_score": 45.17752019679588,
+   "baseline_score": 52.99087620428321,
+   "diff": -7.813356007487323,
+   "interval95": [
+    -11.126570819281282,
+    -4.670456093101809
+   ],
+   "p": 0.00019998000199980003,
+   "holm_level": 0.005,
+   "verdict": "PASS"
+  },
+  "B-1.0|rush_rec_yds": {
+   "rows": 714,
+   "rows_wanted": 714,
+   "seasons": [
+    2024,
+    2025
+   ],
+   "weeks": 36,
+   "model_score": 22.55737551829482,
+   "baseline_score": 23.30861715027448,
+   "diff": -0.7512416319796628,
+   "interval95": [
+    -1.2793221306770528,
+    -0.22653009035088562
+   ],
+   "p": 0.0051994800519948,
+   "holm_level": 0.0071428571428571435,
+   "verdict": "PASS"
+  },
+  "B-1.2|pass_rush_yds": {
+   "rows": 300,
+   "rows_wanted": 316,
+   "seasons": [
+    2024,
+    2025
+   ],
+   "weeks": 34,
+   "model_score": 46.98980330875,
+   "baseline_score": 53.43897542176116,
+   "diff": -6.449172113011159,
+   "interval95": [
+    -9.391684909687159,
+    -3.5947390165811264
+   ],
+   "p": 0.00019998000199980003,
+   "holm_level": 0.005555555555555556,
+   "verdict": "PASS"
+  },
+  "B-1.2|rush_rec_yds": {
+   "rows": 663,
+   "rows_wanted": 714,
+   "seasons": [
+    2024,
+    2025
+   ],
+   "weeks": 34,
+   "model_score": 22.82526490309201,
+   "baseline_score": 23.46434082699977,
+   "diff": -0.6390759239077625,
+   "interval95": [
+    -1.1278281986432548,
+    -0.1627483494891066
+   ],
+   "p": 0.0071992800719928,
+   "holm_level": 0.008333333333333333,
+   "verdict": "PASS"
+  },
+  "prop simulator|pass_rush_yds": {
+   "rows": 152,
+   "rows_wanted": 154,
+   "seasons": [
+    2025
+   ],
+   "weeks": 18,
+   "model_score": 47.861595359206845,
+   "baseline_score": 50.089683276731336,
+   "diff": -2.228087917524498,
+   "interval95": [
+    -4.361934821234562,
+    0.061787262799962474
+   ],
+   "p": 0.05699430056994301,
+   "holm_level": 0.01,
+   "verdict": "NOT SHOWN"
+  },
+  "prop simulator|rush_rec_yds": {
+   "rows": 332,
+   "rows_wanted": 336,
+   "seasons": [
+    2025
+   ],
+   "weeks": 18,
+   "model_score": 24.381623643334784,
+   "baseline_score": 24.559891015981762,
+   "diff": -0.17826737264697767,
+   "interval95": [
+    -0.8893695806678851,
+    0.5507757299132278
+   ],
+   "p": 0.622937706229377,
+   "holm_level": 0.025,
+   "verdict": "NOT SHOWN"
+  },
+  "game simulator (team volume)|pass_rush_yds": {
+   "rows": 152,
+   "rows_wanted": 154,
+   "seasons": [
+    2025
+   ],
+   "weeks": 18,
+   "model_score": 55.624267569251586,
+   "baseline_score": 50.089683276731336,
+   "diff": 5.5345842925202415,
+   "interval95": [
+    4.209024304800672,
+    6.800809209544439
+   ],
+   "p": 0.00019998000199980003,
+   "holm_level": 0.00625,
+   "verdict": "WORSE"
+  },
+  "game simulator (team volume)|rush_rec_yds": {
+   "rows": 332,
+   "rows_wanted": 336,
+   "seasons": [
+    2025
+   ],
+   "weeks": 18,
+   "model_score": 24.835099032361825,
+   "baseline_score": 24.559891015981762,
+   "diff": 0.27520801638005915,
+   "interval95": [
+    -0.15962582741584214,
+    0.7036958508851593
+   ],
+   "p": 0.21857814218578142,
+   "holm_level": 0.016666666666666666,
+   "verdict": "NOT SHOWN"
+  },
+  "game simulator (player by player)|pass_rush_yds": {
+   "rows": 139,
+   "rows_wanted": 154,
+   "seasons": [
+    2025
+   ],
+   "weeks": 18,
+   "model_score": 47.67682252021583,
+   "baseline_score": 47.74328348616912,
+   "diff": -0.06646096595329014,
+   "interval95": [
+    -7.469824453713602,
+    6.646450032128021
+   ],
+   "p": 0.9889011098890111,
+   "holm_level": 0.05,
+   "verdict": "NOT SHOWN"
+  },
+  "game simulator (player by player)|rush_rec_yds": {
+   "rows": 317,
+   "rows_wanted": 336,
+   "seasons": [
+    2025
+   ],
+   "weeks": 18,
+   "model_score": 23.850795522870662,
+   "baseline_score": 24.765387402637117,
+   "diff": -0.9145918797664532,
+   "interval95": [
+    -2.002376236290734,
+    0.2301763092111662
+   ],
+   "p": 0.11758824117588242,
+   "holm_level": 0.0125,
+   "verdict": "NOT SHOWN"
+  }
+ },
+ "side_by_side_2025": {
+  "pass_rush_yds": {
+   "rows": 133,
+   "baseline": 48.090936802663016,
+   "Engine A-1.0": 45.68511554981203,
+   "Engine B-1.1": 42.889182759398494,
+   "B-1.0": 42.917495376409775,
+   "B-1.2": 42.47704598120301,
+   "prop simulator": 45.06634739805568,
+   "game simulator (team volume)": 53.719980547801256,
+   "game simulator (player by player)": 48.48776527172932
+  },
+  "rush_rec_yds": {
+   "rows": 298,
+   "baseline": 24.632347115607008,
+   "Engine A-1.0": 23.599342480494965,
+   "Engine B-1.1": 23.332419638422824,
+   "B-1.0": 23.233639847944634,
+   "B-1.2": 23.59251055809564,
+   "prop simulator": 24.371248695454593,
+   "game simulator (team volume)": 24.936495638184528,
+   "game simulator (player by player)": 23.715830089899328
+  }
+ },
+ "changed_over_20": [
+  "B-1.0|rush_rec_yds",
+  "N|A|pass_int",
+  "B-1.2|rush_rec_yds",
+  "N|B|rush_rec_yds",
+  "N|A|long_rush"
+ ]
+}

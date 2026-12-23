@@ -1,5 +1,7 @@
 """Odds arithmetic shared by every record and backtest. American odds are floats (-110, +150); probabilities are the
 cost of a share paying 1. Pure functions: no data, no I/O."""
+import math
+
 import numpy as np
 
 
@@ -12,6 +14,37 @@ def no_vig_over(over: float, under: float) -> float:
     """De-vigged P(over) from a two-sided American quote (multiplicative: each side's implied over their sum)."""
     io, iu = implied(over), implied(under)
     return io / (io + iu)
+
+
+DEVIG = ("proportional", "additive", "power", "shin")
+
+
+def devig_over(a: float, b: float, method: str = "proportional") -> float:
+    """Fair P(over) from the two sides' costs a (over) and b (under), by one of the four house-cut methods in DEVIG. On a two-way price additive and
+    Shin give the same number whenever a + b >= 1; below 1 there is no cut for Shin to explain, so it divides like proportional."""
+    if method == "proportional":
+        return a / (a + b)
+    if method == "additive":
+        return min(max(a - (a + b - 1) / 2, 1e-6), 1 - 1e-6)
+    if method == "power":                       # a^k + b^k = 1
+        k = _falling_root(lambda k: a ** k + b ** k - 1, 0.01, 100.0)
+        return a ** k
+    if method == "shin":
+        t = a + b
+        if t <= 1:
+            return a / t
+
+        def fair(z, q):
+            return (math.sqrt(z * z + 4 * (1 - z) * q * q / t) - z) / (2 * (1 - z))
+        return fair(_falling_root(lambda z: fair(z, a) + fair(z, b) - 1, 0.0, 0.5), a)
+    raise ValueError(method)
+
+
+def _falling_root(f, lo: float, hi: float) -> float:
+    for _ in range(100):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if f(mid) > 0 else (lo, mid)
+    return (lo + hi) / 2
 
 
 def american_from_prob(p: float) -> float:

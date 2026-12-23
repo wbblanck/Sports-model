@@ -9,8 +9,8 @@ and two feature sets: F0 as B-1.1, F3 without `active_share` and `log_expected`.
 
     python scripts/volume_share_tune.py [--out PATH]
 """
-import os as _os; _os.environ.setdefault("ENGINE_B_VERSION", "B-1.2")   # shadow/research: B-1.2 (live default is B-1.1, model.py)
 from __future__ import annotations
+import os as _os; _os.environ.setdefault("ENGINE_B_VERSION", "B-1.2")   # shadow/research: B-1.2 (live default is B-1.1, model.py)
 
 import json
 import sys

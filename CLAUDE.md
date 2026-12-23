@@ -65,7 +65,8 @@ scores, judged once after the 2027 regular season; the 8-15 knot wind tracker st
 - `src/nflbet/engine/`: Engine A (`replication/`) and Engine B (`challenger/`) never import each other, a price, a line
   reader or a research layer (`props`, `gamesim`, `ats`). Pricing reads predictions and never writes them.
 - Seasons and tests are in docs/engine_preregistration.md: fit 2018-2021, tune 2022-2023, 2024-2025 test outcome
-  accuracy once per frozen version, prices tested prospectively only. Nothing tuned on 2024-2025 elsewhere in the
+  accuracy once per frozen version, prices tested prospectively only (one exception, Will 2026-12-22: a descriptive
+  2024-25 DraftKings look for the new markets, docs/engine_newmarkets_preregistration.md). Nothing tuned on 2024-2025 elsewhere in the
   repo may be carried into an engine.
 - The engine's only pick-list exception is the paper fills above (rules frozen in docs/engine/paper_rules.md). No
   other paper portfolio, priced-sides list or decision record without a new exception. From week 16 its Engine B record uses B-1.2 for
