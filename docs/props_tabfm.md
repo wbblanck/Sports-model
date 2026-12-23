@@ -35,6 +35,15 @@ survives the correction for 44 tests. **WORSE:** TabFM is worse and the gap surv
 In brackets: TabFM's verdict against that column. Rank counts TabFM and every model of the 2026-12-22 run that forecast all of
 the same rows; it is not a test.
 
+**What the engine column does not show.** Engine B-1.1 is the engine compared in rush attempts, rushing yards, receptions,
+receiving yards and the two combined markets. Two of its inputs are built from which players went on to play, which nobody
+knows before kickoff and which TabFM does not get. So those gaps overstate how far TabFM is behind an engine that could be used
+live. The table "The newer engine, B-1.2" below compares with an engine that does not have those inputs. In the other markets
+compared with Engine A-1.0, A-1.0 knows the game-day active list, while TabFM has a projected one.
+
+**Rows:** 2024-2025 weeks 2-18, players listed for the game who played. That is why the baseline and engine averages here
+differ from those in `docs/props_all_models_test.md`. These two seasons had already been used to test the other models.
+
 ## Differences (TabFM minus the other, negative = TabFM better)
 
 | Market | Compared with | Difference | 95% range | p |
@@ -84,6 +93,17 @@ the same rows; it is not a test.
 | Longest completion | TabPFN | +0.2778 | +0.1531 to +0.4153 | 0.00001 |
 | Longest completion | engine | +0.2103 | +0.0128 to +0.4080 | 0.03713 |
 
+## The newer engine, B-1.2, on the same rows (added after the results, not a test)
+
+| Market | TabFM | B-1.2 | B-1.1 | TabFM minus B-1.2 | 95% range |
+|---|---|---|---|---|---|
+| Rush attempts | 2.7667 | 2.6850 | 2.6453 | +0.0817 | +0.0352 to +0.1284 |
+| Rushing yards | 16.9636 | 16.6954 | 16.5392 | +0.2682 | +0.1066 to +0.4263 |
+| Receptions | 1.1845 | 1.1720 | 1.1700 | +0.0124 | +0.0074 to +0.0175 |
+| Receiving yards | 16.0146 | 15.9994 | 15.9913 | +0.0152 | -0.0436 to +0.0729 |
+| Pass + rush yards | 50.2820 | 46.9898 | 45.8764 | +3.2922 | +2.0045 to +4.5960 |
+| Rush + receiving yards | 23.1898 | 22.8253 | 22.7218 | +0.3646 | -0.0686 to +0.7923 |
+
 ## 2022-2023 (exploration: how each version was chosen, not a result)
 
 | Market | Rows | F-reg | F-cls | F-avg | Frozen | TabPFN | Baseline |
@@ -108,7 +128,7 @@ F-reg: TabFM's one number plus its own past misses. F-cls: TabFM's chances of up
 
 ## Checks
 
-- Leak check (context outcomes shuffled): 45 of 45 market and version cells passed.
+- Shuffled-outcome check on 2022-2023 (catches leaking through the examples TabFM learns from, not through a row's own inputs): 45 of 45 market and version cells passed.
 - Outcomes revised by nflverse since the 2026-12-22 run (scored on that run's numbers): 0 rows.
 
 ## Smallest difference the test could detect (80% power, first Holm step), from 2022-2023
