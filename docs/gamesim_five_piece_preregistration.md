@@ -54,7 +54,7 @@ Neither arm of this test uses the "Part A" per-team settings. The opponent and w
 
 ## Main test
 - **Two arms:** base and full package; 4,000 simulations per game, seed 101.
-- **What is scored:** the average of the 4,000 simulated margins, and of the 4,000 simulated totals, for each game (`fair` and `sim_total` in `run.py`), the same numbers as in every earlier simulator test here.
+- **What is scored:** the average of the 4,000 simulated margins, and of the 4,000 simulated totals, for each game (`fair` and `sim_total` in `run.py`), the same numbers the pace, win-total and special-teams tests scored.
 - **S1, spread error:** mean absolute difference between that average and the actual home margin.
 - **S2, total-points error:** the same for total points, after subtracting each arm's median total error in the other four seasons (the median is the constant shift that minimises absolute error). Without that, an arm could look better only because it scores more or less on average in an era the simulator was not fitted on. The uncorrected error is reported beside it.
 - **p-values:** paired difference per game, package minus base, two-sided t-test clustered by season-week (84 degrees of freedom). The December tests used a bootstrap, which the 2026-12-23 review found too generous with few weeks; a 4,000-draw bootstrap interval is reported beside the t interval.
