@@ -1,12 +1,12 @@
-# Edge audit: tables for the report (v3p2)
+# Edge audit: tables for the report (v3bp2)
 
 ## Counts
 
 | What | Count |
 |---|---|
 | Strategies identified | 96 |
-| Fully retested | 61 |
-| Partly retested | 22 |
+| Fully retested | 62 |
+| Partly retested | 21 |
 | Could not be retested | 13 |
 | Waiting for the slow models | 0 |
 | Originally BOTH | 18 |
@@ -92,8 +92,12 @@
 | blend_rx2 | 546 | -0.9% | -9.0% to +7.3% | Inconclusive | 357 | -0.1% | -10.6% to +10.5% | Inconclusive |
 | blend_rx3 | 548 | -1.6% | -10.2% to +7.0% | Inconclusive | 361 | +0.6% | -11.3% to +12.6% | Inconclusive |
 | blend_rxe3 | 554 | +2.6% | -6.7% to +11.8% | Inconclusive | 369 | +1.7% | -9.7% to +13.1% | Inconclusive |
+| c1 | 554 | +0.4% | -8.9% to +9.8% | Inconclusive | 364 | +1.7% | -11.5% to +14.9% | Inconclusive |
+| c2 | 553 | +1.9% | -7.7% to +11.6% | Inconclusive | 366 | +4.9% | -7.6% to +17.5% | Inconclusive |
+| c3 | 551 | +0.7% | -8.3% to +9.7% | Inconclusive | 360 | +3.5% | -9.6% to +16.6% | Inconclusive |
 | c4 | 548 | +2.4% | -6.6% to +11.4% | Inconclusive | 370 | +2.0% | -10.8% to +14.8% | Inconclusive |
 | c5 | 554 | +1.0% | -7.2% to +9.2% | Inconclusive | 367 | +1.2% | -11.5% to +13.9% | Inconclusive |
+| c6 | 561 | +0.1% | -9.0% to +9.3% | Inconclusive | 367 | +0.9% | -11.1% to +12.9% | Inconclusive |
 | constant_v1 | 563 | +5.7% | -3.0% to +14.4% | Promising | 377 | -1.6% | -8.2% to +5.0% | Inconclusive |
 | elo_v1 | 556 | +4.1% | -4.1% to +12.4% | Inconclusive | 369 | -1.7% | -9.5% to +6.1% | Inconclusive |
 | game_sim_props | 572 | +0.0% | -6.5% to +6.6% | Inconclusive | 467 | +4.0% | -10.3% to +18.2% | Inconclusive |
@@ -107,6 +111,8 @@
 | projection and player simulator both | 327 | -7.4% | -15.7% to +1.0% | Inconclusive | 260 | +5.0% | -8.3% to +18.4% | Inconclusive |
 | props mix | 276 | -0.1% | -13.9% to +13.6% | Inconclusive | 253 | -3.7% | -18.7% to +11.4% | Inconclusive |
 | r_lgbm | 542 | -1.0% | -9.3% to +7.3% | Inconclusive | 361 | +1.9% | -8.4% to +12.2% | Inconclusive |
+| r_lgbm_tft | 548 | -2.0% | -10.5% to +6.5% | Inconclusive | 367 | +3.0% | -7.9% to +13.9% | Inconclusive |
+| r_tft | 548 | -2.6% | -11.5% to +6.3% | Inconclusive | 357 | +3.7% | -6.1% to +13.6% | Inconclusive |
 | recalibrated projection | 554 | +1.9% | -5.9% to +9.6% | Inconclusive | 368 | -1.1% | -11.9% to +9.6% | Inconclusive |
 | ridge_v1 | 548 | -0.8% | -8.7% to +7.1% | Inconclusive | 354 | +0.6% | -11.8% to +13.1% | Inconclusive |
 | ridge_v2 | 545 | -0.5% | -7.8% to +6.8% | Inconclusive | 357 | +3.0% | -10.7% to +16.6% | Inconclusive |
@@ -115,6 +121,8 @@
 | ridge_v3_int | 558 | +0.0% | -7.6% to +7.6% | Inconclusive | 357 | +2.4% | -10.2% to +14.9% | Inconclusive |
 | stack_eq_v2 | 548 | +1.1% | -7.7% to +9.9% | Inconclusive | 370 | -0.1% | -10.7% to +10.6% | Inconclusive |
 | stack_v2 | 548 | +3.5% | -4.7% to +11.7% | Inconclusive | 367 | -0.5% | -9.5% to +8.4% | Inconclusive |
+| tabpfn_v2 | 553 | +1.1% | -7.8% to +10.1% | Inconclusive | 363 | +0.7% | -12.0% to +13.4% | Inconclusive |
+| tft_v1 | 558 | -0.8% | -10.2% to +8.6% | Inconclusive | 354 | -0.8% | -8.5% to +7.0% | Inconclusive |
 | two thirds of the models | 509 | +1.3% | -7.2% to +9.8% | Inconclusive | 321 | +0.9% | -10.6% to +12.5% | Inconclusive |
 | w6 | 549 | +0.9% | -6.5% to +8.4% | Inconclusive | 362 | +3.3% | -8.2% to +14.7% | Inconclusive |
 | win10 | 541 | +1.0% | -6.6% to +8.5% | Inconclusive | 365 | +1.5% | -10.6% to +13.6% | Inconclusive |
@@ -174,6 +182,8 @@
 | mh oa | 191 | +6.8% | -6.5% to +20.1% | Inconclusive | 90 | +18.6% | -4.7% to +41.8% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh oa_mkt | 191 | +10.8% | -3.3% to +24.9% | Promising | 92 | +20.5% | -1.7% to +42.7% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh r_lgbm | 189 | +12.1% | -1.4% to +25.6% | Promising | 86 | +8.1% | -15.6% to +31.8% | CAN'T TELL — INSUFFICIENT EVIDENCE |
+| mh r_lgbm_tft | 195 | +9.7% | -3.3% to +22.7% | Promising | 87 | +11.5% | -10.5% to +33.5% | CAN'T TELL — INSUFFICIENT EVIDENCE |
+| mh r_tft | 197 | +7.6% | -5.8% to +21.0% | Inconclusive | 90 | +9.7% | -13.7% to +33.1% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh ridge both | 193 | +8.7% | -3.9% to +21.4% | Promising | 94 | +16.3% | -5.0% to +37.5% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh ridge line | 193 | +9.9% | -5.0% to +24.9% | Promising | 89 | +15.8% | -6.8% to +38.5% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh ridge qb | 192 | +9.3% | -3.7% to +22.2% | Promising | 90 | +12.3% | -10.7% to +35.4% | CAN'T TELL — INSUFFICIENT EVIDENCE |
@@ -187,6 +197,10 @@
 | mh tabpfn qb | 196 | +8.5% | -4.8% to +21.9% | Inconclusive | 85 | +13.6% | -5.4% to +32.7% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh tabpfn_v2 | 193 | +15.0% | +0.7% to +29.4% | Promising | 88 | +16.0% | -7.1% to +39.1% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh tabpfn_v2_wk | 73 | -5.3% | -28.0% to +17.5% | CAN'T TELL — INSUFFICIENT EVIDENCE | 67 | +23.8% | -0.5% to +48.0% | CAN'T TELL — INSUFFICIENT EVIDENCE |
+| mh tft both | 199 | +8.9% | -4.3% to +22.0% | Promising | 86 | +0.9% | -24.9% to +26.6% | CAN'T TELL — INSUFFICIENT EVIDENCE |
+| mh tft line | 196 | +8.9% | -5.0% to +22.7% | Inconclusive | 88 | +12.4% | -11.0% to +35.8% | CAN'T TELL — INSUFFICIENT EVIDENCE |
+| mh tft qb | 198 | +13.7% | +1.1% to +26.2% | Promising | 91 | +12.6% | -11.3% to +36.5% | CAN'T TELL — INSUFFICIENT EVIDENCE |
+| mh tft_v1 | 196 | +8.8% | -4.4% to +22.0% | Promising | 89 | +11.2% | -12.5% to +35.0% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh w6 | 189 | +5.0% | -9.4% to +19.4% | Inconclusive | 91 | +19.4% | -2.3% to +41.2% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh win10 | 193 | +6.2% | -6.9% to +19.3% | Inconclusive | 91 | +17.1% | -5.2% to +39.5% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh wins | 197 | +7.6% | -5.9% to +21.2% | Inconclusive | 89 | +15.6% | -7.3% to +38.4% | CAN'T TELL — INSUFFICIENT EVIDENCE |
@@ -240,17 +254,17 @@
 
 | Prices | Rows with enough bets | Promising | By luck, average | By luck, 95 of 100 runs stay below | Share of lucky runs with as many |
 |---|---|---|---|---|---|
-| old | 55 | 3 | 6.0 | 26 | 0.47 |
-| old every season | 71 | 17 | 6.8 | 25 | 0.11 |
-| old+x | 74 | 8 | 8.7 | 29 | 0.35 |
-| old+x every season | 88 | 13 | 9.1 | 35 | 0.24 |
-| 2026 | 45 | 0 | 5.3 | 25 | 1.00 |
-| 2026+x | 54 | 2 | 6.2 | 28 | 0.56 |
-| 2026_early | 26 | 18 | 2.9 | 18 | 0.06 |
+| old | 167 | 11 | 17.6 | 93 | 0.38 |
+| old every season | 223 | 20 | 22.2 | 88 | 0.37 |
+| old+x | 226 | 24 | 25.9 | 106 | 0.34 |
+| old+x every season | 272 | 20 | 29.2 | 109 | 0.46 |
+| 2026 | 141 | 5 | 15.7 | 74 | 0.45 |
+| 2026+x | 166 | 9 | 18.1 | 77 | 0.47 |
+| 2026_early | 91 | 56 | 9.7 | 66 | 0.06 |
 | games | 0 | 0 | 0.0 | 0 | 1.00 |
-| games every season | 72 | 36 | 5.6 | 25 | 0.04 |
-| games+x | 9 | 0 | 1.1 | 7 | 1.00 |
-| games+x every season | 182 | 57 | 16.7 | 61 | 0.07 |
+| games every season | 120 | 62 | 9.4 | 47 | 0.03 |
+| games+x | 15 | 0 | 1.8 | 10 | 1.00 |
+| games+x every season | 305 | 86 | 27.6 | 104 | 0.07 |
 
 ## Every strategy
 
@@ -312,7 +326,7 @@
 | S54 | Outside lists: RotoBot graphics, Sharp Opportunities board | NEITHER | Unable |  | |  | Unusable |  |  |
 | S55 | Same-game parlays, first touchdown and ladder boards from Will's images | NEITHER | Unable |  | |  | Unusable |  |  |
 | S56 | Test M: engines against DraftKings' chance | NEITHER | Full | 553 | +1.8% | -7.0% to +10.5% | Inconclusive | 1,165, +1.7% | Inconclusive |
-| S57 | Accuracy tests of the prop models | NEITHER | Partial | 553 | +1.8% | -7.0% to +10.5% | Inconclusive | 1,165, +1.7% | Inconclusive |
+| S57 | Accuracy tests of the prop models | NEITHER | Full | 553 | +1.8% | -7.0% to +10.5% | Inconclusive | 1,165, +1.7% | Inconclusive |
 | S58 | Signals for the projection | NEITHER | Partial | 553 | +1.8% | -7.0% to +10.5% | Inconclusive | 1,165, +1.7% | Inconclusive |
 | S59 | Signal screener: one or more, or two or more signals agree | MODEL ONLY | Full | 47 | -13.6% | -42.9% to +15.8% | CAN'T TELL — INSUFFICIENT EVIDENCE | 67, -12.8% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | S60 | Signal screener: only the strongest few each week | MODEL ONLY | Full | 2 | -10.0% | under 20 bets | CAN'T TELL — INSUFFICIENT EVIDENCE | 2, -10.0% | CAN'T TELL — INSUFFICIENT EVIDENCE |
