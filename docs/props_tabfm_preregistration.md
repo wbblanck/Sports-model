@@ -104,3 +104,8 @@ record files was added. Nothing else changes.
 `data/backtests/props_tabfm_freeze.json`: each market's version by the one rule, the 2022-2023 scores, the leak check (45 of 45
 cells passed) and the smallest detectable differences. TabPFN, run by the same code on the six markets it had been explored on
 before, gave the recorded scores (largest gap 0.03%).
+
+## Amendment 2026-12-23 (2): the context is pinned to one build (before any 2024-2025 forecast)
+Rebuilding the tables with 2024-2025 added changed inputs of a few 2018-2021 context rows (2 of 3,475 rushing rows: the list
+share). As "the context never changes between seasons", TabFM (and TabPFN on the nine markets without a frozen context file) read
+the 2022-2023 build's context rows in the confirm. Outcomes of the context rows were identical.

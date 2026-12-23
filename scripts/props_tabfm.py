@@ -152,6 +152,7 @@ def stage_run(era: str, budget: float, markets, arms_needed: dict | None = None)
     models, t0 = {}, time.time()
     for m in markets:
         r = rows(era, m)
+        c = rows("explore", m)                      # the context never changes between seasons: the 2022-2023 build's fit rows
         for task, path, span in units(era, m, len(r["yt"])):
             if path.exists():
                 continue
@@ -166,9 +167,9 @@ def stage_run(era: str, budget: float, markets, arms_needed: dict | None = None)
                 models[kind] = F.load(kind)
             t = time.time()
             if task == "folds":
-                save(path, mean=fold_means(models[kind], r, r["y"], F.FOLD_MEMBERS), y=r["y"])
+                save(path, mean=fold_means(models[kind], c, c["y"], F.FOLD_MEMBERS), y=c["y"])
             else:
-                X, y = context(r, r["y"])
+                X, y = context(c, c["y"])
                 fn = F.reg_means if task == "reg" else F.cls_probs
                 save(path, out=fn(models[kind], X, y, r["Xt"][span[0]:span[1]]))
             print(f"{era} {m} {path.stem}: {time.time() - t:.0f} s", flush=True)
@@ -182,15 +183,15 @@ def wrapper_of(market: str, mean: np.ndarray, y: np.ndarray) -> dict:
 
 
 def arm_cdfs(era: str, market: str, arms) -> dict:
-    r = rows(era, market)
+    r, c = rows(era, market), rows("explore", market)
     n, kmax, out = len(r["yt"]), KMAX[market], {}
     part = lambda task: np.concatenate([np.load(p)["out"] for t, p, _ in units(era, market, n) if t == task])
     if "F-reg" in arms or "F-avg" in arms:
         fo = np.load(CACHE / f"folds_{market}.npz")
-        assert np.array_equal(fo["y"], r["y"]), f"{market}: fold forecasts are of other rows"
+        assert np.array_equal(fo["y"], c["y"]), f"{market}: fold forecasts are of other rows"
         out["F-reg"] = F.point_cdf(market, wrapper_of(market, fo["mean"], fo["y"]), part("reg"), kmax, COUNTS)
     if "F-cls" in arms or "F-avg" in arms:
-        out["F-cls"] = F.cls_cdf(part("cls"), context(r, r["y"])[1], kmax)
+        out["F-cls"] = F.cls_cdf(part("cls"), context(c, c["y"])[1], kmax)
     if "F-avg" in arms:
         out["F-avg"] = (out["F-reg"] + out["F-cls"]) / 2
     for a in out:
@@ -264,12 +265,12 @@ def stage_tabpfn(era: str, budget: float) -> bool:
             continue
         if time.time() - t0 > budget:
             return False
-        r, t = rows(era, m), time.time()
+        r, c, t = rows(era, m), rows("explore", m), time.time()
         if m in SIX:
             cdf = np.vstack([frozen.cdf(m, r["Xt"][i:i + CHUNK], KMAX[m]) for i in range(0, len(r["Xt"]), CHUNK)])
         else:
             model = model or A.TabPFNDist()
-            cdf = model.fit(r["X"], r["y"]).cdf(r["Xt"], KMAX[m])
+            cdf = model.fit(c["X"], c["y"]).cdf(r["Xt"], KMAX[m])
         save(path, score=score(m, cdf, r["yt"]), cdf=cdf.astype("float32"))
         print(f"tabpfn {era} {m}: {score(m, cdf, r['yt']).mean():.4f} ({time.time() - t:.0f} s)", flush=True)
     return True
