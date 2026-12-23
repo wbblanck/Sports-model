@@ -222,7 +222,7 @@ def contrast(profit: np.ndarray, liked: np.ndarray, week: np.ndarray) -> dict:
     s, G = np.bincount(at, weights=u), len(wk)
     se = float(np.sqrt(G / (G - 1) * (s ** 2).sum()))
     d, q = float(ma - mb), student.ppf(0.975, G - 1)
-    return {"liked": a, "not_liked": b, "roi_liked": float(ma), "roi_not": float(mb), "diff": d, "se": se, "p": float(student.sf(d / se, G - 1)), "lo": d - q * se, "hi": d + q * se}
+    return {"liked": a, "not_liked": b, "roi_liked": float(ma), "roi_not": float(mb), "diff": d, "se": se, "p": float(student.sf(d / se, G - 1)) if se > 0 else float("nan"), "lo": d - q * se, "hi": d + q * se}
 
 
 # ------------------------------------------------------------------------------------------------ many tests

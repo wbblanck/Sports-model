@@ -294,3 +294,8 @@ def test_old_rules_keep_their_limits():
     assert at("D1: DraftKings' line above FanDuel's, 10%+ above the projection") == [0]
     assert at("D1 at any venue posting DraftKings' line") == [0, 1]
     assert at("P1: DraftKings has the highest line, 10%+ above the projection") == [0]
+
+
+def test_contrast_without_spread_does_not_crash():
+    c = C.contrast(np.array([-1.0, -1.0, -1.0, -1.0]), np.array([True, True, False, False]), np.array([1, 2, 3, 4]))
+    assert c["diff"] == 0 and np.isnan(c["p"])
