@@ -405,7 +405,7 @@ def stage_confirm() -> None:
         ranked = {k: float(v.mean()) for k, v in cache.items() if k != "baseline"}
         info[m] = {"arm": arm, "revised_outcomes": revised, "rows": int(len(mine)), "weeks": int(len(np.unique(r["week"]))), "tabfm": float(mine.mean()),
                    "scores": {c: float(v.mean()) for c, v in comp.items()},
-                   "rank": 1 + sum(v < mine.mean() for v in ranked.values()), "ranked_among": len(ranked) + 1,
+                   "rank": int(1 + sum(v < mine.mean() for v in ranked.values())), "ranked_among": len(ranked) + 1,
                    "best_other": min(ranked, key=ranked.get), "best_other_score": min(ranked.values())}
         save(CACHE / "confirm" / f"scores_{m}.npz", player=r["player"], game=r["game"], week=r["week"], tabfm=mine,
              cdf=cdf.astype("float32"), **comp)
