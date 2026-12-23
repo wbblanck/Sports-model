@@ -26,7 +26,7 @@ MEANING = {
     "T18.H4": "The simulator's live cover chances beat a simple reference model. That reference counts the full spread at every point of the game; against one that scales the spread to time played, the difference over all marks is {h4e:+.4f}, p {h4p:.2f}, no longer distinguishable from zero. Split after the fact, the last five minutes keep an advantage ({h4l:+.4f}, p {h4lp:.3f}) and the earlier marks do not ({h4s:+.4f}, p {h4sp:.2f}).",
     "T18.H5": "Bad result: the simulator's live win chances are worse than nflverse's, whose model was trained on seasons that include these.",
     "T18.B-spikes": "Not a win: the simulator spikes the ball less often than real teams do late in games. The gap is under the test's own 0.05 size, so the test does not call it a mismatch.",
-    "T18.B-timeouts": "Defect, not a win: the simulator calls fewer timeouts than real teams do late in games.",
+    "T18.B-timeouts": "Not a real difference: the simulator's counter left out timeouts taken after kneel-downs. Counted fully, 1.844 simulated against 1.847 real (p 0.95). See docs/gamesim_state_results.md, correction of 2026-12-23.",
     "T3.O2-spread": "The spread moved toward the simulator between open and close. 163 of the 192 games had been read before, and the version limited to information available at the open is weaker (slope 0.041, p 0.033, against 0.097). The bets at the open did not win (T3.O3-spread not rejected).",
     "T13.E3(A)": "nfelo's quarterback rating adds information beyond having no quarterback rating, 2005-2008. It was not shown to add to ours (T13.E1(A) not rejected).",
     "T13.E3(B)": "nfelo's quarterback rating adds information beyond having no quarterback rating, 2025. It was not shown to add to ours (T13.E1(B) not rejected).",
