@@ -68,5 +68,8 @@ def as_played(stats: pl.DataFrame, snaps: pl.DataFrame, players: pl.DataFrame) -
 
 def graded(stats: pl.DataFrame, snaps: pl.DataFrame, players: pl.DataFrame) -> tuple[pl.DataFrame, dict]:
     """The table results are graded on. `build` drops the stat row of a player listed at another position and then adds him back with zeros,
-    because he has offensive snaps, so his catches were graded as none. The engines' inputs still come from `build`: they are frozen on it."""
+    because he has offensive snaps, so his catches were graded as none. It also has no row for a fullback, so a fullback who played was graded
+    void; here he counts as a running back. The engines' inputs still come from `build`: they are frozen on it."""
+    back = pl.col("position").replace({"FB": "RB", "HB": "RB"})
+    stats, snaps = stats.with_columns(back), snaps.with_columns(back)
     return build(as_played(stats, snaps, players), snaps, players)

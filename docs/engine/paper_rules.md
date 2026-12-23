@@ -101,7 +101,10 @@ fallback. It waits until nflverse has stats and snap counts for every game of th
 nflverse's stats list Travis Hunter as a cornerback while the snap counts list him at receiver. The table results are graded on dropped his stat
 row and then added him back with zeros, so every prop of his was graded as if he had no catch. Results now come from `player_week.graded`, which takes
 the position from the snap counts in a week he took offensive snaps at QB, RB, WR or TE. The engines' inputs still come from `player_week.build`:
-nothing in a frozen engine or its forecasts changes. In 2026 he is the only player affected.
-- **What it changed here.** One fill of 25,194 regraded: Engine A, week 11, Hunter receptions under 0.5 (he had 1), from a win (+$6.17) to a loss
-  (-$3.83). Engine A's season goes from -$3,088.79 to -$3,098.79. The other fills keep their result; 192 week-15 fills on the event markets were not in that
-  check, and Hunter has none among them. The same table now grades the B-1.2 and T-props-2 fills (docs/engine/paper_rules_b12_t2.md), where no result changed.
+nothing in a frozen engine or its forecasts changes. In 2026 he is the only player whose stats had been replaced by zeros.
+*A second mistake of the same kind, found by the reviewer of this fix and corrected with it:* the table had no row for a fullback, so a fullback who played was graded
+void, against the rule that only a player without an offensive snap is void. He now counts as a running back in the grading table.
+- **What it changed here.** Seven fills of 25,386. Hunter: Engine A, week 11, Hunter receptions under 0.5 (he had 1), from a win (+$6.17) to a loss
+  (-$3.83). Fullbacks, all Engine A and all void before: Kyle Juszczyk, week 13, receptions under 0.5 and receiving yards under 2.5, 3.5 and 9.5, four wins (+$17.56);
+  week 15 touchdowns, Andrew Beck under 0.5, a win (+$0.63), and Adam Prentice over 0.5, a loss (-$0.47). Engine A's season goes from -$3,088.79 to -$3,081.07.
+  Every other fill keeps its result. The same table now grades the B-1.2 and T-props-2 fills (docs/engine/paper_rules_b12_t2.md), where no result changed.

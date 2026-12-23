@@ -158,6 +158,8 @@ The rules, the flags, the sample and the one look are unchanged.
 nflverse's stats list Travis Hunter as a cornerback while the snap counts list him at receiver. The table results are graded on dropped his stat
 row and then added him back with zeros, so every prop of his was graded as if he had no catch. Results now come from `player_week.graded`, which takes
 the position from the snap counts in a week he took offensive snaps at QB, RB, WR or TE. The engines' inputs still come from `player_week.build`:
-nothing in a frozen engine or its forecasts changes. In 2026 he is the only player affected.
-- **What it changed here.** The ledger is graded afresh at each rebuild, so the next Refresh all corrects it: the same week-11 side (receptions under 0.5) turns
-  from a win into a loss. No flag, cost, closing-line value, sample or comparison changes.
+nothing in a frozen engine or its forecasts changes. In 2026 he is the only player whose stats had been replaced by zeros.
+*A second mistake of the same kind, found by the reviewer of this fix and corrected with it:* the table had no row for a fullback, so a fullback who played was graded
+void, against the rule that only a player without an offensive snap is void. He now counts as a running back in the grading table.
+- **What it changed here.** The ledger is graded afresh at each rebuild, so the first Refresh all after this change reaches `main` corrects it: the same week-11 side
+  (receptions under 0.5) turns from a win into a loss, and the fullbacks' sides get a result instead of void. No flag, cost, closing-line value, sample or comparison changes.
