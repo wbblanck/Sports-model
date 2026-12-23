@@ -66,8 +66,8 @@ def facts(items: list[tuple[str, str]]) -> str:
 
 
 def line(payload: dict, label: str, cls: str = "", name: str = "") -> str:
-    """A running total the script draws (TRADE.plot). `name`: what the solid line is, when a second line is drawn. p: points, v: bars [from, to, value], e: a second dashed line and en: its name, t: ticks, l: what each point is."""
-    key = f'<p class="nt lgd"><span><i></i>{esc(name)}</span><span><i class="ds"></i>{esc(payload["en"])}</span></p>' if payload.get("e") else ""
+    """A running total the script draws (TRADE.plot). `name`: what the solid line is (green above zero, red below), when a second line is drawn. p: points, v: bars [from, to, value], e: a second dashed line and en: its name, t: ticks, l: what each point is."""
+    key = f'<p class="nt lgd"><span><i class="ud"></i>{esc(name)}</span><span><i class="ds"></i>{esc(payload["en"])}</span></p>' if payload.get("e") else ""
     return key + f'<div class="pc {cls}" data-line="{P.data_attr(payload)}" role="img" aria-label="{esc(label)}"><noscript>{esc(label)}</noscript></div>'
 
 
@@ -100,7 +100,7 @@ def ticks(lo: float, hi: float, n: int = 5) -> list[float]:
 
 
 def forest(rows: list[dict], cap: float, unit: str = "bets", fmt=pct, axf=None, zero: str = "") -> str:
-    """One bar per record from break-even, with its 95% range as a thin line. rows: name, sub, v, lo, hi, thin, href, cls, txt."""
+    """One bar per record from break-even, with its 95% range as a thin line. An arrowhead means it runs on past the scale. rows: name, sub, v, lo, hi, thin, href, cls, txt."""
     vs = [x for r in rows for x in (r["v"], r.get("lo"), r.get("hi")) if x is not None] + [0]
     lo, hi = max(-cap, min(vs)), min(cap, max(vs))
     lo, hi = (lo if lo < 0 else -hi * .12), (hi if hi > 0 else -lo * .12)
@@ -115,24 +115,26 @@ def forest(rows: list[dict], cap: float, unit: str = "bets", fmt=pct, axf=None, 
         q = x(v) if v is not None else z
         rng = (r["txt"][1] if r.get("txt") else P.span_text(r["lo"], r["hi"], fmt)) if has else f"too few {unit}" if v is not None else ""
         bar = (f'<i class="fill{" dn" if v < 0 else ""}" style="left:{min(q, z):.1f}%;width:{abs(q - z):.1f}%"></i>' if v is not None else "") + (
-            f'<i class="wh" style="left:{x(r["lo"]):.1f}%;width:{x(r["hi"]) - x(r["lo"]):.1f}%"></i>' if has else "")
+            f'<i class="wh{" ol" if r["lo"] < lo - 1e-9 else ""}{" or" if r["hi"] > hi + 1e-9 else ""}" style="left:{x(r["lo"]):.1f}%;width:{x(r["hi"]) - x(r["lo"]):.1f}%"></i>' if has
+            else f'<i class="wh one {"ol" if v < lo else "or"}" style="left:{q:.1f}%;width:0"></i>' if v is not None and not lo - 1e-9 <= v <= hi + 1e-9 else "")
         out += (f'<li class="fo {"dim" if r.get("thin") else ""} {r.get("cls", "")}"><span class="n">{name}<span>{r["sub"]}</span></span><span class="bx" style="--z:{z:.1f}%" aria-hidden="true">{bar}</span>'
                 f'<span class="q">{val(None if r.get("thin") else v, r["txt"][0] if r.get("txt") else fmt(v) if v is not None else "–")}<span>{rng}</span></span></li>')
     tk = "".join(f'<span style="left:{x(t):.1f}%">{(zero or "0") if abs(t) < 1e-9 else axf(t)}</span>' for t in ticks(lo, hi, 4) if 4 < x(t) < 96)
     return f'<ul class="fos">{out}</ul><div class="fo fox" aria-hidden="true"><span></span><span class="bx">{tk}</span></div>'
 
 
-def hist(vals: list[float], step: float, span: float, mean: float, label: str) -> str:
-    """How many values fall in each bin. Red below zero, green above, with the average marked."""
+def hist(vals: list[float], step: float, span: float, mean: float, label: str, ends: tuple = ()) -> str:
+    """How many values fall in each bin. Red below zero, green above, with the average marked. ends: what the left and right sides mean."""
     n = round(span / step)
     bins = [0] * (2 * n)
     for v in vals:
         bins[max(0, min(2 * n - 1, math.floor(v / step + 1e-9) + n))] += 1
     top = max(bins) or 1
-    bars = "".join(f'<i class="{"dn" if i < n else ""}" style="--k:{i};height:{b / top * 100:.1f}%" title="{b} from {pct((i - n) * step)} to {pct((i - n + 1) * step)}">{f"<em>{b}</em>" if b == top else ""}</i>' for i, b in enumerate(bins))
+    em = lambda b: "" if not b else f"<em class=mx>{b}</em>" if b == top else f"<em>{b}</em>"
+    bars = "".join(f'<i class="{"dn" if i < n else ""}" style="--k:{i};height:{b / top * 100:.1f}%" title="{b} from {pct((i - n) * step)} to {pct((i - n + 1) * step)}">{em(b)}</i>' for i, b in enumerate(bins))
     at = lambda v: (v + span) / (2 * span) * 100
     tk = "".join(f'<span style="left:{at(t):.1f}%">{pct(t, 0) if t else "0"}</span>' for t in ticks(-span * .9, span * .9, 5))
-    return (f'<div class="hi" role="img" aria-label="{esc(label)}"><div class="bs">{bars}<s style="left:{at(mean):.1f}%"><b class="{"lf" if at(mean) > 50 or bins.index(top) >= n else ""}">Average {pct(mean)}</b></s></div><div class="ax" aria-hidden="true">{tk}</div></div>')
+    return (f'<div class="hi" role="img" aria-label="{esc(label)}"><div class="bs">{bars}<s style="left:{at(mean):.1f}%"><b class="{"lf" if at(mean) > 50 or bins.index(top) >= n else ""}">Average {pct(mean)}</b></s></div><div class="ax" aria-hidden="true">{tk}</div><div class="ends" aria-hidden="true">{"".join(f"<span>{e}</span>" for e in ends)}</div></div>')
 
 
 def bars(rows: list[tuple[str, str, float, str]], label: str = "") -> str:
@@ -165,7 +167,7 @@ def heat(rows: list[tuple[str, str, list[dict | None]]], cols: list[str], first:
             td += (f'<td class="hc {v}{g}{"" if x["roi"] >= 0 else " neg0"}" style="--h:{min(abs(x["roi"]) / .3, 1) * (0.2 if v == "thin" else 1):.2f}" title="{esc(tip)}"><b>{pct(x["roi"], 0)}</b><span>{x["n"]:,}</span></td>')
         body += f'<tr class="{cls}"><th scope="row">{name}</th>{td}</tr>'
     return (f'<div class="hm" tabindex="0" role="region" aria-label="{esc(first)} by prop, scrolls sideways"><table><thead><tr><th scope="col">{first}</th>' + "".join(f'<th scope="col"{" class=gc" if i == gcol else ""}>{esc(h)}</th>' for i, h in enumerate(cols))
-            + f'</tr></thead><tbody>{body}</tbody></table></div><p class="nt">Return on money staked, with the bet count under it. Green is a gain and red a loss, stronger up to 30%. Outlined: the whole 95% range is on one side of break-even. Faded: {thin}, too few to read.</p>')
+            + f'</tr></thead><tbody>{body}</tbody></table></div><p class="nt"><span class="hs">Scroll sideways for the rest. </span>Return on money staked, with the bet count under it. Green is a gain and red a loss, stronger up to 30%. Outlined: the whole 95% range is on one side of break-even. Faded: {thin}, too few to read.</p>')
 
 
 def book(name: str | None) -> str:

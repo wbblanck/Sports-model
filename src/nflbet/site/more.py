@@ -91,12 +91,13 @@ def mix(c: Ctx) -> str:
     books = sorted({x["_book"] for x in rows}, key=lambda b: (b != "DraftKings", b))
     games = dict.fromkeys((x["away"], x["home"]) for x in sorted(rows, key=lambda x: x["start_time"]))
     ctl = ('<div class="ctl" data-list="mixl"><div class="vw">' + U.tabs("chk", [("all", f"All <span>{len(rows)}</span>"), ("model", f"Model EV <span>{up}</span>"), ("market", f"Market EV <span>{mk}</span>"), ("both", f"Both <span>{both}</span>")], "Checks") + '</div><div class="flt">'
-           + U.pickone("game", "Game", [("all", "All games"), ("up", "Still to come")] + [(a + h, f"{esc(a)} at {esc(h)}") for a, h in games]) + U.pickone("book", "Best price at", [("all", "Any sportsbook")] + [(b, esc(b)) for b in books])
+           + U.pickone("game", "Game", [("all", "All games"), ("up", "Still to come")] + [(a + h, f"{esc(a)} at {esc(h)}") for a, h in games]) + U.pickone("book", "Best price at", [("all", "Any book")] + [(b, esc(b)) for b in books])
            + U.pickone("min", "Edge", [("-99", "Any")] + [(str(k), f"{k}% or more") for k in range(5)]) + U.pickone("at", "Priced at", [("best", "Best price"), ("dk", "DraftKings")])
            + U.pickone("nv", "Quoted by", [("0", "Any number")] + [(str(k), f"{k} or more") for k in range(2, max([x["_nv"] for x in rows] or [1]) + 1)])
            + U.pickone("sort", "Sort", [("game", "Game"), ("edge", "Edge at best price"), ("dk", "Edge at DraftKings"), ("mev", "Model EV"), ("kev", "Market EV")], "data-sort") + '</div></div><p class="nt" aria-live="polite" data-cnt="mixl"></p>')
     out = ""
     by: dict[tuple, list[dict]] = {}
+    span = max([0.04] + [abs(v - x["_cost"]) for x in rows for v in (x["_p"], x["_fair"]) if v is not None])
     for x in rows:
         by.setdefault((x["start_time"], x["away"], x["home"]), []).append(x)
     for (t, a, h), gr in sorted(by.items(), key=lambda kv: kv[0][:2]):
@@ -105,7 +106,7 @@ def mix(c: Ctx) -> str:
             rid, st, e = f'mix-w{x["week"]}-{x["player_id"]}-{x["market"]}', c.started(x["start_time"]), x["_p"] - x["_cost"]
             two = x["_mev"] > 0 and x["_kev"] > 0
             end = U.chip(e, signed(e * 100, 1, "%")) if not st and x["result"] not in P.GLYPH else U.outcome(x["result"], st, x.get("an_game_id") in c.final) + (f' <span class="s">{float(x["actual"]):g}</span>' if num(x.get("actual")) is not None else "")
-            li += U.pick(U.face(c, x["player_id"], x.get("team") or c.team(x)), x["player"], esc(said(x["side"], x["line"], x["market"])), [U.gap(x["_cost"], x["_p"], x["_fair"]), U.val(x["_mev"], pct(x["_mev"])), U.val(x["_kev"], pct(x["_kev"]))],
+            li += U.pick(U.face(c, x["player_id"], x.get("team") or c.team(x)), x["player"], esc(said(x["side"], x["line"], x["market"])), [U.gap(x["_cost"], x["_p"], x["_fair"], span), U.val(x["_mev"], pct(x["_mev"])), U.val(x["_kev"], pct(x["_kev"]))],
                          P.odds(x["_odds"]), U.book(x["_book"]), end, rid, "",
                          f'data-model="{int(x["_mev"] > 0)}" data-market="{int(x["_kev"] > 0)}" data-both="{int(two)}" data-book="{esc(x["_book"])}" data-nv="{x["_nv"]}" data-up="{int(not st)}" '
                          f'data-edge="{e * 100:.2f}" data-dk="{(x["_p"] - x["_dkbe"]) * 100:.2f}" data-mev="{x["_mev"]:.4f}" data-kev="{x["_kev"]:.4f}"')
@@ -189,7 +190,7 @@ def outliers(c: Ctx) -> str:
         ci, weeks = s.get("ci"), s.get("by_week", {})
         left = U.acc(U.val(s["mean_clv"], pct(s["mean_clv"])), "average closing value a side",
                      f'<p>Closing value is Pinnacle\'s closing fair chance over the recorded price, minus 1. Above zero means the recorded price was better than the close.</p><p>95% range: {f"{pct(ci[0])} to {pct(ci[1])}" if ci else "none yet, it needs two weeks of closes"}.</p>')
-        left += U.hist(cl, 0.01, 0.09, s["mean_clv"], f'{len(cl)} closing values, {sum(v > 0 for v in cl)} above zero')
+        left += U.hist(cl, 0.01, 0.09, s["mean_clv"], f'{len(cl)} closing values, {sum(v > 0 for v in cl)} above zero', ("Close was better", "Recorded price was better"))
         left += U.facts([("Beat the close", f'{share(s["share_pos"])}<span class="s"> of {s["graded"]:,}</span>'), ("Recorded", f'{s["recorded"]:,}<span class="s">, {s["no_close"]:,} with no close</span>'), ("Weeks with closes", f'{len(weeks)}<span class="s">, week {", ".join(weeks)}</span>')])
     right = U.sec("Not judged in 2026", U.note("<b>This test could not be judged in 2026.</b> It needs sides with a Pinnacle close from 5 or more weeks, and at most 4 can have them by week 18. Under the rule as first written that counts as a fail; on 2026-12-22, after seeing the week count, Will chose to record it as not judged. "
                                                "The record keeps running for information only.")) if s.get("graded") else ""
@@ -255,7 +256,7 @@ def weather(c: Ctx) -> str:
         u = sum(float(r["units"]) for r in done)
         li = ""
         for r in reversed(rows):
-            fc = f'{float(r["forecast_kn"]):.1f} knots' if k == "forecast_kn" else f'{float(r["wind_mph"]):.1f} mph, {float(r["precip_mm"] or 0):.1f} mm rain or snow'
+            fc = f'{float(r["forecast_kn"]):.1f} knots' if k == "forecast_kn" else f'{float(r["wind_mph"]):.1f} mph ({float(r["wind_mph"]) * 0.868976:.1f} knots), {float(r["precip_mm"] or 0):.1f} mm rain or snow'
             pv = r.get("points")
             under = r["line"] - pv if pv is not None and r["line"] is not None else None
             if under is not None:
@@ -271,8 +272,8 @@ def weather(c: Ctx) -> str:
         panels.append(h + (f'<div class="sec" id="{name.replace("_", "")}">' + U.listing(li, ["Game", "Week", "Points under", "Final", "Price", "Result"], "58px clamp(80px,17cqi,130px) 40px 80px 50px", 12, cls="wx") + "</div>" if rows else U.note("No pick is recorded yet.")))
     panels += [""] * (2 - len(panels))
     if dots:
-        panels[1] += U.sec("Forecast wind and the final score", P.chart("wind", dots, f"{len(dots)} graded games: forecast wind across, points under the total up. {sum(v[1] > 0 for v in dots)} finished under."),
-                           "<p>Every graded pick from both rules. The shaded band is the first rule's 8 to 15 knots. Above the line, the under won. Hollow squares are the wind or rain rule.</p>")
+        panels[1] += U.sec("Forecast wind and the final score", '<p class="nt lgd"><span><i class="sq"></i>8 to 15 knot wind rule</span><span><i class="sq ho"></i>Wind or rain rule</span></p>' + P.chart("wind", dots, f"{len(dots)} graded games: forecast wind across, points under the total up. {sum(v[1] > 0 for v in dots)} finished under."),
+                           "<p>Every graded pick from both rules. The shaded band is the first rule's 8 to 15 knots. Above the line, the under won.</p>")
     c.records["weather"] = {"rec": P.record(*rl[0]) if rl else "–", "open": 0, "tag": "wind"}
     return U.page("weather", tip, bad + panels[0], panels[1], even=True, below=U.more("Rules and sources", U.why(["The two rules keep separate records and are never pooled. The 8 to 15 knot rule is frozen. Picks are graded on nflverse final scores."])), apart=False)
 
@@ -441,8 +442,8 @@ def proptypes(c: Ctx) -> str:
                                           f"<p>Of {len(cells)} tracker and prop pairs with enough bets, by whether the whole 95% range sits on one side of break-even.</p>" + luck) + "</div>"
     cols = [m for m in Pt.MARKETS if any(m in b["by_market"] for b in per.values())]
     gc = [g for g in Pt.GROUPS if any(g in b["by_group"] for b in per.values())]
-    hr = [(f'<button type="button" data-pickt="{k}">{esc(name_of(k)[0])}' + (f"<span>{name_of(k)[1]}</span>" if name_of(k)[1] else "") + "</button>", "", [per[k]["all"]] + [per[k]["by_market"].get(m) for m in cols] + [per[k]["by_group"].get(g) for g in gc]) for k in ks]
-    top += U.sec("Every tracker, every prop", U.heat(hr, ["All props"] + [Pt.LABEL.get(m, m) for m in cols] + gc, "Tracker", len(cols) + 1, Pt.verdict, f"under {Pt.MIN_BETS} bets or {Pt.MIN_GAMES} games"),
+    hr = [(f'<button type="button" data-pickt="{k}">{esc(name_of(k)[0])}' + (f"<span>{name_of(k)[1]}</span>" if name_of(k)[1] else "") + "</button>", "", [per[k]["all"]] + [per[k]["by_group"].get(g) for g in gc] + [per[k]["by_market"].get(m) for m in cols]) for k in ks]
+    top += U.sec("Every tracker, every prop", U.heat(hr, ["All props"] + gc + [Pt.LABEL.get(m, m) for m in cols], "Tracker", len(gc) + 1, Pt.verdict, f"under {Pt.MIN_BETS} bets or {Pt.MIN_GAMES} games"),
                  "<p>Press a tracker's name to see its props one by one.</p><p>Trackers are not independent: the same side can sit in several of them. With this many cells a few will look good by luck.</p>")
     left = U.sec("One tracker at a time", f'<div class="flt">{U.pickone("tracker", "Tracker", opts, "data-tracker")}</div>{panes}',
                  "<p>Most of these are noise this early. A coin-flip bet moves the return by about 14 points at 50 bets, so read the range, not the bar. A prop earns a second look only when its whole range clears the line.</p><p>Dropping or adding a prop for a tracker would be a new rule with its own test.</p>", sid="one")

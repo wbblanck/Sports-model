@@ -95,7 +95,7 @@ function total(f) {
   const d = f._d || (f._d = JSON.parse(f.dataset.line)), E = d.p[d.p.length - 1], fm = FMT[d.u]; let at = [0, 0];
   if (!TR) { f.textContent = f.getAttribute("aria-label"); return; }
   f.addEventListener("pointermove", e => { at = [e.clientX, e.clientY]; }, {capture: true, passive: true});
-  TR.plot(f, {x: [0, E[0]], lines: [{p: d.p, on: true, c: E[1] >= 0 ? UP : DN}], level: null, base: 0, vol: d.v, exp: d.e, expName: "", fmt: fm, pad: .3, anim: f._w ? 0 : 900, ticks: d.t,
+  TR.plot(f, {x: [0, E[0]], lines: [{p: d.p, on: true, c: E[1] >= 0 ? UP : DN}], level: null, base: 0, vol: d.v, exp: d.e, expName: "", expC: "var(--soft2)", volName: "Bars: each week", fmt: fm, pad: .3, anim: f._w ? 0 : 900, ticks: d.t,
     grid: (lo, hi) => { const n = nice(lo, hi, 5), o = []; for (let v = Math.ceil(lo / n.s) * n.s; v <= hi; v += n.s) o.push([v, Math.abs(v) < 1e-9 ? "0" : d.u === "$" ? fm(v) : sgn(v, dp(n.s))]); return o; },
     say: i => { const l = d.l[i - 1]; if (i < 1 || !l) return hide(); tipAt(at[0], at[1], [`${l[1]}, week ${l[0]}`, `${fm(l[2])} in this game`, `${fm(d.p[i][1])} so far`]); }});
 }
@@ -108,14 +108,14 @@ function numbers(f, S, W, FM) {
 }
 /* more than three lines: one small chart each on the same scale, with the rest faint behind it */
 function panels(f, c, S, W, FM) {
-  f.textContent = ""; const G = f.appendChild(el("div", {class: "sm"})), V = S.flatMap(s => W.filter(w => s.values[w] != null).map(w => s.values[w])); if (c.zero) V.push(0);
+  f.textContent = ""; const G = f.appendChild(el("div", {class: "sm"})), V = S.flatMap(s => W.filter(w => s.values[w] != null).map(w => s.values[w])); if (c.zero) V.push(0); if (c.ref) V.push(c.ref.y);
   const n = nice(Math.min(...V), Math.max(...V), 3), H = 92; S.forEach(() => G.appendChild(el("div")));
   S.forEach((s, j) => {
     const d = G.children[j], k = W.filter(w => s.values[w] != null), z = s.values[k[k.length - 1]], h = el("p"); h.appendChild(el("span", {}, s.name)); h.appendChild(el("b", c.zero ? {class: z > 0 ? "u" : "d"} : {}, FM(z))); d.appendChild(h);
     const w = Math.max(120, d.clientWidth), g = sv("svg", {viewBox: `0 0 ${w} ${H + 18}`, height: H + 18}, d), y = v => 6 + (n.b - v) / (n.b - n.a) * (H - 12), x = q => W.length < 2 ? w / 2 : 4 + (q - W[0]) / (W[W.length - 1] - W[0]) * (w - 8), P = t => "M" + W.filter(q => t.values[q] != null).map(q => x(q).toFixed(1) + " " + y(t.values[q]).toFixed(1)).join("L");
     const col = c.zero ? (z > 0 ? UP : DN) : INK, y0 = y(c.zero ? 0 : n.a);
     S.forEach(t => { if (t !== s) sv("path", {d: P(t), fill: "none", stroke: "var(--hair)", "stroke-width": 2}, g); });
-    if (n.a <= 0 && n.b >= 0) sv("line", {x1: 0, x2: w, y1: y(0), y2: y(0), class: "z"}, g); if (c.ref && c.ref.y <= n.b) sv("line", {x1: 0, x2: w, y1: y(c.ref.y), y2: y(c.ref.y), stroke: LT, "stroke-dasharray": "4 4"}, g);
+    if (n.a <= 0 && n.b >= 0) sv("line", {x1: 0, x2: w, y1: y(0), y2: y(0), class: "z"}, g); if (c.ref) { sv("line", {x1: 0, x2: w, y1: y(c.ref.y), y2: y(c.ref.y), stroke: "var(--soft2)", "stroke-dasharray": "4 4"}, g); sv("text", {x: 0, y: y(c.ref.y) + 16}, g, c.ref.label.split(" (")[0]); }
     if (k.length > 1) sv("path", {d: `${P(s)}V${y0.toFixed(1)}H${x(k[0]).toFixed(1)}Z`, fill: col, opacity: .16}, g); draws(sv("path", {d: P(s), fill: "none", stroke: col, "stroke-width": 2.5, pathLength: 1}, g), j);
     k.forEach((q, i) => hover(square(g, x(q), y(s.values[q]), i === k.length - 1 ? 4 : 2.5, {fill: col}), [s.name, "Week " + q, FM(s.values[q])]));
     sv("text", {x: 0, y: H + 16}, g, "Week " + W[0]); if (W.length > 1) sv("text", {x: w, y: H + 16, "text-anchor": "end"}, g, W[W.length - 1]);
@@ -161,10 +161,13 @@ const C = {
 /* draw what is on screen, at its real width; hidden charts wait until they are shown */
 function draw(p, force) {
   if (!eight(p)) return;
+  wide(p);
   $$("[data-line],.fg", p).forEach(f => { const w = f.clientWidth; if (!w || !force && f._w === w) return; try { f.dataset.line ? total(f) : C[f.dataset.chart](f, f._d || (f._d = JSON.parse(f.dataset.d))); } catch (e) { console.error(e); f.textContent = f.getAttribute("aria-label"); } f._w = w; });
 }
 /* a tracker's name in the heat map opens its rows below */
 document.addEventListener("click", e => { const b = e.target.closest("[data-pickt]"); if (!b) return; const s = $("[data-tracker]", b.closest(".pane")); s.value = b.dataset.pickt; s.dispatchEvent(new Event("change", {bubbles: true})); s.closest(".sec").scrollIntoView({behavior: calm() ? "auto" : "smooth"}); s.focus({preventScroll: true}); });
+/* a map wider than the screen fades at its edge and says that it scrolls */
+function wide(p) { $$(".hm", p).forEach(h => { if (!h.clientWidth) return; const on = () => h.classList.toggle("cut", h.scrollWidth - h.clientWidth - h.scrollLeft > 4); on(); h.nextElementSibling.classList.toggle("far", h.scrollWidth > h.clientWidth + 4); h.onscroll = on; }); }
 /* a page is shown: its strip scrolls to its name, its note goes to the top bar */
 function show(p) {
   const n = $(".mn [aria-current]", p), s = $(".mn", p), note = document.getElementById("note"); if (n && s.scrollWidth > s.clientWidth) s.scrollLeft = n.offsetLeft - 60;

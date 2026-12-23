@@ -313,7 +313,7 @@
 .ui #mid .r{grid-template-columns:30px minmax(0,1fr) 84px 52px 98px}
 .ui #mid .r .c+.bk~.c{display:none}
 .ui .th,.ui .r{grid-template-columns:30px minmax(0,1fr) 84px 52px 80px 48px 76px;column-gap:12px}
-.ui .gap .th,.ui .gap .r{grid-template-columns:30px minmax(0,1fr) 120px 48px 20px 44px 78px}
+.ui .gap .th,.ui .gap .r{grid-template-columns:30px minmax(0,1fr) 92px 46px 20px 40px 78px;column-gap:10px}
 .ui .gap .th>:nth-child(5){visibility:hidden}
 .ui .th .l{grid-column:1/3}
 .ui .th .l+*{display:none}
@@ -383,6 +383,7 @@
 }
 @media(max-width:374px){
 .ui .r .n span{font-size:13px;letter-spacing:-.01em}
+.ui .gap .th,.ui .gap .r{grid-template-columns:32px minmax(0,1fr) 46px 72px}
 }
 @media(prefers-reduced-motion:reduce){
 .ui *,.ui *::before,.ui *::after{animation:none!important;transition:none!important}
