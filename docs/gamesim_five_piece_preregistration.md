@@ -54,8 +54,9 @@ Neither arm of this test uses the "Part A" per-team settings. The opponent and w
 
 ## Main test
 - **Two arms:** base and full package; 4,000 simulations per game, seed 101.
-- **S1, spread error:** mean absolute difference between the simulated and actual home margin.
-- **S2, total-points error:** the same for total points, after subtracting each arm's average total error in the other four seasons. Without that, an arm could look better only because it scores more or less on average in an era the simulator was not fitted on. The uncorrected error is reported beside it.
+- **What is scored:** the average of the 4,000 simulated margins, and of the 4,000 simulated totals, for each game (`fair` and `sim_total` in `run.py`), the same numbers as in every earlier simulator test here.
+- **S1, spread error:** mean absolute difference between that average and the actual home margin.
+- **S2, total-points error:** the same for total points, after subtracting each arm's median total error in the other four seasons (the median is the constant shift that minimises absolute error). Without that, an arm could look better only because it scores more or less on average in an era the simulator was not fitted on. The uncorrected error is reported beside it.
 - **p-values:** paired difference per game, package minus base, two-sided t-test clustered by season-week (84 degrees of freedom). The December tests used a bootstrap, which the 2026-12-23 review found too generous with few weeks; a 4,000-draw bootstrap interval is reported beside the t interval.
 - **Holm at 0.05 over S1 and S2.** This is a new family. The 72-statistic nfelo table is closed and is not changed.
 
@@ -79,6 +80,7 @@ Planning numbers, computed 2026-12-23 from per-game results already in the repo.
 For scale: pace alone moved total error by 0.145 points in 2012-2015. These use the first Holm step (0.025, two-sided). The spread figure uses win-total differences from weeks 1-6 only. The shakedown replaces them with measured values, written down before the main test. No verdict uses the 64 games alone.
 
 ## Reported, not judged
+- **Other ways to score the same runs:** absolute error of the median simulated margin and total, squared error of the average, and CRPS, which scores the whole spread of simulated results. In theory absolute error suits the median and squared error suits the average (Gneiting, arXiv 0912.0902). The average on absolute error stays the judged measure because the earlier tests and the power numbers above use it, and because the median of the runs is a whole or half number, so it moves in steps. If these measures point a different way from the verdict, the result says so.
 - Each piece's contribution: the package with that one piece removed, five extra runs. No piece is dropped from the report or called useless because its own change is small.
 - Results by season and for weeks 1-6 against later weeks; snaps per game; average points against real.
 - Both arms beside the nflverse closing spread and total on the same games, for reference.
@@ -92,7 +94,7 @@ Agreed 2026-12-23 with the simulator thread, which writes and runs the January s
 - The play-action variant (`ftn_pa_preregistration.md`) and home-field Test A (`gamesim_hfa_refit_preregistration.md`), both descriptive.
 
 This plan adds one separate table to that run:
-- Step C and step C + this package, S1 and S2, 64 games, estimates with 95% t intervals (3 degrees of freedom). S2 subtracts the average total error of 2026 weeks 2-12.
+- Step C and step C + this package, S1 and S2, 64 games, estimates with 95% t intervals (3 degrees of freedom). S2 subtracts the median total error of 2026 weeks 2-12.
 - The closing spread and total beside both arms, as `second_close_preregistration.md` requires: the nflverse close first, the nfelo close (`lines.csv`) as a second column, no pass rule.
 - Week 14 is left out because opponent-adjusted numbers were already scored on it.
 - Weeks 15-18 are fetched after week 18 and scored once. Week 15 had already been played when this was written; no week 15-18 score or play was read for it.
