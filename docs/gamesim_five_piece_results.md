@@ -12,7 +12,9 @@ Neither of the two judged statistics passes Holm at 0.05.
 | S1, spread | 11.179 | 11.108 | **-0.071** | -0.146 to +0.005 | 0.066 | not rejected |
 | S2, total points, level removed | 10.623 | 10.618 | **-0.005** | -0.060 to +0.050 | 0.854 | not rejected |
 
-Smallest difference this test could find 80% of the time at the first Holm step, from the measured spread: 0.119 (S1) and 0.087 (S2) points. The interval for S1 includes both no change and a gain of up to 0.146 points.
+Bootstrap intervals over season-weeks (4,000 draws): S1 -0.142 to +0.003, S2 -0.058 to +0.049. Total error without removing the level: -0.009 (-0.065 to +0.047).
+
+Smallest difference this test could find 80% of the time at the first Holm step: 0.106 (S1) and 0.085 (S2) points as estimated before the test, 0.119 and 0.087 with the spread measured in it. The interval for S1 includes both no change and a gain of up to 0.146 points. "Can't tell" does not mean the package does not work.
 
 ## Reported, not judged
 None of this changes the verdict, and the p-values are not corrected for the number of looks.
@@ -34,6 +36,8 @@ None of this changes the verdict, and the p-values are not corrected for the num
 | Squared error | -2.880 | -4.960 to -0.800 | +0.105 | -1.338 to +1.549 |
 | Whole range of simulated scores (CRPS) | -0.058 | -0.102 to -0.014 | +0.007 | -0.025 to +0.039 |
 
+Two of these point a different way from the verdict: on the spread, squared error (p 0.007) and CRPS (p 0.010) both favor the package, with intervals that exclude zero. They were named in advance as reported only, they are uncorrected, and the verdict does not use them.
+
 **By season (S1, S2):** 2007 -0.127, -0.012; 2008 +0.069, +0.057; 2009 -0.095, -0.109; 2010 -0.131, -0.012; 2011 -0.069, +0.050. **Weeks 1-6:** -0.061, -0.038. **Later weeks:** -0.076, +0.013.
 
 **Levels:** snaps per game 129.6 base, 129.7 package. Mean total 42.8 base, 42.6 package, 43.8 real. Mean home margin 2.2 base, 2.1 package, 2.6 real.
@@ -41,6 +45,7 @@ None of this changes the verdict, and the p-values are not corrected for the num
 **Closing line, same games (nflverse):** spread error 10.883, total error 10.482. The package's are 11.108 and 10.618, so the closing line was closer on both.
 
 ## Notes
+- A fresh reviewer recomputed both statistics from the per-game files with separate code, confirmed the verdict, and found no use of later information in the inputs. It also found lines missing from the first version of this page (bootstrap intervals, uncorrected total error, the squared-error and CRPS sentence), which are now in.
 - Two of 2,560 team-games had no close-game snaps and took a pace of 0.
 - A machine restart stopped the run after the base and package versions were complete. The four without-one-piece versions were started again from the beginning with the same seeds. Nothing had been scored before the restart, and scoring ran once.
 - This test is spent. The package stays off by default. The 2026 weeks 15-18 table on or after January 13, 2027 is descriptive.
