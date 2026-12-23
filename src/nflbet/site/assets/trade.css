@@ -197,7 +197,8 @@
 /* profit by type */
 #app .kd{display:grid;grid-template-columns:118px minmax(0,1fr) 46px 54px;gap:10px;align-items:center;height:40px;padding:0 var(--pad)}
 #app .kd+.kd{border-top:1px solid var(--hair)}
-#app .kd b{text-align:right}
+#app .kd b{text-align:right;white-space:nowrap}
+#app .lb .kd{grid-template-columns:76px minmax(0,1fr) 66px 50px}
 #app .kd>i{position:relative;height:12px}
 #app .kd>i::before{content:"";position:absolute;left:var(--z);top:-6px;bottom:-6px;width:1px;background:var(--ax)}
 #app .kd>i>i{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#13774b,var(--up))}
@@ -329,7 +330,7 @@
 #app .ch{height:120px}
 #app .cols{display:grid;grid-template-columns:minmax(0,1fr) 520px;min-height:calc(100vh - 50px)}
 #app .cols>*+*{border-left:1px solid var(--hair)}
-#app .cols .acc{padding-top:16px}
+#app .cols .acc,#app .term .acc{padding-top:16px}
 #app .cols .pc{height:440px}
 #app .rs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 0;padding:12px 0 0}
 #app .rp svg{height:140px}

@@ -247,7 +247,7 @@ def test_plain_tables_stay_when_the_drawn_pages_fail(data, monkeypatch):
         raise KeyError("x")
     monkeypatch.setattr(trade, "payload", broken)
     h = page.html(data, NOW)
-    assert 'id="trade-data">{}<' in h and "could not be built" not in h and h.count('class="plain"') == 2
+    assert 'id="trade-data">{}<' in h and "could not be built" not in h and h.count('class="plain"') == 3
 
 
 def test_the_previous_dashboard_links_back(data, tmp_path):

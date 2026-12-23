@@ -529,3 +529,4 @@ html:not([data-calm]) .old .sheet[open]{animation-name:rise2}
 .old dialog::backdrop{background:#05070ab8}
 .old .sheet .tr,.old .sheet .axis,.old .sheet .axw{width:calc(100% - 60px)}.old select{max-width:min(100%,calc(100vw - 32px))}
 .old .ivh b,.old .kc dd,.old .row .p b,.old .sm b,.old .tri dd{font-stretch:100%;font-weight:650}
+.old .tx{background:none;border:0;padding:0;font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:var(--ring);text-underline-offset:3px}

@@ -25,14 +25,16 @@ const mark = (v, name) => `<i class="bl ${v.replace(/ /g, "")}" ${name ? `role="
 const chev = '<svg class="cv" width="14" height="9" viewBox="0 0 16 9" aria-hidden="true"><path d="M1 1l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 const right = '<svg class="cv" width="9" height="16" viewBox="0 0 9 16" aria-hidden="true"><path d="M1 1l7 7-7 7" fill="none" stroke="var(--soft)" stroke-width="2"/></svg>';
 const back = '<svg width="9" height="16" viewBox="0 0 9 16" aria-hidden="true"><path d="M8 1L1 8l7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
-const NAMES = {board: "This week", props: "Player props"};
+const NAMES = {board: "This week", props: "Player props", ats: "Spreads"};
+const term = () => wideQ.matches && S.tab !== "props";                              // a list with the open pick beside it
 const FROM = {props: "Player props", mix: "Props mix", ats: "Spreads", outliers: "Outliers"};
 const SAVED = when(D.end * 1e3);
 const COLS = `<p>Edge on a prop is the model's chance minus the chance the price needs. On a spread it is how many points better the best line is than ours.</p><p>Move is the change since the first price we saved at that sportsbook. Green means the market moved toward the pick.</p><p>Prices were saved ${SAVED} ET.</p>`;
 const NOTE = {
   board: `<p>None of these picks has passed a test on new games. Each one is what a tracker's own rules recorded, and none is a recommendation.</p>${COLS}`,
-  props: "<p>These picks have not passed a test on new games. The record uses the DraftKings price saved with each pick, 1 unit each.</p>"};
-const S = {tab: "board", view: "", inj: false, g: "", from: "", sort: "time", pick: null, book: "", hi: false, week: 0, weeks: false};
+  props: "<p>These picks have not passed a test on new games. The record uses the DraftKings price saved with each pick, 1 unit each.</p>",
+  ats: `<p>These sides have not passed a test on new games, and none is a recommendation. Our rating did not beat closing spreads from 2022 to 2025.</p>${COLS}`};
+const S = {tab: "board", view: "", inj: false, g: "", from: "", sort: "time", pick: null, book: "", hi: false, week: 0, weeks: false, rest: false};
 const color = v => v > 0 ? "u" : v < 0 ? "d" : "s";
 
 /* ---- every pick, ready to show ---- */
@@ -69,7 +71,7 @@ function spark(p) {
   const c = p.move > 0 ? UP : p.move < 0 ? DN : AX;
   return `<svg class="sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}V${H}H1Z" fill="url(#${p.move > 0 ? "sg" : p.move < 0 ? "sr" : "sn"})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
 }
-const row = (p, d) => `<button type="button" class="r" data-pick="${p.key}" ${wideQ.matches && S.tab === "board" && cur() && cur().key === p.key ? 'aria-current="true"' : ""}>${face(p)}<span class="n"><b>${esc(p.n)}</b><span>${esc(d || p.d || p.lab)}${p.f.map(f => `<span class="w">${esc(f)}</span>`).join("")}</span></span>${spark(p)}`
+const row = (p, d) => `<button type="button" class="r" data-pick="${p.key}" ${term() && cur() && cur().key === p.key ? 'aria-current="true"' : ""}>${face(p)}<span class="n"><b>${esc(p.n)}</b><span>${esc(d || p.d || p.lab)}${p.f.map(f => `<span class="w">${esc(f)}</span>`).join("")}</span></span>${spark(p)}`
   + `<span class="q"><b>${p.v ? mark(p.v, 1) : ""} ${odds(p.o)}</b>${val(p)}</span><b class="c">${odds(p.o)}</b><span class="bk">${p.v ? mark(p.v, 1) : ""}</span><span class="c ${color(p.move)}">${mvT(p)}</span>${eg(p, "c")}</button>`;
 const th = sorts => { const b = (k, t, c = "") => sorts ? `<button type="button" class="${c}" data-sort="${k}" aria-pressed="${S.sort === k}">${t}</button>` : `<span class="${c}">${t}</span>`;
   return wideQ.matches ? `<div class="th"><div class="l">${sorts ? b("time", "Kickoff") : "Pick"}</div><span></span><span class="c">${"Trend"}</span><span class="c">Price</span><span class="c">Sportsbook</span>${b("move", "Move", "c")}${b("edge", "Edge", "c")}</div>`
@@ -86,9 +88,9 @@ function order() {
   const by = (a, b) => (b[k] == null ? -1e9 : b[k]) - (a[k] == null ? -1e9 : a[k]);
   return [{t: "Spreads", p: on.filter(isS).sort(by)}, {t: "Player props", p: on.filter(p => !isS(p)).sort(by)}].filter(g => g.p.length);
 }
-const list = () => S.tab === "board" ? order().flatMap(g => g.p) : D.props.open;
+const list = () => S.tab === "board" ? order().flatMap(g => g.p) : S.tab === "ats" ? groups().flatMap(g => g[1]) : D.props.open;
 const cur = () => { const l = list(); return S.pick ? l.find(p => p.key === S.pick) || every(S.pick) || l[0] : S.tab === "board" && (S.g && !S.from && D.spreads.find(p => p.g === S.g) || l.find(p => !isS(p))) || l[0]; };
-const every = k => S.tab === "board" ? ALL.get(k) || D.picks.find(p => p.src.props === k) : D.props.open.find(p => p.key === k);
+const every = k => S.tab === "ats" ? D.spreads.find(p => p.key === k) : S.tab === "board" ? ALL.get(k) || D.picks.find(p => p.src.props === k) : D.props.open.find(p => p.key === k);
 function strip() { return `<div class="gs ${S.g ? "" : "no"}" role="group" aria-label="Game"><button type="button" data-game="" aria-pressed="${!S.g}">All</button>${D.games.map(g => { const [a, h] = g.id.split("-"); return `<button type="button" data-game="${g.id}" aria-pressed="${S.g === g.id}" aria-label="${names(g.id)}, ${when(g.at)}">${tile(a)}${tile(h)}</button>`; }).join("")}</div>`; }
 const BK = ["DraftKings", "FanDuel", "Novig", "Kalshi", "Polymarket US"];
 const cost = o => o < 0 ? -o / (100 - o) : 100 / (100 + o);
@@ -191,7 +193,7 @@ const both = p => { const o = isS(p) ? null : (S.tab === "props" ? D.games.flatM
 /* the tracker's own page of details: why it was picked, the news on it and what else was recorded */
 const from = p => `<div class="fr2">${Object.entries(p.src).map(([s, id]) => `<button type="button" class="ln" data-open="${id}">${FROM[s]} details${right}</button>`).join("")}</div>`;
 const also = p => { const g = D.games.find(q => q.id === p.g), l = g ? g.p.filter(q => !isS(q) && !q.hi) : []; return l.length ? `<div class="sec"><div class="sh"><h2>Player props in this game</h2></div>${l.map(q => row(q)).join("")}</div>` : ""; };
-const panes = p => p ? `<div id="mid">${center(p)}${isS(p) ? also(p) + hurt(p.g) : last(p)}</div><div id="rt">${depth(p)}${books(p)}${from(p)}</div>` : "<div></div><div></div>";
+const panes = p => p ? `<div id="mid">${center(p)}${isS(p) ? also(p) + hurt(p.g) : last(p)}</div><div id="rt">${depth(p)}${books(p)}${from(p)}${S.tab === "ats" ? byLabel() : ""}</div>` : `<div></div><div id="rt">${S.tab === "ats" ? byLabel() : ""}</div>`;
 function sheet(p) {
   const l = list(), i = l.indexOf(p);
   return `<div class="bk2"><button type="button" data-back>${back}${NAMES[S.tab]}</button><h1 tabindex="-1" style="position:absolute;clip-path:inset(50%)">${esc(p.n)}</h1><div><button type="button" data-go="-1" aria-label="Previous pick" ${i > 0 ? "" : "disabled"}><span style="transform:rotate(180deg)">${chev}</span></button><button type="button" data-go="1" aria-label="Next pick" ${i >= 0 && i < l.length - 1 ? "" : "disabled"}>${chev}</button></div></div>${center(p)}${depth(p)}${books(p)}${isS(p) ? also(p) + hurt(p.g) : last(p)}${from(p)}`;
@@ -214,9 +216,9 @@ function plot(box, o) {
   const tag = (yy, t, c) => `<rect x="${W - Rr + 6}" y="${(yy - 11).toFixed(1)}" width="${Rr - 8}" height="22" fill="${c}"/><text class="tg" x="${W - Rr + 12}" y="${(yy + 4.5).toFixed(1)}" style="fill:var(--${c === LN ? "onl" : "bg"})">${t}</text>`;
   if (o.level != null) s += `<path d="M${L} ${y(o.level).toFixed(1)}H${W - Rr + 6}" stroke="${LN}" stroke-width="2"/><text x="${L}" y="${(y(o.level) + (y(o.level) < 30 ? 18 : -7)).toFixed(1)}" style="fill:${LT};font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:5px">${o.name}</text>` + tag(ly, o.fmt(o.level), LN);
   if (o.gap && Math.abs(y(e[1]) - y(o.level)) > 46) s += `<text class="gap" x="${(L + (W - L - Rr) / 2).toFixed(1)}" y="${((y(e[1]) + y(o.level)) / 2 + 6).toFixed(1)}" text-anchor="middle" style="fill:${o.good ? UP : DN}">${o.gap}</text>`;
-  if (o.vol) { const yv = H - 58, mv = Math.max(...o.vol.map(Math.abs)), bw = (W - L - Rr) / o.vol.length; s += `<g class="vl"><path d="M${L} ${yv}H${W - Rr}" stroke="var(--ax)"/>${o.vol.map((v, i) => { const h = Math.abs(v) / mv * 26; return `<rect class="${v > 0 ? "p" : "m"}" style="--k:${i}" x="${(x(i) + bw * .16).toFixed(1)}" y="${(v > 0 ? yv - h : yv).toFixed(1)}" width="${(bw * .68).toFixed(1)}" height="${h.toFixed(1)}" fill="${v > 0 ? UP : DN}"/>`; }).join("")}</g>`; }
+  if (o.vol) { const yv = H - 58, V = o.vol.map((v, i) => typeof v === "number" ? [i, i + 1, v] : v), mv = Math.max(...V.map(q => Math.abs(q[2]))); s += `<g class="vl"><path d="M${L} ${yv}H${W - Rr}" stroke="var(--ax)"/>${V.map(([v0, v1, v], i) => { const bw = x(v1) - x(v0), h = Math.abs(v) / mv * 26; return `<rect class="${v > 0 ? "p" : "m"}" style="--k:${i}" x="${(x(v0) + bw * .16).toFixed(1)}" y="${(v > 0 ? yv - h : yv).toFixed(1)}" width="${(bw * .68).toFixed(1)}" height="${h.toFixed(1)}" fill="${v > 0 ? UP : DN}"/>`; }).join("")}</g>`; }
   if (m) s += tag(ty, o.fmt(e[1]), m.c);
-  if (o.exp) { const q = o.exp[o.exp.length - 1]; s += `<path d="${o.exp.map((z, i) => (i ? "L" : "M") + x(z[0]).toFixed(1) + " " + y(z[1]).toFixed(1)).join("")}" fill="none" stroke="${LN}" stroke-width="2" stroke-dasharray="5 5"/><text x="${(x(q[0] * .7)).toFixed(1)}" y="${(y(o.exp[Math.round((o.exp.length - 1) * .7)][1]) - 12).toFixed(1)}" text-anchor="end" style="fill:${LT};font-weight:600">Model expected</text>` + tag(y(q[1]), o.fmt(q[1]), LN); }
+  if (o.exp) { const q = o.exp[o.exp.length - 1]; s += `<path d="${o.exp.map((z, i) => (i ? "L" : "M") + x(z[0]).toFixed(1) + " " + y(z[1]).toFixed(1)).join("")}" fill="none" stroke="${LN}" stroke-width="2" stroke-dasharray="5 5"/><text x="${(x(q[0] * .7)).toFixed(1)}" y="${(y(o.exp[Math.round((o.exp.length - 1) * .7)][1]) - 12).toFixed(1)}" text-anchor="end" style="fill:${LT};font-weight:600">${o.expName || "Model expected"}</text>` + tag(y(q[1]), o.fmt(q[1]), LN); }
   box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}<g class="cr"></g></svg>`;
   if (o.logos) { let ys = o.lines.map(l => ({v: l.v, y: y(l.p[l.p.length - 1][1]), on: l.on})).sort((a, b) => a.y - b.y); ys.forEach((q, i) => { if (i && q.y - ys[i - 1].y < 20) q.y = ys[i - 1].y + 20; }); const ex = ys[ys.length - 1].y - (H - B - 4); if (ex > 0) ys.forEach(q => { q.y -= ex; }); box.insertAdjacentHTML("beforeend", ys.map(q => `<i class="bl lg ${q.v.replace(/ /g, "")}" style="left:${W - Rr - 16}px;top:${q.y.toFixed(1)}px" aria-hidden="true"></i>`).join("")); }
   if (m && !calm.matches && o.anim) box.querySelectorAll(".draw").forEach(d => { d.style.strokeDasharray = "1 1"; d.animate([{strokeDashoffset: 1}, {strokeDashoffset: 0}], {duration: o.anim, easing: "ease-out"}).onfinish = () => { d.style.strokeDasharray = ""; }; });
@@ -258,6 +260,30 @@ function drawEq(anim = 900) {
   const E = D.props.eq, pts = [[0, 0], ...E.map((q, i) => [i + 1, q[4]])], mvEl = document.getElementById("mv"), base = mvEl.innerHTML, ticks = [[0, "Week " + E[0][0]], [E.length, "Week " + E[E.length - 1][0]]];
   plot(box, {x: [0, E.length], lines: [{p: pts, on: true, c: D.props.units >= 0 ? UP : DN}], level: null, base: 0, vol: E.map(q => q[3]), exp: [[0, 0], ...E.map((q, i) => [i + 1, q[5]])], fmt: v => sgn(v, 2), grid: (lo, hi) => { const o = [], g = [.5, 1, 2, 5].find(q => (hi - lo) / q <= 6) || 10; for (let v = Math.ceil(lo / g) * g; v <= hi; v += g) if (Math.abs(v - D.props.units) > g * .3 && Math.abs(v - E[E.length - 1][5]) > g * .3) o.push([v, v === 0 ? "0" : sgn(v, g < 1 ? 1 : 0)]); return o; }, ticks, pad: .3, dots: false, anim,
     say: i => { const q = E[i - 1]; mvEl.innerHTML = i < 1 || !q ? base : `<b class="${color(q[3])}">${sgn(q[3], 2)}</b> ${esc(q[1])}, ${esc(q[2])}, week ${q[0]}`; }});
+}
+
+/* ---- spreads ---- */
+const SHOWN = ["Bet Now", "Wait", "Monitor"];
+const MEAN = {"Bet Now": "The best line is at least 1 point better than ours, crosses 3 or 7 and is at least as good as the exchanges, and both starting quarterbacks are clear.", Wait: "It meets Bet Now, but a starting quarterback is listed as questionable or worse.", Monitor: "The best line is at least 1.5 points better than ours, or 1 point across 3 or 7, but misses part of Bet Now.", "No Value": "The best line is less than 1 point better than ours, or less than 1.5 without crossing 3 or 7."};
+D.spreads.sort((a, b) => (b.gap || 0) - (a.gap || 0));
+const groups = () => { const rest = D.spreads.filter(p => !SHOWN.includes(p.lab)), l = SHOWN.map(k => [k, D.spreads.filter(p => p.lab === k)]); if (S.rest) [...new Set(rest.map(p => p.lab))].forEach(k => l.push([k, rest.filter(p => p.lab === k)])); return l.filter(g => g[1].length); };
+const bars = K => { const hi = Math.max(0, ...K.map(q => q[3])), lo = Math.min(0, ...K.map(q => q[3])), X = v => (v - lo) / (hi - lo || 1) * 100; return K.map(q => `<div class="kd"><span>${esc(q[0])}</span><i style="--z:${X(0).toFixed(1)}%"><i class="${q[3] < 0 ? "d" : ""}" style="left:${X(Math.min(0, q[3])).toFixed(1)}%;width:${Math.abs(X(q[3]) - X(0)).toFixed(1)}%"></i></i><b>${q[1]}–${q[2]}${q[4] ? "–" + q[4] : ""}</b><b class="${color(q[3])}">${sgn(q[3], 2)}</b></div>`).join(""); };
+const byLabel = () => { const A = D.ats; return !A || !A.labs.some(q => q[1] + q[2]) ? "" : `<div class="sec lb"><div class="sh"><h2>Units by label</h2>${info(`<p>1 unit each at the number and price recorded across five sportsbooks. No Value games are graded for reference only.</p>${A.labs.filter(q => q[5] != null).map(q => `<p>${q[0]} beat the closing line by ${sgn(q[5], 2)} points on average.</p>`).join("")}`, "")}</div>${bars(A.labs)}</div>`; };
+function spreads() {
+  const A = D.ats, rest = D.spreads.filter(p => !SHOWN.includes(p.lab)).length;
+  if (!A) return head("ats") + '<p class="nt">No runs yet. An S1 run, started by hand, records the week\'s games.</p>';
+  const acc = `<div class="acc"><p class="big">${A.W}–${A.L}${A.P ? "–" + A.P : ""}</p><div class="rt"><span><b class="${color(A.units)}">${sgn(A.units, 2)} units${A.roi == null ? "" : `, ${sgn(A.roi)}%`}</b> on Bet Now this season</span>${info(`${A.lo == null ? "" : `<p>${A.lo <= 0 && A.hi >= 0 ? "Luck can explain this. " : ""}The 95% range for the true return is ${sgn(A.lo, 0)}% to ${sgn(A.hi, 0)}%.</p>`}<p>The season test uses Bet Now games only. It needs 30 games in 10 weeks and has ${A.W + A.L + A.P} in ${A.weeks}.</p>`, "")}</div></div>`;
+  const t = acc + (D.spreads.length ? th(0) : '<p class="nt">No spread is recorded for a game still to come.</p>') + groups().map(([l, ps]) => `<div class="gp">${esc(l)}${MEAN[l] ? info(`<p>${MEAN[l]}</p>`, "") : ""}</div>${ps.map(p => row(p, brief(p.at))).join("")}`).join("")
+    + (rest ? `<button type="button" class="mo" data-rest aria-expanded="${S.rest}"><span>${S.rest ? "Hide" : "Show"} ${some(rest, "game")} with no value</span>${chev}</button>` : "")
+    + (A.eq.length ? `<div class="sec"><div class="sh"><h2>Bet Now units this season</h2><span id="mv2"></span></div><div class="pc" id="eqs" role="img" aria-label="Units after each of ${A.eq.length} Bet Now games, ending at ${sgn(A.units, 2)}"></div></div>` : "") + (wideQ.matches ? "" : byLabel());
+  return head("ats") + (wideQ.matches ? `<div class="term"><div id="list">${t}</div>${panes(cur())}</div>` : `<div id="list">${t}</div>`);
+}
+function drawSpreads(anim = 900) {
+  const box = document.getElementById("eqs"); if (!box) return;
+  const E = D.ats.eq, mv = document.getElementById("mv2");
+  plot(box, {x: [0, E.length], lines: [{p: [[0, 0], ...E.map((q, i) => [i + 1, q[3]])], on: true, c: D.ats.units >= 0 ? UP : DN}], level: null, base: 0, vol: E.map(q => q[2]), fmt: v => sgn(v, 2), pad: .3, anim, ticks: [[0, "Week " + E[0][0]], [E.length, "Week " + E[E.length - 1][0]]],
+    grid: (lo, hi) => { const o = [], g = [1, 2, 5].find(q => (hi - lo) / q <= 6) || 10; for (let v = Math.ceil(lo / g) * g; v <= hi; v += g) o.push([v, v === 0 ? "0" : sgn(v, 0)]); return o; },
+    say: i => { const q = E[i - 1]; mv.innerHTML = i < 1 || !q ? "" : `<b class="${color(q[2])}">${sgn(q[2], 2)}</b> ${esc(q[1])}, week ${q[0]}`; }});
 }
 
 /* ---- replay ---- */
@@ -335,28 +361,28 @@ function play(on) {
 }
 
 /* ---- routes ---- */
-const hash = () => S.week ? `props/week-${S.week}` : S.pick && (S.open || wideQ.matches && S.tab === "board" && !S.view) ? `${S.tab}/pick-${S.pick}` : S.tab === "board" ? ["board", S.view, S.g].filter(Boolean).join("/") : S.tab;
+const hash = () => S.week ? `props/week-${S.week}` : S.pick && (S.open || term() && !S.view) ? `${S.tab}/pick-${S.pick}` : S.tab === "board" ? ["board", S.view, S.g].filter(Boolean).join("/") : S.tab;
 function read(h) {
   const [t, ...rest] = h.split("/"), tail = rest.join("/"), m = /^week-(\d+)$/.exec(tail);
   Object.assign(S, {tab: NAMES[t] ? t : "board", pick: null, open: false, week: 0});
   if (S.tab === "props" && m && D.props.weeks.some(w => w.w === +m[1])) S.week = +m[1];
-  else if (tail.startsWith("pick-") && every(tail.slice(5))) { const p = every(tail.slice(5)); S.pick = p.key; S.open = true; if (p.hi) S.hi = true; if (S.g && p.g !== S.g) S.g = ""; if (S.from && !HAS[S.from](p)) S.from = ""; }
+  else if (tail.startsWith("pick-") && every(tail.slice(5))) { const p = every(tail.slice(5)); S.pick = p.key; S.open = true; if (p.hi) S.hi = true; if (S.tab === "ats" && !SHOWN.includes(p.lab)) S.rest = true; if (S.g && p.g !== S.g) S.g = ""; if (S.from && !HAS[S.from](p)) S.from = ""; }
   else if (S.tab === "board" && !tail.startsWith("pick-")) { S.view = rest.find(q => q === "prices" || q === "map") || ""; S.g = rest.find(q => D.games.some(g => g.id === q)) || ""; }
 }
 const save = () => { try { history.replaceState(history.state, "", "#" + hash()); } catch (e) {} };
 let auto = false, inside = false, shownAs = "";
 const morph = (f, before) => { if (!document.startViewTransition || calm.matches || wideQ.matches) return f(); before && before(); document.startViewTransition(() => { f(); main.firstElementChild.classList.add("vt"); }).finished.finally(() => { main.querySelectorAll("[style*=view-transition-name]").forEach(e => { e.style.viewTransitionName = ""; }); }); };
-const y0 = {}, page = () => S.tab + S.week + (S.open && !(wideQ.matches && S.tab === "board") ? "p" : "");
+const y0 = {}, page = () => S.tab + S.week + (S.open && !term() ? "p" : "");
 function render(fresh, anim) {
   R = null;
-  const alone = S.open && S.pick && (!wideQ.matches || S.tab === "props");
-  main.innerHTML = `<div class="${fresh ? "view" : ""}">${S.week ? replay() : alone ? sheet(cur()) : {board, props}[S.tab]()}</div>`;
+  const alone = S.open && S.pick && !term();
+  main.innerHTML = `<div class="${fresh ? "view" : ""}">${S.week ? replay() : alone ? sheet(cur()) : {board, props, ats: spreads}[S.tab]()}</div>`;
   document.title = `${S.week ? "Week " + S.week + " replay" : S.open && cur() ? cur().n : NAMES[S.tab]}, NFL betting research`;
   root.classList.toggle("one", !!(S.week || alone)); root.classList.toggle("replay", !!S.week);
   const n = document.getElementById("note"); n.innerHTML = wideQ.matches ? info(NOTE[S.tab]) : "";
   if (S.week) { startReplay(auto && !calm.matches); auto = false; }
   if (fresh) main.querySelectorAll(".r,.o[data-pick]").forEach((e, i) => e.style.setProperty("--i", i));
-  drawMap(); drawPick(anim); drawEq(fresh ? 1100 : 0);
+  drawMap(); drawPick(anim); drawEq(fresh ? 1100 : 0); drawSpreads(fresh ? 1100 : 0);
 }
 function route(h) {
   const was = shownAs; read(h); shownAs = page(); render(true);
@@ -372,7 +398,7 @@ function go(h) {
 function leave() { if (R) R.on = false; R = null; shownAs = ""; main.innerHTML = ""; document.getElementById("note").innerHTML = ""; root.classList.remove("one", "replay"); }
 addEventListener("scroll", () => { if (shownAs) y0[shownAs] = scrollY; }, {passive: true});
 wideQ.addEventListener("change", () => { if (!shownAs) return; shownAs = page(); render(); });
-let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (!shownAs) return; if (R) paint(); drawMap(); drawPick(0); drawEq(0); }, 120); });
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (!shownAs) return; if (R) paint(); drawMap(); drawPick(0); drawEq(0); drawSpreads(0); }, 120); });
 setInterval(() => document.querySelectorAll("[data-left]").forEach(e => { e.textContent = left(e.dataset.left); }), 2e4);
 
 const side = anim => { const p = cur(), m = document.getElementById("mid"), r = document.getElementById("rt"), x = document.createElement("div"); x.innerHTML = panes(p); m.innerHTML = x.children[0].innerHTML; r.innerHTML = x.children[1].innerHTML; m.scrollTop = 0; drawPick(anim); };
@@ -387,13 +413,15 @@ document.addEventListener("click", ev => {
   const b = ev.target.closest("button,a");
   if (!ev.target.closest(".un")) closeTips();
   if (!b || !b.closest("#app,#note")) return;
-  const d = b.dataset, terminal = wideQ.matches && S.tab === "board";
+  const d = b.dataset, terminal = term();
   if (b.hasAttribute("data-tip")) { const t = b.nextElementSibling, on = t.hidden; closeTips(t); t.hidden = !on; b.setAttribute("aria-expanded", on); if (on) { t.style.transform = ""; const r = t.getBoundingClientRect(), box = b.closest("#list") ? b.closest("#list").getBoundingClientRect().left : 0; if (r.left < box + 12) t.style.transform = `translateX(${box + 12 - r.left}px)`; } }
   else if ("game" in d) { S.g = d.game; S.pick = null; S.open = false; save(); flip(() => { if (wideQ.matches) render(false, 500); else { relist(1); main.querySelector(".gs").className = "gs " + (S.g ? "" : "no"); main.querySelectorAll(".gs button").forEach(e => e.setAttribute("aria-pressed", e.dataset.game === S.g)); } }); const f = main.querySelector(`.gs [data-game="${S.g}"]`); f.focus({preventScroll: true}); }
   else if (d.sort) { S.sort = d.sort; flip(() => relist(1)); main.querySelector(`[data-sort="${d.sort}"]`).focus({preventScroll: true}); }
   else if ("view" in d) { S.view = d.view; S.pick = null; if (S.sort === "move") S.sort = "time"; save(); shownAs = page(); render(true, 500); main.querySelector(`[data-view="${d.view}"]`).focus({preventScroll: true}); }
   else if (b.hasAttribute("data-inj")) { S.inj = !S.inj; if (terminal) { const t = document.getElementById("mid").scrollTop; side(0); document.getElementById("mid").scrollTop = t; } else if (document.getElementById("list")) relist(); else { const y = scrollY; render(false, 0); scrollTo(0, y); } main.querySelector("[data-inj]").focus({preventScroll: true}); }
-  else if (d.pick && terminal && S.view) { S.view = ""; S.pick = d.pick; S.open = false; save(); render(true, 500); const e = main.querySelector(".r[aria-current]"); e && e.scrollIntoView({block: "center"}); }
+  else if (b.hasAttribute("data-rest")) { S.rest = !S.rest; if (!S.rest && S.pick && !list().some(p => p.key === S.pick)) S.pick = null; const l = document.getElementById("list"), y = l.scrollTop, z = scrollY; render(false, 0); document.getElementById("list").scrollTop = y; scrollTo(0, z); main.querySelector("[data-rest]").focus({preventScroll: true}); }
+  else if (d.pick && S.tab === "ats" && !every(d.pick)) { S.book = ""; inside = false; S.g = ""; S.from = ""; location.hash = `board/pick-${d.pick}`; }
+  else if (d.pick && terminal && S.tab === "board" && S.view) { S.view = ""; S.pick = d.pick; S.open = false; save(); render(true, 500); const e = main.querySelector(".r[aria-current]"); e && e.scrollIntoView({block: "center"}); }
   else if (d.pick && terminal) select(d.pick);
   else if (d.pick) { S.book = ""; inside = true; const f = b.querySelector(".tl"); morph(() => { if (f) f.style.viewTransitionName = ""; location.hash = `${S.tab}/pick-${d.pick}`; route(`${S.tab}/pick-${d.pick}`); const i = main.querySelector(".he img,.mu .tl"); if (i) i.style.viewTransitionName = "face"; }, () => { if (f) f.style.viewTransitionName = "face"; }); }
   else if (d.book) { S.book = d.book; if (terminal) { side(350); } else { const y = scrollY; render(false, 350); scrollTo(0, y); } const f = main.querySelector(`[data-book="${d.book}"]`); f && f.focus({preventScroll: true}); }
@@ -408,7 +436,7 @@ document.addEventListener("click", ev => {
 /* next and previous pick: from the arrows on a phone, from the keyboard on a laptop */
 function step(n) {
   const l = list(), i = l.indexOf(cur()), p = l[i + n]; if (!p) return;
-  if (wideQ.matches && S.tab === "board") { select(p.key); const e = main.querySelector(".r[aria-current]"); e.focus({preventScroll: true}); e.scrollIntoView({block: "nearest"}); }
+  if (term()) { select(p.key); const e = main.querySelector(".r[aria-current]"); e.focus({preventScroll: true}); e.scrollIntoView({block: "nearest"}); }
   else { S.pick = p.key; S.book = ""; save(); render(true, 500); scrollTo(0, 0); }
 }
 document.addEventListener("pointerover", ev => { const b = ev.target.closest && ev.target.closest("[data-pick]"), q = b && every(b.dataset.pick); if (q && photo(q)) new Image().src = photo(q); });
@@ -419,7 +447,7 @@ document.addEventListener("keydown", ev => {
   const k = ev.key;
   if (k === "Escape") { if (document.querySelector(".tip:not([hidden])")) closeTips(); else if (S.week) location.hash = "props"; else { const b = main.querySelector("[data-back]"); b && b.click(); } return; }
   const n = {ArrowDown: 1, j: 1, ArrowUp: -1, k: -1}[k];
-  if (n && wideQ.matches && !S.view && S.tab === "board") { ev.preventDefault(); step(n); }
+  if (n && term() && !(S.tab === "board" && S.view)) { ev.preventDefault(); step(n); }
 });
-return {tabs: Object.keys(NAMES), go, leave, has: k => D.picks.some(p => p.key === k || p.src.props === k), ready: Promise.all([document.fonts.load("650 100px Line Sans"), document.fonts.load("450 15px Line Sans")])};
+return {tabs: Object.keys(NAMES), go, leave, plot, has: k => D.picks.some(p => p.key === k || p.src.props === k) || D.spreads.some(p => p.key === k), ready: Promise.all([document.fonts.load("650 100px Line Sans"), document.fonts.load("450 15px Line Sans")])};
 })();

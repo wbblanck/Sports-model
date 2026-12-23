@@ -72,6 +72,7 @@ class Ctx:
         self.records: dict[str, dict] = {}  # menu: tab -> {rec, state, open}
         self.s1: list[dict] = []           # every official S1 pick this season, for site/trade
         self.spreads: list[dict] = []      # this week's spread rows, for site/trade
+        self.ats = None                    # the season record of the spread labels, for site/trade
         self._per = None
         self._trend = None
 
@@ -342,25 +343,27 @@ def lab(t: str) -> str:
 def ats(c: Ctx) -> str:
     d = c.d
     runs, rec, yv = d["ats_runs"], d["ats_rec"], d.get("ats_yv")
-    out = P.head("Spreads", "For each game our rating picks a side, then finds the best number for it. The gap is how many points better that number is than our own line.", [UNVAL, P.badge("Record only")])
+    title, line, tags = "Spreads", "For each game our rating picks a side, then finds the best number for it. The edge is how many points better that number is than our own line.", [UNVAL, P.badge("Record only")]
     if not runs.height:
-        return out + P.empty("No runs yet. An S1 run, started by hand, records the week's games.")
+        return plain(title, line, tags, P.empty("No runs yet. An S1 run, started by hand, records the week's games."))
     g = rec.filter(pl.col("result_ats").is_in(["W", "L", "P"])) if rec.height else rec
     by = []
     for lb in ("Bet Now", "Wait", "Monitor", "No Value"):
         x = g.filter(pl.col("label") == lb)
         w, l, p = (int((x["result_ats"] == k).sum()) for k in ("W", "L", "P"))
         clv = x["clv"].cast(pl.Float64).drop_nulls()
-        u = float(x["units"].cast(pl.Float64).sum())
-        by.append({"lab": lb, "w": w, "l": l, "p": p, "n": w + l, "u": u, "clv": float(clv.mean()) if clv.len() else None})
+        by.append({"lab": lb, "w": w, "l": l, "p": p, "n": w + l, "u": float(x["units"].cast(pl.Float64).sum()), "clv": float(clv.mean()) if clv.len() else None})
     bn = by[0]
     cl_ = Pt.cell([{"game": r["game_id"], "result": r["result_ats"], "profit": float(r["units"]), "stake": 1.0} for r in g.filter(pl.col("label") == "Bet Now", pl.col("result_ats") != "P").iter_rows(named=True)]) if g.height else Pt.cell([])
     wk = int(runs["week"].cast(pl.Int64).max())
     bnw = g.filter(pl.col("label") == "Bet Now")["week"].n_unique()
-    out += P.evidence(P.record(bn["w"], bn["l"], bn["p"]), "Bet Now games, 2026 season",
-                      [("Units", P.signed(bn["u"], 2), "1 unit each, at the recorded number and price"), ("Beat the close by", P.signed(bn["clv"], 2) + " pts" if bn["clv"] is not None else "–", "mean, against nflverse's closing spread"),
-                       ("Backtest", "No edge", "the rating does not beat closing spreads, 2022 to 2025")], (cl_["roi"], cl_["lo"], cl_["hi"], "Range resamples games."),
-                      foot=P.meter("Bet Now games graded", bn["n"] + bn["p"], 30) + P.meter("Weeks", bnw, 10) + '<p class="cap">The season-end test uses Bet Now games only.</p>')
+    p100 = lambda v, k=0: None if v is None else round(v * 100, k)
+    eq, got = [], 0.0
+    for r in g.filter(pl.col("label") == "Bet Now").sort("start_time", "game_id").iter_rows(named=True) if g.height else ():
+        got += float(r["units"])
+        eq.append([int(r["week"]), f'{r["side"]} {P.minus(D.fmt_line(D.side_view(r["best_line"], r["side_is_home"] in (True, "true"))))}, {r["away"]} at {r["home"]}', round(float(r["units"]), 2), round(got, 2)])
+    c.ats = {"W": bn["w"], "L": bn["l"], "P": bn["p"], "units": round(bn["u"], 2), "roi": p100(cl_["roi"], 1), "lo": p100(cl_["lo"]), "hi": p100(cl_["hi"]), "weeks": bnw, "eq": eq,
+             "labs": [[b["lab"], b["w"], b["l"], round(b["u"], 2), b["p"], None if b["clv"] is None else round(b["clv"], 2)] for b in by]}
     cur = runs.filter(pl.col("week").cast(pl.Int64) == wk)
     latest = cur.sort("run_utc", descending=True).unique("game_id", keep="first").sort(["start_time", "game_id"]).to_dicts()
     yvi: dict = {}
@@ -374,49 +377,37 @@ def ats(c: Ctx) -> str:
         h = r["side_is_home"] in (True, "true")
         r["_h"], r["_fair"], r["_best"], r["_cons"], r["_exch"] = h, D.side_view(r["fair"], h), None if r.get("_yv") == "none" else D.side_view(r["best_line"], h), D.side_view(r.get("consensus"), h), D.side_view(r.get("exchange"), h)
     c.spreads = latest
-    rows = "".join(ats_row(c, r, graded.get(r["game_id"])) for r in latest)
+    rows = [ats_row(c, r, graded.get(r["game_id"])) for r in latest]
+    past = [x for x, r in zip(rows, latest) if c.started(r["start_time"])]
     counts = {lb: sum(r["label"] == lb and not c.started(r["start_time"]) for r in latest) for lb in D.LABEL_ORDER}
     legend = '<ul class="labs">' + "".join(f'<li>{lab(k)}<b>{counts[k]}</b><span>{esc(D.LABEL_MEANS[k])}</span></li>' for k in D.LABEL_ORDER if counts[k] or k != D.YV_NO_LINE) + "</ul>"
-    key_ = ('<p class="key"><span><i class="k0"></i>The line: our own number for the game</span><span><i class="k2"></i>Best number you can get, points better than ours</span>'
-            '<span><i class="k1"></i>Market consensus</span><span><i class="kn">3</i>Where the margin 3 or 7 falls</span></p>')
-    ax = '<div class="g axg"><span class="l"></span><span class="t">' + P.axis(GAP, lambda v: P.signed(v, 0), "Worse than our number", "Better than our number") + "</span></div>"
-    out += P.section(f"Week {wk}", key_ + f'<ul class="rows">{rows}</ul>{ax}',
-                     f'<p>Every number is from the side our rating backs: −3 means it gives three points.</p><p>Labels use the best number at your venues ({esc(D.YV_VENUES)}). Tap a game for the official five-book number.</p>'
-                     f'<p>Latest run {when(cur["run_utc"].max())} ET.</p>', sid="games")
-    out += P.section("What the labels mean", legend, "<p>Labels follow rules written before the season. They are tracker records, not recommendations.</p>")
-    out += P.section("Record by label", P.table(["Label", "Record", "Units", "Beat the close by"], [[lab(b["lab"]) + (P.badge("n<30", "thin") if b["n"] < 30 else ""), P.record(b["w"], b["l"], b["p"]), P.signed(b["u"], 2), P.signed(b["clv"], 2) + " pts" if b["clv"] is not None else "–"] for b in by], 1, "", ["dim" if b["n"] < 30 else "" for b in by]),
-                     "<p>At the recorded best number and price, official five-book tracker. No Value games are graded for reference only.</p>")
+    cols = ["Side", "Label", "Game", "Kickoff (ET)", "Price", "Edge", "Result"]
+    body = (f'<p class="lead"><b>{P.record(bn["w"], bn["l"], bn["p"])}</b> on Bet Now games, {pct(cl_["roi"])} per $1 staked this season{f", 95% range {P.span_text(cl_['lo'], cl_['hi'])}" if cl_["lo"] is not None else ""}.</p>'
+            + P.table(cols, rows, 4))
+    more = P.section("What the labels mean", legend, "<p>Labels follow rules written before the season. They are tracker records, not recommendations.</p>")
+    if past:
+        more += P.section("Games already started this week", P.table(cols, past, 4))
+    more += P.section("Record by label", P.table(["Label", "Record", "Units", "Beat the close by"], [[lab(b["lab"]) + (P.badge("n<30", "thin") if b["n"] < 30 else ""), P.record(b["w"], b["l"], b["p"]), P.signed(b["u"], 2), P.signed(b["clv"], 2) + " pts" if b["clv"] is not None else "–"] for b in by], 1, "", ["dim" if b["n"] < 30 else "" for b in by]),
+                      "<p>At the recorded best number and price, official five-book tracker, against nflverse's closing spread. No Value games are graded for reference only.</p>")
+    more += P.section("The season test", '<div class="say">' + P.meter("Bet Now games graded", bn["n"] + bn["p"], 30) + P.meter("Weeks", bnw, 10) + '<p class="cap">The season-end test uses Bet Now games only. In the backtest the rating does not beat closing spreads, 2022 to 2025.</p></div>')
     c.records["ats"] = {"rec": P.record(bn["w"], bn["l"], bn["p"]), "open": sum(1 for r in latest if not c.started(r["start_time"]) and r["label"] in ("Bet Now", "Wait", "Monitor"))}
-    return out + P.appendix(f'<ul class="why"><li>Expected closing-line value is the part of the gap the line has moved toward the rating by kickoff in the past: 0.235 times the gap. The rating does not beat closing spreads (2022 to 2025 backtest); its case is closing-line value from opening lines (2008 to 2024).</li>'
-                            f'<li>Your-venues labels apply the same rules at the best number at {esc(D.YV_VENUES)}, at −120 or cheaper with $10 behind it.</li><li>Rules: {link("docs/ats_live_rules.md", "live rules")}, {link("docs/your_venues_rules.md", "your venues")}, {link("docs/ats_declaration.md", "declaration")}.</li></ul>')
+    more += P.appendix(f'<ul class="why"><li>Every number is from the side our rating backs: −3 means it gives three points. Labels use the best number at your venues ({esc(D.YV_VENUES)}). A game\'s details show the official five-book number. Latest run {when(cur["run_utc"].max())} ET.</li>'
+                       "<li>Expected closing-line value is the part of the edge the line has moved toward the rating by kickoff in the past: 0.235 times the edge. The rating does not beat closing spreads (2022 to 2025 backtest); its case is closing-line value from opening lines (2008 to 2024).</li>"
+                       f'<li>Your-venues labels apply the same rules at the best number at {esc(D.YV_VENUES)}, at −120 or cheaper with $10 behind it.</li><li>Rules: {link("docs/ats_live_rules.md", "live rules")}, {link("docs/your_venues_rules.md", "your venues")}, {link("docs/ats_declaration.md", "declaration")}.</li></ul>')
+    return plain(title, line, tags, body) + about("Rules, the season test and sources", more)
 
 
-GAP = 6.0            # right edge of the spread track: six points better than our number
-
-
-def ats_row(c: Ctx, r: dict, g: dict | None) -> str:
+def ats_row(c: Ctx, r: dict, g: dict | None) -> list[str]:
+    """One game as table cells, with its details panel, search entry and place on the board."""
     st, h, fair, best, cons = c.started(r["start_time"]), r["_h"], r["_fair"], r["_best"], r["_cons"]
     rid = f'ats-{r["game_id"]}'
     od = num(r.get("best_odds"))
     res = (g or {}).get("result_ats")
     state = P.result(res if res in ("W", "L", "P") else None, True) if st else ""
     gap = num(r.get("gap"))
-    marks = "".join(f'<i class="kn" style="left:{P.at(k - fair, GAP):.2f}%">{abs(k)}</i>' for k in (-7, -3, 3, 7) if -GAP * 2 / 3 < k - fair < GAP and abs(k - fair) > 0.35)
-    if best is not None:
-        x = P.at(best - fair, GAP)
-        up = best >= fair
-        z = P.at((cons if cons is not None else best) - fair, GAP)
-        z = max(x, z) if up else min(x, z)
-        marks += (f'<i class="bar" style="left:{min(P.LINE, x):.2f}%;width:{abs(x - P.LINE):.2f}%"></i>'
-                  + P.tag(z, up, P.signed(best - fair, 1)))
-    if cons is not None:
-        marks += f'<i class="mk" style="left:{P.at(cons - fair, GAP):.2f}%"></i>'
-    track = (f'<span class="tr {"up" if best is not None and best >= fair else "dn"}" role="img" aria-label="Our number {esc(D.fmt_line(round(fair, 1)))}, market {esc(D.fmt_line(cons))}, best {esc(D.fmt_line(best))}">{marks}</span>')
-    where = f'{"vs" if h else "at"} {r["away"] if h else r["home"]}'
     title = f'{r["side"]} {D.fmt_line(best) if best is not None else ""}'.strip()
-    price, ven = (P.odds(od), P.venue(r.get("best_book"))) if best is not None else ("–", "")
-    row = P.row(rid, title, where, f'{lab(r["label"])} <small>{short(r["start_time"])}</small>', price, ven, track, state or ring(r["start_time"], c),
-                P.badge("QB news", "warn") if r.get("qb_note") else "", f'data-lab="{esc(r["label"])}"')
+    row = [f'<button type="button" class="tx" data-open="{esc(rid)}">{esc(title)}</button>' + (P.badge("QB news", "warn") if r.get("qb_note") else ""), lab(r["label"]), f'{esc(r["away"])} at {esc(r["home"])}', when(r["start_time"]),
+           f'{P.odds(od)} {esc(r.get("best_book") or "")}' if best is not None else "–", f"{P.signed(gap, 1)} pts" if gap is not None and best is not None else "–", state or P.result(None, False)]
     kc = D.keys_crossed(best, fair) if best is not None and r.get("key") in (True, "true") else []
     body = f'<p class="lead">{esc(D.label_reason(r, best, fair)) if best is not None else "None of your venues quotes this side at −120 or cheaper with $10 behind it."}</p>'
     clv = num(r.get("exp_clv"))

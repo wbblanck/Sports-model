@@ -1,4 +1,4 @@
-"""The data behind This week and Player props: every recorded side with its price over time, and the season's graded picks play by play. The figures are the
+"""The data behind This week, Player props and Spreads: every recorded side with its price over time, and the season's graded picks play by play. The figures are the
 ones the trackers and the other tabs use; the script only draws them."""
 from __future__ import annotations
 
@@ -255,5 +255,5 @@ def payload(c) -> dict:
     ids = {p["id"] for p in picks if p.get("id")} | {p["id"] for w in prop["weeks"] for p in w["p"]}
     ph, d["photo_files"] = photos(ids, bool(d.get("photo_fetch")))
     prop["open"] = open_
-    return {"week": c.week, "end": end, "spriced": unix(d["ats_runs"]["run_utc"].max()) if d["ats_runs"].height else 0, "picks": picks, "spreads": lines, "games": games(picks, lines), "props": prop, "nick": NICK, "rec": records(d.get("pbp")),
+    return {"week": c.week, "end": end, "spriced": unix(d["ats_runs"]["run_utc"].max()) if d["ats_runs"].height else 0, "picks": picks, "spreads": lines, "games": games(picks, lines), "props": prop, "nick": NICK, "ats": c.ats, "rec": records(d.get("pbp")),
             "inj": inj, "injt": injt, "ph": ph}
