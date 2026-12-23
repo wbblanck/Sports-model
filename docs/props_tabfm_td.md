@@ -30,19 +30,14 @@ The reviewer rebuilt all six tests with separate code and got the same numbers, 
 - A player with only special-teams snaps is voided here, where a book would usually count a loss. The reviewer put the effect
   at no more than about 2 points of return in 2024-2025.
 
-**More bad prices, inside 2024-2025 (found by another of the project's threads, checked here; no result changes).** Comparing the
-same player across books: FanDuel 2024 weeks 1-14 are far longer than the others (DraftKings' break-even is 3.6 to 7.7 times
-FanDuel's in the middle case), and BetMGM 2025 weeks 16-18 are about twice as generous as DraftKings and FanDuel. Without all
-three bad sets (chosen after the run, shown beside the locked rows and not replacing them):
+**Also inside 2024-2025 (no result changes).** FanDuel 2024 weeks 1-14 are bad: only 1 of the 440 players it priced scored,
+while DraftKings' players in the same weeks scored 17.2% of the time. Removing only those, the three rules give 369 bets
+-3.5%, 330 bets +2.6% and 210 bets +12.8%, against the locked 370 -3.8%, 331 +2.3% and 211 +12.3%.
 
-| 2024-2025 rule | Locked: bets, return | Without bad prices: bets, return, 95% range |
-|---|---|---|
-| any good price TabFM likes | 370, -3.8% | 315, -6.7%, -30.3% to +17.0% |
-| TabFM 3%+ above break-even | 331, +2.3% | 277, -0.1%, -25.9% to +25.7% |
-| 5%+ above the next book, TabFM 3%+ | 211, +12.3% | 157, +11.4%, -27.5% to +50.3% |
-
-All three would still be NOT SHOWN. On the 315 picks TabFM said 24.7% would score, 18.4% did, and the price needed 21.2%.
-Its weekly lists still do not beat the books' (top 5: 46.7% against 48.9%; top 10: 43.9% against 45.1%; top 25: 39.8% each).
+**BetMGM 2025 weeks 16-18: not shown to be bad.** Claude first called these wrong too, because they pay far more than
+DraftKings and FanDuel. But the players scored about as often as BetMGM's own prices suggested (8.6% against 12.1% implied;
+14.6% against 19.7% in earlier weeks), so they may be real. The prices have no times, so why the books differ is unknown.
+The locked results keep them.
 
 ## Are TabFM's yes picks accurate?
 
