@@ -170,13 +170,20 @@ def forest(rows: list[dict], span: float, unit: str = "bets", fmt=pct, axf=None,
         has = r.get("lo") is not None
         out += (f'<li class="g fr{" dim" if r.get("thin") else ""} {r.get("cls", "")}"><span class="l">{r["name"]}{r.get("tag", "")}<small>{r["sub"]}</small></span>'
                 f'<span class="t">{interval(r["v"], r.get("lo"), r.get("hi"), span, label, fmt)}</span>'
-                f'<span class="r"><b>{fmt(r["v"]) if r["v"] is not None else "–"}</b><small>{span_text(r["lo"], r["hi"], fmt) if has else "too few " + unit if r["v"] is not None else ""}</small></span></li>')
+                f'<span class="r"><b>{r["txt"][0] if r.get("txt") else fmt(r["v"]) if r["v"] is not None else "–"}</b><small>{(r["txt"][1] if r.get("txt") else span_text(r["lo"], r["hi"], fmt)) if has else "too few " + unit if r["v"] is not None else ""}</small></span></li>')
     return (f'<ul class="rows forest">{out}</ul><div class="g axg"><span class="l"></span><span class="t">{axis(span, axf or (lambda v: pct(v, 0)), left, right)}</span></div>')
 
 
 # ------------------------------------------------------------------------------------------------ rows and details
 
 EDGE = 0.15          # right edge of the edge track: 15 percentage points better than the price needs
+
+
+def tag(x: float, up: bool, text: str) -> str:
+    """The number beside a mark: outside it, or back at the line when there is no room left on that side."""
+    if not up and x < 17:
+        return f'<em style="left:{LINE}%">{text}</em>'
+    return f'<em style="{f"left:{x:.2f}%" if up else f"right:{100 - x:.2f}%"}">{text}</em>'
 
 
 def edge(be: float, mk: float, md: float) -> str:
@@ -187,11 +194,11 @@ def edge(be: float, mk: float, md: float) -> str:
     side = "up" if m > 0 else "dn"
     return (f'<span class="tr {side}" role="img" aria-label="Price needs {share(be, 1)}. Model {share(md, 1)}, {pts(m)} points. Market {share(mk, 1)}, {pts(k)} points.">'
             f'<i class="bar" style="left:{lo:.2f}%;width:{hi - lo:.2f}%"></i><i class="mk" style="left:{at(k, EDGE):.2f}%"></i>'
-            f'<em style="{f"left:{max(x, at(k, EDGE)):.2f}%" if m > 0 else f"right:{100 - min(x, at(k, EDGE)):.2f}%"}">{pts(m)}</em></span>')
+            + tag(max(x, at(k, EDGE)) if m > 0 else min(x, at(k, EDGE)), m > 0, pts(m)) + "</span>")
 
 
 def edge_axis() -> str:
-    return axis(EDGE, lambda v: signed(v * 100, 0), "Costs more than it should", "Costs less than it should")
+    return axis(EDGE, lambda v: signed(v * 100, 0), "Below what the price needs", "Above what the price needs")
 
 
 def legend_probs(be: float, mk: float, md: float) -> str:
@@ -201,7 +208,7 @@ def legend_probs(be: float, mk: float, md: float) -> str:
 
 def key(model: str = "Model") -> str:
     return (f'<p class="key"><span><i class="k0"></i>The line: what the price needs to win</span><span><i class="k2"></i>{esc(model)}, points above it</span>'
-            f'<span><i class="k1"></i>Market, vig removed</span></p>')
+            f'<span><i class="k1"></i>Market, without the bookmaker&rsquo;s cut</span></p>')
 
 
 def result(res: str | None, started: bool, final: bool = False) -> str:

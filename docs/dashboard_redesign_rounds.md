@@ -16,3 +16,15 @@ screenshots at 1440 and 390 px in both themes, and loses on none of them.
 | 2 | Plain figures, labels moved clear of markers, spread record measured from the line, shorter phone header | Yes |
 | 3 | Record panel on a dark ground; key-number tags moved under the bar; thin samples shown by outline, not fading; a range bound near zero keeps its decimal | Yes, stronger on 2 and 3 |
 | 4 | "This week" opens with every open prop as a dot, placed by its weaker check | Yes, stronger on 1, 2 and 3 |
+| 5 | Tests for every tab, link and label; repeated ids and "@" matchups fixed | Yes |
+| 6 | The 20-point check: five reviewers, about 40 defects, one pass of fixes (list below) | Yes |
+
+## What the 20-point check changed
+- **Words.** Caveats that the first rounds had dropped are back: "none is a recommendation" on every page, "descriptive, no verdict yet" on weather, the
+  in-sample warning on Agreement, and what model EV and market EV are not. "Good to" became "both hold to", and the axis says "above what the price needs".
+- **Numbers.** Test M shows the engine minus DraftKings again, as the old page did. The interim week range for S1 was not repeatable because the weeks
+  were drawn in no fixed order (`dashboard.week_ci`); they are now sorted.
+- **Phone.** Badges, filters and the opening panel wrap instead of overlapping when text is enlarged. Wide tables say that they scroll.
+- **Behaviour.** Back closes an open pick. Search finds team codes and names typed without punctuation. A dead pick link says so. Chart dots work with Space
+  and can be linked. A reversed week range corrects itself. Filters that match nothing offer "Clear filters".
+- **Contrast.** Ranges, unlit progress segments and heat-map notes are darker.

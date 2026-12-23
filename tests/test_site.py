@@ -109,3 +109,21 @@ def test_good_to_price_is_where_the_weaker_check_ends():
 def test_no_timers():
     for f in (ROOT / ".github" / "workflows").glob("*.yml"):
         assert not re.search(r"^\s*schedule:", f.read_text(), re.M), f.name
+
+
+def test_caveats_stay_on_the_page(doc, panes):
+    assert "none is a recommendation" in doc
+    assert "None is proven to make money" in panes["board"] and "adds no picks" in panes["board"] and "good to" not in panes["board"].lower()
+    assert "Descriptive, no verdict yet" in panes["weather"] or "No pick is recorded" in panes["weather"]
+    assert "will look good by luck" in panes["agreement"] and "will look good by luck" in panes["proptypes"] or "noise" in panes["proptypes"]
+    assert "not a measured edge" in panes["mix"] and "line shopping, not a forecast" in panes["mix"]
+
+
+def test_label_beside_a_mark_never_leaves_the_track():
+    assert "right:60.00%" in P.tag(40, False, "−1") and f"left:{P.LINE}%" in P.tag(3, False, "−12") and "left:70.00%" in P.tag(70, True, "+3")
+
+
+def test_interim_week_range_repeats():
+    import polars as pl
+    d = pl.DataFrame({"week": [1, 1, 2, 3, 3, 4, 5], "result": list("WLWLWLW"), "units": [0.9, -1.0, 0.8, -1.0, 1.1, -1.0, 0.7]})
+    assert D.week_ci(d) == D.week_ci(d.sample(fraction=1, shuffle=True, seed=3).sort("week", descending=True))

@@ -9,7 +9,7 @@ Nothing is dropped unless this file says so and why. All paths are under `data/l
 | Today | Source | New home |
 |---|---|---|
 | Title, season line, build stamp, last official run | build time, `s1_runs_2026.csv` | Header |
-| "Unvalidated trackers..." notice | fixed text | Badge pinned in the header of every tab, full sentence in the info panel |
+| "Unvalidated trackers..." notice | fixed text | Badge in the header of every tab, full sentence at the foot of every tab |
 | Live page banner, Refresh now, Redraw only, how the page updates, grading note | build time, `parlay/` snapshot name | Info panel ("How this page updates"), opened from the header |
 | Ten tabs | none | Rail on a computer, tracker sheet on a phone. Same `#` links |
 | Search (`/`, Ctrl+K), theme button | page content | Kept; search also opens a pick's details |
@@ -69,7 +69,7 @@ Nothing is dropped unless this file says so and why. All paths are under `data/l
 
 | Today | Source | New home |
 |---|---|---|
-| Newest poll, tiles, donut, cards, table | `outliers/current.csv` | Price gap rows. The donut goes: three counts read faster as text |
+| Newest poll, tiles, donut, cards, table | `outliers/current.csv` | Price gap rows. The donut goes: every closing value is a dot on the line, and the three counts are text |
 | CLV totals, by week, latest rows | `outliers/summary.json`, `records_2026.csv` | Evidence row, dot plot of every graded row, ledger |
 | "Could not be judged in 2026" | fixed text | Kept in full above the record |
 
@@ -100,7 +100,7 @@ Nothing is dropped unless this file says so and why. All paths are under `data/l
 | Today | Source | New home |
 |---|---|---|
 | Mix wins and losses, units at two prices, K vs Mo, Test M, CLV, venue share, all trackers, E-value | tracker files | Small multiples and a ranges chart |
-| Week range picker | page state | Dropped: the season has 8 weeks of data and every chart now shows all of them |
+| Week range picker | page state | Kept, and a reversed range corrects itself |
 | D1 / D2 | `docs/dkfd_rules_report.md` | Table, labeled interim |
 | Data freshness | newest time in each file | Table here, and in the info panel |
 

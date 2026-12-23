@@ -52,7 +52,7 @@ def updates(data: dict, now: dt.datetime) -> str:
             + (f"<p>{D.settle_note(pg.get('settle'))}</p>" if pg.get("settle") else "")
             + f'<p><a href="{D.ACTIONS}">Refresh now</a> opens the Refresh all job: new prices, trackers, grades and a rebuilt page. Recent runs took from 6 minutes to nearly 2 hours. '
             f'<a href="{D.REDRAW}">Redraw only</a> rebuilds the page from data already saved.</p><p>For either: sign in to GitHub, press Run workflow, then reload this page when the run is done.</p>'
-            '<p><a href="classic.html">Open the previous dashboard</a></p>')
+            '<p><a class="btn" href="classic.html">Open the previous dashboard</a></p>')
 
 
 def html(data: dict, now: dt.datetime) -> str:
@@ -65,7 +65,7 @@ def html(data: dict, now: dt.datetime) -> str:
             nav += ("</ul>" if grp is not None else "") + (f"<h2>{g}</h2>" if g else "") + "<ul>"
             grp = g
         r = c.records.get(t, {})
-        tag = f'<small>{P.esc(r["tag"])}</small>' if r.get("tag") else ""
+        tag = f'<small>{P.esc(r["tag"])}</small>' if r.get("tag") and r.get("rec") not in (None, "", "–") else ""
         nav += (f'<li><a href="#{t}" data-to="{t}"><span>{n}</span><span class="nr">{r.get("rec") or (str(r["open"]) + " open" if r.get("open") else "")}{tag}</span></a></li>')
         c.search.append({"t": n, "s": "Page", "h": f"#{t}"})
     nav += "</ul>"
@@ -85,7 +85,7 @@ def html(data: dict, now: dt.datetime) -> str:
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">'
             f'<title>{TITLE}</title><meta name="description" content="{ABOUT}"><meta name="color-scheme" content="light dark"><link rel="icon" href="{icon}"><style>{css}</style>'
             '<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("calm")==="1")document.documentElement.dataset.calm="1"}catch(e){}document.documentElement.classList.add("js")</script></head><body>'
-            '<a class="skip" href="#main">Skip to content</a>'
+            '<a class="skip" href="#main">Skip to content</a><noscript><p class="alert">JavaScript is off, so every page is shown one after another and picks do not open. The full tables are below.</p></noscript>'
             f'<nav class="rail" id="rail" aria-label="Trackers"><a class="brand" href="#board"><i aria-hidden="true"></i>{TITLE}</a>{nav}<p class="stand">Unvalidated research.<br>Not a recommendation.</p></nav>'
             f'<div class="page"><header class="top"><div class="status">{status}</div><div class="acts">'
             '<button type="button" class="btn" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>'
@@ -93,12 +93,12 @@ def html(data: dict, now: dt.datetime) -> str:
             '<div class="mrow"><span>Theme</span><div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></div></div>'
             '<div class="mrow"><span>Motion</span><div class="seg" role="group" aria-label="Motion"><button type="button" data-calm="0">On</button><button type="button" data-calm="1">Calm</button></div></div>'
             f'<h2>How this page updates</h2>{updates(data, now)}</div></div><a class="btn pri" href="{D.ACTIONS}">Refresh now</a></div></header>'
-            f'<main id="main" tabindex="-1">{"".join(built[t] for t, *_ in TABS)}</main></div>'
+            f'<main id="main" tabindex="-1">{"".join(built[t] for t, *_ in TABS)}</main><footer class="foot">Unvalidated trackers. Every page records what a rule or model selected; none is a recommendation.</footer></div>'
             '<div class="dock"><button type="button" data-step="-1" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'
             '<button type="button" class="here" data-rail aria-haspopup="dialog"><b></b><small></small></button><button type="button" data-step="1" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>'
-            '<dialog class="sheet" id="drawer" aria-label="Pick details"><div class="dh"><button type="button" class="btn" data-share>Copy link</button><button type="button" class="btn" data-close>Close</button></div><div class="dbody"></div></dialog>'
+            '<dialog class="sheet" id="drawer" aria-label="Pick details"><div class="dh"><button type="button" class="btn" data-share aria-live="polite">Copy link</button><button type="button" class="btn" data-close>Close</button></div><div class="dbody"></div></dialog>'
             '<dialog class="sheet nav" id="navs" aria-label="Pages"><div class="dh"><b>Pages</b><button type="button" class="btn" data-close>Close</button></div><div class="dbody"></div></dialog>'
-            '<dialog class="find" id="find" aria-label="Search"><input type="search" placeholder="Player, team, game or page" autocomplete="off" spellcheck="false" aria-controls="hits" aria-label="Search"><ul id="hits" role="listbox" aria-label="Results"></ul></dialog>'
+            '<dialog class="find" id="find" aria-label="Search"><div class="fh"><input type="search" placeholder="Player, team, game or page" autocomplete="off" spellcheck="false" aria-controls="hits" aria-label="Search"><button type="button" class="btn" data-close>Close</button></div><ul id="hits" role="listbox" aria-label="Results"></ul></dialog>'
             f'<div class="tip" id="tip" hidden></div>{"".join(c.templates)}'
             f'<script type="application/json" id="find-data">{blob(find)}</script><script type="application/json" id="alias">{blob(ALIAS)}</script>'
             f'<script>{(ASSETS / "site.js").read_text()}</script></body></html>')

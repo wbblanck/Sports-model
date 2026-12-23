@@ -165,7 +165,7 @@ def s1_rows(c: Ctx, rows: list[dict], tag: str) -> str:
                      P.edge(r["be"], r["p_mkt"], r["p_model"]), P.result(r["result"], st, r.get("an_game_id") in c.final) + act, s1_flags(r),
                      f'data-res="{esc(r["result"])}" data-news="{1 if against else 0}"')
         c.templates.append(s1_details(c, rid, r, tag))
-        c.search.append({"t": f'{r["player"]}', "s": f'{r["side"]} {r["line"]:g} {LOWER.get(r["market"], r["market"])}, week {r["week"]}, S1', "h": f"#props/pick-{rid}"})
+        c.search.append({"t": f'{r["player"]}', "s": f'{r["side"]} {r["line"]:g} {LOWER.get(r["market"], r["market"])}, week {r["week"]}, S1', "k": f'{r.get("team") or ""} {r["away"]} {r["home"]}', "h": f"#props/pick-{rid}"})
     return out
 
 
@@ -239,6 +239,8 @@ def props(c: Ctx) -> str:
     cur = c.week if c.week in weeks else None
     body = ""
     opts = ([] if cur else [c.week]) + weeks
+    if not weeks:
+        opts, body = [], P.empty("No official pick has been recorded this season yet. The rule runs when someone starts it by hand.")
     if opts:
         body += '<div class="ctl"><label class="sel">Week <select data-week>' + "".join(f'<option value="{w}">{w}</option>' for w in opts) + "</select></label>"
         body += (P.seg("res", [("all", "All"), ("W", "Won"), ("L", "Lost")], "Result") + P.seg("news", [("all", "Any news"), ("1", "News against"), ("0", "None against")], "Injury and depth news") + "</div>")
@@ -257,7 +259,7 @@ def props(c: Ctx) -> str:
         quiet = [g for g in gs if (g["away"], g["home"]) not in have]
         if quiet:
             body += ('<div class="quiet"><p>No prop met all four signals in ' + ", ".join(f'{esc(g["away"])} at {esc(g["home"])}' for g in quiet) + ".</p></div>")
-    out += P.section(f"Week {c.week} picks", body,
+    out += P.section(f"Week {c.week} picks" if c.week else "Picks", body,
                      "<p>Tap a pick for the reasons, every venue's price and the last five games.</p><p>Until kickoff a pick can change with the next run.</p>"
                      "<p>Backtests found the model's extreme probabilities land near 50%, so long gaps are weaker than they look.</p>", sid="props-week")
     open_ = [r for r in rows if r["result"] == "pending" and not c.started(r["start_time"])]
@@ -397,7 +399,7 @@ def ats_row(c: Ctx, r: dict, g: dict | None) -> str:
         z = P.at((cons if cons is not None else best) - fair, GAP)
         z = max(x, z) if up else min(x, z)
         marks += (f'<i class="bar" style="left:{min(P.LINE, x):.2f}%;width:{abs(x - P.LINE):.2f}%"></i>'
-                  f'<em style="{f"left:{z:.2f}%" if up else f"right:{100 - z:.2f}%"}">{P.signed(best - fair, 1)}</em>')
+                  + P.tag(z, up, P.signed(best - fair, 1)))
     if cons is not None:
         marks += f'<i class="mk" style="left:{P.at(cons - fair, GAP):.2f}%"></i>'
     track = (f'<span class="tr {"up" if best is not None and best >= fair else "dn"}" role="img" aria-label="Our number {esc(D.fmt_line(round(fair, 1)))}, market {esc(D.fmt_line(cons))}, best {esc(D.fmt_line(best))}">{marks}</span>')
@@ -428,7 +430,7 @@ def ats_row(c: Ctx, r: dict, g: dict | None) -> str:
     c.search.append({"t": f'{r["away"]} at {r["home"]}', "s": f'{title}, {r["label"]}, spread', "h": f"#ats/pick-{rid}"})
     if not st and r["label"] in ("Bet Now", "Wait", "Monitor") and best is not None:
         c.board.append({"src": "ATS", "rid": f"ats/pick-{rid}", "open": rid, "key": (r["game_id"], "spread"), "start": r["start_time"], "away": r["away"], "home": r["home"], "name": title, "team": "", "bet": "spread, " + lab(r["label"]),
-                        "price": P.odds(od), "ven": r.get("best_book"), "track": track, "flags": P.badge("QB news", "warn") if r.get("qb_note") else ""})
+                        "price": P.odds(od), "ven": r.get("best_book"), "track": re.sub(r"</em>", " pts</em>", track), "flags": P.badge("QB news", "warn") if r.get("qb_note") else ""})
     return row
 
 
@@ -562,7 +564,7 @@ def mix(c: Ctx) -> str:
                        f'data-model="{int(x["_mev"] > 0)}" data-market="{int(x["_kev"] > 0)}" data-both="{int(bool(k))}" data-book="{esc(x["_book"])}" data-nv="{x["_nv"]}" data-up="{int(not st)}" '
                        f'data-edge="{(x["_p"] - x["_cost"]) * 100:.2f}" data-dk="{(x["_p"] - x["_dkbe"]) * 100:.2f}" data-mev="{x["_mev"]:.4f}" data-kev="{x["_kev"]:.4f}"')
             c.templates.append(mix_details(c, rid, x))
-            c.search.append({"t": x["player"], "s": f'{x["side"]} {x["line"]:g} {LOWER.get(x["market"], x["market"])}, week {x["week"]}, props mix', "h": f"#mix/pick-{rid}"})
+            c.search.append({"t": x["player"], "s": f'{x["side"]} {x["line"]:g} {LOWER.get(x["market"], x["market"])}, week {x["week"]}, props mix', "k": f'{x.get("team") or ""} {x["away"]} {x["home"]}', "h": f"#mix/pick-{rid}"})
             if not st and x["result"] == "pending":
                 c.board.append({"src": "Mix", "rid": f"mix/pick-{rid}", "open": rid, "key": (x["player_id"], x["market"], x["side"], float(x["line"])), "start": x["start_time"], "away": x["away"], "home": x["home"],
                                 "name": x["player"], "team": x.get("team") or "", "bet": bet(x["side"], x["line"], x["market"]), "price": P.odds(x["_odds"]), "ven": x["_book"], "p": (x["_cost"], x["_fair"], x["_p"]),
@@ -574,7 +576,7 @@ def mix(c: Ctx) -> str:
         out += P.section("Where the model and the market agree", P.chart("map", mp, f"{len(mp)} open picks placed by market EV across and model EV up. {sum(a > 0 and b > 0 for a, b, *_ in mp)} are positive on both.", "map"),
                          "<p>Each dot is an open pick at its best price. The top right corner is the only place where both checks are positive. Tap a dot for the pick.</p>")
     out += P.section(f"Week {wk}, {len(rows)} picks", P.key("Mix") + ctl + f'<div id="mixl" class="list">{lst}</div>',
-                     f'<p>Prices are from the run saved {when(max(x["run_utc"] for x in rows)) if rows else "–"} ET. The number at the right is model EV, with market EV under it.</p>', sid="mix-week")
+                     f'<p>Prices are from the run saved {when(max(x["run_utc"] for x in rows)) if rows else "–"} ET. The number at the right is model EV, with market EV under it.</p><p>Model EV is the model\'s view, not a measured edge: the mix has not beaten DraftKings on return. Market EV is line shopping, not a forecast, and is unvalidated: a pre-registered test on 2025 found too few bets to tell.</p>', sid="mix-week")
     km = c.trend["charts"][2]
     fr = Mev.forward_rows(rec, d.get("mix_best"))
     if fr.height:
@@ -643,13 +645,14 @@ def engine(c: Ctx) -> str:
     tm = d.get("engine_interim")
     if tm:
         wk = tm.get("weeks_in", [])
-        rows = [{"name": esc(D.ENGINE_NAMES.get(e, e)), "sub": f'log loss {r["log_loss"]:.4f}', "v": -r["diff"][0], "lo": -r["diff"][2] if len(wk) >= 2 else None, "hi": -r["diff"][1] if len(wk) >= 2 else None} for e, r in tm["engines"].items()]
+        rows = [{"name": esc(D.ENGINE_NAMES.get(e, e)), "sub": f'log loss {r["log_loss"]:.4f}', "v": -r["diff"][0], "lo": -r["diff"][2] if len(wk) >= 2 else None, "hi": -r["diff"][1] if len(wk) >= 2 else None,
+                 "txt": (P.signed(r["diff"][0], 3), f'{P.signed(r["diff"][1], 3)} to {P.signed(r["diff"][2], 3)}')} for e, r in tm["engines"].items()]
         f4 = lambda v, q=3: P.signed(v, 3)
         out += P.section("Test M, engines against DraftKings", P.forest(rows, 0.09, "weeks", f4, lambda v: P.signed(v, 2), "Worse than DraftKings", "Better than DraftKings", "Log loss")
                          + f'<div class="mts">{P.meter("Props", tm["props"], 2000)}{P.meter("Weeks in", len(wk), 8)}</div>'
                          + P.table(["Week", "Props", "DraftKings", "A-1.0", "B-1.1"], [[f"Week {esc(w)}", f'{r["n"]:,}', D._ll(r["dk"]), D._ll(r.get("A")), D._ll(r.get("B"))] for w, r in tm.get("by_week", {}).items()])
                          + P.table(["Prop", "Props", "DraftKings", "A-1.0", "B-1.1"], [[esc(MARKET.get(m, m)), f'{r["n"]:,}', D._ll(r["dk"]), D._ll(r.get("A")), D._ll(r.get("B"))] for m, r in tm.get("by_market", {}).items()]),
-                         f"<p>How well each engine's chance of the over fits what happened, against DraftKings' vig-free chance ({D._ll(tm['dk_log_loss'])}). Log loss: lower is better in the tables, further right is better on the line.</p><p>Interim. Pass or fail is decided once, after week 18, on all eight weeks.</p>", sid="testm")
+                         f"<p>How well each engine's chance of the over fits what happened, against DraftKings' vig-free chance ({D._ll(tm['dk_log_loss'])}). Log loss: lower is better. The figure at the right is the engine\'s minus DraftKings\', so plus means DraftKings was closer; the dot is drawn on the losing side.</p><p>Interim. Pass or fail is decided once, after week 18, on all eight weeks.</p>", sid="testm")
     else:
         out += P.section("Test M", P.empty("No sample week is graded yet."))
     f = d.get("engine_fills")
@@ -659,7 +662,7 @@ def engine(c: Ctx) -> str:
         out += P.section(f"Largest edges, week {w}", P.more("Show the first 60 fills", P.table(["Engine", "Player", "Bet", "Chance", "Cost", "Edge", "Result", "Profit"],
                          [[esc(r["engine"]), esc(r["player"]), f'{esc(r["side"])} {float(r["line"]):g} {esc(LOWER.get(r["market"], r["market"]))}', share(num(r["p"]), 1), share(num(r["all_in"]), 1), f'{r["edge"] * 100:.1f} pts', esc(r["result"] or "open"),
                            P.signed(num(r["profit"]), 2)] for r in cur.head(60).to_dicts()], 3)), f"<p>{cur.height:,} fills in the last graded week, largest edge first.</p>")
-    c.records["engine"] = {"rec": pct(ps["engines"]["A"]["roi"]) if ps and "A" in ps["engines"] else "–", "open": 0, "tag": "paper"}
+    c.records["engine"] = {"rec": pct(ps["engines"]["A"]["roi"]) if ps and "A" in ps["engines"] else "–", "open": 0, "tag": "A-1.0 return"}
     return out + P.appendix('<ul class="why"><li>For each Novig contract with a recorded book before kickoff, an engine takes the side whose chance beats its all-in cost at 1,000 contracts by 0.03 or more. Profit is per fill on a $10 payout. A player who did not play is void. '
                             + link("docs/engine/paper_rules.md", "Paper rules") + f", {link('docs/engine_preregistration.md', 'pre-registration')}.</li><li>No order is ever sent. Each engine is scored on its own.</li></ul>")
 
@@ -696,7 +699,7 @@ def preview(c: Ctx, pv, names: dict, shadow: bool) -> str:
 def tabpfn(c: Ctx) -> str:
     """Ranges only. No line, price, side or result is ever drawn here, and there is no break-even line to hang them on."""
     fc, man = c.d.get("tabpfn") or (pl.DataFrame(), None)
-    out = P.head("TabPFN", "Forecast ranges for pass and rush attempts. No side, no price, no pick.", [P.badge("Forecasts only", "warn"), P.badge("Unvalidated", "warn")])
+    out = P.head("TabPFN", "Forecast ranges for pass and rush attempts. No side, no price, no pick.", [UNVAL, P.badge("Forecasts only")])
     c.records["tabpfn"] = {"rec": "Forecasts", "open": 0, "tag": ""}
     if not man or not fc.height:
         return out + P.empty("No forecasts are saved yet.")
@@ -752,12 +755,12 @@ def board_lead(c: Ctx, rows: list[dict]) -> str:
         out += f'<i style="left:{P.at(k * step, sp):.2f}%;--n:{n - 1}" class="{"hit" if ok else "neg"}"></i>'
     n, both = len(ps), sum(ok for _, ok in ps)
     mo, ma = sum(p[2] > p[0] for p, _ in ps), sum(p[1] > p[0] for p, _ in ps)
-    rec = c.records.get("mix") or {}
-    cells = [("Model says yes", f"{mo}", f"of {n}, rated above the price"), ("Market says yes", f"{ma}", f"of {n}, other venues' median above the price"),
-             ("Mix this season", rec.get("rec") or "–", "every side it recorded, not only these")]
-    return ('<div class="ev lead"><div class="g"><div class="l">' + f'<p class="rec">{both}</p><p class="s">of {n} open props clear both checks</p></div>'
+    rec, m = c.records.get("mix") or {}, c.per.get("M", {}).get("all")
+    cells = [("Model above the price", f"{mo}", f"of {n}"), ("Market above the price", f"{ma}", f"of {n}, by the other venues' median (DraftKings when fewer than two quote)"),
+             ("Mix return this season", pct(m["roi"]) if m else "–", f'per $1, 95% range {P.span_text(m["lo"], m["hi"])}, {rec.get("rec")}' if m and m.get("lo") is not None else "too few results")]
+    return ('<div class="ev lead"><div class="g"><div class="l">' + f'<p class="rec">{both}</p><p class="s">of {n} open props are above their price on both checks</p></div>'
             + f'<div class="t"><span class="dots" style="--m:{max(bins.values())}" role="img" aria-label="{n} open props by their weaker check. {both} are above the line.">{out}</span>'
-            + f'{P.axis(sp, lambda v: P.signed(v * 100, 0), "A check fails", "Both checks hold")}</div></div>'
+            + f'{P.axis(sp, lambda v: P.signed(v * 100, 0), "One or both below", "Both above")}</div></div>'
             + '<dl class="ks">' + "".join(f'<div class="kc"><dt>{k}</dt><dd>{v}</dd><dd class="s">{t}</dd></div>' for k, v, t in cells) + "</dl></div>")
 
 
@@ -844,7 +847,7 @@ def heat(rows: list[tuple[str, str, list[dict | None]]], cols: list[str], first:
 
 def agreement(c: Ctx) -> str:
     d, s, led = c.d, c.d.get("agree_sum"), c.d.get("agree_led")
-    out = P.head("Agreement", "Which trackers flagged the same player, stat, line and side, and whether that has paid.", [UNVAL, P.badge("Record only")])
+    out = P.head("Agreement", "Which trackers flagged the same player, stat, line and side, and whether that has paid.", [UNVAL, P.badge("Record only"), P.badge("In-sample")])
     c.records["agreement"] = {"rec": "–", "open": 0, "tag": ""}
     if not s or not s.get("rows") or led is None or not led.height:
         return out + P.empty("No ledger yet.")
@@ -861,13 +864,13 @@ def agreement(c: Ctx) -> str:
             ht.append((nm, kind, [Pt.cell([r for r in g if r["market"] == m]) for m in Pt.AG_COLS] + [Pt.cell([r for r in g if r["market"] not in Pt.AG_COLS]), x]))
         tabs[basis] = (fr, ht)
         if basis == "cheap" and fr:
-            c.records["agreement"] = {"rec": pct(fr[0]["v"]), "open": 0, "tag": "2+ agree"}
+            c.records["agreement"] = {"rec": pct(fr[0]["v"]), "open": 0, "tag": "2+ return"}
     pr = P.seg("basis", [("cheap", "Cheapest price among them"), ("dear", "Dearest price among them")], "Price each side at")
     roll = "".join(f'<div data-b="{b}"{"" if b == "cheap" else " hidden"}>{P.forest([r for r in tabs[b][0] if r["cls"] == "roll"], 0.3, "sides")}</div>' for b in tabs)
     combo = "".join(f'<div data-b="{b}"{"" if b == "cheap" else " hidden"}>{P.forest([r for r in tabs[b][0] if r["cls"] == "combo"], 0.6, "sides")}</div>' for b in tabs)
     heats = "".join(f'<div data-b="{b}"{"" if b == "cheap" else " hidden"}>{heat(tabs[b][1], [Pt.LABEL[m] for m in Pt.AG_COLS] + ["Other props", "All props"], "Flagged by", 7)}</div>' for b in tabs)
     out += P.section("Does agreement pay?", f'<div class="ctl">{pr}</div>' + roll,
-                     "<p>If agreement helps, the top two rows should sit to the right of the bottom one. All graded sides from week 11 on, 1 unit each.</p><p>The cheapest price flatters rows with more trackers, because they get the best of several prices. If a row only looks good on one setting, the price is doing the work.</p>", sid="pay")
+                     "<p>Descriptive, not advice: a look at what happened, not the one-time verdict after week 18. With this many rows a few will look good by luck.</p><p>If agreement helps, the top two rows should sit to the right of the bottom one. All graded sides from week 11 on, 1 unit each.</p><p>The cheapest price flatters rows with more trackers, because they get the best of several prices. If a row only looks good on one setting, the price is doing the work.</p>", sid="pay")
     out += P.section("Every combination", names + combo, "<p>Lit letters are the trackers that flagged the side, and only those. Many sides are the same player at several lines, so the counts overstate the evidence. The range counts games and does not.</p>")
     out += P.section("By prop", heats, "<p>With this many cells a few will look good by luck. Read whole rows first.</p>")
     stamp = c.now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -977,13 +980,13 @@ def weather(c: Ctx) -> str:
                 q = P.at(under, 30)
                 up = under > 0
                 tr = (f'<span class="tr {"up" if up else "dn"}" role="img" aria-label="{abs(under):g} points {"under" if up else "over"} the total"><i class="bar" style="left:{min(P.LINE, q):.2f}%;width:{abs(q - P.LINE):.2f}%"></i>'
-                      f'<em style="{f"left:{q:.2f}%" if up else f"right:{100 - q:.2f}%"}">{P.signed(under, 1)}</em></span>')
+                      + P.tag(q, up, P.signed(under, 1)) + "</span>")
                 dotsd.append([float(r["forecast_kn"]) if k == "forecast_kn" else round(float(r["wind_mph"]) * 0.868976, 1), under, f'{r["away_team"]} at {r["home_team"]}, week {r["week"]}', f'{ptsv:g} points, total {r["line"]:g}', 0 if k == "forecast_kn" else 1])
             li += (f'<li><div class="g row flat"><span class="l"><span class="nm"><b>{esc(r["away_team"])} at {esc(r["home_team"])}</b><small>week {esc(r["week"])}</small></span><span class="bt">Under <b>{r["line"]:g}</b>, {fc}</span></span>'
                    f'<span class="p"><b>{P.odds(num(r["under_price"]))}</b>{P.venue(r.get("book"))}</span><span class="t">{tr}</span><span class="r">{P.result(r["result"], st)}<small>{f"{ptsv:g} points" if ptsv is not None else ""}</small></span></div></li>')
         rl.append((title, w, l, p))
         ax = '<div class="g axg"><span class="l"></span><span class="t">' + P.axis(30, lambda v: P.signed(v, 0), "Points over the total", "Points under the total") + "</span></div>"
-        body += P.section(title, P.evidence(P.record(w, l, p), f"{len(done)} graded, {len(rows) - len(done)} open", [("Units", P.signed(u, 2), "1 unit per pick at the recorded under price")], (x["roi"], x["lo"], x["hi"], "Range resamples games."), 0.9, cls="mini")
+        body += P.section(title, P.evidence(P.record(w, l, p), f"{len(done)} graded, {len(rows) - len(done)} open", [("Units", P.signed(u, 2), "1 unit per pick at the recorded under price")], (x["roi"], x["lo"], x["hi"], "Descriptive, no verdict yet. Range resamples games."), 0.9, cls="mini")
                           + (f'<ul class="rows">{li}</ul>{ax}' if rows else P.empty("No pick is recorded yet.")), f"<p>{esc(about)} {link(rules, 'Rules')}.</p>", sid=name.replace("_", ""))
     if dotsd:
         out += P.section("Forecast wind and the final score", P.chart("wind", dotsd, f"{len(dotsd)} graded games: forecast wind across, points under the total up. {sum(v[1] > 0 for v in dotsd)} finished under.", "tall"),
@@ -1007,7 +1010,7 @@ def trends(c: Ctx) -> str:
         x = Pt.cell([{"game": r["game_id"], "result": r["result_ats"], "profit": float(r["units"]), "stake": 1.0} for r in g.iter_rows(named=True)])
         r = frow("M", x, "Spreads, Bet Now")
         rows.insert(3, {**r, "name": f'<a href="#ats">{r["name"]}</a>'})
-    out += P.section("Every tracker, measured the same way", P.forest(rows, 0.6), "<p>Return per $1 staked at each tracker's own recorded price, with a 95% range that resamples whole games. Bigger samples have shorter ranges.</p><p>None of these is a verdict. Each tracker has its own test, judged once.</p>", sid="all")
+    out += P.section("Every tracker, measured the same way", P.forest(rows, 0.6) if rows else P.empty("No bet is graded yet. Records appear here after a tracker's first graded game."), "<p>Descriptive records of unvalidated trackers, not advice. Return per $1 staked at each tracker's own recorded price, with a 95% range that resamples whole games. Bigger samples have shorter ranges.</p><p>None of these is a verdict. Each tracker has its own test, judged once.</p>", sid="all")
     wk = list(range(t["first"], t["last"] + 1))
     op = lambda s: "".join(f'<option value="{w}"{" selected" if w == s else ""}>{w}</option>' for w in wk)
     ch = "".join(f'<div class="tc"><h3>{esc(x["title"])}</h3>{P.chart("lines", x, x["title"])}<p class="cap">{esc(x["note"])}</p></div>' for x in t["charts"])
@@ -1030,7 +1033,7 @@ SRC = {"S1": ("Player props, rule S1", "S1"), "Mix": ("Props mix", "Mix"), "ATS"
 
 
 def board(c: Ctx) -> str:
-    out = P.head("This week", "Every side our trackers have recorded for games still to come, against the price you would pay.", [UNVAL])
+    out = P.head("This week", "NFL bets our trackers recorded for games still to come, against what each price needs. None is proven to make money.", [UNVAL])
     m: dict[tuple, dict] = {}
     for b in sorted(c.board, key=lambda b: b["src"] != "Mix"):       # the mix entry carries the best price, so it leads when S1 has the same side
         if b["key"] in m:
@@ -1047,8 +1050,8 @@ def board(c: Ctx) -> str:
         o = ""
         for b in sorted(g, key=lambda b: ("ATS" not in b["srcs"], -((b["p"][2] - b["p"][0]) if b.get("p") else 0))):
             tags = "".join(f'<span class="tg">{SRC[s][1]}</span>' for s in b["srcs"])
-            right = f'<small>good to</small><b>{b["to"]}</b>' if b.get("to") else tags
-            o += P.row(b["open"], b["name"], b["team"], b["bet"] + (tags if b.get("to") else ""), b["price"], P.venue(b["ven"]), b["track"], right, b["flags"], f'data-src="{" ".join(b["srcs"])} all{" both" if b.get("both") else ""}" data-edge="{(b["p"][2] - b["p"][0]) * 100 if b.get("p") else 0:.2f}"')
+            right = f'<small>both hold to</small><b>{b["to"]}</b>' if b.get("to") else tags
+            o += P.row(b["open"], b["name"], b["team"], b["bet"] + (tags if b.get("to") else ""), b["price"], P.venue(b["ven"]), b["track"], right, b["flags"], f'data-src="{" ".join(b["srcs"])} all{" both" if b.get("both") else ""}" data-edge="{(b["p"][2] - b["p"][0]) * 100 if b.get("p") else -99:.2f}"')
         return o
     if not rows:
         return out + P.empty("No tracker has a side for a game still to come. Runs are started by hand before each game window. The records are in the tabs.")
@@ -1057,8 +1060,9 @@ def board(c: Ctx) -> str:
     sel = '<label class="sel">Game <select data-sel="game"><option value="all">All games</option>' + "".join(f'<option value="{esc(a)}{esc(h)}">{esc(a)} at {esc(h)}, {short(t)}</option>' for t, a, h in games) + "</select></label>"
     srt = '<label class="sel">Sort <select data-sort><option value="game">By kickoff</option><option value="edge">Largest edge</option></select></label>'
     out += board_lead(c, rows)
-    out += (f'<div class="ctl main" data-list="boardl">{seg}<div class="two">{sel}{srt}</div></div>' + P.key() + f'<div id="boardl" class="list" data-first="{first}">{by_game(rows, render, c)}{AXIS}</div><p class="cnt" aria-live="polite" data-cnt="boardl"></p>')
-    out += ('<div class="notes"><p><b>Both checks</b> means the props mix rates the side above its price, and so does the median of the other venues. <b>Good to</b> is the worst price at which both still hold.</p>'
-            "<p>This page adds no picks. It lists what each tracker's own rule already recorded. None of the rules has passed a test on new games, and the records in each tab show how they are doing.</p></div>")
+    ax = AXIS.replace('class="g axg"', 'class="g axg" data-when="both S1 Mix Outliers all"')
+    out += (f'<div class="ctl main" data-list="boardl">{seg}<div class="two">{sel}{srt}</div></div>' + P.key().replace("</p>", '<span data-when="ATS all">Spreads: points better than our own number, on their own scale</span></p>') + f'<div id="boardl" class="list" data-first="{first}">{by_game(rows, render, c)}{ax}</div><p class="cnt" aria-live="polite" data-cnt="boardl"></p>')
+    out += ('<div class="notes"><p><b>Both checks</b> means the props mix rates the side above what its price needs, and so does the median of the other venues. <b>Both hold to</b> is the worst price at which that is still true. It is arithmetic on two estimates, not a proven edge.</p>'
+            "<p>This page adds no picks. It lists what each tracker's own rule already recorded. <b>S1</b> is the four-signal props rule, <b>Mix</b> is DraftKings' price blended with our simulator, <b>Outlier</b> is one price clear of the rest. Wind, rain and engine paper sides stay on their own pages.</p></div>")
     c.records["board"] = {"rec": "", "open": len(rows)}
     return out

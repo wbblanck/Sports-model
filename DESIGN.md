@@ -18,27 +18,30 @@ for a game, zero return. Right of the line is better, left is worse, and both si
 |---|---|---|---|
 | ground / sheet | `#e9edf2` / `#ffffff` | `#090e18` / `#111827` | page, and anything holding data |
 | ink / soft | `#0b1324` / `#4d586c` | `#eef2f8` / `#9ba8bd` | text, the line, the pressed state |
-| model | `#1f3fff` | `#7b93ff` | the model's view, nothing else that is not a link to it |
+| model | `#1f3fff` | `#7b93ff` | the model's view, a result right of the line, and the first series in a week-by-week chart |
 | ring | `#68758a` | `#8d9bb2` | the market |
 | win / loss | `#0f7254` / `#bb3326` | `#4fc79a` / `#ff8474` | graded results, always with ✓ or ✗ |
 | warn | `#7a4d00` on `#ffe7ae` | `#ffd27a` on `#3d2f0c` | "Unvalidated", news against a pick |
+
+The record panel is ink with light text in both themes (`#0b1324`, or `#17223b` on dark) and carries its own set of the colors above. It is the one
+heavy block on a page, so it holds the page's most important number.
 
 Color always means something and is never the only signal. No gradients, no team colors, no color per tracker.
 
 ## Type
 One family, Mona Sans (embedded as "Line Sans", OFL), using its width as the second voice: wide for names of pages and sections, normal for reading,
-narrow for large figures. Sizes: 92 record, 52 page, 26 section, 19 lead and prices, 16 reading, 14 to 15 supporting, 13 axis and labels.
-Nothing under 12. No all-caps, no letter-spaced labels, no monospaced type.
+narrow for large figures. Main sizes: 92 record, 52 page, 26 section, 19 lead and prices, 16 reading, 14 to 15 supporting, 12 to 13 axis and labels.
+On a phone the first three drop to 84, 36 and 24. Nothing under 12. No all-caps, no letter-spaced labels, no monospaced type.
 
 ## Space and shape
-Steps of 4, 8, 12, 16, 24, 32, 56. Data sheets have 8 to 10 px corners, controls 6. Hairlines separate rows; only a menu floats, so only a menu has a shadow.
+Main steps are 4, 8, 12, 16, 24, 32 and 56; a control may sit 2 px off a step to line up its text. Data sheets have 8 to 10 px corners, controls 6. Hairlines separate rows; only a menu floats, so only a menu has a shadow.
 
 ## Controls
 Buttons and selects are 40 px or taller, 44 on a phone. Every one has hover, pressed, focus and (where it can be off) disabled states.
 One solid button per page: "Refresh now". A whole pick row is a button and opens the same details panel everywhere.
 
 ## Motion
-Marks grow out of the line when a page opens, a filter changes or a pick is opened (0.5 s, once). Panels slide in (0.28 s). Nothing loops and no graded number counts up.
+Marks grow out of the line when a page opens, a filter changes or a pick is opened (0.5 to 0.9 s, once). Panels slide in (0.28 s). Nothing loops and no graded number counts up.
 "Calm" in Settings and the system's reduced-motion setting turn all of it off.
 
 ## Words
@@ -46,4 +49,4 @@ Say what a number is, in full words. Caveats sit under the title of the thing th
 An empty list says why it is empty and what fills it.
 
 ## Do not
-Sportsbook styling, cream paper with serif headings, glass, stacked shadows, cards inside cards, donuts, gauges, emoji, a looping ticker, or pick styling on a forecast.
+Sportsbook styling, cream paper with serif headings, glass, stacked shadows, cards inside cards (a dashed frame around a separate record is not a card), donuts, gauges, emoji, a looping ticker, or pick styling on a forecast.
