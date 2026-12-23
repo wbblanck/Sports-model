@@ -9,6 +9,8 @@ What is written (engine.forecast explains each input rule):
 - inputs/*.parquet: the 2026 nflverse rows used (fetched now, every fact of the target week and later removed), so
   the forecast can be re-run from committed files;
 - forecasts.parquet: per engine, game, player and market, the runs as a histogram (value, count);
+- with --live-b12 (paper runs from week 16, docs/engine/paper_rules.md amendment 2026-12-22): Engine B-1.2's passing
+  attempts and passing yards as engine "B12", beside "B" (B-1.1). Test M never passes it;
 - manifest.json: frozen-record checks for both engines, the fit/tune feature hash (reported), the injury snapshot and
   roster week used for each game, row counts, the code commit and the time of the run.
 Refuses (exit 1) if the saved parameter files do not hash as recorded or do not reproduce either frozen record.
@@ -30,7 +32,7 @@ import engine_feature_check as FC
 import engine_test_s as SA
 import engine_test_s_b as SB
 from nflbet.config import ROOT
-from nflbet.engine import accounting, baselines as BL, forecast as FO
+from nflbet.engine import accounting, baselines as BL, forecast as FO, paper as PP
 from nflbet.engine.challenger import design as D, joint as J
 from nflbet.engine.data import nflverse as N, player_week as PW
 from nflbet.engine.features import build as B, facts as F
@@ -143,13 +145,20 @@ def main() -> int:
     if SB.M.LIST_SHARE:           # B-1.2: the list share is built on the whole list before any row is dropped (design.list_share)
         rows = D.list_share(rows.with_columns(pl.lit(1.0).alias("listed")))
 
+    live_b12 = "--live-b12" in sys.argv
+    if live_b12 and SB.M.VERSION != "B-1.1":
+        print("REFUSED: --live-b12 adds B-1.2 beside B-1.1, so this process must run B-1.1")
+        return 1
+    rows12 = D.list_share(rows.with_columns(pl.lit(1.0).alias("listed"))) if live_b12 else None
+
     # Frozen engines: the parameters saved at the freeze (scripts/engine_save_params.py), loaded only if the files
     # hash as recorded, then checked against the frozen records. The 2018-2023 feature hash is reported, not gating:
     # nflverse revises its players and schedule tables, so a later warehouse rebuild can differ (amendment 2026-11-18).
     shas = json.loads((ROOT / "data" / "backtests" / "engine_params_sha256.json").read_text())
     loaded = {}
     b_file = f"engine_{SB.M.VERSION}_params.pkl.gz"          # B-1.1 from amendment 2026-11-18 (3)
-    for name in ("engine_A-1.0_params.pkl.gz", b_file):
+    b12_file = "engine_B-1.2_params.pkl.gz"
+    for name in ("engine_A-1.0_params.pkl.gz", b_file, *((b12_file,) if live_b12 else ())):
         path = ROOT / "data" / "backtests" / name
         if name not in shas or not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != shas[name]:
             print(f"REFUSED: {name} does not hash as recorded")
@@ -176,6 +185,11 @@ def main() -> int:
     froz_a, froz_b = json.loads(SA.FROZEN.read_text()), json.loads(SB.FROZEN.read_text())
     checks = {"engine_a_frozen_matches": all(froz_a[k] == fa[k] for k in fa),
               "engine_b_frozen_matches": all(froz_b[k] == fb[k] for k in fb)}
+    if live_b12:
+        PB12 = loaded[b12_file]["P"]
+        f12 = {**SB.fingerprint_of(PB12), "version": PB12["version"]}
+        froz12 = json.loads((ROOT / "data" / "backtests" / "engine_b_frozen_B-1.2.json").read_text())
+        checks["engine_b12_frozen_matches"] = all(froz12[k] == f12[k] for k in f12)
     feature_hash_same = B.snapshot_hash(feats.filter(pl.col("season").is_in([*SA.T.FIT, *SA.T.TUNE]))) == froz_a["features_sha256_fit_tune"]
 
     hists, broke = [], {}
@@ -211,6 +225,13 @@ def main() -> int:
         for market in FO.MARKETS:
             if rows_b[market].any():
                 hists.append(FO.histogram("B", game.filter(pl.Series(rows_b[market])), market, runs[market]))
+        if live_b12:             # the whole B-1.2 run with its own seed line, as in its own process; two markets are kept
+            game12 = rows12.filter(pl.col("game_id") == gid)
+            r12 = {m: BL.eligible(game12, m).to_numpy() for m in FO.MARKETS}
+            runs12, _ = J.simulate(PB12, PB12["rho"], game12, r12, SIMS, np.random.default_rng([SB.SEED, seed]))
+            for market in PP.LIVE_B12_MARKETS:
+                if r12[market].any():
+                    hists.append(FO.histogram("B12", game12.filter(pl.Series(r12[market])), market, runs12[market]))
         for market in (FO.COMBOS if events else ()):
             sub, arr = FO.combine(game, rows_b, runs, market)
             keep = sub["position"].is_in(eposition[market]).to_numpy() if sub.height else np.zeros(0, dtype=bool)
@@ -238,7 +259,7 @@ def main() -> int:
 
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     man = {"season": season, "week": week, "run_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-           "commit": head, "sims": SIMS, "engines": {"A": MA.VERSION, "B": SB.M.VERSION}, **checks,
+           "commit": head, "sims": SIMS, "engines": {"A": MA.VERSION, "B": SB.M.VERSION, **({"B12": PB12["version"]} if live_b12 else {})}, **checks,
            "fit_tune_features_match_reported": feature_hash_same,
            "accounting_violations": broke, "games": used, "games_without_snapshot": no_snap,
            "player_games": rows.height, "target_rows_sha256": sha(rows),

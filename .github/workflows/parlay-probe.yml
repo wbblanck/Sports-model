@@ -2,9 +2,6 @@ name: ParlayAPI probe
 # Evidence only: NFL player props on ParlayAPI (markets, books, two-sided prices). One props call = 3 credits.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/parlay_probe.py', '.github/workflows/parlay-probe.yml']
 permissions:
   contents: write
 concurrency:

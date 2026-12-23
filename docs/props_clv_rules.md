@@ -56,3 +56,8 @@ sigma x Phi^-1(q), sigma taken at L; then P(over L') = Phi((mu - L') / sigma) wi
   only and no converted CLV. "Fails" is a valid outcome.
 - Planted-signal check in tests: a synthetic Normal stat with known sigma recovers s_m, and P at the same line is
   returned unchanged.
+
+## Correction 2026-12-22: closes of teams that play twice
+The close was matched on the teams, player, market and line with no date, so a pick could take the close of the other meeting of the same two teams.
+33 saved closes were wrong (26 of them carried a CLV number): CAR-NO in week 10 and DEN-LV in week 15. A close now counts only if its game's kickoff is
+within 72 hours of the pick's, and if a kickoff was moved the last snapshot is used. `data/live/mix_clv_2026.csv` and `docs/props_clv.md` were rebuilt. No rule changed.

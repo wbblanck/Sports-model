@@ -1,16 +1,23 @@
 name: Refresh all
-# One manual button for every dashboard feed that can run on GitHub Actions (docs/refresh_all.md).
-# MANUAL ONLY: workflow_dispatch is the single trigger. There is no schedule, no push trigger and no loop or wait, and no
-# outside pinger may be pointed at it (docs/scheduler.md: heavy Actions use is the suspected cause of the old block).
-# Stage 1 (main): S1/ATS/best prices, props mix, Pinnacle, outliers, weather trackers, dashboard file.
+# One run for every dashboard feed that can run on GitHub Actions (docs/refresh_all.md). Started by hand, or by the
+# cron-job.org timers of docs/scheduler.md, one per game window. The trigger is workflow_dispatch only: no schedule, no push
+# trigger, no loop and no wait. Unless the "manual" box is ticked the run is a timer run and scripts/timer_gate.py limits
+# it: a game must start within 90 minutes, 2 hours since the last timer refresh, and past 6 timer runs a day or 18 a week
+# the workflow switches itself off.
+# Stage 1 (main): S1/ATS/best prices, props mix, Pinnacle, outliers, weather trackers, dashboard file, starter log.
 # Stage 2 (engine): ESPN injuries, Novig books, engine paper preview (Python 3.13 and pinned packages).
 # Stage 3 (agreement): the Agreement ledger, after stages 1 and 2 so it sees their new records.
 # Stage 4 (pages): rebuild and deploy the public dashboard, always last. Each feed skips itself if it ran in the last 15
 # minutes (tick "force" to override) and one failing feed never stops the others. TabPFN forecasts are not here: they
 # need a Claude session.
+run-name: "Refresh all ${{ (inputs.manual || inputs.plan_only) && '(by hand)' || '(timer)' }}"
 on:
   workflow_dispatch:
     inputs:
+      manual:
+        description: "Starting by hand? Tick this. It skips the timer limits (game within 90 minutes, 2 hour gap, daily and weekly caps)"
+        type: boolean
+        default: false
       plan_only:
         description: "Plan only: list what would run or skip; spend nothing, commit nothing, deploy nothing"
         type: boolean
@@ -42,7 +49,27 @@ concurrency:
   group: refresh-all
   cancel-in-progress: false
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write          # read this workflow's runs and, past the caps, switch it off
+    outputs:
+      go: ${{ steps.gate.outputs.go }}
+      starter_week: ${{ steps.gate.outputs.starter_week }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - id: gate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MANUAL: ${{ inputs.manual || inputs.plan_only }}
+        run: python3 scripts/timer_gate.py
   main:
+    needs: gate
+    if: ${{ needs.gate.outputs.go == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -62,21 +89,26 @@ jobs:
           FORCE: ${{ inputs.force && '--force' || '' }}
           RECAP: ${{ inputs.recap && '--recap' || '' }}
         run: python scripts/refresh_all.py main $PLAN $FORCE $RECAP
+      - name: Starter probability log (first run of weeks 16-18)
+        if: ${{ !cancelled() && !inputs.plan_only && needs.gate.outputs.starter_week != '' }}
+        timeout-minutes: 15
+        run: python scripts/starter_prob_log.py 2026 "${{ needs.gate.outputs.starter_week }}"
       - name: Commit
         if: ${{ always() && !inputs.plan_only }}
         run: |
           git config user.name "nfl-betting-model"
           git config user.email "nfl-betting-model@users.noreply.github.com"
           git add -A data/live
-          for f in docs/s1_live.md docs/mix_live.md docs/props_clv.md docs/wind_live.md docs/wind_rain_live.md docs/s1_dashboard.html; do
+          for f in docs/s1_live.md docs/mix_live.md docs/props_clv.md docs/wind_live.md docs/wind_rain_live.md; do
             [ -f "$f" ] && git add "$f"
           done
           [ -d docs/recaps ] && git add docs/recaps
+          [ -d data/starter_prob ] && git add data/starter_prob
           git commit -m "Refresh all: main stage" || exit 0
           bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"
   engine:
-    needs: main
-    if: ${{ !cancelled() && inputs.engine }}
+    needs: [gate, main]
+    if: ${{ !cancelled() && needs.gate.outputs.go == 'true' && inputs.engine }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -107,8 +139,8 @@ jobs:
           git commit -m "Refresh all: engine stage" || exit 0
           bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"
   agreement:
-    needs: [main, engine]
-    if: ${{ !cancelled() }}
+    needs: [gate, main, engine]
+    if: ${{ !cancelled() && needs.gate.outputs.go == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -133,8 +165,8 @@ jobs:
           git commit -m "Refresh all: agreement stage" || exit 0
           bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"
   pages:
-    needs: [main, engine, agreement]
-    if: ${{ !cancelled() && inputs.pages && !inputs.plan_only }}
+    needs: [gate, main, engine, agreement]
+    if: ${{ !cancelled() && needs.gate.outputs.go == 'true' && inputs.pages && !inputs.plan_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:

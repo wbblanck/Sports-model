@@ -2,9 +2,6 @@ name: Novig probe
 # Read-only probe of Novig's public catalog (no key): NFL market types, prop descriptions, sample books.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/novig_probe.py', '.github/workflows/novig-probe.yml']
 permissions:
   contents: write
 concurrency:

@@ -191,6 +191,10 @@ def run(now: dt.datetime | None = None) -> None:
         f.write(ts(now) + "\n")
     board, hdr = C.fetch_pinnacle()
     state = {e["event_id"]: e for e in board.get("events") or [] if e.get("league_name") == "NFL"}
+    shape = C.board_shape(board, now)
+    warn = C.empty_note(shape, shape["player_props"])
+    if warn:
+        print(f"::warning::{warn}")
     book, note = book_snapshot(now)
     week = week_now(book)
     shop, times = S.shop_quotes(week, book)

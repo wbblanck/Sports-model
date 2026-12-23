@@ -2,9 +2,6 @@ name: ESPN depth probe
 # Evidence only: every team's ESPN depth chart plus injury statuses at the same moment.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/espn_depth_probe.py', '.github/workflows/espn-depth-probe.yml']
 permissions:
   contents: write
 concurrency:

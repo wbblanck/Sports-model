@@ -1,8 +1,10 @@
 # Refresh all (manual, one button)
 
 `.github/workflows/refresh-all.yml` (Actions tab > "Refresh all" > Run workflow) runs every dashboard feed that can run on
-GitHub Actions, in order, then rebuilds and deploys the page. Manual only: its only trigger is `workflow_dispatch`. There is no
-schedule, no push trigger, no loop and no wait, and nothing outside GitHub may be pointed at it: the cron-job.org jobs call only the per-window tracker workflows listed in docs/scheduler.md, never this one.
+GitHub Actions, in order, then rebuilds and deploys the page. Its only trigger is `workflow_dispatch`: no schedule, no push
+trigger, no loop and no wait. The cron-job.org timers of docs/scheduler.md start it, one per game window.
+**Starting it by hand: tick "manual".** Without the tick it is treated as a timer run and docs/scheduler.md's limits apply
+(it does nothing unless a game starts within 90 minutes).
 The logic is `src/nflbet/execution/refresh.py` (started by `scripts/refresh_all.py`); the workflow only sets up Python, commits and deploys.
 It changes no tracker rule and no saved record: each feed is the same script, run the same way, as its own workflow.
 
@@ -18,10 +20,9 @@ It changes no tracker rule and no saved record: each feed is the same script, ru
 | | Close snapshot | Props mix (CLV) | PinnRadar 1 call + ParlayAPI about 3 requests, only if a game kicks off within 60 minutes |
 | | Props CLV per pick | Props mix (CLV) | saved files |
 | | Outliers poll and grading | Outliers | PinnRadar 1 call, own cadence rule and 55-call daily cap |
-| | Wind-unders tracker | Trends (chart) and `docs/wind_live.md` | Open-Meteo, ESPN, nflverse (free) |
-| | Wind/rain tracker C1 | `docs/wind_rain_live.md` only; no dashboard tab or chart reads it (checked 2026-12-17; the run summary's own tab column still says "Trends") | Open-Meteo, ESPN, nflverse (free) |
+| | Wind-unders tracker | Weather totals, Trends (chart) and `docs/wind_live.md` | Open-Meteo, ESPN, nflverse (free) |
+| | Wind/rain tracker C1 | Weather totals and `docs/wind_rain_live.md` | Open-Meteo, ESPN, nflverse (free) |
 | | Weekly recap (tick "recap") | Player props | saved files |
-| | Dashboard HTML file | Player props | saved files |
 | 2 engine | ESPN injury snapshot | Engine | free |
 | | Novig books | Engine | Novig public catalog, no key. `novig_hours` (default 6) applies to the six engine markets only; other prop types stay at 6 h. Type 120 for an early look at the weekend (about 4,700 books, about 50 minutes; this step gets a 55-minute limit, every other step 25) |
 | | Engine paper pre-game view | Engine | saved books and nflverse; runs only if the Novig step ran |
@@ -47,6 +48,9 @@ other after-week jobs, and all probe/test workflows.
 
 ## Failures and reporting
 
+A feed that ran but came back with nothing (the Pinnacle board, close snapshot and Outliers poll with no player props in the answer) shows as **EMPTY**, with
+what the answer held instead. It does not turn the run red. A save that fails after 4 tries does.
+
 Each feed is run on its own; a failure never stops the next one. A feed counts as failed if it exits non-zero, writes the S1
 alert file, or prints `::error::` or one of its known "unavailable" lines. The stage then ends red (GitHub emails) after
 the commit and the page deploy still happen. Each stage writes a table (feed, tab, ran / skipped / FAILED, note) to the run's
@@ -57,10 +61,9 @@ e-mail addresses from everything it prints. It never prints account output.
 
 ## Timing, honestly
 
-One button does not remove the need to click at the right time. Closing prices, the Outliers poll and the 30-hour wind
-records are only useful near kickoff; a game with no snapshot or poll near its kickoff has none, as in docs/scheduler.md.
-Suggested clicks: Thursday/Sunday/Monday about 20 minutes before each kickoff window (props close), once a day for the rest
-(lines and grading), Tuesday after Monday night with "recap" ticked.
+Closing prices, the Outliers poll and the 30-hour wind records are only useful near kickoff; a game with no run near its
+kickoff has none, and it is never filled in later. The timers of docs/scheduler.md start one run about 25 minutes before each
+window. By hand: tick "manual" and start it 15 to 25 minutes before kickoff, and on Tuesday also tick "recap".
 
 ## Commit step and same-minute snapshots (2026-12-11)
 On 2026-12-11 (run 48865412578) the main stage's commit step failed and the stage's data was lost: another job had pushed an ESPN injury snapshot

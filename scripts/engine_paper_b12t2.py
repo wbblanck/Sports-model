@@ -79,6 +79,11 @@ def p_over_t2(f2: pl.DataFrame, gid: str, pid: str, market: str, line: float):
     return PR.p_over_cdf(np.array(h["cdf"][0]), line) if h.height else None
 
 
+def six_markets(books: pl.DataFrame) -> pl.DataFrame:
+    """The books also hold the event and combined markets of the tenth exception (week 15 on). This record covers the six only."""
+    return books.filter(pl.col("market").is_in(list(FO.MARKETS))) if books.height else books
+
+
 def main() -> int:
     if len(sys.argv) != 2:
         print(__doc__)
@@ -89,6 +94,7 @@ def main() -> int:
     games = games_of(week, inputs)
     EP.game_ids = lambda w: games                       # books are matched to this week's games, with no Test M manifest
     books = EP.last_books(week)
+    books = six_markets(books)
     now = dt.datetime.now(dt.timezone.utc)                  # a game that has not kicked off has no final book and no result: leave it out
     played = [g for g, (_, ko) in games.items() if FO.kickoff_utc(ko) <= now]
     books = books.filter(pl.col("game_id").is_in(played)) if books.height else books
@@ -138,7 +144,7 @@ def main() -> int:
     (out / "books.json").write_text(json.dumps({"contracts_with_a_book": books["market_id"].n_unique() if books.height else 0,
                                                 "games_with_a_book": books["game_id"].n_unique() if books.height else 0}, indent=1) + "\n")
     EP.OUT, TM.ENGINES = OUT, PORTFOLIOS                 # the same summary as the existing portfolios, written beside these fills
-    print(EP.summary())
+    print(EP.summary(interval_from=0))
     return 0
 
 

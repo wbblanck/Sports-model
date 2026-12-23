@@ -3,9 +3,6 @@ name: Sharp coverage snapshot
 # Tuesday after Monday night; scheduled runs only fire from main.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/fetch/sharp_coverage.py', '.github/workflows/sharp-coverage.yml']
 permissions:
   contents: write
 concurrency:
@@ -29,4 +26,4 @@ jobs:
           git config user.email "nfl-betting-model@users.noreply.github.com"
           git add data/live/sharp_coverage || exit 0
           git commit -m "sharp: coverage snapshot" || exit 0
-          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((2**i)); done
+          bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"

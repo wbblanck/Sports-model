@@ -49,4 +49,12 @@ Pass if: 30+ graded rows from 5+ weeks, and the week-clustered bootstrap 95% int
 above zero. Otherwise it fails. "Nothing survives" is a valid result. Win/loss results are not part of the verdict.
 
 ## Amendments
-None.
+One: 2026-12-22, below.
+
+## Amendment 2026-12-22 (Will approved): this test could not be judged in 2026
+This changes how a shortfall of weeks is recorded, and it was made after data was seen. The one look after week 18 needs graded rows (rows
+with a Pinnacle close) from at least 5 weeks. So far only week 11 has any (151 rows): weeks 12 to 15 have none, because a row gets a close
+only when the job is started within 30 minutes before kickoff and those weeks had no such run. With weeks 16 to 18 the most it can reach is
+4 weeks. **Under the frozen text above ("Otherwise it fails") that is a fail.** Will chose to record 2026 as **could not be judged** instead,
+because the shortfall came from runs that were not started. It is not a pass, and it must not be cited as one. The entry rule, the
+thresholds and the venues do not change, and the record keeps running for information.

@@ -1,9 +1,6 @@
 name: Polymarket US probe
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/audit/polymarket_us_probe.py', '.github/workflows/polymarket-us-probe.yml']
 permissions:
   contents: write
 jobs:

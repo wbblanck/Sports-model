@@ -13,9 +13,6 @@ on:
         description: "true: the engine preview that this run starts also starts one Pages build (the window workflow sets it)"
         required: false
         default: "false"
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/fetch/novig_books.py', 'src/nflbet/engine/novig_capture.py', '.github/workflows/novig-books.yml']
 permissions:
   contents: write
   actions: write
@@ -48,8 +45,7 @@ jobs:
           git config user.email "nfl-betting-model@users.noreply.github.com"
           git add data/live/novig_books data/live/injuries || true
           git commit -m "novig books: snapshot" || exit 0
-          for i in 1 2 3 4; do git pull --rebase -X ours origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep $((2**i)); done
-          exit 1
+          bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}" ours
       # The preview used to start from a workflow_run trigger, which GitHub does not fire for runs started by the
       # Actions bot (the scheduler's dispatches): on 2026-11-22/23 no preview ran after the Sunday 1 PM and Monday
       # night books. A workflow_dispatch made with this job's own token does start a run, so ask for it directly.

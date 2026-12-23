@@ -21,7 +21,7 @@ Record only. Raw Pinnacle prices kept for later research. This is not a pick inp
 
 ## What was collected
 
-`scripts/fetch/pinnradar_harvest.py`, run by `.github/workflows/pinnradar-harvest.yml` on a push to this branch.
+`scripts/fetch/pinnradar_harvest.py`, run by `.github/workflows/pinnradar-harvest.yml` on a push (workflow removed 2026-12-22, docs/scheduler.md).
 The workflow has four chained jobs of up to 5.6 hours each. It stops at the plan's expiry, on a 401/403 or on any
 429. It then writes `data/pinnacle/radar/STOP` so later jobs make no calls.
 

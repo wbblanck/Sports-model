@@ -2,9 +2,6 @@ name: Odds archive probe
 # Evidence only: free historical NFL odds archives.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/fetch/sbro_odds.py', '.github/workflows/odds-archive-probe.yml']
 permissions:
   contents: write
 jobs:

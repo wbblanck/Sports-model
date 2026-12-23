@@ -15,9 +15,12 @@ Rules kept on purpose:
 from __future__ import annotations
 
 import datetime as dt
+import importlib.util
 
 import polars as pl
 
+from nflbet import config
+from nflbet.ats import live as AL
 from nflbet.props import agreement as AG
 from nflbet.props import live as Lv
 
@@ -103,12 +106,54 @@ def agreement_grades(data: dict, now: dt.datetime, tables: dict | None = None) -
     return {"agree_led": led2, "agree_sum": summ, "newly": n}
 
 
+def ats_grades(data: dict, season: int, sched: pl.DataFrame | None = None) -> dict:
+    """Spreads: grade the official rows of finished games with the grade job's own code (ats.live.grade). A game the saved
+    record has already graded is kept exactly as saved. Returns {"ats_rec", "newly"}."""
+    runs, rec = data.get("ats_runs", pl.DataFrame()), data.get("ats_rec", pl.DataFrame())
+    if not runs.height:
+        return {"newly": 0}
+    new = AL.grade(runs, season, sched).filter(pl.col("result_ats").is_in(["W", "L", "P"]))
+    if rec.height:
+        done = rec.filter(pl.col("result_ats").is_in(["W", "L", "P"])).select("game_id").unique()
+        new = new.join(done, on="game_id", how="anti")
+        if not new.height:
+            return {"newly": 0}
+        new = new.with_columns([pl.col(c).cast(t, strict=False) for c, t in rec.schema.items() if c in new.columns])
+        rec = pl.concat([rec.join(new.select("game_id").unique(), on="game_id", how="anti"), new], how="diagonal_relaxed").sort("start_time")
+    else:
+        rec = new
+    return {"ats_rec": rec, "newly": new.height}
+
+
+def script(name: str):
+    """A module from scripts/ (the jobs keep their grading there), loaded by file."""
+    spec = importlib.util.spec_from_file_location(name, config.ROOT / "scripts" / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def outlier_grades(data: dict, now: dt.datetime) -> dict:
+    """Outliers: rows whose game has started stop being "open", using the Outliers job's own grade step (it needs only the
+    Pinnacle quotes already saved in the row, no download). Returns {"out_rec", "out_sum", "newly"}."""
+    rec = data.get("out_rec")
+    if rec is None or not rec.height or "status" not in rec.columns or not (rec["status"] == "open").any():
+        return {"newly": 0}
+    OL = script("outliers_live")
+    new = OL.grade_rows(rec, now)
+    n = int((rec["status"] == "open").sum()) - int((new["status"] == "open").sum())
+    return {"out_rec": new, "out_sum": OL.summarize(new), "newly": n} if n else {"newly": 0}
+
+
 def apply(data: dict, season: int, tables: dict | None = None, now: dt.datetime | None = None) -> dict:
     """Run the grading and put its records into `data` (the build's copy, never the files). Returns a summary for the page
-    banner: {"ok", "newly", "agree", "error"}. A failure leaves that part of `data` as loaded; the props records and the
-    Agreement ledger are graded independently, so one failing does not stop the other."""
+    banner: {"ok", "newly", "agree", "ats", "error"}. A failure leaves that part of `data` as loaded; each record is graded
+    independently, so one failing does not stop the next."""
     now = now or dt.datetime.now(dt.timezone.utc)
-    out: dict = {"ok": True, "newly": 0, "agree": 0, "error": None}
+    out: dict = {"ok": True, "newly": 0, "agree": 0, "ats": 0, "error": None}
+
+    def failed(what: str, e: Exception) -> None:
+        out.update(ok=False, error=(out["error"] + "; " if out["error"] else "") + f"{what}{type(e).__name__}: {e}")
     try:
         res = display_grades(data, season, tables)
         for k in ("mix_rec", "rec", "pa_rec"):
@@ -117,7 +162,7 @@ def apply(data: dict, season: int, tables: dict | None = None, now: dt.datetime 
         data["final_ids"] = res["final_ids"]
         out["newly"] = sum(res["newly"].values())
     except Exception as e:  # noqa: BLE001 - nflverse unreachable or changed: the page still builds from the saved record
-        out.update(ok=False, error=f"{type(e).__name__}: {e}")
+        failed("", e)
     try:
         ag = agreement_grades(data, now, tables)
         for k in ("agree_led", "agree_sum"):
@@ -125,5 +170,19 @@ def apply(data: dict, season: int, tables: dict | None = None, now: dt.datetime 
                 data[k] = ag[k]
         out["agree"] = ag["newly"]
     except Exception as e:  # noqa: BLE001
-        out.update(ok=False, error=(out["error"] + "; " if out["error"] else "") + f"Agreement: {type(e).__name__}: {e}")
+        failed("Agreement: ", e)
+    try:
+        ats = ats_grades(data, season, (tables or {}).get("sched"))
+        if "ats_rec" in ats:
+            data["ats_rec"] = ats["ats_rec"]
+        out["ats"] = ats["newly"]
+    except Exception as e:  # noqa: BLE001
+        failed("Spreads: ", e)
+    try:
+        ol = outlier_grades(data, now)
+        for k in ("out_rec", "out_sum"):
+            if k in ol:
+                data[k] = ol[k]
+    except Exception as e:  # noqa: BLE001
+        failed("Outliers: ", e)
     return out

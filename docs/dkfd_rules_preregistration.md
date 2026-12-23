@@ -36,3 +36,20 @@ descriptive only, no verdict). `python scripts/dkfd_rules.py confirm` runs once 
 
 ## Note on wording
 The decision card said "weeks 10-18". Week 9 starts after this commit, so weeks 9-18 are used.
+
+## Amendment 2026-12-22: each game counts in its own week (Will approved)
+Written and committed before any result is computed with the changed code. Will chose "Fix both" on 2026-12-22.
+
+- **What was wrong:** the code kept one row per pair of teams, player and market. When two teams met twice inside weeks 9-18, only the later
+  meeting was kept. It also took the week from the snapshot's file name; a snapshot saved early in one week can already list the next
+  week's games, and such a row would be graded on the wrong week.
+- **Change:** a game's week comes from its own kickoff time (Tuesday to Monday, Eastern; it matches all 272 games of the 2026 schedule), and
+  each meeting keeps its own last snapshot. This is what "a prop counts when DK and FD both quote it ... before kickoff" already says.
+- **Effect in counts, weeks 9-15, nothing graded:** 3,008 props before, 3,064 after. Both added meetings are CAR-NO (week 10) and DEN-LV
+  (week 11). 2 rows carried the wrong week. D2 goes from 49 to 50 bets.
+- **Seen before this was written:** only the committed interim (4 weeks: D1 +21.6% on 83 bets, D2 +21.8% on 22).
+- **Not changed:** the rules, prices, screens, grading, weeks and pass criteria. The confirm report shows the code as first frozen beside the
+  amended one; only the amended one carries a verdict.
+- **Known and left as frozen (review, 2026-12-22):** "before kickoff" uses the start time the books list. One snapshot, saved at 21:25 UTC on
+  2026-11-22, holds two games scheduled for 21:25 (JAX-NYG, DEN-LV) that the books list a few minutes later, so 62 props (39 before this
+  amendment) have quotes up to 31 seconds past the scheduled start. With scheduled times the D1 and D2 bets and results so far are identical.
