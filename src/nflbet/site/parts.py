@@ -278,7 +278,7 @@ def winbar(win: float | None, be: float | None) -> str:
 
 def chart(kind: str, payload, label: str, cls: str = "") -> str:
     """A chart the script draws at the real pixel width. The label is a full text summary for screen readers and for a page without scripts."""
-    return f'<figure class="ch {cls}" data-chart="{kind}" data-d="{data_attr(payload)}" role="img" aria-label="{esc(label)}"><noscript>{esc(label)}</noscript></figure>'
+    return f'<figure class="fg {cls}" data-chart="{kind}" data-d="{data_attr(payload)}" role="img" aria-label="{esc(label)}"><noscript>{esc(label)}</noscript></figure>'
 
 
 def seg(name: str, opts: list[tuple[str, str]], label: str) -> str:

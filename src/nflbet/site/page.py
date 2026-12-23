@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import datetime as dt
 import json
+import re
 import shutil
 import traceback
 from pathlib import Path
@@ -14,9 +15,11 @@ import polars as pl
 from nflbet import dashboard as D
 from nflbet.props import live as Lv
 from nflbet.site import field as F
+from nflbet.site import more as M
 from nflbet.site import parts as P
 from nflbet.site import tabs as T
 from nflbet.site import trade as X
+from nflbet.site import ui as U
 from nflbet.ui import settle as Sl
 
 ASSETS = Path(__file__).parent / "assets"
@@ -30,6 +33,7 @@ TABS = [("board", "This week", "", "Sides for games still to come"),
         ("engine", "Engine", "Models", "Paper fills and Test M"), ("tabpfn", "TabPFN", "Models", "Forecasts only"),
         ("proptypes", "Prop types", "Across trackers", "Record by kind of prop"), ("agreement", "Agreement", "Across trackers", "Where trackers agree"), ("trends", "Trends", "Across trackers", "Every record over time")]
 HOME = ("board", "props", "ats")
+EIGHT = tuple(t for t, _ in U.MORE)
 # old links and section names keep working
 ALIAS = {"s1": "props", "week": "props", "weekly": "props", "parlay": "props", "pa": "props", "spreads": "ats", "openers": "ats", "propsmix": "mix", "simulator": "mix", "tab-engine": "engine", "forecasts": "tabpfn",
          "wind": "weather", "totals": "weather", "agree": "agreement", "agreeheat": "agreement", "types": "proptypes", "history": "trends", "home": "board"}
@@ -37,11 +41,11 @@ ALIAS = {"s1": "props", "week": "props", "weekly": "props", "parlay": "props", "
 
 def pane(c: T.Ctx, tid: str, name: str) -> str:
     try:
-        body = getattr(T, tid)(c)
+        body = getattr(M if tid in EIGHT else T, tid)(c)
     except Exception as e:  # noqa: BLE001 - one unreadable source must not take the page down
         traceback.print_exc()
         print(f"tab {tid} could not be built: {type(e).__name__}: {e}")
-        body = P.head(name, "", [T.UNVAL]) + P.empty(f"This tab could not be built from the saved files ({P.esc(type(e).__name__)}). The other tabs are unaffected, and the "
+        body = (lambda text: U.page(tid, "", U.note(text)) if tid in EIGHT else P.head(name, "", [T.UNVAL]) + P.empty(text))(f"This tab could not be built from the saved files ({P.esc(type(e).__name__)}). The other tabs are unaffected, and the "
                                                     '<a href="classic.html">previous dashboard</a> may still show it.')
         c.records.setdefault(tid, {"rec": "–", "open": 0})
     return f'<section class="pane" id="{tid}" data-tab="{tid}" aria-label="{P.esc(name)}"{"" if tid == "board" else " hidden"}>{body}</section>'
@@ -59,6 +63,18 @@ def updates(data: dict, now: dt.datetime) -> str:
             f'<a class="pb" href="{D.ACTIONS}">Refresh now</a><p><a href="classic.html">Open the previous dashboard</a></p>')
 
 
+def photographed(h: str, ph: dict[str, str]) -> str:
+    """Put each player's small photo in the rows that asked for one; where there is none, his team's mark."""
+    def one(m):
+        f = ph.get(m[2])
+        if not f:
+            return f'<i class="tl {m[1]}" aria-hidden="true"></i>'
+        src = f"photos/{f}" if "." in f else f"photos/s/{f}.webp"
+        big = ";background-size:149% auto;background-position:50% 40%" if "." in f else ""
+        return f'<i class="tl k {m[1]}" aria-hidden="true"><i style="background-image:url({src}){big}"></i></i>'
+    return re.sub(r'<i class="tl k (\w*)" aria-hidden="true"><i data-ph="([^"]+)"></i></i>', one, h)
+
+
 def drawn(c: T.Ctx) -> dict:
     """The data behind This week and Player props. If it cannot be put together, those pages keep their plain tables."""
     try:
@@ -74,6 +90,7 @@ def html(data: dict, now: dt.datetime) -> str:
     built = {t: pane(c, t, n) for t, n, *_ in TABS if t != "board"}
     built["board"] = pane(c, "board", "This week")
     data_ = drawn(c)
+    built = {t: photographed(h, data_.get("ph", {})) for t, h in built.items()}
     # "home": the pages always in the bar. The rest are listed on More, each with its record.
     link = lambda t, n: f'<a href="#{t}" data-to="{t}">{n}</a>'
     home = "".join(link(t, n) for t, n, *_ in TABS if t in HOME) + link("more", "More")
@@ -93,7 +110,7 @@ def html(data: dict, now: dt.datetime) -> str:
     b64 = lambda f: base64.b64encode((ASSETS / f).read_bytes()).decode()
     text = lambda f: (ASSETS / f).read_text()
     css = (f'@font-face{{font-family:"Line Sans";src:url(data:font/woff2;base64,{b64("line-sans.woff2")}) format("woff2");font-weight:400 800;font-stretch:75% 125%;font-display:block}}'
-           + text("base.css") + text("logos.css") + text("site.css") + text("trade.css"))
+           + text("base.css") + text("logos.css") + text("site.css") + text("trade.css") + text("more.css"))
     icon = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310141a'/%3E%3Cpath d='M4 11h24' stroke='%23ffd60a' stroke-width='3'/%3E%3Cpath d='M4 25h8v-5h8v-6h8' fill='none' stroke='%2321c07a' stroke-width='4'/%3E%3C/svg%3E"
     fade = lambda i, v, a: f'<linearGradient id="{i}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--{v})" stop-opacity="{a}"/><stop offset="1" stop-color="var(--{v})" stop-opacity="0"/></linearGradient>'
     return (f'<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">'
@@ -102,7 +119,7 @@ def html(data: dict, now: dt.datetime) -> str:
             '<a class="skip" href="#main">Skip to content</a><noscript><p>JavaScript is off, so every page is shown one after another and picks do not open. The full tables are below.</p></noscript>'
             f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{fade("sg", "up", ".5")}{fade("sr", "dn", ".5")}{fade("sn", "ring", ".3")}</defs></svg>'
             f'<nav class="bar" aria-label="Pages">{home}<button type="button" data-search aria-keyshortcuts="/">Search</button><div id="note"></div><a class="pb" href="{D.ACTIONS}">Refresh now</a></nav>'
-            f'<main id="main" tabindex="-1"><div id="app" hidden></div><div class="old"><div class="page">{"".join(built[t] for t, *_ in TABS)}</div></div>'
+            f'<main id="main" tabindex="-1"><div id="app" class="ui" hidden></div><div class="old"><div class="page">{"".join(built[t] for t in HOME)}</div></div><div class="ui eight">{"".join(built[t] for t in EIGHT)}</div>'
             f'<section class="more" id="more" aria-label="More" hidden><h1 tabindex="-1">More</h1><ul>{rest}</ul><button type="button" class="ln" data-search>Search players, teams and games</button>'
             '<h2>Settings</h2><div class="set"><span>Theme</span><div role="group" aria-label="Theme"><button type="button" data-theme-set="dark">Night</button><button type="button" data-theme-set="light">Day</button><button type="button" data-theme-set="auto">Auto</button></div></div>'
             '<div class="set"><span>Motion</span><div role="group" aria-label="Motion"><button type="button" data-calm="0">On</button><button type="button" data-calm="1">Calm</button></div></div>'
@@ -111,7 +128,7 @@ def html(data: dict, now: dt.datetime) -> str:
             '<dialog class="find" id="find" aria-label="Search"><div class="fh"><input type="search" placeholder="Player, team, game or page" autocomplete="off" spellcheck="false" aria-controls="hits" aria-label="Search"><button type="button" class="btn" data-close>Close</button></div><ul id="hits" role="listbox" aria-label="Results"></ul></dialog>'
             f'<div class="tip" id="tip" hidden></div></div>{"".join(c.templates)}'
             f'<script type="application/json" id="find-data">{blob(find)}</script><script type="application/json" id="alias">{blob(ALIAS)}</script><script type="application/json" id="trade-data">{blob(data_)}</script>'
-            f'<script>{text("trade.js")}</script><script>{text("site.js")}</script></body></html>')
+            f'<script>{text("trade.js")}</script><script>{text("more.js")}</script><script>{text("site.js")}</script></body></html>')
 
 
 BACK = ('<a href="index.html" style="position:fixed;right:16px;bottom:16px;z-index:99;padding:13px 18px;background:#12161b;color:#fff;'

@@ -252,7 +252,7 @@ def payload(c) -> dict:
             one = next(q for q in picks if b["open"] == q["src"].get("props"))
             be, _, p = b["p"]
             open_.append({**one, "key": b["open"], "o": round(float(b["r"]["odds"])), "v": "DraftKings", "be": be, "p": p, "hi": 0, "f": list(b["news"]), "src": {"props": b["open"]}} if "mix" in one["src"] else one)
-    ids = {p["id"] for p in picks if p.get("id")} | {p["id"] for w in prop["weeks"] for p in w["p"]}
+    ids = {p["id"] for p in picks if p.get("id")} | {p["id"] for w in prop["weeks"] for p in w["p"]} | c.pids
     ph, d["photo_files"] = photos(ids, bool(d.get("photo_fetch")))
     prop["open"] = open_
     return {"week": c.week, "end": end, "spriced": unix(d["ats_runs"]["run_utc"].max()) if d["ats_runs"].height else 0, "picks": picks, "spreads": lines, "games": games(picks, lines), "props": prop, "nick": NICK, "ats": c.ats, "rec": records(d.get("pbp")),

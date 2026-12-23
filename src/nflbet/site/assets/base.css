@@ -17,7 +17,7 @@ noscript p{padding:12px 16px;color:var(--warn)}
 .tabs{position:fixed;z-index:10;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:var(--page);border-top:1px solid var(--hair);padding:0 4px env(safe-area-inset-bottom)}
 .tabs a{display:grid;place-items:center;height:54px;padding:0 8px;font-weight:600;color:var(--soft);text-decoration:none}.tabs a[aria-current],.bar a[aria-current]{color:var(--ink)}
 .replay .tabs{display:none}
-.foot{max-width:1240px;margin:40px auto 0;padding:0 var(--pad) 28px;font-size:14px;color:var(--soft)}.one .foot,.one .old .page{display:none}
+.foot{margin:40px 0 0;padding:0 var(--pad) 28px;font-size:14px;color:var(--soft)}.one .foot,.one .old .page{display:none}
 .js .pane,.js .more{scroll-margin-top:99999px}h1:focus{outline:0}
 #note button{font:inherit;background:none;border:0;padding:0;cursor:pointer}#note p{margin:0}
 .about{margin-top:28px;border-top:1px solid var(--hair)}.about+*{margin-top:0}.js .plain{display:none}.js.fallback .plain{display:block}
