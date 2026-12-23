@@ -1,0 +1,36 @@
+strategy,model,past_bets,past_roi,past_p,bets,weeks,wins,roi,lo,hi,p,label,found_in,read_in,p_holm
+Unders only (2024 exploration),T-props-1,403,0.081534,0.033064,274,11,137,-0.007029,-0.122642,0.108584,0.552535,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),T-props-2,395,0.082968,0.029993,265,11,132,-0.010249,-0.132887,0.112390,0.571997,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),TabICLv2,368,0.100228,0.010604,276,11,141,0.020509,-0.080258,0.121277,0.329937,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),c1,415,0.086394,0.043542,277,11,139,0.007005,-0.123809,0.137820,0.453692,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),c2,420,0.082761,0.046243,277,11,143,0.036227,-0.111403,0.183858,0.298264,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),c3,411,0.095484,0.023889,273,11,140,0.026298,-0.084483,0.137079,0.304197,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),c6,416,0.083002,0.049487,276,11,139,0.009631,-0.130995,0.150257,0.440875,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),r_lgbm_tft,402,0.076501,0.061782,270,11,137,0.015086,-0.115639,0.145812,0.401143,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),r_tft,394,0.078118,0.061740,264,11,133,0.008800,-0.110527,0.128128,0.436374,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),tabpfn_v2,407,0.085416,0.041364,275,11,139,0.014801,-0.115244,0.144845,0.402475,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),tft_v1,397,0.098192,0.033750,260,11,129,-0.009425,-0.129963,0.111114,0.567413,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),T-props-1,1006,0.098747,0.000648,484,11,225,-0.055186,-0.197201,0.086829,0.796565,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,T-props-1,209,0.138326,0.043725,80,11,40,-0.056750,-0.285457,0.171957,0.703756,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+R1: H1 with 3+ books,T-props-1,105,0.185566,0.033458,3,3,2,0.259271,-2.449850,2.968392,0.360220,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),T-props-2,967,0.099998,0.000943,464,11,213,-0.063727,-0.207861,0.080407,0.826106,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,T-props-2,189,0.118685,0.089865,73,11,38,-0.017743,-0.216492,0.181006,0.576841,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),TabICLv2,926,0.082771,0.005556,472,11,222,-0.040033,-0.203273,0.123207,0.701624,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,TabICLv2,187,0.140649,0.026854,75,10,37,-0.067197,-0.221030,0.086636,0.825550,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),c1,1035,0.074806,0.008097,483,11,224,-0.051934,-0.202770,0.098903,0.769642,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,c1,201,0.135678,0.029062,74,10,41,0.046268,-0.128110,0.220646,0.281581,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),c2,1042,0.077260,0.010232,482,11,228,-0.031506,-0.197679,0.134668,0.659180,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,c2,199,0.147375,0.022519,74,10,40,0.020474,-0.156937,0.197884,0.399961,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),c3,1029,0.079002,0.004718,469,11,220,-0.041454,-0.188878,0.105970,0.727497,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,c3,201,0.116085,0.052683,72,10,39,0.022971,-0.137629,0.183572,0.376829,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),c6,1035,0.069780,0.019232,473,11,219,-0.051266,-0.208385,0.105853,0.758056,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,c6,188,0.133985,0.056800,69,10,38,0.039780,-0.152836,0.232397,0.325733,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),r_lgbm_tft,993,0.072951,0.012932,460,11,213,-0.053949,-0.221529,0.113631,0.755198,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,r_lgbm_tft,177,0.162340,0.029078,65,10,34,-0.011362,-0.227759,0.205035,0.545970,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),r_tft,969,0.069061,0.013440,447,11,204,-0.068499,-0.225199,0.088201,0.823485,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,r_tft,179,0.169644,0.029795,65,10,33,-0.040240,-0.270409,0.189929,0.649154,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),tabpfn_v2,1039,0.079102,0.008147,486,11,228,-0.040082,-0.195567,0.115404,0.710800,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,tabpfn_v2,204,0.118430,0.077156,75,10,40,0.007420,-0.153572,0.168412,0.459625,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),tft_v1,973,0.075804,0.006254,438,11,200,-0.066346,-0.240771,0.108079,0.791735,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,tft_v1,175,0.197264,0.034834,63,10,31,-0.070271,-0.342219,0.201677,0.713391,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+All props,"TabICLv2 + market, weighted on earlier seasons",679,0.050176,0.087655,498,11,243,0.005495,-0.141721,0.152710,0.467681,Inconclusive,old+x,2026+x,1.000000

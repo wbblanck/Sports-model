@@ -110,7 +110,7 @@ def main() -> int:
         games = game_ids(week)
         names = sorted(p.name for p in INJ.glob("*.json.gz"))
         import nflreadpy as nr
-        pw, _ = PW.build(nr.load_player_stats([TM.SEASON]), nr.load_snap_counts([TM.SEASON]), N.read("players"))
+        pw, _ = PW.graded(nr.load_player_stats([TM.SEASON]), nr.load_snap_counts([TM.SEASON]), N.read("players"))
         pw = pw.filter(pl.col("week") == week)
         cache, pbp_long, unconfirmed = {}, None, []
         for (mid,), c in books.group_by(["market_id"], maintain_order=True):

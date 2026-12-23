@@ -1,0 +1,1121 @@
+strategy,model,group,bets,weeks,all_bets,all_weeks,price_edge,break_even
+All spreads,-,PRICE ONLY,182,50,773,181,0.01285,0.50411
+All spreads,-,NEITHER,913,62,2973,199,-0.01458,0.51605
+All totals,-,PRICE ONLY,248,57,745,180,0.01471,0.50575
+All totals,-,NEITHER,913,62,2973,199,-0.01812,0.51884
+Home sides,-,PRICE ONLY,144,45,531,169,0.01258,0.50312
+Home sides,-,NEITHER,453,61,1446,198,-0.01363,0.51700
+Road sides,-,PRICE ONLY,104,40,502,164,0.01173,0.50615
+Road sides,-,NEITHER,460,61,1527,198,-0.01549,0.51515
+Favorites,-,PRICE ONLY,123,43,501,161,0.01198,0.50218
+Favorites,-,NEITHER,448,61,1526,198,-0.01418,0.51644
+Underdogs,-,PRICE ONLY,124,44,529,167,0.01233,0.50706
+Underdogs,-,NEITHER,485,62,1501,199,-0.01517,0.51588
+Total overs,-,PRICE ONLY,174,55,492,162,0.01354,0.50436
+Total overs,-,NEITHER,429,62,1473,199,-0.01577,0.51959
+Total unders,-,PRICE ONLY,178,50,513,164,0.01348,0.50918
+Total unders,-,NEITHER,484,61,1500,198,-0.02042,0.51810
+Spread: line moved 1+ toward the side,-,PRICE ONLY,28,17,181,108,0.00967,0.50245
+Spread: line moved 1+ toward the side,-,NEITHER,329,55,1058,192,-0.01960,0.51461
+Spread: line moved 1+ away from the side,-,PRICE ONLY,53,30,254,125,0.01035,0.50993
+Spread: line moved 1+ away from the side,-,NEITHER,306,56,991,192,-0.01512,0.52168
+Total: line moved 1+ toward the side,-,PRICE ONLY,62,36,207,114,0.01110,0.50676
+Total: line moved 1+ toward the side,-,NEITHER,408,56,1244,193,-0.02329,0.51765
+Total: line moved 1+ away from the side,-,PRICE ONLY,109,46,359,143,0.01481,0.51349
+Total: line moved 1+ away from the side,-,NEITHER,352,55,1203,192,-0.01556,0.52248
+"Total unders, wind 8 to 15 knots",-,PRICE ONLY,26,19,83,67,0.01340,0.51392
+"Total unders, wind 8 to 15 knots",-,NEITHER,95,43,305,147,-0.02098,0.51914
+"Total unders, wind 15+ mph (C1's wind half)",-,PRICE ONLY,5,4,25,18,0.01453,0.51957
+"Total unders, wind 15+ mph (C1's wind half)",-,NEITHER,19,14,60,45,-0.02121,0.51889
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",-,PRICE ONLY,13,9,47,32,0.01507,0.51519
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",-,NEITHER,39,26,130,81,-0.01891,0.51823
+"Spread, outlier price: 3%+ better than the other books",-,PRICE ONLY,83,31,317,139,0.01363,0.50005
+"Spread, outlier price: 3%+ better than the other books",-,NEITHER,123,49,434,170,-0.00176,0.50495
+"Total, outlier price: 3%+ better than the other books",-,PRICE ONLY,92,26,191,91,0.01582,0.49830
+"Total, outlier price: 3%+ better than the other books",-,NEITHER,125,44,307,139,-0.00034,0.50546
+"Spread, three or more other books",-,PRICE ONLY,15,12,208,104,0.00707,0.49741
+"Spread, three or more other books",-,NEITHER,484,36,1759,173,-0.01340,0.51486
+"Total, three or more other books",-,PRICE ONLY,12,8,70,43,0.00755,0.50139
+"Total, three or more other books",-,NEITHER,470,36,1568,172,-0.01800,0.51864
+"Spread, off-key numbers (not 3 or 7)",-,PRICE ONLY,165,46,620,173,0.01288,0.50211
+"Spread, off-key numbers (not 3 or 7)",-,NEITHER,906,62,2849,199,-0.01615,0.51709
+All spreads,mh bias2,BOTH,66,33,370,141,0.01157,0.50412
+All spreads,mh bias2,MODEL ONLY,722,54,2358,174,-0.00906,0.51521
+All totals,mh bias2,BOTH,116,45,368,133,0.01635,0.50858
+All totals,mh bias2,MODEL ONLY,695,54,2281,174,-0.00808,0.51691
+Home sides,mh bias2,BOTH,44,26,195,108,0.01313,0.50297
+Home sides,mh bias2,MODEL ONLY,376,54,1094,174,-0.00841,0.51507
+Road sides,mh bias2,BOTH,23,18,182,105,0.00992,0.50508
+Road sides,mh bias2,MODEL ONLY,348,54,1278,174,-0.00930,0.51526
+Favorites,mh bias2,BOTH,16,13,104,72,0.01315,0.49983
+Favorites,mh bias2,MODEL ONLY,181,52,623,166,-0.00862,0.51369
+Underdogs,mh bias2,BOTH,50,27,270,125,0.01096,0.50585
+Underdogs,mh bias2,MODEL ONLY,559,54,1786,174,-0.00929,0.51589
+Total overs,mh bias2,BOTH,62,39,189,105,0.01690,0.50565
+Total overs,mh bias2,MODEL ONLY,392,54,1303,173,-0.00843,0.51676
+Total unders,mh bias2,BOTH,57,29,199,102,0.01558,0.51164
+Total unders,mh bias2,MODEL ONLY,308,54,1006,174,-0.00693,0.51691
+Spread: model 1+ points past the line,mh bias2,BOTH,49,27,278,127,0.01105,0.50633
+Spread: model 1+ points past the line,mh bias2,PRICE ONLY,51,27,289,127,0.01097,0.50695
+Spread: model 1+ points past the line,mh bias2,MODEL ONLY,599,54,1941,174,-0.01000,0.51764
+Spread: model 1+ points past the line,mh bias2,NEITHER,326,54,1038,174,-0.01491,0.51923
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh bias2,BOTH,43,26,231,116,0.01030,0.50649
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh bias2,PRICE ONLY,43,26,233,116,0.01029,0.50664
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh bias2,MODEL ONLY,534,54,1703,174,-0.01074,0.51840
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh bias2,NEITHER,274,54,856,174,-0.01499,0.51938
+Spread: model 2.5+ points past the line,mh bias2,BOTH,30,21,151,92,0.01007,0.50813
+Spread: model 2.5+ points past the line,mh bias2,PRICE ONLY,30,21,151,92,0.01007,0.50813
+Spread: model 2.5+ points past the line,mh bias2,MODEL ONLY,377,54,1174,174,-0.01155,0.51941
+Spread: model 2.5+ points past the line,mh bias2,NEITHER,186,53,579,170,-0.01513,0.51998
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh bias2,BOTH,31,21,154,93,0.01170,0.51281
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh bias2,PRICE ONLY,32,21,157,94,0.01156,0.51319
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh bias2,MODEL ONLY,348,54,1042,174,-0.01016,0.52336
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh bias2,NEITHER,189,53,540,172,-0.01427,0.52639
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh bias2,BOTH,27,18,145,90,0.01171,0.51271
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh bias2,PRICE ONLY,27,18,146,91,0.01166,0.51271
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh bias2,MODEL ONLY,322,54,986,174,-0.01036,0.52319
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh bias2,NEITHER,173,53,503,171,-0.01421,0.52537
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh bias2,BOTH,1,1,20,18,0.01314,0.49489
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh bias2,PRICE ONLY,1,1,26,24,0.01226,0.50113
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh bias2,MODEL ONLY,93,45,293,147,-0.01591,0.51382
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh bias2,NEITHER,72,40,207,127,-0.01996,0.51888
+Spread: line moved 1+ toward the side,mh bias2,BOTH,7,7,52,40,0.01126,0.49363
+Spread: line moved 1+ toward the side,mh bias2,MODEL ONLY,162,52,530,168,-0.01493,0.51051
+Spread: line moved 1+ away from the side,mh bias2,BOTH,30,18,122,80,0.00954,0.50696
+Spread: line moved 1+ away from the side,mh bias2,MODEL ONLY,393,54,1097,174,-0.01190,0.52064
+Total: line moved 1+ toward the side,mh bias2,BOTH,21,16,66,50,0.01464,0.50330
+Total: line moved 1+ toward the side,mh bias2,MODEL ONLY,190,53,627,172,-0.01589,0.51519
+Total: line moved 1+ away from the side,mh bias2,BOTH,75,40,206,102,0.01918,0.50826
+Total: line moved 1+ away from the side,mh bias2,MODEL ONLY,437,54,1268,174,-0.00793,0.51954
+Total: model 1.5+ points past the line (simulator rule),mh bias2,BOTH,88,39,275,116,0.01568,0.51437
+Total: model 1.5+ points past the line (simulator rule),mh bias2,PRICE ONLY,88,39,275,116,0.01568,0.51437
+Total: model 1.5+ points past the line (simulator rule),mh bias2,MODEL ONLY,522,54,1749,174,-0.00862,0.52063
+Total: model 1.5+ points past the line (simulator rule),mh bias2,NEITHER,268,52,897,172,-0.01728,0.52438
+Total: model 3+ points past the line,mh bias2,BOTH,40,26,148,87,0.01750,0.51743
+Total: model 3+ points past the line,mh bias2,PRICE ONLY,40,26,148,87,0.01750,0.51743
+Total: model 3+ points past the line,mh bias2,MODEL ONLY,273,52,917,171,-0.00913,0.52429
+Total: model 3+ points past the line,mh bias2,NEITHER,135,47,459,160,-0.01590,0.52530
+"Total unders, wind 8 to 15 knots",mh bias2,BOTH,9,7,39,34,0.01861,0.51126
+"Total unders, wind 8 to 15 knots",mh bias2,MODEL ONLY,63,38,250,135,-0.00797,0.51706
+"Total unders, wind 15+ mph (C1's wind half)",mh bias2,BOTH,1,1,10,10,0.01505,0.52201
+"Total unders, wind 15+ mph (C1's wind half)",mh bias2,MODEL ONLY,7,7,51,38,-0.00751,0.52026
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh bias2,BOTH,6,4,23,18,0.02023,0.51269
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh bias2,MODEL ONLY,23,18,108,72,-0.00636,0.51812
+"Spread, outlier price: 3%+ better than the other books",mh bias2,BOTH,19,14,113,78,0.01273,0.49815
+"Spread, outlier price: 3%+ better than the other books",mh bias2,MODEL ONLY,67,38,291,136,-0.00226,0.50237
+"Total, outlier price: 3%+ better than the other books",mh bias2,BOTH,25,16,73,54,0.01977,0.49361
+"Total, outlier price: 3%+ better than the other books",mh bias2,MODEL ONLY,69,34,212,110,-0.00044,0.50293
+"Spread, three or more other books",mh bias2,BOTH,9,8,100,63,0.00617,0.49666
+"Spread, three or more other books",mh bias2,MODEL ONLY,412,36,1462,156,-0.01316,0.51398
+"Total, three or more other books",mh bias2,BOTH,7,5,40,30,0.01106,0.49923
+"Total, three or more other books",mh bias2,MODEL ONLY,382,36,1225,154,-0.01746,0.51855
+"Spread, off-key numbers (not 3 or 7)",mh bias2,BOTH,61,31,285,129,0.01206,0.50315
+"Spread, off-key numbers (not 3 or 7)",mh bias2,MODEL ONLY,702,54,2214,174,-0.01084,0.51566
+All spreads,mh c1,BOTH,68,37,370,145,0.01218,0.50431
+All spreads,mh c1,MODEL ONLY,695,54,2302,174,-0.00890,0.51509
+All totals,mh c1,BOTH,114,44,374,134,0.01611,0.51053
+All totals,mh c1,MODEL ONLY,693,54,2256,174,-0.00788,0.51724
+Home sides,mh c1,BOTH,47,29,238,121,0.01335,0.50400
+Home sides,mh c1,MODEL ONLY,403,54,1273,174,-0.00810,0.51479
+Road sides,mh c1,BOTH,22,17,139,90,0.00986,0.50435
+Road sides,mh c1,MODEL ONLY,293,53,1044,173,-0.00955,0.51533
+Favorites,mh c1,BOTH,19,17,105,73,0.01327,0.49989
+Favorites,mh c1,MODEL ONLY,196,53,665,169,-0.00884,0.51372
+Underdogs,mh c1,BOTH,49,27,269,126,0.01158,0.50605
+Underdogs,mh c1,MODEL ONLY,517,54,1690,174,-0.00907,0.51575
+Total overs,mh c1,BOTH,68,41,171,99,0.01712,0.50615
+Total overs,mh c1,MODEL ONLY,451,54,1148,173,-0.00815,0.51639
+Total unders,mh c1,BOTH,46,23,218,104,0.01504,0.51330
+Total unders,mh c1,MODEL ONLY,244,54,1129,174,-0.00716,0.51777
+Spread: model 1+ points past the line,mh c1,BOTH,54,33,277,133,0.01227,0.50736
+Spread: model 1+ points past the line,mh c1,PRICE ONLY,60,34,289,135,0.01193,0.50825
+Spread: model 1+ points past the line,mh c1,MODEL ONLY,582,54,1854,174,-0.00962,0.51770
+Spread: model 1+ points past the line,mh c1,NEITHER,332,54,1014,174,-0.01466,0.51934
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c1,BOTH,46,29,232,120,0.01137,0.50748
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c1,PRICE ONLY,47,29,236,120,0.01125,0.50778
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c1,MODEL ONLY,532,54,1628,174,-0.01026,0.51827
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c1,NEITHER,279,54,823,174,-0.01474,0.51947
+Spread: model 2.5+ points past the line,mh c1,BOTH,35,24,149,89,0.01188,0.50599
+Spread: model 2.5+ points past the line,mh c1,PRICE ONLY,35,24,149,89,0.01188,0.50599
+Spread: model 2.5+ points past the line,mh c1,MODEL ONLY,375,54,1088,174,-0.01108,0.51910
+Spread: model 2.5+ points past the line,mh c1,NEITHER,188,53,522,165,-0.01479,0.52075
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c1,BOTH,36,23,148,95,0.01434,0.51224
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c1,PRICE ONLY,38,24,153,98,0.01405,0.51278
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c1,MODEL ONLY,349,54,967,174,-0.00990,0.52367
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c1,NEITHER,187,53,497,167,-0.01330,0.52678
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c1,BOTH,33,23,137,91,0.01457,0.51282
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c1,PRICE ONLY,35,24,139,92,0.01442,0.51334
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c1,MODEL ONLY,326,54,907,174,-0.01005,0.52349
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c1,NEITHER,174,52,459,164,-0.01340,0.52598
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh c1,BOTH,3,3,18,18,0.01618,0.48623
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh c1,PRICE ONLY,3,3,20,19,0.01602,0.48707
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh c1,MODEL ONLY,88,43,242,133,-0.01499,0.51297
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh c1,NEITHER,69,39,173,112,-0.01920,0.51817
+Spread: line moved 1+ toward the side,mh c1,BOTH,7,7,46,37,0.01211,0.48984
+Spread: line moved 1+ toward the side,mh c1,MODEL ONLY,147,52,460,164,-0.01512,0.51052
+Spread: line moved 1+ away from the side,mh c1,BOTH,31,17,132,80,0.01005,0.50741
+Spread: line moved 1+ away from the side,mh c1,MODEL ONLY,384,54,1148,174,-0.01170,0.52069
+Total: line moved 1+ toward the side,mh c1,BOTH,22,17,63,49,0.01474,0.50410
+Total: line moved 1+ toward the side,mh c1,MODEL ONLY,198,53,617,172,-0.01638,0.51529
+Total: line moved 1+ away from the side,mh c1,BOTH,70,37,204,105,0.01893,0.50889
+Total: line moved 1+ away from the side,mh c1,MODEL ONLY,433,54,1273,174,-0.00786,0.51942
+Total: model 1.5+ points past the line (simulator rule),mh c1,BOTH,83,41,284,123,0.01626,0.51574
+Total: model 1.5+ points past the line (simulator rule),mh c1,PRICE ONLY,83,41,284,123,0.01626,0.51574
+Total: model 1.5+ points past the line (simulator rule),mh c1,MODEL ONLY,546,54,1746,174,-0.00836,0.52072
+Total: model 1.5+ points past the line (simulator rule),mh c1,NEITHER,289,54,901,174,-0.01740,0.52434
+Total: model 3+ points past the line,mh c1,BOTH,46,29,149,88,0.01829,0.51615
+Total: model 3+ points past the line,mh c1,PRICE ONLY,46,29,149,88,0.01829,0.51615
+Total: model 3+ points past the line,mh c1,MODEL ONLY,273,52,884,171,-0.00837,0.52337
+Total: model 3+ points past the line,mh c1,NEITHER,132,48,434,161,-0.01636,0.52403
+"Total unders, wind 8 to 15 knots",mh c1,BOTH,7,5,38,35,0.01818,0.51178
+"Total unders, wind 8 to 15 knots",mh c1,MODEL ONLY,54,33,280,136,-0.00848,0.51798
+"Total unders, wind 15+ mph (C1's wind half)",mh c1,BOTH,1,1,13,11,0.01224,0.52407
+"Total unders, wind 15+ mph (C1's wind half)",mh c1,MODEL ONLY,7,7,52,38,-0.00624,0.52061
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh c1,BOTH,7,5,28,21,0.01600,0.51862
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh c1,MODEL ONLY,27,23,114,80,-0.00580,0.51982
+"Spread, outlier price: 3%+ better than the other books",mh c1,BOTH,19,15,121,85,0.01323,0.49968
+"Spread, outlier price: 3%+ better than the other books",mh c1,MODEL ONLY,65,36,298,141,-0.00120,0.50361
+"Total, outlier price: 3%+ better than the other books",mh c1,BOTH,24,16,69,51,0.02072,0.49491
+"Total, outlier price: 3%+ better than the other books",mh c1,MODEL ONLY,72,36,211,113,-0.00056,0.50432
+"Spread, three or more other books",mh c1,BOTH,9,8,101,66,0.00675,0.49614
+"Spread, three or more other books",mh c1,MODEL ONLY,402,36,1429,155,-0.01326,0.51385
+"Total, three or more other books",mh c1,BOTH,8,6,37,29,0.01141,0.49799
+"Total, three or more other books",mh c1,MODEL ONLY,378,36,1209,154,-0.01770,0.51837
+"Spread, off-key numbers (not 3 or 7)",mh c1,BOTH,61,33,281,133,0.01290,0.50367
+"Spread, off-key numbers (not 3 or 7)",mh c1,MODEL ONLY,677,54,2160,174,-0.01068,0.51580
+All spreads,mh c2,BOTH,67,36,370,144,0.01214,0.50458
+All spreads,mh c2,MODEL ONLY,695,54,2330,174,-0.00893,0.51549
+All totals,mh c2,BOTH,116,45,373,135,0.01622,0.51065
+All totals,mh c2,MODEL ONLY,704,54,2278,174,-0.00780,0.51723
+Home sides,mh c2,BOTH,47,29,244,124,0.01315,0.50423
+Home sides,mh c2,MODEL ONLY,399,54,1305,174,-0.00811,0.51502
+Road sides,mh c2,BOTH,21,16,132,87,0.01003,0.50522
+Road sides,mh c2,MODEL ONLY,297,53,1034,173,-0.00974,0.51600
+Favorites,mh c2,BOTH,19,18,105,77,0.01314,0.50033
+Favorites,mh c2,MODEL ONLY,201,54,699,173,-0.00898,0.51432
+Underdogs,mh c2,BOTH,48,27,268,126,0.01162,0.50651
+Underdogs,mh c2,MODEL ONLY,511,54,1680,174,-0.00910,0.51609
+Total overs,mh c2,BOTH,74,42,174,100,0.01730,0.50720
+Total overs,mh c2,MODEL ONLY,471,54,1141,172,-0.00794,0.51655
+Total unders,mh c2,BOTH,45,24,216,103,0.01533,0.51291
+Total unders,mh c2,MODEL ONLY,238,54,1159,174,-0.00716,0.51762
+Spread: model 1+ points past the line,mh c2,BOTH,58,34,281,132,0.01203,0.50758
+Spread: model 1+ points past the line,mh c2,PRICE ONLY,64,36,292,136,0.01178,0.50825
+Spread: model 1+ points past the line,mh c2,MODEL ONLY,588,54,1878,174,-0.00959,0.51770
+Spread: model 1+ points past the line,mh c2,NEITHER,330,54,1010,174,-0.01483,0.51874
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c2,BOTH,49,30,237,121,0.01168,0.50869
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c2,PRICE ONLY,50,30,240,121,0.01159,0.50893
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c2,MODEL ONLY,525,54,1638,174,-0.01009,0.51866
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c2,NEITHER,275,54,825,174,-0.01456,0.51946
+Spread: model 2.5+ points past the line,mh c2,BOTH,35,25,155,95,0.01209,0.50696
+Spread: model 2.5+ points past the line,mh c2,PRICE ONLY,35,25,155,95,0.01209,0.50696
+Spread: model 2.5+ points past the line,mh c2,MODEL ONLY,376,54,1112,174,-0.01078,0.51951
+Spread: model 2.5+ points past the line,mh c2,NEITHER,186,53,532,166,-0.01481,0.52049
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c2,BOTH,36,25,147,94,0.01425,0.51367
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c2,PRICE ONLY,38,26,153,98,0.01402,0.51477
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c2,MODEL ONLY,341,54,953,174,-0.00982,0.52387
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c2,NEITHER,187,53,492,166,-0.01331,0.52686
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c2,BOTH,35,24,140,90,0.01454,0.51326
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c2,PRICE ONLY,37,25,144,93,0.01430,0.51389
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c2,MODEL ONLY,315,54,901,174,-0.00984,0.52366
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c2,NEITHER,171,52,448,164,-0.01339,0.52598
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh c2,BOTH,3,3,18,18,0.01618,0.48623
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh c2,PRICE ONLY,3,3,20,19,0.01602,0.48707
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh c2,MODEL ONLY,89,43,240,132,-0.01562,0.51239
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh c2,NEITHER,65,39,168,111,-0.01904,0.51777
+Spread: line moved 1+ toward the side,mh c2,BOTH,8,8,46,39,0.01199,0.49249
+Spread: line moved 1+ toward the side,mh c2,MODEL ONLY,147,52,457,165,-0.01517,0.51158
+Spread: line moved 1+ away from the side,mh c2,BOTH,29,16,129,80,0.01018,0.50707
+Spread: line moved 1+ away from the side,mh c2,MODEL ONLY,384,54,1167,174,-0.01173,0.52088
+Total: line moved 1+ toward the side,mh c2,BOTH,22,17,63,50,0.01581,0.50449
+Total: line moved 1+ toward the side,mh c2,MODEL ONLY,206,53,623,171,-0.01619,0.51558
+Total: line moved 1+ away from the side,mh c2,BOTH,73,38,204,106,0.01915,0.50920
+Total: line moved 1+ away from the side,mh c2,MODEL ONLY,433,54,1279,174,-0.00782,0.51951
+Total: model 1.5+ points past the line (simulator rule),mh c2,BOTH,81,41,273,121,0.01656,0.51572
+Total: model 1.5+ points past the line (simulator rule),mh c2,PRICE ONLY,81,41,274,121,0.01650,0.51586
+Total: model 1.5+ points past the line (simulator rule),mh c2,MODEL ONLY,542,54,1750,174,-0.00837,0.52035
+Total: model 1.5+ points past the line (simulator rule),mh c2,NEITHER,288,54,901,174,-0.01732,0.52377
+Total: model 3+ points past the line,mh c2,BOTH,46,28,148,90,0.01632,0.51800
+Total: model 3+ points past the line,mh c2,PRICE ONLY,46,28,148,90,0.01632,0.51800
+Total: model 3+ points past the line,mh c2,MODEL ONLY,291,53,933,172,-0.00911,0.52389
+Total: model 3+ points past the line,mh c2,NEITHER,144,49,468,162,-0.01693,0.52473
+"Total unders, wind 8 to 15 knots",mh c2,BOTH,7,5,37,34,0.01874,0.51139
+"Total unders, wind 8 to 15 knots",mh c2,MODEL ONLY,55,34,280,139,-0.00843,0.51779
+"Total unders, wind 15+ mph (C1's wind half)",mh c2,BOTH,1,1,12,10,0.01309,0.52410
+"Total unders, wind 15+ mph (C1's wind half)",mh c2,MODEL ONLY,7,7,52,37,-0.00651,0.52098
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh c2,BOTH,7,5,27,20,0.01652,0.51843
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh c2,MODEL ONLY,27,23,112,77,-0.00587,0.52013
+"Spread, outlier price: 3%+ better than the other books",mh c2,BOTH,20,15,122,85,0.01320,0.50001
+"Spread, outlier price: 3%+ better than the other books",mh c2,MODEL ONLY,67,37,299,145,-0.00134,0.50360
+"Total, outlier price: 3%+ better than the other books",mh c2,BOTH,24,16,70,51,0.02075,0.49631
+"Total, outlier price: 3%+ better than the other books",mh c2,MODEL ONLY,72,36,210,113,-0.00028,0.50473
+"Spread, three or more other books",mh c2,BOTH,9,8,97,65,0.00681,0.49618
+"Spread, three or more other books",mh c2,MODEL ONLY,395,36,1424,156,-0.01324,0.51393
+"Total, three or more other books",mh c2,BOTH,8,6,36,27,0.01182,0.49780
+"Total, three or more other books",mh c2,MODEL ONLY,380,36,1206,154,-0.01761,0.51828
+"Spread, off-key numbers (not 3 or 7)",mh c2,BOTH,58,32,279,132,0.01295,0.50345
+"Spread, off-key numbers (not 3 or 7)",mh c2,MODEL ONLY,678,54,2180,174,-0.01074,0.51603
+All spreads,mh c3,BOTH,68,37,370,145,0.01198,0.50392
+All spreads,mh c3,MODEL ONLY,700,54,2319,174,-0.00890,0.51501
+All totals,mh c3,BOTH,115,45,371,136,0.01621,0.51002
+All totals,mh c3,MODEL ONLY,691,54,2263,174,-0.00790,0.51691
+Home sides,mh c3,BOTH,46,29,235,120,0.01343,0.50381
+Home sides,mh c3,MODEL ONLY,396,54,1277,174,-0.00805,0.51477
+Road sides,mh c3,BOTH,22,18,145,93,0.00961,0.50419
+Road sides,mh c3,MODEL ONLY,305,53,1062,173,-0.00952,0.51531
+Favorites,mh c3,BOTH,18,15,108,74,0.01299,0.49909
+Favorites,mh c3,MODEL ONLY,190,52,671,169,-0.00870,0.51325
+Underdogs,mh c3,BOTH,49,28,269,127,0.01155,0.50617
+Underdogs,mh c3,MODEL ONLY,528,54,1707,174,-0.00905,0.51587
+Total overs,mh c3,BOTH,76,42,184,103,0.01663,0.50622
+Total overs,mh c3,MODEL ONLY,477,54,1208,173,-0.00816,0.51646
+Total unders,mh c3,BOTH,41,23,201,104,0.01570,0.51216
+Total unders,mh c3,MODEL ONLY,217,54,1075,174,-0.00721,0.51725
+Spread: model 1+ points past the line,mh c3,BOTH,56,33,281,133,0.01171,0.50671
+Spread: model 1+ points past the line,mh c3,PRICE ONLY,58,33,289,133,0.01154,0.50759
+Spread: model 1+ points past the line,mh c3,MODEL ONLY,583,54,1862,174,-0.00962,0.51741
+Spread: model 1+ points past the line,mh c3,NEITHER,328,54,1018,174,-0.01490,0.51923
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c3,BOTH,44,27,237,118,0.01148,0.50604
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c3,PRICE ONLY,44,27,237,118,0.01148,0.50604
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c3,MODEL ONLY,525,54,1638,174,-0.01016,0.51814
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c3,NEITHER,279,54,823,174,-0.01457,0.51886
+Spread: model 2.5+ points past the line,mh c3,BOTH,33,23,145,90,0.01138,0.50656
+Spread: model 2.5+ points past the line,mh c3,PRICE ONLY,33,23,145,90,0.01138,0.50656
+Spread: model 2.5+ points past the line,mh c3,MODEL ONLY,380,54,1094,174,-0.01112,0.51930
+Spread: model 2.5+ points past the line,mh c3,NEITHER,190,53,526,166,-0.01481,0.52040
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c3,BOTH,35,23,147,94,0.01406,0.51143
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c3,PRICE ONLY,37,24,151,96,0.01382,0.51234
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c3,MODEL ONLY,344,54,964,173,-0.00984,0.52324
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c3,NEITHER,188,54,498,168,-0.01369,0.52693
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c3,BOTH,33,23,136,91,0.01443,0.51155
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c3,PRICE ONLY,34,23,137,91,0.01436,0.51200
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c3,MODEL ONLY,321,54,898,173,-0.00996,0.52293
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c3,NEITHER,172,53,453,164,-0.01414,0.52625
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh c3,BOTH,3,3,22,19,0.01322,0.48840
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh c3,PRICE ONLY,3,3,24,21,0.01329,0.49280
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh c3,MODEL ONLY,84,42,246,136,-0.01454,0.51253
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh c3,NEITHER,72,40,181,117,-0.01969,0.51844
+Spread: line moved 1+ toward the side,mh c3,BOTH,6,6,47,36,0.01183,0.48994
+Spread: line moved 1+ toward the side,mh c3,MODEL ONLY,148,52,464,166,-0.01515,0.51020
+Spread: line moved 1+ away from the side,mh c3,BOTH,33,19,133,83,0.00976,0.50746
+Spread: line moved 1+ away from the side,mh c3,MODEL ONLY,384,54,1147,174,-0.01173,0.52075
+Total: line moved 1+ toward the side,mh c3,BOTH,21,17,60,46,0.01496,0.50292
+Total: line moved 1+ toward the side,mh c3,MODEL ONLY,210,53,633,172,-0.01649,0.51514
+Total: line moved 1+ away from the side,mh c3,BOTH,70,39,202,104,0.01880,0.50804
+Total: line moved 1+ away from the side,mh c3,MODEL ONLY,415,54,1253,174,-0.00788,0.51928
+Total: model 1.5+ points past the line (simulator rule),mh c3,BOTH,82,40,283,121,0.01596,0.51563
+Total: model 1.5+ points past the line (simulator rule),mh c3,PRICE ONLY,82,40,283,121,0.01596,0.51563
+Total: model 1.5+ points past the line (simulator rule),mh c3,MODEL ONLY,544,54,1743,174,-0.00839,0.52045
+Total: model 1.5+ points past the line (simulator rule),mh c3,NEITHER,285,53,888,173,-0.01751,0.52390
+Total: model 3+ points past the line,mh c3,BOTH,47,29,147,89,0.01806,0.51747
+Total: model 3+ points past the line,mh c3,PRICE ONLY,47,29,147,89,0.01806,0.51747
+Total: model 3+ points past the line,mh c3,MODEL ONLY,294,53,919,172,-0.00860,0.52343
+Total: model 3+ points past the line,mh c3,NEITHER,145,48,453,161,-0.01589,0.52415
+"Total unders, wind 8 to 15 knots",mh c3,BOTH,7,5,38,34,0.01834,0.51155
+"Total unders, wind 8 to 15 knots",mh c3,MODEL ONLY,49,35,270,136,-0.00819,0.51719
+"Total unders, wind 15+ mph (C1's wind half)",mh c3,BOTH,1,1,11,10,0.01431,0.52390
+"Total unders, wind 15+ mph (C1's wind half)",mh c3,MODEL ONLY,5,5,50,36,-0.00668,0.52033
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh c3,BOTH,7,5,24,19,0.01824,0.51728
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh c3,MODEL ONLY,25,21,112,79,-0.00634,0.51960
+"Spread, outlier price: 3%+ better than the other books",mh c3,BOTH,18,15,123,86,0.01302,0.49909
+"Spread, outlier price: 3%+ better than the other books",mh c3,MODEL ONLY,64,36,294,138,-0.00095,0.50315
+"Total, outlier price: 3%+ better than the other books",mh c3,BOTH,24,16,67,50,0.02041,0.49716
+"Total, outlier price: 3%+ better than the other books",mh c3,MODEL ONLY,72,35,213,111,-0.00120,0.50558
+"Spread, three or more other books",mh c3,BOTH,10,9,100,67,0.00648,0.49588
+"Spread, three or more other books",mh c3,MODEL ONLY,402,36,1434,156,-0.01318,0.51386
+"Total, three or more other books",mh c3,BOTH,8,6,38,31,0.01153,0.49830
+"Total, three or more other books",mh c3,MODEL ONLY,380,36,1213,155,-0.01760,0.51839
+"Spread, off-key numbers (not 3 or 7)",mh c3,BOTH,61,33,282,133,0.01266,0.50276
+"Spread, off-key numbers (not 3 or 7)",mh c3,MODEL ONLY,679,54,2170,174,-0.01070,0.51566
+All spreads,mh c6,BOTH,68,36,371,144,0.01217,0.50476
+All spreads,mh c6,MODEL ONLY,699,54,2328,174,-0.00891,0.51548
+All totals,mh c6,BOTH,116,43,371,131,0.01637,0.51091
+All totals,mh c6,MODEL ONLY,703,54,2273,174,-0.00782,0.51740
+Home sides,mh c6,BOTH,48,30,238,124,0.01337,0.50457
+Home sides,mh c6,MODEL ONLY,406,54,1273,174,-0.00808,0.51520
+Road sides,mh c6,BOTH,21,16,137,88,0.00992,0.50495
+Road sides,mh c6,MODEL ONLY,294,54,1065,174,-0.00970,0.51576
+Favorites,mh c6,BOTH,19,17,99,71,0.01366,0.50069
+Favorites,mh c6,MODEL ONLY,194,53,649,172,-0.00899,0.51447
+Underdogs,mh c6,BOTH,49,27,273,126,0.01154,0.50644
+Underdogs,mh c6,MODEL ONLY,523,54,1728,174,-0.00908,0.51598
+Total overs,mh c6,BOTH,67,41,164,97,0.01729,0.50673
+Total overs,mh c6,MODEL ONLY,425,54,1075,172,-0.00799,0.51649
+Total unders,mh c6,BOTH,50,24,224,104,0.01575,0.51343
+Total unders,mh c6,MODEL ONLY,281,54,1222,174,-0.00720,0.51782
+Spread: model 1+ points past the line,mh c6,BOTH,54,33,278,133,0.01186,0.50787
+Spread: model 1+ points past the line,mh c6,PRICE ONLY,60,34,290,135,0.01153,0.50874
+Spread: model 1+ points past the line,mh c6,MODEL ONLY,591,54,1888,174,-0.00979,0.51797
+Spread: model 1+ points past the line,mh c6,NEITHER,330,54,1013,174,-0.01477,0.51890
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c6,BOTH,51,32,233,124,0.01163,0.50894
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c6,PRICE ONLY,51,32,237,124,0.01153,0.50916
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c6,MODEL ONLY,537,54,1636,174,-0.01023,0.51889
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c6,NEITHER,279,54,817,174,-0.01455,0.51996
+Spread: model 2.5+ points past the line,mh c6,BOTH,35,24,151,90,0.01154,0.50572
+Spread: model 2.5+ points past the line,mh c6,PRICE ONLY,35,24,151,90,0.01154,0.50572
+Spread: model 2.5+ points past the line,mh c6,MODEL ONLY,381,54,1102,174,-0.01113,0.51941
+Spread: model 2.5+ points past the line,mh c6,NEITHER,191,54,528,168,-0.01483,0.52090
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c6,BOTH,35,22,146,94,0.01431,0.51377
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c6,PRICE ONLY,37,23,149,96,0.01414,0.51430
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c6,MODEL ONLY,347,54,966,174,-0.01008,0.52376
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c6,NEITHER,186,52,480,162,-0.01360,0.52694
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c6,BOTH,32,22,137,91,0.01451,0.51369
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c6,PRICE ONLY,34,23,140,93,0.01433,0.51426
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c6,MODEL ONLY,326,54,915,174,-0.01024,0.52374
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c6,NEITHER,174,52,449,162,-0.01369,0.52641
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh c6,BOTH,3,3,18,18,0.01627,0.48745
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh c6,PRICE ONLY,3,3,19,19,0.01687,0.48994
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh c6,MODEL ONLY,85,42,240,129,-0.01515,0.51359
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh c6,NEITHER,66,40,175,115,-0.01882,0.51853
+Spread: line moved 1+ toward the side,mh c6,BOTH,7,7,45,38,0.01224,0.49154
+Spread: line moved 1+ toward the side,mh c6,MODEL ONLY,145,52,459,164,-0.01488,0.51132
+Spread: line moved 1+ away from the side,mh c6,BOTH,31,17,128,79,0.01018,0.50773
+Spread: line moved 1+ away from the side,mh c6,MODEL ONLY,388,54,1152,174,-0.01177,0.52097
+Total: line moved 1+ toward the side,mh c6,BOTH,19,15,60,47,0.01560,0.50456
+Total: line moved 1+ toward the side,mh c6,MODEL ONLY,189,53,602,171,-0.01640,0.51524
+Total: line moved 1+ away from the side,mh c6,BOTH,76,37,209,103,0.01875,0.50918
+Total: line moved 1+ away from the side,mh c6,MODEL ONLY,457,54,1292,174,-0.00780,0.51954
+Total: model 1.5+ points past the line (simulator rule),mh c6,BOTH,88,42,286,122,0.01647,0.51555
+Total: model 1.5+ points past the line (simulator rule),mh c6,PRICE ONLY,88,42,286,122,0.01647,0.51555
+Total: model 1.5+ points past the line (simulator rule),mh c6,MODEL ONLY,550,54,1741,174,-0.00833,0.52105
+Total: model 1.5+ points past the line (simulator rule),mh c6,NEITHER,280,53,881,173,-0.01706,0.52373
+Total: model 3+ points past the line,mh c6,BOTH,45,29,154,93,0.01645,0.51766
+Total: model 3+ points past the line,mh c6,PRICE ONLY,45,29,154,93,0.01645,0.51766
+Total: model 3+ points past the line,mh c6,MODEL ONLY,268,52,883,171,-0.00869,0.52407
+Total: model 3+ points past the line,mh c6,NEITHER,134,49,443,160,-0.01730,0.52460
+"Total unders, wind 8 to 15 knots",mh c6,BOTH,8,6,39,35,0.01871,0.51244
+"Total unders, wind 8 to 15 knots",mh c6,MODEL ONLY,60,35,288,139,-0.00845,0.51787
+"Total unders, wind 15+ mph (C1's wind half)",mh c6,BOTH,1,1,12,10,0.01309,0.52410
+"Total unders, wind 15+ mph (C1's wind half)",mh c6,MODEL ONLY,8,8,57,42,-0.00715,0.52091
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh c6,BOTH,5,3,25,18,0.01723,0.51895
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh c6,MODEL ONLY,26,21,118,80,-0.00656,0.52019
+"Spread, outlier price: 3%+ better than the other books",mh c6,BOTH,19,15,122,85,0.01326,0.49978
+"Spread, outlier price: 3%+ better than the other books",mh c6,MODEL ONLY,64,36,296,143,-0.00097,0.50367
+"Total, outlier price: 3%+ better than the other books",mh c6,BOTH,23,15,67,49,0.02098,0.49447
+"Total, outlier price: 3%+ better than the other books",mh c6,MODEL ONLY,72,37,207,110,-0.00039,0.50385
+"Spread, three or more other books",mh c6,BOTH,9,8,99,65,0.00690,0.49601
+"Spread, three or more other books",mh c6,MODEL ONLY,402,36,1437,155,-0.01328,0.51393
+"Total, three or more other books",mh c6,BOTH,8,6,36,27,0.01136,0.49773
+"Total, three or more other books",mh c6,MODEL ONLY,387,36,1211,153,-0.01768,0.51835
+"Spread, off-key numbers (not 3 or 7)",mh c6,BOTH,61,32,282,132,0.01290,0.50405
+"Spread, off-key numbers (not 3 or 7)",mh c6,MODEL ONLY,687,54,2193,174,-0.01077,0.51612
+All spreads,mh r_lgbm_tft,BOTH,73,39,370,148,0.01206,0.50440
+All spreads,mh r_lgbm_tft,MODEL ONLY,719,54,2351,174,-0.00892,0.51559
+All totals,mh r_lgbm_tft,BOTH,111,43,367,131,0.01584,0.51094
+All totals,mh r_lgbm_tft,MODEL ONLY,687,54,2260,174,-0.00799,0.51734
+Home sides,mh r_lgbm_tft,BOTH,53,32,236,127,0.01376,0.50394
+Home sides,mh r_lgbm_tft,MODEL ONLY,415,54,1258,174,-0.00793,0.51523
+Road sides,mh r_lgbm_tft,BOTH,21,17,142,92,0.00905,0.50473
+Road sides,mh r_lgbm_tft,MODEL ONLY,305,54,1109,174,-0.00975,0.51592
+Favorites,mh r_lgbm_tft,BOTH,23,20,105,78,0.01300,0.50094
+Favorites,mh r_lgbm_tft,MODEL ONLY,207,53,650,172,-0.00879,0.51458
+Underdogs,mh r_lgbm_tft,BOTH,50,28,270,125,0.01159,0.50579
+Underdogs,mh r_lgbm_tft,MODEL ONLY,532,54,1756,174,-0.00910,0.51609
+Total overs,mh r_lgbm_tft,BOTH,63,39,152,92,0.01789,0.50707
+Total overs,mh r_lgbm_tft,MODEL ONLY,379,54,957,172,-0.00790,0.51662
+Total unders,mh r_lgbm_tft,BOTH,49,25,224,106,0.01481,0.51296
+Total unders,mh r_lgbm_tft,MODEL ONLY,310,54,1316,174,-0.00785,0.51776
+Spread: model 1+ points past the line,mh r_lgbm_tft,BOTH,60,36,276,132,0.01132,0.50708
+Spread: model 1+ points past the line,mh r_lgbm_tft,PRICE ONLY,62,36,286,132,0.01111,0.50776
+Spread: model 1+ points past the line,mh r_lgbm_tft,MODEL ONLY,602,54,1877,174,-0.00991,0.51842
+Spread: model 1+ points past the line,mh r_lgbm_tft,NEITHER,341,54,1019,174,-0.01485,0.51979
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh r_lgbm_tft,BOTH,47,29,228,117,0.01126,0.50709
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh r_lgbm_tft,PRICE ONLY,47,29,231,117,0.01119,0.50733
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh r_lgbm_tft,MODEL ONLY,533,54,1636,174,-0.01039,0.51886
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh r_lgbm_tft,NEITHER,281,54,817,174,-0.01496,0.52017
+Spread: model 2.5+ points past the line,mh r_lgbm_tft,BOTH,32,21,149,90,0.01078,0.50544
+Spread: model 2.5+ points past the line,mh r_lgbm_tft,PRICE ONLY,32,21,149,90,0.01078,0.50544
+Spread: model 2.5+ points past the line,mh r_lgbm_tft,MODEL ONLY,366,54,1060,174,-0.01081,0.51926
+Spread: model 2.5+ points past the line,mh r_lgbm_tft,NEITHER,186,52,507,162,-0.01483,0.52071
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh r_lgbm_tft,BOTH,39,26,150,98,0.01256,0.51338
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh r_lgbm_tft,PRICE ONLY,40,26,155,99,0.01250,0.51406
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh r_lgbm_tft,MODEL ONLY,334,54,971,173,-0.01008,0.52342
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh r_lgbm_tft,NEITHER,186,53,498,166,-0.01393,0.52690
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh r_lgbm_tft,BOTH,36,25,137,93,0.01228,0.51314
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh r_lgbm_tft,PRICE ONLY,36,25,138,93,0.01220,0.51323
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh r_lgbm_tft,MODEL ONLY,316,54,918,173,-0.01052,0.52371
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh r_lgbm_tft,NEITHER,172,52,458,164,-0.01416,0.52649
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh r_lgbm_tft,BOTH,4,4,18,18,0.01131,0.49571
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh r_lgbm_tft,PRICE ONLY,4,4,19,19,0.01217,0.49777
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh r_lgbm_tft,MODEL ONLY,86,45,235,133,-0.01519,0.51481
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh r_lgbm_tft,NEITHER,62,40,158,110,-0.01930,0.51839
+Spread: line moved 1+ toward the side,mh r_lgbm_tft,BOTH,8,7,46,38,0.01319,0.49232
+Spread: line moved 1+ toward the side,mh r_lgbm_tft,MODEL ONLY,149,52,469,166,-0.01475,0.51169
+Spread: line moved 1+ away from the side,mh r_lgbm_tft,BOTH,36,22,132,84,0.00997,0.50708
+Spread: line moved 1+ away from the side,mh r_lgbm_tft,MODEL ONLY,402,54,1174,174,-0.01172,0.52106
+Total: line moved 1+ toward the side,mh r_lgbm_tft,BOTH,14,11,54,43,0.01556,0.50384
+Total: line moved 1+ toward the side,mh r_lgbm_tft,MODEL ONLY,177,53,596,169,-0.01647,0.51515
+Total: line moved 1+ away from the side,mh r_lgbm_tft,BOTH,76,39,207,104,0.01838,0.50977
+Total: line moved 1+ away from the side,mh r_lgbm_tft,MODEL ONLY,450,54,1276,174,-0.00793,0.51968
+Total: model 1.5+ points past the line (simulator rule),mh r_lgbm_tft,BOTH,86,39,287,121,0.01640,0.51520
+Total: model 1.5+ points past the line (simulator rule),mh r_lgbm_tft,PRICE ONLY,86,39,287,121,0.01640,0.51520
+Total: model 1.5+ points past the line (simulator rule),mh r_lgbm_tft,MODEL ONLY,523,54,1736,174,-0.00823,0.52084
+Total: model 1.5+ points past the line (simulator rule),mh r_lgbm_tft,NEITHER,274,53,877,173,-0.01701,0.52387
+Total: model 3+ points past the line,mh r_lgbm_tft,BOTH,42,26,149,85,0.01649,0.51724
+Total: model 3+ points past the line,mh r_lgbm_tft,PRICE ONLY,42,26,149,85,0.01649,0.51724
+Total: model 3+ points past the line,mh r_lgbm_tft,MODEL ONLY,253,53,851,172,-0.00857,0.52448
+Total: model 3+ points past the line,mh r_lgbm_tft,NEITHER,125,46,419,154,-0.01664,0.52495
+"Total unders, wind 8 to 15 knots",mh r_lgbm_tft,BOTH,6,5,40,36,0.01643,0.51275
+"Total unders, wind 8 to 15 knots",mh r_lgbm_tft,MODEL ONLY,61,37,303,144,-0.00915,0.51760
+"Total unders, wind 15+ mph (C1's wind half)",mh r_lgbm_tft,BOTH,1,1,13,11,0.01222,0.52407
+"Total unders, wind 15+ mph (C1's wind half)",mh r_lgbm_tft,MODEL ONLY,8,8,58,41,-0.00698,0.52095
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh r_lgbm_tft,BOTH,5,3,26,19,0.01664,0.51913
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh r_lgbm_tft,MODEL ONLY,21,17,116,78,-0.00628,0.52016
+"Spread, outlier price: 3%+ better than the other books",mh r_lgbm_tft,BOTH,22,18,126,88,0.01325,0.49974
+"Spread, outlier price: 3%+ better than the other books",mh r_lgbm_tft,MODEL ONLY,71,40,306,145,-0.00065,0.50409
+"Total, outlier price: 3%+ better than the other books",mh r_lgbm_tft,BOTH,22,15,63,47,0.02170,0.49728
+"Total, outlier price: 3%+ better than the other books",mh r_lgbm_tft,MODEL ONLY,67,36,197,109,-0.00056,0.50386
+"Spread, three or more other books",mh r_lgbm_tft,BOTH,11,10,97,67,0.00700,0.49566
+"Spread, three or more other books",mh r_lgbm_tft,MODEL ONLY,410,36,1444,155,-0.01331,0.51398
+"Total, three or more other books",mh r_lgbm_tft,BOTH,8,6,34,28,0.01183,0.49738
+"Total, three or more other books",mh r_lgbm_tft,MODEL ONLY,376,36,1213,154,-0.01765,0.51845
+"Spread, off-key numbers (not 3 or 7)",mh r_lgbm_tft,BOTH,66,35,287,136,0.01249,0.50402
+"Spread, off-key numbers (not 3 or 7)",mh r_lgbm_tft,MODEL ONLY,700,54,2211,174,-0.01070,0.51601
+All spreads,mh r_tft,BOTH,73,37,368,145,0.01186,0.50424
+All spreads,mh r_tft,MODEL ONLY,709,54,2345,174,-0.00895,0.51545
+All totals,mh r_tft,BOTH,112,44,372,132,0.01566,0.51044
+All totals,mh r_tft,MODEL ONLY,684,54,2248,174,-0.00795,0.51715
+Home sides,mh r_tft,BOTH,52,29,229,121,0.01348,0.50353
+Home sides,mh r_tft,MODEL ONLY,413,54,1234,174,-0.00798,0.51480
+Road sides,mh r_tft,BOTH,21,17,144,92,0.00919,0.50514
+Road sides,mh r_tft,MODEL ONLY,297,54,1122,174,-0.00974,0.51609
+Favorites,mh r_tft,BOTH,22,17,102,74,0.01280,0.50034
+Favorites,mh r_tft,MODEL ONLY,196,53,622,172,-0.00864,0.51394
+Underdogs,mh r_tft,BOTH,50,29,268,126,0.01144,0.50586
+Underdogs,mh r_tft,MODEL ONLY,532,54,1771,174,-0.00919,0.51613
+Total overs,mh r_tft,BOTH,61,38,151,91,0.01819,0.50610
+Total overs,mh r_tft,MODEL ONLY,364,54,945,172,-0.00792,0.51658
+Total unders,mh r_tft,BOTH,53,27,230,108,0.01416,0.51276
+Total unders,mh r_tft,MODEL ONLY,323,54,1315,174,-0.00778,0.51748
+Spread: model 1+ points past the line,mh r_tft,BOTH,62,35,278,128,0.01117,0.50744
+Spread: model 1+ points past the line,mh r_tft,PRICE ONLY,65,36,290,130,0.01096,0.50810
+Spread: model 1+ points past the line,mh r_tft,MODEL ONLY,599,54,1900,174,-0.00989,0.51807
+Spread: model 1+ points past the line,mh r_tft,NEITHER,348,54,1031,174,-0.01517,0.51957
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh r_tft,BOTH,50,31,232,120,0.01097,0.50722
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh r_tft,PRICE ONLY,50,31,236,120,0.01086,0.50752
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh r_tft,MODEL ONLY,535,54,1632,174,-0.01033,0.51854
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh r_tft,NEITHER,282,54,824,173,-0.01473,0.51972
+Spread: model 2.5+ points past the line,mh r_tft,BOTH,33,22,155,92,0.01056,0.50536
+Spread: model 2.5+ points past the line,mh r_tft,PRICE ONLY,33,22,155,92,0.01056,0.50536
+Spread: model 2.5+ points past the line,mh r_tft,MODEL ONLY,367,54,1083,174,-0.01067,0.51883
+Spread: model 2.5+ points past the line,mh r_tft,NEITHER,184,53,512,163,-0.01485,0.52003
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh r_tft,BOTH,42,29,152,102,0.01223,0.51400
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh r_tft,PRICE ONLY,45,30,160,104,0.01187,0.51524
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh r_tft,MODEL ONLY,344,54,1003,174,-0.01016,0.52360
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh r_tft,NEITHER,193,53,518,169,-0.01392,0.52637
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh r_tft,BOTH,40,28,141,97,0.01198,0.51432
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh r_tft,PRICE ONLY,41,29,143,99,0.01184,0.51437
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh r_tft,MODEL ONLY,327,54,947,174,-0.01046,0.52362
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh r_tft,NEITHER,178,52,471,164,-0.01428,0.52608
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh r_tft,BOTH,4,3,18,17,0.01199,0.49618
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh r_tft,PRICE ONLY,5,4,20,19,0.01253,0.49603
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh r_tft,MODEL ONLY,91,45,256,141,-0.01514,0.51399
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh r_tft,NEITHER,70,42,180,118,-0.01953,0.51854
+Spread: line moved 1+ toward the side,mh r_tft,BOTH,7,6,47,38,0.01281,0.49371
+Spread: line moved 1+ toward the side,mh r_tft,MODEL ONLY,149,52,484,168,-0.01499,0.51152
+Spread: line moved 1+ away from the side,mh r_tft,BOTH,34,21,129,82,0.00990,0.50660
+Spread: line moved 1+ away from the side,mh r_tft,MODEL ONLY,392,54,1147,174,-0.01177,0.52092
+Total: line moved 1+ toward the side,mh r_tft,BOTH,19,15,58,46,0.01411,0.50299
+Total: line moved 1+ toward the side,mh r_tft,MODEL ONLY,194,53,632,172,-0.01681,0.51484
+Total: line moved 1+ away from the side,mh r_tft,BOTH,73,38,204,102,0.01860,0.50954
+Total: line moved 1+ away from the side,mh r_tft,MODEL ONLY,434,54,1242,174,-0.00790,0.51969
+Total: model 1.5+ points past the line (simulator rule),mh r_tft,BOTH,87,39,286,122,0.01551,0.51599
+Total: model 1.5+ points past the line (simulator rule),mh r_tft,PRICE ONLY,87,39,286,122,0.01551,0.51599
+Total: model 1.5+ points past the line (simulator rule),mh r_tft,MODEL ONLY,525,54,1732,174,-0.00857,0.52117
+Total: model 1.5+ points past the line (simulator rule),mh r_tft,NEITHER,279,54,882,174,-0.01699,0.52393
+Total: model 3+ points past the line,mh r_tft,BOTH,41,26,147,88,0.01611,0.51801
+Total: model 3+ points past the line,mh r_tft,PRICE ONLY,41,26,147,88,0.01611,0.51801
+Total: model 3+ points past the line,mh r_tft,MODEL ONLY,245,53,848,172,-0.00877,0.52453
+Total: model 3+ points past the line,mh r_tft,NEITHER,123,45,419,155,-0.01692,0.52537
+"Total unders, wind 8 to 15 knots",mh r_tft,BOTH,8,6,45,40,0.01581,0.51179
+"Total unders, wind 8 to 15 knots",mh r_tft,MODEL ONLY,66,40,315,149,-0.00883,0.51762
+"Total unders, wind 15+ mph (C1's wind half)",mh r_tft,BOTH,1,1,14,12,0.01143,0.51956
+"Total unders, wind 15+ mph (C1's wind half)",mh r_tft,MODEL ONLY,9,8,63,42,-0.00753,0.51939
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh r_tft,BOTH,6,4,28,21,0.01595,0.51637
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh r_tft,MODEL ONLY,26,21,131,88,-0.00684,0.51929
+"Spread, outlier price: 3%+ better than the other books",mh r_tft,BOTH,23,18,127,87,0.01293,0.49969
+"Spread, outlier price: 3%+ better than the other books",mh r_tft,MODEL ONLY,75,40,310,144,-0.00074,0.50408
+"Total, outlier price: 3%+ better than the other books",mh r_tft,BOTH,23,16,64,48,0.02145,0.49771
+"Total, outlier price: 3%+ better than the other books",mh r_tft,MODEL ONLY,67,33,204,105,-0.00090,0.50416
+"Spread, three or more other books",mh r_tft,BOTH,12,10,97,66,0.00643,0.49601
+"Spread, three or more other books",mh r_tft,MODEL ONLY,411,36,1459,155,-0.01331,0.51407
+"Total, three or more other books",mh r_tft,BOTH,8,6,35,29,0.01179,0.49780
+"Total, three or more other books",mh r_tft,MODEL ONLY,374,36,1201,154,-0.01767,0.51849
+"Spread, off-key numbers (not 3 or 7)",mh r_tft,BOTH,65,32,285,133,0.01232,0.50367
+"Spread, off-key numbers (not 3 or 7)",mh r_tft,MODEL ONLY,690,54,2203,174,-0.01072,0.51601
+All spreads,mh tabpfn both,BOTH,74,38,374,144,0.01243,0.50537
+All spreads,mh tabpfn both,MODEL ONLY,690,54,2282,174,-0.00866,0.51558
+All totals,mh tabpfn both,BOTH,114,47,371,136,0.01657,0.50936
+All totals,mh tabpfn both,MODEL ONLY,677,54,2238,174,-0.00777,0.51718
+Home sides,mh tabpfn both,BOTH,49,29,230,119,0.01348,0.50453
+Home sides,mh tabpfn both,MODEL ONLY,378,54,1211,174,-0.00774,0.51517
+Road sides,mh tabpfn both,BOTH,25,20,153,95,0.01071,0.50724
+Road sides,mh tabpfn both,MODEL ONLY,316,54,1090,174,-0.00918,0.51605
+Favorites,mh tabpfn both,BOTH,22,18,110,74,0.01395,0.50177
+Favorites,mh tabpfn both,MODEL ONLY,217,53,691,171,-0.00845,0.51429
+Underdogs,mh tabpfn both,BOTH,51,28,270,126,0.01173,0.50746
+Underdogs,mh tabpfn both,MODEL ONLY,491,54,1646,174,-0.00873,0.51624
+Total overs,mh tabpfn both,BOTH,81,44,178,103,0.01710,0.50582
+Total overs,mh tabpfn both,MODEL ONLY,502,54,1152,172,-0.00802,0.51655
+Total unders,mh tabpfn both,BOTH,36,21,205,99,0.01627,0.51185
+Total unders,mh tabpfn both,MODEL ONLY,180,54,1107,174,-0.00684,0.51746
+Spread: model 1+ points past the line,mh tabpfn both,BOTH,53,29,264,124,0.01203,0.50811
+Spread: model 1+ points past the line,mh tabpfn both,PRICE ONLY,57,32,281,129,0.01172,0.50900
+Spread: model 1+ points past the line,mh tabpfn both,MODEL ONLY,565,54,1791,174,-0.00943,0.51830
+Spread: model 1+ points past the line,mh tabpfn both,NEITHER,320,54,1002,174,-0.01474,0.52057
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn both,BOTH,45,27,218,114,0.01206,0.50762
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn both,PRICE ONLY,46,27,221,115,0.01194,0.50785
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn both,MODEL ONLY,474,54,1508,174,-0.00977,0.51854
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn both,NEITHER,248,53,774,173,-0.01505,0.52027
+Spread: model 2.5+ points past the line,mh tabpfn both,BOTH,25,18,129,82,0.01066,0.50990
+Spread: model 2.5+ points past the line,mh tabpfn both,PRICE ONLY,25,18,129,82,0.01066,0.50990
+Spread: model 2.5+ points past the line,mh tabpfn both,MODEL ONLY,301,54,949,173,-0.01100,0.52014
+Spread: model 2.5+ points past the line,mh tabpfn both,NEITHER,148,51,457,164,-0.01437,0.52054
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn both,BOTH,31,21,136,90,0.01352,0.51453
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn both,PRICE ONLY,33,22,140,91,0.01355,0.51541
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn both,MODEL ONLY,284,54,844,174,-0.00961,0.52409
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn both,NEITHER,156,53,443,166,-0.01344,0.52791
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn both,BOTH,28,19,125,83,0.01363,0.51516
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn both,PRICE ONLY,28,19,127,83,0.01377,0.51530
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn both,MODEL ONLY,267,54,800,174,-0.00977,0.52428
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn both,NEITHER,143,51,407,163,-0.01345,0.52748
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tabpfn both,BOTH,3,3,15,14,0.00898,0.50327
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tabpfn both,PRICE ONLY,3,3,15,14,0.00898,0.50327
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tabpfn both,MODEL ONLY,65,38,199,122,-0.01497,0.51318
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tabpfn both,NEITHER,61,39,157,106,-0.02087,0.52013
+Spread: line moved 1+ toward the side,mh tabpfn both,BOTH,6,6,41,34,0.01321,0.49363
+Spread: line moved 1+ toward the side,mh tabpfn both,MODEL ONLY,126,48,398,156,-0.01475,0.51048
+Spread: line moved 1+ away from the side,mh tabpfn both,BOTH,36,20,137,86,0.01043,0.50894
+Spread: line moved 1+ away from the side,mh tabpfn both,MODEL ONLY,395,54,1167,174,-0.01139,0.52067
+Total: line moved 1+ toward the side,mh tabpfn both,BOTH,16,13,46,42,0.01753,0.49630
+Total: line moved 1+ toward the side,mh tabpfn both,MODEL ONLY,189,53,574,168,-0.01649,0.51467
+Total: line moved 1+ away from the side,mh tabpfn both,BOTH,76,42,209,106,0.01893,0.50865
+Total: line moved 1+ away from the side,mh tabpfn both,MODEL ONLY,429,54,1285,174,-0.00790,0.51987
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn both,BOTH,82,41,263,117,0.01688,0.51592
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn both,PRICE ONLY,82,41,263,117,0.01688,0.51592
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn both,MODEL ONLY,544,54,1693,174,-0.00826,0.52108
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn both,NEITHER,287,53,867,170,-0.01664,0.52412
+Total: model 3+ points past the line,mh tabpfn both,BOTH,39,26,128,82,0.01804,0.51697
+Total: model 3+ points past the line,mh tabpfn both,PRICE ONLY,39,26,128,82,0.01804,0.51697
+Total: model 3+ points past the line,mh tabpfn both,MODEL ONLY,256,53,762,172,-0.00842,0.52456
+Total: model 3+ points past the line,mh tabpfn both,NEITHER,134,46,387,153,-0.01499,0.52607
+"Total unders, wind 8 to 15 knots",mh tabpfn both,BOTH,4,4,39,35,0.01749,0.51134
+"Total unders, wind 8 to 15 knots",mh tabpfn both,MODEL ONLY,37,30,262,128,-0.00804,0.51773
+"Total unders, wind 15+ mph (C1's wind half)",mh tabpfn both,BOTH,0,0,9,9,0.01228,0.51636
+"Total unders, wind 15+ mph (C1's wind half)",mh tabpfn both,MODEL ONLY,1,1,38,29,-0.00663,0.51712
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh tabpfn both,BOTH,4,2,21,17,0.01778,0.51466
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh tabpfn both,MODEL ONLY,17,15,92,67,-0.00570,0.51842
+"Spread, outlier price: 3%+ better than the other books",mh tabpfn both,BOTH,21,17,123,84,0.01371,0.49994
+"Spread, outlier price: 3%+ better than the other books",mh tabpfn both,MODEL ONLY,66,40,300,148,-0.00034,0.50325
+"Total, outlier price: 3%+ better than the other books",mh tabpfn both,BOTH,22,14,63,46,0.02163,0.49413
+"Total, outlier price: 3%+ better than the other books",mh tabpfn both,MODEL ONLY,65,33,204,112,-0.00147,0.50499
+"Spread, three or more other books",mh tabpfn both,BOTH,10,9,96,64,0.00680,0.49775
+"Spread, three or more other books",mh tabpfn both,MODEL ONLY,398,36,1406,156,-0.01308,0.51403
+"Total, three or more other books",mh tabpfn both,BOTH,7,5,31,26,0.01206,0.49673
+"Total, three or more other books",mh tabpfn both,MODEL ONLY,376,36,1187,153,-0.01793,0.51845
+"Spread, off-key numbers (not 3 or 7)",mh tabpfn both,BOTH,66,35,290,132,0.01299,0.50482
+"Spread, off-key numbers (not 3 or 7)",mh tabpfn both,MODEL ONLY,671,54,2135,174,-0.01050,0.51572
+All spreads,mh tabpfn line,BOTH,71,37,369,143,0.01198,0.50435
+All spreads,mh tabpfn line,MODEL ONLY,703,54,2333,174,-0.00906,0.51547
+All totals,mh tabpfn line,BOTH,114,47,369,136,0.01633,0.50938
+All totals,mh tabpfn line,MODEL ONLY,683,54,2261,174,-0.00782,0.51695
+Home sides,mh tabpfn line,BOTH,51,30,235,121,0.01311,0.50479
+Home sides,mh tabpfn line,MODEL ONLY,394,54,1256,174,-0.00814,0.51529
+Road sides,mh tabpfn line,BOTH,22,17,143,92,0.01024,0.50423
+Road sides,mh tabpfn line,MODEL ONLY,311,54,1093,174,-0.00963,0.51564
+Favorites,mh tabpfn line,BOTH,26,20,110,76,0.01276,0.50078
+Favorites,mh tabpfn line,MODEL ONLY,225,54,714,173,-0.00908,0.51410
+Underdogs,mh tabpfn line,BOTH,46,26,265,124,0.01171,0.50643
+Underdogs,mh tabpfn line,MODEL ONLY,497,54,1675,174,-0.00909,0.51620
+Total overs,mh tabpfn line,BOTH,77,45,183,105,0.01710,0.50504
+Total overs,mh tabpfn line,MODEL ONLY,468,54,1165,173,-0.00778,0.51635
+Total unders,mh tabpfn line,BOTH,37,22,199,100,0.01549,0.51240
+Total unders,mh tabpfn line,MODEL ONLY,215,53,1114,173,-0.00725,0.51730
+Spread: model 1+ points past the line,mh tabpfn line,BOTH,58,33,273,129,0.01113,0.50770
+Spread: model 1+ points past the line,mh tabpfn line,PRICE ONLY,63,34,286,131,0.01101,0.50874
+Spread: model 1+ points past the line,mh tabpfn line,MODEL ONLY,596,54,1855,174,-0.00992,0.51803
+Spread: model 1+ points past the line,mh tabpfn line,NEITHER,333,54,1020,174,-0.01464,0.51920
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn line,BOTH,49,29,227,115,0.01134,0.50849
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn line,PRICE ONLY,49,29,227,115,0.01134,0.50849
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn line,MODEL ONLY,525,54,1605,174,-0.01029,0.51893
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn line,NEITHER,281,54,832,173,-0.01520,0.52020
+Spread: model 2.5+ points past the line,mh tabpfn line,BOTH,32,23,142,91,0.01222,0.50669
+Spread: model 2.5+ points past the line,mh tabpfn line,PRICE ONLY,32,23,142,91,0.01222,0.50669
+Spread: model 2.5+ points past the line,mh tabpfn line,MODEL ONLY,357,54,1035,174,-0.01079,0.51970
+Spread: model 2.5+ points past the line,mh tabpfn line,NEITHER,176,52,498,166,-0.01482,0.52043
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn line,BOTH,37,25,140,92,0.01342,0.51479
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn line,PRICE ONLY,39,26,146,95,0.01317,0.51592
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn line,MODEL ONLY,314,54,908,174,-0.00980,0.52422
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn line,NEITHER,175,52,475,163,-0.01325,0.52657
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn line,BOTH,35,24,134,89,0.01335,0.51474
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn line,PRICE ONLY,37,25,137,91,0.01329,0.51575
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn line,MODEL ONLY,295,54,862,174,-0.00981,0.52403
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn line,NEITHER,162,51,441,160,-0.01322,0.52642
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tabpfn line,BOTH,3,3,17,16,0.01610,0.48453
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tabpfn line,PRICE ONLY,4,4,20,19,0.01523,0.49153
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tabpfn line,MODEL ONLY,87,44,248,135,-0.01544,0.51292
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tabpfn line,NEITHER,68,40,174,113,-0.02039,0.51826
+Spread: line moved 1+ toward the side,mh tabpfn line,BOTH,8,8,45,38,0.01285,0.49148
+Spread: line moved 1+ toward the side,mh tabpfn line,MODEL ONLY,144,53,460,162,-0.01523,0.51051
+Spread: line moved 1+ away from the side,mh tabpfn line,BOTH,32,17,132,81,0.00997,0.50770
+Spread: line moved 1+ away from the side,mh tabpfn line,MODEL ONLY,394,54,1166,174,-0.01174,0.52106
+Total: line moved 1+ toward the side,mh tabpfn line,BOTH,19,16,54,45,0.01593,0.49913
+Total: line moved 1+ toward the side,mh tabpfn line,MODEL ONLY,197,52,583,169,-0.01614,0.51450
+Total: line moved 1+ away from the side,mh tabpfn line,BOTH,72,39,205,104,0.01895,0.50794
+Total: line moved 1+ away from the side,mh tabpfn line,MODEL ONLY,411,54,1274,174,-0.00776,0.51937
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn line,BOTH,87,41,271,120,0.01645,0.51526
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn line,PRICE ONLY,87,41,271,120,0.01645,0.51526
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn line,MODEL ONLY,498,54,1647,174,-0.00815,0.52093
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn line,NEITHER,268,54,854,173,-0.01674,0.52485
+Total: model 3+ points past the line,mh tabpfn line,BOTH,41,28,135,85,0.01854,0.51742
+Total: model 3+ points past the line,mh tabpfn line,PRICE ONLY,41,28,135,85,0.01854,0.51742
+Total: model 3+ points past the line,mh tabpfn line,MODEL ONLY,242,53,769,170,-0.00808,0.52388
+Total: model 3+ points past the line,mh tabpfn line,NEITHER,123,44,376,150,-0.01612,0.52535
+"Total unders, wind 8 to 15 knots",mh tabpfn line,BOTH,5,4,36,32,0.01809,0.51238
+"Total unders, wind 8 to 15 knots",mh tabpfn line,MODEL ONLY,44,30,265,134,-0.00844,0.51710
+"Total unders, wind 15+ mph (C1's wind half)",mh tabpfn line,BOTH,1,1,11,10,0.01420,0.52390
+"Total unders, wind 15+ mph (C1's wind half)",mh tabpfn line,MODEL ONLY,2,2,38,29,-0.00396,0.51885
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh tabpfn line,BOTH,6,4,22,17,0.01887,0.51657
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh tabpfn line,MODEL ONLY,21,17,93,68,-0.00508,0.51876
+"Spread, outlier price: 3%+ better than the other books",mh tabpfn line,BOTH,22,16,120,83,0.01325,0.49974
+"Spread, outlier price: 3%+ better than the other books",mh tabpfn line,MODEL ONLY,67,37,290,141,-0.00085,0.50321
+"Total, outlier price: 3%+ better than the other books",mh tabpfn line,BOTH,23,15,68,52,0.02111,0.49637
+"Total, outlier price: 3%+ better than the other books",mh tabpfn line,MODEL ONLY,70,34,206,111,-0.00102,0.50467
+"Spread, three or more other books",mh tabpfn line,BOTH,10,9,99,63,0.00663,0.49655
+"Spread, three or more other books",mh tabpfn line,MODEL ONLY,401,36,1428,156,-0.01329,0.51399
+"Total, three or more other books",mh tabpfn line,BOTH,8,6,36,30,0.01183,0.49801
+"Total, three or more other books",mh tabpfn line,MODEL ONLY,369,36,1188,154,-0.01763,0.51830
+"Spread, off-key numbers (not 3 or 7)",mh tabpfn line,BOTH,62,33,280,131,0.01289,0.50318
+"Spread, off-key numbers (not 3 or 7)",mh tabpfn line,MODEL ONLY,678,54,2179,174,-0.01074,0.51586
+All spreads,mh tabpfn qb,BOTH,70,35,372,142,0.01241,0.50458
+All spreads,mh tabpfn qb,MODEL ONLY,686,54,2314,174,-0.00878,0.51552
+All totals,mh tabpfn qb,BOTH,118,46,381,136,0.01613,0.51098
+All totals,mh tabpfn qb,MODEL ONLY,727,54,2347,174,-0.00804,0.51729
+Home sides,mh tabpfn qb,BOTH,46,27,242,119,0.01318,0.50414
+Home sides,mh tabpfn qb,MODEL ONLY,370,54,1299,174,-0.00789,0.51501
+Road sides,mh tabpfn qb,BOTH,25,19,137,89,0.01086,0.50588
+Road sides,mh tabpfn qb,MODEL ONLY,322,54,1029,174,-0.00943,0.51612
+Favorites,mh tabpfn qb,BOTH,18,15,108,72,0.01383,0.50085
+Favorites,mh tabpfn qb,MODEL ONLY,213,53,746,172,-0.00872,0.51445
+Underdogs,mh tabpfn qb,BOTH,52,27,268,126,0.01174,0.50662
+Underdogs,mh tabpfn qb,MODEL ONLY,494,54,1619,174,-0.00881,0.51613
+Total overs,mh tabpfn qb,BOTH,80,42,176,100,0.01668,0.50735
+Total overs,mh tabpfn qb,MODEL ONLY,532,54,1200,174,-0.00849,0.51647
+Total unders,mh tabpfn qb,BOTH,40,22,216,103,0.01605,0.51301
+Total unders,mh tabpfn qb,MODEL ONLY,198,54,1164,174,-0.00704,0.51783
+Spread: model 1+ points past the line,mh tabpfn qb,BOTH,50,30,278,125,0.01143,0.50731
+Spread: model 1+ points past the line,mh tabpfn qb,PRICE ONLY,52,31,290,128,0.01115,0.50769
+Spread: model 1+ points past the line,mh tabpfn qb,MODEL ONLY,557,54,1847,174,-0.00945,0.51777
+Spread: model 1+ points past the line,mh tabpfn qb,NEITHER,314,54,1006,174,-0.01458,0.51968
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn qb,BOTH,43,27,238,117,0.01127,0.50753
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn qb,PRICE ONLY,43,27,239,117,0.01127,0.50761
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn qb,MODEL ONLY,486,54,1613,174,-0.00994,0.51837
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn qb,NEITHER,254,54,821,174,-0.01489,0.52036
+Spread: model 2.5+ points past the line,mh tabpfn qb,BOTH,27,20,147,88,0.01154,0.50792
+Spread: model 2.5+ points past the line,mh tabpfn qb,PRICE ONLY,27,20,147,88,0.01154,0.50792
+Spread: model 2.5+ points past the line,mh tabpfn qb,MODEL ONLY,331,54,1061,174,-0.01054,0.51912
+Spread: model 2.5+ points past the line,mh tabpfn qb,NEITHER,167,50,504,166,-0.01478,0.52034
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn qb,BOTH,30,20,148,93,0.01370,0.51474
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn qb,PRICE ONLY,31,20,149,93,0.01363,0.51514
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn qb,MODEL ONLY,296,54,922,174,-0.00936,0.52351
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn qb,NEITHER,154,53,462,168,-0.01338,0.52713
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn qb,BOTH,27,19,136,89,0.01322,0.51475
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn qb,PRICE ONLY,27,19,136,89,0.01322,0.51475
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn qb,MODEL ONLY,275,54,867,174,-0.00969,0.52354
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn qb,NEITHER,145,52,427,167,-0.01330,0.52640
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tabpfn qb,BOTH,3,3,17,16,0.01721,0.49510
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tabpfn qb,PRICE ONLY,5,5,20,19,0.01870,0.49938
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tabpfn qb,MODEL ONLY,73,42,228,133,-0.01492,0.51166
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tabpfn qb,NEITHER,63,40,155,107,-0.01849,0.51730
+Spread: line moved 1+ toward the side,mh tabpfn qb,BOTH,5,5,42,35,0.01318,0.49052
+Spread: line moved 1+ toward the side,mh tabpfn qb,MODEL ONLY,130,49,436,160,-0.01482,0.51069
+Spread: line moved 1+ away from the side,mh tabpfn qb,BOTH,37,20,138,85,0.01028,0.50879
+Spread: line moved 1+ away from the side,mh tabpfn qb,MODEL ONLY,389,54,1159,174,-0.01148,0.52107
+Total: line moved 1+ toward the side,mh tabpfn qb,BOTH,22,19,56,49,0.01696,0.50539
+Total: line moved 1+ toward the side,mh tabpfn qb,MODEL ONLY,239,54,687,172,-0.01675,0.51592
+Total: line moved 1+ away from the side,mh tabpfn qb,BOTH,68,40,198,104,0.01917,0.50877
+Total: line moved 1+ away from the side,mh tabpfn qb,MODEL ONLY,421,54,1258,174,-0.00825,0.52004
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn qb,BOTH,86,42,284,122,0.01604,0.51656
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn qb,PRICE ONLY,86,42,284,122,0.01604,0.51656
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn qb,MODEL ONLY,601,54,1864,174,-0.00853,0.52014
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn qb,NEITHER,309,54,950,174,-0.01702,0.52327
+Total: model 3+ points past the line,mh tabpfn qb,BOTH,49,31,155,92,0.01612,0.51843
+Total: model 3+ points past the line,mh tabpfn qb,PRICE ONLY,49,31,155,92,0.01612,0.51843
+Total: model 3+ points past the line,mh tabpfn qb,MODEL ONLY,377,54,1043,173,-0.00919,0.52341
+Total: model 3+ points past the line,mh tabpfn qb,NEITHER,185,51,521,158,-0.01593,0.52403
+"Total unders, wind 8 to 15 knots",mh tabpfn qb,BOTH,7,6,43,38,0.01731,0.51153
+"Total unders, wind 8 to 15 knots",mh tabpfn qb,MODEL ONLY,50,35,292,138,-0.00816,0.51785
+"Total unders, wind 15+ mph (C1's wind half)",mh tabpfn qb,BOTH,1,1,12,11,0.01309,0.52389
+"Total unders, wind 15+ mph (C1's wind half)",mh tabpfn qb,MODEL ONLY,6,5,51,38,-0.00626,0.52036
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh tabpfn qb,BOTH,6,4,24,19,0.01749,0.51864
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh tabpfn qb,MODEL ONLY,26,21,110,79,-0.00637,0.51939
+"Spread, outlier price: 3%+ better than the other books",mh tabpfn qb,BOTH,21,17,125,87,0.01358,0.49888
+"Spread, outlier price: 3%+ better than the other books",mh tabpfn qb,MODEL ONLY,63,37,305,146,-0.00076,0.50355
+"Total, outlier price: 3%+ better than the other books",mh tabpfn qb,BOTH,21,14,64,47,0.02089,0.49842
+"Total, outlier price: 3%+ better than the other books",mh tabpfn qb,MODEL ONLY,74,37,217,115,-0.00132,0.50692
+"Spread, three or more other books",mh tabpfn qb,BOTH,10,9,97,69,0.00679,0.49726
+"Spread, three or more other books",mh tabpfn qb,MODEL ONLY,394,36,1426,156,-0.01317,0.51408
+"Total, three or more other books",mh tabpfn qb,BOTH,5,5,32,26,0.01270,0.49669
+"Total, three or more other books",mh tabpfn qb,MODEL ONLY,395,36,1244,153,-0.01792,0.51851
+"Spread, off-key numbers (not 3 or 7)",mh tabpfn qb,BOTH,63,33,286,133,0.01297,0.50396
+"Spread, off-key numbers (not 3 or 7)",mh tabpfn qb,MODEL ONLY,662,54,2156,174,-0.01057,0.51584
+All spreads,mh tabpfn_v2,BOTH,71,38,373,145,0.01206,0.50480
+All spreads,mh tabpfn_v2,MODEL ONLY,693,54,2322,174,-0.00889,0.51521
+All totals,mh tabpfn_v2,BOTH,116,46,375,139,0.01589,0.51119
+All totals,mh tabpfn_v2,MODEL ONLY,721,54,2323,174,-0.00791,0.51710
+Home sides,mh tabpfn_v2,BOTH,47,30,245,124,0.01313,0.50417
+Home sides,mh tabpfn_v2,MODEL ONLY,380,54,1309,174,-0.00807,0.51479
+Road sides,mh tabpfn_v2,BOTH,24,19,134,89,0.01029,0.50619
+Road sides,mh tabpfn_v2,MODEL ONLY,315,54,1028,173,-0.00958,0.51576
+Favorites,mh tabpfn_v2,BOTH,22,20,112,79,0.01260,0.50039
+Favorites,mh tabpfn_v2,MODEL ONLY,196,54,711,173,-0.00885,0.51408
+Underdogs,mh tabpfn_v2,BOTH,48,26,264,124,0.01192,0.50707
+Underdogs,mh tabpfn_v2,MODEL ONLY,512,54,1662,174,-0.00900,0.51584
+Total overs,mh tabpfn_v2,BOTH,76,44,180,104,0.01636,0.50852
+Total overs,mh tabpfn_v2,MODEL ONLY,513,54,1216,172,-0.00825,0.51652
+Total unders,mh tabpfn_v2,BOTH,40,24,202,104,0.01548,0.51305
+Total unders,mh tabpfn_v2,MODEL ONLY,208,54,1118,174,-0.00740,0.51763
+Spread: model 1+ points past the line,mh tabpfn_v2,BOTH,60,33,287,131,0.01181,0.50815
+Spread: model 1+ points past the line,mh tabpfn_v2,PRICE ONLY,62,34,296,132,0.01160,0.50881
+Spread: model 1+ points past the line,mh tabpfn_v2,MODEL ONLY,593,54,1894,174,-0.00960,0.51757
+Spread: model 1+ points past the line,mh tabpfn_v2,NEITHER,338,54,1043,174,-0.01465,0.51923
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn_v2,BOTH,51,29,236,117,0.01105,0.50899
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn_v2,PRICE ONLY,51,29,237,117,0.01104,0.50907
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn_v2,MODEL ONLY,528,54,1663,174,-0.01012,0.51801
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn_v2,NEITHER,284,54,850,174,-0.01453,0.51932
+Spread: model 2.5+ points past the line,mh tabpfn_v2,BOTH,32,24,150,94,0.01219,0.50725
+Spread: model 2.5+ points past the line,mh tabpfn_v2,PRICE ONLY,32,24,150,94,0.01219,0.50725
+Spread: model 2.5+ points past the line,mh tabpfn_v2,MODEL ONLY,365,54,1111,174,-0.01091,0.51967
+Spread: model 2.5+ points past the line,mh tabpfn_v2,NEITHER,186,53,543,165,-0.01521,0.52069
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn_v2,BOTH,36,24,145,91,0.01443,0.51340
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn_v2,PRICE ONLY,38,25,149,92,0.01412,0.51404
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn_v2,MODEL ONLY,327,54,958,174,-0.00968,0.52355
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn_v2,NEITHER,183,52,500,165,-0.01371,0.52644
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn_v2,BOTH,35,23,138,88,0.01449,0.51347
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn_v2,PRICE ONLY,37,24,141,89,0.01425,0.51406
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn_v2,MODEL ONLY,311,54,906,174,-0.00978,0.52350
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn_v2,NEITHER,174,51,467,162,-0.01367,0.52623
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tabpfn_v2,BOTH,3,3,17,17,0.01358,0.49208
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tabpfn_v2,PRICE ONLY,3,3,19,19,0.01363,0.49725
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tabpfn_v2,MODEL ONLY,87,44,246,134,-0.01531,0.51279
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tabpfn_v2,NEITHER,66,40,175,117,-0.01969,0.51829
+Spread: line moved 1+ toward the side,mh tabpfn_v2,BOTH,8,8,43,37,0.01211,0.49181
+Spread: line moved 1+ toward the side,mh tabpfn_v2,MODEL ONLY,149,52,455,163,-0.01550,0.51082
+Spread: line moved 1+ away from the side,mh tabpfn_v2,BOTH,31,17,133,81,0.01020,0.50807
+Spread: line moved 1+ away from the side,mh tabpfn_v2,MODEL ONLY,380,54,1158,174,-0.01157,0.52052
+Total: line moved 1+ toward the side,mh tabpfn_v2,BOTH,24,19,57,45,0.01605,0.50637
+Total: line moved 1+ toward the side,mh tabpfn_v2,MODEL ONLY,247,54,700,174,-0.01682,0.51589
+Total: line moved 1+ away from the side,mh tabpfn_v2,BOTH,69,37,201,104,0.01853,0.50847
+Total: line moved 1+ away from the side,mh tabpfn_v2,MODEL ONLY,406,54,1244,174,-0.00793,0.51946
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn_v2,BOTH,87,43,286,127,0.01602,0.51632
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn_v2,PRICE ONLY,87,43,287,127,0.01597,0.51645
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn_v2,MODEL ONLY,596,54,1852,174,-0.00851,0.52010
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn_v2,NEITHER,315,54,952,173,-0.01681,0.52307
+Total: model 3+ points past the line,mh tabpfn_v2,BOTH,48,29,155,90,0.01636,0.51789
+Total: model 3+ points past the line,mh tabpfn_v2,PRICE ONLY,48,29,155,90,0.01636,0.51789
+Total: model 3+ points past the line,mh tabpfn_v2,MODEL ONLY,355,54,1046,173,-0.00920,0.52271
+Total: model 3+ points past the line,mh tabpfn_v2,NEITHER,179,49,521,161,-0.01702,0.52441
+"Total unders, wind 8 to 15 knots",mh tabpfn_v2,BOTH,6,4,40,35,0.01769,0.51235
+"Total unders, wind 8 to 15 knots",mh tabpfn_v2,MODEL ONLY,58,35,295,141,-0.00869,0.51726
+"Total unders, wind 15+ mph (C1's wind half)",mh tabpfn_v2,BOTH,1,1,12,10,0.01542,0.52410
+"Total unders, wind 15+ mph (C1's wind half)",mh tabpfn_v2,MODEL ONLY,9,9,52,38,-0.00598,0.52002
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh tabpfn_v2,BOTH,7,5,25,19,0.01862,0.51764
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh tabpfn_v2,MODEL ONLY,37,29,117,83,-0.00642,0.51944
+"Spread, outlier price: 3%+ better than the other books",mh tabpfn_v2,BOTH,20,16,123,85,0.01309,0.49998
+"Spread, outlier price: 3%+ better than the other books",mh tabpfn_v2,MODEL ONLY,67,38,296,143,-0.00090,0.50366
+"Total, outlier price: 3%+ better than the other books",mh tabpfn_v2,BOTH,25,16,69,50,0.02003,0.49915
+"Total, outlier price: 3%+ better than the other books",mh tabpfn_v2,MODEL ONLY,77,34,214,110,-0.00098,0.50688
+"Spread, three or more other books",mh tabpfn_v2,BOTH,9,8,98,65,0.00679,0.49667
+"Spread, three or more other books",mh tabpfn_v2,MODEL ONLY,397,36,1420,156,-0.01324,0.51381
+"Total, three or more other books",mh tabpfn_v2,BOTH,8,6,36,29,0.01200,0.49787
+"Total, three or more other books",mh tabpfn_v2,MODEL ONLY,397,36,1237,154,-0.01771,0.51838
+"Spread, off-key numbers (not 3 or 7)",mh tabpfn_v2,BOTH,62,34,282,133,0.01282,0.50377
+"Spread, off-key numbers (not 3 or 7)",mh tabpfn_v2,MODEL ONLY,676,54,2174,174,-0.01066,0.51587
+All spreads,mh tft both,BOTH,72,33,379,142,0.01234,0.50537
+All spreads,mh tft both,MODEL ONLY,705,54,2348,174,-0.00887,0.51599
+All totals,mh tft both,BOTH,123,44,388,134,0.01613,0.51003
+All totals,mh tft both,MODEL ONLY,682,54,2258,174,-0.00776,0.51684
+Home sides,mh tft both,BOTH,49,25,235,120,0.01370,0.50469
+Home sides,mh tft both,MODEL ONLY,392,54,1258,174,-0.00791,0.51559
+Road sides,mh tft both,BOTH,23,19,153,93,0.00997,0.50660
+Road sides,mh tft both,MODEL ONLY,313,54,1102,174,-0.00965,0.51636
+Favorites,mh tft both,BOTH,21,13,108,73,0.01352,0.50413
+Favorites,mh tft both,MODEL ONLY,216,53,662,171,-0.00874,0.51514
+Underdogs,mh tft both,BOTH,50,28,277,127,0.01172,0.50622
+Underdogs,mh tft both,MODEL ONLY,506,54,1736,174,-0.00902,0.51638
+Total overs,mh tft both,BOTH,69,38,162,91,0.01775,0.50521
+Total overs,mh tft both,MODEL ONLY,362,54,931,173,-0.00754,0.51580
+Total unders,mh tft both,BOTH,55,26,238,108,0.01523,0.51273
+Total unders,mh tft both,MODEL ONLY,324,54,1349,174,-0.00746,0.51743
+Spread: model 1+ points past the line,mh tft both,BOTH,58,28,274,126,0.01234,0.50852
+Spread: model 1+ points past the line,mh tft both,PRICE ONLY,64,31,288,130,0.01206,0.50947
+Spread: model 1+ points past the line,mh tft both,MODEL ONLY,588,54,1895,174,-0.00975,0.51847
+Spread: model 1+ points past the line,mh tft both,NEITHER,324,54,1038,174,-0.01526,0.51955
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft both,BOTH,53,26,243,114,0.01158,0.50951
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft both,PRICE ONLY,54,26,246,114,0.01154,0.50970
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft both,MODEL ONLY,521,54,1666,174,-0.01008,0.51901
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft both,NEITHER,270,54,846,172,-0.01519,0.51933
+Spread: model 2.5+ points past the line,mh tft both,BOTH,34,19,163,87,0.01068,0.51051
+Spread: model 2.5+ points past the line,mh tft both,PRICE ONLY,34,19,164,87,0.01067,0.51061
+Spread: model 2.5+ points past the line,mh tft both,MODEL ONLY,342,54,1093,174,-0.01068,0.52020
+Spread: model 2.5+ points past the line,mh tft both,NEITHER,170,51,532,160,-0.01469,0.52007
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft both,BOTH,32,20,156,91,0.01272,0.51468
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft both,PRICE ONLY,35,23,163,95,0.01247,0.51591
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft both,MODEL ONLY,302,54,957,173,-0.00986,0.52351
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft both,NEITHER,154,53,477,169,-0.01378,0.52673
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft both,BOTH,30,18,142,83,0.01328,0.51496
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft both,PRICE ONLY,32,20,146,86,0.01314,0.51571
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft both,MODEL ONLY,283,54,901,173,-0.01011,0.52351
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft both,NEITHER,143,53,442,167,-0.01399,0.52643
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tft both,BOTH,4,4,22,22,0.01517,0.49371
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tft both,PRICE ONLY,5,5,23,23,0.01459,0.49501
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tft both,MODEL ONLY,82,41,252,136,-0.01470,0.51348
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tft both,NEITHER,68,38,186,121,-0.01842,0.51830
+Spread: line moved 1+ toward the side,mh tft both,BOTH,4,4,44,35,0.01295,0.49338
+Spread: line moved 1+ toward the side,mh tft both,MODEL ONLY,135,50,467,165,-0.01519,0.51129
+Spread: line moved 1+ away from the side,mh tft both,BOTH,39,21,135,83,0.01036,0.50843
+Spread: line moved 1+ away from the side,mh tft both,MODEL ONLY,401,54,1147,174,-0.01164,0.52149
+Total: line moved 1+ toward the side,mh tft both,BOTH,16,11,55,43,0.01740,0.50208
+Total: line moved 1+ toward the side,mh tft both,MODEL ONLY,193,53,627,171,-0.01589,0.51458
+Total: line moved 1+ away from the side,mh tft both,BOTH,80,42,216,105,0.01806,0.50880
+Total: line moved 1+ away from the side,mh tft both,MODEL ONLY,423,54,1236,174,-0.00771,0.51926
+Total: model 1.5+ points past the line (simulator rule),mh tft both,BOTH,84,37,267,114,0.01673,0.51589
+Total: model 1.5+ points past the line (simulator rule),mh tft both,PRICE ONLY,84,37,267,114,0.01673,0.51589
+Total: model 1.5+ points past the line (simulator rule),mh tft both,MODEL ONLY,498,54,1653,174,-0.00832,0.52136
+Total: model 1.5+ points past the line (simulator rule),mh tft both,NEITHER,265,54,849,173,-0.01692,0.52422
+Total: model 3+ points past the line,mh tft both,BOTH,36,22,121,74,0.01564,0.51807
+Total: model 3+ points past the line,mh tft both,PRICE ONLY,36,22,121,74,0.01564,0.51807
+Total: model 3+ points past the line,mh tft both,MODEL ONLY,227,52,779,171,-0.00914,0.52474
+Total: model 3+ points past the line,mh tft both,NEITHER,113,45,387,153,-0.01782,0.52553
+"Total unders, wind 8 to 15 knots",mh tft both,BOTH,7,6,40,36,0.01693,0.51194
+"Total unders, wind 8 to 15 knots",mh tft both,MODEL ONLY,71,43,308,153,-0.00909,0.51818
+"Total unders, wind 15+ mph (C1's wind half)",mh tft both,BOTH,0,0,14,13,0.01208,0.51820
+"Total unders, wind 15+ mph (C1's wind half)",mh tft both,MODEL ONLY,6,6,56,40,-0.00646,0.51972
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh tft both,BOTH,4,2,25,20,0.01717,0.51567
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh tft both,MODEL ONLY,24,19,126,83,-0.00716,0.51985
+"Spread, outlier price: 3%+ better than the other books",mh tft both,BOTH,22,16,129,84,0.01357,0.49954
+"Spread, outlier price: 3%+ better than the other books",mh tft both,MODEL ONLY,67,39,302,143,-0.00014,0.50416
+"Total, outlier price: 3%+ better than the other books",mh tft both,BOTH,23,15,66,49,0.02139,0.49596
+"Total, outlier price: 3%+ better than the other books",mh tft both,MODEL ONLY,67,35,208,109,-0.00081,0.50456
+"Spread, three or more other books",mh tft both,BOTH,11,9,102,66,0.00680,0.49608
+"Spread, three or more other books",mh tft both,MODEL ONLY,408,36,1451,156,-0.01336,0.51419
+"Total, three or more other books",mh tft both,BOTH,7,5,36,29,0.01151,0.49786
+"Total, three or more other books",mh tft both,MODEL ONLY,373,36,1182,154,-0.01755,0.51847
+"Spread, off-key numbers (not 3 or 7)",mh tft both,BOTH,66,31,291,133,0.01254,0.50485
+"Spread, off-key numbers (not 3 or 7)",mh tft both,MODEL ONLY,686,54,2199,174,-0.01071,0.51637
+All spreads,mh tft line,BOTH,69,34,361,143,0.01223,0.50448
+All spreads,mh tft line,MODEL ONLY,700,54,2359,174,-0.00895,0.51582
+All totals,mh tft line,BOTH,121,45,385,134,0.01585,0.51041
+All totals,mh tft line,MODEL ONLY,679,54,2267,174,-0.00769,0.51684
+Home sides,mh tft line,BOTH,45,25,220,119,0.01387,0.50298
+Home sides,mh tft line,MODEL ONLY,350,54,1175,174,-0.00786,0.51533
+Road sides,mh tft line,BOTH,24,19,147,92,0.00948,0.50636
+Road sides,mh tft line,MODEL ONLY,352,54,1197,174,-0.00989,0.51620
+Favorites,mh tft line,BOTH,23,16,104,71,0.01363,0.50122
+Favorites,mh tft line,MODEL ONLY,191,53,628,172,-0.00855,0.51473
+Underdogs,mh tft line,BOTH,45,26,260,122,0.01150,0.50586
+Underdogs,mh tft line,MODEL ONLY,529,54,1781,174,-0.00932,0.51630
+Total overs,mh tft line,BOTH,66,38,166,95,0.01781,0.50610
+Total overs,mh tft line,MODEL ONLY,366,54,987,173,-0.00740,0.51594
+Total unders,mh tft line,BOTH,57,30,230,110,0.01472,0.51335
+Total unders,mh tft line,MODEL ONLY,317,54,1299,174,-0.00753,0.51747
+Spread: model 1+ points past the line,mh tft line,BOTH,55,30,275,129,0.01166,0.50734
+Spread: model 1+ points past the line,mh tft line,PRICE ONLY,60,33,289,133,0.01138,0.50816
+Spread: model 1+ points past the line,mh tft line,MODEL ONLY,579,54,1898,174,-0.00979,0.51833
+Spread: model 1+ points past the line,mh tft line,NEITHER,335,54,1022,173,-0.01483,0.51964
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft line,BOTH,45,26,238,119,0.01137,0.50811
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft line,PRICE ONLY,46,27,240,120,0.01129,0.50829
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft line,MODEL ONLY,517,54,1672,174,-0.01025,0.51915
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft line,NEITHER,278,54,836,172,-0.01456,0.51989
+Spread: model 2.5+ points past the line,mh tft line,BOTH,30,19,146,88,0.01032,0.50994
+Spread: model 2.5+ points past the line,mh tft line,PRICE ONLY,30,19,146,88,0.01032,0.50994
+Spread: model 2.5+ points past the line,mh tft line,MODEL ONLY,345,54,1091,174,-0.01130,0.52029
+Spread: model 2.5+ points past the line,mh tft line,NEITHER,175,51,519,161,-0.01568,0.52054
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft line,BOTH,37,23,146,94,0.01211,0.51486
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft line,PRICE ONLY,38,24,152,96,0.01181,0.51569
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft line,MODEL ONLY,329,54,979,173,-0.01026,0.52362
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft line,NEITHER,181,53,494,166,-0.01394,0.52627
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft line,BOTH,34,21,135,90,0.01166,0.51426
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft line,PRICE ONLY,35,22,137,91,0.01154,0.51448
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft line,MODEL ONLY,309,54,926,173,-0.01061,0.52363
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft line,NEITHER,169,52,460,164,-0.01426,0.52616
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tft line,BOTH,4,4,21,20,0.01089,0.50171
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tft line,PRICE ONLY,4,4,25,23,0.01098,0.50216
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tft line,MODEL ONLY,85,41,256,136,-0.01565,0.51469
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tft line,NEITHER,72,42,184,120,-0.01881,0.51898
+Spread: line moved 1+ toward the side,mh tft line,BOTH,6,5,45,37,0.01296,0.49449
+Spread: line moved 1+ toward the side,mh tft line,MODEL ONLY,139,49,476,163,-0.01510,0.51151
+Spread: line moved 1+ away from the side,mh tft line,BOTH,34,20,125,80,0.01018,0.50695
+Spread: line moved 1+ away from the side,mh tft line,MODEL ONLY,391,54,1146,174,-0.01190,0.52144
+Total: line moved 1+ toward the side,mh tft line,BOTH,23,18,64,50,0.01605,0.50371
+Total: line moved 1+ toward the side,mh tft line,MODEL ONLY,211,53,637,170,-0.01608,0.51507
+Total: line moved 1+ away from the side,mh tft line,BOTH,74,39,214,106,0.01805,0.50964
+Total: line moved 1+ away from the side,mh tft line,MODEL ONLY,405,54,1247,174,-0.00754,0.51933
+Total: model 1.5+ points past the line (simulator rule),mh tft line,BOTH,87,39,285,122,0.01677,0.51510
+Total: model 1.5+ points past the line (simulator rule),mh tft line,PRICE ONLY,87,39,286,122,0.01675,0.51528
+Total: model 1.5+ points past the line (simulator rule),mh tft line,MODEL ONLY,515,54,1700,174,-0.00799,0.52082
+Total: model 1.5+ points past the line (simulator rule),mh tft line,NEITHER,272,53,870,173,-0.01652,0.52345
+Total: model 3+ points past the line,mh tft line,BOTH,42,26,142,82,0.01955,0.51584
+Total: model 3+ points past the line,mh tft line,PRICE ONLY,42,26,142,82,0.01955,0.51584
+Total: model 3+ points past the line,mh tft line,MODEL ONLY,230,52,826,172,-0.00806,0.52430
+Total: model 3+ points past the line,mh tft line,NEITHER,118,43,409,155,-0.01592,0.52494
+"Total unders, wind 8 to 15 knots",mh tft line,BOTH,8,7,42,37,0.01589,0.51283
+"Total unders, wind 8 to 15 knots",mh tft line,MODEL ONLY,63,41,308,149,-0.00895,0.51793
+"Total unders, wind 15+ mph (C1's wind half)",mh tft line,BOTH,1,1,12,11,0.01321,0.51864
+"Total unders, wind 15+ mph (C1's wind half)",mh tft line,MODEL ONLY,8,7,56,42,-0.00695,0.51999
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh tft line,BOTH,7,5,27,21,0.01657,0.51600
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh tft line,MODEL ONLY,27,21,126,86,-0.00658,0.51996
+"Spread, outlier price: 3%+ better than the other books",mh tft line,BOTH,20,15,121,81,0.01338,0.49961
+"Spread, outlier price: 3%+ better than the other books",mh tft line,MODEL ONLY,66,38,293,141,-0.00059,0.50383
+"Total, outlier price: 3%+ better than the other books",mh tft line,BOTH,22,15,62,45,0.02212,0.49427
+"Total, outlier price: 3%+ better than the other books",mh tft line,MODEL ONLY,67,36,208,113,-0.00106,0.50377
+"Spread, three or more other books",mh tft line,BOTH,10,8,92,62,0.00693,0.49538
+"Spread, three or more other books",mh tft line,MODEL ONLY,407,36,1466,156,-0.01349,0.51419
+"Total, three or more other books",mh tft line,BOTH,8,6,37,29,0.01158,0.49773
+"Total, three or more other books",mh tft line,MODEL ONLY,371,36,1190,154,-0.01754,0.51851
+"Spread, off-key numbers (not 3 or 7)",mh tft line,BOTH,62,31,281,133,0.01249,0.50408
+"Spread, off-key numbers (not 3 or 7)",mh tft line,MODEL ONLY,677,54,2221,174,-0.01085,0.51623
+All spreads,mh tft qb,BOTH,71,35,384,142,0.01204,0.50656
+All spreads,mh tft qb,MODEL ONLY,712,54,2363,174,-0.00896,0.51611
+All totals,mh tft qb,BOTH,120,42,384,132,0.01591,0.51082
+All totals,mh tft qb,MODEL ONLY,689,54,2294,174,-0.00806,0.51739
+Home sides,mh tft qb,BOTH,47,26,234,121,0.01341,0.50507
+Home sides,mh tft qb,MODEL ONLY,381,54,1236,174,-0.00812,0.51565
+Road sides,mh tft qb,BOTH,24,19,160,95,0.00989,0.50850
+Road sides,mh tft qb,MODEL ONLY,334,54,1147,174,-0.00948,0.51656
+Favorites,mh tft qb,BOTH,21,16,113,77,0.01306,0.50526
+Favorites,mh tft qb,MODEL ONLY,208,52,655,170,-0.00854,0.51507
+Underdogs,mh tft qb,BOTH,49,29,278,127,0.01153,0.50723
+Underdogs,mh tft qb,MODEL ONLY,522,54,1766,174,-0.00917,0.51660
+Total overs,mh tft qb,BOTH,69,38,139,86,0.01947,0.50470
+Total overs,mh tft qb,MODEL ONLY,386,54,869,170,-0.00796,0.51671
+Total unders,mh tft qb,BOTH,52,24,254,111,0.01403,0.51373
+Total unders,mh tft qb,MODEL ONLY,306,54,1441,174,-0.00769,0.51765
+Spread: model 1+ points past the line,mh tft qb,BOTH,58,34,293,134,0.01154,0.50976
+Spread: model 1+ points past the line,mh tft qb,PRICE ONLY,61,36,302,136,0.01137,0.51022
+Spread: model 1+ points past the line,mh tft qb,MODEL ONLY,590,54,1923,174,-0.00967,0.51837
+Spread: model 1+ points past the line,mh tft qb,NEITHER,331,54,1026,173,-0.01507,0.52012
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft qb,BOTH,50,29,243,122,0.01131,0.51142
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft qb,PRICE ONLY,52,30,246,123,0.01125,0.51163
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft qb,MODEL ONLY,516,54,1689,174,-0.01033,0.51913
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft qb,NEITHER,279,54,849,173,-0.01512,0.51974
+Spread: model 2.5+ points past the line,mh tft qb,BOTH,29,18,152,89,0.01110,0.51124
+Spread: model 2.5+ points past the line,mh tft qb,PRICE ONLY,29,18,152,89,0.01110,0.51124
+Spread: model 2.5+ points past the line,mh tft qb,MODEL ONLY,346,54,1161,174,-0.01084,0.51892
+Spread: model 2.5+ points past the line,mh tft qb,NEITHER,178,54,576,168,-0.01529,0.52027
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft qb,BOTH,34,21,164,104,0.01196,0.51573
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft qb,PRICE ONLY,35,22,166,105,0.01188,0.51589
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft qb,MODEL ONLY,330,54,1063,174,-0.01006,0.52326
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft qb,NEITHER,166,52,549,168,-0.01450,0.52557
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft qb,BOTH,33,20,155,99,0.01215,0.51532
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft qb,PRICE ONLY,34,21,157,100,0.01206,0.51550
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft qb,MODEL ONLY,313,54,1011,174,-0.01012,0.52308
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft qb,NEITHER,159,52,517,167,-0.01460,0.52551
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tft qb,BOTH,3,2,20,18,0.01474,0.49277
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tft qb,PRICE ONLY,4,3,27,25,0.01222,0.49738
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tft qb,MODEL ONLY,84,44,278,139,-0.01547,0.51321
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tft qb,NEITHER,66,39,192,123,-0.01878,0.51876
+Spread: line moved 1+ toward the side,mh tft qb,BOTH,5,4,44,33,0.01270,0.49634
+Spread: line moved 1+ toward the side,mh tft qb,MODEL ONLY,143,50,493,166,-0.01507,0.51216
+Spread: line moved 1+ away from the side,mh tft qb,BOTH,41,25,142,90,0.01019,0.50857
+Spread: line moved 1+ away from the side,mh tft qb,MODEL ONLY,402,54,1144,174,-0.01151,0.52135
+Total: line moved 1+ toward the side,mh tft qb,BOTH,18,14,64,49,0.01412,0.50395
+Total: line moved 1+ toward the side,mh tft qb,MODEL ONLY,202,54,692,172,-0.01647,0.51490
+Total: line moved 1+ away from the side,mh tft qb,BOTH,77,38,199,103,0.01892,0.50964
+Total: line moved 1+ away from the side,mh tft qb,MODEL ONLY,419,54,1212,174,-0.00779,0.51970
+Total: model 1.5+ points past the line (simulator rule),mh tft qb,BOTH,85,37,290,117,0.01476,0.51603
+Total: model 1.5+ points past the line (simulator rule),mh tft qb,PRICE ONLY,85,37,291,117,0.01472,0.51616
+Total: model 1.5+ points past the line (simulator rule),mh tft qb,MODEL ONLY,531,54,1801,174,-0.00872,0.52070
+Total: model 1.5+ points past the line (simulator rule),mh tft qb,NEITHER,283,54,931,174,-0.01764,0.52314
+Total: model 3+ points past the line,mh tft qb,BOTH,47,27,164,91,0.01562,0.51814
+Total: model 3+ points past the line,mh tft qb,PRICE ONLY,47,27,164,91,0.01562,0.51814
+Total: model 3+ points past the line,mh tft qb,MODEL ONLY,290,53,1018,173,-0.00921,0.52404
+Total: model 3+ points past the line,mh tft qb,NEITHER,144,50,501,163,-0.01854,0.52453
+"Total unders, wind 8 to 15 knots",mh tft qb,BOTH,7,7,42,38,0.01580,0.51263
+"Total unders, wind 8 to 15 knots",mh tft qb,MODEL ONLY,67,39,323,148,-0.00906,0.51838
+"Total unders, wind 15+ mph (C1's wind half)",mh tft qb,BOTH,1,1,17,14,0.01042,0.51934
+"Total unders, wind 15+ mph (C1's wind half)",mh tft qb,MODEL ONLY,9,8,67,44,-0.00661,0.51983
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh tft qb,BOTH,5,3,28,21,0.01580,0.51631
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh tft qb,MODEL ONLY,25,19,137,87,-0.00693,0.51973
+"Spread, outlier price: 3%+ better than the other books",mh tft qb,BOTH,21,16,125,83,0.01343,0.49961
+"Spread, outlier price: 3%+ better than the other books",mh tft qb,MODEL ONLY,67,34,303,138,-0.00039,0.50375
+"Total, outlier price: 3%+ better than the other books",mh tft qb,BOTH,23,14,66,47,0.02137,0.49756
+"Total, outlier price: 3%+ better than the other books",mh tft qb,MODEL ONLY,68,35,204,107,-0.00100,0.50545
+"Spread, three or more other books",mh tft qb,BOTH,11,9,100,65,0.00664,0.49682
+"Spread, three or more other books",mh tft qb,MODEL ONLY,409,36,1465,156,-0.01348,0.51434
+"Total, three or more other books",mh tft qb,BOTH,7,4,30,24,0.01343,0.49654
+"Total, three or more other books",mh tft qb,MODEL ONLY,381,36,1224,154,-0.01798,0.51861
+"Spread, off-key numbers (not 3 or 7)",mh tft qb,BOTH,64,32,296,131,0.01236,0.50560
+"Spread, off-key numbers (not 3 or 7)",mh tft qb,MODEL ONLY,692,54,2225,174,-0.01083,0.51648
+All spreads,mh tft_v1,BOTH,74,36,370,141,0.01205,0.50559
+All spreads,mh tft_v1,MODEL ONLY,717,54,2397,174,-0.00899,0.51595
+All totals,mh tft_v1,BOTH,119,44,381,132,0.01601,0.51135
+All totals,mh tft_v1,MODEL ONLY,703,54,2294,174,-0.00797,0.51738
+Home sides,mh tft_v1,BOTH,52,29,236,124,0.01366,0.50548
+Home sides,mh tft_v1,MODEL ONLY,416,54,1242,174,-0.00782,0.51557
+Road sides,mh tft_v1,BOTH,22,18,150,94,0.00935,0.50515
+Road sides,mh tft_v1,MODEL ONLY,303,54,1176,174,-0.00977,0.51622
+Favorites,mh tft_v1,BOTH,22,16,109,78,0.01301,0.50365
+Favorites,mh tft_v1,MODEL ONLY,200,53,639,173,-0.00835,0.51486
+Underdogs,mh tft_v1,BOTH,51,29,274,125,0.01156,0.50631
+Underdogs,mh tft_v1,MODEL ONLY,536,54,1815,174,-0.00921,0.51640
+Total overs,mh tft_v1,BOTH,55,33,137,86,0.01898,0.50615
+Total overs,mh tft_v1,MODEL ONLY,313,54,806,173,-0.00751,0.51637
+Total unders,mh tft_v1,BOTH,67,31,259,113,0.01455,0.51354
+Total unders,mh tft_v1,MODEL ONLY,396,54,1509,174,-0.00783,0.51777
+Spread: model 1+ points past the line,mh tft_v1,BOTH,60,31,291,128,0.01122,0.50771
+Spread: model 1+ points past the line,mh tft_v1,PRICE ONLY,62,32,301,130,0.01137,0.50859
+Spread: model 1+ points past the line,mh tft_v1,MODEL ONLY,617,54,2002,174,-0.00975,0.51800
+Spread: model 1+ points past the line,mh tft_v1,NEITHER,344,54,1058,174,-0.01487,0.51936
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft_v1,BOTH,52,29,249,121,0.01111,0.50748
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft_v1,PRICE ONLY,53,29,253,122,0.01140,0.50796
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft_v1,MODEL ONLY,549,54,1746,174,-0.01011,0.51865
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft_v1,NEITHER,298,54,871,173,-0.01494,0.51958
+Spread: model 2.5+ points past the line,mh tft_v1,BOTH,38,24,165,99,0.01115,0.50718
+Spread: model 2.5+ points past the line,mh tft_v1,PRICE ONLY,38,24,166,99,0.01114,0.50730
+Spread: model 2.5+ points past the line,mh tft_v1,MODEL ONLY,405,54,1219,174,-0.01085,0.51932
+Spread: model 2.5+ points past the line,mh tft_v1,NEITHER,213,54,590,167,-0.01468,0.51997
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft_v1,BOTH,43,26,170,99,0.01260,0.51446
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft_v1,PRICE ONLY,44,27,176,103,0.01293,0.51556
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft_v1,MODEL ONLY,367,54,1113,174,-0.01013,0.52325
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft_v1,NEITHER,211,54,573,167,-0.01431,0.52600
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft_v1,BOTH,38,23,158,93,0.01264,0.51332
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft_v1,PRICE ONLY,39,24,162,96,0.01299,0.51420
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft_v1,MODEL ONLY,351,54,1061,174,-0.01031,0.52306
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft_v1,NEITHER,194,54,532,164,-0.01460,0.52550
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tft_v1,BOTH,4,3,24,22,0.00984,0.50064
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tft_v1,PRICE ONLY,5,4,26,24,0.00949,0.49976
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tft_v1,MODEL ONLY,97,44,287,145,-0.01498,0.51469
+Spread: line moved 1.5+ and the model agrees (ATS hybrid),mh tft_v1,NEITHER,67,37,182,109,-0.01873,0.51752
+Spread: line moved 1+ toward the side,mh tft_v1,BOTH,7,5,49,37,0.01233,0.49589
+Spread: line moved 1+ toward the side,mh tft_v1,MODEL ONLY,158,49,527,166,-0.01489,0.51260
+Spread: line moved 1+ away from the side,mh tft_v1,BOTH,35,20,129,81,0.01018,0.50851
+Spread: line moved 1+ away from the side,mh tft_v1,MODEL ONLY,394,54,1149,174,-0.01179,0.52116
+Total: line moved 1+ toward the side,mh tft_v1,BOTH,27,18,68,49,0.01644,0.50626
+Total: line moved 1+ toward the side,mh tft_v1,MODEL ONLY,230,53,712,171,-0.01613,0.51562
+Total: line moved 1+ away from the side,mh tft_v1,BOTH,69,35,196,97,0.01881,0.50947
+Total: line moved 1+ away from the side,mh tft_v1,MODEL ONLY,413,54,1200,174,-0.00789,0.51973
+Total: model 1.5+ points past the line (simulator rule),mh tft_v1,BOTH,79,34,276,113,0.01610,0.51598
+Total: model 1.5+ points past the line (simulator rule),mh tft_v1,PRICE ONLY,79,34,276,113,0.01610,0.51598
+Total: model 1.5+ points past the line (simulator rule),mh tft_v1,MODEL ONLY,542,54,1803,174,-0.00871,0.52069
+Total: model 1.5+ points past the line (simulator rule),mh tft_v1,NEITHER,294,54,920,174,-0.01834,0.52320
+Total: model 3+ points past the line,mh tft_v1,BOTH,47,26,174,96,0.01613,0.51829
+Total: model 3+ points past the line,mh tft_v1,PRICE ONLY,47,26,174,96,0.01613,0.51829
+Total: model 3+ points past the line,mh tft_v1,MODEL ONLY,295,54,1025,174,-0.00869,0.52345
+Total: model 3+ points past the line,mh tft_v1,NEITHER,160,49,515,165,-0.01772,0.52451
+"Total unders, wind 8 to 15 knots",mh tft_v1,BOTH,9,7,46,40,0.01618,0.51252
+"Total unders, wind 8 to 15 knots",mh tft_v1,MODEL ONLY,79,41,344,152,-0.00912,0.51787
+"Total unders, wind 15+ mph (C1's wind half)",mh tft_v1,BOTH,1,1,17,12,0.01290,0.51977
+"Total unders, wind 15+ mph (C1's wind half)",mh tft_v1,MODEL ONLY,11,10,74,46,-0.00701,0.51965
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh tft_v1,BOTH,7,5,31,22,0.01621,0.51651
+"Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)",mh tft_v1,MODEL ONLY,30,24,142,89,-0.00682,0.51945
+"Spread, outlier price: 3%+ better than the other books",mh tft_v1,BOTH,23,18,121,83,0.01351,0.49948
+"Spread, outlier price: 3%+ better than the other books",mh tft_v1,MODEL ONLY,73,41,300,144,-0.00068,0.50442
+"Total, outlier price: 3%+ better than the other books",mh tft_v1,BOTH,22,15,65,47,0.02145,0.49669
+"Total, outlier price: 3%+ better than the other books",mh tft_v1,MODEL ONLY,66,33,205,107,-0.00089,0.50449
+"Spread, three or more other books",mh tft_v1,BOTH,12,10,100,67,0.00704,0.49599
+"Spread, three or more other books",mh tft_v1,MODEL ONLY,414,36,1490,156,-0.01331,0.51434
+"Total, three or more other books",mh tft_v1,BOTH,9,6,35,28,0.01179,0.49725
+"Total, three or more other books",mh tft_v1,MODEL ONLY,382,36,1218,154,-0.01772,0.51853
+"Spread, off-key numbers (not 3 or 7)",mh tft_v1,BOTH,66,32,291,130,0.01243,0.50513
+"Spread, off-key numbers (not 3 or 7)",mh tft_v1,MODEL ONLY,699,54,2261,174,-0.01081,0.51650
