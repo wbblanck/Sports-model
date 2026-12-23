@@ -5,8 +5,8 @@
 | What | Count |
 |---|---|
 | Strategies identified | 96 |
-| Fully retested | 60 |
-| Partly retested | 21 |
+| Fully retested | 57 |
+| Partly retested | 24 |
 | Could not be retested | 13 |
 | Waiting for the slow models | 2 |
 | Originally BOTH | 18 |
@@ -278,7 +278,7 @@
 | S33 | Mo: mix above the price | MODEL ONLY | Full | 85 | +10.6% | -3.9% to +25.1% | CAN'T TELL — INSUFFICIENT EVIDENCE | 85, +10.6% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | S34 | Engine A-1.0 paper bets | MODEL ONLY | Full | 55 | -18.3% | -44.0% to +7.3% | CAN'T TELL — INSUFFICIENT EVIDENCE | 55, -18.3% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | S35 | Engine B-1.1 paper bets | MODEL ONLY | Full | 49 | +4.9% | -27.8% to +37.6% | CAN'T TELL — INSUFFICIENT EVIDENCE | 49, +4.9% | CAN'T TELL — INSUFFICIENT EVIDENCE |
-| S36 | Engine B-1.2 and T-props-2 paper bets | MODEL ONLY | Full | 58 | -3.7% | -64.4% to +57.1% | CAN'T TELL — INSUFFICIENT EVIDENCE | 58, -3.7% | CAN'T TELL — INSUFFICIENT EVIDENCE |
+| S36 | Engine B-1.2 and T-props-2 paper bets | MODEL ONLY | Partial | 58 | -3.7% | -64.4% to +57.1% | CAN'T TELL — INSUFFICIENT EVIDENCE | 58, -3.7% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | S37 | Event-market paper bets | MODEL ONLY | Partial | 11 | -43.4% | under 20 bets | CAN'T TELL — INSUFFICIENT EVIDENCE | 11, -43.4% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | S38 | Engines on new markets (Test N side look) | MODEL ONLY | Full | 87 | +13.1% | -15.0% to +41.2% | CAN'T TELL — INSUFFICIENT EVIDENCE | 135, +4.7% | Inconclusive |
 | S39 | T1: TabPFN sees 3%+ | MODEL ONLY | Not run yet |  | |  | CAN'T TELL — INSUFFICIENT EVIDENCE |  |  |
@@ -299,11 +299,11 @@
 | S54 | Outside lists: RotoBot graphics, Sharp Opportunities board | NEITHER | Unable |  | |  | Unusable |  |  |
 | S55 | Same-game parlays, first touchdown and ladder boards from Will's images | NEITHER | Unable |  | |  | Unusable |  |  |
 | S56 | Test M: engines against DraftKings' chance | NEITHER | Full | 553 | +1.8% | -7.0% to +10.5% | Inconclusive | 1,165, +1.7% | Inconclusive |
-| S57 | Accuracy tests of the prop models | NEITHER | Full | 553 | +1.8% | -7.0% to +10.5% | Inconclusive | 1,165, +1.7% | Inconclusive |
+| S57 | Accuracy tests of the prop models | NEITHER | Partial | 553 | +1.8% | -7.0% to +10.5% | Inconclusive | 1,165, +1.7% | Inconclusive |
 | S58 | Signals for the projection | NEITHER | Partial | 553 | +1.8% | -7.0% to +10.5% | Inconclusive | 1,165, +1.7% | Inconclusive |
 | S59 | Signal screener: one or more, or two or more signals agree | MODEL ONLY | Full | 47 | -13.6% | -42.9% to +15.8% | CAN'T TELL — INSUFFICIENT EVIDENCE | 67, -12.8% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | S60 | Signal screener: only the strongest few each week | MODEL ONLY | Full | 2 | -10.0% | under 20 bets | CAN'T TELL — INSUFFICIENT EVIDENCE | 2, -10.0% | CAN'T TELL — INSUFFICIENT EVIDENCE |
-| S61 | T-props-2 and B-1.2 against DraftKings, by size of model edge | MODEL ONLY | Full | 484 | +1.3% | -6.3% to +9.0% | Inconclusive | 1,000, +4.2% | Promising |
+| S61 | T-props-2 and B-1.2 against DraftKings, by size of model edge | MODEL ONLY | Partial | 484 | +1.3% | -6.3% to +9.0% | Inconclusive | 1,000, +4.2% | Promising |
 | S62 | S1 on ParlayAPI prices, and S1 at your venues | BOTH | Full | 2 | -100.0% | under 20 bets | CAN'T TELL — INSUFFICIENT EVIDENCE | 2, -100.0% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | G01 | ATS rating at the close (T2) | MODEL ONLY | Full | 40 | -20.6% | -50.9% to +9.7% | CAN'T TELL — INSUFFICIENT EVIDENCE | 157, -3.0% | Inconclusive |
 | G02 | ATS rating at the opener | MODEL ONLY | Partial | 43 | -16.5% | -44.1% to +11.2% | CAN'T TELL — INSUFFICIENT EVIDENCE | 183, -0.8% | Inconclusive |

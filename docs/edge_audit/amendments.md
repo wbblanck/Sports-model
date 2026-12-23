@@ -20,3 +20,11 @@ Every universe is run again as version 3. Version 2's files stay, and the report
 
 **Part 2 additions, 2026-12-23, before any part 2 result.** Market Hawk's `bias2` for spreads and totals was on the model list but had no saved forecasts, and part 1 left it out without saying so.
 It is rebuilt from ridge_v3's saved forecasts (its own recipe) and runs with part 2.
+
+**After the second review, 2026-12-23 (`review_2.md`, before any part 2 result).** No table was rerun; the report text was corrected.
+1. S36, S57 and S61 name slow models and count as partly retested until part 2 is in.
+2. *NEITHER for a one-sided rule.* A coin picks the side, so a rule that only takes unders keeps about half its games in that group. For the 8 to 15 knot wind unders the report now gives every
+   qualifying game: 596 bets since 2014, +12.0% (+4.4% to +19.6%), instead of the coin's half (288 bets, +10.5%).
+3. *Left undone on purpose, from the first review:* books are still merged at 60% identical quotes (at 50% the strongest spread row has 82 bets, +27.7%), Betradar and Fantasy911 still count as books, and the
+   season check inside "Promising" does almost nothing with two judged seasons. All three are locked rules, so they are stated beside the results instead of changed.
+4. *One more stated difference:* in the screener's "strongest each week" rows, props without a chance from the model are dropped before the weekly ranking.
