@@ -90,6 +90,11 @@ NOT SHOWN.
 **Checks before the run.** Hand cases and a planted signal and noise (`tests/test_edge_td.py`); touchdown results against the audit's own counts for 11,476 player-games (0 differ); the price table before the dropped weeks against the TabFM test's own code
 (22,539 prices, all equal). The run needs its committed lock, refuses a second run, and a fresh reviewer checks the verdicts.
 
+**Two notes on the forecasts, before the lock.**
+- T-props-1 is not exactly repeatable. Three runs of the same 175 player-games (2026 week 15; two of them alone, one among 2,489) differ by 0.7 to 0.8 points on average and 5.4 at most, whether or not other players are asked about. The slow models
+  (T-props-1 except in 2026, T-props-2, TabICLv2, tabpfn_v2, tft_v1 and the blends with them) were asked only about priced player-games. The chances judged are the ones fingerprinted in the lock.
+- The game simulator's saved 2026 volumes had been overwritten with week 15 alone by a replay on 2026-12-23, after the audit's own chances were made. They were made again; all 145,384 of the audit's 2026 simulator chances come out identical.
+
 ## Part 3: how the paper rule is chosen from this test (written before any result)
 
 Will chose on 2026-12-23 to record anytime touchdown on paper as its own fourth rule, beside F1, F2 and F4, written and locked after this test and before the first game it counts. So that the choice is not made by picking the
