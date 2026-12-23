@@ -735,6 +735,28 @@ def dots(vals: list[float], span: float, step: float) -> str:
     return f'<span class="dots" style="--m:{max(bins.values())}" role="img" aria-label="{len(vals)} values, {sum(v > 0 for v in vals)} above zero">{out}</span>'
 
 
+def board_lead(c: Ctx, rows: list[dict]) -> str:
+    """Every open prop as a dot, placed by the weaker of its two checks: right of the line, both hold."""
+    ps = [(b["p"], bool(b.get("both"))) for b in rows if b.get("p") and "Mix" in b["srcs"]]
+    if not ps:
+        return ""
+    sp, step, bins, out = 0.06, 0.0025, {}, ""
+    for (be, mk, md), ok in sorted(ps, key=lambda x: (x[1], min(x[0][1], x[0][2]) - x[0][0])):
+        v = max(-sp * 2 / 3, min(sp, min(mk, md) - be))
+        k = (0.5 + int(v / step)) if v >= 0 else (int(v / step) - 0.5)      # half steps, so no dot sits on the line itself
+        n = bins[k] = bins.get(k, 0) + 1
+        out += f'<i style="left:{P.at(k * step, sp):.2f}%;--n:{n - 1}" class="{"hit" if ok else "neg"}"></i>'
+    n, both = len(ps), sum(ok for _, ok in ps)
+    mo, ma = sum(p[2] > p[0] for p, _ in ps), sum(p[1] > p[0] for p, _ in ps)
+    rec = c.records.get("mix") or {}
+    cells = [("Model says yes", f"{mo}", f"of {n}, rated above the price"), ("Market says yes", f"{ma}", f"of {n}, other venues' median above the price"),
+             ("Mix this season", rec.get("rec") or "–", "every side it recorded, not only these")]
+    return ('<div class="ev lead"><div class="g"><div class="l">' + f'<p class="rec">{both}</p><p class="s">of {n} open props clear both checks</p></div>'
+            + f'<div class="t"><span class="dots" style="--m:{max(bins.values())}" role="img" aria-label="{n} open props by their weaker check. {both} are above the line.">{out}</span>'
+            + f'{P.axis(sp, lambda v: P.signed(v * 100, 0), "A check fails", "Both checks hold")}</div></div>'
+            + '<dl class="ks">' + "".join(f'<div class="kc"><dt>{k}</dt><dd>{v}</dd><dd class="s">{t}</dd></div>' for k, v, t in cells) + "</dl></div>")
+
+
 def outliers(c: Ctx) -> str:
     d, s = c.d, c.d.get("out_sum") or {}
     out = P.head("Outliers", "Sides where one venue's price stands clear of the rest: 5% better than the next best and 3% better than Pinnacle's fair price.", [UNVAL, P.badge("Record only")])
@@ -1030,6 +1052,7 @@ def board(c: Ctx) -> str:
     games = sorted({(b["start"], b["away"], b["home"]) for b in rows})
     sel = '<label class="sel">Game <select data-sel="game"><option value="all">All games</option>' + "".join(f'<option value="{esc(a)}{esc(h)}">{esc(a)} at {esc(h)}, {short(t)}</option>' for t, a, h in games) + "</select></label>"
     srt = '<label class="sel">Sort <select data-sort><option value="game">By kickoff</option><option value="edge">Largest edge</option></select></label>'
+    out += board_lead(c, rows)
     out += (f'<div class="ctl main" data-list="boardl">{seg}<div class="two">{sel}{srt}</div></div>' + P.key() + f'<div id="boardl" class="list" data-first="{first}">{by_game(rows, render, c)}{AXIS}</div><p class="cnt" aria-live="polite" data-cnt="boardl"></p>')
     out += ('<div class="notes"><p><b>Both checks</b> means the props mix rates the side above its price, and so does the median of the other venues. <b>Good to</b> is the worst price at which both still hold.</p>'
             "<p>This page adds no picks. It lists what each tracker's own rule already recorded. None of the rules has passed a test on new games, and the records in each tab show how they are doing.</p></div>")

@@ -142,7 +142,7 @@ def evidence(rec: str, rec_note: str, cells: list[tuple[str, str, str]], roi=Non
     iv = '<div class="t"></div>'
     if roi and roi[0] is not None:
         v, lo, hi, cap = roi
-        rng = f"95% range {pct(lo, 0)} to {pct(hi, 0)}" if lo is not None else "Too few results for a range"
+        rng = f"95% range {span_text(lo, hi)}" if lo is not None else "Too few results for a range"
         luck = "The interval still includes break-even, so luck is not ruled out. " if lo is not None and lo <= 0 <= hi else ""
         iv = (f'<div class="t"><p class="ivh"><b>{pct(v)}</b><span>{esc(word)}<br>{rng}</span></p>{interval(v, lo, hi, span)}{axis(span, lambda x: pct(x, 0))}'
               f'<p class="cap">{luck}{cap}</p></div>')
@@ -158,6 +158,11 @@ def meter(k: str, n: int, of: int) -> str:
             f'<span>{esc(k)}</span><span class="sg">{seg_}</span><b>{n:,}</b><small>needs {of:,}</small></div>')
 
 
+def span_text(lo: float, hi: float, fmt=pct) -> str:
+    """A 95% range. A bound that would round to 0 keeps a decimal, so it is clear which side of the line it is on."""
+    return " to ".join(fmt(x, 1 if abs(x) < 0.005 else 0) for x in (lo, hi))
+
+
 def forest(rows: list[dict], span: float, unit: str = "bets", fmt=pct, axf=None, left: str = "Losing", right: str = "Winning", label: str = "Return") -> str:
     """One line per record, all measured from the line: name, size, 95% range, value. rows: name, sub, v, lo, hi, thin, cls, tag."""
     out = ""
@@ -165,7 +170,7 @@ def forest(rows: list[dict], span: float, unit: str = "bets", fmt=pct, axf=None,
         has = r.get("lo") is not None
         out += (f'<li class="g fr{" dim" if r.get("thin") else ""} {r.get("cls", "")}"><span class="l">{r["name"]}{r.get("tag", "")}<small>{r["sub"]}</small></span>'
                 f'<span class="t">{interval(r["v"], r.get("lo"), r.get("hi"), span, label, fmt)}</span>'
-                f'<span class="r"><b>{fmt(r["v"]) if r["v"] is not None else "–"}</b><small>{(fmt(r["lo"], 0) + " to " + fmt(r["hi"], 0)) if has else "too few " + unit if r["v"] is not None else ""}</small></span></li>')
+                f'<span class="r"><b>{fmt(r["v"]) if r["v"] is not None else "–"}</b><small>{span_text(r["lo"], r["hi"], fmt) if has else "too few " + unit if r["v"] is not None else ""}</small></span></li>')
     return (f'<ul class="rows forest">{out}</ul><div class="g axg"><span class="l"></span><span class="t">{axis(span, axf or (lambda v: pct(v, 0)), left, right)}</span></div>')
 
 
