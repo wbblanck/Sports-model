@@ -756,8 +756,8 @@ def board_lead(c: Ctx, rows: list[dict]) -> str:
     n, both = len(ps), sum(ok for _, ok in ps)
     mo, ma = sum(p[2] > p[0] for p, _ in ps), sum(p[1] > p[0] for p, _ in ps)
     rec, m = c.records.get("mix") or {}, c.per.get("M", {}).get("all")
-    cells = [("Model above the price", f"{mo}", f"of {n}"), ("Market above the price", f"{ma}", f"of {n}, by the other venues' median (DraftKings when fewer than two quote)"),
-             ("Mix return this season", pct(m["roi"]) if m else "–", f'per $1, 95% range {P.span_text(m["lo"], m["hi"])}, {rec.get("rec")}' if m and m.get("lo") is not None else "too few results")]
+    cells = [("Model above", f"{mo}", f"of {n}, above what the price needs"), ("Market above", f"{ma}", f"of {n}, by the other venues' median (DraftKings when fewer than two quote)"),
+             ("Mix return", pct(m["roi"]) if m else "–", f'per $1, 95% range {P.span_text(m["lo"], m["hi"])}, {rec.get("rec")}' if m and m.get("lo") is not None else "too few results")]
     return ('<div class="ev lead"><div class="g"><div class="l">' + f'<p class="rec">{both}</p><p class="s">of {n} open props are above their price on both checks</p></div>'
             + f'<div class="t"><span class="dots" style="--m:{max(bins.values())}" role="img" aria-label="{n} open props by their weaker check. {both} are above the line.">{out}</span>'
             + f'{P.axis(sp, lambda v: P.signed(v * 100, 0), "One or both below", "Both above")}</div></div>'
@@ -1033,7 +1033,7 @@ SRC = {"S1": ("Player props, rule S1", "S1"), "Mix": ("Props mix", "Mix"), "ATS"
 
 
 def board(c: Ctx) -> str:
-    out = P.head("This week", "NFL bets our trackers recorded for games still to come, against what each price needs. None is proven to make money.", [UNVAL])
+    out = P.head("This week", "NFL bets our trackers recorded for upcoming games. None is proven to make money.", [UNVAL])
     m: dict[tuple, dict] = {}
     for b in sorted(c.board, key=lambda b: b["src"] != "Mix"):       # the mix entry carries the best price, so it leads when S1 has the same side
         if b["key"] in m:

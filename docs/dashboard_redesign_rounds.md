@@ -18,6 +18,9 @@ screenshots at 1440 and 390 px in both themes, and loses on none of them.
 | 4 | "This week" opens with every open prop as a dot, placed by its weaker check | Yes, stronger on 1, 2 and 3 |
 | 5 | Tests for every tab, link and label; repeated ids and "@" matchups fixed | Yes |
 | 6 | The 20-point check: five reviewers, about 40 defects, one pass of fixes (list below) | Yes |
+| 7 | On a phone the first bet starts on the first screen: shorter intro, and the key moves under the list | Yes, stronger on 1 and 4 |
+
+Rounds stopped at 7: the next ideas (a tinted ground, a taller opening panel) changed taste, not any of the five answers.
 
 ## What the 20-point check changed
 - **Words.** Caveats that the first rounds had dropped are back: "none is a recommendation" on every page, "descriptive, no verdict yet" on weather, the
