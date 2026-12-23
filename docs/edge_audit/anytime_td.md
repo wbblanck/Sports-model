@@ -56,13 +56,16 @@ opened before this was locked; its thread said that TabFM's 2023 profit came fro
 was available.** 2026: the Endzone archive (weeks 8-11), Novig and Pinnacle, each player taken at one moment. 2024 has two books for few players after week 1, so 2024-2025 is close to 2025 alone.
 
 **One difference from the TabFM test: wrong prices dropped.** The TabFM thread warned about FanDuel's 2023 prices. Checked here on prices alone, every pair of books in every week with 10 or more shared players: in three sets, a book's prices
-belong to some other bet (which one is unknown). In each, at most 53% of shared players have break-evens within a factor of 1.67 of the other book's; everywhere else it is 75% or more. The error screen above keeps those that land just above half, and they
+disagree with every other book's. In each, at most 53% of shared players have break-evens within a factor of 1.67 of the other book's; everywhere else it is 75% or more. The error screen above keeps those that land just above half, and they
 would then look like the best price.
 - FanDuel 2023, weeks 16-18 (18% to 23% within that factor)
 - FanDuel 2024, weeks 1-14 (0% to 12%)
-- BetMGM 2025, weeks 16-18 (22% to 53%)
+- BetMGM 2025, weeks 16-18 (22% to 53%): **may be real**, see below
 
-These 1,739 prices are left out. The last two sit inside the TabFM test's judged seasons; its thread was told on 2026-12-23, agreed, and shows its rows without them beside its locked ones.
+**BetMGM 2025 weeks 16-18: every number is shown with and without them.** They were dropped here on the price gap alone, before any result (commit e368c89). After that, and before this lock, Will said that BetMGM's price on Audric Estime in week 16
+could be real, and the TabFM thread checked those weeks against results: BetMGM's quotes scored 8.6% against 12.1% implied, the same ratio as its earlier weeks (14.6% against 19.7%), which does not look like another bet. That check used outcomes,
+so it does not change what is judged: the judged tests stay without those weeks as committed, and the same 2024-2025 numbers with them kept in stand beside, unjudged. If a verdict would differ, the report says so. The two FanDuel sets stay out in
+both (the TabFM thread's check: 8.4% implied and 18.1% scored in 2023; 1 scorer in 440 quotes in 2024).
 
 **Accuracy of the yes picks, reported first** (Will: "What matters for anytime TD is predicting accurately on the yes's"). For each model, among priced players it covers:
 - each week's 5, 10 and 25 likeliest scorers against the same number by the books' average price: the share that scored;

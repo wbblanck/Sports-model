@@ -53,6 +53,7 @@ def without_blocks(q: pl.DataFrame) -> pl.DataFrame:
 def rerun() -> None:
     import edge_frame as EF
     import edge_run as ER
+    import edge_wide as EW
     (HERE / "bets").mkdir(parents=True, exist_ok=True)
     for f in AUDIT.iterdir():
         if f.name not in ("bets", "quotes.parquet", "offers_old.parquet", "offers_old_wide.parquet") and not (HERE / f.name).exists():
@@ -71,6 +72,7 @@ def rerun() -> None:
         d = old.select(*K, "line", "venue", "side").with_row_index("_i").join(d, on=[*K, "line", "venue", "side"], how="right").sort("_i").drop("_i").select(old.columns)
         d.write_parquet(HERE / f)
         print(f, old.height, "->", d.height, "| in the blocks:", old.filter(hit).height, "->", new.filter(hit).height)
+    ER.bets = EW.bets                                              # as edge_wide.py runs the alternate lines
     ER.CACHE, ER.OUT, ER.check = HERE, HERE / "results", lambda v: "check, not a locked run"
     for v, u in RUNS:
         if not (ER.OUT / f"{v}_{u}_summary.json").exists():

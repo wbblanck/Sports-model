@@ -41,6 +41,7 @@ NOT_JUDGED = ("player_sim", "game_sim_props")                     # they have no
 TABFM = "TabFM"                                                   # judged by its own test (docs/props_tabfm_td.md on its branch); here for comparison on the same prices
 # Book-weeks whose yes prices are another bet's (docs/edge_audit/anytime_td.md, part 2): found from prices alone, before any result
 WRONG_PRICES = {("FanDuel", 2023): range(16, 19), ("FanDuel", 2024): range(1, 15), ("BetMGM", 2025): range(16, 19)}
+MAYBE = ("BetMGM", 2025)                                          # may be real prices: judged without them, every number also shown with them
 NOT_BETTABLE = ("Pinnacle",)
 TD_COLUMNS = ("rushing_tds", "receiving_tds", "special_teams_tds", "fumble_recovery_tds")
 K = ["season", "week", "game_id", "player_id", "market"]
@@ -212,8 +213,10 @@ def yes_picks(b: pl.DataFrame) -> dict:
 
 # ------------------------------------------------------------------ this test
 
-def without_wrong_prices(q: pl.DataFrame) -> pl.DataFrame:
+def without_wrong_prices(q: pl.DataFrame, keep: tuple = ()) -> pl.DataFrame:
     for (book, season), weeks in WRONG_PRICES.items():
+        if (book, season) == keep:
+            continue
         q = q.filter(~((pl.col("venue") == book) & (pl.col("season") == season) & pl.col("week").is_in(list(weeks))))
     return q
 
@@ -242,6 +245,8 @@ def stage_offers() -> None:
     log["lowest agreement left between two books in a week"] = round(a["near"].min(), 3)
     d, log["quotes dropped as errors"] = price_edges(q)
     d.sort(*K, "venue").write_parquet(HERE / "offers.parquet")
+    w, log["quotes dropped as errors, with the BetMGM weeks"] = price_edges(without_wrong_prices(raw, MAYBE))
+    w.sort(*K, "venue").write_parquet(HERE / "offers_with.parquet")
     print(json.dumps(log, indent=1, default=int))
     print(d.unique(K).group_by("season").agg(pl.len().alias("player-games at 2+ books"), pl.col("week").n_unique().alias("weeks")).sort("season").rows())
 
@@ -299,7 +304,7 @@ def counts(o: pl.DataFrame, models: dict) -> dict:
 
 def locked_files() -> list[Path]:
     return [RULES_DOC, Path(__file__).resolve(), ROOT / "scripts/edge_td.py", ROOT / "src/nflbet/audit/core.py", ROOT / "scripts/edge_frame.py", ROOT / "scripts/edge_quotes.py",
-            HERE / "offers.parquet", HERE / "chances.parquet", *[f for f in [HERE / "tabfm.parquet"] if f.exists()]]
+            HERE / "offers.parquet", HERE / "offers_with.parquet", HERE / "chances.parquet", *[f for f in [HERE / "tabfm.parquet"] if f.exists()]]
 
 
 def stage_lock() -> None:
@@ -379,7 +384,13 @@ def stage_test() -> None:
     everyone = {}
     for period, seasons in {**EXTRA, **PERIODS}.items():
         everyone[period] = {r: summary(C.settle(pick(o.filter(pl.col("season").is_in(seasons)).with_columns(pl.lit(None, dtype=pl.Float64).alias("p")), r, "PRICE ONLY"), y)) for r in RULES}
-    res = {"judged_tests": len(lock["judged_tests"]), "price alone, all players": everyone, "models": judge(o, chances(), y, lock["judged_tests"])}
+    side = judge(pl.read_parquet(HERE / "offers_with.parquet"), chances(), y, [])
+    for r in side.values():                                           # shown beside, never judged
+        r.get("top_test", {}).pop("verdict", None)
+        for k in RULES:
+            r[k].pop("verdict", None)
+    res = {"judged_tests": len(lock["judged_tests"]), "price alone, all players": everyone, "models": judge(o, chances(), y, lock["judged_tests"]),
+           "with BetMGM 2025 weeks 16-18": {k: r for k, r in side.items() if k.endswith("|2024-2025")}}
     RESULT.write_text(json.dumps(res, indent=1) + "\n")
     print("written")
 
@@ -428,10 +439,17 @@ def stage_report() -> None:
                 ph = c.get("p_holm")
                 L.append(f"| {m} | {r} | {c['bets']:,} | {one(v['scored'])} | {one(v['model_said'])} | {one(v['price_needed'])} | {pct(c['roi'])} | {pct(c['lo'])} to {pct(c['hi'])} | {'' if ph is None else format(ph, '.2f')} | "
                          f"{c.get('verdict', 'not judged')} | {side(c['price alone, same players'])} | {side(c['model alone'])} | {one(cnt[f'{m}|{period}'][r]['smallest_detectable_return'])} |")
+    side = res["with BetMGM 2025 weeks 16-18"]
+    L += ["", "## 2024-2025 again, with BetMGM's 2025 weeks 16-18 kept in (shown beside, not judged)", "", "Those prices may be real, so this is the same table with them. Each cell: bets, share that scored, share needed, return.", "",
+          "| Model | Top 10 a week, model | Top 10, books | " + " | ".join(RULES) + " |", "|---|---|---|" + "---|" * len(RULES)]
+    for m in names:
+        r = side[f"{m}|2024-2025"]
+        cells = ["0" if not r[k]["bets"] else f"{r[k]['bets']:,}, {one(r[k]['yes']['scored'])}, {one(r[k]['yes']['price_needed'])}, {pct(r[k]['roi'])}" for k in RULES]
+        L.append(f"| {m} | {' | '.join(top(r))} | {' | '.join(cells)} |")
     L += ["", "Rules: " + "; ".join(f"**{k}** = {v}" for k, v in RULES.items()) + ".", "",
           f"**PASS:** 100+ bets over 10+ weeks, ahead, and it survives the correction for the {res['judged_tests']} judged tests. **NOT SHOWN:** it did not. **CAN'T TELL:** under 100 bets or 10 weeks.",
           "**NOT JUDGED:** player_sim and game_sim_props have no chance for a player who ended the game without a stat line, which is known only after the game and flatters them.",
-          "TabFM is judged by its own test, on prices that still held the wrong book-weeks; its rows here are for comparison."]
+          "TabFM is judged by its own test, on prices that still held the wrong FanDuel weeks; its rows here are for comparison."]
     REPORT.write_text("\n".join(L) + "\n")
 
 
