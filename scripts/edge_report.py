@@ -21,7 +21,8 @@ PARTIAL = {"S10": "2024-25 has one book and the yes side only; 2026 alternate li
            "G08": "the opener half cannot be retested", "G13": "the opener half cannot be retested", "G14": "no saved teaser prices", "G17": "rain is known only from the game report", "G20": "2021-23, at the last saved price",
            "G21": "the 2026 prices of its five books are held outside the repo", "G22": "the main situations only", "G23": "only the versions with saved forecasts", "G24": "only the versions that can be rerun",
            "G25": "only the versions with saved forecasts", "G27": "the opener blend needs an opener"}
-WAITS = {k: "names slow models that have no results yet" for k in ("S36", "S57", "S61")}  # full once part 2 is in
+WAITS = {k: "names slow models that have no results yet" for k in ("S36", "S61")}  # full once part 2 is in
+LATE = {"S57": "tabpfn_v2 on props and the transformer have no results yet"}
 SAME_AS = {"S49": "S29", "S56": "S57", "P01": "S57", "S53": "S42", "S58": "S57", "S10": None, "S47": None, "G07": "G06", "G12": "G18", "G23": "G18", "G25": "G26"}      # entries with no row of their own
 
 
@@ -45,6 +46,7 @@ def main() -> None:
     v1 = sys.argv[1]
     if v == v1:
         PARTIAL.update(WAITS)
+    PARTIAL.update(LATE)
     head = {}
     for r in pl.read_csv(ER.OUT / f"{v}_headline.csv", infer_schema_length=None).sort("id", "rank").iter_rows(named=True):
         head.setdefault(r["id"], []).append(r)

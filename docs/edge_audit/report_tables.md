@@ -1,22 +1,22 @@
-# Edge audit: tables for the report (v3)
+# Edge audit: tables for the report (v3p2)
 
 ## Counts
 
 | What | Count |
 |---|---|
 | Strategies identified | 96 |
-| Fully retested | 57 |
-| Partly retested | 24 |
+| Fully retested | 61 |
+| Partly retested | 22 |
 | Could not be retested | 13 |
-| Waiting for the slow models | 2 |
+| Waiting for the slow models | 0 |
 | Originally BOTH | 18 |
 | Originally PRICE ONLY | 19 |
 | Originally MODEL ONLY | 35 |
 | Originally NEITHER | 24 |
 | Label: Promising | 2 |
-| Label: Inconclusive | 10 |
+| Label: Inconclusive | 11 |
 | Label: Negative evidence | 0 |
-| Label: CAN'T TELL — INSUFFICIENT EVIDENCE | 71 |
+| Label: CAN'T TELL — INSUFFICIENT EVIDENCE | 70 |
 | Label: Validated candidate | 0 |
 | Label: Unusable | 13 |
 | CAN'T TELL on the judged seasons, but Promising when every season is counted | 5 |
@@ -72,6 +72,7 @@
 |---|---|---|---|---|---|---|---|---|
 | A-1.0 | 538 | +1.7% | -6.7% to +10.2% | Inconclusive | 334 | -10.5% | -21.4% to +0.3% | Inconclusive |
 | A-1.0 and B-1.1 both | 268 | +0.4% | -9.3% to +10.2% | Inconclusive | 215 | -5.5% | -22.6% to +11.5% | Inconclusive |
+| A-1.0, B-1.1 and T-props-2 all | 238 | -3.1% | -13.7% to +7.6% | Inconclusive | 196 | -7.1% | -24.2% to +10.1% | Inconclusive |
 | A-1.0, B-1.1 and props mix all | 73 | -1.2% | -19.6% to +17.2% | CAN'T TELL — INSUFFICIENT EVIDENCE | 65 | +3.7% | -24.5% to +32.0% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | B-1.1 (as run live) | 380 | +1.0% | -7.9% to +9.9% | Inconclusive | 313 | +1.4% | -9.9% to +12.6% | Inconclusive |
 | B-1.2 | 533 | +0.9% | -5.9% to +7.8% | Inconclusive | 356 | -3.1% | -10.7% to +4.5% | Inconclusive |
@@ -79,6 +80,9 @@
 | CatBoost | 535 | +6.8% | -1.5% to +15.2% | Promising | 371 | -5.1% | -15.0% to +4.9% | Inconclusive |
 | P1 projection | 547 | -4.9% | -11.8% to +2.0% | Inconclusive | 362 | -2.7% | -13.6% to +8.2% | Inconclusive |
 | R-props-1 | 540 | +4.3% | -2.3% to +10.9% | Promising | 372 | -3.5% | -14.7% to +7.6% | Inconclusive |
+| T-props-1 | 538 | -0.3% | -7.9% to +7.3% | Inconclusive | 348 | -2.5% | -11.8% to +6.7% | Inconclusive |
+| T-props-2 | 541 | -1.5% | -9.0% to +6.0% | Inconclusive | 350 | -2.3% | -13.7% to +9.1% | Inconclusive |
+| TabICLv2 | 551 | +1.5% | -5.8% to +8.8% | Inconclusive | 363 | +1.7% | -8.9% to +12.3% | Inconclusive |
 | average of every model | 550 | +1.6% | -7.5% to +10.6% | Inconclusive | 370 | -0.4% | -11.9% to +11.0% | Inconclusive |
 | average of the 42 models | 553 | +1.8% | -7.0% to +10.5% | Inconclusive | 363 | -1.9% | -13.5% to +9.7% | Inconclusive |
 | bayes_od_v1 | 560 | +3.7% | -3.2% to +10.6% | Inconclusive | 377 | -1.6% | -11.4% to +8.2% | Inconclusive |
@@ -138,16 +142,21 @@
 | elo_qb_expected_starter | 264 | +14.7% | +3.6% to +25.8% | Promising | 126 | +1.8% | -16.0% to +19.5% | Inconclusive |
 | kalman | 266 | +1.3% | -9.9% to +12.5% | Inconclusive | 0 |  | under 20 bets | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh bayes_od_v1 | 182 | -1.9% | -14.8% to +11.1% | Inconclusive | 88 | -2.6% | -24.0% to +18.9% | CAN'T TELL — INSUFFICIENT EVIDENCE |
+| mh bias2 | 188 | +7.6% | -6.2% to +21.4% | Inconclusive | 92 | +14.1% | -8.8% to +37.1% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh blend_oa | 190 | +9.5% | -3.6% to +22.7% | Promising | 88 | +14.4% | -9.1% to +37.9% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh blend_rx | 193 | +11.9% | -1.7% to +25.5% | Promising | 87 | +16.0% | -7.2% to +39.3% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh blend_rx2 | 194 | +12.5% | -1.3% to +26.2% | Promising | 87 | +16.0% | -6.1% to +38.1% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh blend_rx3 | 193 | +12.0% | -1.7% to +25.7% | Promising | 89 | +13.1% | -9.1% to +35.3% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh blend_rxe3 | 196 | +12.3% | -0.6% to +25.1% | Promising | 88 | +17.2% | -5.2% to +39.7% | CAN'T TELL — INSUFFICIENT EVIDENCE |
+| mh c1 | 192 | +14.7% | +0.9% to +28.4% | Promising | 88 | +14.2% | -8.3% to +36.7% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh c1w | 44 | -7.3% | -32.1% to +17.5% | CAN'T TELL — INSUFFICIENT EVIDENCE | 38 | +25.9% | -10.2% to +62.0% | CAN'T TELL — INSUFFICIENT EVIDENCE |
+| mh c2 | 191 | +11.1% | -3.4% to +25.6% | Promising | 89 | +8.3% | -13.7% to +30.4% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh c2w | 46 | -7.2% | -31.6% to +17.2% | CAN'T TELL — INSUFFICIENT EVIDENCE | 39 | +17.3% | -18.5% to +53.0% | CAN'T TELL — INSUFFICIENT EVIDENCE |
+| mh c3 | 189 | +13.4% | -0.4% to +27.2% | Promising | 88 | +21.2% | -2.6% to +44.9% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh c3w | 41 | -10.5% | -36.5% to +15.5% | CAN'T TELL — INSUFFICIENT EVIDENCE | 39 | +27.6% | -9.5% to +64.6% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh c4 | 198 | +10.1% | -3.3% to +23.5% | Promising | 86 | +14.8% | -7.3% to +36.9% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh c5 | 193 | +12.9% | -1.0% to +26.9% | Promising | 85 | +16.2% | -6.1% to +38.4% | CAN'T TELL — INSUFFICIENT EVIDENCE |
+| mh c6 | 191 | +12.1% | -1.9% to +26.1% | Promising | 87 | +13.4% | -9.1% to +35.9% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh c6w | 45 | -5.1% | -29.7% to +19.4% | CAN'T TELL — INSUFFICIENT EVIDENCE | 38 | +26.3% | -10.6% to +63.3% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh constant_v1 | 197 | +11.8% | -1.4% to +25.0% | Promising | 84 | +6.0% | -14.5% to +26.4% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh ebm | 191 | +15.4% | +0.5% to +30.4% | Promising | 93 | -0.1% | -23.7% to +23.5% | CAN'T TELL — INSUFFICIENT EVIDENCE |
@@ -173,6 +182,10 @@
 | mh ridge_v3 | 232 | +8.0% | -4.4% to +20.3% | Inconclusive | 94 | +22.4% | +0.5% to +44.2% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh ridge_v3_int | 196 | +8.2% | -5.0% to +21.5% | Inconclusive | 88 | +17.2% | -6.3% to +40.7% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh stack_v2 | 108 | +10.8% | -8.3% to +29.9% | Inconclusive | 62 | +7.1% | -22.6% to +36.9% | CAN'T TELL — INSUFFICIENT EVIDENCE |
+| mh tabpfn both | 187 | +5.2% | -8.1% to +18.4% | Inconclusive | 85 | +14.2% | -6.6% to +35.0% | CAN'T TELL — INSUFFICIENT EVIDENCE |
+| mh tabpfn line | 189 | +10.1% | -4.6% to +24.9% | Promising | 86 | +21.8% | -0.8% to +44.5% | CAN'T TELL — INSUFFICIENT EVIDENCE |
+| mh tabpfn qb | 196 | +8.5% | -4.8% to +21.9% | Inconclusive | 85 | +13.6% | -5.4% to +32.7% | CAN'T TELL — INSUFFICIENT EVIDENCE |
+| mh tabpfn_v2 | 193 | +15.0% | +0.7% to +29.4% | Promising | 88 | +16.0% | -7.1% to +39.1% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh tabpfn_v2_wk | 73 | -5.3% | -28.0% to +17.5% | CAN'T TELL — INSUFFICIENT EVIDENCE | 67 | +23.8% | -0.5% to +48.0% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh w6 | 189 | +5.0% | -9.4% to +19.4% | Inconclusive | 91 | +19.4% | -2.3% to +41.2% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | mh win10 | 193 | +6.2% | -6.9% to +19.3% | Inconclusive | 91 | +17.1% | -5.2% to +39.5% | CAN'T TELL — INSUFFICIENT EVIDENCE |
@@ -227,17 +240,17 @@
 
 | Prices | Rows with enough bets | Promising | By luck, average | By luck, 95 of 100 runs stay below | Share of lucky runs with as many |
 |---|---|---|---|---|---|
-| old | 711 | 58 | 74.3 | 373 | 0.33 |
-| old every season | 965 | 88 | 100.1 | 364 | 0.36 |
-| old+x | 983 | 110 | 114.0 | 399 | 0.31 |
-| old+x every season | 1200 | 104 | 132.2 | 481 | 0.40 |
-| 2026 | 623 | 15 | 67.5 | 287 | 0.49 |
-| 2026+x | 732 | 25 | 85.4 | 358 | 0.56 |
-| 2026_early | 424 | 221 | 45.5 | 275 | 0.06 |
+| old | 55 | 3 | 6.0 | 26 | 0.47 |
+| old every season | 71 | 17 | 6.8 | 25 | 0.11 |
+| old+x | 74 | 8 | 8.7 | 29 | 0.35 |
+| old+x every season | 88 | 13 | 9.1 | 35 | 0.24 |
+| 2026 | 45 | 0 | 5.3 | 25 | 1.00 |
+| 2026+x | 54 | 2 | 6.2 | 28 | 0.56 |
+| 2026_early | 26 | 18 | 2.9 | 18 | 0.06 |
 | games | 0 | 0 | 0.0 | 0 | 1.00 |
-| games every season | 534 | 278 | 43.6 | 165 | 0.02 |
-| games+x | 137 | 12 | 14.3 | 59 | 0.41 |
-| games+x every season | 1278 | 327 | 113.9 | 374 | 0.07 |
+| games every season | 72 | 36 | 5.6 | 25 | 0.04 |
+| games+x | 9 | 0 | 1.1 | 7 | 1.00 |
+| games+x every season | 182 | 57 | 16.7 | 61 | 0.07 |
 
 ## Every strategy
 
@@ -278,12 +291,12 @@
 | S33 | Mo: mix above the price | MODEL ONLY | Full | 85 | +10.6% | -3.9% to +25.1% | CAN'T TELL — INSUFFICIENT EVIDENCE | 85, +10.6% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | S34 | Engine A-1.0 paper bets | MODEL ONLY | Full | 55 | -18.3% | -44.0% to +7.3% | CAN'T TELL — INSUFFICIENT EVIDENCE | 55, -18.3% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | S35 | Engine B-1.1 paper bets | MODEL ONLY | Full | 49 | +4.9% | -27.8% to +37.6% | CAN'T TELL — INSUFFICIENT EVIDENCE | 49, +4.9% | CAN'T TELL — INSUFFICIENT EVIDENCE |
-| S36 | Engine B-1.2 and T-props-2 paper bets | MODEL ONLY | Partial | 58 | -3.7% | -64.4% to +57.1% | CAN'T TELL — INSUFFICIENT EVIDENCE | 58, -3.7% | CAN'T TELL — INSUFFICIENT EVIDENCE |
+| S36 | Engine B-1.2 and T-props-2 paper bets | MODEL ONLY | Full | 58 | -3.7% | -64.4% to +57.1% | CAN'T TELL — INSUFFICIENT EVIDENCE | 58, -3.7% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | S37 | Event-market paper bets | MODEL ONLY | Partial | 11 | -43.4% | under 20 bets | CAN'T TELL — INSUFFICIENT EVIDENCE | 11, -43.4% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | S38 | Engines on new markets (Test N side look) | MODEL ONLY | Full | 87 | +13.1% | -15.0% to +41.2% | CAN'T TELL — INSUFFICIENT EVIDENCE | 135, +4.7% | Inconclusive |
-| S39 | T1: TabPFN sees 3%+ | MODEL ONLY | Not run yet |  | |  | CAN'T TELL — INSUFFICIENT EVIDENCE |  |  |
+| S39 | T1: TabPFN sees 3%+ | MODEL ONLY | Full | 510 | -0.3% | -8.0% to +7.4% | Inconclusive | 1,069, +3.5% | Inconclusive |
 | S40 | O1: outlier price | PRICE ONLY | Full | 61 | +4.3% | -22.9% to +31.6% | CAN'T TELL — INSUFFICIENT EVIDENCE | 145, +9.2% | Inconclusive |
-| S41 | TO: outlier price and TabPFN agrees (Will's idea) | BOTH | Not run yet |  | |  | CAN'T TELL — INSUFFICIENT EVIDENCE |  |  |
+| S41 | TO: outlier price and TabPFN agrees (Will's idea) | BOTH | Full | 57 | -8.5% | -31.5% to +14.6% | CAN'T TELL — INSUFFICIENT EVIDENCE | 133, +7.4% | Inconclusive |
 | S42 | Outliers tracker | PRICE ONLY | Partial | 3 | -25.0% | under 20 bets | CAN'T TELL — INSUFFICIENT EVIDENCE | 3, -25.0% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | S43 | Agreement tracker | NEITHER | Partial | 19 | -10.8% | under 20 bets | CAN'T TELL — INSUFFICIENT EVIDENCE | 19, -10.8% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | S44 | Model added to DraftKings' line, money replay | MODEL ONLY | Full | 625 | +1.6% | -7.5% to +10.7% | Inconclusive | 625, +1.6% | Inconclusive |
@@ -303,7 +316,7 @@
 | S58 | Signals for the projection | NEITHER | Partial | 553 | +1.8% | -7.0% to +10.5% | Inconclusive | 1,165, +1.7% | Inconclusive |
 | S59 | Signal screener: one or more, or two or more signals agree | MODEL ONLY | Full | 47 | -13.6% | -42.9% to +15.8% | CAN'T TELL — INSUFFICIENT EVIDENCE | 67, -12.8% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | S60 | Signal screener: only the strongest few each week | MODEL ONLY | Full | 2 | -10.0% | under 20 bets | CAN'T TELL — INSUFFICIENT EVIDENCE | 2, -10.0% | CAN'T TELL — INSUFFICIENT EVIDENCE |
-| S61 | T-props-2 and B-1.2 against DraftKings, by size of model edge | MODEL ONLY | Partial | 484 | +1.3% | -6.3% to +9.0% | Inconclusive | 1,000, +4.2% | Promising |
+| S61 | T-props-2 and B-1.2 against DraftKings, by size of model edge | MODEL ONLY | Full | 484 | +1.3% | -6.3% to +9.0% | Inconclusive | 1,000, +4.2% | Promising |
 | S62 | S1 on ParlayAPI prices, and S1 at your venues | BOTH | Full | 2 | -100.0% | under 20 bets | CAN'T TELL — INSUFFICIENT EVIDENCE | 2, -100.0% | CAN'T TELL — INSUFFICIENT EVIDENCE |
 | G01 | ATS rating at the close (T2) | MODEL ONLY | Full | 40 | -20.6% | -50.9% to +9.7% | CAN'T TELL — INSUFFICIENT EVIDENCE | 157, -3.0% | Inconclusive |
 | G02 | ATS rating at the opener | MODEL ONLY | Partial | 43 | -16.5% | -44.1% to +11.2% | CAN'T TELL — INSUFFICIENT EVIDENCE | 183, -0.8% | Inconclusive |

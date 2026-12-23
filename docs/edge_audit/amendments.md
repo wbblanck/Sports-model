@@ -32,3 +32,5 @@ It is rebuilt from ridge_v3's saved forecasts (its own recipe) and runs with par
 **Part 2, locked as `lock_v3p2.json` before any of its results.** Same rules, prices and code as version 3; only models are added. Props: T-props-1, T-props-2, TabICLv2, and the strategies that name T-props-1 (T1, and TO, Will's idea).
 Spreads and totals: Market Hawk bias2, tabpfn_v2, c1, c2, c3, c6, and TabPFN with "line", "qb" and "both". Not in it, because their forecasts are not finished: tabpfn_v2 on props with its blends c1, c2, c3 and c6, and the transformer (tft_v1)
 on props and games with r_tft and r_lgbm_tft. They follow under a lock of their own.
+*One stop in part 2.* `games` stopped before writing anything, because part 1 had no spread or total row with enough bets in the judged seasons and so had saved no list of them. An empty list was saved in its place and
+`games` was run again. No code, rule or chance changed; the other six tables had already finished.

@@ -1,0 +1,12 @@
+strategy,model,past_bets,past_roi,past_p,bets,weeks,wins,roi,lo,hi,p,label,found_in,read_in,p_holm
+Unders only (2024 exploration),T-props-1,403,0.081534,0.033064,274,11,137,-0.007029,-0.122642,0.108584,0.552535,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),T-props-2,395,0.082968,0.029993,265,11,132,-0.010249,-0.132887,0.112390,0.571997,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),TabICLv2,368,0.100228,0.010604,276,11,141,0.020509,-0.080258,0.121277,0.329937,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),T-props-1,1006,0.098747,0.000648,484,11,225,-0.055186,-0.197201,0.086829,0.796565,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,T-props-1,209,0.138326,0.043725,80,11,40,-0.056750,-0.285457,0.171957,0.703756,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+R1: H1 with 3+ books,T-props-1,105,0.185566,0.033458,3,3,2,0.259271,-2.449850,2.968392,0.360220,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),T-props-2,967,0.099998,0.000943,464,11,213,-0.063727,-0.207861,0.080407,0.826106,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,T-props-2,189,0.118685,0.089865,73,11,38,-0.017743,-0.216492,0.181006,0.576841,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),TabICLv2,926,0.082771,0.005556,472,11,222,-0.040033,-0.203273,0.123207,0.701624,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,TabICLv2,187,0.140649,0.026854,75,10,37,-0.067197,-0.221030,0.086636,0.825550,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+All props,"TabICLv2 + market, weighted on earlier seasons",679,0.050176,0.087655,498,11,243,0.005495,-0.141721,0.152710,0.467681,Inconclusive,old+x,2026+x,1.000000

@@ -1,0 +1,607 @@
+strategy,model,seasons,p,p_holm,p_fdr,p_romano_wolf
+All spreads,mh bias2,all,0.138210,1.000000,0.213662,0.909605
+Home sides,mh bias2,all,0.371980,1.000000,0.398269,0.984051
+Underdogs,mh bias2,all,0.030935,1.000000,0.144399,0.592920
+Spread: model 1+ points past the line,mh bias2,all,0.224275,1.000000,0.287338,0.963702
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh bias2,all,0.047947,1.000000,0.144399,0.695915
+"Spread, outlier price: 3%+ better than the other books",mh bias2,all,0.122271,1.000000,0.204686,0.895405
+"Spread, off-key numbers (not 3 or 7)",mh bias2,all,0.087402,1.000000,0.174290,0.827559
+All spreads,mh c1,all,0.018212,1.000000,0.144399,0.480776
+Home sides,mh c1,all,0.203639,1.000000,0.270277,0.960252
+Underdogs,mh c1,all,0.014821,1.000000,0.144399,0.430528
+Spread: model 1+ points past the line,mh c1,all,0.070309,1.000000,0.163246,0.791810
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c1,all,0.106564,1.000000,0.191059,0.874006
+"Spread, outlier price: 3%+ better than the other books",mh c1,all,0.014146,1.000000,0.144399,0.433578
+"Spread, off-key numbers (not 3 or 7)",mh c1,all,0.017799,1.000000,0.144399,0.475876
+All spreads,mh c2,all,0.065279,1.000000,0.158791,0.774911
+Home sides,mh c2,all,0.324118,1.000000,0.368418,0.984051
+Underdogs,mh c2,all,0.028720,1.000000,0.144399,0.587971
+Spread: model 1+ points past the line,mh c2,all,0.188529,1.000000,0.260841,0.951202
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c2,all,0.241131,1.000000,0.300669,0.968002
+"Spread, outlier price: 3%+ better than the other books",mh c2,all,0.050688,1.000000,0.145577,0.726514
+"Spread, off-key numbers (not 3 or 7)",mh c2,all,0.078510,1.000000,0.171662,0.814409
+All spreads,mh c3,all,0.028847,1.000000,0.144399,0.581571
+Home sides,mh c3,all,0.216837,1.000000,0.283196,0.963702
+Underdogs,mh c3,all,0.017840,1.000000,0.144399,0.457377
+Spread: model 1+ points past the line,mh c3,all,0.131361,1.000000,0.206765,0.908205
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c3,all,0.186590,1.000000,0.259343,0.949803
+"Spread, outlier price: 3%+ better than the other books",mh c3,all,0.048238,1.000000,0.144399,0.703965
+"Spread, off-key numbers (not 3 or 7)",mh c3,all,0.039216,1.000000,0.144399,0.654217
+All spreads,mh c6,all,0.045226,1.000000,0.144399,0.693315
+Home sides,mh c6,all,0.287379,1.000000,0.341474,0.979751
+Underdogs,mh c6,all,0.029846,1.000000,0.144399,0.597570
+Spread: model 1+ points past the line,mh c6,all,0.123091,1.000000,0.204925,0.898805
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c6,all,0.126794,1.000000,0.205955,0.902905
+"Spread, outlier price: 3%+ better than the other books",mh c6,all,0.017917,1.000000,0.144399,0.486276
+"Spread, off-key numbers (not 3 or 7)",mh c6,all,0.030197,1.000000,0.144399,0.601920
+All spreads,mh tabpfn both,all,0.221288,1.000000,0.285611,0.963702
+Home sides,mh tabpfn both,all,0.454125,1.000000,0.473666,0.984051
+Underdogs,mh tabpfn both,all,0.078368,1.000000,0.171662,0.807310
+Spread: model 1+ points past the line,mh tabpfn both,all,0.105989,1.000000,0.191059,0.872706
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn both,all,0.069086,1.000000,0.161025,0.783411
+"Spread, outlier price: 3%+ better than the other books",mh tabpfn both,all,0.430798,1.000000,0.452392,0.984051
+"Spread, off-key numbers (not 3 or 7)",mh tabpfn both,all,0.194569,1.000000,0.263778,0.953802
+All spreads,mh tabpfn line,all,0.087341,1.000000,0.174290,0.836158
+Home sides,mh tabpfn line,all,0.322597,1.000000,0.368161,0.984051
+Underdogs,mh tabpfn line,all,0.054340,1.000000,0.150533,0.729914
+Spread: model 1+ points past the line,mh tabpfn line,all,0.306269,1.000000,0.358299,0.983751
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn line,all,0.460590,1.000000,0.478761,0.984051
+"Spread, outlier price: 3%+ better than the other books",mh tabpfn line,all,0.166338,1.000000,0.241139,0.936803
+"Spread, off-key numbers (not 3 or 7)",mh tabpfn line,all,0.130709,1.000000,0.206765,0.908505
+All spreads,mh tabpfn qb,all,0.103484,1.000000,0.190966,0.869407
+Home sides,mh tabpfn qb,all,0.324637,1.000000,0.368418,0.984051
+Underdogs,mh tabpfn qb,all,0.075524,1.000000,0.168884,0.801710
+Spread: model 1+ points past the line,mh tabpfn qb,all,0.043524,1.000000,0.144399,0.691615
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn qb,all,0.035847,1.000000,0.144399,0.653517
+"Spread, outlier price: 3%+ better than the other books",mh tabpfn qb,all,0.170596,1.000000,0.244080,0.938353
+"Spread, off-key numbers (not 3 or 7)",mh tabpfn qb,all,0.091591,1.000000,0.180913,0.843358
+All spreads,mh tabpfn_v2,all,0.020136,1.000000,0.144399,0.494975
+Home sides,mh tabpfn_v2,all,0.144601,1.000000,0.218523,0.919354
+Underdogs,mh tabpfn_v2,all,0.016578,1.000000,0.144399,0.445078
+Spread: model 1+ points past the line,mh tabpfn_v2,all,0.266868,1.000000,0.322155,0.974901
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn_v2,all,0.459898,1.000000,0.478761,0.984051
+"Spread, outlier price: 3%+ better than the other books",mh tabpfn_v2,all,0.055301,1.000000,0.150533,0.740963
+"Spread, off-key numbers (not 3 or 7)",mh tabpfn_v2,all,0.026388,1.000000,0.144399,0.558772
+All spreads,"mh bias2 + market, weighted on earlier seasons",all,0.060974,1.000000,0.155552,0.770811
+All spreads,"mh c1 + market, weighted on earlier seasons",all,0.072805,1.000000,0.165993,0.804860
+All spreads,"mh c2 + market, weighted on earlier seasons",all,0.075520,1.000000,0.168884,0.813159
+All spreads,"mh c3 + market, weighted on earlier seasons",all,0.087389,1.000000,0.174290,0.843358
+All spreads,"mh c6 + market, weighted on earlier seasons",all,0.124602,1.000000,0.205739,0.902905
+All spreads,"mh tabpfn both + market, weighted on earlier seasons",all,0.237431,1.000000,0.297279,0.967002
+All spreads,"mh tabpfn line + market, weighted on earlier seasons",all,0.226460,1.000000,0.288308,0.963702
+All spreads,"mh tabpfn qb + market, weighted on earlier seasons",all,0.151431,1.000000,0.227710,0.926604
+All spreads,"mh tabpfn_v2 + market, weighted on earlier seasons",all,0.120369,1.000000,0.203753,0.900205
+All spreads,ats_rating,all,0.554180,1.000000,0.566329,0.984051
+Home sides,ats_rating,all,0.730164,1.000000,0.730164,0.984051
+Road sides,ats_rating,all,0.290568,1.000000,0.343915,0.979801
+Underdogs,ats_rating,all,0.288599,1.000000,0.342252,0.979751
+Spread: model 1+ points past the line,ats_rating,all,0.543257,1.000000,0.556104,0.984051
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",ats_rating,all,0.643182,1.000000,0.648533,0.984051
+Spread: model 2.5+ points past the line,ats_rating,all,0.568527,1.000000,0.578066,0.984051
+"Spread, outlier price: 3%+ better than the other books",ats_rating,all,0.369582,1.000000,0.396448,0.984051
+"Spread, off-key numbers (not 3 or 7)",ats_rating,all,0.689428,1.000000,0.690568,0.984051
+All spreads,average of all models,all,0.039609,1.000000,0.144399,0.654767
+All totals,average of all models,all,0.133628,1.000000,0.208478,0.909605
+Home sides,average of all models,all,0.347219,1.000000,0.383627,0.984051
+Road sides,average of all models,all,0.021684,1.000000,0.144399,0.457377
+Underdogs,average of all models,all,0.063276,1.000000,0.157344,0.764112
+Spread: model 1+ points past the line,average of all models,all,0.056617,1.000000,0.152490,0.735313
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",average of all models,all,0.039396,1.000000,0.144399,0.655817
+"Spread, outlier price: 3%+ better than the other books",average of all models,all,0.017698,1.000000,0.144399,0.435128
+"Spread, three or more other books",average of all models,all,0.005240,1.000000,0.144399,0.247938
+"Spread, off-key numbers (not 3 or 7)",average of all models,all,0.045135,1.000000,0.144399,0.670566
+All spreads,elo,all,0.010939,1.000000,0.144399,0.370231
+All totals,elo,all,0.387817,1.000000,0.412311,0.984051
+Home sides,elo,all,0.109049,1.000000,0.194364,0.879706
+Road sides,elo,all,0.046698,1.000000,0.144399,0.699015
+Underdogs,elo,all,0.017955,1.000000,0.144399,0.465627
+Spread: model 1+ points past the line,elo,all,0.022964,1.000000,0.144399,0.527024
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",elo,all,0.033903,1.000000,0.144399,0.612569
+Spread: model 2.5+ points past the line,elo,all,0.067199,1.000000,0.160325,0.773911
+"Spread, outlier price: 3%+ better than the other books",elo,all,0.010413,1.000000,0.144399,0.363582
+"Total, outlier price: 3%+ better than the other books",elo,all,0.471031,1.000000,0.487107,0.984051
+"Spread, three or more other books",elo,all,0.000349,0.210736,0.052946,0.035848
+"Spread, off-key numbers (not 3 or 7)",elo,all,0.017279,1.000000,0.144399,0.474376
+All spreads,elo_market_start,all,0.001893,1.000000,0.121112,0.138343
+Home sides,elo_market_start,all,0.060661,1.000000,0.155552,0.773911
+Road sides,elo_market_start,all,0.011879,1.000000,0.144399,0.386781
+Underdogs,elo_market_start,all,0.012281,1.000000,0.144399,0.383031
+Spread: model 1+ points past the line,elo_market_start,all,0.002153,1.000000,0.121112,0.143593
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",elo_market_start,all,0.001382,0.828047,0.104715,0.106545
+Spread: model 2.5+ points past the line,elo_market_start,all,0.076134,1.000000,0.169622,0.794060
+"Spread, outlier price: 3%+ better than the other books",elo_market_start,all,0.001311,0.786899,0.104715,0.120894
+"Spread, off-key numbers (not 3 or 7)",elo_market_start,all,0.003029,1.000000,0.141189,0.193590
+All spreads,elo_qb_actual_starter,all,0.003371,1.000000,0.144399,0.174241
+All totals,elo_qb_actual_starter,all,0.387817,1.000000,0.412311,0.984051
+Home sides,elo_qb_actual_starter,all,0.040331,1.000000,0.144399,0.666767
+Road sides,elo_qb_actual_starter,all,0.040389,1.000000,0.144399,0.667367
+Underdogs,elo_qb_actual_starter,all,0.006226,1.000000,0.144399,0.247938
+Spread: model 1+ points past the line,elo_qb_actual_starter,all,0.033024,1.000000,0.144399,0.627219
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",elo_qb_actual_starter,all,0.054433,1.000000,0.150533,0.732313
+"Spread, outlier price: 3%+ better than the other books",elo_qb_actual_starter,all,0.002977,1.000000,0.141189,0.159642
+"Total, outlier price: 3%+ better than the other books",elo_qb_actual_starter,all,0.471031,1.000000,0.487107,0.984051
+"Spread, three or more other books",elo_qb_actual_starter,all,0.000553,0.332489,0.055876,0.043098
+"Spread, off-key numbers (not 3 or 7)",elo_qb_actual_starter,all,0.009755,1.000000,0.144399,0.343083
+All spreads,elo_qb_expected_starter,all,0.004911,1.000000,0.144399,0.208390
+All totals,elo_qb_expected_starter,all,0.421551,1.000000,0.444278,0.984051
+Home sides,elo_qb_expected_starter,all,0.055643,1.000000,0.150533,0.740963
+Road sides,elo_qb_expected_starter,all,0.019039,1.000000,0.144399,0.478926
+Underdogs,elo_qb_expected_starter,all,0.007418,1.000000,0.144399,0.287086
+Spread: model 1+ points past the line,elo_qb_expected_starter,all,0.037464,1.000000,0.144399,0.649668
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",elo_qb_expected_starter,all,0.030390,1.000000,0.144399,0.591920
+Spread: model 2.5+ points past the line,elo_qb_expected_starter,all,0.165777,1.000000,0.241139,0.935103
+"Spread, outlier price: 3%+ better than the other books",elo_qb_expected_starter,all,0.004634,1.000000,0.144399,0.188891
+"Total, outlier price: 3%+ better than the other books",elo_qb_expected_starter,all,0.508128,1.000000,0.522794,0.984051
+"Spread, three or more other books",elo_qb_expected_starter,all,0.000208,0.125402,0.041939,0.024349
+"Spread, off-key numbers (not 3 or 7)",elo_qb_expected_starter,all,0.012578,1.000000,0.144399,0.364632
+All spreads,kalman,all,0.410785,1.000000,0.433686,0.984051
+Home sides,kalman,all,0.667188,1.000000,0.670507,0.984051
+Road sides,kalman,all,0.325780,1.000000,0.369014,0.984051
+Underdogs,kalman,all,0.245408,1.000000,0.304125,0.969952
+Spread: model 1+ points past the line,kalman,all,0.432236,1.000000,0.452392,0.984051
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",kalman,all,0.347475,1.000000,0.383627,0.984051
+Spread: model 2.5+ points past the line,kalman,all,0.326724,1.000000,0.369393,0.984051
+"Spread, outlier price: 3%+ better than the other books",kalman,all,0.132878,1.000000,0.208072,0.909605
+"Spread, three or more other books",kalman,all,0.067059,1.000000,0.160325,0.791810
+"Spread, off-key numbers (not 3 or 7)",kalman,all,0.252878,1.000000,0.309584,0.972101
+All spreads,mh bayes_od_v1,all,0.611372,1.000000,0.618517,0.984051
+Underdogs,mh bayes_od_v1,all,0.208715,1.000000,0.275558,0.961702
+Spread: model 1+ points past the line,mh bayes_od_v1,all,0.689060,1.000000,0.690568,0.984051
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh bayes_od_v1,all,0.367670,1.000000,0.395751,0.984051
+"Spread, outlier price: 3%+ better than the other books",mh bayes_od_v1,all,0.644778,1.000000,0.649063,0.984051
+"Spread, off-key numbers (not 3 or 7)",mh bayes_od_v1,all,0.453349,1.000000,0.473666,0.984051
+All spreads,mh blend_oa,all,0.077166,1.000000,0.170667,0.809260
+Home sides,mh blend_oa,all,0.343688,1.000000,0.383627,0.984051
+Underdogs,mh blend_oa,all,0.030475,1.000000,0.144399,0.595870
+Spread: model 1+ points past the line,mh blend_oa,all,0.046000,1.000000,0.144399,0.698315
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh blend_oa,all,0.046554,1.000000,0.144399,0.685466
+"Spread, outlier price: 3%+ better than the other books",mh blend_oa,all,0.028102,1.000000,0.144399,0.576621
+"Spread, off-key numbers (not 3 or 7)",mh blend_oa,all,0.039681,1.000000,0.144399,0.662017
+All spreads,mh blend_rx,all,0.043076,1.000000,0.144399,0.682566
+Home sides,mh blend_rx,all,0.314240,1.000000,0.362033,0.984051
+Underdogs,mh blend_rx,all,0.030539,1.000000,0.144399,0.600670
+Spread: model 1+ points past the line,mh blend_rx,all,0.028677,1.000000,0.144399,0.576921
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh blend_rx,all,0.103992,1.000000,0.190966,0.868807
+"Spread, outlier price: 3%+ better than the other books",mh blend_rx,all,0.022720,1.000000,0.144399,0.534123
+"Spread, off-key numbers (not 3 or 7)",mh blend_rx,all,0.023252,1.000000,0.144399,0.522574
+All spreads,mh blend_rx2,all,0.037613,1.000000,0.144399,0.652717
+Home sides,mh blend_rx2,all,0.225948,1.000000,0.288308,0.963702
+Underdogs,mh blend_rx2,all,0.027353,1.000000,0.144399,0.572121
+Spread: model 1+ points past the line,mh blend_rx2,all,0.107078,1.000000,0.191414,0.873706
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh blend_rx2,all,0.059116,1.000000,0.155552,0.749713
+"Spread, outlier price: 3%+ better than the other books",mh blend_rx2,all,0.015604,1.000000,0.144399,0.438928
+"Spread, off-key numbers (not 3 or 7)",mh blend_rx2,all,0.016132,1.000000,0.144399,0.437928
+All spreads,mh blend_rx3,all,0.042930,1.000000,0.144399,0.679516
+Home sides,mh blend_rx3,all,0.319659,1.000000,0.366881,0.984051
+Underdogs,mh blend_rx3,all,0.026505,1.000000,0.144399,0.563472
+Spread: model 1+ points past the line,mh blend_rx3,all,0.141073,1.000000,0.215340,0.912254
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh blend_rx3,all,0.045903,1.000000,0.144399,0.686666
+"Spread, outlier price: 3%+ better than the other books",mh blend_rx3,all,0.031467,1.000000,0.144399,0.607820
+"Spread, off-key numbers (not 3 or 7)",mh blend_rx3,all,0.039138,1.000000,0.144399,0.653817
+All spreads,mh blend_rxe3,all,0.031026,1.000000,0.144399,0.608620
+Home sides,mh blend_rxe3,all,0.250218,1.000000,0.308195,0.970901
+Underdogs,mh blend_rxe3,all,0.018291,1.000000,0.144399,0.483976
+Spread: model 1+ points past the line,mh blend_rxe3,all,0.052460,1.000000,0.148554,0.722464
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh blend_rxe3,all,0.018993,1.000000,0.144399,0.475226
+"Spread, outlier price: 3%+ better than the other books",mh blend_rxe3,all,0.031030,1.000000,0.144399,0.611819
+"Spread, off-key numbers (not 3 or 7)",mh blend_rxe3,all,0.030125,1.000000,0.144399,0.596420
+All spreads,mh c4,all,0.068711,1.000000,0.160954,0.791810
+Home sides,mh c4,all,0.282919,1.000000,0.337497,0.978601
+Underdogs,mh c4,all,0.032369,1.000000,0.144399,0.624019
+Spread: model 1+ points past the line,mh c4,all,0.144561,1.000000,0.218523,0.917304
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c4,all,0.202919,1.000000,0.270277,0.958752
+"Spread, outlier price: 3%+ better than the other books",mh c4,all,0.026860,1.000000,0.144399,0.585121
+"Spread, off-key numbers (not 3 or 7)",mh c4,all,0.064146,1.000000,0.157771,0.773911
+All spreads,mh c5,all,0.034427,1.000000,0.144399,0.631168
+Home sides,mh c5,all,0.250831,1.000000,0.308324,0.971301
+Underdogs,mh c5,all,0.032200,1.000000,0.144399,0.619119
+Spread: model 1+ points past the line,mh c5,all,0.091949,1.000000,0.180913,0.844558
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c5,all,0.110654,1.000000,0.195045,0.879706
+"Spread, outlier price: 3%+ better than the other books",mh c5,all,0.010064,1.000000,0.144399,0.359582
+"Spread, off-key numbers (not 3 or 7)",mh c5,all,0.021975,1.000000,0.144399,0.518374
+All spreads,mh constant_v1,all,0.039526,1.000000,0.144399,0.667717
+Home sides,mh constant_v1,all,0.346182,1.000000,0.383627,0.984051
+Underdogs,mh constant_v1,all,0.012716,1.000000,0.144399,0.404580
+Spread: model 1+ points past the line,mh constant_v1,all,0.029548,1.000000,0.144399,0.598570
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh constant_v1,all,0.047155,1.000000,0.144399,0.705565
+Spread: model 2.5+ points past the line,mh constant_v1,all,0.049906,1.000000,0.144760,0.722464
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh constant_v1,all,0.126771,1.000000,0.205955,0.901605
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh constant_v1,all,0.127448,1.000000,0.205955,0.902905
+"Spread, outlier price: 3%+ better than the other books",mh constant_v1,all,0.029170,1.000000,0.144399,0.604570
+"Spread, off-key numbers (not 3 or 7)",mh constant_v1,all,0.039211,1.000000,0.144399,0.662067
+All spreads,mh ebm,all,0.021656,1.000000,0.144399,0.526524
+Home sides,mh ebm,all,0.197977,1.000000,0.265429,0.956552
+Underdogs,mh ebm,all,0.013451,1.000000,0.144399,0.409680
+Spread: model 1+ points past the line,mh ebm,all,0.096371,1.000000,0.185399,0.851557
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh ebm,all,0.051773,1.000000,0.147299,0.722314
+"Spread, outlier price: 3%+ better than the other books",mh ebm,all,0.061861,1.000000,0.155552,0.771361
+"Spread, off-key numbers (not 3 or 7)",mh ebm,all,0.105789,1.000000,0.191059,0.873006
+All spreads,mh elo_v1,all,0.022052,1.000000,0.144399,0.532473
+Home sides,mh elo_v1,all,0.160710,1.000000,0.237537,0.933653
+Underdogs,mh elo_v1,all,0.022152,1.000000,0.144399,0.525474
+Spread: model 1+ points past the line,mh elo_v1,all,0.031887,1.000000,0.144399,0.616569
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh elo_v1,all,0.034827,1.000000,0.144399,0.635018
+"Spread, outlier price: 3%+ better than the other books",mh elo_v1,all,0.030379,1.000000,0.144399,0.621069
+"Spread, off-key numbers (not 3 or 7)",mh elo_v1,all,0.013171,1.000000,0.144399,0.423479
+All spreads,mh huber both,all,0.056901,1.000000,0.152574,0.740713
+Home sides,mh huber both,all,0.286403,1.000000,0.340982,0.979351
+Underdogs,mh huber both,all,0.034816,1.000000,0.144399,0.627119
+Spread: model 1+ points past the line,mh huber both,all,0.135232,1.000000,0.209592,0.909605
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh huber both,all,0.105426,1.000000,0.191059,0.872706
+"Spread, outlier price: 3%+ better than the other books",mh huber both,all,0.060235,1.000000,0.155552,0.759962
+"Spread, off-key numbers (not 3 or 7)",mh huber both,all,0.038558,1.000000,0.144399,0.656717
+All spreads,mh huber line,all,0.035846,1.000000,0.144399,0.646418
+Home sides,mh huber line,all,0.227739,1.000000,0.289328,0.963752
+Underdogs,mh huber line,all,0.028711,1.000000,0.144399,0.587621
+Spread: model 1+ points past the line,mh huber line,all,0.200374,1.000000,0.268050,0.957302
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh huber line,all,0.291651,1.000000,0.344524,0.979801
+"Spread, outlier price: 3%+ better than the other books",mh huber line,all,0.020267,1.000000,0.144399,0.516974
+"Spread, off-key numbers (not 3 or 7)",mh huber line,all,0.030125,1.000000,0.144399,0.601070
+All spreads,mh huber qb,all,0.085061,1.000000,0.174290,0.830258
+Home sides,mh huber qb,all,0.240344,1.000000,0.300306,0.968102
+Underdogs,mh huber qb,all,0.037814,1.000000,0.144399,0.653017
+Spread: model 1+ points past the line,mh huber qb,all,0.029165,1.000000,0.144399,0.586721
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh huber qb,all,0.118845,1.000000,0.202583,0.890055
+"Spread, outlier price: 3%+ better than the other books",mh huber qb,all,0.074494,1.000000,0.168237,0.802760
+"Spread, off-key numbers (not 3 or 7)",mh huber qb,all,0.080926,1.000000,0.172680,0.820209
+All spreads,mh kalman_gs_v1,all,0.469979,1.000000,0.487107,0.984051
+Underdogs,mh kalman_gs_v1,all,0.223775,1.000000,0.287338,0.963702
+Spread: model 1+ points past the line,mh kalman_gs_v1,all,0.321790,1.000000,0.367933,0.984051
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh kalman_gs_v1,all,0.251411,1.000000,0.308411,0.970951
+"Spread, outlier price: 3%+ better than the other books",mh kalman_gs_v1,all,0.223952,1.000000,0.287338,0.963702
+"Spread, off-key numbers (not 3 or 7)",mh kalman_gs_v1,all,0.278470,1.000000,0.332846,0.977551
+All spreads,mh lgbm,all,0.196821,1.000000,0.264805,0.955402
+Home sides,mh lgbm,all,0.390542,1.000000,0.414480,0.984051
+Underdogs,mh lgbm,all,0.130064,1.000000,0.206765,0.907205
+Spread: model 1+ points past the line,mh lgbm,all,0.139148,1.000000,0.213923,0.910554
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh lgbm,all,0.143235,1.000000,0.217662,0.915604
+"Spread, outlier price: 3%+ better than the other books",mh lgbm,all,0.123965,1.000000,0.205272,0.902605
+"Spread, off-key numbers (not 3 or 7)",mh lgbm,all,0.193005,1.000000,0.262833,0.953502
+All spreads,mh lgbm both,all,0.102689,1.000000,0.190887,0.867157
+Home sides,mh lgbm both,all,0.350670,1.000000,0.385674,0.984051
+Underdogs,mh lgbm both,all,0.060398,1.000000,0.155552,0.754762
+Spread: model 1+ points past the line,mh lgbm both,all,0.297402,1.000000,0.349275,0.981451
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh lgbm both,all,0.387199,1.000000,0.412311,0.984051
+"Spread, outlier price: 3%+ better than the other books",mh lgbm both,all,0.091476,1.000000,0.180913,0.845608
+"Spread, off-key numbers (not 3 or 7)",mh lgbm both,all,0.098358,1.000000,0.186722,0.858057
+All spreads,mh lgbm line,all,0.099886,1.000000,0.188570,0.864257
+Home sides,mh lgbm line,all,0.361980,1.000000,0.394453,0.984051
+Underdogs,mh lgbm line,all,0.065335,1.000000,0.158791,0.773811
+Spread: model 1+ points past the line,mh lgbm line,all,0.304140,1.000000,0.356497,0.983001
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh lgbm line,all,0.195682,1.000000,0.264349,0.954502
+"Spread, outlier price: 3%+ better than the other books",mh lgbm line,all,0.059027,1.000000,0.155552,0.757312
+"Spread, off-key numbers (not 3 or 7)",mh lgbm line,all,0.085031,1.000000,0.174290,0.831258
+All spreads,mh lgbm qb,all,0.166628,1.000000,0.241139,0.936053
+Home sides,mh lgbm qb,all,0.345436,1.000000,0.383627,0.984051
+Underdogs,mh lgbm qb,all,0.061233,1.000000,0.155552,0.753962
+Spread: model 1+ points past the line,mh lgbm qb,all,0.195862,1.000000,0.264349,0.954752
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh lgbm qb,all,0.152191,1.000000,0.227809,0.924954
+"Spread, outlier price: 3%+ better than the other books",mh lgbm qb,all,0.197075,1.000000,0.264805,0.956052
+"Spread, off-key numbers (not 3 or 7)",mh lgbm qb,all,0.191618,1.000000,0.262123,0.952252
+All spreads,mh mkt,all,0.111449,1.000000,0.195763,0.880206
+Home sides,mh mkt,all,0.351876,1.000000,0.385858,0.984051
+Underdogs,mh mkt,all,0.044401,1.000000,0.144399,0.679166
+Spread: model 1+ points past the line,mh mkt,all,0.219159,1.000000,0.284390,0.963702
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh mkt,all,0.046882,1.000000,0.144399,0.687066
+"Spread, outlier price: 3%+ better than the other books",mh mkt,all,0.113281,1.000000,0.198163,0.882906
+"Spread, off-key numbers (not 3 or 7)",mh mkt,all,0.063641,1.000000,0.157415,0.764062
+All spreads,mh ngboost,all,0.041238,1.000000,0.144399,0.667867
+Home sides,mh ngboost,all,0.153929,1.000000,0.229756,0.926604
+Underdogs,mh ngboost,all,0.022754,1.000000,0.144399,0.519224
+Spread: model 1+ points past the line,mh ngboost,all,0.015316,1.000000,0.144399,0.437178
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh ngboost,all,0.044125,1.000000,0.144399,0.680066
+"Spread, outlier price: 3%+ better than the other books",mh ngboost,all,0.062252,1.000000,0.155887,0.767312
+"Spread, off-key numbers (not 3 or 7)",mh ngboost,all,0.105350,1.000000,0.191059,0.869407
+All spreads,mh oa,all,0.156617,1.000000,0.232622,0.928754
+Home sides,mh oa,all,0.347544,1.000000,0.383627,0.984051
+Underdogs,mh oa,all,0.049926,1.000000,0.144760,0.707165
+Spread: model 1+ points past the line,mh oa,all,0.092402,1.000000,0.181216,0.845008
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh oa,all,0.011910,1.000000,0.144399,0.341983
+"Spread, outlier price: 3%+ better than the other books",mh oa,all,0.143312,1.000000,0.217662,0.915354
+"Spread, off-key numbers (not 3 or 7)",mh oa,all,0.110302,1.000000,0.195045,0.876906
+All spreads,mh oa_mkt,all,0.065508,1.000000,0.158791,0.773061
+Home sides,mh oa_mkt,all,0.229285,1.000000,0.289636,0.964502
+Underdogs,mh oa_mkt,all,0.036900,1.000000,0.144399,0.640918
+Spread: model 1+ points past the line,mh oa_mkt,all,0.094704,1.000000,0.183944,0.846958
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh oa_mkt,all,0.019433,1.000000,0.144399,0.473976
+"Spread, outlier price: 3%+ better than the other books",mh oa_mkt,all,0.084519,1.000000,0.174290,0.825509
+"Spread, off-key numbers (not 3 or 7)",mh oa_mkt,all,0.067036,1.000000,0.160325,0.774611
+All spreads,mh r_lgbm,all,0.038639,1.000000,0.144399,0.657317
+Home sides,mh r_lgbm,all,0.260330,1.000000,0.316767,0.973801
+Underdogs,mh r_lgbm,all,0.035924,1.000000,0.144399,0.636118
+Spread: model 1+ points past the line,mh r_lgbm,all,0.128528,1.000000,0.206053,0.902905
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh r_lgbm,all,0.040038,1.000000,0.144399,0.652717
+"Spread, outlier price: 3%+ better than the other books",mh r_lgbm,all,0.047881,1.000000,0.144399,0.705865
+"Spread, off-key numbers (not 3 or 7)",mh r_lgbm,all,0.025021,1.000000,0.144399,0.538573
+All spreads,mh ridge both,all,0.087433,1.000000,0.174290,0.831608
+Home sides,mh ridge both,all,0.343440,1.000000,0.383627,0.984051
+Underdogs,mh ridge both,all,0.047202,1.000000,0.144399,0.698315
+Spread: model 1+ points past the line,mh ridge both,all,0.086895,1.000000,0.174290,0.829659
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh ridge both,all,0.042273,1.000000,0.144399,0.683116
+"Spread, outlier price: 3%+ better than the other books",mh ridge both,all,0.161594,1.000000,0.238262,0.932653
+"Spread, off-key numbers (not 3 or 7)",mh ridge both,all,0.127192,1.000000,0.205955,0.900005
+All spreads,mh ridge line,all,0.095444,1.000000,0.184790,0.853557
+Home sides,mh ridge line,all,0.259372,1.000000,0.316256,0.973451
+Underdogs,mh ridge line,all,0.070731,1.000000,0.163450,0.791810
+Spread: model 1+ points past the line,mh ridge line,all,0.123976,1.000000,0.205272,0.896905
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh ridge line,all,0.085184,1.000000,0.174290,0.824009
+"Spread, outlier price: 3%+ better than the other books",mh ridge line,all,0.086358,1.000000,0.174290,0.832708
+"Spread, off-key numbers (not 3 or 7)",mh ridge line,all,0.074679,1.000000,0.168237,0.799910
+All spreads,mh ridge qb,all,0.080236,1.000000,0.171813,0.813159
+Home sides,mh ridge qb,all,0.243945,1.000000,0.303554,0.969952
+Underdogs,mh ridge qb,all,0.025154,1.000000,0.144399,0.538673
+Spread: model 1+ points past the line,mh ridge qb,all,0.076605,1.000000,0.170046,0.799910
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh ridge qb,all,0.023621,1.000000,0.144399,0.508175
+"Spread, outlier price: 3%+ better than the other books",mh ridge qb,all,0.083749,1.000000,0.174290,0.824009
+"Spread, off-key numbers (not 3 or 7)",mh ridge qb,all,0.049435,1.000000,0.144723,0.697115
+All spreads,mh ridge_v1,all,0.011029,1.000000,0.144399,0.364682
+Home sides,mh ridge_v1,all,0.098063,1.000000,0.186722,0.862807
+Underdogs,mh ridge_v1,all,0.016164,1.000000,0.144399,0.445278
+Spread: model 1+ points past the line,mh ridge_v1,all,0.049182,1.000000,0.144723,0.700665
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh ridge_v1,all,0.055545,1.000000,0.150533,0.734213
+"Spread, outlier price: 3%+ better than the other books",mh ridge_v1,all,0.041332,1.000000,0.144399,0.671866
+"Spread, off-key numbers (not 3 or 7)",mh ridge_v1,all,0.025133,1.000000,0.144399,0.549623
+All spreads,mh ridge_v2,all,0.135145,1.000000,0.209592,0.909605
+Home sides,mh ridge_v2,all,0.348930,1.000000,0.384457,0.984051
+Underdogs,mh ridge_v2,all,0.083842,1.000000,0.174290,0.825709
+Spread: model 1+ points past the line,mh ridge_v2,all,0.079599,1.000000,0.171662,0.811109
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh ridge_v2,all,0.058451,1.000000,0.155552,0.748913
+"Spread, outlier price: 3%+ better than the other books",mh ridge_v2,all,0.117120,1.000000,0.201989,0.890505
+"Spread, off-key numbers (not 3 or 7)",mh ridge_v2,all,0.132381,1.000000,0.207831,0.907555
+All spreads,mh ridge_v3,all,0.101165,1.000000,0.189802,0.864207
+Home sides,mh ridge_v3,all,0.486048,1.000000,0.500927,0.984051
+Underdogs,mh ridge_v3,all,0.053905,1.000000,0.150533,0.727414
+Spread: model 1+ points past the line,mh ridge_v3,all,0.163704,1.000000,0.240788,0.932953
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh ridge_v3,all,0.046643,1.000000,0.144399,0.686366
+"Spread, outlier price: 3%+ better than the other books",mh ridge_v3,all,0.059123,1.000000,0.155552,0.748813
+"Spread, three or more other books",mh ridge_v3,all,0.011288,1.000000,0.144399,0.361582
+"Spread, off-key numbers (not 3 or 7)",mh ridge_v3,all,0.130203,1.000000,0.206765,0.905605
+All spreads,mh ridge_v3_int,all,0.110718,1.000000,0.195045,0.879656
+Home sides,mh ridge_v3_int,all,0.356677,1.000000,0.390156,0.984051
+Underdogs,mh ridge_v3_int,all,0.036933,1.000000,0.144399,0.646518
+Spread: model 1+ points past the line,mh ridge_v3_int,all,0.116143,1.000000,0.201670,0.884956
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh ridge_v3_int,all,0.048609,1.000000,0.144399,0.699015
+"Spread, outlier price: 3%+ better than the other books",mh ridge_v3_int,all,0.068472,1.000000,0.160954,0.782611
+"Spread, off-key numbers (not 3 or 7)",mh ridge_v3_int,all,0.061759,1.000000,0.155552,0.758862
+All spreads,mh stack_v2,all,0.131076,1.000000,0.206765,0.909605
+All spreads,mh w6,all,0.246660,1.000000,0.305053,0.969952
+Home sides,mh w6,all,0.626536,1.000000,0.632801,0.984051
+Underdogs,mh w6,all,0.097282,1.000000,0.186560,0.853257
+Spread: model 1+ points past the line,mh w6,all,0.172258,1.000000,0.244607,0.938203
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh w6,all,0.172355,1.000000,0.244607,0.938353
+"Spread, outlier price: 3%+ better than the other books",mh w6,all,0.124937,1.000000,0.205739,0.900605
+"Spread, off-key numbers (not 3 or 7)",mh w6,all,0.231960,1.000000,0.291635,0.964902
+All spreads,mh win10,all,0.173892,1.000000,0.245066,0.939603
+Home sides,mh win10,all,0.583981,1.000000,0.592785,0.984051
+Underdogs,mh win10,all,0.077992,1.000000,0.171662,0.811759
+Spread: model 1+ points past the line,mh win10,all,0.189517,1.000000,0.261016,0.950102
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh win10,all,0.182468,1.000000,0.254782,0.944953
+"Spread, outlier price: 3%+ better than the other books",mh win10,all,0.204268,1.000000,0.270277,0.959752
+"Spread, off-key numbers (not 3 or 7)",mh win10,all,0.211243,1.000000,0.277687,0.962452
+All spreads,mh wins,all,0.133825,1.000000,0.208478,0.909605
+Home sides,mh wins,all,0.424475,1.000000,0.446583,0.984051
+Underdogs,mh wins,all,0.054799,1.000000,0.150533,0.734463
+Spread: model 1+ points past the line,mh wins,all,0.070936,1.000000,0.163450,0.783011
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh wins,all,0.042643,1.000000,0.144399,0.664717
+"Spread, outlier price: 3%+ better than the other books",mh wins,all,0.131178,1.000000,0.206765,0.907005
+"Spread, off-key numbers (not 3 or 7)",mh wins,all,0.116790,1.000000,0.201989,0.885206
+All spreads,mh xgb both,all,0.073237,1.000000,0.166224,0.795710
+Home sides,mh xgb both,all,0.345463,1.000000,0.383627,0.984051
+Underdogs,mh xgb both,all,0.031677,1.000000,0.144399,0.603620
+Spread: model 1+ points past the line,mh xgb both,all,0.098599,1.000000,0.186722,0.861857
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb both,all,0.167929,1.000000,0.241721,0.936803
+"Spread, outlier price: 3%+ better than the other books",mh xgb both,all,0.128986,1.000000,0.206241,0.907005
+"Spread, off-key numbers (not 3 or 7)",mh xgb both,all,0.082642,1.000000,0.174290,0.824009
+All spreads,mh xgb line,all,0.072862,1.000000,0.165993,0.797460
+Home sides,mh xgb line,all,0.292866,1.000000,0.345286,0.980251
+Underdogs,mh xgb line,all,0.036959,1.000000,0.144399,0.651467
+Spread: model 1+ points past the line,mh xgb line,all,0.247649,1.000000,0.305653,0.970051
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb line,all,0.431878,1.000000,0.452392,0.984051
+"Spread, outlier price: 3%+ better than the other books",mh xgb line,all,0.049202,1.000000,0.144723,0.722464
+"Spread, off-key numbers (not 3 or 7)",mh xgb line,all,0.086476,1.000000,0.174290,0.833958
+All spreads,mh xgb qb,all,0.047999,1.000000,0.144399,0.705565
+Home sides,mh xgb qb,all,0.229157,1.000000,0.289636,0.964902
+Underdogs,mh xgb qb,all,0.019326,1.000000,0.144399,0.479226
+Spread: model 1+ points past the line,mh xgb qb,all,0.121880,1.000000,0.204628,0.896505
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb qb,all,0.185074,1.000000,0.257827,0.948253
+"Spread, outlier price: 3%+ better than the other books",mh xgb qb,all,0.045211,1.000000,0.144399,0.697815
+"Spread, off-key numbers (not 3 or 7)",mh xgb qb,all,0.044637,1.000000,0.144399,0.689766
+All spreads,mh xgb refitted once a season,all,0.016384,1.000000,0.144399,0.454027
+Home sides,mh xgb refitted once a season,all,0.104992,1.000000,0.191059,0.875206
+Underdogs,mh xgb refitted once a season,all,0.023963,1.000000,0.144399,0.539023
+Spread: model 1+ points past the line,mh xgb refitted once a season,all,0.031617,1.000000,0.144399,0.606520
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb refitted once a season,all,0.042788,1.000000,0.144399,0.667367
+"Spread, outlier price: 3%+ better than the other books",mh xgb refitted once a season,all,0.017174,1.000000,0.144399,0.469327
+"Spread, off-key numbers (not 3 or 7)",mh xgb refitted once a season,all,0.048397,1.000000,0.144399,0.699015
+All spreads,mh xgb_huber_oa,all,0.011964,1.000000,0.144399,0.403280
+Home sides,mh xgb_huber_oa,all,0.152249,1.000000,0.227809,0.928254
+Underdogs,mh xgb_huber_oa,all,0.004947,1.000000,0.144399,0.245488
+Spread: model 1+ points past the line,mh xgb_huber_oa,all,0.072049,1.000000,0.165385,0.793410
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb_huber_oa,all,0.204125,1.000000,0.270277,0.959752
+"Spread, outlier price: 3%+ better than the other books",mh xgb_huber_oa,all,0.002198,1.000000,0.121112,0.153342
+"Spread, off-key numbers (not 3 or 7)",mh xgb_huber_oa,all,0.021348,1.000000,0.144399,0.518374
+All spreads,mh xgb_v1,all,0.096139,1.000000,0.185399,0.856957
+Home sides,mh xgb_v1,all,0.309038,1.000000,0.360842,0.983851
+Underdogs,mh xgb_v1,all,0.033844,1.000000,0.144399,0.633218
+Spread: model 1+ points past the line,mh xgb_v1,all,0.102109,1.000000,0.190747,0.866007
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb_v1,all,0.273989,1.000000,0.329440,0.976501
+"Spread, outlier price: 3%+ better than the other books",mh xgb_v1,all,0.103764,1.000000,0.190966,0.870756
+"Spread, off-key numbers (not 3 or 7)",mh xgb_v1,all,0.233803,1.000000,0.293343,0.965652
+All spreads,mh xgb_v2,all,0.098205,1.000000,0.186722,0.861857
+Home sides,mh xgb_v2,all,0.352112,1.000000,0.385858,0.984051
+Underdogs,mh xgb_v2,all,0.027225,1.000000,0.144399,0.573871
+Spread: model 1+ points past the line,mh xgb_v2,all,0.140134,1.000000,0.214447,0.911704
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb_v2,all,0.262966,1.000000,0.318701,0.974001
+"Spread, outlier price: 3%+ better than the other books",mh xgb_v2,all,0.061497,1.000000,0.155552,0.770561
+"Spread, off-key numbers (not 3 or 7)",mh xgb_v2,all,0.123024,1.000000,0.204925,0.899405
+All spreads,mh xgb_v3,all,0.085549,1.000000,0.174290,0.834808
+Home sides,mh xgb_v3,all,0.369625,1.000000,0.396448,0.984051
+Underdogs,mh xgb_v3,all,0.037444,1.000000,0.144399,0.657217
+Spread: model 1+ points past the line,mh xgb_v3,all,0.193506,1.000000,0.262925,0.953552
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb_v3,all,0.166728,1.000000,0.241139,0.935753
+"Spread, outlier price: 3%+ better than the other books",mh xgb_v3,all,0.037833,1.000000,0.144399,0.662717
+"Spread, off-key numbers (not 3 or 7)",mh xgb_v3,all,0.079350,1.000000,0.171662,0.817759
+All spreads,mh xgb_v3_deep,all,0.054341,1.000000,0.150533,0.743963
+Home sides,mh xgb_v3_deep,all,0.260836,1.000000,0.316767,0.974001
+Underdogs,mh xgb_v3_deep,all,0.020046,1.000000,0.144399,0.503625
+Spread: model 1+ points past the line,mh xgb_v3_deep,all,0.173146,1.000000,0.244864,0.939503
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb_v3_deep,all,0.113469,1.000000,0.198163,0.884856
+"Spread, outlier price: 3%+ better than the other books",mh xgb_v3_deep,all,0.018550,1.000000,0.144399,0.508175
+"Spread, off-key numbers (not 3 or 7)",mh xgb_v3_deep,all,0.082630,1.000000,0.174290,0.822859
+All spreads,mh xgb_v3_huber,all,0.030643,1.000000,0.144399,0.611469
+Home sides,mh xgb_v3_huber,all,0.229415,1.000000,0.289636,0.964502
+Underdogs,mh xgb_v3_huber,all,0.017700,1.000000,0.144399,0.469727
+Spread: model 1+ points past the line,mh xgb_v3_huber,all,0.128338,1.000000,0.206053,0.903905
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb_v3_huber,all,0.212928,1.000000,0.279295,0.963652
+"Spread, outlier price: 3%+ better than the other books",mh xgb_v3_huber,all,0.010075,1.000000,0.144399,0.360482
+"Spread, off-key numbers (not 3 or 7)",mh xgb_v3_huber,all,0.051317,1.000000,0.146689,0.722464
+All spreads,mh xgb_v3_shallow,all,0.103028,1.000000,0.190933,0.870356
+Home sides,mh xgb_v3_shallow,all,0.313425,1.000000,0.361782,0.984051
+Underdogs,mh xgb_v3_shallow,all,0.053422,1.000000,0.150533,0.728764
+Spread: model 1+ points past the line,mh xgb_v3_shallow,all,0.218185,1.000000,0.283735,0.963702
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb_v3_shallow,all,0.311239,1.000000,0.361077,0.984051
+"Spread, outlier price: 3%+ better than the other books",mh xgb_v3_shallow,all,0.055607,1.000000,0.150533,0.753412
+"Spread, off-key numbers (not 3 or 7)",mh xgb_v3_shallow,all,0.119816,1.000000,0.203385,0.896355
+All spreads,ridge_rating,all,0.126453,1.000000,0.205955,0.903705
+Home sides,ridge_rating,all,0.596008,1.000000,0.603981,0.984051
+Road sides,ridge_rating,all,0.064306,1.000000,0.157771,0.773911
+Underdogs,ridge_rating,all,0.118959,1.000000,0.202583,0.891105
+Spread: model 1+ points past the line,ridge_rating,all,0.564271,1.000000,0.574703,0.984051
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",ridge_rating,all,0.517365,1.000000,0.531395,0.984051
+Spread: model 2.5+ points past the line,ridge_rating,all,0.527467,1.000000,0.540855,0.984051
+"Spread, outlier price: 3%+ better than the other books",ridge_rating,all,0.044103,1.000000,0.144399,0.685816
+"Spread, three or more other books",ridge_rating,all,0.006617,1.000000,0.144399,0.312034
+"Spread, off-key numbers (not 3 or 7)",ridge_rating,all,0.040658,1.000000,0.144399,0.660617
+All spreads,ridge_v2 (Sports-model copy),all,0.333278,1.000000,0.374706,0.984051
+Underdogs,ridge_v2 (Sports-model copy),all,0.278195,1.000000,0.332846,0.977101
+Spread: model 1+ points past the line,ridge_v2 (Sports-model copy),all,0.167409,1.000000,0.241547,0.935753
+"Spread, outlier price: 3%+ better than the other books",ridge_v2 (Sports-model copy),all,0.203615,1.000000,0.270277,0.959402
+"Spread, off-key numbers (not 3 or 7)",ridge_v2 (Sports-model copy),all,0.331183,1.000000,0.373043,0.984051
+All spreads,score model: negative binomial,all,0.026042,1.000000,0.144399,0.540173
+Home sides,score model: negative binomial,all,0.173344,1.000000,0.244864,0.939003
+Road sides,score model: negative binomial,all,0.041354,1.000000,0.144399,0.657417
+Underdogs,score model: negative binomial,all,0.024574,1.000000,0.144399,0.531023
+Spread: model 1+ points past the line,score model: negative binomial,all,0.039568,1.000000,0.144399,0.658117
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",score model: negative binomial,all,0.041548,1.000000,0.144399,0.660117
+Spread: model 2.5+ points past the line,score model: negative binomial,all,0.067199,1.000000,0.160325,0.773911
+"Spread, outlier price: 3%+ better than the other books",score model: negative binomial,all,0.025739,1.000000,0.144399,0.529074
+"Spread, three or more other books",score model: negative binomial,all,0.000521,0.313797,0.055876,0.050197
+"Spread, off-key numbers (not 3 or 7)",score model: negative binomial,all,0.061648,1.000000,0.155552,0.745763
+All spreads,score model: shared touchdowns,all,0.014676,1.000000,0.144399,0.389081
+Home sides,score model: shared touchdowns,all,0.085057,1.000000,0.174290,0.824009
+Road sides,score model: shared touchdowns,all,0.043424,1.000000,0.144399,0.662117
+Underdogs,score model: shared touchdowns,all,0.017638,1.000000,0.144399,0.440028
+Spread: model 1+ points past the line,score model: shared touchdowns,all,0.034704,1.000000,0.144399,0.627119
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",score model: shared touchdowns,all,0.034759,1.000000,0.144399,0.613069
+Spread: model 2.5+ points past the line,score model: shared touchdowns,all,0.068791,1.000000,0.160954,0.777011
+"Spread, outlier price: 3%+ better than the other books",score model: shared touchdowns,all,0.015507,1.000000,0.144399,0.389931
+"Spread, three or more other books",score model: shared touchdowns,all,0.000170,0.103024,0.041939,0.021399
+"Spread, off-key numbers (not 3 or 7)",score model: shared touchdowns,all,0.043320,1.000000,0.144399,0.660017
+All spreads,score model: touchdowns and field goals,all,0.003829,1.000000,0.144399,0.170741
+Home sides,score model: touchdowns and field goals,all,0.061068,1.000000,0.155552,0.749913
+Road sides,score model: touchdowns and field goals,all,0.026365,1.000000,0.144399,0.540573
+Underdogs,score model: touchdowns and field goals,all,0.015288,1.000000,0.144399,0.405330
+Spread: model 1+ points past the line,score model: touchdowns and field goals,all,0.030572,1.000000,0.144399,0.595870
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",score model: touchdowns and field goals,all,0.034759,1.000000,0.144399,0.613069
+Spread: model 2.5+ points past the line,score model: touchdowns and field goals,all,0.068791,1.000000,0.160954,0.777011
+"Spread, outlier price: 3%+ better than the other books",score model: touchdowns and field goals,all,0.004996,1.000000,0.144399,0.192840
+"Spread, three or more other books",score model: touchdowns and field goals,all,0.000075,0.045631,0.041939,0.011099
+"Spread, off-key numbers (not 3 or 7)",score model: touchdowns and field goals,all,0.017280,1.000000,0.144399,0.436028
+All spreads,sim fair inputs,all,0.295398,1.000000,0.347595,0.979901
+Underdogs,sim fair inputs,all,0.156610,1.000000,0.232622,0.928504
+Spread: model 1+ points past the line,sim fair inputs,all,0.401466,1.000000,0.424587,0.984051
+"Spread, outlier price: 3%+ better than the other books",sim fair inputs,all,0.171159,1.000000,0.244080,0.932953
+"Spread, off-key numbers (not 3 or 7)",sim fair inputs,all,0.311557,1.000000,0.361077,0.983801
+All spreads,sim special teams base,all,0.114169,1.000000,0.198812,0.882706
+Underdogs,sim special teams base,all,0.079354,1.000000,0.171662,0.814559
+Spread: model 1+ points past the line,sim special teams base,all,0.087126,1.000000,0.174290,0.838808
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",sim special teams base,all,0.226144,1.000000,0.288308,0.963702
+"Spread, outlier price: 3%+ better than the other books",sim special teams base,all,0.060584,1.000000,0.155552,0.743213
+"Spread, off-key numbers (not 3 or 7)",sim special teams base,all,0.105161,1.000000,0.191059,0.867207
+All spreads,sim special teams bundle,all,0.086480,1.000000,0.174290,0.831058
+Underdogs,sim special teams bundle,all,0.106280,1.000000,0.191059,0.872706
+Spread: model 1+ points past the line,sim special teams bundle,all,0.192548,1.000000,0.262802,0.952952
+"Spread, outlier price: 3%+ better than the other books",sim special teams bundle,all,0.050400,1.000000,0.145441,0.699015
+"Spread, off-key numbers (not 3 or 7)",sim special teams bundle,all,0.084418,1.000000,0.174290,0.821359
+All spreads,sim tempo B0c,all,0.363728,1.000000,0.394453,0.984051
+All spreads,sim tempo T1c,all,0.397447,1.000000,0.421071,0.984051
+Underdogs,sim tempo T1c,all,0.321680,1.000000,0.367933,0.984051
+All spreads,sim tempo V1c,all,0.561990,1.000000,0.573343,0.984051
+Underdogs,sim tempo V1c,all,0.483506,1.000000,0.499156,0.984051
+All spreads,two thirds of the models,all,0.029946,1.000000,0.144399,0.572571
+Home sides,two thirds of the models,all,0.272680,1.000000,0.328517,0.976501
+Road sides,two thirds of the models,all,0.026492,1.000000,0.144399,0.513424
+Underdogs,two thirds of the models,all,0.033323,1.000000,0.144399,0.604070
+"Spread, outlier price: 3%+ better than the other books",two thirds of the models,all,0.015110,1.000000,0.144399,0.379231
+"Spread, off-key numbers (not 3 or 7)",two thirds of the models,all,0.041658,1.000000,0.144399,0.649368
+All spreads,Elo and ridge_v3 both,all,0.041701,1.000000,0.144399,0.666417
+Home sides,Elo and ridge_v3 both,all,0.362941,1.000000,0.394453,0.984051
+Underdogs,Elo and ridge_v3 both,all,0.024756,1.000000,0.144399,0.534123
+"Spread, outlier price: 3%+ better than the other books",Elo and ridge_v3 both,all,0.039066,1.000000,0.144399,0.657917
+"Spread, off-key numbers (not 3 or 7)",Elo and ridge_v3 both,all,0.043186,1.000000,0.144399,0.675216
+All spreads,"ats_rating + market, weighted on earlier seasons",all,0.244497,1.000000,0.303618,0.969952
+All spreads,"average of all models + market, weighted on earlier seasons",all,0.177597,1.000000,0.249129,0.942703
+All totals,"average of all models + market, weighted on earlier seasons",all,0.213589,1.000000,0.279558,0.963702
+All spreads,"elo + market, weighted on earlier seasons",all,0.310434,1.000000,0.361077,0.984051
+All totals,"elo + market, weighted on earlier seasons",all,0.378499,1.000000,0.404533,0.984051
+All spreads,"elo_market_start + market, weighted on earlier seasons",all,0.221514,1.000000,0.285611,0.963702
+All spreads,"elo_qb_actual_starter + market, weighted on earlier seasons",all,0.315386,1.000000,0.362664,0.984051
+All totals,"elo_qb_actual_starter + market, weighted on earlier seasons",all,0.345875,1.000000,0.383627,0.984051
+All spreads,"elo_qb_expected_starter + market, weighted on earlier seasons",all,0.338721,1.000000,0.380121,0.984051
+All totals,"elo_qb_expected_starter + market, weighted on earlier seasons",all,0.313268,1.000000,0.361782,0.984051
+All spreads,"kalman + market, weighted on earlier seasons",all,0.210230,1.000000,0.276955,0.962452
+All spreads,"mh bayes_od_v1 + market, weighted on earlier seasons",all,0.311623,1.000000,0.361077,0.984051
+All spreads,"mh blend_oa + market, weighted on earlier seasons",all,0.036986,1.000000,0.144399,0.666417
+All spreads,"mh blend_rx + market, weighted on earlier seasons",all,0.125504,1.000000,0.205955,0.903705
+All spreads,"mh blend_rx2 + market, weighted on earlier seasons",all,0.165804,1.000000,0.241139,0.936803
+All spreads,"mh blend_rx3 + market, weighted on earlier seasons",all,0.068327,1.000000,0.160954,0.791810
+All spreads,"mh blend_rxe3 + market, weighted on earlier seasons",all,0.181332,1.000000,0.253781,0.947403
+All spreads,"mh c4 + market, weighted on earlier seasons",all,0.139438,1.000000,0.213923,0.915104
+All spreads,"mh c5 + market, weighted on earlier seasons",all,0.139438,1.000000,0.213923,0.915104
+All spreads,"mh constant_v1 + market, weighted on earlier seasons",all,0.176867,1.000000,0.248681,0.943103
+All spreads,"mh ebm + market, weighted on earlier seasons",all,0.093356,1.000000,0.181910,0.853607
+All spreads,"mh elo_v1 + market, weighted on earlier seasons",all,0.324645,1.000000,0.368418,0.984051
+All spreads,"mh huber both + market, weighted on earlier seasons",all,0.365052,1.000000,0.394453,0.984051
+All spreads,"mh huber line + market, weighted on earlier seasons",all,0.121629,1.000000,0.204628,0.901605
+All spreads,"mh huber qb + market, weighted on earlier seasons",all,0.365162,1.000000,0.394453,0.984051
+All spreads,"mh kalman_gs_v1 + market, weighted on earlier seasons",all,0.168814,1.000000,0.242420,0.939003
+All spreads,"mh lgbm + market, weighted on earlier seasons",all,0.121899,1.000000,0.204628,0.900255
+All spreads,"mh lgbm both + market, weighted on earlier seasons",all,0.274709,1.000000,0.329650,0.977001
+All spreads,"mh lgbm line + market, weighted on earlier seasons",all,0.365162,1.000000,0.394453,0.984051
+All spreads,"mh lgbm qb + market, weighted on earlier seasons",all,0.263480,1.000000,0.318701,0.974451
+All spreads,"mh mkt + market, weighted on earlier seasons",all,0.044055,1.000000,0.144399,0.699015
+All spreads,"mh ngboost + market, weighted on earlier seasons",all,0.164612,1.000000,0.241139,0.936203
+All spreads,"mh oa + market, weighted on earlier seasons",all,0.029923,1.000000,0.144399,0.610719
+All spreads,"mh oa_mkt + market, weighted on earlier seasons",all,0.022817,1.000000,0.144399,0.546973
+All spreads,"mh r_lgbm + market, weighted on earlier seasons",all,0.022032,1.000000,0.144399,0.540173
+All spreads,"mh ridge both + market, weighted on earlier seasons",all,0.145385,1.000000,0.219162,0.920054
+All spreads,"mh ridge line + market, weighted on earlier seasons",all,0.165499,1.000000,0.241139,0.936803
+All spreads,"mh ridge qb + market, weighted on earlier seasons",all,0.079179,1.000000,0.171662,0.824009
+All spreads,"mh ridge_v1 + market, weighted on earlier seasons",all,0.366500,1.000000,0.395194,0.984051
+All spreads,"mh ridge_v2 + market, weighted on earlier seasons",all,0.254917,1.000000,0.311451,0.972101
+All spreads,"mh ridge_v3 + market, weighted on earlier seasons",all,0.018471,1.000000,0.144399,0.479226
+All spreads,"mh ridge_v3_int + market, weighted on earlier seasons",all,0.091824,1.000000,0.180913,0.853607
+All spreads,"mh w6 + market, weighted on earlier seasons",all,0.080190,1.000000,0.171813,0.825509
+All spreads,"mh win10 + market, weighted on earlier seasons",all,0.033873,1.000000,0.144399,0.649868
+All spreads,"mh wins + market, weighted on earlier seasons",all,0.127065,1.000000,0.205955,0.907005
+All spreads,"mh xgb both + market, weighted on earlier seasons",all,0.330224,1.000000,0.372655,0.984051
+All spreads,"mh xgb line + market, weighted on earlier seasons",all,0.188443,1.000000,0.260841,0.951952
+All spreads,"mh xgb qb + market, weighted on earlier seasons",all,0.190911,1.000000,0.261747,0.953502
+All spreads,"mh xgb refitted once a season + market, weighted on earlier seasons",all,0.119009,1.000000,0.202583,0.898405
+All spreads,"mh xgb_huber_oa + market, weighted on earlier seasons",all,0.102298,1.000000,0.190747,0.872056
+All spreads,"mh xgb_v1 + market, weighted on earlier seasons",all,0.359727,1.000000,0.392783,0.984051
+All spreads,"mh xgb_v2 + market, weighted on earlier seasons",all,0.118887,1.000000,0.202583,0.896905
+All spreads,"mh xgb_v3 + market, weighted on earlier seasons",all,0.128248,1.000000,0.206053,0.908005
+All spreads,"mh xgb_v3_deep + market, weighted on earlier seasons",all,0.110213,1.000000,0.195045,0.883156
+All spreads,"mh xgb_v3_huber + market, weighted on earlier seasons",all,0.190333,1.000000,0.261546,0.953152
+All spreads,"mh xgb_v3_shallow + market, weighted on earlier seasons",all,0.117327,1.000000,0.201989,0.894805
+All spreads,"ridge_rating + market, weighted on earlier seasons",all,0.092904,1.000000,0.181612,0.852107
+All spreads,"ridge_v2 (Sports-model copy) + market, weighted on earlier seasons",all,0.218169,1.000000,0.283735,0.963702
+All spreads,"score model: negative binomial + market, weighted on earlier seasons",all,0.230972,1.000000,0.290996,0.964902
+All spreads,"score model: shared touchdowns + market, weighted on earlier seasons",all,0.189418,1.000000,0.261016,0.951052
+All spreads,"score model: touchdowns and field goals + market, weighted on earlier seasons",all,0.171178,1.000000,0.244080,0.938353
+All spreads,"sim special teams base + market, weighted on earlier seasons",all,0.048264,1.000000,0.144399,0.698315
+All spreads,"sim special teams bundle + market, weighted on earlier seasons",all,0.063353,1.000000,0.157344,0.762262
+All spreads,"two thirds of the models + market, weighted on earlier seasons",all,0.100686,1.000000,0.189490,0.867207
+All totals,"two thirds of the models + market, weighted on earlier seasons",all,0.160468,1.000000,0.237537,0.936803
+All spreads,"Elo and ridge_v3 both + market, weighted on earlier seasons",all,0.221123,1.000000,0.285611,0.963702
