@@ -37,6 +37,52 @@ The point-forecast models (the first, second and fifth rows) forecast the expect
 those models. None of them was judged on whether it picks better than the posted yes price, or together with a price rule.
 Player simulators give no chance to a player who played without a stat line that week, which leaves out player-games that mostly ended without a touchdown; their results are read with that in mind.
 
-## Part 2: rules
+## Part 2: rules (written before any bet, return or accuracy figure of these forecasts on priced players)
 
-Shared with the TabFM test and added here by commit and file once that thread has locked them.
+The TabFM thread locked its anytime touchdown rules first (`docs/props_tabfm_td_preregistration.md` at commit 419728c, branch `claude/project-thread-lnqs0d`). These are the same rules, so the models can be compared. Its results page was not
+opened before this was locked; its thread said that TabFM's 2023 profit came from the wrong FanDuel prices below.
+
+**Good price.** Most books post no "no" price, so the house cut cannot be removed and there is no fair price. A price is good when it pays more than the other books pay for the same player.
+- Break-even chance = 1 / decimal odds. **Price edge** = the average break-even of the other books minus this book's. At least one other book. A quote under half the others' average is dropped as an error, then everything is worked out again.
+- "Yes" side only. One bet per player and game, the largest price edge, $5 flat. Pinnacle counts as another book but is not bet. No snap and no stat line: void.
+
+| Rule | Bet only when |
+|---|---|
+| All | the price is good and the model's chance is above the price's break-even |
+| T1 | the price is good and the model's chance is 3%+ above break-even (chance / break-even - 1) |
+| TO | the price pays 5%+ more than the next book and the model's chance is 3%+ above break-even |
+
+**Prices.** 2023: DraftKings, FanDuel, bet365. 2024-2025: DraftKings, FanDuel, BetMGM, BetRivers from the Action Network files, and ESPN BET. None of these carries a time, so two books may not have been live together: **not evidence that a bet
+was available.** 2026: the Endzone archive (weeks 8-11), Novig and Pinnacle, each player taken at one moment. 2024 has two books for few players after week 1, so 2024-2025 is close to 2025 alone.
+
+**One difference from the TabFM test: wrong prices dropped.** The TabFM thread warned about FanDuel's 2023 prices. Checked here on prices alone, every pair of books in every week with 10 or more shared players: in three sets, a book's prices
+belong to some other bet (which one is unknown). In each, at most 53% of shared players have break-evens within a factor of 1.67 of the other book's; everywhere else it is 75% or more. The error screen above keeps those that land just above half, and they
+would then look like the best price.
+- FanDuel 2023, weeks 16-18 (18% to 23% within that factor)
+- FanDuel 2024, weeks 1-14 (0% to 12%)
+- BetMGM 2025, weeks 16-18 (22% to 53%)
+
+These 1,739 prices are left out. The last two sit inside the TabFM test's judged seasons; its thread was told on 2026-12-23, agreed, and shows its rows without them beside its locked ones.
+
+**Accuracy of the yes picks, reported first** (Will: "What matters for anytime TD is predicting accurately on the yes's"). For each model, among priced players it covers:
+- each week's 5, 10 and 25 likeliest scorers against the same number by the books' average price: the share that scored;
+- how often the player scored when the chance was in a 10-point range; for each rule's picks, the share that scored, what the model said and what the price needed; log loss.
+- **One test per model, added here** (the TabFM test reports this without pass or fail; with this many models some will look good by luck): the weekly top 10, 2024-2025, the model's share that scored minus the books', one-sided t over weeks, Holm over
+  all judged models at 0.05. Needs 10+ weeks.
+
+**Betting tests.** Each model x rule x 2024-2025 and 2026. **PASS:** 100+ bets, 10+ weeks, return above zero, and the one-sided p (week-clustered) survives Holm at 0.05 over every such test that has 100+ bets and 10+ weeks before voids; that list is fixed
+in the lock from bet counts alone. **CAN'T TELL:** under 100 bets or 10 weeks. Otherwise **NOT SHOWN**. 2026 has 4 weeks of prices at two books, so its rows cannot pass; they are reported. The p corrected over six, as the TabFM test does for its one
+model, is saved beside it for comparison and decides nothing.
+
+**Not judged:** 2023 (several models were tuned on 2022-2023). player_sim and game_sim_props (no chance for a player who ended without a stat line, 34 of the 1,650 priced player-games of 2025 that the models cover; that is known only after the game and flatters
+them). TabFM: its thread shared its chances; it is shown on these prices for comparison and judged by its own test.
+
+**Power.** The lock holds, for each cell, the smallest true return found 80% of the time at the first Holm step, from bet counts and prices alone. Longshot prices make returns swing widely, so these are large; a model that is a few percent ahead can end as
+NOT SHOWN.
+
+**Also reported, not tested:** price alone on all players and on the model's players; the model alone at its best price.
+
+**Who gets a chance.** The models' sample: players with enough recent carries or targets who played. Of the priced player-games at two or more books that is 1,868 of 3,797 in 2023, 183 of 379 in 2024 (155 of them in week 1), 1,650 of 3,754 in 2025 and 168 of 427 in 2026. The rest have no model chance and cannot be bet here.
+
+**Checks before the run.** Hand cases and a planted signal and noise (`tests/test_edge_td.py`); touchdown results against the audit's own counts for 11,476 player-games (0 differ); the price table before the dropped weeks against the TabFM test's own code
+(22,539 prices, all equal). The run needs its committed lock, refuses a second run, and a fresh reviewer checks the verdicts.
