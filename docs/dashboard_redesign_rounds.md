@@ -27,6 +27,14 @@ screenshots at 1440 and 390 px in both themes, and loses on none of them.
 | 12 | Four or more lines become one small chart each on a shared scale. Venues are grey in every chart, as the market is elsewhere. Dot labels avoid other dots | Yes, stronger on 1 and 5 |
 | 13 | New direction after Will compared it with his Bonsai ATS dashboard, which shows the football itself. Night field, yellow first-down line on turf, team tiles, scoreboard type. "This week" opens with the next kickoff and its countdown; "Player props" has a wall of every pick, each stat climbing to its line play by play, and a replay of the week | On "This week" and "Player props" only, Will: "needs to look way better". The other nine tabs take the colors and type |
 | 14 | A trading screen, drawn outside the repo first (designs 1 to 5) and approved by Will on 2026-12-23. "This week" is a board of open sides with price, move and edge, a heat map, every sportsbook's price, a page per game and a page per pick with price history and Novig's resting orders. "Player props" is the record against what the model expected, results by week and the replay. Player photos and sportsbook marks at Will's request | Yes, chosen by Will. The other nine pages share its colors, type and menu until each is rebuilt |
+| 15 | Spreads (round 1 of the nine pages): the trading look, the open game beside the list, units by label | Yes |
+| 16 | Spreads: every row draws the gap from our number to the best line, with 3 and 7 marked. Four ways to sort | Yes |
+| 17 | Spreads: results week by week; the list keeps its place when it changes | Yes |
+| 18 | The other eight pages rebuilt from one set of pieces: a main figure, bars with their 95% range, player rows with photo and sportsbook mark, tables that sort, filters kept in the address, charts with square marks | Yes |
+| 18a | First try of round 18: every row on one line at any width. Names were cut to six letters at 1,180 px | No, replaced by rows that follow their panel's width |
+| 18b | Chart names written on the lines | No, they ran into the lines; a legend above instead |
+| 19 | Pick details in the same colors with the player's photo; a whole record row opens its page; every page readable without scripts; 34 more player photos; a third of the old styles removed | Yes |
+| 20 | Outliers says what each number counts and can show only sides with a closing price; Engine shows one engine at a time; a tracker's name in the Prop types map opens its props; the order of Spreads is in the address; dashed yellow lines darker in the day theme | Yes |
 
 Tried and dropped along the way: section headings above the round 8 panels (they pushed the finding off a phone's first screen), one label above every
 figure in long phone tables (twice as long to scroll), and a cross-fade between pages (two pages of text overlapped for a moment).

@@ -1,18 +1,21 @@
 # Dashboard design rules
 
 Everything on the dashboard follows this file. It describes the look Will approved on 2026-12-23 ("Looks good. Build it. keep photos and logos
-included."): a trading screen for player props. "This week" and "Player props" are fully in it. The other nine pages share its colors, type and
-menu but keep their earlier charts until each is rebuilt.
+included."): a trading screen for player props. All eleven pages are in it: "This week", "Player props" and "Spreads" are drawn by a script from one set of
+data, and the eight pages under More are plain HTML that a script sorts, filters and adds charts to.
 
 ## Where things live (`src/nflbet/site/`)
 | File | Holds |
 |---|---|
-| `trade.py` | the data the two drawn pages use (`payload`), one dictionary written into the page as `trade-data` |
+| `trade.py` | the data the three drawn pages use (`payload`), one dictionary written into the page as `trade-data` |
 | `market.py` | saved prices over time and Novig's resting orders, read from `data/` |
-| `tabs.py` | every page as plain HTML. For the two drawn pages this is the table shown without scripts, plus the rules and records under "How to read this page" |
+| `more.py` | the eight pages under More: Props mix, Outliers, Weather totals, Engine, TabPFN, Prop types, Agreement, Trends |
+| `ui.py` | the pieces those pages are built from: titled parts, player rows, range bars, sortable tables, heat map, filters, notes |
+| `tabs.py` | This week, Player props and Spreads as plain HTML, and the details panel of each pick. For the three drawn pages this is the table shown without scripts, plus the rules and records under "How to read this page" |
 | `assets/base.css` | color and type variables, the menu, More |
-| `assets/trade.js`, `assets/trade.css` | the two drawn pages, everything under `#app` |
-| `assets/site.js`, `assets/site.css` | links, search, the details panel and the nine other pages, everything under `.old` |
+| `assets/trade.js`, `assets/trade.css` | the three drawn pages; the styles are shared with the other eight under `.ui` |
+| `assets/more.js`, `assets/more.css` | sorting, filters and charts of the eight pages |
+| `assets/site.js`, `assets/site.css` | links, search, the details panel and the plain tables, everything under `.old` |
 | `assets/logos.css` | team and sportsbook marks |
 | `assets/photos/` | player photos from ESPN and `players.json` (nflverse player id to ESPN id) |
 
@@ -25,6 +28,8 @@ If the drawn pages cannot be made or fail to start, the plain tables show instea
 - **One pick:** price history against the model's chance, the last five games against the line, Novig's resting orders, news.
 - **One game:** its sides, both teams' records and injuries.
 - **Player props:** record, profit chart beside what the model expected, open picks, finished weeks.
+- **Spreads:** each game's label, the gap from our number to the best line with 3 and 7 marked, and results by week.
+- **The eight pages under More** open with their one main figure, then its range, then the rows it comes from.
 - **Week replay:** a finished week's props moving play by play on the clock times nflverse records. A prop is drawn only when its plays add up to exactly the graded result.
 
 ## Rules
@@ -37,15 +42,21 @@ If the drawn pages cannot be made or fail to start, the plain tables show instea
 - **TabPFN forecasts are not picks,** so its page has no break-even line. A test checks this.
 - **"Unvalidated" is on every page.** Rules, caveats and sources may move into a tooltip or "How to read this page", never away.
 
+- **A record is a bar from break-even with its 95% range over it.** Bar and range share one scale in a list. Under 30 bets or 5 games it is faded.
+- **The gap chart** in a row runs from what the price needs (the middle line) to the model's chance (yellow). A hollow square is the market.
+- **In line charts** a sportsbook is grey and a model white or yellow. More than three lines become small charts on one scale.
+- **Tables** of three or more rows sort by any column; text left, figures right. Long ones show their first rows and a button for the rest.
+
 ## Words
 Plain words, full sentences, one term per idea. Buttons name the action. No small labels above headings, no all caps, no dots or bars joining words.
 An empty list says why it is empty.
 
 ## Type and shape
+A panel lays out its rows by its own width (container queries), so the same row is one line in a wide panel and two in a narrow one or on a phone.
 One family, Mona Sans (embedded as "Line Sans", OFL), with figures of equal width. Nothing under 12 px. Few borders, never one box inside another. Only menus and panels float.
 
 ## Controls
-Rows are buttons. Tabs, the filter, an open pick and an open week are all in the address, so Back and shared links work. One filled button at most: "Replay week" on Player props, "Play" in a replay.
+Rows that open something are buttons. Tabs, filters, the order of Spreads, an open pick and an open week are all in the address, so Back and shared links work. One filled button at most: "Replay week" on Player props, "Play" in a replay.
 Controls are 40 px tall or more, 44 on a phone. "/" opens search; the up and down arrows step through picks on a laptop.
 
 ## Motion

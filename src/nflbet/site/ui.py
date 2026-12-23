@@ -226,6 +226,11 @@ def tabs(name: str, opts: list[tuple[str, str]], label: str) -> str:
     return f'<div role="group" aria-label="{esc(label)}">' + "".join(f'<button type="button" data-f="{esc(name)}" data-v="{esc(v)}" aria-pressed="{"true" if i == 0 else "false"}">{t}</button>' for i, (v, t) in enumerate(opts)) + "</div>"
 
 
+def only(name: str, lid: str, opts: list[tuple[str, str]], label: str) -> str:
+    """Tabs that keep the rows of list `lid` whose data-k is the tab's value; "all" keeps every row."""
+    return f'<div class="vw" data-only="{lid}">{tabs(name, opts, label)}</div>'
+
+
 def pickone(name: str, label: str, opts: list[tuple[str, str]], attr: str = "", chosen: str = "") -> str:
     return f'<label>{label}<select data-sel="{name}" {attr}>' + "".join(f'<option value="{esc(v)}"{" selected" if v == chosen else ""}>{t}</option>' for v, t in opts) + "</select></label>"
 

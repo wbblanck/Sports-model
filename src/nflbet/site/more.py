@@ -169,6 +169,11 @@ def matchup(game) -> str:
     return esc(" at ".join(x.strip() for x in str(game).split("@")))
 
 
+def kind(k) -> str:
+    """What a prop's number counts. A spread or a total already says it in its name."""
+    return esc(str(k)[5:].lower()) + ", " if str(k).startswith("Prop ") else ""
+
+
 def letters(game) -> tuple[str, str]:
     a = [TEAMS.get(x.strip(), x.strip()) for x in str(game).split("@")]
     return a[0], a[-1]
@@ -203,7 +208,7 @@ def outliers(c: Ctx) -> str:
             for i, r in enumerate(sorted(live.to_dicts(), key=lambda r: -(num(r["edge_power"]) or 0))):
                 cost, fair, gap = num(r["best_cost"]), num(r["fair_power"]), num(r["gap_next"])
                 rid, nxt, teams = f"out-{i}", min(cost * (1 + gap), 0.999), [x.strip() for x in str(r["game"]).split("@")]
-                li += U.pick(U.pair(*letters(r["game"])), str(r["side"]), f'{matchup(r["game"])}, {short(r["starts"])}', [], P.american(cost), U.book(r["venue"]), U.chip(num(r["edge_power"]) or 0, pct(num(r["edge_power"]))), rid)
+                li += U.pick(U.pair(*letters(r["game"])), str(r["side"]), f'{kind(r["kind"])}{matchup(r["game"])}, {short(r["starts"])}', [], P.american(cost), U.book(r["venue"]), U.chip(num(r["edge_power"]) or 0, pct(num(r["edge_power"]))), rid)
                 body_ = P.dl([("Best price", f'{P.american(cost)} at {esc(r["venue"])}'), ("Next best", P.american(nxt)), ("Gap", pct(gap)), ("Pinnacle fair price", P.american(fair)), ("Edge, power method", pct(num(r["edge_power"]))),
                               ("Edge, proportional method", pct(num(r["edge_mult"]))), ("Available", f'${num(r["best_depth"]):,.0f}' if num(r["best_depth"]) is not None else "–"), ("Pinnacle move since first seen", f'{signed(num(r["move_pp"]), 1)} pts' if num(r["move_pp"]) is not None else "–")])
                 c.templates.append(P.details(rid, f'{matchup(r["game"])}, {when(r["starts"])} ET', str(r["side"]), esc(r["kind"]), body_ + f'<p class="cap">{link("docs/outliers_live_rules.md", "Rules")}.</p>'))
@@ -214,11 +219,12 @@ def outliers(c: Ctx) -> str:
     right = U.sec("At the last poll", body, "<p>Pinnacle is polled only when someone starts the job by hand, so this list is as old as its poll time. DraftKings and FanDuel prices count only when under 60 minutes old.</p>", sid="now") + right
     if rec is not None and rec.height:
         li = ""
-        for r in rec.sort("first_utc", descending=True).head(40).to_dicts():
+        new, has = rec.sort("first_utc", descending=True), pl.col("status") == "graded"
+        for r in pl.concat([new.filter(has).head(40), new.filter(~has).head(40)]).sort("first_utc", descending=True).to_dicts():
             v, e = num(r.get("clv_power")), num(r["edge_power"])
-            li += U.pick(U.pair(*letters(r["game"])), str(r["side"]), " at ".join(map(esc, letters(r["game"]))) + f'<span class="ph1">, {when(r["first_utc"]).rsplit(",", 1)[0]}</span>', [when(r["first_utc"]), pct(e)], P.american(num(r["best_cost"])), U.book(r["venue"]),
-                         U.chip(v, pct(v), .06) if v is not None else f'<span class="s">{esc(str(r["status"]).replace("_", " "))}</span>')
-        left += U.sec("Latest recorded sides", U.listing(li, ["Side", "Recorded (ET)", "Edge", "Price", "Closing value"], "150px 60px 84px 96px", 12), "<p>The last 40, newest first. Each side is recorded the first time it qualifies.</p>")
+            li += U.pick(U.pair(*letters(r["game"])), str(r["side"]), kind(r["kind"]) + " at ".join(map(esc, letters(r["game"]))) + f'<span class="ph1">, {when(r["first_utc"]).rsplit(",", 1)[0]}</span>', [when(r["first_utc"]), pct(e)], P.american(num(r["best_cost"])), U.book(r["venue"]),
+                         U.chip(v, pct(v), .06) if v is not None else f'<span class="s">{esc(str(r["status"]).replace("_", " "))}</span>', data=f'data-k="{"yes" if r["status"] == "graded" else "no"}"')
+        left += U.sec("Recorded sides", U.only("close", "outl", [("all", "Latest"), ("yes", "With a closing price"), ("no", "Without one")], "Closing price") + U.listing(li, ["Side", "Recorded (ET)", "Edge", "Price", "Closing value"], "150px 60px 84px 96px", 12, "outl"), "<p>The latest 40 with a closing price and the latest 40 without one, newest first. Each side is recorded the first time it qualifies.</p>")
     c.records["outliers"] = {"rec": pct(s.get("mean_clv")) if s.get("graded") else "–", "open": n_open, "tag": "vs close"}
     right += U.more("Rules and sources", U.why([f'Compared: DraftKings, FanDuel, Novig, Kalshi and Polymarket US, with Pinnacle included in the next-best comparison. The 3% edge has to hold under both ways of removing the bookmaker\'s cut. {link("docs/outliers_live_rules.md", "Rules")}.',
                     "The job skips a start under 15 minutes after the last poll and stops at 55 PinnRadar calls a day. A side has no close when the job has no Pinnacle quote within 30 minutes of kickoff or the line moved."]))
@@ -359,9 +365,12 @@ def preview(c: Ctx, pv, names: dict, shadow: bool) -> str:
         _, _, a, h = r["game_id"].split("_")
         t, be, p = dt.datetime.strptime(r["kickoff_et"], KICK_ONLY), float(r["all_in"]), float(r["p"])
         rows += U.pick(U.face(c, r["player_id"], c.team({**r, "away": a, "home": h, "week": int(r["week"]) - 1})), r["player"], esc(said(r["side"], r["line"], r["market"])) + f'<span class="ph1">, {esc(names.get(r["engine"], r["engine"])).replace("Engine ", "").split(" (")[0].replace("-", chr(8209)).replace(" ", chr(160))}</span>', [esc(names.get(r["engine"], r["engine"])).replace("Engine ", "").split(" (")[0], f"{t:%a} {t.hour % 12 or 12}:{t:%M} {'AM' if t.hour < 12 else 'PM'}", U.gap(be, p, span=.3)],
-                       P.american(be), U.book("Novig"), U.chip(r["edge"], signed(r["edge"] * 100, 1, "%"), .3))
+                       P.american(be), U.book("Novig"), U.chip(r["edge"], signed(r["edge"] * 100, 1, "%"), .3), data=f'data-k="{esc(r["engine"])}"')
     txt = f"<p>{up.height:,} sides, {main.height:,} on main lines (the Novig line closest to 50/50). {last}Provisional: sides come and go until the last book before kickoff.</p><p>In the small chart the middle line is what the price needs and yellow is the model's chance.</p>"
-    return U.sec(title, U.listing(rows, ["Side", "Model" if shadow else "Engine", "Kickoff", "Needs to model", "Price", "Edge"], "56px 88px clamp(80px,14cqi,140px) 84px 78px", 12, cls="pv") + tail, txt)
+    ks = sorted(set(main["engine"].to_list()))
+    lid = "pvs" if shadow else "pv"
+    flt = U.only("shadow" if shadow else "engine", lid, [("all", "Both")] + [(k, esc(names.get(k, k)).replace("Engine ", "").split(" (")[0]) for k in ks], "Model") if len(ks) > 1 else ""
+    return U.sec(title, flt + U.listing(rows, ["Side", "Model" if shadow else "Engine", "Kickoff", "Needs to model", "Price", "Edge"], "56px 88px clamp(80px,14cqi,140px) 84px 78px", 12, lid, cls="pv") + tail, txt)
 
 
 # ------------------------------------------------------------------------------------------------ TabPFN: forecasts only
@@ -432,9 +441,9 @@ def proptypes(c: Ctx) -> str:
                                           f"<p>Of {len(cells)} tracker and prop pairs with enough bets, by whether the whole 95% range sits on one side of break-even.</p>" + luck) + "</div>"
     cols = [m for m in Pt.MARKETS if any(m in b["by_market"] for b in per.values())]
     gc = [g for g in Pt.GROUPS if any(g in b["by_group"] for b in per.values())]
-    hr = [(esc(name_of(k)[0]) + (f"<span>{name_of(k)[1]}</span>" if name_of(k)[1] else ""), "", [per[k]["all"]] + [per[k]["by_market"].get(m) for m in cols] + [per[k]["by_group"].get(g) for g in gc]) for k in ks]
+    hr = [(f'<button type="button" data-pickt="{k}">{esc(name_of(k)[0])}' + (f"<span>{name_of(k)[1]}</span>" if name_of(k)[1] else "") + "</button>", "", [per[k]["all"]] + [per[k]["by_market"].get(m) for m in cols] + [per[k]["by_group"].get(g) for g in gc]) for k in ks]
     top += U.sec("Every tracker, every prop", U.heat(hr, ["All props"] + [Pt.LABEL.get(m, m) for m in cols] + gc, "Tracker", len(cols) + 1, Pt.verdict, f"under {Pt.MIN_BETS} bets or {Pt.MIN_GAMES} games"),
-                 "<p>Trackers are not independent: the same side can sit in several of them. With this many cells a few will look good by luck.</p>")
+                 "<p>Press a tracker's name to see its props one by one.</p><p>Trackers are not independent: the same side can sit in several of them. With this many cells a few will look good by luck.</p>")
     left = U.sec("One tracker at a time", f'<div class="flt">{U.pickone("tracker", "Tracker", opts, "data-tracker")}</div>{panes}',
                  "<p>Most of these are noise this early. A coin-flip bet moves the return by about 14 points at 50 bets, so read the range, not the bar. A prop earns a second look only when its whole range clears the line.</p><p>Dropping or adding a prop for a tracker would be a new rule with its own test.</p>", sid="one")
     full = lambda k: ", ".join(q for q in name_of(k) if q)
@@ -490,7 +499,8 @@ def agreement(c: Ctx) -> str:
         heats += wrap(basis, U.heat(ht, ["All props"] + [Pt.LABEL[m] for m in Pt.AG_COLS] + ["Other props"], "Flagged by", 99, Pt.verdict, f"under {Pt.MIN_BETS} bets or {Pt.MIN_GAMES} games"))
     left = f'<div id="pay"><div class="vw">{U.tabs("basis", [("cheap", "Cheapest price"), ("dear", "Dearest price")], "Price each side at the cheapest or the dearest of the prices its trackers recorded")}</div>{head}</div>'
     left += U.sec("Every combination", who + combo, "<p>Lit letters are the trackers that flagged the side, and only those. Many sides are the same player at several lines, so the counts overstate the evidence. The range counts games and does not.</p>")
-    left += U.sec("By prop", heats, "<p>With this many cells a few will look good by luck. Read whole rows first.</p>")
+    rest_ = ", ".join(sorted(Pt.LABEL.get(m, m) for m in led["market"].unique().to_list() if m not in Pt.AG_COLS))
+    left += U.sec("By prop", heats, (f"<p>Other props: {esc(rest_)}.</p>" if rest_ else "") + "<p>With this many cells a few will look good by luck. Read whole rows first.</p>")
     stamp = c.now.strftime("%Y-%m-%dT%H:%M:%SZ")
     multi = led.filter(pl.col("n_src").cast(pl.Int64) >= 2)
     cur, fin = multi.filter(pl.col("kickoff") > stamp), multi.filter(pl.col("kickoff") <= stamp, pl.col("phase").is_in(["sample", "new_markets"]))

@@ -3,7 +3,7 @@ window.MORE = (() => {
 "use strict";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const NS = "http://www.w3.org/2000/svg", tip = document.getElementById("tip"), TR = window.TRADE;
-const UP = "var(--up)", DN = "var(--dn)", INK = "var(--ink)", LN = "var(--line)", GREY = "var(--ring)", BG = "var(--bg)";
+const UP = "var(--up)", DN = "var(--dn)", INK = "var(--ink)", LT = "var(--lt)", GREY = "var(--ring)", BG = "var(--bg)";
 const calm = () => document.documentElement.dataset.calm === "1" || matchMedia("(prefers-reduced-motion:reduce)").matches;
 const el = (n, a = {}, t) => { const e = document.createElement(n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; return e; };
 const sv = (n, a, p, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; if (p) p.appendChild(e); return e; };
@@ -40,6 +40,7 @@ function apply(p) {
   if ("basis" in v) $$("[data-b]", p).forEach(x => { x.hidden = x.dataset.b !== v.basis; });
   if ("tracker" in v) $$("[data-t]", p).forEach(x => { x.hidden = x.dataset.t !== v.tracker; });
   const c = $("[data-list]", p); if (c) list(c, v);
+  $$("[data-only]", p).forEach(g => { const L = document.getElementById(g.dataset.only), on = v[$("button", g).dataset.f]; cut(L, $$(".pk:not(.pkh)", L).filter(r => !(r.hidden = on !== "all" && r.dataset.k !== on))); });
 }
 
 /* ---- a list of sides: filter, sort, show more ---- */
@@ -114,7 +115,7 @@ function panels(f, c, S, W, FM) {
     const w = Math.max(120, d.clientWidth), g = sv("svg", {viewBox: `0 0 ${w} ${H + 18}`, height: H + 18}, d), y = v => 6 + (n.b - v) / (n.b - n.a) * (H - 12), x = q => W.length < 2 ? w / 2 : 4 + (q - W[0]) / (W[W.length - 1] - W[0]) * (w - 8), P = t => "M" + W.filter(q => t.values[q] != null).map(q => x(q).toFixed(1) + " " + y(t.values[q]).toFixed(1)).join("L");
     const col = c.zero ? (z > 0 ? UP : DN) : INK, y0 = y(c.zero ? 0 : n.a);
     S.forEach(t => { if (t !== s) sv("path", {d: P(t), fill: "none", stroke: "var(--hair)", "stroke-width": 2}, g); });
-    if (n.a <= 0 && n.b >= 0) sv("line", {x1: 0, x2: w, y1: y(0), y2: y(0), class: "z"}, g); if (c.ref && c.ref.y <= n.b) sv("line", {x1: 0, x2: w, y1: y(c.ref.y), y2: y(c.ref.y), stroke: LN, "stroke-dasharray": "4 4"}, g);
+    if (n.a <= 0 && n.b >= 0) sv("line", {x1: 0, x2: w, y1: y(0), y2: y(0), class: "z"}, g); if (c.ref && c.ref.y <= n.b) sv("line", {x1: 0, x2: w, y1: y(c.ref.y), y2: y(c.ref.y), stroke: LT, "stroke-dasharray": "4 4"}, g);
     if (k.length > 1) sv("path", {d: `${P(s)}V${y0.toFixed(1)}H${x(k[0]).toFixed(1)}Z`, fill: col, opacity: .16}, g); draws(sv("path", {d: P(s), fill: "none", stroke: col, "stroke-width": 2.5, pathLength: 1}, g), j);
     k.forEach((q, i) => hover(square(g, x(q), y(s.values[q]), i === k.length - 1 ? 4 : 2.5, {fill: col}), [s.name, "Week " + q, FM(s.values[q])]));
     sv("text", {x: 0, y: H + 16}, g, "Week " + W[0]); if (W.length > 1) sv("text", {x: w, y: H + 16, "text-anchor": "end"}, g, W[W.length - 1]);
@@ -129,7 +130,7 @@ const C = {
     const n = nice(Math.min(...V), Math.max(...V), 4), r = b.w - 48, y = v => 12 + (n.b - v) / (n.b - n.a) * 190, x = w => W.length < 2 ? r / 2 : 6 + (w - W[0]) / (W[W.length - 1] - W[0]) * (r - 12);
     yax(b, n, y, v => v.toFixed(dp(n.s)).replace("-", "−"), r); W.forEach((w, i) => { if ((W.length < 9 || i % 2 === 0) && !(i === 1 && x(W[1]) - x(W[0]) < 58)) sv("text", {x: x(w), y: 230, "text-anchor": i ? i === W.length - 1 && W.length > 1 ? "end" : "middle" : W.length < 2 ? "middle" : "start"}, b.s, (i ? "" : "Week ") + w); });
     /* won and lost are green and red; a sportsbook is grey, as the market is everywhere; a model is white or yellow */
-    const mine = [[INK, ""], [LN, ""], [INK, "5 4"]], mkt = [[GREY, ""], [GREY, "6 4"], [GREY, "2 4"]]; let i0 = 0, i1 = 0;
+    const mine = [[INK, ""], [LT, ""], [INK, "5 4"]], mkt = [[GREY, ""], [GREY, "6 4"], [GREY, "2 4"]]; let i0 = 0, i1 = 0;
     const st = S.map(s => c.type === "stack" ? [/won/i.test(s.name) ? UP : DN, ""] : VEN.test(s.name) && S.some(q => !VEN.test(q.name)) || S.every(q => VEN.test(q.name)) ? mkt[i1++ % 3] : mine[i0++ % 3]);
     const G = el("div", {class: "lgd"}); f.insertBefore(G, b.s);
     S.forEach((s, i) => {
@@ -162,6 +163,8 @@ function draw(p, force) {
   if (!eight(p)) return;
   $$("[data-line],.fg", p).forEach(f => { const w = f.clientWidth; if (!w || !force && f._w === w) return; try { f.dataset.line ? total(f) : C[f.dataset.chart](f, f._d || (f._d = JSON.parse(f.dataset.d))); } catch (e) { console.error(e); f.textContent = f.getAttribute("aria-label"); } f._w = w; });
 }
+/* a tracker's name in the heat map opens its rows below */
+document.addEventListener("click", e => { const b = e.target.closest("[data-pickt]"); if (!b) return; const s = $("[data-tracker]", b.closest(".pane")); s.value = b.dataset.pickt; s.dispatchEvent(new Event("change", {bubbles: true})); s.closest(".sec").scrollIntoView({behavior: calm() ? "auto" : "smooth"}); s.focus({preventScroll: true}); });
 /* a page is shown: its strip scrolls to its name, its note goes to the top bar */
 function show(p) {
   const n = $(".mn [aria-current]", p), s = $(".mn", p), note = document.getElementById("note"); if (n && s.scrollWidth > s.clientWidth) s.scrollLeft = n.offsetLeft - 60;
@@ -177,7 +180,7 @@ document.addEventListener("change", e => {
 document.addEventListener("toggle", e => { if (e.target.open) draw(e.target.closest(".pane")); }, true);
 $$("table[data-sortable]").forEach(sortable);
 $$(".tbl[data-cap]").forEach(t => cut(t, $$("tbody tr", t)));
-$$(".pks[data-cap]").forEach(l => { if (!$(`[data-list="${l.id}"]`) || !l.id) cut(l, $$(".pk:not(.pkh)", l)); });
+$$(".pks[data-cap]").forEach(l => { if (!l.id || !$(`[data-list="${l.id}"],[data-only="${l.id}"]`)) cut(l, $$(".pk:not(.pkh)", l)); });
 $$(".eight .pane").forEach(apply);
 return {show, draw, hide, restore, address};
 })();

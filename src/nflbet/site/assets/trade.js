@@ -226,7 +226,7 @@ function plot(box, o) {
   if (o.gap && Math.abs(y(e[1]) - y(o.level)) > 46) s += `<text class="gap" x="${(L + (W - L - Rr) / 2).toFixed(1)}" y="${((y(e[1]) + y(o.level)) / 2 + 6).toFixed(1)}" text-anchor="middle" style="fill:${o.good ? UP : DN}">${o.gap}</text>`;
   if (o.vol) { const yv = H - 58, V = o.vol.map((v, i) => typeof v === "number" ? [i, i + 1, v] : v), mv = Math.max(...V.map(q => Math.abs(q[2]))); s += `<g class="vl"><path d="M${L} ${yv}H${W - Rr}" stroke="var(--ax)"/>${V.map(([v0, v1, v], i) => { const bw = x(v1) - x(v0), h = Math.abs(v) / mv * 26; return `<rect class="${v > 0 ? "p" : "m"}" style="--k:${i}" x="${(x(v0) + bw * .16).toFixed(1)}" y="${(v > 0 ? yv - h : yv).toFixed(1)}" width="${(bw * .68).toFixed(1)}" height="${h.toFixed(1)}" fill="${v > 0 ? UP : DN}"/>`; }).join("")}</g>`; }
   if (m) s += tag(ty, o.fmt(e[1]), m.c);
-  if (o.exp) { const q = o.exp[o.exp.length - 1]; s += `<path d="${o.exp.map((z, i) => (i ? "L" : "M") + x(z[0]).toFixed(1) + " " + y(z[1]).toFixed(1)).join("")}" fill="none" stroke="${LN}" stroke-width="2" stroke-dasharray="5 5"/><text x="${(x(q[0] * .7)).toFixed(1)}" y="${(y(o.exp[Math.round((o.exp.length - 1) * .7)][1]) - 12).toFixed(1)}" text-anchor="end" style="fill:${LT};font-weight:600">${o.expName ?? "Model expected"}</text>` + tag(y(q[1]), o.fmt(q[1]), LN); }
+  if (o.exp) { const q = o.exp[o.exp.length - 1]; s += `<path d="${o.exp.map((z, i) => (i ? "L" : "M") + x(z[0]).toFixed(1) + " " + y(z[1]).toFixed(1)).join("")}" fill="none" stroke="${LT}" stroke-width="2" stroke-dasharray="5 5"/><text x="${(x(q[0] * .7)).toFixed(1)}" y="${(y(o.exp[Math.round((o.exp.length - 1) * .7)][1]) - 12).toFixed(1)}" text-anchor="end" style="fill:${LT};font-weight:600">${o.expName ?? "Model expected"}</text>` + tag(y(q[1]), o.fmt(q[1]), LN); }
   box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}<g class="cr"></g></svg>`;
   if (o.logos) { let ys = o.lines.map(l => ({v: l.v, y: y(l.p[l.p.length - 1][1]), on: l.on})).sort((a, b) => a.y - b.y); ys.forEach((q, i) => { if (i && q.y - ys[i - 1].y < 20) q.y = ys[i - 1].y + 20; }); const ex = ys[ys.length - 1].y - (H - B - 4); if (ex > 0) ys.forEach(q => { q.y -= ex; }); box.insertAdjacentHTML("beforeend", ys.map(q => `<i class="bl lg ${q.v.replace(/ /g, "")}" style="left:${W - Rr - 16}px;top:${q.y.toFixed(1)}px" aria-hidden="true"></i>`).join("")); }
   if (m && !calm.matches && o.anim) box.querySelectorAll(".draw").forEach(d => { d.style.strokeDasharray = "1 1"; d.animate([{strokeDashoffset: 1}, {strokeDashoffset: 0}], {duration: o.anim, easing: "ease-out"}).onfinish = () => { d.style.strokeDasharray = ""; }; });
@@ -381,12 +381,13 @@ function play(on) {
 }
 
 /* ---- routes ---- */
-const hash = () => S.week ? `props/week-${S.week}` : S.pick && (S.open || term() && !S.view) ? `${S.tab}/pick-${S.pick}` : S.tab === "board" ? ["board", S.view, S.g].filter(Boolean).join("/") : S.tab;
+const hash = () => S.week ? `props/week-${S.week}` : S.tab === "ats" && S.by !== "label" && !S.open ? `ats/by-${S.by}` : S.pick && (S.open || term() && !S.view) ? `${S.tab}/pick-${S.pick}` : S.tab === "board" ? ["board", S.view, S.g].filter(Boolean).join("/") : S.tab;
 function read(h) {
   const [t, ...rest] = h.split("/"), tail = rest.join("/"), m = /^week-(\d+)$/.exec(tail);
   Object.assign(S, {tab: NAMES[t] ? t : "board", pick: null, open: false, week: 0});
   if (S.tab === "props" && m && D.props.weeks.some(w => w.w === +m[1])) S.week = +m[1];
   else if (tail.startsWith("pick-") && every(tail.slice(5))) { const p = every(tail.slice(5)); S.pick = p.key; S.open = true; if (p.hi) S.hi = true; if (S.tab === "ats" && !SHOWN.includes(p.lab)) S.rest = true; if (S.g && p.g !== S.g) S.g = ""; if (S.from && !HAS[S.from](p)) S.from = ""; }
+  else if (S.tab === "ats") { const b = rest.find(q => q.startsWith("by-")); S.by = b && ATS.some(a => a[0] === b.slice(3)) ? b.slice(3) : "label"; }
   else if (S.tab === "board" && !tail.startsWith("pick-")) { S.view = rest.find(q => q === "prices" || q === "map") || ""; S.g = rest.find(q => D.games.some(g => g.id === q)) || ""; }
 }
 const save = () => { try { history.replaceState(history.state, "", "#" + hash()); } catch (e) {} };
@@ -441,7 +442,7 @@ document.addEventListener("click", ev => {
   else if ("view" in d) { S.view = d.view; S.pick = null; if (S.sort === "move") S.sort = "time"; save(); shownAs = page(); render(true, 500); main.querySelector(`[data-view="${d.view}"]`).focus({preventScroll: true}); }
   else if (b.hasAttribute("data-inj")) { S.inj = !S.inj; if (terminal) { const t = document.getElementById("mid").scrollTop; side(0); document.getElementById("mid").scrollTop = t; } else if (document.getElementById("list")) relist(); else { const y = scrollY; render(false, 0); scrollTo(0, y); } main.querySelector("[data-inj]").focus({preventScroll: true}); }
   else if (b.hasAttribute("data-rest")) { S.rest = !S.rest; if (!S.rest && S.pick && !list().some(p => p.key === S.pick)) S.pick = null; hold(() => render(false, 0)); main.querySelector("[data-rest]").focus({preventScroll: true}); }
-  else if (d.by) { S.by = d.by; flip(() => hold(() => render(false, 0))); main.querySelector(`[data-by="${d.by}"]`).focus({preventScroll: true}); }
+  else if (d.by) { S.by = d.by; save(); flip(() => hold(() => render(false, 0))); main.querySelector(`[data-by="${d.by}"]`).focus({preventScroll: true}); }
   else if (d.pick && S.tab === "ats" && !every(d.pick)) { S.book = ""; inside = false; S.g = ""; S.from = ""; location.hash = `board/pick-${d.pick}`; }
   else if (d.pick && terminal && S.tab === "board" && S.view) { S.view = ""; S.pick = d.pick; S.open = false; save(); render(true, 500); const e = main.querySelector(".r[aria-current]"); e && e.scrollIntoView({block: "center"}); }
   else if (d.pick && terminal) select(d.pick);
