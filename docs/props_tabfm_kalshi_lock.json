@@ -1,0 +1,48 @@
+{
+ "counts_before_any_result": {
+  "2025|All": {
+   "bets_with_voids": 119,
+   "weeks": 17,
+   "smallest_detectable_return": 0.6422
+  },
+  "2025|T1": {
+   "bets_with_voids": 96,
+   "weeks": 17,
+   "smallest_detectable_return": 0.7436
+  },
+  "2025|TO": {
+   "bets_with_voids": 23,
+   "weeks": 13,
+   "smallest_detectable_return": 1.5495
+  },
+  "2026|All": {
+   "bets_with_voids": 16,
+   "weeks": 4,
+   "smallest_detectable_return": 1.9898
+  },
+  "2026|T1": {
+   "bets_with_voids": 15,
+   "weeks": 4,
+   "smallest_detectable_return": 2.0163
+  },
+  "2026|TO": {
+   "bets_with_voids": 6,
+   "weeks": 4,
+   "smallest_detectable_return": 3.434
+  }
+ },
+ "matching": {
+  "markets": 10530,
+  "matched_to_a_player": 9050,
+  "unmatched": 1480,
+  "with_a_usable_kalshi_price": 8721
+ },
+ "sha256": {
+  "props_tabfm_kalshi_preregistration.md": "6195e7e6fe32c7cae42113ce246adb7a3a12af0564249d6ee191c2ab16fc193b",
+  "props_tabfm_kalshi.py": "e43691c33dea86f95f7af7643efc2da8970fc286d6a7cfb8c498e2ac54db7f85",
+  "props_tabfm_td.py": "b95669e2907309002849fe4ceee23b4dddc9ac5482bb5464dbe901a5ecee7f5a",
+  "kalshi_td.py": "86c77aa46aefd67264e829371580ab7c6e3fd857f2048417b54d608923c643e1",
+  "offers.parquet": "49e83245dcaa17529a8b880b83e5a9a75b52adddcb68f3942d4a018c5e41d72c",
+  "candles.jsonl": "14b0018b8b2e1a39a63424355fd19122490e579b52f5f243b6da69bc7fc17620"
+ }
+}
