@@ -1,0 +1,47 @@
+strategy,model,liked,not_liked,roi_liked,roi_not,diff,se,p,lo,hi
+All props,TabFM,320,272,-0.016367,-0.005386,-0.010981,0.067522,0.562975,-0.161429,0.139467
+Unders only (2024 exploration),TabFM,273,130,-0.012829,0.081745,-0.094574,0.104884,0.805792,-0.328270,0.139121
+Overs only,TabFM,86,203,-0.070691,-0.065601,-0.005090,0.167975,0.511790,-0.379361,0.369181
+H1: under at the highest line when books differ,TabFM,26,11,0.089352,-0.143014,0.232367,0.234825,0.175692,-0.309140,0.773874
+R1: H1 with 3+ books,TabFM,2,1,,,,,,,
+R2: H1 priced below -120,TabFM,5,0,,,,,,,
+"R3: H1, high line at BetRivers or BetMGM",TabFM,2,1,,,,,,,
+"D2: under at the higher of DraftKings and FanDuel, below -120",TabFM,4,0,,,,,,,
+"P1: DraftKings has the highest line, 10%+ above the projection",TabFM,10,2,-0.083580,-1.000000,0.916420,0.287637,0.012186,0.177026,1.655814
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",TabFM,10,2,-0.083580,-1.000000,0.916420,0.287637,0.012186,0.177026,1.655814
+Projection 5%+ from the line,TabFM,154,98,-0.057068,-0.050118,-0.006950,0.158874,0.517016,-0.360943,0.347043
+Projection 10%+ from the line,TabFM,109,71,-0.010950,0.033641,-0.044590,0.209058,0.582307,-0.510400,0.421219
+Projection 20%+ from the line,TabFM,65,35,0.006747,0.218027,-0.211279,0.277265,0.767224,-0.838496,0.415937
+Projection 30%+ from the line,TabFM,47,17,-0.023571,0.237859,-0.261430,0.308485,0.790649,-0.959271,0.436411
+Player simulator 5+ points from DraftKings,TabFM,112,36,0.029653,0.140098,-0.110445,0.154835,0.754017,-0.455439,0.234549
+S1 (V1): all four votes,TabFM,2,0,,,,,,,
+"S1 V2: three votes, none against",TabFM,15,2,-0.151451,-1.000000,0.848549,0.235898,0.005703,0.271327,1.425770
+"S1 V3: books, projection, simulator agree, price neutral",TabFM,7,2,-0.184116,-1.000000,0.815884,0.320626,0.031833,-0.074316,1.706085
+"S1 V4: projection, simulator, price agree, books level",TabFM,4,0,,,,,,,
+S1 V6: simulator 8 points,TabFM,2,0,,,,,,,
+S1 V7: price below -110,TabFM,8,2,-0.525780,-1.000000,0.474220,0.256574,0.080851,-0.342314,1.290754
+S1 V8: price below -130,TabFM,2,0,,,,,,,
+S1 V9: DraftKings against FanDuel only,TabFM,2,0,,,,,,,
+S1 V10: unders only,TabFM,2,0,,,,,,,
+"S1 V11: V2, unders only",TabFM,15,2,-0.151451,-1.000000,0.848549,0.235898,0.005703,0.271327,1.425770
+S1 V12: price no worse than -120,TabFM,7,2,-0.184116,-1.000000,0.815884,0.320626,0.031833,-0.074316,1.706085
+S1 V13: any price,TabFM,9,2,-0.365423,-1.000000,0.634577,0.296047,0.049350,-0.187383,1.456536
+P1 at any venue posting DraftKings' line,TabFM,13,2,-0.136706,-1.000000,0.863294,0.266925,0.008908,0.210152,1.516436
+D1 at any venue posting DraftKings' line,TabFM,13,2,-0.136706,-1.000000,0.863294,0.266925,0.008908,0.210152,1.516436
+S1 (V1) at any venue posting DraftKings' line,TabFM,2,0,,,,,,,
+E1: Kalshi 3+ points above DraftKings,TabFM,46,23,0.098045,-0.137023,0.235068,0.219323,0.154501,-0.253616,0.723751
+E2: BettorEdge 3+ points above DraftKings,TabFM,38,21,0.075855,-0.147377,0.223232,0.309397,0.243562,-0.466147,0.912612
+ProphetX 3+ points above DraftKings,TabFM,40,26,-0.192365,0.002223,-0.194589,0.197857,0.824465,-0.642173,0.252996
+N1 as a bet: Novig 3+ points above DraftKings,TabFM,12,8,0.218878,-0.082331,0.301208,0.340271,0.234716,-1.162858,1.765275
+Market EV M2: 3%+ better than the other books' fair price,TabFM,31,22,-0.176610,0.060790,-0.237400,0.288292,0.785280,-0.879754,0.404954
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",TabFM,28,19,-0.088390,0.003331,-0.091721,0.323998,0.608559,-0.813633,0.630191
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",TabFM,3,2,-0.250000,-1.000000,0.750000,0.707107,0.183336,-1.500329,3.000329
+"Market EV M1: any better price, two or more other books",TabFM,223,189,-0.011615,0.003364,-0.014979,0.092039,0.563020,-0.220054,0.190097
+"Screener: one or more signals, none against",TabFM,41,15,-0.096501,0.094064,-0.190565,0.219362,0.796216,-0.686796,0.305667
+"Screener: two or more signals, none against",TabFM,30,6,-0.019828,-0.126183,0.106355,0.321817,0.374762,-0.635756,0.848467
+Screener: the 3 strongest each week,TabFM,3,0,,,,,,,
+Screener: the 5 strongest each week,TabFM,3,0,,,,,,,
+Screener: the 10 strongest each week,TabFM,6,0,,,,,,,
+Screener: the 20 strongest each week,TabFM,11,0,,,,,,,
+Fair-price flags: Novig 3%+ better than two or more books,TabFM,7,5,-0.334739,-0.172456,-0.162283,0.410286,0.640552,-1.467996,1.143430
+Teammate out: overs for the players left,TabFM,5,17,0.246937,-0.162344,0.409281,0.527533,0.233657,-0.881546,1.700108

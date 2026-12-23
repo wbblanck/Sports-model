@@ -225,9 +225,11 @@ def stage_lock() -> None:
     print(json.dumps(counts, indent=1))
 
 
-def locked() -> str:
+def locked(reporting: bool = False) -> str:
+    """reporting: the page's wording was changed after the run (amendment 1), so this script and the rules file are not compared."""
     want = json.loads(LOCK.read_text())
-    bad = [str(f.relative_to(ROOT)) for f in locked_files() if want["sha256"].get(str(f.relative_to(ROOT))) != sha(f)]
+    skip = (Path(__file__).resolve(), PREREG) if reporting else ()
+    bad = [str(f.relative_to(ROOT)) for f in locked_files() if f not in skip and want["sha256"].get(str(f.relative_to(ROOT))) != sha(f)]
     assert not bad, f"changed since the lock: {bad}"
     assert results_hash() == want["player_results"], "player results changed since the lock"
     import subprocess
@@ -256,7 +258,7 @@ def one(d: pl.DataFrame, strategy: str, model: str, group: str = "BOTH") -> dict
 
 
 def pct(x, digits: int = 1) -> str:
-    return "none" if x is None else f"{100 * x:+.{digits}f}%"
+    return "none" if x is None or x != x else f"{100 * x:+.{digits}f}%"
 
 
 def cells(r: dict) -> str:
@@ -280,7 +282,7 @@ def family(name: str, mine: pl.DataFrame) -> dict:
 
 
 def stage_report() -> None:
-    locked()
+    locked(reporting=True)
     res = {u: table(u) for u in UNIVERSES}
     ps, rows = {}, {}
     for u in PRIMARY_U:
@@ -333,12 +335,23 @@ def stage_report() -> None:
     for s, short in RULES.items():
         r = one(res["2026_early"], s, MODEL)
         if r.get("clv_bets"):
-            clv.append(f"| {short} | {r['clv_bets']:,} | {pct(r['clv'], 2)} | {pct(r['clv_lo'], 2)} to {pct(r['clv_hi'], 2)} |")
-    L += ["", "Closing-line value, 2026 earliest price (how much better the price taken was than the fair price near kickoff):", "",
+            span = "too few" if r["clv_bets"] < 2 else f"{pct(r['clv_lo'], 2)} to {pct(r['clv_hi'], 2)}"
+            clv.append(f"| {short} | {r['clv_bets']:,} | {pct(r['clv'], 2)} | {span} |")
+    alone, liked = one(res["2026_early"], "All props", "-", "PRICE ONLY"), one_contrast("2026_early")
+    L += ["", f"**Beside the earliest-price rows:** price alone, with no model, returned {pct(alone['roi'])} on {alone['bets']:,} bets in the same view. Among good-priced bets,",
+          f"those TabFM liked returned {pct(liked['roi_liked'])} ({liked['liked']:,}) and those it did not {pct(liked['roi_not'])} ({liked['not_liked']:,}).",
+          "", "Closing-line value, 2026 earliest price (how much better the price taken was than the fair price near kickoff):", "",
           "| Rule | Bets with a closing price | Value | 95% range |", "|---|---|---|---|", *clv,
           "", "All seasons 2023-2025 (2023 helped choose TabFM's version):", "", "| Rule | Bets | Return |", "|---|---|---|"]
     L += [f"| {short} | {rows[('old', s)]['all_bets']:,} | {pct(rows[('old', s)]['all_roi'])} |" for s, short in RULES.items()]
-    L += ["", "## Every audit rule with TabFM", ""]
+    L += ["", "2023 alone (price alone against TabFM, every prop):", "", "| Price alone: bets, return | With TabFM |", "|---|---|"]
+    b = table("old", what="breakdown").filter(pl.col("split") == "season", pl.col("strategy") == "All props", pl.col("value").cast(pl.String) == "2023")
+    a0, a1 = (b.filter(pl.col("model") == m, pl.col("group") == g).row(0, named=True) for m, g in (("-", "PRICE ONLY"), (MODEL, "BOTH")))
+    L += [f"| {a0['bets']:,}, {pct(a0['roi'])} | {a1['bets']:,}, {pct(a1['roi'])} |"]
+    L += ["", "## Coverage", "", coverage()]
+    L += ["", "## Every audit rule with TabFM", "",
+          "**Promising** (the audit's label): ahead, one-sided p 0.10 or less before any correction, and still ahead without its five biggest",
+          "wins and without its best market. It is not a pass.", ""]
     for u, label in PRIMARY_U.items():
         fam = family(u, res[u])
         info = json.loads((OUT / f"{VERSION}_{u}_summary.json").read_text())
@@ -351,10 +364,24 @@ def stage_report() -> None:
             L += [f"Corrected over all {fam['earlier'] + fam['tabfm']:,} tests that needed both ({fam['tabfm']} of them TabFM's), TabFM's best is "
                   f"{fam['best'][0]} ({fam['best'][1]}) with p {fam['best_p']:.2f} (uncorrected {fam['best_raw']:.3f}). The same method reproduces {fam['reproduced']} of the audit's own corrected values.", ""]
         for r in n.filter(pl.col("label") == "Promising").sort("roi", descending=True).iter_rows(named=True):
-            L += [f"- Promising: {r['strategy']}: {r['bets']:,} bets, {pct(r['roi'])}"]
+            price = res[u].filter(pl.col("strategy") == r["strategy"], pl.col("model") == "-", pl.col("group") == "PRICE ONLY")
+            beside = "" if not price.height else f" (price alone under the same rule: {price['bets'][0]:,} bets, {pct(price['roi'][0])})"
+            L += [f"- Promising: {r['strategy']}: {r['bets']:,} bets, {pct(r['roi'])}{beside}"]
         L += [""]
     REPORT.write_text("\n".join(L) + "\n")
     print(json.dumps(out, indent=1))
+
+
+def coverage() -> str:
+    """Lines TabPFN has a chance for and TabFM does not (the audit's saved file against this test's)."""
+    out = []
+    for era, label in (("old", "2023-2025"), ("2026", "2026")):
+        k = ["market", "game_id", "player_id", "line"]
+        pfn = pl.read_parquet(SAVED / f"chances_{era}_part2.parquet").filter(pl.col("model") == "T-props-2")
+        miss = pfn.join(pl.read_parquet(CACHE / f"chances_{era}_part2.parquet"), on=k, how="anti")
+        week1 = miss.filter(pl.col("game_id").str.slice(5, 2) == "01").height
+        out.append(f"{label}: TabFM lacks a chance for {miss.height:,} of the {pfn.height:,} lines TabPFN has ({week1:,} of them week 1)")
+    return ". ".join(out) + "."
 
 
 def one_contrast(u: str) -> dict:

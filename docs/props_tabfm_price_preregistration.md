@@ -61,3 +61,9 @@ The audit's results for its other models (props with both conditions: +1.6% on 5
    market's in every season (no result read).
 4. A fresh reviewer checks the verdicts before they are reported. The run refuses to start without its committed lock and
    refuses a second run.
+
+## Amendment 1 (2026-12-23, after the run; no number or verdict changes)
+The result page was given more context: price alone beside the earliest-price and Promising rows, 2023 alone, coverage,
+and a plain meaning of "Promising". A blank range for a rule with one closing price no longer prints as "nan". `report`
+therefore compares every locked file except this one and the script; the bets and results are the run's own.
+

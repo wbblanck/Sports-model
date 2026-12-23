@@ -1,0 +1,43 @@
+strategy,model,seasons,p,p_holm,p_fdr,p_romano_wolf
+All props,TabFM,judged,0.800111,1.000000,0.990959,0.985051
+Unders only (2024 exploration),TabFM,judged,0.004071,0.077358,0.077358,0.093845
+Overs only,TabFM,judged,0.990959,1.000000,0.990959,0.988151
+H1: under at the highest line when books differ,TabFM,judged,0.021396,0.385128,0.203262,0.227789
+Projection 5%+ from the line,TabFM,judged,0.922174,1.000000,0.990959,0.985051
+Projection 10%+ from the line,TabFM,judged,0.950067,1.000000,0.990959,0.987251
+Projection 20%+ from the line,TabFM,judged,0.746108,1.000000,0.990959,0.985051
+Projection 30%+ from the line,TabFM,judged,0.699231,1.000000,0.990959,0.985051
+Player simulator 5+ points from DraftKings,TabFM,judged,0.696326,1.000000,0.990959,0.985051
+T1: the model sees 3%+,TabFM,judged,0.898522,1.000000,0.990959,0.985051
+Engine paper rule: model 3+ points above the cost,TabFM,judged,0.874151,1.000000,0.990959,0.985051
+"Engine paper rule on passing TDs, interceptions and combined yards",TabFM,judged,0.715817,1.000000,0.990959,0.985051
+Model at 55%+ (props mix rule),TabFM,judged,0.840996,1.000000,0.990959,0.985051
+K: model at 55%+ and the price beats fair,TabFM,judged,0.752103,1.000000,0.990959,0.985051
+Mo: model at 55%+ and above the price,TabFM,judged,0.840996,1.000000,0.990959,0.985051
+"Market EV M1: any better price, two or more other books",TabFM,judged,0.676330,1.000000,0.990959,0.985051
+"Screener: one or more signals, none against",TabFM,judged,0.565429,1.000000,0.990959,0.968502
+"Screener: two or more signals, none against",TabFM,judged,0.519828,1.000000,0.990959,0.958002
+All props,"TabFM + market, weighted on earlier seasons",judged,0.114930,1.000000,0.727890,0.589071
+All props,TabFM,all,0.351977,1.000000,0.769158,0.852857
+Unders only (2024 exploration),TabFM,all,0.016509,0.330187,0.094929,0.195690
+Overs only,TabFM,all,0.747867,1.000000,0.781861,0.961402
+H1: under at the highest line when books differ,TabFM,all,0.101860,1.000000,0.377627,0.559372
+R1: H1 with 3+ books,TabFM,all,0.253840,1.000000,0.729789,0.782061
+Projection 5%+ from the line,TabFM,all,0.731897,1.000000,0.781861,0.961402
+Projection 10%+ from the line,TabFM,all,0.855216,1.000000,0.855216,0.961402
+Projection 20%+ from the line,TabFM,all,0.562954,1.000000,0.769158,0.942453
+Projection 30%+ from the line,TabFM,all,0.566759,1.000000,0.769158,0.942453
+Player simulator 5+ points from DraftKings,TabFM,all,0.698210,1.000000,0.781861,0.961402
+Market EV M2: 3%+ better than the other books' fair price,TabFM,all,0.010228,0.235249,0.094929,0.195690
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",TabFM,all,0.010546,0.235249,0.094929,0.190890
+T1: the model sees 3%+,TabFM,all,0.513604,1.000000,0.769158,0.923404
+TO: outlier price and the model sees 3%+,TabFM,all,0.013951,0.292962,0.094929,0.205940
+Engine paper rule: model 3+ points above the cost,TabFM,all,0.568508,1.000000,0.769158,0.942453
+"Engine paper rule on passing TDs, interceptions and combined yards",TabFM,all,0.474693,1.000000,0.769158,0.913304
+Model at 55%+ (props mix rule),TabFM,all,0.556610,1.000000,0.769158,0.941703
+K: model at 55%+ and the price beats fair,TabFM,all,0.386819,1.000000,0.769158,0.877106
+Mo: model at 55%+ and above the price,TabFM,all,0.556610,1.000000,0.769158,0.941703
+"Market EV M1: any better price, two or more other books",TabFM,all,0.042624,0.809855,0.196070,0.377131
+"Screener: one or more signals, none against",TabFM,all,0.698405,1.000000,0.781861,0.961402
+"Screener: two or more signals, none against",TabFM,all,0.614884,1.000000,0.781861,0.942453
+All props,"TabFM + market, weighted on earlier seasons",all,0.114930,1.000000,0.377627,0.596820
