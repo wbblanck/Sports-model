@@ -4,11 +4,11 @@ The audit's own code makes the forecasts (edge_chances.py, edge_sims.py, edge_sl
 handed to them as if it had been played and everybody on the expected list had finished with zeros. No model uses a week's own numbers for that week's
 forecast, so the zeros never reach a forecast: `check` proves it by giving a finished week the same treatment and comparing with the audit's chances.
 
-    python scripts/edge_week.py inputs 2026 17 <market-hawk checkout> <tweaks ref>    fresh nflverse tables, Market Hawk's game columns and forecasts, the game simulator's volumes
+    python scripts/edge_week.py inputs 2026 17 <market-hawk checkout> <tweaks ref>    fresh nflverse tables, Market Hawk's game columns and forecasts
     python scripts/edge_week.py prepare 2026 16           the week's inputs, in data/cache/edge_week/2026_w16/ (needs the warehouse through the week before)
     python scripts/edge_week.py prepare 2026 15 --replay  the same for a finished week, for the players who went on to play
     python scripts/edge_week.py stage 2026 16 <stage..>   one stage: mh | mh35 | proj | b11 | b12 | bg12 | a10 | arms <name> | sims | tprops1
-    python scripts/edge_week.py all 2026 16               every stage, side by side
+    python scripts/edge_week.py all 2026 16               the game simulator's volumes, then every stage, side by side
     python scripts/edge_week.py check 2026 15             the replay against the audit's saved chances
     python scripts/edge_week.py save 2026 16              data/live/edge_forward/2026_w16/chances_<time>.parquet and manifest_<time>.json
 """
@@ -55,7 +55,7 @@ def zeros(like: pl.DataFrame, rows: pl.DataFrame) -> pl.DataFrame:
     return pl.concat([like, out])
 
 
-def expected(season: int, week: int, targets: pl.DataFrame, now: dt.datetime) -> tuple[pl.DataFrame, dict]:
+def expected(season: int, week: int, targets: pl.DataFrame, now: dt.datetime) -> tuple[pl.DataFrame, dict, dict[str, set]]:
     """The live list the engines use: last weekly roster and depth chart, minus anyone ESPN lists as out in the newest saved injury file."""
     import gzip
 
@@ -66,11 +66,21 @@ def expected(season: int, week: int, targets: pl.DataFrame, now: dt.datetime) ->
     snaps = [p.name for p in sorted(FE.INJURIES.glob("*.json.gz")) if FO.stamp_utc(p.name) and FO.stamp_utc(p.name) <= now]
     assert snaps, "no saved injury file"
     name = snaps[-1]
-    absent = FO.absent_ids(INJ.parse(json.load(gzip.open(FE.INJURIES / name, "rt"))), ids)
+    listed = INJ.parse(json.load(gzip.open(FE.INJURIES / name, "rt")))
+    absent = {s: FO.absent_ids(listed.filter(pl.col("status") == s), ids) for s in FO.ABSENT}
     depth = N.read("depth_charts", [season]).filter(pl.col("pos_abb").is_in(FO.SKILL))
     rosters = N.read("rosters_weekly", [season]).filter(pl.col("week") < week)
-    who = FO.projected_active(rosters, {g: absent for g in targets["game_id"].unique()}, targets, FO.chart_teams(depth, targets))
-    return who, {"injury_file": name, "listed_absent": len(absent)}
+    who = FO.projected_active(rosters, {g: set().union(*absent.values()) for g in targets["game_id"].unique()}, targets, FO.chart_teams(depth, targets))
+    return who, {"injury_file": name, "listed_absent": len(set().union(*absent.values()))}, absent
+
+
+def injury_rows(absent: dict[str, set], inj: pl.DataFrame, season: int, week: int) -> pl.DataFrame:
+    """ESPN's absent players as rows of the week's injury report. Only Out and Doubtful get a game type: the game simulator counts those as missing, and the
+    real reports it was built on do not list injured reserve. The engines' list leaves out every row here."""
+    out = pl.DataFrame([{"gsis_id": p, "report_status": "Out" if s != "Doubtful" else s, "game_type": "REG" if s in ("Out", "Doubtful") else None} for s in absent for p in sorted(absent[s])],
+                       schema={"gsis_id": pl.Utf8, "report_status": pl.Utf8, "game_type": pl.Utf8})
+    who = N.read("players").select("gsis_id", "position", pl.col("latest_team").alias("team")).drop_nulls("gsis_id").unique("gsis_id")
+    return out.join(who, on="gsis_id", how="left", maintain_order="left").with_columns(pl.lit(season).cast(inj.schema["season"]).alias("season"), pl.lit(week).cast(inj.schema["week"]).alias("week"))
 
 
 def dry_until_known(g: pl.DataFrame, season: int, week: int) -> pl.DataFrame:
@@ -117,7 +127,7 @@ def prepare(season: int, week: int) -> None:
         have = [set(N.read(t, [season])["game_id"].unique()) for t in CUT]
         missing = sorted(set(done["game_id"]) - set.intersection(*have))
         assert not missing, f"nflverse has no complete numbers yet for {missing}"
-        who, more = expected(season, week, targets, now)
+        who, more, absent = expected(season, week, targets, now)
         info |= more
     who = who.filter(pl.col("position").is_in(SKILL)).unique(["player_id", "game_id"], keep="first", maintain_order=True)
     names = N.read("players").select(pl.col("gsis_id").alias("player_id"), pl.col("display_name")).unique("player_id")
@@ -136,7 +146,9 @@ def prepare(season: int, week: int) -> None:
     if not REPLAY:                                                       # a replay keeps the week's real active list and injury report
         put("rosters_weekly", pl.concat([ro, rows.select("season", "week", "team", "position", pl.lit("ACT").alias("status"), pl.lit("REG").alias("game_type"), pl.col("player_id").alias("gsis_id"),
                                                          pl.col("display_name").alias("full_name")).cast({c: ro.schema[c] for c in ("season", "week")})], how="diagonal"))
-        put("injuries", N.read("injuries", [season]).filter(pl.col("week") < week))      # the week's own report is replaced by the ESPN list used above
+        inj = N.read("injuries", [season]).filter(pl.col("week") < week)                  # the week's own report is the ESPN list used above
+        out = injury_rows(absent, inj, season, week)
+        put("injuries", pl.concat([inj, out], how="diagonal"))
     later = (pl.col("season") == season) & (pl.col("week") >= week)
     blank = [c for c in ("home_score", "away_score", "result", "total", "overtime") if c in sched.columns]
     put("schedules", sched.with_columns([pl.when(later).then(None).otherwise(pl.col(c)).alias(c) for c in blank]), "all.parquet")
@@ -151,7 +163,11 @@ def prepare(season: int, week: int) -> None:
     base, _ = FC.features(raw, N.read("players"), F.games(N.read("schedules")))
     base.write_parquet(eng / "features" / "player_game.parquet")
     del raw
-    B12.build(seasons).write_parquet(eng / "features" / "player_game_b12.parquet")
+    b12 = B12.build(seasons)
+    b12.write_parquet(eng / "features" / "player_game_b12.parquet")
+    if not REPLAY:                                                       # the engines' own list of the week must be the list used here
+        mine, its = (set(d.select("player_id", "game_id").iter_rows()) for d in (who, b12.filter(pl.col("game_id").is_in(info["games"]), pl.col("listed") == 1)))
+        assert mine == its, f"the two lists of the week differ by {len(mine ^ its)} players"
     lines = pl.concat([who.select("player_id", "game_id").with_columns(pl.lit(m).alias("market")).join(pl.DataFrame({"line": [x + 0.5 for x in range(a, b)]}), how="cross") for m, (a, b) in GRID.items()])
     lines.with_columns(pl.lit(season).cast(pl.Int64).alias("season"), pl.lit(week).cast(pl.Int64).alias("week")).write_parquet(W / "lines.parquet")
     (W / "info.json").write_text(json.dumps(info, indent=1) + "\n")
@@ -173,27 +189,20 @@ def inputs(season: int, week: int, repo: str, ref: str) -> None:
     name = f"game_ridge_v2_forecasts_2018_{season}.csv"
     (W / name).unlink(missing_ok=True)
     (W / name).write_bytes((AUDIT / name).read_bytes())
-    volumes(season, week)
 
 
 def volumes(season: int, week: int) -> None:
-    """Simulator G3's attempts and carries, 10,000 runs of each game of the week."""
-    import edge_sims as ES
-    from nflbet.gamesim import run as R
-    W, d = work(season, week), work(season, week) / "nflverse"
-    d.mkdir(parents=True, exist_ok=True)
-    for y in range(2015, season + 1):
-        f = d / f"pbp_{y}.parquet"
-        f.unlink(missing_ok=True)
-        f.symlink_to(N.path("pbp", y).resolve())
-    N.read("schedules").write_parquet(d / "schedules.parquet")
-    N.read("players").write_parquet(d / "players.parquet")
-    N.read("injuries").write_parquet(d / "injuries.parquet")
-    N.read("snap_counts").write_parquet(d / "snaps.parquet")
-    simulate = R.simulate_games
-    R.simulate_games = lambda games, *a, **k: simulate(games.filter(pl.col("week") == week), *a, **k)
-    ES.OUT = W / "sims"
-    ES.volumes(str(d), season)
+    """Simulator G3's attempts and carries, 10,000 runs of each game of the week, from the tables `prepare` wrote (they hold the week's injured players).
+    The props mix's own live code runs it: a coming game has no plays, and only that code still gives its teams their strengths (without it every game came out alike)."""
+    from nflbet.gamesim import mix_live as ML
+    W = work(season, week)
+    N.DIR = W / "engine"
+    data = {"pbp": pl.concat([N.read("pbp", [y]) for y in range(2015, season + 1)], how="diagonal_relaxed"), "sched": N.read("schedules"), "inj": N.read("injuries"),
+            "snaps": N.read("snap_counts"), "players": N.read("players")}
+    out, att, car = ML.game_volumes(season, week, data)
+    assert att.mean(1).std(0).min() > 0.3, "the teams' strengths did not reach the simulator"
+    (W / "sims").mkdir(exist_ok=True)
+    np.savez_compressed(W / "sims" / f"volumes_{season}.npz", att=att.astype(np.int16), car=car.astype(np.int16), week=out["week"].to_numpy(), home=out["home_team"].to_numpy(), away=out["away_team"].to_numpy())
 
 
 # ------------------------------------------------------------------------------------------------ running the audit's code on them
@@ -295,6 +304,7 @@ def run_all(season: int, week: int) -> None:
         return tag, code
     if not (W / "frame.parquet").exists():
         subprocess.run([*me, "frame", str(season), str(week), *flag], env=env, check=True, cwd=ROOT)
+    subprocess.run([*me, "volumes", str(season), str(week), *flag], env=env, check=True, cwd=ROOT)
     old = f"{XGB341}:{ROOT / 'src'}:{ROOT / 'scripts'}"
     first = go(["b12"])                                                   # makes the engine table the next ones read
     with ThreadPoolExecutor(2) as ex:
