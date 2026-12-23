@@ -8,6 +8,28 @@ of a touchdown above the price's break-even. $5 flat, one bet per player and gam
 
 **2024-2025 prices carry no times**, so two books may not have been live together: not evidence that a bet was available.
 
+## Read this first (added 2026-12-23 after a fresh review; the run was not repeated)
+
+The reviewer rebuilt all six tests with separate code and got the same numbers, so **the six results stand**. Corrections:
+
+- **The 2023 rows below are wrong.** FanDuel's 2023 prices from week 16 on are bad: its middle price jumps from about +700 to
+  +3100 while DraftKings and bet365 do not move. All of the 2023 profit came from those weeks. Without them (chosen after
+  seeing the results): any good price TabFM likes 505 bets, +0.5% (page: 548, +19.9%); 3%+ above break-even 429 bets, +2.3%
+  (page: +26.0%); 5%+ above the next book 320 bets, +5.7% (page: +35.3%). In the weekly top 25, the books' list scored 51.7%
+  against TabFM's 47.1% (95% range for TabFM minus books: -8.3 to -1.2 points). The other 2023 rows and tables below still
+  include the bad prices.
+- **On the players it picked, TabFM was too confident.** 2024-2025: it said they would score 24.5% of the time, they scored
+  17.8%, and the price needed 20.4%. Scored minus said is -6.6 points (95% range -10.1 to -3.2). Across all players it priced,
+  its chances were much closer to what happened (24.8% said, 25.6% scored).
+- **"Good price" filters very little** except in the 5% rule: the best price is almost always above the other books' average.
+  In 2024-2025, 370 of the 403 players TabFM liked at the best price also passed it.
+- **2024-2025 is almost all 2025** (366 of 370 bets). 2026 is weeks 8-11 only; its ranges are too wide to mean anything.
+- **The error screen matters for the size of the loss, not the results.** Without it, 2024-2025 returns are -35.4%, -34.0% and
+  -39.1% (617, 578 and 459 bets).
+- 5,045 of 16,618 prices from 2023 were left out (no player id, or no matching regular-season game), not 2,971 as the rules say.
+- A player with only special-teams snaps is voided here, where a book would usually count a loss. The reviewer put the effect
+  at no more than about 2 points of return in 2024-2025.
+
 ## Are TabFM's yes picks accurate?
 
 Each week's likeliest scorers, TabFM's list against the books' list (their average price), among players two or more books priced.
@@ -74,9 +96,9 @@ The yes bets of each rule (good price and TabFM likes them):
 | 2026 | any good price TabFM likes | 23 | 4 | +8.5% | -252.8% to +269.7% |  | CAN'T TELL | 198% |
 | 2026 | TabFM 3%+ above break-even | 19 | 3 | +19.5% | -307.3% to +346.3% |  | CAN'T TELL | 233% |
 | 2026 | 5%+ above the next book, TabFM 3%+ | 6 | 1 | +33.3% | -563.8% to +630.4% |  | CAN'T TELL | 535% |
-| 2023, not judged | any good price TabFM likes | 548 | 141 | +19.9% | -8.2% to +48.1% |  | not judged |  |
-| 2023, not judged | TabFM 3%+ above break-even | 474 | 124 | +26.0% | -6.8% to +58.8% |  | not judged |  |
-| 2023, not judged | 5%+ above the next book, TabFM 3%+ | 367 | 97 | +35.3% | -3.1% to +73.8% |  | not judged |  |
+| 2023, wrong prices (see top) | any good price TabFM likes | 548 | 141 | +19.9% | -8.2% to +48.1% |  | not judged |  |
+| 2023, wrong prices (see top) | TabFM 3%+ above break-even | 474 | 124 | +26.0% | -6.8% to +58.8% |  | not judged |  |
+| 2023, wrong prices (see top) | 5%+ above the next book, TabFM 3%+ | 367 | 97 | +35.3% | -3.1% to +73.8% |  | not judged |  |
 
 **PASS:** 100+ bets over 10+ weeks, ahead, and it survives the correction for six tests. **NOT SHOWN:** it did not.
 **CAN'T TELL:** under 100 bets or 10 weeks. 2023 is not judged: TabFM's version was picked using 2022-2023 results.

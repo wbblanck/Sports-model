@@ -118,4 +118,7 @@ Corrected over all 892 tests that needed both (14 of them TabFM's), TabFM's clos
 **2026:** 55 rules with TabFM, 11 with enough bets, 5 of those ahead, 0 labelled Promising by the audit's rule (with TabFM and TabFM blended with the market, 0 against 1.4 expected by luck).
 Corrected over all 776 tests that needed both (12 of them TabFM's), TabFM's closest is All props (TabFM + market, weighted on earlier seasons): p 0.238 before correction, 1.00 after. The same method reproduces 141 of 141 of the audit's own corrected values.
 
-
+## Correction added 2026-12-23
+This test left out anytime TD. The reason given in the rules ("only 2026 has any of them priced by two venues") is wrong for
+anytime TD: 2023-2025 have "yes" prices at two or more books. The harness reused here drops "yes"-only prices, and Claude did
+not check. It has since been tested: `docs/props_tabfm_td.md`.
