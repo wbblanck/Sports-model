@@ -259,7 +259,7 @@ def props(c: Ctx) -> str:
             body += ('<div class="quiet"><p>No prop met all four signals in ' + ", ".join(f'{esc(g["away"])} at {esc(g["home"])}' for g in quiet) + ".</p></div>")
     out += P.section(f"Week {c.week} picks", body,
                      "<p>Tap a pick for the reasons, every venue's price and the last five games.</p><p>Until kickoff a pick can change with the next run.</p>"
-                     "<p>Backtests found the model's extreme probabilities land near 50%, so long gaps are weaker than they look.</p>", sid="week")
+                     "<p>Backtests found the model's extreme probabilities land near 50%, so long gaps are weaker than they look.</p>", sid="props-week")
     open_ = [r for r in rows if r["result"] == "pending" and not c.started(r["start_time"])]
     for r in open_:
         c.board.append({"src": "S1", "rid": f'props/pick-s1-w{r["week"]}-{r["player_id"]}-{r["market"]}', "open": f's1-w{r["week"]}-{r["player_id"]}-{r["market"]}', "key": (r["player_id"], r["market"], r["side"], float(r["line"])),
@@ -574,7 +574,7 @@ def mix(c: Ctx) -> str:
         out += P.section("Where the model and the market agree", P.chart("map", mp, f"{len(mp)} open picks placed by market EV across and model EV up. {sum(a > 0 and b > 0 for a, b, *_ in mp)} are positive on both.", "map"),
                          "<p>Each dot is an open pick at its best price. The top right corner is the only place where both checks are positive. Tap a dot for the pick.</p>")
     out += P.section(f"Week {wk}, {len(rows)} picks", P.key("Mix") + ctl + f'<div id="mixl" class="list">{lst}</div>',
-                     f'<p>Prices are from the run saved {when(max(x["run_utc"] for x in rows)) if rows else "–"} ET. The number at the right is model EV, with market EV under it.</p>', sid="week")
+                     f'<p>Prices are from the run saved {when(max(x["run_utc"] for x in rows)) if rows else "–"} ET. The number at the right is model EV, with market EV under it.</p>', sid="mix-week")
     km = c.trend["charts"][2]
     fr = Mev.forward_rows(rec, d.get("mix_best"))
     if fr.height:
@@ -616,7 +616,7 @@ def tr_name(k: str) -> tuple[str, str]:
 
 
 def frow(k: str, x: dict, name: str = "", sub: str = "", unit: str = "bets", cls: str = "") -> dict:
-    return {"name": esc(name or tr_name(k)[0]), "sub": sub or f'{x["n"]:,} {unit}, {P.record(x["W"], x["L"])}', "v": x["roi"], "lo": x["lo"], "hi": x["hi"], "thin": Pt.verdict(x) in ("thin", "none"), "cls": cls}
+    return {"name": esc(name or tr_name(k)[0]), "sub": sub or f'{x["n"]:,} {unit[:-1] if x["n"] == 1 else unit}, {P.record(x["W"], x["L"])}', "v": x["roi"], "lo": x["lo"], "hi": x["hi"], "thin": Pt.verdict(x) in ("thin", "none"), "cls": cls}
 
 
 def engine(c: Ctx) -> str:
@@ -724,6 +724,10 @@ def tabpfn(c: Ctx) -> str:
 
 # ------------------------------------------------------------------------------------------------ outliers
 
+def matchup(game) -> str:
+    return esc(" at ".join(x.strip() for x in str(game).split("@")))
+
+
 def dots(vals: list[float], span: float, step: float) -> str:
     """Every value as one dot, stacked in bins, on the same line as everything else."""
     bins: dict[int, int] = {}
@@ -791,11 +795,11 @@ def outliers(c: Ctx) -> str:
                 nxt = min(cost * (1 + gap), 0.999)
                 tr = P.edge(cost, fair, fair).replace('class="mk"', 'class="mk" hidden')
                 teams = [x.strip() for x in str(r["game"]).split("@")]
-                li += P.row(rid, str(r["side"]), "", f'{esc(r["game"])}, {short(r["starts"])}', P.american(cost), P.venue(r["venue"]), tr, f'<b>{pct(gap)}</b><small>over next best</small>')
+                li += P.row(rid, str(r["side"]), "", f'{matchup(r["game"])}, {short(r["starts"])}', P.american(cost), P.venue(r["venue"]), tr, f'<b>{pct(gap)}</b><small>over next best</small>')
                 body_ = P.dl([("Best price", f'{P.american(cost)} at {esc(r["venue"])}'), ("Next best", P.american(nxt)), ("Gap", pct(gap)), ("Pinnacle fair price", P.american(fair)), ("Edge, power method", pct(num(r["edge_power"]))),
                               ("Edge, proportional method", pct(num(r["edge_mult"]))), ("Available", f'${num(r["best_depth"]):,.0f}' if num(r["best_depth"]) is not None else "–"), ("Pinnacle move since first seen", f'{P.signed(num(r["move_pp"]), 1)} pts' if num(r["move_pp"]) is not None else "–")])
-                c.templates.append(P.details(rid, f'{esc(r["game"])} · {when(r["starts"])} ET', str(r["side"]), esc(r["kind"]), body_ + f'<p class="cap">{link("docs/outliers_live_rules.md", "Rules")}.</p>'))
-                c.search.append({"t": str(r["side"]), "s": f'{r["game"]}, outlier', "h": f"#outliers/pick-{rid}"})
+                c.templates.append(P.details(rid, f'{matchup(r["game"])} · {when(r["starts"])} ET', str(r["side"]), esc(r["kind"]), body_ + f'<p class="cap">{link("docs/outliers_live_rules.md", "Rules")}.</p>'))
+                c.search.append({"t": str(r["side"]), "s": f'{matchup(r["game"])}, outlier', "h": f"#outliers/pick-{rid}"})
                 c.board.append({"src": "Outliers", "rid": f"outliers/pick-{rid}", "open": rid, "key": ("out", i), "start": r["starts"], "away": teams[0], "home": teams[-1], "name": str(r["side"]), "team": "", "bet": esc(r["kind"]), "price": P.american(cost),
                                 "ven": r["venue"], "track": tr, "flags": ""})
                 n_open += 1
@@ -804,7 +808,7 @@ def outliers(c: Ctx) -> str:
     if rec is not None and rec.height:
         last = rec.sort("first_utc", descending=True).head(40).to_dicts()
         out += P.section("Latest recorded sides", P.table(["Side", "Game", "Best at", "Price", "Edge", "Closing value", "Recorded"],
-                         [[esc(r["side"]), esc(r["game"]), esc(r["venue"]), P.american(num(r["best_cost"])), pct(num(r["edge_power"])), pct(num(r.get("clv_power"))) if num(r.get("clv_power")) is not None else esc(r["status"]), when(r["first_utc"])] for r in last], 3),
+                         [[esc(r["side"]), matchup(r["game"]), esc(r["venue"]), P.american(num(r["best_cost"])), pct(num(r["edge_power"])), pct(num(r.get("clv_power"))) if num(r.get("clv_power")) is not None else esc(r["status"]), when(r["first_utc"])] for r in last], 3),
                          "<p>The last 40, newest first. Each side is recorded the first time it qualifies. Closing value is Pinnacle's closing fair chance over the recorded price, minus 1.</p>")
     c.records["outliers"] = {"rec": pct(s.get("mean_clv")) if s.get("graded") else "–", "open": n_open, "tag": "vs close"}
     return out + P.appendix(f'<ul class="why"><li>Venues compared: DraftKings, FanDuel, Novig, Kalshi and Polymarket US, with Pinnacle included in the next-best comparison. The 3% edge has to hold under both ways of removing the vig. {link("docs/outliers_live_rules.md", "Rules")}.</li>'
