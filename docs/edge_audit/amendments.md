@@ -50,3 +50,10 @@ kept in the repo (`cp docs/edge_audit/lock_v3.json docs/edge_audit/lock_v3b.json
 3. *Corrections to `model_inventory.psv`, which stays as locked:* the game `tabpfn_v2` and `tft_v1` are refitted once a season, not each week, and TabPFN sees the eight seasons before.
 4. *One thing that does not reproduce:* some saved `tabpfn_v2` prop forecasts (interceptions 2019 and 2024) differ from a new fit by up to 0.03 interceptions. The cause is unknown.
 5. The part 2 lock covers two scripts and the chance files. It does not cover the model code (`allmodels_*.py`, Market Hawk's `tft.py`) or the raw forecasts.
+
+**Anytime touchdowns, 2026-12-23, after Will asked why they were left out.** `methodology_v1.md` says props without a second price cannot be bet on. For anytime touchdowns that is wrong: a "yes" bet needs only the yes price. The audit dropped every
+yes-only price, so no model was tested on touchdowns, and the report did not say so. The locked file stays as written. The test has its own rules, lock and page ([anytime_td.md](anytime_td.md), `lock_anytime_td.json`, [anytime_td_results.md](anytime_td_results.md)).
+*Seen in its results:* T-props-1 and T-props-2 are the same model on touchdowns (every chance is identical), as they are on completions, passing touchdowns, interceptions and the two combined-yardage stats in the audit: they differ only where a saved set
+of example games exists for one of them. So the 55 models are 54 different ones; the correction counts 55, which is the stricter count.
+
+**A wrong DraftKings price block, checked 2026-12-23** ([wrong_price_blocks.md](wrong_price_blocks.md)). It moves no judged result by more than 0.95 points in the main tables, and nothing was Validated before or after. The audit's tables stay as run.
