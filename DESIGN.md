@@ -18,13 +18,13 @@ for a game, zero return. Right of the line is better, left is worse, and both si
 |---|---|---|---|
 | ground / sheet | `#e9edf2` / `#ffffff` | `#090e18` / `#111827` | page, and anything holding data |
 | ink / soft | `#0b1324` / `#4d586c` | `#eef2f8` / `#9ba8bd` | text, the line, the pressed state |
-| model | `#1f3fff` | `#7b93ff` | the model's view, a result right of the line, and the first series in a week-by-week chart |
+| model | `#1f3fff` | `#7b93ff` | the model's view, a result right of the line, and a model or tracker in a week-by-week chart |
 | ring | `#68758a` | `#8d9bb2` | the market |
 | win / loss | `#0f7254` / `#bb3326` | `#4fc79a` / `#ff8474` | graded results, always with ✓ or ✗ |
 | warn | `#7a4d00` on `#ffe7ae` | `#ffd27a` on `#3d2f0c` | "Unvalidated", news against a pick |
 
 The record panel is ink with light text in both themes (`#0b1324`, or `#17223b` on dark) and carries its own set of the colors above. It is the one
-heavy block on a page, so it holds the page's most important number.
+heavy block on a page, so it opens the page and holds its most important number, the rows it comes from and what qualifies it (`parts.finding`, `parts.evidence`).
 
 Color always means something and is never the only signal. No gradients, no team colors, no color per tracker.
 
@@ -36,12 +36,18 @@ On a phone the first three drop to 84, 36 and 24. Nothing under 12. No all-caps,
 ## Space and shape
 Main steps are 4, 8, 12, 16, 24, 32 and 56; a control may sit 2 px off a step to line up its text. Data sheets have 8 to 10 px corners, controls 6. Hairlines separate rows; only a menu floats, so only a menu has a shadow.
 
+## Tables, lists and lines
+On a phone a table row stacks into its name and labelled figures (`parts.table`); a few short columns that are read down stay a table (`tight`). A list over about
+30 rows shows the first ones and a "Show all" button (`data-cap`), and a filter shows every match up to that number. Up to three lines share a chart; four or
+more get one small chart each on the same scale. Venues are always grey.
+
 ## Controls
 Buttons and selects are 40 px or taller, 44 on a phone. Every one has hover, pressed, focus and (where it can be off) disabled states.
 One solid button per page: "Refresh now". A whole pick row is a button and opens the same details panel everywhere.
 
 ## Motion
-Marks grow out of the line when a page opens, a filter changes or a pick is opened (0.5 to 0.9 s, once). Panels slide in (0.28 s). Nothing loops and no graded number counts up.
+Marks grow out of the line when they come into view, a filter changes or a pick is opened (0.5 to 0.9 s, once). Going to another page slides the menu
+marker and carries the dark panel across (0.4 s); old text is gone before new text appears, so two pages never overlap. Panels slide in (0.28 s). Nothing loops and no graded number counts up.
 "Calm" in Settings and the system's reduced-motion setting turn all of it off.
 
 ## Words

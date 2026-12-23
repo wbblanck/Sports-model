@@ -20,7 +20,14 @@ screenshots at 1440 and 390 px in both themes, and loses on none of them.
 | 6 | The 20-point check: five reviewers, about 40 defects, one pass of fixes (list below) | Yes |
 | 7 | On a phone the first bet starts on the first screen: shorter intro, and the key moves under the list | Yes, stronger on 1 and 4 |
 
-Rounds stopped at 7: the next ideas (a tinted ground, a taller opening panel) changed taste, not any of the five answers.
+| 8 | Engine, Agreement, Prop types, Trends and TabPFN open with their main finding on the dark panel, caveats inside it. TabPFN says which week it covers | Yes, stronger on 1, 2 and 3 |
+| 9 | Phone tables stack into a name and labelled figures. Only the by-prop heat map still scrolls sideways | Yes, stronger on 4 |
+| 10 | Long lists show their first rows and a button for the rest; Props mix can be filtered to one game. Props mix on a phone went from 15,852 to about 9,000 px, Outliers from 5,058 to about 3,200 | Yes, stronger on 1 and 4 |
+| 11 | Marks grow as they scroll into view, not only at the top. Changing page slides the menu marker and carries the dark panel over | Yes, stronger on 3 |
+| 12 | Four or more lines become one small chart each on a shared scale. Venues are grey in every chart, as the market is elsewhere. Dot labels avoid other dots | Yes, stronger on 1 and 5 |
+
+Tried and dropped along the way: section headings above the round 8 panels (they pushed the finding off a phone's first screen), one label above every
+figure in long phone tables (twice as long to scroll), and a cross-fade between pages (two pages of text overlapped for a moment).
 
 ## What the 20-point check changed
 - **Words.** Caveats that the first rounds had dropped are back: "none is a recommendation" on every page, "descriptive, no verdict yet" on weather, the

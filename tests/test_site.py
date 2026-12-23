@@ -127,3 +127,22 @@ def test_interim_week_range_repeats():
     import polars as pl
     d = pl.DataFrame({"week": [1, 1, 2, 3, 3, 4, 5], "result": list("WLWLWLW"), "units": [0.9, -1.0, 0.8, -1.0, 1.1, -1.0, 0.7]})
     assert D.week_ci(d) == D.week_ci(d.sample(fraction=1, shuffle=True, seed=3).sort("week", descending=True))
+
+
+def test_every_model_page_opens_with_its_finding(panes):
+    for t in ("engine", "agreement", "proptypes", "trends", "tabpfn"):
+        first = panes[t].index('class="ev')
+        assert 'class="rec"' in panes[t][first:first + 400], t
+        assert first < (panes[t].index("<h2") if "<h2" in panes[t] else 10**9), t
+
+
+def test_game_filters_match_the_games_on_the_page(doc, panes):
+    for t in ("board", "mix"):
+        opts = set(re.findall(r'<option value="([^"]+)">[A-Z]{2,3} at ', panes[t]))
+        assert opts and opts == set(re.findall(r'data-g="([^"]+)"', panes[t])), t
+
+
+def test_stacked_tables_carry_their_labels():
+    t = P.table(["Name", "Bets"], [["a", "1"]] * 9, cap=4)
+    assert t.count('data-l="Bets"') == 9 and 'data-cap="4"' in t
+    assert "data-cap" not in P.table(["Name", "Bets"], [["a", "1"]] * 5, cap=4)          # no button for one more row

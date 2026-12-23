@@ -546,7 +546,7 @@ def mix(c: Ctx) -> str:
     up, mk, both = sum(x["_mev"] > 0 for x in rows), sum(x["_kev"] > 0 for x in rows), sum(x["_mev"] > 0 and x["_kev"] > 0 for x in rows)
     books = sorted({x["_book"] for x in rows}, key=lambda b: (b != "DraftKings", b))
     ctl = ('<div class="ctl" data-list="mixl">' + P.seg("chk", [("all", f"All <i>{len(rows)}</i>"), ("model", f"Model EV above 0 <i>{up}</i>"), ("market", f"Market EV above 0 <i>{mk}</i>"), ("both", f"Both <i>{both}</i>")], "Checks") + '<div class="flt">'
-           + '<label class="sel">Game <select data-sel="game"><option value="all">All games</option>' + "".join(f'<option value="{esc(k)}">{esc(k.replace("@", " at "))}</option>' for k in dict.fromkeys(f'{x["away"]}@{x["home"]}' for x in sorted(rows, key=lambda x: x["start_time"]))) + "</select></label>"
+           + '<label class="sel">Game <select data-sel="game"><option value="all">All games</option>' + "".join(f'<option value="{esc(a)}{esc(h)}">{esc(a)} at {esc(h)}</option>' for a, h in dict.fromkeys((x["away"], x["home"]) for x in sorted(rows, key=lambda x: x["start_time"]))) + "</select></label>"
            + '<label class="sel">Best price at <select data-sel="book"><option value="all">Any venue</option>' + "".join(f'<option value="{esc(b)}">{esc(b)}</option>' for b in books) + "</select></label>"
            + '<label class="sel">Edge <select data-sel="min"><option value="-99">Any</option>' + "".join(f'<option value="{k}">{k}+ pts</option>' for k in (0, 1, 2, 3, 4)) + "</select></label>"
            + '<label class="sel">Priced at <select data-sel="at"><option value="best">Best price</option><option value="dk">DraftKings</option></select></label>'
