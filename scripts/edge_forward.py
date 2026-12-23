@@ -197,7 +197,9 @@ def record(season: int) -> int:
 
 
 def ledger() -> pl.DataFrame:
-    return pl.concat([pl.read_csv(f, infer_schema_length=None) for f in sorted(HOME.glob("bets_*.csv"))], how="diagonal_relaxed")
+    b = pl.concat([pl.read_csv(f, infer_schema_length=None) for f in sorted(HOME.glob("bets_*.csv"))], how="diagonal_relaxed")
+    empty = [c for c in b.columns if c.startswith(("clv", "close_")) or c in ("y", "profit")]     # before the first graded game these columns are empty and read as text
+    return b.with_columns(pl.col([c for c in empty if c != "close_utc"]).cast(pl.Float64))
 
 
 def report(final: dict | None = None) -> None:

@@ -167,3 +167,15 @@ def test_unknown_weather_is_dry_and_other_gaps_stop_the_run():
     assert out["wx_precip"][201] == 0 and out["wx_precip"][200] is None and out["wx_precip"][0] is None      # only the coming week is filled
     with pytest.raises(AssertionError, match="elo"):
         EW.dry_until_known(g.with_columns(pl.when(pl.col("game_week") == 16).then(None).otherwise(pl.col("elo")).alias("elo")), 2026, 16)
+
+
+def test_the_report_works_before_any_game_is_graded(tmp_path, monkeypatch):
+    EF = recorder()
+    b = pl.DataFrame({"rule": ["F4"], "season": [2026], "week": [16], "game_id": ["g"], "market": ["rec"]}).with_columns(
+        [pl.lit(None, dtype=t).alias(c) for c, t in (("result", pl.Utf8), ("profit", pl.Float64), ("y", pl.Float64), ("clv", pl.Float64), ("clv_all", pl.Float64), ("clv_pinnacle", pl.Float64), ("close_utc", pl.Utf8))])
+    b.write_csv(tmp_path / "bets_2026.csv")
+    monkeypatch.setattr(EF, "HOME", tmp_path)
+    monkeypatch.setattr(EF, "DOC", tmp_path / "r.md")
+    monkeypatch.setattr(EF, "without_forecast", lambda now: [])
+    EF.report()
+    assert "| F4: outlier price and TabPFN | 1 | 0-0 | 0 | 1 | +$0.00 | none yet | none yet | 0 |" in (tmp_path / "r.md").read_text()
