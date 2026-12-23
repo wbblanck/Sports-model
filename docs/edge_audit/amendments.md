@@ -17,3 +17,6 @@ runs them with the locked version 2 code and no blended models. No rule, price o
 4. *New tables:* one correction over every universe together (`scripts/edge_all.py`), because version 2 corrected each universe on its own.
 
 Every universe is run again as version 3. Version 2's files stay, and the report says where the two differ.
+
+**Part 2 additions, 2026-12-23, before any part 2 result.** Market Hawk's `bias2` for spreads and totals was on the model list but had no saved forecasts, and part 1 left it out without saying so.
+It is rebuilt from ridge_v3's saved forecasts (its own recipe) and runs with part 2.

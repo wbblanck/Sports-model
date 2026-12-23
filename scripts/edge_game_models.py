@@ -119,6 +119,20 @@ def blends(d: pl.DataFrame) -> list[pl.DataFrame]:
     return out
 
 
+def bias2(d: pl.DataFrame) -> pl.DataFrame:
+    """Market Hawk's bias2 (its tweaks/eval_tweaks.py): ridge_v3 plus its own mean miss over the two seasons before and this season's earlier weeks. Left out of part 1 by
+    mistake (no saved file), so it runs with part 2 (docs/edge_audit/amendments.md)."""
+    y = pl.read_parquet("/tmp/gm/schedules.parquet").select("game_id", pl.col("result").cast(pl.Float64).alias("_m"), pl.col("total").cast(pl.Float64).alias("_t"))
+    x = d.filter(pl.col("model") == "mh ridge_v3", pl.col("game_id") < "2025").select("game_id", "margin", "total").join(y, on="game_id")
+    x = x.with_columns(pl.col("game_id").str.slice(0, 4).cast(pl.Int64).alias("s"), pl.col("game_id").str.slice(5, 2).cast(pl.Int64).alias("w"))
+    out = []
+    for (s, w), g in x.filter(pl.col("s") >= 2015).group_by(["s", "w"], maintain_order=True):
+        past = x.filter(pl.col("s") >= s - 2, (pl.col("s") < s) | ((pl.col("s") == s) & (pl.col("w") < w)))
+        a, b = past.select((pl.col("_m") - pl.col("margin")).mean().alias("a"), (pl.col("_t") - pl.col("total")).mean().alias("b")).row(0)
+        out.append(g.select(pl.lit("mh bias2").alias("model"), "game_id", pl.col("margin") + a, pl.col("total") + b))
+    return pl.concat(out)
+
+
 def average(d: pl.DataFrame) -> pl.DataFrame:
     """The plain average of every model with a forecast, one vote each; needs 10 or more."""
     x = d.group_by("game_id").agg(pl.col("margin").mean(), pl.col("total").mean(), pl.col("margin").count().alias("a"), pl.col("total").count().alias("b"))
@@ -126,7 +140,7 @@ def average(d: pl.DataFrame) -> pl.DataFrame:
 
 
 SLOW = ("tabpfn", "tft")                                  # part 2 of the audit, except the weekly TabPFN whose forecasts were already saved
-WITH_SLOW = ("mh c1", "mh c2", "mh c3", "mh c6", "mh r_tft", "mh r_lgbm_tft")
+WITH_SLOW = ("mh bias2", "mh c1", "mh c2", "mh c3", "mh c6", "mh r_tft", "mh r_lgbm_tft")
 
 
 def part2_model(n: str) -> bool:
@@ -168,7 +182,7 @@ def combine(mh: str, tw: str, part2: str = "") -> None:
     f += research(Path(tw))
     d = pl.concat(f).with_columns(pl.col("margin", "total").fill_nan(None)).filter(pl.col("margin").is_not_null() | pl.col("total").is_not_null())
     d = d.unique(["model", "game_id"], keep="first", maintain_order=True)
-    d = pl.concat([d, *blends(d)])
+    d = pl.concat([d, *blends(d), bias2(d)])
     slow = pl.col("model").map_elements(part2_model, return_dtype=pl.Boolean)
     d = d.filter(slow) if part2 else d.filter(~slow)
     if not part2:
