@@ -95,7 +95,7 @@ function total(f) {
   const d = f._d || (f._d = JSON.parse(f.dataset.line)), E = d.p[d.p.length - 1], fm = FMT[d.u]; let at = [0, 0];
   if (!TR) { f.textContent = f.getAttribute("aria-label"); return; }
   f.addEventListener("pointermove", e => { at = [e.clientX, e.clientY]; }, {capture: true, passive: true});
-  TR.plot(f, {x: [0, E[0]], lines: [{p: d.p, on: true, c: E[1] >= 0 ? UP : DN}], level: null, base: 0, vol: d.v, exp: d.e, expName: "", expC: "var(--soft2)", volName: "Bars: each week", fmt: fm, pad: .3, anim: f._w ? 0 : 900, ticks: d.t,
+  TR.plot(f, {x: [0, E[0]], lines: [{p: d.p, on: true, c: E[1] >= 0 ? UP : DN}], level: null, base: 0, vol: d.v, exp: d.e, expName: "", expC: "var(--soft2)", volName: d.nm ? `Bars: ${d.nm}, each week` : "Bars: each week", volShort: d.nm ? d.nm + " each week" : "Each week", fmt: fm, pad: .3, anim: f._w ? 0 : 900, ticks: d.t,
     grid: (lo, hi) => { const n = nice(lo, hi, 5), o = []; for (let v = Math.ceil(lo / n.s) * n.s; v <= hi; v += n.s) o.push([v, Math.abs(v) < 1e-9 ? "0" : d.u === "$" ? fm(v) : sgn(v, dp(n.s))]); return o; },
     say: i => { const l = d.l[i - 1]; if (i < 1 || !l) return hide(); tipAt(at[0], at[1], [`${l[1]}, week ${l[0]}`, `${fm(l[2])} in this game`, `${fm(d.p[i][1])} so far`]); }});
 }
@@ -167,7 +167,7 @@ function draw(p, force) {
 /* a tracker's name in the heat map opens its rows below */
 document.addEventListener("click", e => { const b = e.target.closest("[data-pickt]"); if (!b) return; const s = $("[data-tracker]", b.closest(".pane")); s.value = b.dataset.pickt; s.dispatchEvent(new Event("change", {bubbles: true})); s.closest(".sec").scrollIntoView({behavior: calm() ? "auto" : "smooth"}); s.focus({preventScroll: true}); });
 /* a map wider than the screen fades at its edge and says that it scrolls */
-function wide(p) { $$(".hm", p).forEach(h => { if (!h.clientWidth) return; const on = () => h.classList.toggle("cut", h.scrollWidth - h.clientWidth - h.scrollLeft > 4); on(); h.nextElementSibling.classList.toggle("far", h.scrollWidth > h.clientWidth + 4); h.onscroll = on; }); }
+function wide(p) { $$(".hm,.tbl", p).forEach(h => { if (!h.clientWidth) return; const on = () => h.classList.toggle("cut", h.scrollWidth - h.clientWidth - h.scrollLeft > 4); on(); if (h.matches(".hm")) h.nextElementSibling.classList.toggle("far", h.scrollWidth > h.clientWidth + 4); h.onscroll = on; }); }
 /* a page is shown: its strip scrolls to its name, its note goes to the top bar */
 function show(p) {
   const n = $(".mn [aria-current]", p), s = $(".mn", p), note = document.getElementById("note"); if (n && s.scrollWidth > s.clientWidth) s.scrollLeft = n.offsetLeft - 60;

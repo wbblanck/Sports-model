@@ -94,7 +94,7 @@ def mix(c: Ctx) -> str:
            + U.pickone("game", "Game", [("all", "All games"), ("up", "Still to come")] + [(a + h, f"{esc(a)} at {esc(h)}") for a, h in games]) + U.pickone("book", "Best price at", [("all", "Any book")] + [(b, esc(b)) for b in books])
            + U.pickone("min", "Edge", [("-99", "Any")] + [(str(k), f"{k}% or more") for k in range(5)]) + U.pickone("at", "Priced at", [("best", "Best price"), ("dk", "DraftKings")])
            + U.pickone("nv", "Quoted by", [("0", "Any number")] + [(str(k), f"{k} or more") for k in range(2, max([x["_nv"] for x in rows] or [1]) + 1)])
-           + U.pickone("sort", "Sort", [("game", "Game"), ("edge", "Edge at best price"), ("dk", "Edge at DraftKings"), ("mev", "Model EV"), ("kev", "Market EV")], "data-sort") + '</div></div><p class="nt" aria-live="polite" data-cnt="mixl"></p>')
+           + U.pickone("sort", "Sort", [("game", "Game"), ("edge", "Best-price edge"), ("dk", "DraftKings edge"), ("mev", "Model EV"), ("kev", "Market EV")], "data-sort") + '</div></div><p class="nt" aria-live="polite" data-cnt="mixl"></p>')
     out = ""
     by: dict[tuple, list[dict]] = {}
     span = max([0.04] + [abs(v - x["_cost"]) for x in rows for v in (x["_p"], x["_fair"]) if v is not None])

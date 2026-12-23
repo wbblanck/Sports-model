@@ -36,6 +36,7 @@ screenshots at 1440 and 390 px in both themes, and loses on none of them.
 | 19 | Pick details in the same colors with the player's photo; a whole record row opens its page; every page readable without scripts; 34 more player photos; a third of the old styles removed | Yes |
 | 20 | Outliers says what each number counts and can show only sides with a closing price; Engine shows one engine at a time; a tracker's name in the Prop types map opens its props; the order of Spreads is in the address; dashed yellow lines darker in the day theme | Yes |
 | 21 | After an independent review (all nine pages scored above the original, six faults to fix): chart legends match their lines, an arrowhead where a range runs past the scale, the Prop types map fits a 1,440 px screen and says when it scrolls, names and quarterback news no longer cut off, the market's line named on a spread, a visible key and knots on Weather totals. Spreads shows its season beside the open game | Yes |
+| 22 | After a second review (the six faults confirmed fixed, two new ones found): the Spreads season chart is drawn again when another game opens, the Props mix filters are wide enough for every choice, bars name whose they are, wide tables fade at the edge | Yes |
 
 Tried and dropped along the way: section headings above the round 8 panels (they pushed the finding off a phone's first screen), one label above every
 figure in long phone tables (twice as long to scroll), and a cross-fade between pages (two pages of text overlapped for a moment).

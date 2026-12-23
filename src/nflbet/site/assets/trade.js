@@ -216,8 +216,8 @@ function plot(box, o) {
   let ty = m ? y(e[1]) : -99, ly = o.level == null ? -99 : y(o.level);
   if (m && o.level != null && Math.abs(ty - ly) < 23) { const c = (ty + ly) / 2, u = ty <= ly ? -1 : 1; ty = c + u * 11.5; ly = c - u * 11.5; }
   let s = o.grid(lo, hi).map(v => { const yy = y(v[0]); return `<path d="M${L} ${yy.toFixed(1)}H${W - Rr + 4}" stroke="var(--hair)"/>` + (Math.min(Math.abs(yy - ty), Math.abs(yy - ly), o.exp ? Math.abs(yy - y(o.exp[o.exp.length - 1][1])) : 99) < 19 ? "" : `<text x="${W - Rr + 12}" y="${(yy + 4.5).toFixed(1)}">${v[1]}</text>`); }).join("");
-  s += o.ticks.map((t, i) => `<text x="${x(t[0]).toFixed(1)}" y="${H - 6}" text-anchor="${i === o.ticks.length - 1 ? "end" : "start"}">${t[1]}</text>`).join("");
-  if (o.vol && o.volName) s += `<text x="${(L + (W - L - Rr) / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${W < 330 ? o.volName.slice(6).replace(/^e/, "E") : o.volName}</text>`;
+  s += o.ticks.map((t, i) => `<text x="${x(t[0]).toFixed(1)}" y="${H - 6}" text-anchor="${i === o.ticks.length - 1 ? "end" : "start"}">${i && W < 260 ? t[1].replace("Week ", "") : t[1]}</text>`).join("");
+  if (o.vol && o.volName) s += `<text x="${(L + (W - L - Rr) / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${W < 420 ? o.volShort || o.volName : o.volName}</text>`;
   if (m && o.level != null) { const g = o.good ? UP : DN, a = y(e[1]), z = y(o.level); s += `<defs><linearGradient id="${uid}p" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${a.toFixed(1)}" y2="${z.toFixed(1)}"><stop stop-color="${g}" stop-opacity=".42"/><stop offset="1" stop-color="${g}" stop-opacity=".04"/></linearGradient></defs><path class="ar" d="${step(m.p)}V${z.toFixed(1)}H${x(m.p[0][0]).toFixed(1)}Z" fill="url(#${uid}p)"/>`; }
   o.lines.filter(l => !l.on).forEach(l => { s += `<path d="${step(l.p)}${l.p.length > 1 ? "" : "h6"}" fill="none" stroke="var(--ax)" stroke-width="2"/>`; });
   if (m && o.base != null) { const yb = y(o.base).toFixed(1), d = step(m.p), half = (id, a, b, c) => `<defs><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${id.endsWith("above") ? T : b}" y2="${yb}"><stop stop-color="${c}" stop-opacity=".6"/><stop offset="1" stop-color="${c}" stop-opacity=".06"/></linearGradient></defs><clipPath id="${id}"><rect x="0" y="${a}" width="${W}" height="${Math.max(0, b - a)}"/></clipPath><g clip-path="url(#${id})"><path d="${d}V${yb}H${x(m.p[0][0]).toFixed(1)}Z" fill="url(#${id}g)" class="ar"/><path class="draw" pathLength="1" d="${d}" fill="none" stroke="${c}" stroke-width="2.5"/></g>`; s += `<path d="M${L} ${yb}H${W - Rr + 4}" stroke="var(--ax)"/>` + half(uid + "above", 0, +yb, UP) + half(uid + "below", +yb, H - B + 8, DN); }
@@ -268,7 +268,7 @@ function props() {
 function drawEq(anim = 900) {
   const box = document.getElementById("eq"); if (!box) return;
   const E = D.props.eq, pts = [[0, 0], ...E.map((q, i) => [i + 1, q[4]])], mvEl = document.getElementById("mv"), base = mvEl.innerHTML, ticks = [[0, "Week " + E[0][0]], [E.length, "Week " + E[E.length - 1][0]]];
-  plot(box, {x: [0, E.length], lines: [{p: pts, on: true, c: D.props.units >= 0 ? UP : DN}], level: null, base: 0, vol: E.map(q => q[3]), volName: "Bars: each pick", exp: [[0, 0], ...E.map((q, i) => [i + 1, q[5]])], fmt: v => sgn(v, 2), grid: (lo, hi) => { const o = [], g = [.5, 1, 2, 5].find(q => (hi - lo) / q <= 6) || 10; for (let v = Math.ceil(lo / g) * g; v <= hi; v += g) if (Math.abs(v - D.props.units) > g * .3 && Math.abs(v - E[E.length - 1][5]) > g * .3) o.push([v, v === 0 ? "0" : sgn(v, g < 1 ? 1 : 0)]); return o; }, ticks, pad: .3, dots: false, anim,
+  plot(box, {x: [0, E.length], lines: [{p: pts, on: true, c: D.props.units >= 0 ? UP : DN}], level: null, base: 0, vol: E.map(q => q[3]), volName: "Bars: each pick", volShort: "Each pick", exp: [[0, 0], ...E.map((q, i) => [i + 1, q[5]])], fmt: v => sgn(v, 2), grid: (lo, hi) => { const o = [], g = [.5, 1, 2, 5].find(q => (hi - lo) / q <= 6) || 10; for (let v = Math.ceil(lo / g) * g; v <= hi; v += g) if (Math.abs(v - D.props.units) > g * .3 && Math.abs(v - E[E.length - 1][5]) > g * .3) o.push([v, v === 0 ? "0" : sgn(v, g < 1 ? 1 : 0)]); return o; }, ticks, pad: .3, dots: false, anim,
     say: i => { const q = E[i - 1]; mvEl.innerHTML = i < 1 || !q ? base : `<b class="${color(q[3])}">${sgn(q[3], 2)}</b> ${esc(q[1])}, ${esc(q[2])}, week ${q[0]}`; }});
 }
 
@@ -304,7 +304,7 @@ function spreads() {
 function drawSpreads(anim = 900) {
   const box = document.getElementById("eqs"); if (!box) return;
   const E = D.ats.eq, mv = document.getElementById("mv2");
-  plot(box, {x: [0, E.length], lines: [{p: [[0, 0], ...E.map((q, i) => [i + 1, q[3]])], on: true, c: D.ats.units >= 0 ? UP : DN}], level: null, base: 0, vol: E.map(q => q[2]), volName: "Bars: each game", fmt: v => sgn(v, 2), pad: .3, anim, ticks: [[0, "Week " + E[0][0]], [E.length, "Week " + E[E.length - 1][0]]],
+  plot(box, {x: [0, E.length], lines: [{p: [[0, 0], ...E.map((q, i) => [i + 1, q[3]])], on: true, c: D.ats.units >= 0 ? UP : DN}], level: null, base: 0, vol: E.map(q => q[2]), volName: "Bars: each game", volShort: "Each game", fmt: v => sgn(v, 2), pad: .3, anim, ticks: [[0, "Week " + E[0][0]], [E.length, "Week " + E[E.length - 1][0]]],
     grid: (lo, hi) => { const o = [], g = [1, 2, 5].find(q => (hi - lo) / q <= 6) || 10; for (let v = Math.ceil(lo / g) * g; v <= hi; v += g) o.push([v, v === 0 ? "0" : sgn(v, 0)]); return o; },
     say: i => { const q = E[i - 1]; mv.innerHTML = i < 1 || !q ? "" : `<b class="${color(q[2])}">${sgn(q[2], 2)}</b> ${esc(q[1])}, week ${q[0]}`; }});
 }
@@ -425,7 +425,7 @@ wideQ.addEventListener("change", () => { if (!shownAs) return; shownAs = page();
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (!shownAs) return; if (R) paint(); drawMap(); drawPick(0); drawEq(0); drawSpreads(0); }, 120); });
 setInterval(() => document.querySelectorAll("[data-left]").forEach(e => { e.textContent = left(e.dataset.left); }), 2e4);
 
-const side = anim => { const p = cur(), m = document.getElementById("mid"), r = document.getElementById("rt"), x = document.createElement("div"); x.innerHTML = panes(p); m.innerHTML = x.children[0].innerHTML; r.innerHTML = x.children[1].innerHTML; m.scrollTop = 0; drawPick(anim); };
+const side = anim => { const p = cur(), m = document.getElementById("mid"), r = document.getElementById("rt"), x = document.createElement("div"); x.innerHTML = panes(p); m.innerHTML = x.children[0].innerHTML; r.innerHTML = x.children[1].innerHTML; m.scrollTop = 0; drawPick(anim); drawSpreads(0); };
 function select(key) {
   S.pick = key; S.open = false; S.book = ""; save();
   main.querySelectorAll(".r").forEach(e => e.dataset.pick === key ? e.setAttribute("aria-current", "true") : e.removeAttribute("aria-current"));

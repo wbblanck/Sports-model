@@ -98,7 +98,8 @@
 .ui .hm th button{display:block;width:100%;min-height:40px;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:var(--off);text-underline-offset:3px}
 .ui .hm th button span{display:block;font-size:13px;font-weight:450;color:var(--soft)}
 .ui .hm th[scope=row]>span:not(.lamps){display:block;font-size:13px;font-weight:450;color:var(--soft)}
-.ui .hm.cut{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent)}
+.ui :is(.hm,.tbl).cut{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent)}
+.ui .tbl.cut{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 .ui .hs{display:none}
 .ui .far .hs{display:inline;color:var(--ink)}
 .ui .hm td{min-width:54px;height:44px;padding:4px 2px;text-align:center;border-radius:3px;background:var(--band)}
@@ -211,6 +212,7 @@
 /* a panel decides by its own width: one line per row when there is room, two when there is not */
 .eight .cols>div{container-type:inline-size}
 @container (max-width:599px){
+.ui .bs em:not(.mx){display:none}
 .ui .tbl th,.ui .tbl td{padding-left:10px}
 .ui .tbl.le :is(th,td):nth-child(4),.ui .mb{display:none}
 .ui .tbl th button::after{margin-left:3px}
@@ -233,8 +235,11 @@
 .ui .pkh span{text-align:right}
 .ui .pkh .n{grid-column:1/3!important;text-align:left}
 }
+@container (min-width:1100px){
+.ui .ctl .flt{grid-template-columns:repeat(6,1fr)}
+}
 @media(min-width:700px){
-.ui .flt{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+.ui .flt{grid-template-columns:repeat(3,1fr)}
 .ui .flt label:only-child{max-width:320px}
 .ui #weeks .flt{grid-template-columns:160px 160px}
 }

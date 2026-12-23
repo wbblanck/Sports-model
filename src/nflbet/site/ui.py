@@ -68,6 +68,8 @@ def facts(items: list[tuple[str, str]]) -> str:
 def line(payload: dict, label: str, cls: str = "", name: str = "") -> str:
     """A running total the script draws (TRADE.plot). `name`: what the solid line is (green above zero, red below), when a second line is drawn. p: points, v: bars [from, to, value], e: a second dashed line and en: its name, t: ticks, l: what each point is."""
     key = f'<p class="nt lgd"><span><i class="ud"></i>{esc(name)}</span><span><i class="ds"></i>{esc(payload["en"])}</span></p>' if payload.get("e") else ""
+    if payload.get("e"):
+        payload["nm"] = name.removeprefix("At ")
     return key + f'<div class="pc {cls}" data-line="{P.data_attr(payload)}" role="img" aria-label="{esc(label)}"><noscript>{esc(label)}</noscript></div>'
 
 

@@ -291,3 +291,10 @@ def test_unread_sources_say_so_without_an_age(data):
     c = tabs.Ctx(data, NOW)
     c._trend = {**c.trend, "fresh": [{"name": "Props mix run", "at": None, "age": None, "stale": True}]}
     assert "never" in more.trends(c)
+
+
+def test_opening_another_spread_redraws_its_season_chart():
+    """The right column is rebuilt with the pick, so both of its charts have to be drawn again."""
+    js = (Path(more.__file__).parent / "assets" / "trade.js").read_text()
+    side = next(x for x in js.split("\n") if x.startswith("const side = "))
+    assert "drawPick(" in side and "drawSpreads(" in side
