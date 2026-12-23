@@ -449,11 +449,22 @@ def stage_report() -> None:
             return f"{i['scores'][c]:.4f} ({t[f'{m}|{c}']['verdict']})"
         L.append(f"| {NAMES[m]} | {i['arm']} | {i['rows']:,} | {i['tabfm']:.4f} | {cell('baseline')} | {cell('engine')} | {cell('T-props-2')} | {i['rank']} of {i['ranked_among']} |")
     L += ["", "In brackets: TabFM's verdict against that column. Rank counts TabFM and every model of the 2026-12-22 run that forecast all of",
-          "the same rows; it is not a test.", "", "## Differences (TabFM minus the other, negative = TabFM better)", "",
+          "the same rows; it is not a test.", "",
+          "**What the engine column does not show.** Engine B-1.1 is the engine compared in rush attempts, rushing yards, receptions,",
+          "receiving yards and the two combined markets. Two of its inputs are built from which players went on to play, which nobody",
+          "knows before kickoff and which TabFM does not get. So those gaps overstate how far TabFM is behind an engine that could be used",
+          "live. The table \"The newer engine, B-1.2\" below compares with an engine that does not have those inputs. In the other markets",
+          "compared with Engine A-1.0, A-1.0 knows the game-day active list, while TabFM has a projected one.", "",
+          "**Rows:** 2024-2025 weeks 2-18, players listed for the game who played. That is why the baseline and engine averages here",
+          "differ from those in `docs/props_all_models_test.md`. These two seasons had already been used to test the other models.", "", "## Differences (TabFM minus the other, negative = TabFM better)", "",
           "| Market | Compared with | Difference | 95% range | p |", "|---|---|---|---|---|"]
     for k, x in t.items():
         m, c = k.split("|")
         L.append(f"| {NAMES[m]} | {'TabPFN' if c == 'T-props-2' else 'engine' if c == 'engine' else 'baseline'} | {x['mean']:+.4f} | {x['lo']:+.4f} to {x['hi']:+.4f} | {x['p']:.5f} |")
+    chk = json.loads((BT / "props_tabfm_b12_check.json").read_text())["tabfm_vs_b12"]
+    L += ["", "## The newer engine, B-1.2, on the same rows (added after the results, not a test)", "",
+          "| Market | TabFM | B-1.2 | B-1.1 | TabFM minus B-1.2 | 95% range |", "|---|---|---|---|---|---|"]
+    L += [f"| {NAMES[m]} | {x['tabfm']:.4f} | {x['b12']:.4f} | {x['b11']:.4f} | {x['tabfm_minus_b12']:+.4f} | {x['lo']:+.4f} to {x['hi']:+.4f} |" for m, x in chk.items()]
     L += ["", "## 2022-2023 (exploration: how each version was chosen, not a result)", "",
           "| Market | Rows | F-reg | F-cls | F-avg | Frozen | TabPFN | Baseline |", "|---|---|---|---|---|---|---|---|"]
     for m in MARKETS:
@@ -462,7 +473,7 @@ def stage_report() -> None:
         L.append(f"| {NAMES[m]} | {v['rows_2022_23']:,} | {s['F-reg']:.4f} | {s['F-cls']:.4f} | {s['F-avg']:.4f} | {v['arm']} | {s['T-props-2']:.4f} | {s['baseline']:.4f} |")
     L += ["", "F-reg: TabFM's one number plus its own past misses. F-cls: TabFM's chances of up to 10 outcome classes. F-avg: the average of the two.",
           "", "## Checks", "",
-          f"- Leak check (context outcomes shuffled): {sum(v['passed'] for v in fz['placebo'].values())} of {len(fz['placebo'])} market and version cells passed.",
+          f"- Shuffled-outcome check on 2022-2023 (catches leaking through the examples TabFM learns from, not through a row's own inputs): {sum(v['passed'] for v in fz['placebo'].values())} of {len(fz['placebo'])} market and version cells passed.",
           f"- Outcomes revised by nflverse since the 2026-12-22 run (scored on that run's numbers): {sum(i['revised_outcomes'] for i in res['markets'].values())} rows.",
           "", "## Smallest difference the test could detect (80% power, first Holm step), from 2022-2023", "",
           "| Market | vs baseline | vs TabPFN |", "|---|---|---|"]

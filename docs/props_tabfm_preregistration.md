@@ -109,3 +109,14 @@ before, gave the recorded scores (largest gap 0.03%).
 Rebuilding the tables with 2024-2025 added changed inputs of a few 2018-2021 context rows (2 of 3,475 rushing rows: the list
 share). As "the context never changes between seasons", TabFM (and TabPFN on the nine markets without a frozen context file) read
 the 2022-2023 build's context rows in the confirm. Outcomes of the context rows were identical.
+
+## Amendment 3 (2026-12-23, after the confirm; no score or verdict changes)
+From the fresh reviewer's pass, which reproduced all 44 verdicts with its own code.
+- "B-1.1 has one input built from who played" was wrong: it has two (`active_share` and `log_expected`).
+- The check that recorded baseline and engine means reproduce was not in the confirm code. It is now in
+  `scripts/props_tabfm_check.py` and was run after the confirm: all matched.
+- The same script sets TabFM beside Engine B-1.2, which has no who-played input, in the six markets compared with B-1.1.
+  Added after the results were seen: descriptive only, no verdict, not part of the family of 44.
+- Amendment 2 named 2 rushing rows. The same build difference also touched tds, long_rush and rush_rec_yds inputs
+  (no outcome changed).
+
