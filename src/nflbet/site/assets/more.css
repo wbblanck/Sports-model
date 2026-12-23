@@ -19,6 +19,7 @@
 .ui .duo>.un{margin-left:-24px;margin-bottom:-12px}
 .ui .big b,.ui .big{font-weight:650}
 .ui h2.ph{padding:18px var(--pad) 0}
+.ui .why a,.ui .tip a{padding:4px 0}
 .ui .nt a,.ui .why a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ring)}
 .ui .nt b{color:var(--ink)}
 .ui .st.n2{grid-template-columns:1fr 1fr}
@@ -28,6 +29,8 @@
 /* a bar from break-even, with the 95% range as a thin line */
 .ui .fos{list-style:none}
 .ui .fo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:10px var(--pad)}
+.ui .fos .fo{position:relative}
+.ui .fo .n>a::after{content:"";position:absolute;inset:0}
 .ui .fos .fo+.fo{border-top:1px solid var(--hair)}
 .ui .fo .n>a,.ui .fo .n>b{display:block;font-size:15px;line-height:20px;font-weight:600}
 .ui .fo .n>a{text-decoration:underline;text-decoration-color:var(--off);text-underline-offset:3px}
@@ -189,7 +192,7 @@
 .ui .lgd b{color:var(--ink)}
 .ui .fg .dd{margin:6px calc(-1*var(--pad)) 0;border:0}
 .ui .fg .dd summary{min-height:40px;font-size:14px;font-weight:500;color:var(--soft);justify-content:flex-start}
-@media(hover:hover){.ui .mn a:hover,.ui .tbl th button:hover{color:var(--ink)}.ui button.pk:hover,.ui .dd summary:hover,.ui .rest:hover{background:var(--band)}.ui .tbl tbody tr:hover{background:var(--band)}}
+@media(hover:hover){.ui .fo:has(.n>a):hover{background:var(--band)}.ui .mn a:hover,.ui .tbl th button:hover{color:var(--ink)}.ui button.pk:hover,.ui .dd summary:hover,.ui .rest:hover{background:var(--band)}.ui .tbl tbody tr:hover{background:var(--band)}}
 /* a panel decides by its own width: one line per row when there is room, two when there is not */
 .eight .cols>div{container-type:inline-size}
 @container (max-width:599px){
@@ -236,3 +239,8 @@
 .ui .tcs{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 }
 .ui .nw{white-space:nowrap}
+/* without scripts every page is shown in full, notes included, and the controls that need a script are left out */
+html:not(.js) .pane[hidden],html:not(.js) .eight :is([data-b],[data-t])[hidden]{display:block!important}
+:is(html:not(.js),.fallback) .eight .un>.tip[hidden]{display:block!important;position:static!important;box-shadow:none;background:none;width:auto;max-width:76ch;padding:0}
+html:not(.js) .eight :is(.h2i,.rt,.hd){flex-wrap:wrap}
+html:not(.js) .eight :is(.flt,.vw,.un>button),.fallback .eight .un>button{display:none}

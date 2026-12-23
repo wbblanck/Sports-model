@@ -11,18 +11,14 @@ import polars as pl
 
 from nflbet import dashboard as D
 from nflbet.props import live as Lv
-from nflbet.gamesim import mix_live as Mx
 from nflbet.props import bestprice as Bp
 from nflbet.props import explain as Ex
 from nflbet.props import market_ev as Mev
 from nflbet.site import field as F
 from nflbet.site import parts as P
-from nflbet.sources.ids import TEAMS
-from nflbet.ui import agree as Ag
+from nflbet.site import ui as U
 from nflbet.ui import proptypes as Pt
-from nflbet.ui import settle as Sl
 from nflbet.ui import trends as Tr
-from nflbet.ui import weather as Wx
 
 esc, num, share, pct = P.esc, P.num, P.share, P.pct
 MARKET = {**Pt.LABEL, **{k: v for k, v in D.MARKET.items()}}
@@ -165,8 +161,8 @@ def s1_details(c: Ctx, rid: str, r: dict, source: str) -> str:
         body += "<h3>More on this pick</h3><ul class=\"why\">" + "".join(f"<li>{x}</li>" for x in extra + ([esc(cov)] if cov else [])) + "</ul>"
     body += f'<p class="cap">Selected by rule S1: the disagree, projection, simulator and price signals all point the same way. {link("docs/s1_live_rules.md", "Rules")}.</p>'
     res = P.result(r["result"], st, r.get("an_game_id") in c.final)
-    act = f' · finished with {float(r["actual"]):g}' if num(r.get("actual")) is not None else ""
-    return P.details(rid, f'{esc(r["away"])} at {esc(r["home"])} · {when(r["start_time"])} ET', r["player"],
+    act = f', finished with {float(r["actual"]):g}' if num(r.get("actual")) is not None else ""
+    return P.details(rid, f'{esc(r["away"])} at {esc(r["home"])}, {when(r["start_time"])} ET', r["player"],
                      f'{bet(r["side"], r["line"], r["market"])} at <b>{P.odds(r["odds"])}</b> {P.venue("DraftKings")} {res}{act}', body)
 
 
@@ -193,7 +189,6 @@ def s1_index(c: Ctx, rid: str, r: dict, tag: str) -> None:
     c.search.append({"t": f'{r["player"]}', "s": f'{r["side"]} {r["line"]:g} {LOWER.get(r["market"], r["market"])}, week {r["week"]}, S1', "k": f'{r.get("team") or ""} {r["away"]} {r["home"]}', "h": f"#props/pick-{rid}"})
 
 
-AXIS = '<div class="g axg"><span class="l"></span><span class="t">' + P.edge_axis() + "</span></div>"
 
 
 def by_game(rows: list[dict], render, c: Ctx) -> str:
@@ -427,7 +422,7 @@ def ats_row(c: Ctx, r: dict, g: dict | None) -> list[str]:
     bk = [(n, D.side_view(o.get(k), h)) for k, n in D.BOOK_COLS]
     body += "<h3>Official tracker, five books</h3>" + P.table(["Book", "Number"], [[esc(n) + (" (best)" if n == o.get("best_book") else ""), esc(D.fmt_line(v))] for n, v in bk if v is not None])
     body += f'<p class="cap">Official: {esc(o["side"])} {esc(D.fmt_line(D.side_view(o["best_line"], h)))} at {P.odds(num(o.get("best_odds")))}, {esc(o.get("best_book") or "")}, labeled {esc(o["label"])}. The season record is graded on this number.</p>'
-    c.templates.append(P.details(rid, f'{esc(r["away"])} at {esc(r["home"])} · {when(r["start_time"])} ET', title, f'{lab(r["label"])} {P.odds(od) if best is not None else ""} {P.venue(r.get("best_book")) if best is not None else ""}', body))
+    c.templates.append(P.details(rid, f'{esc(r["away"])} at {esc(r["home"])}, {when(r["start_time"])} ET', title, f'{lab(r["label"])} {P.odds(od) if best is not None else ""} {P.venue(r.get("best_book")) if best is not None else ""}', body))
     c.search.append({"t": f'{r["away"]} at {r["home"]}', "s": f'{title}, {r["label"]}, spread', "h": f"#ats/pick-{rid}"})
     if not st and r["label"] in ("Bet Now", "Wait", "Monitor") and best is not None:
         c.board.append({"src": "ATS", "r": r, "open": rid, "key": (r["game_id"], "spread"), "start": r["start_time"], "away": r["away"], "home": r["home"], "name": title, "team": "", "bet": "spread, " + lab(r["label"]),
@@ -487,7 +482,7 @@ def mix_details(c: Ctx, rid: str, r: dict) -> str:
     body += (f'<p class="cap">Model EV is the mix\'s chance over the price\'s cost, minus 1. Market EV uses the {esc(r["_src"])} instead of our model. Neither is a proven edge: '
              "the mix's 55%+ sides returned −0.3% at DraftKings in 2025.</p>")
     if q:
-        body += f'<h3>Price at every venue, saved {when(r["run_utc"])} ET</h3>' + P.ladder(q, r["_book"], r["_fair"], r["_p"])
+        body += f'<h3>Price at every sportsbook, saved {when(r["run_utc"])} ET</h3>' + P.ladder(q, r["_book"], r["_fair"], r["_p"])
         px = D.px_line(r.get("prophetx"), r["_cost"])
         body += f'<p class="cap">{esc(strip_tags(px))}</p>' if px else ""
     if r.get("live_at"):
@@ -515,9 +510,9 @@ def mix_details(c: Ctx, rid: str, r: dict) -> str:
     if ref:
         body += "<h3>Reference</h3>" + P.dl(ref) + '<p class="cap">Record only, never an input to a pick. Pinnacle takes small prop bets and is not a US venue.</p>'
     body += f'<p class="cap">Recorded because the mix gives this side 55% or more. {link("docs/mix_live_rules.md", "Rules")}.</p>'
-    act = f' · finished with {float(r["actual"]):g}' if num(r.get("actual")) is not None else ""
+    act = f', finished with {float(r["actual"]):g}' if num(r.get("actual")) is not None else ""
     res = P.result(r["result"], st, r.get("an_game_id") in c.final)
-    return P.details(rid, f'{esc(r["away"])} at {esc(r["home"])} · {when(r["start_time"])} ET', r["player"], f'{bet(r["side"], r["line"], r["market"])} at <b>{P.odds(r["_odds"])}</b> {P.venue(r["_book"])} {res}{act}', body)
+    return P.details(rid, f'{esc(r["away"])} at {esc(r["home"])}, {when(r["start_time"])} ET', r["player"], f'{bet(r["side"], r["line"], r["market"])} at <b>{P.odds(r["_odds"])}</b> {U.book(r["_book"])} {res}{act}', body, U.face(c, r["player_id"], r.get("team") or c.team(r)))
 
 
 def dots(vals: list[float], span: float, step: float) -> str:

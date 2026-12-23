@@ -9,8 +9,9 @@ import pytest
 
 from nflbet import dashboard as D
 from nflbet.site import field as F
-from nflbet.site import page, tabs, trade
+from nflbet.site import more, page, tabs, trade
 from nflbet.site import parts as P
+from nflbet.site import ui as U
 
 NOW = dt.datetime(2026, 12, 23, 6, 24, tzinfo=dt.timezone.utc)
 IDS = [t[0] for t in page.TABS]
@@ -29,7 +30,7 @@ def doc(data):
 
 @pytest.fixture(scope="module")
 def panes(doc):
-    return dict(re.findall(r'<section class="pane" id="(\w+)"[^>]*>(.*?)</section>(?=<section class="pane"|</div></div><section class="more")', doc, re.S))
+    return dict(re.findall(r'<section class="pane" id="(\w+)"[^>]*>(.*?)</section>(?=<section class="pane"|</div></div><div class="ui eight">|</div><section class="more")', doc, re.S))
 
 
 @pytest.fixture(scope="module")
@@ -71,7 +72,7 @@ def test_ids_are_unique(doc):
 
 def test_forecast_tab_has_nothing_that_looks_like_a_pick(panes):
     h = panes["tabpfn"]
-    for mark in ('class="g row', "data-open", 'class="bar"', 'class="mk"', 'class="rs', 'class="p"', "good to", "Bet Now"):
+    for mark in ('class="g row', "data-open", 'class="bar"', 'class="mk"', 'class="rs', 'class="p"', 'class="pk', 'class="gt"', 'class="eg', 'class="bl ', "good to", "Bet Now"):
         assert mark not in h, mark
     assert "No side, no price, no pick" in h
 
@@ -86,7 +87,7 @@ def test_shadow_record_is_kept_apart(panes):
 def test_page_loads_nothing_from_elsewhere(doc):
     code = re.sub(r'(?:src|href)="\$\{photo\(p\)\}"', "", doc)                                # player photos, saved beside the page in photos/
     assert not re.search(r'<(?:script|img|iframe|link)[^>]+(?:src|href)="(?!data:)', code)
-    assert not re.search(r"""url\((?!"?data:|\$\{small\(p\)|#|%23)|@import|fetch\(|XMLHttpRequest""", code)
+    assert not re.search(r"""url\((?!"?data:|\$\{small\(p\)|photos/|#|%23)|@import|fetch\(|XMLHttpRequest""", code)
     assert set(re.findall(r'["`(](\w+)/(?:s/)?\$\{f', doc)) <= {"photos"} and "photos/" in doc and "espncdn" not in doc
     assert "@" not in re.sub(r"<(script|style).*?</\1>", "", doc, flags=re.S)            # no address of any kind
 
@@ -99,7 +100,7 @@ def test_page_facts(doc):
 def test_one_bad_tab_does_not_take_the_page_down(data, monkeypatch):
     def broken(c):
         raise ValueError("unreadable <file>")
-    monkeypatch.setattr(tabs, "mix", broken)
+    monkeypatch.setattr(more, "mix", broken)
     h = page.html(data, NOW)
     assert h.count("could not be built") == 1 and "classic.html" in h and h.count('class="pane"') == len(IDS)
     assert "unreadable <file>" not in h
@@ -147,13 +148,13 @@ def test_interim_week_range_repeats():
 
 def test_every_model_page_opens_with_its_finding(panes):
     for t in ("engine", "agreement", "proptypes", "trends", "tabpfn"):
-        first = panes[t].index('class="ev')
-        assert 'class="rec"' in panes[t][first:first + 400], t
+        first = panes[t].index('class="acc')
+        assert 'class="big"' in panes[t][first:first + 400], t
         assert first < (panes[t].index("<h2") if "<h2" in panes[t] else 10**9), t
 
 
 def test_game_filter_matches_the_games_on_the_page(panes):
-    opts = set(re.findall(r'<option value="([^"]+)">[A-Z]{2,3} at ', panes["mix"]))
+    opts = set(re.findall(r'<option value="([^"]+)"[^>]*>[A-Z]{2,3} at ', panes["mix"]))
     assert opts and opts == set(re.findall(r'data-g="([^"]+)"', panes["mix"]))
 
 
@@ -199,7 +200,7 @@ def test_player_props_page_adds_up_to_the_record(data, drawn, panes):
 def test_every_recorded_side_is_on_the_board_at_its_own_price(data, drawn, panes):
     c = tabs.Ctx(data, NOW)
     for t in ("props", "ats", "mix", "outliers"):
-        getattr(tabs, t)(c)
+        getattr(tabs if hasattr(tabs, t) else more, t)(c)
     lines = [k for g in drawn["games"] for k in g["p"] if k.startswith("ats-")]
     assert len({b["key"] for b in c.board}) == len(drawn["picks"]) + len(lines) == len({k for g in drawn["games"] for k in g["p"]}) == panes["board"].split("</table>")[0].count("<tr") - 1
     by = {b["open"]: b for b in c.board}
@@ -253,3 +254,40 @@ def test_plain_tables_stay_when_the_drawn_pages_fail(data, monkeypatch):
 def test_the_previous_dashboard_links_back(data, tmp_path):
     page.write(tmp_path, data, NOW)
     assert (tmp_path / "classic.html").read_text().count('<a href="index.html"') == 1 and 'href="classic.html"' in (tmp_path / "index.html").read_text()
+
+
+def test_spreads_page_adds_up_to_the_record(data, drawn):
+    g = data["ats_rec"].filter(pl.col("result_ats").is_in(["W", "L", "P"]), pl.col("label") == "Bet Now")
+    a, u = drawn["ats"], float(g["units"].cast(pl.Float64).sum())
+    assert {r: a[r] for r in "WLP"} == {r: g.filter(pl.col("result_ats") == r).height for r in "WLP"} and a["units"] == round(u, 2)
+    graded = [q for q in a["eq"] if q[5] in ("W", "L")]
+    assert len(graded) == a["W"] + a["L"] and a["eq"][-1][3] == a["units"] and abs(sum(q[2] for q in a["eq"]) - u) < 0.005 * len(a["eq"]) + 1e-9
+
+
+def test_every_heat_map_figure_can_be_seen(panes):
+    """A rule that hides one class once hid every gain on Prop types, because both used the same short name."""
+    css = re.sub(r"/\*.*?\*/", "", "".join((page.ASSETS / f).read_text() for f in ("base.css", "trade.css", "more.css")), flags=re.S)
+    hidden = {s.strip() for sel in re.findall(r"([^{}]+)\{[^{}]*display:none", css) for s in sel.split(",")}
+    for t in ("proptypes", "agreement"):
+        cells = re.findall(r'<td class="(hc[^"]*)"[^>]*><b>([^<]+)</b>', panes[t])
+        assert any(v[0] == "+" for _, v in cells) and any(v[0] == "−" for _, v in cells)
+        assert all(("neg0" in c.split()) == (v[0] == "−") for c, v in cells if v != "0%"), t
+        used = {c for cl, _ in cells for c in cl.split()} | {"hm"}
+        assert not [s for s in hidden if re.search(r"\.(%s)(?![\w-])" % "|".join(used), s.split()[-1])], t
+
+
+def test_sortable_columns_carry_numbers():
+    t = U.table(["Week", "Cost"], [["1", ("$1,200", 1200.0)], ["2", ("$90", 90.0)], ["3", ("–", None)]])
+    assert "data-sortable" in t and 'data-v="1200.0"' in t and t.count("data-v") == 2
+    assert "data-sortable" not in U.table(["Week"], [["1"], ["2"]])                              # nothing to sort
+
+
+def test_a_running_total_ends_where_its_games_do():
+    r = U.running([(9, "a", 1.0), (9, "b", -1.0), (10, "c", 0.5)], second=[1, 1, 1], name="x")
+    assert r["p"][-1] == [3, 0.5] and r["v"] == [[0, 2, 0.0], [2, 3, 0.5]] and r["e"][-1] == [3, 3.0]
+
+
+def test_unread_sources_say_so_without_an_age(data):
+    c = tabs.Ctx(data, NOW)
+    c._trend = {**c.trend, "fresh": [{"name": "Props mix run", "at": None, "age": None, "stale": True}]}
+    assert "never" in more.trends(c)

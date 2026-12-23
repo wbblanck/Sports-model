@@ -126,7 +126,7 @@ def html(data: dict, now: dt.datetime) -> str:
             f'<h2>How this page updates</h2>{updates(data, now)}</section></main><footer class="foot">Unvalidated trackers. Every page records what a rule or model selected; none is a recommendation.</footer><nav class="tabs" aria-label="Pages">{home}</nav>'
             '<div class="old"><dialog class="sheet" id="drawer" aria-label="Pick details"><div class="dh"><button type="button" class="btn" data-share aria-live="polite">Copy link</button><button type="button" class="btn" data-close>Close</button></div><div class="dbody"></div></dialog>'
             '<dialog class="find" id="find" aria-label="Search"><div class="fh"><input type="search" placeholder="Player, team, game or page" autocomplete="off" spellcheck="false" aria-controls="hits" aria-label="Search"><button type="button" class="btn" data-close>Close</button></div><ul id="hits" role="listbox" aria-label="Results"></ul></dialog>'
-            f'<div class="tip" id="tip" hidden></div></div>{"".join(c.templates)}'
+            f'<div class="tip" id="tip" hidden></div></div>{photographed("".join(c.templates), data_.get("ph", {}))}'
             f'<script type="application/json" id="find-data">{blob(find)}</script><script type="application/json" id="alias">{blob(ALIAS)}</script><script type="application/json" id="trade-data">{blob(data_)}</script>'
             f'<script>{text("trade.js")}</script><script>{text("more.js")}</script><script>{text("site.js")}</script></body></html>')
 

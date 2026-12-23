@@ -548,7 +548,7 @@ def trends(c: Ctx) -> str:
                                "<p>Return per $1 staked at each tracker's own recorded price, with a 95% range that resamples whole games. Bigger samples have shorter ranges. None of these is a verdict: each tracker has its own test, judged once.</p>")
                                + U.forest(rows, 0.6) if rows else U.note("No bet is graded yet. Records appear here after a tracker's first graded game.")) + "</div>"
     now_row = lambda f: when(f["at"]) if f["at"] and f["age"] is not None else (f["at"] or "never")
-    age = lambda f: "Weekly" if f["stale"] is None else f'<b class="w">{f["age"]:.0f} h</b>' if f["stale"] else f'{f["age"]:.0f} h'
+    age = lambda f: "Weekly" if f["stale"] is None else "–" if f["age"] is None else f'<b class="w">{f["age"]:.0f} h</b>' if f["stale"] else f'{f["age"]:.0f} h'
     right = U.sec("How fresh is each source?", U.table(["Source", "Latest (ET)", "Age"], [[esc(f["name"]), (esc(now_row(f)), -(f["age"] or 0)), (age(f), f["age"] if f["age"] is not None else 9999)] for f in t["fresh"]], cap=8),
                   f"<p>At the time this page was built. Orange is over {Tr.STALE_HOURS} hours, a display cue only: quiet days between games are normal.</p>", sid="fresh")
     if t["d"]:

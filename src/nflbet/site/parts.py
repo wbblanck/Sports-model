@@ -250,8 +250,9 @@ def ladder(q: list[tuple[str, float, float | None, bool]], best: str, fair: floa
     return f'<ul class="ladder">{out}</ul><p class="cap">{foot}</p>'
 
 
-def details(rid: str, meta: str, title: str, bet: str, body: str) -> str:
-    return f'<template id="d-{esc(rid)}"><p class="dm">{meta}</p><h2 tabindex="-1">{esc(title)}</h2><p class="db">{bet}</p>{body}</template>'
+def details(rid: str, meta: str, title: str, bet: str, body: str, img: str = "") -> str:
+    head = f'<p class="dm">{meta}</p><h2 tabindex="-1">{esc(title)}</h2><p class="db">{bet}</p>'
+    return f'<template id="d-{esc(rid)}">{f"<div class={chr(34)}who1{chr(34)}>{img}<div>{head}</div></div>" if img else head}{body}</template>'
 
 
 def dl(items: list[tuple[str, str]]) -> str:

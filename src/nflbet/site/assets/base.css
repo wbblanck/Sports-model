@@ -2,10 +2,10 @@
 :root{--price:112px;--track:46%;--end:96px;--gap:16px;--pad:16px;--fast:140ms;--slow:520ms;--ease:cubic-bezier(.2,.8,.2,1);
 color-scheme:dark;--page:#0b0d10;--bg:#0b0d10;--ink:#eceff2;--soft:#969da6;--soft2:#b9c0c8;--hair:#20252b;--band:#14181d;--on:#1c2229;--tipb:#2a313a;--off:#3a424b;--gone:#242b33;--mid:#5b6570;--ax:#6b747e;--tile:#262e37;
 --up:#21c07a;--dn:#ff5d5d;--upt:#c9f5de;--dnt:#ffd5d5;--line:#ffd60a;--lt:#ffd60a;--onl:#0b0d10;--warn:#ff9d5c;
---ground:var(--page);--sheet:var(--band);--press:#232a32;--model:#7b93ff;--model-soft:#2a3a78;--ring:#8b949e;--win:#21c07a;--loss:#ff7a72;--warn-bg:#3a2415}
+--ground:var(--page);--sheet:var(--band);--press:#232a32;--ring:#8b949e;--warn-bg:#3a2415}
 :root[data-theme=light]{color-scheme:light;--page:#fff;--bg:#fff;--ink:#12161b;--soft:#59626c;--soft2:#4a535d;--hair:#dfe3e8;--band:#f2f4f7;--on:#e4eaf1;--tipb:#e9edf2;--off:#b6bfc8;--gone:#dde2e8;--mid:#8a949f;--ax:#8a949f;--tile:#5c6772;
 --up:#0a7a49;--dn:#c93333;--upt:#064a2c;--dnt:#7d1717;--line:#ffcc00;--lt:#765700;--onl:#12161b;--warn:#a04700;
---press:#dfe4ea;--model:#1f3fff;--model-soft:#c9d2ff;--ring:#68758a;--win:#0a7a49;--loss:#bb3326;--warn-bg:#ffe9d3}
+--press:#dfe4ea;--ring:#68758a;--warn-bg:#ffe9d3}
 *{box-sizing:border-box}html{background:var(--page);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--page);color:var(--ink);font:450 15px/1.4 "Line Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 [hidden]{display:none!important}:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
