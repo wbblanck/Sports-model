@@ -71,7 +71,7 @@ def family_sizes(rows: list[dict]) -> dict:
 
 def resolution_limited(row: dict, max_draws: int = 10) -> bool:
     """True when a done row's p-value rests on `max_draws` or fewer resamples (p x B <= max_draws), so Monte Carlo noise
-    in p is as large as p itself. A descriptive flag only: it never changes who is rejected. Rows with a non-numeric
+    in p is roughly a third of p or more. A descriptive flag only: it never changes who is rejected. Rows with a non-numeric
     resample count (sign-flip, exact) are never flagged."""
     if row["status"] != "done":
         return False

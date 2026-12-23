@@ -254,6 +254,13 @@ Written and committed before the rebuilt forecast is made for this record. Will 
 - **Grading code fixed the same day:** the `--grade` run would have stopped on an undefined name after computing and before saving. It now
   saves first. The statistic is untouched.
 
+## Amendment 2026-12-22: the new prop markets (Test N) and one descriptive price look
+Will asked for the newly added markets to be backtested. `docs/engine_newmarkets_preregistration.md` holds a separate
+accuracy test of them on 2024-2025 (its own family of 10; Test S, M and E above are unchanged). Will also chose a
+**descriptive** comparison with 2024-2025 DraftKings lines for five of those markets, an exception to "prices tested
+prospectively only" for that look alone: no pass or fail, nothing tuned or added from it. Committed before any
+forecast or score of either was made.
+
 ## Amendment (2026-12-23): where the weekly Test M job runs
 `scripts/engine_test_m_weekly.py`, unchanged, now runs inside Refresh all in the first run after a week ends
 (docs/refresh_all.md); `engine-test-m.yml` stays as a by-hand fallback. Engines, level, statistic, sample and pass rules are

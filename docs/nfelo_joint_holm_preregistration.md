@@ -1,5 +1,7 @@
 # One Holm family across the 18 nfelo tests: amendment J1 (2026-12-17)
 
+> **Corrected 2026-12-23 by Amendment J3 (section 13).** The family is 72 statistics, not 70: two tempo statistics were left out by mistake. Nine are rejected, not seven. The text of sections 1 to 12 is left as it was written on 2026-12-17: wherever it says 70, seven or weeks 1-14, read section 13. Bracketed notes mark the main places.
+
 Requested by Will (2026-12-17 14:58 UTC): "All the nfelo tests run as one holm. So it can all be tested as once." This is a cross-test amendment. It changes how the 18 tests' confirmatory p-values are corrected together. It does not change any test's rules, samples, statistics, seeds or its own verdict rule, and it releases none of the gates on runs that wait for Will's go. **No outcome is predicted here.** "Nothing survives" is a valid result.
 
 Test numbers follow Will's list of 18 candidate tests from the nfelo-family review (`audit/nfelo_repos_review_2026-12-16/`): 1 second close, 2 nfelo benchmark, 3 opening line, 4 opponent-adjusted factors, 5 special teams, 6 weather, 7 tempo, 8 kickoff time, 9 surface mismatch, 10 week-1 term, 11 home-field refit, 12 nfelohfa replication, 13 nfeloqb term, 14 starter probability, 15 rookie QB, 16 opponent-defense QB ratings, 17 win-total prior, 18 simulator by game state. Each lives in its own pull request (#43 to #61), read here and not edited.
@@ -15,8 +17,8 @@ This amendment was written **after** some per-test results existed, so it is not
 | Test | Statistics that enter | Count |
 |---|---|---|
 | 1 | H1, H2, H3, H4 (paired differences between the two closes) | 4 |
-| 2 | H1 to H5 on sample A (2026 point in time, weeks 1-14 under Amendment J2; was judged once after week 18); sample B (2024-2025) and the interim run are descriptive | 5 |
-| 3 | O1, O2, O3 for spreads and for totals on 2026 weeks 1-14 (Amendment J2; was the held-out weeks 14-18) | 6 |
+| 2 | H1 to H5 on sample A (2026 point in time, weeks 1-14 under Amendment J2 [J3: weeks 2-14 were used]; was judged once after week 18); sample B (2024-2025) and the interim run are descriptive | 5 |
+| 3 | O1, O2, O3 for spreads and for totals on 2026 weeks 1-14 (Amendment J2 [J3: weeks 2-14 were used]; was the held-out weeks 14-18) | 6 |
 | 4 | P1, P2 | 2 |
 | 5 | FG, PUNT, KO (Part A), margin MAE and slope b (Part B), as Amendment 1 made the family 5 | 5 |
 | 6 | P1, P2 | 2 |
@@ -32,7 +34,7 @@ This amendment was written **after** some per-test results existed, so it is not
 | 16 | M1 to M4 and Q1 to Q4 | 8 |
 | 17 | PA-A, PA-B, EM-A, EM-B | 4 |
 | 18 | H1 to H5 (outcome family) and the four rule-behavior counts (Family B) | 9 |
-| | **Total M** | **70** |
+| | **Total M** [J3: 72, with two statistics from tempo Amendment 4] | **70** |
 
 Family B in test 18 enters because its registration puts those four counts in a Holm family with a stated mismatch rule. The ledger is `data/backtests/nfelo_joint_holm_inputs.csv`, one row per statistic, with its sidedness, resample count, sample, source document and status.
 
@@ -80,7 +82,7 @@ The combined table (as of the ledger's last entry, 2026-12-17) has **all 70 p-va
 6. test 13 E3(A), nfeloqb's term adds to no term, 2005-2008: p printed 0.0000, entered as 1/2,001 = 0.0004998; level 0.000769;
 7. test 13 E3(B), same, 2025: p 0.0005; level 0.000781.
 
-Every one of these seven p-values rests on 10 or fewer resamples (0 of 10,000, 1 of 4,000 three times, about 3 of 10,000, 0 of 2,000, 1 of 2,000), so its Monte Carlo noise is as large as the p-value itself, and the gap between 0.0001 to 0.0005 and the 0.0007 to 0.0008 levels is not resolved by those draws. They are rejected by the rule as written; the table marks them **resolution-limited**, a descriptive flag that changes no decision. Higher-draw reruns of the same bootstraps (same inputs and statistics, more draws) would settle them; that is a new computation on spent data, so it needs a dated amendment and Will's go before it runs.
+Every one of these seven p-values rests on 10 or fewer resamples (0 of 10,000, 1 of 4,000 three times, about 3 of 10,000, 0 of 2,000, 1 of 2,000), so its Monte Carlo noise is as large as the p-value itself, and the gap between 0.0001 to 0.0005 and the 0.0007 to 0.0008 levels is not resolved by those draws. They are rejected by the rule as written; the table marks them **resolution-limited**, a descriptive flag that changes no decision. Higher-draw reruns of the same bootstraps (same inputs and statistics, more draws) would settle them; that is a new computation on spent data, so it needs a dated amendment and Will's go before it runs. [J3: the draw counts and the "would settle them" claim in this paragraph are wrong; see section 13.]
 
 Own verdicts differ from the joint one: test 14's own verdict stays "not shown" (its pass rule needs T1 and T2, and T2 is not rejected); test 13's is "neither adds" (E1 and E2 are not rejected; E3 answers a separate question); test 3's O2 says the line moved toward the simulator, which its registration says is not a statement about betting at the open (O1 and O3 are not rejected: p 0.3248, 0.5351, 0.7008, 0.7926; O2-total 0.6021); test 18's H4 is a pass of "R1 lower cover log loss than Ref-1" and its H3 (win log loss against the same reference, +0.0069) is not rejected. Test 3's weeks 2-12 had been read descriptively before the window was moved (amendment J2), so only weeks 13-14 are new to it.
 
@@ -105,3 +107,42 @@ Will (2026-12-17 15:49 UTC): "Test weeks 1-14 not 14-18. Go for all." Reading us
 - **The family does not change.** Same 70 statistics, same alpha, same rules. Only the sample label of tests 2 and 3 changes, in the ledger too.
 - **Finality.** The table no longer waits for week 18 or 2027-01-13; it is final: all 70 have a p-value (test 2 H2 arrived last, at 20:22 UTC).
 - **Other 2026 weeks 14-18 reservations** (the frozen simulator held-out check and the descriptive looks that other registrations leave untouched) are not changed by this amendment, since none of those is in this family; Will's message is not read as lifting them.
+
+## 13. Amendment J3 (2026-12-23): corrections after an independent review
+
+Will asked for a fresh review on 2026-12-22. A reviewer that had not seen the earlier conclusions checked the ledger, the arithmetic and the 18 registrations. **This amendment is written after every p-value was known.** All 70 ledger p-values matched the tests' raw output files, and a separate Holm implementation (statsmodels) gave the same seven rejections. The published table is kept unchanged in `docs/nfelo_joint_holm_table_2026-12-17.md`. No registered test was rerun and no p-value already in the ledger was changed.
+
+**1. Two statistics were left out; M is 72.** Tempo Amendment 4 (`docs/gamesim_tempo_preregistration.md`, committed 14:56 UTC on 2026-12-17) registered the V1c backtest on 2012-2015 with two statistics, S1 and S2, "Holm over the two at 0.05" and a pass rule. J1 was committed at 15:06 and its inclusion rule admits any statistic that an amendment puts in a Holm family with a pass rule. J1 does not mention the backtest, not even as an exclusion: that was a mistake. Its results were committed at 15:39 (both p 0.0005). They enter as `T7.V1c-S1` and `T7.V1c-S2`, own family `7b`.
+- Their p-values were known when they were added, so section 5's rule (a late addition comes before its data are read) is not met. The reason to add them anyway is that the inclusion rule already covered them.
+- The seven earlier rejections stay and these two are rejected as well: nine at M = 72.
+- V1c was chosen after its 2022-2025 result was seen; 2012-2015 is the check on other seasons. Its status in the tempo registration stays "hypothesis", and whether it enters the simulator is Will's decision.
+
+**2. The bootstrap is too generous this far into the tail when there are few weeks.** The review simulated data with no effect and counted how often each method rejects at the joint cutoff. An exact method would match the last column:
+
+| Statistic copied | Weeks | Percentile bootstrap rejects | t-test rejects | Joint cutoff at M = 72 |
+|---|---|---|---|---|
+| T3.O2-spread | 13 | 0.578% | 0.097% | 0.074% |
+| T13.E3(B) | 17 | 0.457% | 0.085% | 0.078% |
+| T13.E3(A) | 64 | 0.130% | 0.063% | 0.075% |
+
+(60,000 simulated data sets per row, 15 games per week, independent normal data, each row with its own test's regression form, draw count and zero rule; `scripts/nfelo_joint_holm_size.py`. The excess is large at 13 and 17 weeks and small at 64.)
+- The table now shows a second, t-test p-value ("check p") for every statistic with an entered p of 0.001 or less, from `scripts/nfelo_joint_holm_checks.py`. Where only a published interval or standard deviation exists, it is approximate and probably a little generous, because the interval comes from the same bootstrap. It is a sensitivity reading made after the results were known: the registered p-values still decide.
+- With the check p-values, T3.O2-spread, T13.E3(A) and T13.E3(B) miss the joint cutoff and T18.H5 passes it (in the worse direction). All four are rejected inside their own families either way.
+- Section 9 said more bootstrap draws "would settle" the resolution-limited statistics. More draws remove random noise only, not this bias, so they would not settle T3.O2-spread or T13.E3(B). No higher-draw rerun is planned.
+
+**3. What some rejections mean.**
+- **T18.H4:** the reference it beat (Ref-1, cover) uses score difference minus the *full* spread at every point of the game. Refitted on the same 2016-2018 states with the spread scaled to the share of the game played, and the same number of parameters, the simulator's advantage over all marks goes from -0.0143 (p 0.0003) to -0.0045 (p 0.32), no longer distinguishable from zero. Split after the fact, the last five minutes keep an advantage (-0.0174, p 0.002, the same size as against Ref-1) and the earlier marks do not (+0.0051, p 0.36). The registered p-value answers the registered question. These are descriptive checks made after the results were known, not new findings; a corrected reference for any future test needs its own registration.
+- **T18.H5:** the simulator's live win chances are worse than nflverse's (`vegas_home_wp`), whose model was trained on seasons including these. Its registered p of 0.001 rests on 2 draws of 4,000.
+- **T18.B-timeouts and T18.B-spikes** compare the simulator with real games, so a rejection is a difference from reality, not a win. Timeouts (-0.312 per late state) is a mismatch under the registered rule. Spikes (-0.046) is under the registered 0.05 size, so it is not called a mismatch.
+- **T3.O2-spread:** 163 of its 192 games (weeks 2-12) had been read before; the 29 unread games give slope 0.030, p 0.245. The information-matched version of the simulator (G2) gives 0.041, p 0.033, against 0.097 for the registered version (G3).
+- **T13.E3** asks only whether a quarterback rating adds to having none, and **T14.T1** compares a fitted model with one fixed hit rate.
+- None of the nine is evidence of a betting edge.
+
+**4. Text corrections.**
+- T18 p-values of 0.00025 mean **0** extreme draws of 4,000, not 1 (the code floors p at 1/4,000; one draw would print 0.0005).
+- T3.O2-spread's 0.0003 is (2 + 1)/10,001, so 2 draws, not about 3.
+- T8.P1 is a t-test p-value; the ledger listed 4,000 resamples.
+- Tests 2 and 3 used 2026 weeks 2-14; sections 2, 4, 7 and 12 say weeks 1-14.
+- "Its Monte Carlo noise is as large as the p-value itself" holds for p-values resting on 0 or 1 draw. For 10 draws the noise is about a third of p. The flag and its cutoff are unchanged.
+
+**5. Not checked by the review.** Tests 3, 5 (Part A), 13 and 14 have no committed per-game data, so their check p-values lean on published intervals or standard deviations. No simulation was rerun and upstream data were not re-examined for leakage. Test 18's Amendment 3 is in the same commit as its results, so git history cannot show that it was written first.

@@ -313,12 +313,15 @@ NOVIG_TIMEOUT = 3300
 
 
 def engine_feeds(hours: str) -> list[Feed]:
-    """Stage 2 (Python 3.13, pinned packages): ESPN injuries, Novig books, engine paper preview."""
+    """Stage 2 (Python 3.13, pinned packages): ESPN injuries, Novig books, DraftKings after Novig, engine paper preview."""
     return [
         Feed("injuries", "ESPN injury snapshot (free)", "Engine", [_py("scripts/fetch/injury_snapshot.py")]),
         Feed("novig", f"Novig books (full depth: the six engine markets within {hours} h, other types within 6 h)", "Engine, Props mix prices",
              [_py("scripts/fetch/novig_books.py", "--hours", hours, "--other-hours", "6")],
              timeout=NOVIG_TIMEOUT),
+        Feed("dk_after_novig", "DraftKings once more, after Novig (ParlayAPI; read only by test N1)", "none",
+             [_py("scripts/fetch/dk_after_novig.py")], quota=True, needs=("novig",), secrets=("PARLAY_API_KEY",),
+             empty_on=("DraftKings not downloaded again",)),
         Feed("engine_preview", "Engine paper pre-game view (reads the books just saved)", "Engine",
              [_py("scripts/engine_ingest.py", "2010-2025"), _py("scripts/engine_preview.py")], gap=False,
              needs=("novig",), env={"PYTHONPATH": "scripts"}),
