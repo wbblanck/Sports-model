@@ -63,6 +63,14 @@ def rerun() -> None:
     q2.write_parquet(HERE / "quotes.parquet")
     EF.CACHE, sys.argv = HERE, ["edge_frame.py", "old"]
     EF.main()
+    # only the props of the blocks take the rebuilt offers, so nothing else can move
+    hit = pl.any_horizontal([(pl.col("season") == s) & (pl.col("market") == m) & pl.col("week").is_in(list(w)) for _, s, m, w in BLOCKS])
+    for f in ("offers_old.parquet", "offers_old_wide.parquet"):
+        old, new = pl.read_parquet(AUDIT / f), pl.read_parquet(HERE / f)
+        d = pl.concat([old.filter(~hit), new.filter(hit).select(old.columns)]).sort(*K, "line", "venue", "side")
+        d = old.select(*K, "line", "venue", "side").with_row_index("_i").join(d, on=[*K, "line", "venue", "side"], how="right").sort("_i").drop("_i").select(old.columns)
+        d.write_parquet(HERE / f)
+        print(f, old.height, "->", d.height, "| in the blocks:", old.filter(hit).height, "->", new.filter(hit).height)
     ER.CACHE, ER.OUT, ER.check = HERE, HERE / "results", lambda v: "check, not a locked run"
     for v, u in RUNS:
         if not (ER.OUT / f"{v}_{u}_summary.json").exists():

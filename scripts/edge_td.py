@@ -5,6 +5,7 @@ edge_sims.py, edge_slow.py, all locked and unchanged) make the same models' chan
 Nothing here reads a price or prints a score.
 
     python scripts/edge_td.py prepare                              data/cache/edge_td/: the player-games asked about, and links to the audit's tables
+    python scripts/edge_td.py priced                               for the slow models: asks only about the player-games two or more books priced (needs edge_td_test.py offers)
     python scripts/edge_td.py <old|2026> <stage> [arg]             mh | mh35 | proj | a10 [season] | b12 | bg12 | arms <name> | slow <name> | blends
     python scripts/edge_td.py sims <2025|2026>                     the two player simulators, touchdowns added as in scripts/sim_events.py
     python scripts/edge_td.py tabpfn | tft                         forecasts of 2019-2026 for the models that learn their spread from their own misses
@@ -41,6 +42,14 @@ def prepare() -> None:
     f = pl.read_parquet(HERE / "frame.parquet").filter(pl.col("season").is_in(SEASONS))
     d = E1.rows_of(f, "tds")[0].select("season", "week", "game_id", "player_id")
     d.with_columns(pl.lit("tds").alias("market"), pl.lit(0.5).alias("line")).write_parquet(HERE / "lines.parquet")
+    print(d.group_by("season").len().sort("season").rows())
+
+
+def priced() -> None:
+    """The slow models take minutes per thousand rows and answer each row on its own, and only priced player-games are ever judged."""
+    o = pl.read_parquet(HERE / "offers.parquet").select("game_id", "player_id").unique()
+    d = pl.read_parquet(HERE / "lines.parquet").join(o, on=["game_id", "player_id"], how="semi")
+    d.write_parquet(HERE / "lines.parquet")
     print(d.group_by("season").len().sort("season").rows())
 
 
@@ -119,7 +128,7 @@ def combine() -> None:
 
 def main() -> int:
     a = sys.argv[1:]
-    if a[0] in ("prepare", "combine"):
+    if a[0] in ("prepare", "priced", "combine"):
         globals()[a[0]]()
         return 0
     if a[0] == "sims":
@@ -132,6 +141,14 @@ def main() -> int:
         return 0
     era, stage = a[0], a[1]
     only_touchdowns()
+    if a[1:] == ["slow", "TabICLv2"]:                                 # its eight copies one after another, not side by side: same answers, an eighth of the memory
+        from nflbet.propsml import bakeoff as B
+        make = B.TabICLDist.__init__
+
+        def one_by_one(self, *x, **k):
+            make(self, *x, **k)
+            self.model.batch_size = 1
+        B.TabICLDist.__init__ = one_by_one
     if stage in ("mh", "mh35"):
         import xgboost
         assert xgboost.__version__ == ("3.5.0" if stage == "mh35" else "3.4.1"), f"xgboost {xgboost.__version__}: these fits differ between versions"
