@@ -244,6 +244,11 @@ def main() -> int:
         import engine_b_tune as TUNE
         from nflbet.engine.challenger import model as CM
         from nflbet.propsml import arms as ARMS, b12 as B12
+        import props_tb12_freeze as FZ2
+        rec, got = json.loads(FZ2.REC.read_text()), FZ2.record_of(FZ2.NPZ)
+        if bad := sorted(k for k in got if got[k] != rec.get(k)):
+            print(f"REFUSED: the T-props-2 frozen record does not match ({', '.join(bad)}); nothing is written")
+            return 1
         t2 = ARMS.FrozenT(ROOT / "data" / "backtests" / "props_tabpfn_T-props-2_context.npz")
         parts = []
         for market in FO.MARKETS:

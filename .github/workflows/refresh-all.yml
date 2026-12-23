@@ -5,14 +5,14 @@ name: Refresh all
 # it: a game must start within 90 minutes, 2 hours since the last timer refresh, and past 6 timer runs a day or 18 a week
 # the workflow switches itself off.
 # Stage 1 (main): S1/ATS/best prices, props mix, Pinnacle, outliers, weather trackers, dashboard file, starter log.
-# Stage 2 (engine): ESPN injuries, Novig books, engine paper preview (Python 3.13 and pinned packages). Beside it (tabpfn):
-# the TabPFN forecasts of games starting within 6 hours, weeks 16-18.
-# Stage 3 (agreement): the Agreement ledger, after the stages above so it sees their new records.
-# Stage 4 (pages): rebuild and deploy the public dashboard.
-# Stage 5 (late, then pages_late): the slow jobs, after the dashboard is already up: the after-week jobs (first run after a
-# week ends: engine Test M, engine paper fills, recap, D1/D2, E1/E2, B-1.2 and T-props-2 fills) and the B-1.2/T-props-2
-# pre-game view; then the dashboard is deployed again. Each feed skips itself if it ran in the last 15 minutes (tick
-# "force" to override) and one failing feed never stops the others.
+# Stage 2 (engine): ESPN injuries, Novig books, engine paper preview (Python 3.13 and pinned packages).
+# Stage 3 (agreement): the Agreement ledger, after stages 1 and 2 so it sees their new records.
+# Stage 4 (pages): rebuild and deploy the public dashboard. Nothing slow is in its way.
+# Beside those: tabpfn saves the TabPFN forecasts of games starting within 6 hours (weeks 16-18); late runs the B-1.2 /
+# T-props-2 pre-game view and then, in the first run after a week ends, the after-week jobs (engine Test M, engine paper
+# fills, recap, D1/D2, E1/E2, B-1.2 and T-props-2 fills). finish then rebuilds the Agreement ledger and deploys again.
+# Each feed skips itself if it ran in the last 15 minutes (tick "force" to override) and one failing feed never stops the
+# others.
 run-name: "Refresh all ${{ (inputs.manual || inputs.plan_only) && '(by hand)' || '(timer)' }}"
 on:
   workflow_dispatch:
@@ -153,6 +153,8 @@ jobs:
     if: ${{ needs.gate.outputs.go == 'true' && inputs.engine && !inputs.plan_only && needs.gate.outputs.forecast_week != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -194,7 +196,7 @@ jobs:
           git commit -m "Refresh all: TabPFN forecasts" || exit 0
           bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"
   agreement:
-    needs: [gate, main, engine, tabpfn]
+    needs: [gate, main, engine]
     if: ${{ !cancelled() && needs.gate.outputs.go == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -221,7 +223,7 @@ jobs:
           bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"
 
   pages:
-    needs: [gate, main, engine, tabpfn, agreement]
+    needs: [gate, main, engine, agreement]
     if: ${{ !cancelled() && needs.gate.outputs.go == 'true' && inputs.pages && !inputs.plan_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -249,10 +251,12 @@ jobs:
         uses: actions/deploy-pages@v4
 
   late:
-    needs: [gate, main, engine, tabpfn, agreement, pages]
+    needs: [gate, main, engine]
     if: ${{ !cancelled() && needs.gate.outputs.go == 'true' && !inputs.plan_only && (inputs.engine || needs.gate.outputs.after_week != '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -277,32 +281,46 @@ jobs:
           set -o pipefail
           python scripts/engine_ingest.py 2010-2025 | tail -1
           python scripts/tabpfn_weights.py
-      - name: After-week jobs
-        if: ${{ needs.gate.outputs.after_week != '' }}
-        env:
-          TABPFN_NO_BROWSER: "1"
-          WEEKS: ${{ needs.gate.outputs.after_week }}
-        run: python scripts/after_week.py run "$WEEKS"
       - name: B-1.2 and T-props-2 pre-game view
-        if: ${{ !cancelled() && inputs.engine }}
+        id: view
+        if: ${{ inputs.engine }}
+        continue-on-error: true
         env:
           TABPFN_NO_BROWSER: "1"
           PYTHONPATH: scripts
         run: python scripts/engine_preview_b12t2.py
-      - name: Commit
+      - name: Commit the view
+        if: ${{ !cancelled() }}
+        env:
+          VIEW: ${{ steps.view.outcome }}
+        run: |
+          git config user.name "nfl-betting-model"
+          git config user.email "nfl-betting-model@users.noreply.github.com"
+          if [ "$VIEW" = success ]; then
+            git add -A data/live/engine_paper_b12t2
+            git commit -m "Refresh all: B-1.2 and T-props-2 view" && bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"
+          fi
+          git checkout -q -- . && git clean -fdq data docs      # a failed view leaves nothing behind
+          if [ "$VIEW" = failure ]; then echo "::error::the B-1.2 and T-props-2 view failed"; fi
+      - name: After-week jobs
+        if: ${{ !cancelled() && needs.gate.outputs.after_week != '' }}
+        env:
+          TABPFN_NO_BROWSER: "1"
+          WEEKS: ${{ needs.gate.outputs.after_week }}
+        run: python scripts/after_week.py run "$WEEKS"
+      - name: Commit the after-week jobs
         if: ${{ always() }}
         run: |
           git config user.name "nfl-betting-model"
           git config user.email "nfl-betting-model@users.noreply.github.com"
-          git add -A data/live docs
-          git commit -m "Refresh all: after-week jobs and B-1.2 view" || exit 0
+          git commit -m "Refresh all: after-week jobs" || exit 0     # only what after_week.py staged: the jobs that succeeded
+          git checkout -q -- . && git clean -fdq data docs
           bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"
-
-  pages_late:
-    needs: [gate, late]
-    if: ${{ !cancelled() && needs.gate.outputs.go == 'true' && needs.late.result != 'skipped' && inputs.pages && !inputs.plan_only }}
+  finish:
+    needs: [gate, tabpfn, pages, late]
+    if: ${{ !cancelled() && needs.gate.outputs.go == 'true' && !inputs.plan_only && (needs.tabpfn.result != 'skipped' || needs.late.result != 'skipped') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.deploy_retry.outputs.page_url || steps.deploy.outputs.page_url }}
@@ -314,13 +332,29 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -e .
+      - name: Rebuild the Agreement ledger with what the slow jobs saved
+        env:
+          PLAN: ""
+        run: python scripts/refresh_all.py agreement --force
+      - name: Commit
+        if: ${{ always() }}
+        run: |
+          git config user.name "nfl-betting-model"
+          git config user.email "nfl-betting-model@users.noreply.github.com"
+          git add -A data/live/agreement data/live/refresh
+          git commit -m "Refresh all: finish" || exit 0
+          bash scripts/ci_commit_push.sh "${GITHUB_REF_NAME}"
       - run: python scripts/pages_build.py site
+        if: ${{ !cancelled() && inputs.pages }}
       - uses: actions/configure-pages@v5
+        if: ${{ !cancelled() && inputs.pages }}
       - uses: actions/upload-pages-artifact@v3
+        if: ${{ !cancelled() && inputs.pages }}
         with:
           path: site
           name: github-pages-late          # a run cannot hold two artifacts of one name
       - id: deploy
+        if: ${{ !cancelled() && inputs.pages }}
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-late

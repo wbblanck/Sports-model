@@ -130,7 +130,7 @@ def main() -> int:
     old_bl = pl.read_parquet(out / "baselines.parquet") if (not dry and (out / "baselines.parquet").exists()) else pl.DataFrame()
     stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     # The fit takes minutes: a game that kicked off meanwhile is dropped, not saved after its kickoff.
-    late = [g for g in targets["game_id"].unique().to_list() if not dry and FO.kickoff_utc(used[g]["kickoff_et"]) <= dt.datetime.now(dt.timezone.utc)]
+    late = [g for g in targets["game_id"].unique().to_list() if not dry and FO.kickoff_utc(used[g]["kickoff_et"]) <= dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=2)]   # 2 min to commit
     if late:
         print(f"::warning::kicked off before the forecast was ready, not saved: {', '.join(sorted(late))}")
         fc, bl = fc.filter(~pl.col("game_id").is_in(late)) if fc.height else fc, bl.filter(~pl.col("game_id").is_in(late)) if bl.height else bl

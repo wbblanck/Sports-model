@@ -6,9 +6,10 @@
   python scripts/after_week.py run "15 16"    the after-week jobs for those weeks
 
 A week is finished a day after its last kickoff (the rule of scripts/engine_test_m_weekly.py). Its jobs wait until nflverse has
-player stats and snap counts for every game of the week (a missing game would be graded void), and the recap also waits for
-every S1 pick of the week to be graded. Each job that succeeds is marked in data/live/after_week/done.json, so it runs once per
-week; a failed or waiting one is tried again at the next run.
+player stats, snap counts and play-by-play for every game of the week (a missing game would be graded void), and the recap also
+waits for every S1 pick of the week to be graded. Each job that succeeds is marked in data/live/after_week/done.json, so it runs
+once per week; a failed or waiting one is tried again at the next run. On GitHub, what a job wrote is staged for the commit only
+if it succeeded and is thrown away if it failed (a refused forecast must never be saved).
 """
 import csv
 import datetime as dt
@@ -38,6 +39,8 @@ JOBS = {
     "e1_e2": [["scripts/sharp_soft.py", "interim"]],
     "b12_t2_fills": [["scripts/engine_paper_b12t2.py", "{w}"], ["scripts/engine_paper_b12t2_clv.py"]],
 }
+REPORTS = {"d1_d2": "docs/dkfd_rules_report.md", "e1_e2": "docs/sharp_soft_report.md"}
+OUTPUTS = ["data/live", "docs"]        # where the jobs write
 
 
 def kickoff_utc(day: str, time: str) -> dt.datetime:
@@ -80,12 +83,13 @@ def forecast_week(rows: list, now: dt.datetime, live: Path = ROOT / "data" / "li
 
 
 def stats_missing(week: int) -> list[str]:
-    """Games of the week with no nflverse player stats or no snap counts yet."""
+    """Games of the week with no nflverse player stats, snap counts or play-by-play yet."""
     import nflreadpy as nr
 
     want = set(nr.load_schedules([SEASON]).filter(game_type="REG", week=week)["game_id"].to_list())
     have = set(nr.load_player_stats([SEASON]).filter(week=week)["game_id"].to_list())
     have &= set(nr.load_snap_counts([SEASON]).filter(week=week)["game_id"].to_list())
+    have &= set(nr.load_pbp([SEASON]).filter(week=week)["game_id"].to_list())
     return sorted(want - have)
 
 
@@ -105,6 +109,29 @@ def mark(week: int, job: str) -> None:
     DONE.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
 
 
+def built(week: int, live: Path = ROOT / "data" / "live") -> bool:
+    """Test M forecasts and engine paper fills of the week exist (engine_test_m_weekly.py can exit 0 without making them)."""
+    name = f"{SEASON}_w{week:02d}"
+    return (live / "engine_forecasts" / name / "manifest.json").exists() and (live / "engine_paper" / name / "fills.csv").exists()
+
+
+def confirmed(report: Path) -> bool:
+    """The one-time confirm report is written: an interim run must not overwrite it."""
+    return report.exists() and ": confirm " in report.read_text().split("\n", 1)[0]
+
+
+def settle(ok: bool) -> None:
+    """On GitHub only (it would destroy local work): stage a successful job's files, or throw a failed one's away."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    git = lambda *a: subprocess.run(["git", *a, "--", *OUTPUTS], cwd=ROOT, check=True)  # noqa: E731
+    if ok:
+        git("add", "-A")
+    else:
+        git("checkout", "-q")
+        git("clean", "-fdq")
+
+
 def run(weeks: list[int]) -> int:
     env = {**os.environ, "PYTHONPATH": str(ROOT / "scripts")}
     failed = []
@@ -113,10 +140,15 @@ def run(weeks: list[int]) -> int:
             print(f"::warning::week {week}: nflverse stats or snap counts are not in yet for {', '.join(missing)}; its jobs wait for the next run")
             continue
         for job in pending(week):
+            if job in REPORTS and confirmed(ROOT / REPORTS[job]):
+                mark(week, job)
+                settle(True)
+                continue
             if job == "recap":
                 picks = s1_picks(week)
                 if not picks:
                     mark(week, job)                              # no S1 pick that week, nothing to write
+                    settle(True)
                     continue
                 if "pending" in picks:
                     print(f"::warning::week {week} recap waits: an S1 pick is not graded yet")
@@ -130,8 +162,11 @@ def run(weeks: list[int]) -> int:
                 if not ok:
                     break
             if ok:
-                mark(week, job)
+                if job != "engine_test_m" or built(week):
+                    mark(week, job)
+                settle(True)
             else:
+                settle(False)
                 failed.append(f"week {week} {job}")
                 print(f"::error::{job} failed for week {week}; it is tried again at the next run")
     return 1 if failed else 0

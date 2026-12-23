@@ -82,3 +82,55 @@ def test_s1_picks(tmp_path):
     (tmp_path / "s1_record_2026.csv").write_text("week,result\n15,W\n15,pending\n16,L\n")
     assert A.s1_picks(15, live=tmp_path) == ["W", "pending"]
     assert A.s1_picks(17, live=tmp_path) == []
+
+
+def test_a_failed_job_leaves_nothing_behind_on_github(tmp_path, monkeypatch):
+    import subprocess
+
+    git = lambda *a: subprocess.run(["git", *a], cwd=tmp_path, check=True, capture_output=True, text=True).stdout  # noqa: E731
+    git("init", "-q")
+    for d in ("data/live", "docs"):
+        (tmp_path / d).mkdir(parents=True)
+        (tmp_path / d / "old.txt").write_text("old")
+    git("add", "-A")
+    git("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "x")
+    write = "import pathlib; pathlib.Path('data/live/{n}').write_text('new'); pathlib.Path('docs/old.txt').write_text('{n}')"
+    (tmp_path / "good.py").write_text(write.format(n="good"))
+    (tmp_path / "bad.py").write_text(write.format(n="refused") + "\nraise SystemExit(1)")
+    monkeypatch.setattr(A, "ROOT", tmp_path)
+    monkeypatch.setattr(A, "DONE", tmp_path / "data" / "live" / "after_week" / "done.json")
+    monkeypatch.setattr(A, "JOBS", {"good": [["good.py"]], "bad": [["bad.py"]]})
+    monkeypatch.setattr(A, "stats_missing", lambda w: [])
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    assert A.run([15]) == 1
+    staged = git("diff", "--cached", "--name-only").split()
+    assert staged == ["data/live/after_week/done.json", "data/live/good", "docs/old.txt"]
+    assert not (tmp_path / "data" / "live" / "refused").exists()
+    assert (tmp_path / "docs" / "old.txt").read_text() == "good"
+
+
+def test_test_m_is_marked_only_when_the_week_was_built(tmp_path, monkeypatch):
+    monkeypatch.setattr(A, "DONE", tmp_path / "done.json")
+    monkeypatch.setattr(A, "ROOT", tmp_path)
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    (tmp_path / "ok.py").write_text("")
+    monkeypatch.setattr(A, "JOBS", {"engine_test_m": [["ok.py"]]})
+    monkeypatch.setattr(A, "stats_missing", lambda w: [])
+    monkeypatch.setattr(A, "built", lambda w: False)
+    assert A.run([15]) == 0 and A.done() == {}
+    monkeypatch.setattr(A, "built", lambda w: True)
+    assert A.run([15]) == 0 and A.done() == {"15": ["engine_test_m"]}
+
+
+def test_built_and_confirmed(tmp_path):
+    assert not A.built(15, live=tmp_path)
+    for p in ("engine_forecasts/2026_w15/manifest.json", "engine_paper/2026_w15/fills.csv"):
+        (tmp_path / p).parent.mkdir(parents=True)
+        (tmp_path / p).write_text("x")
+    assert A.built(15, live=tmp_path)
+    r = tmp_path / "r.md"
+    assert not A.confirmed(r)
+    r.write_text("# Sharp vs soft: INTERIM (descriptive only) 2026 weeks 9-18\nconfirm later\n")
+    assert not A.confirmed(r)
+    r.write_text("# Sharp vs soft: confirm 2026 weeks 9-18\n")
+    assert A.confirmed(r)
