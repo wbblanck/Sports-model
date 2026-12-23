@@ -46,6 +46,8 @@ full pass is less likely than 80%. **F4 would stay under 100 bets with a close a
 - Rain or snow is not known when a week is forecast: outdoor games are entered as dry. The program stops if any other game column that is almost never empty in training is empty.
 - DraftKings and FanDuel closing snapshots (`books_2026.csv`) carry the time of the download, not the book's own.
 - The forecast is made from the numbers through the week before and the injury file of that hour. News after it is not in it.
+- The game simulator (one of the up to 46 models averaged) takes each team's starting quarterback from nflverse's schedule. In week 16 one of the 32, Philadelphia's Joe Milton III, was listed Doubtful by ESPN; he is on no
+  player list, but that one model still rated Philadelphia's offense with him. Market Hawk's two quarterback columns come from its own depth-chart reading; whether they rate him too was not checked. `edge_week.py volumes` prints such cases.
 - Replay check (`edge_week.py check 2026 15 --replay`): week 15, treated as a coming week, gives the audit's own chances, so the stand-in zeros reach no forecast: 41 of the 46 models to 14 decimals, the two projections within 0.2 points, and the three simulators
   (random draws) within 4 points. The average moves by 0.04 points on average and 1.2 at most. XGBoost 3.4.1 is needed for the XGBoost models (3.5.0 for `xgb_v3_huber_35`); the program refuses another version. It does not show that a live week equals the audit: a live week has the expected players
   (600 in week 16) where the replay had those who played (401), and Engine A-1.0 spreads a team's volume over its list, so it sits lower on receptions and receiving yards than in the audit.

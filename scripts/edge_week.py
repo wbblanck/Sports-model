@@ -199,6 +199,10 @@ def volumes(season: int, week: int) -> None:
     N.DIR = W / "engine"
     data = {"pbp": pl.concat([N.read("pbp", [y]) for y in range(2015, season + 1)], how="diagonal_relaxed"), "sched": N.read("schedules"), "inj": N.read("injuries"),
             "snaps": N.read("snap_counts"), "players": N.read("players")}
+    listed, now = set(pl.read_parquet(W / "players.parquet")["player_id"]), data["sched"].filter(pl.col("season") == season, pl.col("week") == week, pl.col("game_type") == "REG")
+    for g, side, q, name in [(r["game_id"], x, r[f"{x}_qb_id"], r[f"{x}_qb_name"]) for r in now.iter_rows(named=True) for x in ("home", "away")]:
+        if q not in listed:
+            print(f"warning: {g}: the schedule's {side} starter ({name}) is not expected to play")
     out, att, car = ML.game_volumes(season, week, data)
     assert att.mean(1).std(0).min() > 0.3, "the teams' strengths did not reach the simulator"
     (W / "sims").mkdir(exist_ok=True)
