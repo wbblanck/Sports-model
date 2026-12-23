@@ -392,7 +392,7 @@ def stage_confirm() -> None:
         mine = score(m, cdf, y)
         z = np.load(CACHE / "confirm" / f"tabpfn_{m}.npz")
         if m in SIX:
-            want = recorded[m]["crps"]["T-props-2"]
+            want = recorded[m]["crps"]["T"]                       # that file names T-props-2 "T"
             assert abs(z["score"].mean() - want) < 0.005 * want, f"{m}: TabPFN {z['score'].mean():.4f}, recorded {want:.4f}"
         pfn = score(m, z["cdf"].astype(float), y)
         cache = others(m, r)
