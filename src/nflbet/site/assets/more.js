@@ -32,7 +32,7 @@ const address = p => "#" + [p.id, ...ctls(p).filter(c => c.k && c.get() !== c.fi
 const keep = p => { try { history.replaceState(history.state, "", address(p)); } catch (e) { /* some embedded previews forbid it */ } };
 function restore(p, tail) {
   const want = new Map(tail.map(s => [s.slice(0, s.indexOf("-")), s.slice(s.indexOf("-") + 1)]));
-  ctls(p).forEach(c => c.set(want.has(c.k) ? want.get(c.k) : c.first)); apply(p);
+  ctls(p).forEach(c => c.set(want.has(c.k) ? want.get(c.k) : c.first)); apply(p); draw(p, !!$("[data-from]", p));
 }
 function apply(p) {
   const v = Object.fromEntries(ctls(p).map(c => [c.k, c.get()]));
@@ -102,7 +102,7 @@ function total(f) {
 const VEN = /DraftKings|FanDuel|Pinnacle|Novig|Kalshi|ProphetX|Polymarket/;
 const WFMT = {n: v => String(Math.round(v)), u: v => sgn(v, 2), ll: v => v.toFixed(3), p: v => sgn(v, 1) + " pts", pc: v => v.toFixed(0) + "%", e: v => v.toFixed(2)};
 function numbers(f, S, W, FM) {
-  const D = el("details", {class: "dd"}), T = el("table"), h = el("tr"), b = el("tbody"), t = el("div", {class: "tbl"}); D.appendChild(el("summary", {}, W.length < 2 ? `Only ${W.length} week of history. Show the numbers` : "Show the numbers"));
+  const D = el("details", {class: "dd"}), T = el("table"), h = el("tr"), b = el("tbody"), t = el("div", {class: "tbl"}); D.appendChild(el("summary", {}, W.length < 2 ? "One week shown. Show the numbers" : "Show the numbers"));
   h.appendChild(el("th", {class: "l", scope: "col"}, "Week")); S.forEach(s => h.appendChild(el("th", {scope: "col"}, s.name))); T.appendChild(el("thead")).appendChild(h);
   W.forEach(w => { const r = el("tr"); r.appendChild(el("td", {class: "l"}, w)); S.forEach(s => r.appendChild(el("td", {}, s.values[w] == null ? "–" : FM(s.values[w])))); b.appendChild(r); }); T.appendChild(b); t.appendChild(T); D.appendChild(t); f.appendChild(D);
 }

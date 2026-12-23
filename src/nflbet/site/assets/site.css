@@ -160,7 +160,7 @@
 /* charts */
 .old .cap,.old .nt,.old .why{overflow-wrap:anywhere}
 .old .tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--ground);border-radius:6px;padding:8px 12px;font-size:14px;line-height:1.35;max-width:280px}
-.old .tip b{display:block}
+.old .tip b,.old .tip span{display:block}
 /* details */
 .old dialog{border:0;padding:0;color:var(--ink);background:var(--sheet)}
 .old dialog::backdrop{background:#0b132480}

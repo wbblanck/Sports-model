@@ -384,13 +384,14 @@ function play(on) {
 }
 
 /* ---- routes ---- */
-const hash = () => S.week ? `props/week-${S.week}` : S.tab === "ats" && S.by !== "label" && !S.open ? `ats/by-${S.by}` : S.pick && (S.open || term() && !S.view) ? `${S.tab}/pick-${S.pick}` : S.tab === "board" ? ["board", S.view, S.g].filter(Boolean).join("/") : S.tab;
+const ordered = () => S.tab === "ats" && S.by !== "label" ? `/by-${S.by}` : "";
+const hash = () => S.week ? `props/week-${S.week}` : S.pick && (S.open || term() && !S.view) ? `${S.tab}/pick-${S.pick}${ordered()}` : S.tab === "ats" ? "ats" + ordered() : S.tab === "board" ? ["board", S.view, S.g].filter(Boolean).join("/") : S.tab;
 function read(h) {
-  const [t, ...rest] = h.split("/"), tail = rest.join("/"), m = /^week-(\d+)$/.exec(tail);
+  const [t, ...rest] = h.split("/"), tail = rest.join("/").replace(/\/by-[a-z]+$/, ""), m = /^week-(\d+)$/.exec(tail);
   Object.assign(S, {tab: NAMES[t] ? t : "board", pick: null, open: false, week: 0});
+  const by = rest.find(q => q.startsWith("by-")); if (S.tab === "ats" && (by || !tail.startsWith("pick-"))) S.by = by && ATS.some(a => a[0] === by.slice(3)) ? by.slice(3) : "label";
   if (S.tab === "props" && m && D.props.weeks.some(w => w.w === +m[1])) S.week = +m[1];
   else if (tail.startsWith("pick-") && every(tail.slice(5))) { const p = every(tail.slice(5)); S.pick = p.key; S.open = true; if (p.hi) S.hi = true; if (S.tab === "ats" && !SHOWN.includes(p.lab)) S.rest = true; if (S.g && p.g !== S.g) S.g = ""; if (S.from && !HAS[S.from](p)) S.from = ""; }
-  else if (S.tab === "ats") { const b = rest.find(q => q.startsWith("by-")); S.by = b && ATS.some(a => a[0] === b.slice(3)) ? b.slice(3) : "label"; }
   else if (S.tab === "board" && !tail.startsWith("pick-")) { S.view = rest.find(q => q === "prices" || q === "map") || ""; S.g = rest.find(q => D.games.some(g => g.id === q)) || ""; }
 }
 const save = () => { try { history.replaceState(history.state, "", "#" + hash()); } catch (e) {} };
@@ -449,7 +450,7 @@ document.addEventListener("click", ev => {
   else if (d.pick && S.tab === "ats" && !every(d.pick)) { S.book = ""; inside = false; S.g = ""; S.from = ""; location.hash = `board/pick-${d.pick}`; }
   else if (d.pick && terminal && S.tab === "board" && S.view) { S.view = ""; S.pick = d.pick; S.open = false; save(); render(true, 500); const e = main.querySelector(".r[aria-current]"); e && e.scrollIntoView({block: "center"}); }
   else if (d.pick && terminal) select(d.pick);
-  else if (d.pick) { S.book = ""; inside = true; const f = b.querySelector(".tl"); morph(() => { if (f) f.style.viewTransitionName = ""; location.hash = `${S.tab}/pick-${d.pick}`; route(`${S.tab}/pick-${d.pick}`); const i = main.querySelector(".he img,.mu .tl"); if (i) i.style.viewTransitionName = "face"; }, () => { if (f) f.style.viewTransitionName = "face"; }); }
+  else if (d.pick) { S.book = ""; inside = true; const f = b.querySelector(".tl"); morph(() => { if (f) f.style.viewTransitionName = ""; location.hash = `${S.tab}/pick-${d.pick}${ordered()}`; route(`${S.tab}/pick-${d.pick}`); const i = main.querySelector(".he img,.mu .tl"); if (i) i.style.viewTransitionName = "face"; }, () => { if (f) f.style.viewTransitionName = "face"; }); }
   else if (d.book) { S.book = d.book; if (terminal) { side(350); } else { const y = scrollY; render(false, 350); scrollTo(0, y); } const f = main.querySelector(`[data-book="${d.book}"]`); f && f.focus({preventScroll: true}); }
   else if (d.go) step(+d.go);
   else if (b.hasAttribute("data-back")) { if (inside) { inside = false; history.back(); } else location.hash = S.tab; }
@@ -476,5 +477,5 @@ document.addEventListener("keydown", ev => {
   const n = {ArrowDown: 1, j: 1, ArrowUp: -1, k: -1}[k];
   if (n && term() && !(S.tab === "board" && S.view)) { ev.preventDefault(); step(n); }
 });
-return {tabs: Object.keys(NAMES), go, leave, plot, has: k => D.picks.some(p => p.key === k || p.src.props === k) || D.spreads.some(p => p.key === k), ready: Promise.all([document.fonts.load("650 100px Line Sans"), document.fonts.load("450 15px Line Sans")])};
+return {tabs: Object.keys(NAMES), go, leave, plot, has: q => { const k = q.replace(/\/by-[a-z]+$/, ""); return D.picks.some(p => p.key === k || p.src.props === k) || D.spreads.some(p => p.key === k); }, ready: Promise.all([document.fonts.load("650 100px Line Sans"), document.fonts.load("450 15px Line Sans")])};
 })();
