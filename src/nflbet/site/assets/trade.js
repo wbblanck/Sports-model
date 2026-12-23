@@ -33,8 +33,8 @@ const COLS = `<p>Edge on a prop is the model's chance minus the chance the price
 const NOTE = {
   board: `<p>None of these picks has passed a test on new games. Each one is what a tracker's own rules recorded, and none is a recommendation.</p>${COLS}`,
   props: "<p>These picks have not passed a test on new games. The record uses the DraftKings price saved with each pick, 1 unit each.</p>",
-  ats: `<p>These sides have not passed a test on new games, and none is a recommendation. Our rating did not beat closing spreads from 2022 to 2025.</p>${COLS}`};
-const S = {tab: "board", view: "", inj: false, g: "", from: "", sort: "time", pick: null, book: "", hi: false, week: 0, weeks: false, rest: false};
+  ats: `<p>In the list, the yellow mark is our line and the white mark is the best line you can get. The ticks are 3 and 7, the margins games land on most.</p><p>These sides have not passed a test on new games, and none is a recommendation. Our rating did not beat closing spreads from 2022 to 2025.</p>${COLS}`};
+const S = {tab: "board", view: "", inj: false, g: "", from: "", sort: "time", pick: null, book: "", hi: false, week: 0, weeks: false, rest: false, by: "label", rw: 0};
 const color = v => v > 0 ? "u" : v < 0 ? "d" : "s";
 
 /* ---- every pick, ready to show ---- */
@@ -71,10 +71,16 @@ function spark(p) {
   const c = p.move > 0 ? UP : p.move < 0 ? DN : AX;
   return `<svg class="sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}V${H}H1Z" fill="url(#${p.move > 0 ? "sg" : p.move < 0 ? "sr" : "sn"})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
 }
-const row = (p, d) => `<button type="button" class="r" data-pick="${p.key}" ${term() && cur() && cur().key === p.key ? 'aria-current="true"' : ""}>${face(p)}<span class="n"><b>${esc(p.n)}</b><span>${esc(d || p.d || p.lab)}${p.f.map(f => `<span class="w">${esc(f)}</span>`).join("")}</span></span>${spark(p)}`
+/* a spread's gap: from our line (yellow) to the best line (white), on a scale from giving 11 points to getting 11, with ticks at 3 and 7 */
+function reach(p) {
+  if (p.best == null) return "<span></span>";
+  const x = v => (Math.max(-11, Math.min(11, v)) + 11) / 22 * 100, a = x(p.fair), b = x(p.best), up = p.best >= p.fair;
+  return `<span class="gt" role="img" aria-label="Our line ${sgn(p.fair)}, best line ${sgn(p.best)}">${[-7, -3, 3, 7].map(v => `<i class="tick" style="left:${x(v).toFixed(1)}%"></i>`).join("")}<i class="tick mid" style="left:50%"></i><i class="fill ${up ? "" : "dn"}" style="left:${Math.min(a, b).toFixed(1)}%;width:${Math.abs(b - a).toFixed(1)}%"></i><i class="ours" style="left:${a.toFixed(1)}%"></i><i class="best" style="left:${b.toFixed(1)}%"></i></span>`;
+}
+const row = (p, d) => `<button type="button" class="r" data-pick="${p.key}" ${term() && cur() && cur().key === p.key ? 'aria-current="true"' : ""}>${face(p)}<span class="n"><b>${esc(p.n)}</b><span>${esc(d || p.d || p.lab)}${p.f.map(f => `<span class="w">${esc(f)}</span>`).join("")}</span></span>${S.tab === "ats" && isS(p) ? reach(p) : spark(p)}`
   + `<span class="q"><b>${p.v ? mark(p.v, 1) : ""} ${odds(p.o)}</b>${val(p)}</span><b class="c">${odds(p.o)}</b><span class="bk">${p.v ? mark(p.v, 1) : ""}</span><span class="c ${color(p.move)}">${mvT(p)}</span>${eg(p, "c")}</button>`;
 const th = sorts => { const b = (k, t, c = "") => sorts ? `<button type="button" class="${c}" data-sort="${k}" aria-pressed="${S.sort === k}">${t}</button>` : `<span class="${c}">${t}</span>`;
-  return wideQ.matches ? `<div class="th"><div class="l">${sorts ? b("time", "Kickoff") : "Pick"}</div><span></span><span class="c">${"Trend"}</span><span class="c">Price</span><span class="c">Sportsbook</span>${b("move", "Move", "c")}${b("edge", "Edge", "c")}</div>`
+  return wideQ.matches ? `<div class="th"><div class="l">${sorts ? b("time", "Kickoff") : "Pick"}</div><span></span><span class="c">${S.tab === "ats" ? "Ours to best" : "Trend"}</span><span class="c">Price</span><span class="c">Sportsbook</span>${b("move", "Move", "c")}${b("edge", "Edge", "c")}</div>`
     : sorts ? `<div class="th"><div class="l">${b("time", "Kickoff")}${b("edge", "Edge")}${b("move", "Move")}</div><span>Price</span></div>` : ""; };
 
 /* ---- this week ---- */
@@ -266,17 +272,29 @@ function drawEq(anim = 900) {
 const SHOWN = ["Bet Now", "Wait", "Monitor"];
 const MEAN = {"Bet Now": "The best line is at least 1 point better than ours, crosses 3 or 7 and is at least as good as the exchanges, and both starting quarterbacks are clear.", Wait: "It meets Bet Now, but a starting quarterback is listed as questionable or worse.", Monitor: "The best line is at least 1.5 points better than ours, or 1 point across 3 or 7, but misses part of Bet Now.", "No Value": "The best line is less than 1 point better than ours, or less than 1.5 without crossing 3 or 7."};
 D.spreads.sort((a, b) => (b.gap || 0) - (a.gap || 0));
-const groups = () => { const rest = D.spreads.filter(p => !SHOWN.includes(p.lab)), l = SHOWN.map(k => [k, D.spreads.filter(p => p.lab === k)]); if (S.rest) [...new Set(rest.map(p => p.lab))].forEach(k => l.push([k, rest.filter(p => p.lab === k)])); return l.filter(g => g[1].length); };
+const ATS = [["label", "Label"], ["at", "Kickoff"], ["edge", "Edge"], ["move", "Move"]];
+const groups = () => {
+  if (S.by !== "label") { const z = v => v == null ? -1e9 : v, all = D.spreads.filter(p => S.rest || SHOWN.includes(p.lab)).sort((a, b) => z(b[S.by === "at" ? "edge" : S.by]) - z(a[S.by === "at" ? "edge" : S.by]));
+    return S.by !== "at" ? [["", all]].filter(g => g[1].length) : [...new Set(all.map(p => p.at))].sort().map(t => [brief(t), all.filter(p => p.at === t)]); }
+  const rest = D.spreads.filter(p => !SHOWN.includes(p.lab)), l = SHOWN.map(k => [k, D.spreads.filter(p => p.lab === k)]); if (S.rest) [...new Set(rest.map(p => p.lab))].forEach(k => l.push([k, rest.filter(p => p.lab === k)])); return l.filter(g => g[1].length); };
 const bars = K => { const hi = Math.max(0, ...K.map(q => q[3])), lo = Math.min(0, ...K.map(q => q[3])), X = v => (v - lo) / (hi - lo || 1) * 100; return K.map(q => `<div class="kd"><span>${esc(q[0])}</span><i style="--z:${X(0).toFixed(1)}%"><i class="${q[3] < 0 ? "d" : ""}" style="left:${X(Math.min(0, q[3])).toFixed(1)}%;width:${Math.abs(X(q[3]) - X(0)).toFixed(1)}%"></i></i><b>${q[1]}–${q[2]}${q[4] ? "–" + q[4] : ""}</b><b class="${color(q[3])}">${sgn(q[3], 2)}</b></div>`).join(""); };
 const byLabel = () => { const A = D.ats; return !A || !A.labs.some(q => q[1] + q[2]) ? "" : `<div class="sec lb"><div class="sh"><h2>Units by label</h2>${info(`<p>1 unit each at the number and price recorded across five sportsbooks. No Value games are graded for reference only.</p>${A.labs.filter(q => q[5] != null).map(q => `<p>${q[0]} beat the closing line by ${sgn(q[5], 2)} points on average.</p>`).join("")}`, "")}</div>${bars(A.labs)}</div>`; };
+/* finished Bet Now games by week; a week opens in place */
+function weeksOf() {
+  const W = new Map(); D.ats.eq.forEach(q => W.has(q[0]) ? W.get(q[0]).push(q) : W.set(q[0], [q])); if (!W.size) return "";
+  const k = [...W.keys()].reverse(), vis = S.weeks ? k : k.slice(0, 5), n = (q, r) => q.filter(z => z[5] === r).length;
+  return `<div class="sec"><div class="sh"><h2>Results</h2></div>${vis.map(w => { const q = W.get(w), u = q.reduce((a, z) => a + z[2], 0), P = n(q, "P"), rec = `${n(q, "W")}–${n(q, "L")}${P ? "–" + P : ""}`, on = S.rw === w; return `<button type="button" class="wk" data-rw="${w}" aria-expanded="${on}" aria-label="Week ${w}, ${rec}, ${sgn(u, 2)} units"><span>Week ${w}</span><div>${[...q].sort((a, b) => b[2] - a[2]).map(z => tile(z[4], z[5] === "L" ? "lo2" : "")).join("")}</div><b>${rec}</b><b class="${color(u)}">${sgn(u, 2)}</b>${right}</button>`
+    + (on ? `<ul class="gs2">${q.map(z => `<li>${tile(z[4])}<span>${esc(z[1])}</span><b class="${color(z[2])}">${z[5] === "P" ? "Push" : sgn(z[2], 2)}</b></li>`).join("")}</ul>` : ""); }).join("")}`
+    + (k.length > 5 ? `<button type="button" class="mo" data-weeks aria-expanded="${S.weeks}"><span>${S.weeks ? "Show fewer" : `Show ${some(k.length - 5, "more week")}`}</span>${chev}</button>` : "") + "</div>";
+}
 function spreads() {
   const A = D.ats, rest = D.spreads.filter(p => !SHOWN.includes(p.lab)).length;
   if (!A) return head("ats") + '<p class="nt">No runs yet. An S1 run, started by hand, records the week\'s games.</p>';
   const acc = `<div class="acc"><p class="big">${A.W}–${A.L}${A.P ? "–" + A.P : ""}</p><div class="rt"><span><b class="${color(A.units)}">${sgn(A.units, 2)} units${A.roi == null ? "" : `, ${sgn(A.roi)}%`}</b> on Bet Now this season</span>${info(`${A.lo == null ? "" : `<p>${A.lo <= 0 && A.hi >= 0 ? "Luck can explain this. " : ""}The 95% range for the true return is ${sgn(A.lo, 0)}% to ${sgn(A.hi, 0)}%.</p>`}<p>The season test uses Bet Now games only. It needs 30 games in 10 weeks and has ${A.W + A.L + A.P} in ${A.weeks}.</p>`, "")}</div></div>`;
-  const t = acc + (D.spreads.length ? th(0) : '<p class="nt">No spread is recorded for a game still to come.</p>') + groups().map(([l, ps]) => `<div class="gp">${esc(l)}${MEAN[l] ? info(`<p>${MEAN[l]}</p>`, "") : ""}</div>${ps.map(p => row(p, brief(p.at))).join("")}`).join("")
+  const t = acc + (D.spreads.length ? `<div class="vw"><div role="group" aria-label="Sort">${ATS.map(([k, t]) => `<button type="button" data-by="${k}" aria-pressed="${S.by === k}">${t}</button>`).join("")}</div></div>` + th(0) : '<p class="nt">No spread is recorded for a game still to come.</p>') + groups().map(([l, ps]) => (l ? `<div class="gp">${esc(l)}${MEAN[l] ? info(`<p>${MEAN[l]}</p>`, "") : ""}</div>` : "") + ps.map(p => row(p, S.by === "label" ? brief(p.at) : p.lab)).join("")).join("")
     + (rest ? `<button type="button" class="mo" data-rest aria-expanded="${S.rest}"><span>${S.rest ? "Hide" : "Show"} ${some(rest, "game")} with no value</span>${chev}</button>` : "")
-    + (A.eq.length ? `<div class="sec"><div class="sh"><h2>Bet Now units this season</h2><span id="mv2"></span></div><div class="pc" id="eqs" role="img" aria-label="Units after each of ${A.eq.length} Bet Now games, ending at ${sgn(A.units, 2)}"></div></div>` : "") + (wideQ.matches ? "" : byLabel());
-  return head("ats") + (wideQ.matches ? `<div class="term"><div id="list">${t}</div>${panes(cur())}</div>` : `<div id="list">${t}</div>`);
+    + (A.eq.length ? `<div class="sec"><div class="sh"><h2>Bet Now units this season</h2><span id="mv2"></span></div><div class="pc" id="eqs" role="img" aria-label="Units after each of ${A.eq.length} Bet Now games, ending at ${sgn(A.units, 2)} units"></div></div>${weeksOf()}` : "") + (wideQ.matches ? "" : byLabel());
+  return head("ats") + (wideQ.matches ? `<div class="term"><div id="list" class="gap">${t}</div>${panes(cur())}</div>` : `<div id="list" class="gap">${t}</div>`);
 }
 function drawSpreads(anim = 900) {
   const box = document.getElementById("eqs"); if (!box) return;
@@ -408,6 +426,7 @@ function select(key) {
   side(500);
 }
 const relist = f => { const l = document.getElementById("list"), y = l.scrollTop; if (wideQ.matches) { render(false, 0); document.getElementById("list").scrollTop = f ? 0 : y; } else { l.innerHTML = table(); drawMap(); } };
+const hold = f => { const l = document.getElementById("list"), a = l && l.scrollTop, y = scrollY; f(); const m = document.getElementById("list"); if (m) m.scrollTop = a; scrollTo(0, y); };
 const closeTips = but => document.querySelectorAll(".tip:not([hidden])").forEach(t => { if (t !== but) { t.hidden = true; t.previousElementSibling.setAttribute("aria-expanded", "false"); } });
 document.addEventListener("click", ev => {
   const b = ev.target.closest("button,a");
@@ -419,7 +438,8 @@ document.addEventListener("click", ev => {
   else if (d.sort) { S.sort = d.sort; flip(() => relist(1)); main.querySelector(`[data-sort="${d.sort}"]`).focus({preventScroll: true}); }
   else if ("view" in d) { S.view = d.view; S.pick = null; if (S.sort === "move") S.sort = "time"; save(); shownAs = page(); render(true, 500); main.querySelector(`[data-view="${d.view}"]`).focus({preventScroll: true}); }
   else if (b.hasAttribute("data-inj")) { S.inj = !S.inj; if (terminal) { const t = document.getElementById("mid").scrollTop; side(0); document.getElementById("mid").scrollTop = t; } else if (document.getElementById("list")) relist(); else { const y = scrollY; render(false, 0); scrollTo(0, y); } main.querySelector("[data-inj]").focus({preventScroll: true}); }
-  else if (b.hasAttribute("data-rest")) { S.rest = !S.rest; if (!S.rest && S.pick && !list().some(p => p.key === S.pick)) S.pick = null; const l = document.getElementById("list"), y = l.scrollTop, z = scrollY; render(false, 0); document.getElementById("list").scrollTop = y; scrollTo(0, z); main.querySelector("[data-rest]").focus({preventScroll: true}); }
+  else if (b.hasAttribute("data-rest")) { S.rest = !S.rest; if (!S.rest && S.pick && !list().some(p => p.key === S.pick)) S.pick = null; hold(() => render(false, 0)); main.querySelector("[data-rest]").focus({preventScroll: true}); }
+  else if (d.by) { S.by = d.by; flip(() => hold(() => render(false, 0))); main.querySelector(`[data-by="${d.by}"]`).focus({preventScroll: true}); }
   else if (d.pick && S.tab === "ats" && !every(d.pick)) { S.book = ""; inside = false; S.g = ""; S.from = ""; location.hash = `board/pick-${d.pick}`; }
   else if (d.pick && terminal && S.tab === "board" && S.view) { S.view = ""; S.pick = d.pick; S.open = false; save(); render(true, 500); const e = main.querySelector(".r[aria-current]"); e && e.scrollIntoView({block: "center"}); }
   else if (d.pick && terminal) select(d.pick);
@@ -428,7 +448,8 @@ document.addEventListener("click", ev => {
   else if (d.go) step(+d.go);
   else if (b.hasAttribute("data-back")) { if (inside) { inside = false; history.back(); } else location.hash = S.tab; }
   else if (b.hasAttribute("data-hi")) { S.hi = !S.hi; if (!S.hi && S.pick && (every(S.pick) || {}).hi) S.pick = null; flip(() => relist()); main.querySelector("[data-hi]").focus({preventScroll: true}); }
-  else if (b.hasAttribute("data-weeks")) { S.weeks = !S.weeks; const y = scrollY; render(); scrollTo(0, y); main.querySelector("[data-weeks]").focus({preventScroll: true}); }
+  else if (b.hasAttribute("data-weeks")) { S.weeks = !S.weeks; hold(() => render(false, 0)); main.querySelector("[data-weeks]").focus({preventScroll: true}); }
+  else if (d.rw) { S.rw = S.rw === +d.rw ? 0 : +d.rw; hold(() => render(false, 0)); main.querySelector(`[data-rw="${d.rw}"]`).focus({preventScroll: true}); }
   else if (d.week || d.play) { auto = !!d.play; location.hash = `props/week-${d.week || d.play}`; }
   else if (b.hasAttribute("data-end")) location.hash = "props";
   else if (b.id === "go") play(!R.on);

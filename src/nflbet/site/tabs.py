@@ -361,7 +361,7 @@ def ats(c: Ctx) -> str:
     eq, got = [], 0.0
     for r in g.filter(pl.col("label") == "Bet Now").sort("start_time", "game_id").iter_rows(named=True) if g.height else ():
         got += float(r["units"])
-        eq.append([int(r["week"]), f'{r["side"]} {P.minus(D.fmt_line(D.side_view(r["best_line"], r["side_is_home"] in (True, "true"))))}, {r["away"]} at {r["home"]}', round(float(r["units"]), 2), round(got, 2)])
+        eq.append([int(r["week"]), f'{r["side"]} {P.minus(D.fmt_line(D.side_view(r["best_line"], r["side_is_home"] in (True, "true"))))}, {r["away"]} at {r["home"]}', round(float(r["units"]), 2), round(got, 2), F.FIX.get(r["side"], r["side"]), r["result_ats"]])
     c.ats = {"W": bn["w"], "L": bn["l"], "P": bn["p"], "units": round(bn["u"], 2), "roi": p100(cl_["roi"], 1), "lo": p100(cl_["lo"]), "hi": p100(cl_["hi"]), "weeks": bnw, "eq": eq,
              "labs": [[b["lab"], b["w"], b["l"], round(b["u"], 2), b["p"], None if b["clv"] is None else round(b["clv"], 2)] for b in by]}
     cur = runs.filter(pl.col("week").cast(pl.Int64) == wk)
