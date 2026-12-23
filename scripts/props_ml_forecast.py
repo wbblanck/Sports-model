@@ -4,6 +4,7 @@ what was known before each kickoff. Reads no price. Markets: pass_att and rush_a
 
   python scripts/props_ml_forecast.py 2026 13              writes data/live/tabpfn_forecasts/2026_w13/
   python scripts/props_ml_forecast.py 2026 12 --dry-run    the same, to $PROPS_ML_DRY (default /tmp), for checks
+  python scripts/props_ml_forecast.py 2026 16 --within=10  only games kicking off within 10 hours (the Refresh all job)
 
 The run also saves baselines.parquet: the frozen baseline's mean for every eligible player-game in all six markets (docs/props_tracking_rules.md,
 amendments 1-3), so the tracked models can be graded without rebuilding features after the games.
@@ -77,7 +78,9 @@ def main() -> int:
     now = dt.datetime.now(dt.timezone.utc)
     saved = set(old_man.get("games", {}))
     started = [g for g, u in used.items() if not dry and FO.kickoff_utc(u["kickoff_et"]) <= now]
-    skip = set(no_snap) | saved | set(started)
+    hours = next((float(a.split("=")[1]) for a in sys.argv if a.startswith("--within=")), None)
+    later = [g for g, u in used.items() if hours is not None and FO.kickoff_utc(u["kickoff_et"]) > now + dt.timedelta(hours=hours)]
+    skip = set(no_snap) | saved | set(started) | set(later)
     targets = targets.filter(~pl.col("game_id").is_in(list(skip)))
     if targets.height == 0:
         print(json.dumps({"nothing_new": True, "already_saved": sorted(saved), "kicked_off_unsaved": sorted(set(started) - saved),
@@ -125,17 +128,24 @@ def main() -> int:
                 pl.Series("base_mean", BL.means(sub, market, b["constants"])[b["chosen"]])))
     bl = pl.concat(bparts) if bparts else pl.DataFrame()
     old_bl = pl.read_parquet(out / "baselines.parquet") if (not dry and (out / "baselines.parquet").exists()) else pl.DataFrame()
+    stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    # The fit takes minutes: a game that kicked off meanwhile is dropped, not saved after its kickoff.
+    late = [g for g in targets["game_id"].unique().to_list() if not dry and FO.kickoff_utc(used[g]["kickoff_et"]) <= dt.datetime.now(dt.timezone.utc)]
+    if late:
+        print(f"::warning::kicked off before the forecast was ready, not saved: {', '.join(sorted(late))}")
+        fc, bl = fc.filter(~pl.col("game_id").is_in(late)) if fc.height else fc, bl.filter(~pl.col("game_id").is_in(late)) if bl.height else bl
+    fresh = {g: used[g] | {"saved_utc": stamp} for g in targets["game_id"].unique().to_list() if g not in late}
+    if not fresh:
+        return 0
     if old_bl.height:
         bl = pl.concat([old_bl, bl], how="diagonal_relaxed")
-    stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-    fresh = {g: used[g] | {"saved_utc": stamp} for g in targets["game_id"].unique().to_list()}
     if old_fc.height:
         fc = pl.concat([old_fc, fc], how="diagonal_relaxed")
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     man = {"season": season, "week": week, "version": FZ.VERSION, "run_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-           "commit": head, "frozen_record_matches": True, "games": old_man.get("games", {}) | fresh, "games_without_snapshot": no_snap,
+           "commit": head, "frozen_record_matches": True, "made_on": "github" if os.environ.get("GITHUB_ACTIONS") else "session", "games": old_man.get("games", {}) | fresh, "games_without_snapshot": no_snap,
            "player_games": rows.height + old_man.get("player_games", 0), "forecast_rows": fc.height,
-           "runs": old_man.get("runs", []) + [{"saved_utc": stamp, "commit": head, "games_added": sorted(fresh), "target_rows_sha256": FE.sha(rows),
+           "runs": old_man.get("runs", []) + [{"saved_utc": stamp, "commit": head, "made_on": "github" if os.environ.get("GITHUB_ACTIONS") else "session", "games_added": sorted(fresh), "target_rows_sha256": FE.sha(rows),
                                                 "inputs_sha256": {n: FE.sha(df) for n, df in cur.items()}}],
            "note": "each game is saved once, before its kickoff, and never rewritten; built only from nflverse rows before the target week, the projected active list and the latest injury snapshot before each kickoff"}
     out.mkdir(parents=True, exist_ok=True)

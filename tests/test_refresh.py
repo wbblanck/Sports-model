@@ -166,12 +166,18 @@ def test_workflow_is_manual_only():
     assert list(wf[True]) == ["workflow_dispatch"]                      # no schedule, no push, no workflow_run
     text = (R.ROOT / ".github" / "workflows" / "refresh-all.yml").read_text()
     assert "schedule:" not in text.replace("# ", "#").split("on:")[1].split("jobs:")[0]
-    assert set(wf["jobs"]) == {"gate", "main", "engine", "agreement", "pages"}
-    assert wf["jobs"]["main"]["needs"] == "gate" and wf["jobs"]["engine"]["needs"] == ["gate", "main"]
-    assert wf["jobs"]["agreement"]["needs"] == ["gate", "main", "engine"]
-    assert wf["jobs"]["pages"]["needs"] == ["gate", "main", "engine", "agreement"]
-    for name in ("main", "engine", "agreement", "pages"):               # nothing runs unless the gate says so
-        assert "needs.gate.outputs.go == 'true'" in wf["jobs"][name]["if"]
+    jobs = wf["jobs"]
+    assert set(jobs) == {"gate", "main", "engine", "tabpfn", "agreement", "pages", "late", "pages_late"}
+    assert jobs["main"]["needs"] == "gate" and jobs["tabpfn"]["needs"] == "gate" and jobs["engine"]["needs"] == ["gate", "main"]
+    assert jobs["agreement"]["needs"] == ["gate", "main", "engine", "tabpfn"]
+    assert jobs["pages"]["needs"] == ["gate", "main", "engine", "tabpfn", "agreement"]
+    assert jobs["late"]["needs"] == ["gate", "main", "engine", "tabpfn", "agreement", "pages"]   # slow jobs never hold up the dashboard
+    assert jobs["pages_late"]["needs"] == ["gate", "late"]
+    for name, job in jobs.items():                                      # nothing runs unless the gate says so
+        if name != "gate":
+            assert "needs.gate.outputs.go == 'true'" in job["if"]
+    for name in ("tabpfn", "late", "pages_late"):
+        assert "!inputs.plan_only" in jobs[name]["if"]
     assert wf[True]["workflow_dispatch"]["inputs"]["manual"]["default"] is False   # left out = timer run, with limits
 
 
