@@ -25,6 +25,7 @@ screenshots at 1440 and 390 px in both themes, and loses on none of them.
 | 10 | Long lists show their first rows and a button for the rest; Props mix can be filtered to one game. Props mix on a phone went from 15,852 to about 9,000 px, Outliers from 5,058 to about 3,200 | Yes, stronger on 1 and 4 |
 | 11 | Marks grow as they scroll into view, not only at the top. Changing page slides the menu marker and carries the dark panel over | Yes, stronger on 3 |
 | 12 | Four or more lines become one small chart each on a shared scale. Venues are grey in every chart, as the market is elsewhere. Dot labels avoid other dots | Yes, stronger on 1 and 5 |
+| 13 | New direction after Will compared it with his Bonsai ATS dashboard, which shows the football itself. Night field, yellow first-down line on turf, team tiles, scoreboard type. "This week" opens with the next kickoff and its countdown; "Player props" has a wall of every pick, each stat climbing to its line play by play, and a replay of the week | On "This week" and "Player props" only, waiting for Will's view. The other nine tabs take the colors and type |
 
 Tried and dropped along the way: section headings above the round 8 panels (they pushed the finding off a phone's first screen), one label above every
 figure in long phone tables (twice as long to scroll), and a cross-fade between pages (two pages of text overlapped for a moment).

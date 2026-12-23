@@ -15,7 +15,7 @@ function sgn(v,d,s){var r=Math.abs(v).toFixed(d);return(+r===0?"":v>0?"+":"−")
 function play(e,i){e.style.setProperty("--i",Math.min(i,16));e.classList.add("enter");clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove("enter")},1700)}
 var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.filter(function(e){return e.isIntersecting}).forEach(function(e,i){io.unobserve(e.target);play(e.target,i)})}):null;
 function enter(p){if(!io||still())return;if(p.closest("dialog")){p.classList.remove("enter");void p.offsetWidth;play(p,0);return}
-  io.disconnect();$$(".enter",p).forEach(function(e){e.classList.remove("enter")});$$(".ev > .g,.rows > li,.fcl > li,.ch",p).forEach(function(e){io.observe(e)})}
+  io.disconnect();$$(".enter",p).forEach(function(e){e.classList.remove("enter")});$$(".ev > .g,.rows > li,.fcl > li,.ch,.wall > li",p).forEach(function(e){io.observe(e)})}
 function still(){return root.dataset.calm==="1"||matchMedia("(prefers-reduced-motion:reduce)").matches}
 /* going to another page: the marker slides down the menu, and the dark panel and the title change in place */
 function lead(id){var p=document.getElementById(id);return p&&$$(".ev",p).filter(function(e){return e.offsetParent})[0]}
@@ -59,7 +59,7 @@ document.addEventListener("click",function(e){
   else if("rail" in b.dataset){var d=$(".dbody",navs);d.textContent="";var n=el("div",{"class":"navl"});$$("#rail > h2,#rail > ul,#rail > .stand").forEach(function(x){n.appendChild(x.cloneNode(true))});d.appendChild(n);navs.showModal()}
   else if(b.dataset.step){var i=(order.indexOf(current)+ +b.dataset.step+order.length)%order.length;location.hash=order[i]}
   else if("pop" in b.dataset){var m=$("#menu");m.hidden=!m.hidden;b.setAttribute("aria-expanded",String(!m.hidden))}
-  else if("themeSet" in b.dataset){keep("theme",b.dataset.themeSet);b.dataset.themeSet?root.dataset.theme=b.dataset.themeSet:delete root.dataset.theme;prefs()}
+  else if("themeSet" in b.dataset){keep("theme",b.dataset.themeSet);root.dataset.theme=b.dataset.themeSet==="auto"?(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"):b.dataset.themeSet;prefs()}
   else if("calm" in b.dataset){keep("calm",b.dataset.calm==="1"?"1":"");b.dataset.calm==="1"?root.dataset.calm="1":delete root.dataset.calm;prefs()}
   else if("share" in b.dataset){var done=function(t){b.textContent=t;setTimeout(function(){b.textContent="Copy link"},1600)};
     navigator.clipboard?navigator.clipboard.writeText(location.href).then(function(){done("Copied")},function(){done("Could not copy")}):done("Could not copy")}
@@ -67,7 +67,8 @@ document.addEventListener("click",function(e){
 document.addEventListener("click",function(e){var m=$("#menu");if(!m.hidden&&!e.target.closest(".pop")){m.hidden=true;$("[data-pop]").setAttribute("aria-expanded","false")}});
 [drawer,navs,find].forEach(function(d){d.addEventListener("click",function(e){if(e.target===d)d.close()})});
 drawer.addEventListener("close",function(){if(/\/pick-/.test(location.hash))setUrl("#"+current);if(lastOpen&&lastOpen.isConnected)lastOpen.focus({preventScroll:true});hide();lastOpen=null});
-function prefs(){$$("[data-theme-set]").forEach(function(b){b.setAttribute("aria-pressed",String((root.dataset.theme||"")===b.dataset.themeSet))});
+function saved(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function prefs(){$$("[data-theme-set]").forEach(function(b){b.setAttribute("aria-pressed",String((saved("theme")||"dark")===b.dataset.themeSet))});
   $$(".menu [data-calm]").forEach(function(b){b.setAttribute("aria-pressed",String((root.dataset.calm||"0")===b.dataset.calm))})}
 
 /* search */
@@ -207,6 +208,29 @@ function charts(p){wide(p);$$(".ch",p).forEach(function(f){if(f._w!==f.clientWid
 var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){charts(document.getElementById(current))},120)});
 document.addEventListener("toggle",function(e){if(e.target.open)charts(document.getElementById(current))},true);
 
+/* ---- countdown, game chips, and the week's replay ---- */
+function clk(){$$("[data-clk]").forEach(function(e){var s=Math.max(0,Math.floor((Date.parse(e.dataset.clk)-Date.now())/1000)),v=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];$$("b",e).forEach(function(b,i){var t=i?String(v[i]).padStart(2,"0"):String(v[i]);if(b.textContent!==t)b.textContent=t})})}
+clk();setInterval(function(){if(!document.hidden&&current==="board")clk()},1000);
+document.addEventListener("click",function(e){var b=e.target.closest("[data-goto]");if(!b)return;var p=b.closest(".pane");[["game",b.dataset.goto],["src","all"]].forEach(function(k){var x=$$('[data-f="'+k[0]+'"]',p).filter(function(q){return q.dataset.v===k[1]})[0];if(x)press(x)});$("#sides").scrollIntoView({behavior:still()?"auto":"smooth"})});
+/* A count that passes its line is settled there. Yards can go back down, so those wait for the final whistle.
+   The replay runs on the clock time nflverse records for each play. Hours with no game on are skipped. */
+$$("[data-replay]").forEach(function(R){
+  var G=JSON.parse(R.dataset.replay),w=R.closest(".wk"),I=$("input",R),B=$("[data-play]",R),T=$$(".rpt > *",R),run=0,rows=$$(".gd",w).filter(function(r){return r.dataset.rp}).map(function(r){var d=JSON.parse(r.dataset.rp);return{r:r,d:d,c:G[d.g],cb:$(".cb",r),ball:$(".bl",r),fin:$(".fin",r),out:$(".out",r),by:$(".by",r),end:{fin:$(".fin",r).textContent,out:$(".out",r).innerHTML,by:$(".by",r).textContent,cls:r.className,top:$(".bl",r).style.top}}}).filter(function(x){return x.c});
+  var S=Object.keys(G).map(function(g){return[G[g][0][0],G[g][G[g].length-1][0]]}).sort(function(a,b){return a[0]-b[0]}),M=[];S.forEach(function(s){var l=M[M.length-1];if(l&&s[0]<=l[1])l[1]=Math.max(l[1],s[1]);else M.push(s.slice())});
+  var L=M.reduce(function(a,m){return a+m[1]-m[0]},0);
+  function at(f){var x=f*L;for(var i=0;i<M.length;i++){var n=M[i][1]-M[i][0];if(x<=n||i===M.length-1)return M[i][0]+Math.min(x,n);x-=n}}
+  function el(c,t){if(t<=c[0][0])return-1;for(var i=1;i<c.length;i++)if(t<c[i][0])return c[i-1][1]+(c[i][1]-c[i-1][1])*(t-c[i-1][0])/Math.max(1,c[i][0]-c[i-1][0]);return 1e9}
+  function set(f){w.classList.add("scrub");if(f>=1){rows.forEach(function(x){x.fin.textContent=x.end.fin;x.out.innerHTML=x.end.out;x.by.textContent=x.end.by;x.r.className=x.end.cls;x.cb.style.removeProperty("--cut");x.ball.style.left="100%";x.ball.style.top=x.end.top;x.ball.hidden=false});T[0].textContent="";T[1].textContent="";return}
+    var t=at(f),W=0,Z=0,live=0;rows.forEach(function(x){var e=el(x.c,t),d=x.d,v=0,y=x.cb.dataset.y.split(" ").map(Number);d.q.forEach(function(q){if(q[1]<=e)v=q[2]});var over=v>d.l,done=e>=1e9||over&&d.n,res=done?((over?"over":"under")===d.s?"W":"L"):"";
+      if(e>=1e9)res=d.r;if(res==="W")W++;else if(res==="L")Z++;var on=e>=0&&e<1e9;if(on)live++;var k=Math.min(1,Math.max(0,e/d.e));
+      x.cb.style.setProperty("--cut",(100-k*100)+"%");x.ball.style.left=k*100+"%";x.ball.style.top=100-(v-y[0])/(y[1]-y[0])*100+"%";x.ball.hidden=e<0;
+      x.fin.textContent=e<0?"–":String(v).replace("-","−");x.r.className=x.end.cls.replace(/ [WL]$/,"")+(res?" "+res:"");if(res)x.out.innerHTML=x.end.out.indexOf(res==="W"?"Won":"Lost")>-1?x.end.out:(res==="W"?"Won":"Lost");else x.out.textContent=e<0?"Not started":"Playing";
+      x.by.textContent=e<0?"":e>=1e9?x.end.by:over?(v-d.l)+" over":(d.l-v)+" from the line"});
+    T[0].textContent=new Date(t*1000).toLocaleString("en-US",{weekday:"short",hour:"numeric",minute:"2-digit",timeZone:"America/New_York"})+" ET";T[1].textContent=W+"–"+Z+(live?", "+live+" playing":"")}
+  function stop(){cancelAnimationFrame(run);run=0;root.classList.remove("playing");B.textContent=+I.value>=1000?"Replay the week":"Resume"}
+  I.addEventListener("input",function(){if(run)stop();set(I.value/1000);B.textContent=+I.value>=1000?"Replay the week":"Resume"});
+  B.addEventListener("click",function(){if(run){stop();return}if(+I.value>=1000)I.value=0;root.classList.add("playing");B.textContent="Pause";var a=performance.now(),s=I.value/1000,D=Math.max(9000,Math.min(26000,L/1500*1000));
+    (function f(n){var v=s+(n-a)/D;if(v>=1||!R.offsetParent){I.value=1000;set(1);stop();return}I.value=v*1000;set(v);run=requestAnimationFrame(f)})(a)})});
 $$(".tw[data-cap]").forEach(function(t){cut(t,$$("tbody tr",t))});$$("[data-list]").forEach(function(c){list(c)});prefs();route();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){charts(document.getElementById(current))});
 })();

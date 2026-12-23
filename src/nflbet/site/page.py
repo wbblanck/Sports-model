@@ -12,6 +12,7 @@ import polars as pl
 
 from nflbet import dashboard as D
 from nflbet.props import live as Lv
+from nflbet.site import field as F
 from nflbet.site import parts as P
 from nflbet.site import tabs as T
 from nflbet.ui import settle as Sl
@@ -79,18 +80,19 @@ def html(data: dict, now: dt.datetime) -> str:
             seen.add((s["t"], s["s"]))
             find.append(s)
     blob = lambda x: json.dumps(x, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
-    font = base64.b64encode((ASSETS / "line-sans.woff2").read_bytes()).decode()
-    css = f'@font-face{{font-family:"Line Sans";src:url(data:font/woff2;base64,{font}) format("woff2");font-weight:400 800;font-stretch:75% 125%;font-display:block}}' + (ASSETS / "site.css").read_text()
-    icon = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1324'/%3E%3Cpath d='M12 5v22' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M13 13h13' stroke='%236f8bff' stroke-width='6'/%3E%3C/svg%3E"
-    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">'
+    b64 = lambda f: base64.b64encode((ASSETS / f).read_bytes()).decode()
+    font = b64("line-sans.woff2")
+    css = f'@font-face{{font-family:"Line Sans";src:url(data:font/woff2;base64,{font}) format("woff2");font-weight:400 800;font-stretch:75% 125%;font-display:block}}@font-face{{font-family:"Saira XCond";src:url(data:font/woff2;base64,{b64("saira-xcond.woff2")}) format("woff2");font-weight:800;font-display:block}}:root{{--teams:url(data:image/webp;base64,{b64("teams.webp")})}}' + (ASSETS / "site.css").read_text() + (ASSETS / "field.css").read_text()
+    icon = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5a35'/%3E%3Cpath d='M20 0v32' stroke='%23ffd60a' stroke-width='4'/%3E%3Cpath d='M4 16h11' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E"
+    return (f'<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">'
             f'<title>{TITLE}</title><meta name="description" content="{ABOUT}"><meta name="color-scheme" content="light dark"><link rel="icon" href="{icon}"><style>{css}</style>'
-            '<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("calm")==="1")document.documentElement.dataset.calm="1"}catch(e){}document.documentElement.classList.add("js")</script></head><body>'
+            '<script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="light"||t==="auto"&&matchMedia("(prefers-color-scheme:light)").matches?"light":"dark";if(localStorage.getItem("calm")==="1")document.documentElement.dataset.calm="1"}catch(e){}document.documentElement.classList.add("js")</script></head><body>'
             '<a class="skip" href="#main">Skip to content</a><noscript><p class="alert">JavaScript is off, so every page is shown one after another and picks do not open. The full tables are below.</p></noscript>'
             f'<nav class="rail" id="rail" aria-label="Trackers"><a class="brand" href="#board"><i aria-hidden="true"></i>{TITLE}</a>{nav}<p class="stand">Unvalidated research.<br>Not a recommendation.</p></nav>'
             f'<div class="page"><header class="top"><div class="status">{status}</div><div class="acts">'
             '<button type="button" class="btn" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>'
             f'<div class="pop"><button type="button" class="btn" data-pop aria-expanded="false" aria-controls="menu">Settings</button><div class="menu" id="menu" hidden>'
-            '<div class="mrow"><span>Theme</span><div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></div></div>'
+            '<div class="mrow"><span>Theme</span><div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-set="dark">Night</button><button type="button" data-theme-set="light">Day</button><button type="button" data-theme-set="auto">Auto</button></div></div>'
             '<div class="mrow"><span>Motion</span><div class="seg" role="group" aria-label="Motion"><button type="button" data-calm="0">On</button><button type="button" data-calm="1">Calm</button></div></div>'
             f'<h2>How this page updates</h2>{updates(data, now)}</div></div><a class="btn pri" href="{D.ACTIONS}">Refresh now</a></div></header>'
             f'<main id="main" tabindex="-1">{"".join(built[t] for t, *_ in TABS)}</main><footer class="foot">Unvalidated trackers. Every page records what a rule or model selected; none is a recommendation.</footer></div>'
@@ -117,6 +119,11 @@ def build_site(out_dir: Path, now: dt.datetime | None = None, fetch: bool = True
             rows, snap_at = D.live_quotes(data, now)
         except Exception as e:  # noqa: BLE001 - the page still builds from the records
             print(f"live prices unavailable: {type(e).__name__}: {e}")
+        try:
+            import nflreadpy as nr
+            data["pbp"] = nr.load_pbp([D.SEASON]).select(F.PBP)      # draws how graded picks played out; without it those charts are left off
+        except Exception as e:  # noqa: BLE001 - the page still builds from the records
+            print(f"play-by-play unavailable: {type(e).__name__}: {e}")
     data["mix_now"] = rows
     data["pages"] = {"refreshed": now, "snap_at": snap_at, "n": rows.height, "actions": D.ACTIONS, "settle": settled}
     return write(out_dir, data, now)

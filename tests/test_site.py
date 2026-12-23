@@ -4,9 +4,11 @@ import json
 import re
 from pathlib import Path
 
+import polars as pl
 import pytest
 
 from nflbet import dashboard as D
+from nflbet.site import field as F
 from nflbet.site import page, tabs
 from nflbet.site import parts as P
 
@@ -137,8 +139,8 @@ def test_every_model_page_opens_with_its_finding(panes):
 
 
 def test_game_filters_match_the_games_on_the_page(doc, panes):
-    for t in ("board", "mix"):
-        opts = set(re.findall(r'<option value="([^"]+)">[A-Z]{2,3} at ', panes[t]))
+    for t, option in (("board", r'data-f="game" data-v="(?!all)([^"]+)"'), ("mix", r'<option value="([^"]+)">[A-Z]{2,3} at ')):
+        opts = set(re.findall(option, panes[t]))
         assert opts and opts == set(re.findall(r'data-g="([^"]+)"', panes[t])), t
 
 
@@ -146,3 +148,44 @@ def test_stacked_tables_carry_their_labels():
     t = P.table(["Name", "Bets"], [["a", "1"]] * 9, cap=4)
     assert t.count('data-l="Bets"') == 9 and 'data-cap="4"' in t
     assert "data-cap" not in P.table(["Name", "Bets"], [["a", "1"]] * 5, cap=4)          # no button for one more row
+
+
+def test_lit_turf_is_the_winning_side():
+    under, over = F.strip([(1, "KC", 3.0), (2, "GB", 6.0)], 4.5, "under"), F.strip([(1, "KC", 3.0), (2, "GB", 6.0)], 4.5, "over")
+    line = re.search(r'class="fd" style="left:([\d.]+)%', under).group(1)
+    assert f'class="lit" style="left:0.0%;right:{100 - float(line):.1f}%' in under
+    assert f'class="lit" style="left:{line}%;right:0.0%' in over
+    assert "1 of 2 landed under 4.5" in under and under.count('class="bl hit"') == over.count('class="bl hit"') == 1
+    assert not F.lands(4.0, 4.0, "over") and not F.lands(4.0, 4.0, "under")          # a push wins nothing
+
+
+def plays(gains, market="rush_yds"):
+    who, col = F.CREDIT[market]
+    base = {c: None for c in F.PBP}
+    return pl.DataFrame([{**base, "game_id": "g", "week": 3, "play_id": i, "qtr": 1, "time": f"{14 - i}:00", "game_seconds_remaining": 3600 - 60 * (i + 1), "time_of_day": f"2026-09-20T17:0{i}:00Z",
+                          "play_type": "run", who: "p", col: float(g)} for i, g in enumerate(gains)], infer_schema_length=None)
+
+
+def test_a_climb_is_drawn_only_when_it_adds_up_to_the_graded_result():
+    r = {"week": 3, "player_id": "p", "market": "rush_yds", "actual": 4}
+    d = F.climb_data(plays([7, -3]), r)
+    assert [q[2] for q in d["q"]] == [7.0, 4.0] and d["g"] == "g"
+    assert F.climb_data(plays([7, -3]), {**r, "actual": 5}) is None                  # does not match the grade
+    assert F.climb_data(None, r) is None and F.climb_data(plays([7]), {**r, "actual": None}) is None
+    low = F.climb_data(plays([-2, 1]), {**r, "actual": -1})
+    tops = [float(x) for x in re.findall(r"top:([\d.]+)%", F.climb(low, 2.5, "under", 3600))]
+    assert all(0 <= t <= 100 for t in tops)                                          # lost yards stay on the field
+
+
+def test_team_tiles_and_missing_teams(data):
+    assert "--x:0;--y:0" in F.tile("ARI") and "--x:7;--y:3" in F.tile("WAS") and F.tile("LAR") == F.tile("LA")
+    assert "none" in F.tile("") and "none" in F.tile("XYZ")
+    c = tabs.Ctx({**data, "stats": pl.DataFrame({"player_id": ["p", "p"], "week": [1, 9], "team": ["NYJ", "GB"]})}, NOW)
+    r = {"team": "", "player_id": "p", "week": 5, "away": "NYJ", "home": "MIA"}
+    assert c.team(r) == "NYJ" and c.team({**r, "week": 9}) == "" and c.team({**r, "team": "MIA"}) == "MIA"       # never a team that is not in the game
+
+
+def test_page_without_play_by_play_still_shows_every_graded_pick(data, panes):
+    done = [r for r in data["rec"].to_dicts() if r["result"] in ("W", "L")]
+    assert panes["props"].count('class="row gd ') >= len(done) and panes["props"].count('class="dc ') == len(done)
+    assert 'class="cb"' not in panes["props"]
