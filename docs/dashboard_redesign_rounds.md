@@ -40,6 +40,7 @@ screenshots at 1440 and 390 px in both themes, and loses on none of them.
 | 23 | After a third review by hand (two more faults): chart notes put each line on its own row, Trends charts follow the week range in a shared link, Back closes an open pick, the order of Spreads stays in the address with a game open, team marks in Results sit under their week | Yes |
 | 24 | Fault found in round 23 by the reviewer: closing a pick jumped the list to the top. The list now stays where it was | Yes |
 | 25 | The bar in a pick's details shows on phones too (it was hidden there in the original as well), names on This week are no longer cut off on a laptop, Back closes details on This week, Player props and Spreads | Yes |
+| 26 | New page, Backtests: the 2026 backtests beside 2024-25 and the four paper rules, listed by name and not sortable. Search button on the nine pages under More on phones. Team marks run through svgo, so the page is 351 KB zipped instead of 393 | Yes |
 
 Tried and dropped along the way: section headings above the round 8 panels (they pushed the finding off a phone's first screen), one label above every
 figure in long phone tables (twice as long to scroll), and a cross-fade between pages (two pages of text overlapped for a moment).

@@ -1,4 +1,4 @@
-"""The pieces of the eight pages listed under More, in the same look as This week, Player props and Spreads. Everything is plain HTML, so a page reads
+"""The pieces of the nine pages listed under More, in the same look as This week, Player props and Spreads. Everything is plain HTML, so a page reads
 without a script; assets/site.js adds the drawn charts, sorting and filters. The rules are in DESIGN.md."""
 from __future__ import annotations
 
@@ -8,7 +8,8 @@ from nflbet.site import field as F
 from nflbet.site import parts as P
 
 esc, num, pct, signed = P.esc, P.num, P.pct, P.signed
-MORE = [("mix", "Props mix"), ("outliers", "Outliers"), ("weather", "Weather totals"), ("engine", "Engine"), ("tabpfn", "TabPFN"), ("proptypes", "Prop types"), ("agreement", "Agreement"), ("trends", "Trends")]
+MORE = [("mix", "Props mix"), ("outliers", "Outliers"), ("weather", "Weather totals"), ("engine", "Engine"), ("tabpfn", "TabPFN"), ("proptypes", "Prop types"), ("agreement", "Agreement"), ("backtests", "Backtests"), ("trends", "Trends")]
+GLASS = '<svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 1.5a7 7 0 100 14 7 7 0 000-14zM13.7 13.7l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
 RIGHT = '<svg class="cv" width="9" height="16" viewBox="0 0 9 16" aria-hidden="true"><path d="M1 1l7 7-7 7" fill="none" stroke="var(--soft)" stroke-width="2"/></svg>'
 
 
@@ -30,11 +31,11 @@ def info(html: str, label: str = "") -> str:
 
 
 def page(tid: str, note: str, left: str, right: str = "", below: str = "", top: str = "", apart: bool = True, even: bool = False) -> str:
-    """One page: its name, a strip that links the eight pages, then its panels: `top` across, two side by side, and `below` across (kept apart from the rest when `apart`)."""
+    """One page: its name, a strip that links the nine pages, then its panels: `top` across, two side by side, and `below` across (kept apart from the rest when `apart`)."""
     name, here = dict(MORE)[tid], ' aria-current="page"'
     nav = "".join(f'<a href="#{t}"{here if t == tid else ""}>{n}</a>' for t, n in MORE)
     wide = lambda h, cls="": f'<div class="cols {cls}">{h if cls == "apart" else f"<div>{h}</div>"}</div>' if h else ""
-    return (f'<div class="hd"><h1 tabindex="-1">{name}</h1>{info(note, "Unvalidated")}</div><nav class="gs mn" aria-label="Pages under More">{nav}</nav>'
+    return (f'<div class="hd"><h1 tabindex="-1">{name}</h1><div class="hr"><button type="button" class="fi" data-search aria-label="Search">{GLASS}</button>{info(note, "Unvalidated")}</div></div><nav class="gs mn" aria-label="Pages under More">{nav}</nav>'
             + wide(top, "one1") + f'<div class="cols{" even" if even else "" if right else " one1"}"><div>{left}</div>{f"<div>{right}</div>" if right else ""}</div>' + wide(below, "apart" if apart else "one1"))
 
 

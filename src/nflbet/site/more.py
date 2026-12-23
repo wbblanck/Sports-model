@@ -1,12 +1,14 @@
-"""The eight pages listed under More, one function per page. Each returns the page's HTML; every number comes from `data` (dashboard.load) through the same
+"""The nine pages listed under More, one function per page. Each returns the page's HTML; every number comes from `data` (dashboard.load) through the same
 helpers the trackers use. The pieces they are built from are in ui.py."""
 from __future__ import annotations
 
 import datetime as dt
+import math
 
 import polars as pl
 
 from nflbet import dashboard as D
+from nflbet.audit import board as Bd
 from nflbet.gamesim import mix_live as Mx
 from nflbet.props import live as Lv
 from nflbet.props import market_ev as Mev
@@ -537,6 +539,114 @@ def agreement(c: Ctx) -> str:
     right += U.sec("The planned test", ph_html, f"<p>Judged once after week 18, on closing-line value, not on the returns above: when another tracker agrees, against when it stands alone. Judged only with 30 or more rows with a close in each group from 5 or more weeks. No verdict until then. {link('docs/agreement_rules.md', 'Rules')}.</p>", sid="test")
     right += U.more("What is left out", U.why([f'{s["unmatched_outliers"]:,} outlier players were left out because no single roster match was found. Game lines are not in the ledger. Engine sides are provisional until the week is run. The B flag stays on Engine B-1.1.']))
     return U.page("agreement", tip, left, right)
+
+
+# ------------------------------------------------------------------------------------------------ backtests
+
+Y = (("y2026", "2026"), ("y2024_25", "2024-25"))
+NEW_YEARS = "2026 is about 11 weeks for props and 4 for touchdowns"
+
+
+def plain(v: float | None) -> float | None:
+    """A figure, or None where it is missing or could not be worked out."""
+    return None if v is None or not math.isfinite(v) else float(v)
+
+
+def result(x: dict | None) -> str:
+    """Return, bet count and 95% range of one backtest. Colored only when the whole range is on one side of zero, so luck does not read as a winner."""
+    if not x or not x["bets"] or plain(x["roi"]) is None:
+        return '–<span class="s sub2">no bets</span>'
+    lo, hi = plain(x["lo"]), plain(x["hi"])
+    sure = lo is not None and (lo > 0 or hi < 0)
+    rng = P.span_text(lo, hi) if lo is not None else "too few for a range"
+    return f'<b class="{U.tone(x["roi"]) if sure else ""}">{pct(x["roi"])}</b> <span class="s">{x["bets"]:,} {"bet" if x["bets"] == 1 else "bets"}</span><span class="s sub2">{rng}</span>'
+
+
+def versus(rows: list[dict], first: str, cap: int) -> str:
+    """Every row in both periods, averages first and then by name. Not sortable: the top of a sorted list would look like a pick."""
+    order = sorted(rows, key=lambda r: (not r["name"].startswith("average"), r["name"].lower()))
+    years = [y for y in Y if y[0] in order[0]]
+    return U.table([first] + [n for _, n in years], [[esc(r["name"])] + [result(r[k]) for k, _ in years] for r in order], cap=cap, cls="vs", sort=False)
+
+
+def paper_rule(r: dict) -> str:
+    """One of the four paper rules: what it needs, and its record once there is one."""
+    t = r["tally"]
+    if not t["bets"]:
+        rec, more_ = '<b class="s">No bets yet</b>', ""
+    else:
+        won, lost = (t["scored"], t["settled"] - t["scored"]) if "scored" in t else (t.get("wins", 0), t.get("losses", 0))
+        rec = f'<b>{P.record(won, lost)}</b>' if t.get("settled") else '<b class="s">None finished</b>'
+        roi = t.get("roi")
+        x = {"bets": t.get("settled", 0), "roi": roi.get("mean"), "lo": roi.get("lo"), "hi": roi.get("hi")} if isinstance(roi, dict) else {"bets": t.get("settled", 0), "roi": roi, "lo": t.get("roi_lo"), "hi": t.get("roi_hi")}
+        got = plain(x["roi"])
+        few = x["bets"] < 20 or plain(x["lo"]) is None
+        clv = plain((t.get("clv") or {}).get("clv"))
+        bits = [f'{t["bets"]:,} {"bet" if t["bets"] == 1 else "bets"}' + (f', {t["open"]} open' if t["open"] else "") + (f', {t["voids"]} void' if t["voids"] else "")]
+        if got is not None:
+            bits += [f'{"−" if t["net_usd"] < 0 else "+"}${abs(t["net_usd"]):,.2f} on paper', f'Return {pct(got)}, ' + ("too few for a range" if few else f'95% range {P.span_text(x["lo"], x["hi"])}')]
+        if "scored_rate" in t:
+            bits.append(f'Scored {share(t["scored_rate"], 1)}, prices needed {share(t["needed"], 1)}')
+        if clv is not None:
+            bits.append(f'Against the last price {pct(clv)}, {t["with_close"]:,} bets')
+        more_ = "".join(f"<span>{b}</span>" for b in bits)
+    return f'<li class="prule"><span class="n"><b>{esc(r["name"])}</b><span>{esc(r["needs"])}</span></span><span class="q">{rec}{more_}</span></li>'
+
+
+def paper_bets(rules: list[dict]) -> str:
+    """Every bet the paper rules recorded, newest first."""
+    rows = []
+    for r in rules:
+        for b in r["rows"]:
+            what = "to score" if r["id"] == "TD" else said(b["side"], b["line"], b["market"]) if b.get("line") is not None else ""
+            done = {"win": '<b class="u">Won</b>', "loss": '<b class="d">Lost</b>', "push": "Push", "void": "Void"}.get(b.get("result") or "", "Open")
+            rows.append(((b["season"], b["week"], str(b.get("moment") or "")), [f'{esc(b.get("player") or b["player_id"])}<span class="s sub2">{esc(what)}, {esc(b.get("venue") or "")}, week {b["week"]}</span>', esc(r["name"]), share(plain(b.get("be")), 1), share(plain(b.get("p")), 1), done]))
+    rows.sort(key=lambda x: x[0], reverse=True)
+    return U.more(f"Every paper bet, {len(rows):,}", U.table(["Bet", "Rule", "Price needs", "Model", "Result"], [x for _, x in rows], cap=12, sort=False)) if rows else ""
+
+
+def backtests(c: Ctx) -> str:
+    b, rules = Bd.backtests(), Bd.records()
+    p, td, games = b["props"], b["tds"]["models"], b["games"]
+    # needs[0] is the test Will asked for: a good price and the average of every model likes the side
+    best = p["needs"][0]
+    tip = f"<p>Nothing here is validated. {NEW_YEARS}, so luck can explain most of it. Prices for 2024-25 carry no times, so those bets may not have been available.</p>" + NOT_PASSED
+    lead = lambda k, n: (pct(best[k]["roi"]), f'{n}, {best[k]["bets"]:,} bets<br>{P.span_text(best[k]["lo"], best[k]["hi"])}')
+    left = U.sec(best["name"], U.info_row([lead(k, n) for k, n in Y]) + U.note('Player props. Neither season shows an edge: both ranges run from a loss to a gain.' if all(best[k]["lo"] < 0 < best[k]["hi"] for k, _ in Y) else "Player props."),
+                 "<p>Return per $1 bet, with the 95% range. A good price pays more than the fair price of the other sportsbooks. The model here is the average of every model.</p>", sid="both")
+    rows = [{"name": esc(g["name"]) if k == "y2026" else "2024-25", "sub": f'{"2026, " if k == "y2026" else ""}{g[k]["bets"]:,} bets, {g[k]["label"].lower()}', "v": g[k]["roi"], "lo": plain(g[k]["lo"]), "hi": plain(g[k]["hi"]), "cls": "" if k == "y2026" else "sub"}
+            for g in p["needs"] for k, _ in Y if g[k] and g[k]["bets"]]
+    left += U.sec("What each condition adds", U.forest(rows, 0.15), "<p>The same props, kept by price, by model, by both or by neither. Negative evidence: the whole range is below break-even. Inconclusive: it is not, and the result did not pass the checks for promising either.</p>", sid="needs")
+    pts = [[round(m["y2026"]["roi"] * 100, 1), round(m["y2024_25"]["roi"] * 100, 1), m["name"], m["y2026"]["bets"], m["y2024_25"]["bets"], int(m["name"] == Bd.AVERAGE["props"])] for m in p["models"] if all(m[k] and m[k]["bets"] >= 20 for k, _ in Y)]
+    models = U.sec(f'All {len(p["models"])} models, both conditions', U.note('<span><i class="sq av"></i>Average of every model</span><span><i class="sq"></i>One other model</span>', "lgd") + P.chart("cloud", pts, f"Return in 2026 against return in 2024-25 for {len(pts)} models. Every figure is in the table below.") + versus(p["models"], "Model", 12),
+                  f'<p>With this many models, some look good by luck. They bet many of the same props, so they rise and fall together. Listed by name, not by result. Green or red only when the whole 95% range is on one side of zero. {link("docs/edge_audit/model_inventory.psv", "What each model is")}.</p>', sid="models")
+    full = [r for r in p["rules"] if r["name"] != "All props"]
+    many, few = [r for r in full if r["y2026"] and r["y2026"]["bets"] >= 20], [r for r in full if not r["y2026"] or r["y2026"]["bets"] < 20]
+    every = U.sec(f"All {len(full)} rules, both conditions", versus(many, "Rule", 10) + (U.more(f"{len(few)} rules with under 20 bets in 2026", versus(few, "Rule", 12)) if few else ""),
+                  "<p>The model is the one average of every model for each rule. No bets in 2024-25 means the prices the rule needs were not saved then, or nothing passed. Listed by name, not by result.</p>", sid="rules")
+
+    began = any(r["tally"]["bets"] for r in rules)
+    right = U.sec("Four paper rules", f'<ul class="prules">{"".join(paper_rule(r) for r in rules)}</ul>' + ("" if began else U.note(f"They start with {esc(rules[0]['from'].replace(', 2026', ''))}.")) + paper_bets(rules),
+                  f'<p>$5 on paper for each bet, no orders. Judged once, after week 18 of 2027. No past result gave any of them a proven edge. {link("docs/edge_forward_rules.md", "Prop rules")}, {link("docs/td_forward_rules.md", "touchdown rule")}.</p>', sid="paper")
+    a = next(m for m in td if m["name"] == Bd.AVERAGE["props"])
+    bar = lambda v: f'<span class="mb"><i style="width:{v * 100:.1f}%"></i></span>{share(v, 1)}'
+    top = U.table(["Ten likeliest scorers", "Average model", "Sportsbooks"], [[f'{n}<span class="s sub2">{a["top10"][k]["weeks"]} weeks</span>', bar(a["top10"][k]["model"]), bar(a["top10"][k]["books"])] for k, n in Y], cls="ten", sort=False)
+    hit = lambda x: f'<b>{share(x["model"], 1)}</b><span class="s sub2">books {share(x["books"], 1)}</span>'
+    order = sorted(td, key=lambda m: (not m["name"].startswith("average"), m["name"].lower()))
+    right += U.sec("Anytime touchdowns", top + U.note("Share of each week's ten who scored.") + U.more(f"All {len(td)} models", U.table(["Model", "2026", "2024-25"], [[esc(m["name"])] + [hit(m["top10"][k]) for k, _ in Y] for m in order], cap=12, cls="vs", sort=False))
+                   + U.more("What betting them returned", versus([{"name": m["name"], **m["bets"]} for m in td], "Model", 12) + U.note("Yes side only, one bet per player and game, when the price beat the other books' average and the model's chance beat the price.")),
+                   f'<p>Each week, the ten players the model thinks likeliest to score against the ten the sportsbooks do. In 8 of the 23 weeks of 2024-25 both lists held the same players, so that comparison rests on 15 weeks. T-props-1 and T-props-2 are the same model here. {link("docs/edge_audit/anytime_td_results.md", "Full results")}.</p>', sid="tds")
+    right += U.sec("Spreads and totals, 2026", "".join(U.more(f"{n}, {len(games[k])} models", versus(games[k], "Model", 0)) for k, n in (("spreads", "Spreads"), ("totals", "Totals"))),
+                   f"<p>A good price and a model that likes the side, on {games_span(games)} bets a model. Too few to read. The audit judged spreads and totals on earlier seasons.</p>", sid="games")
+    right += U.more("Rules and sources", U.why([link("docs/edge_audit/report_tables.md", "Every table of the audit") + ", with a label for each row.", link("docs/edge_audit/methodology_v1.md", "How it was tested") + ", written before the results.",
+                    "Two or more sportsbooks had to price the same line. One bet per player, prop and game.", "The 95% range treats each week as one block, because bets in a week move together. Under 20 bets no range is shown."]))
+    c.records["backtests"] = {"rec": f'{len(p["models"])} models', "open": sum(r["tally"]["open"] for r in rules), "tag": ""}
+    return U.page("backtests", tip, left, right, f"<div>{models}</div><div>{every}</div>")
+
+
+def games_span(games: dict) -> str:
+    n = [m["y2026"]["bets"] for k in games for m in games[k]]
+    return f"{min(n)} to {max(n)}"
 
 
 # ------------------------------------------------------------------------------------------------ trends

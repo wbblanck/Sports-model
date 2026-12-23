@@ -304,3 +304,46 @@ def test_menu_styles_leave_the_details_bar_alone():
     """The menu and the bar in a pick's details share a class name. A bare .bar rule hid the bar on phones."""
     css = (Path(more.__file__).parent / "assets" / "base.css").read_text()
     assert not re.search(r"(?<!nav)\.bar\b", css)
+
+
+def test_backtests_show_the_audits_numbers_and_no_pick(panes):
+    from nflbet.audit import board
+    h, b = panes["backtests"], board.backtests()
+    best, td = b["props"]["needs"][0], next(m for m in b["tds"]["models"] if m["name"] == "average of every model")["top10"]
+    lead = re.findall(r'<p class="big">([^<]+)</p><p class="rt">([^<]+)<br>', h)
+    assert lead == [(P.pct(best[k]["roi"]), f'{y}, {best[k]["bets"]:,} bets') for k, y in more.Y]
+    for k, _ in more.Y:
+        assert f'</span>{td[k]["model"] * 100:.1f}%' in h and f'</span>{td[k]["books"] * 100:.1f}%' in h
+    # every model once, with both returns, in the order of its name and never sortable: the top of a sorted list would read as a pick
+    part = h[h.index('id="models"'):h.index('id="rules"')]
+    rows = [re.findall(r"<td[^>]*>(.*?)</td>", r) for r in re.findall(r"<tr>(<td.*?)</tr>", part)]
+    ms = {m["name"]: m for m in b["props"]["models"]}
+    assert len(rows) == len(ms) and [r[0] for r in rows] == sorted(ms, key=lambda n: (not n.startswith("average"), n.lower()))
+    assert all(r[1:] == [more.result(ms[r[0]][k]) for k, _ in more.Y] for r in rows)
+    assert "data-sortable" not in h and "carry no times" in h and "Nothing here is validated" in h
+
+
+def test_a_backtest_is_colored_only_when_its_whole_range_is_on_one_side():
+    x = {"bets": 47, "roi": 0.21, "lo": -1.5, "hi": 1.9}
+    assert 'class=""' in more.result(x) and 'class="u"' in more.result({**x, "lo": 0.01}) and "no bets" in more.result({**x, "bets": 0, "roi": None}) and "too few" in more.result({**x, "lo": None, "hi": None})
+
+
+def test_paper_rules_read_before_and_after_their_first_bet():
+    from nflbet.audit import forward as FW, td_forward as TF
+    r = {"id": "F1", "name": "Overs", "needs": "x", "rows": [], "tally": {"bets": 0, "open": 0, "voids": 0, "net_usd": 0.0}}
+    assert "No bets yet" in more.paper_rule(r) and more.paper_bets([r]) == ""
+    d = {"season": 2026, "week": 16, "player_id": "p", "player": "A B", "venue": "Novig", "be": 0.4, "p": 0.5, "moment": "2026-12-24T01:00:00Z"}
+    p = pl.DataFrame({**d, "side": "under", "line": 55.5, "market": "rush_yds", "profit": [1.0, None], "result": ["win", None], "clv": [0.1, None]})
+    one = more.paper_rule({**r, "tally": FW.tally(p)})
+    assert "1–0" in one and "2 bets, 1 open" in one and "+$5.00 on paper" in one and "too few for a range" in one and "nan" not in one
+    t = pl.DataFrame({**d, "profit": [-1.0], "result": ["loss"]})
+    td = more.paper_rule({**r, "id": "TD", "tally": TF.tally(t)})
+    assert "0–1" in td and "−$5.00" in td and "prices needed 40.0%" in td
+    assert "None finished" in more.paper_rule({**r, "tally": FW.tally(p.tail(1))})
+    all_ = more.paper_bets([{**r, "rows": p.to_dicts()}, {**r, "id": "TD", "rows": t.to_dicts()}])
+    assert "Every paper bet, 3" in all_ and "under 55.5" in all_ and "to score" in all_ and "Open" in all_ and "data-sortable" not in all_
+
+
+def test_the_page_stays_under_400_kb_zipped(doc):
+    import gzip
+    assert len(gzip.compress(doc.encode())) < 400_000

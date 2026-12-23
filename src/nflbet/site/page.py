@@ -31,21 +31,21 @@ TABS = [("board", "This week", "", "Sides for games still to come"),
         ("props", "Player props", "Live trackers", "Rule S1"), ("ats", "Spreads", "Live trackers", "Against the spread"), ("mix", "Props mix", "Live trackers", "DraftKings blended with the simulator"),
         ("outliers", "Outliers", "Live trackers", "One price clear of the rest"), ("weather", "Weather totals", "Live trackers", "Wind and rain unders"),
         ("engine", "Engine", "Models", "Paper fills and Test M"), ("tabpfn", "TabPFN", "Models", "Forecasts only"),
-        ("proptypes", "Prop types", "Across trackers", "Record by kind of prop"), ("agreement", "Agreement", "Across trackers", "Where trackers agree"), ("trends", "Trends", "Across trackers", "Every record over time")]
+        ("proptypes", "Prop types", "Across trackers", "Record by kind of prop"), ("agreement", "Agreement", "Across trackers", "Where trackers agree"), ("backtests", "Backtests", "Across trackers", "2026 beside 2024-25, and the four paper rules"), ("trends", "Trends", "Across trackers", "Every record over time")]
 HOME = ("board", "props", "ats")
-EIGHT = tuple(t for t, _ in U.MORE)
+MORE = tuple(t for t, _ in U.MORE)
 # old links and section names keep working
 ALIAS = {"s1": "props", "week": "props", "weekly": "props", "parlay": "props", "pa": "props", "spreads": "ats", "openers": "ats", "propsmix": "mix", "simulator": "mix", "tab-engine": "engine", "forecasts": "tabpfn",
-         "wind": "weather", "totals": "weather", "agree": "agreement", "agreeheat": "agreement", "types": "proptypes", "history": "trends", "home": "board"}
+         "wind": "weather", "totals": "weather", "agree": "agreement", "agreeheat": "agreement", "types": "proptypes", "backtest": "backtests", "audit": "backtests", "history": "trends", "home": "board"}
 
 
 def pane(c: T.Ctx, tid: str, name: str) -> str:
     try:
-        body = getattr(M if tid in EIGHT else T, tid)(c)
+        body = getattr(M if tid in MORE else T, tid)(c)
     except Exception as e:  # noqa: BLE001 - one unreadable source must not take the page down
         traceback.print_exc()
         print(f"tab {tid} could not be built: {type(e).__name__}: {e}")
-        body = (lambda text: U.page(tid, "", U.note(text)) if tid in EIGHT else P.head(name, "", [T.UNVAL]) + P.empty(text))(f"This tab could not be built from the saved files ({P.esc(type(e).__name__)}). The other tabs are unaffected, and the "
+        body = (lambda text: U.page(tid, "", U.note(text)) if tid in MORE else P.head(name, "", [T.UNVAL]) + P.empty(text))(f"This tab could not be built from the saved files ({P.esc(type(e).__name__)}). The other tabs are unaffected, and the "
                                                     '<a href="classic.html">previous dashboard</a> may still show it.')
         c.records.setdefault(tid, {"rec": "–", "open": 0})
     return f'<section class="pane" id="{tid}" data-tab="{tid}" aria-label="{P.esc(name)}"{"" if tid == "board" else " hidden"}>{body}</section>'
@@ -119,7 +119,7 @@ def html(data: dict, now: dt.datetime) -> str:
             '<a class="skip" href="#main">Skip to content</a><noscript><p>JavaScript is off, so every page is shown one after another and picks do not open. The full tables are below.</p></noscript>'
             f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{fade("sg", "up", ".5")}{fade("sr", "dn", ".5")}{fade("sn", "ring", ".3")}</defs></svg>'
             f'<nav class="bar" aria-label="Pages">{home}<button type="button" data-search aria-keyshortcuts="/">Search</button><div id="note"></div><a class="pb" href="{D.ACTIONS}">Refresh now</a></nav>'
-            f'<main id="main" tabindex="-1"><div id="app" class="ui" hidden></div><div class="old"><div class="page">{"".join(built[t] for t in HOME)}</div></div><div class="ui eight">{"".join(built[t] for t in EIGHT)}</div>'
+            f'<main id="main" tabindex="-1"><div id="app" class="ui" hidden></div><div class="old"><div class="page">{"".join(built[t] for t in HOME)}</div></div><div class="ui eight">{"".join(built[t] for t in MORE)}</div>'
             f'<section class="more" id="more" aria-label="More" hidden><h1 tabindex="-1">More</h1><ul>{rest}</ul><button type="button" class="ln" data-search>Search players, teams and games</button>'
             '<h2>Settings</h2><div class="set"><span>Theme</span><div role="group" aria-label="Theme"><button type="button" data-theme-set="dark">Night</button><button type="button" data-theme-set="light">Day</button><button type="button" data-theme-set="auto">Auto</button></div></div>'
             '<div class="set"><span>Motion</span><div role="group" aria-label="Motion"><button type="button" data-calm="0">On</button><button type="button" data-calm="1">Calm</button></div></div>'

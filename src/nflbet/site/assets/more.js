@@ -1,4 +1,4 @@
-/* The eight pages under More: tables that sort, lists that filter, and the charts. The pages are already on screen as plain HTML; this adds to them. */
+/* The nine pages under More: tables that sort, lists that filter, and the charts. The pages are already on screen as plain HTML; this adds to them. */
 window.MORE = (() => {
 "use strict";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -150,6 +150,14 @@ const C = {
     [...d].sort((p, q) => both(p) - both(q)).forEach(p => hover(square(b.s, x(p[0]), y(p[1]), both(p) ? 6 : 4, {fill: both(p) ? UP : p[0] > 0 || p[1] > 0 ? "var(--mid)" : BG, stroke: both(p) ? BG : "var(--mid)", "stroke-width": 1.5}), [p[2], `${p[3]} at ${p[4]}`, `Model EV ${sgn(p[1], 1, "%")}, market EV ${sgn(p[0], 1, "%")}`], () => { hide(); location.hash = "mix/pick-" + p[5]; }));
     const used = d.map(p => [x(p[0]) - 7, y(p[1]) - 7, 14, 14]), clash = q => q[0] < 2 || q[0] + q[2] > r || q[1] < 26 || q[1] + q[3] > H || used.some(u => q[0] < u[0] + u[2] && u[0] < q[0] + q[2] && q[1] < u[1] + u[3] && u[1] < q[1] + q[3]);
     d.filter(both).sort((p, q) => q[1] - p[1]).forEach(p => { const t = p[2].split(" ").slice(1).join(" ") || p[2], w = t.length * 7.6, px = x(p[0]), py = y(p[1]), at = [[px + 10, py - 7], [px - 10 - w, py - 7], [px - w / 2, py - 24], [px - w / 2, py + 9]].map(q => [q[0], q[1], w, 15]).find(q => !clash(q)); if (at) { used.push(at); sv("text", {x: at[0], y: at[1] + 12, class: "v"}, b.s, t); } });
+  },
+  /* one square per model: 2026 across, 2024-25 up. Only the average is marked, so no model reads as a pick */
+  cloud(f, d) {
+    const b = box(f, 300), r = b.w - 44, H = b.h - 44, X = d.map(p => p[0]).concat(0), Y = d.map(p => p[1]).concat(0), nx = nice(Math.min(...X), Math.max(...X), 6), ny = nice(Math.min(...Y), Math.max(...Y), 5), x = v => 6 + (v - nx.a) / (nx.b - nx.a) * (r - 12), y = v => 8 + (ny.b - v) / (ny.b - ny.a) * (H - 8);
+    yax(b, ny, y, v => sgn(v, 0, "%"), r);
+    for (let v = nx.a; v <= nx.b + .01; v += nx.s) { const z = Math.abs(v) < .01; sv("line", {x1: x(v), x2: x(v), y1: 8, y2: H, class: z ? "z" : "gr"}, b.s); sv("text", {x: x(v), y: H + 17, "text-anchor": v === nx.a ? "start" : "middle"}, b.s, sgn(z ? 0 : v, 0, "%")); }
+    sv("text", {x: r, y: H + 38, "text-anchor": "end"}, b.s, "Return in 2026"); sv("text", {x: 6, y: 24}, b.s, "Return in 2024-25");
+    [...d].sort((p, q) => p[5] - q[5]).forEach(p => { const n = square(b.s, x(p[0]), y(p[1]), p[5] ? 6 : 4, {fill: p[5] ? LT : "var(--soft2)", stroke: BG, "stroke-width": 1.5}); hover(n, [p[2], `2026: ${sgn(p[0], 1, "%")}, ${p[3]} bets`, `2024-25: ${sgn(p[1], 1, "%")}, ${p[4]} bets`]); if (!p[5]) n.setAttribute("tabindex", "-1"); });
   },
   wind(f, d) {
     const b = box(f, 330), r = b.w - 44, H = 286, Y = d.map(p => p[1]).concat(0), ny = nice(Math.min(...Y), Math.max(...Y), 5), X = d.map(p => p[0]), a = Math.min(6, Math.floor(Math.min(...X))), z = Math.max(17, Math.ceil(Math.max(...X))), x = v => (v - a) / (z - a) * r, y = v => 8 + (ny.b - v) / (ny.b - ny.a) * (H - 8);
