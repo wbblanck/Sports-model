@@ -21,6 +21,8 @@ Difference is in mean per-state log loss; negative means the first arm has the l
 Each hypothesis is judged on its own; there is no overall pass. Every MDE is above the registered smallest difference of interest, 0.005, so a non-significant row is "cannot tell", as labeled. Sensitivity row (44 disagreeing-timeout states dropped): H1 -0.0074 (p 0.015), H2 -0.0051 (0.3095), H3 +0.0071 (0.057), H4 -0.0141 (0.0005), H5 +0.0151 (0.001); same Holm decisions and verdicts.
 `vegas_home_wp` is not independent of these seasons (disclosed in Amendment 1), and the pinned cache predates nflverse's 2026-12-11 rebuild.
 
+**Note on H4, added 2026-12-23 (no result above is changed).** Ref-1 (cover) subtracts the full spread at every point of the game. Refitted on the same 2016-2018 states with the spread scaled to the share of the game played, H4's difference over all marks is -0.0045 (p 0.32) instead of -0.0143. Split after the fact, the last five minutes keep the advantage (-0.0174, p 0.002) and the earlier marks do not (+0.0051, p 0.36). That refit was made after the results were known (`docs/nfelo_joint_holm_preregistration.md`, section 13), so it is descriptive. H4's pass should be read as "better than this reference".
+
 ## Win log loss (lower is better), mean per state, all four seasons
 | set | n | R0 | R1 | R2 | Ref-1 | `vegas_home_wp` | `home_wp` |
 |---|---|---|---|---|---|---|---|

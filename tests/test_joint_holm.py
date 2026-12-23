@@ -105,16 +105,16 @@ def test_matches_the_shared_holm_helper():
 
 
 # ---- the real ledger ----------------------------------------------------------------------------------------------
-REGISTERED_SIZES = {1: 4, 2: 5, 3: 6, 4: 2, 5: 5, 6: 2, 7: 2, 8: 2, 9: 1, 10: 1, 11: 1, 12: 4, 13: 6, 14: 4, 15: 4,
+REGISTERED_SIZES = {1: 4, 2: 5, 3: 6, 4: 2, 5: 5, 6: 2, 7: 4, 8: 2, 9: 1, 10: 1, 11: 1, 12: 4, 13: 6, 14: 4, 15: 4,
                     16: 8, 17: 4, 18: 9}
 
 
 def test_ledger_has_the_registered_family_sizes():
     rows = J.load_ledger()
     assert J.family_sizes(rows) == REGISTERED_SIZES
-    assert len(rows) == 70 == sum(REGISTERED_SIZES.values())
+    assert len(rows) == 72 == sum(REGISTERED_SIZES.values())      # 70 plus tempo V1c S1 and S2 (Amendment J3)
     ids = [r["id"] for r in rows]
-    assert len(set(ids)) == 70
+    assert len(set(ids)) == 72
     for r in rows:
         assert r["status"] in ("done", "pending", "untestable") and r["sidedness"] in ("one-sided", "two-sided")
         if r["status"] == "done":
@@ -126,7 +126,7 @@ def test_ledger_has_the_registered_family_sizes():
 def test_ledger_done_rows_and_own_family_verdicts_match_the_reports():
     rows = J.load_ledger()
     done = sorted(r["id"] for r in rows if r["status"] == "done")
-    assert done == sorted(["T1.H1", "T1.H2", "T1.H3", "T1.H4", "T7.S1", "T7.S2", "T9.S", "T10.W",
+    assert done == sorted(["T1.H1", "T1.H2", "T1.H3", "T1.H4", "T7.S1", "T7.S2", "T7.V1c-S1", "T7.V1c-S2", "T9.S", "T10.W",
                            "T14.T1", "T14.T2", "T14.T3", "T14.T4", "T15.H1", "T15.H2", "T15.H3", "T15.H4",
                            "T5.FG", "T5.PUNT", "T5.KO", "T5.MARGIN", "T5.SLOPE",
                            "T12.HM(L)", "T12.HM(R)", "T12.HQ(L)", "T12.HQ(R)",
@@ -141,7 +141,7 @@ def test_ledger_done_rows_and_own_family_verdicts_match_the_reports():
     assert {k for k, (_, rej) in own.items() if rej} == {"T1.H2", "T14.T1", "T5.PUNT", "T4.P1", "T2.H3",
                                                            "T13.E3(A)", "T13.E3(B)", "T3.O2-spread", "T17.PA-B",
                                                            "T18.H1", "T18.H4", "T18.H5", "T18.B-kneels", "T18.B-spikes",
-                                                           "T18.B-timeouts"}   # as the reports state
+                                                           "T18.B-timeouts", "T7.V1c-S1", "T7.V1c-S2"}   # as the reports state
     assert own["T1.H2"][0] == pytest.approx(0.0125) and own["T14.T1"][0] == pytest.approx(0.0125)
     assert own["T5.PUNT"][0] == pytest.approx(0.01)      # first step of a family of five
     assert own["T1.H4"][0] == pytest.approx(0.05 / 3) and own["T7.S2"][0] == pytest.approx(0.025)
@@ -157,14 +157,92 @@ def test_ledger_done_rows_and_own_family_verdicts_match_the_reports():
     assert not any(own[k][1] for k in own if k.startswith("T12."))                  # test 12: nothing passes
 
 
+ORIGINAL_REJECTED = {"T14.T1", "T13.E3(A)", "T13.E3(B)", "T3.O2-spread", "T18.H4", "T18.B-spikes", "T18.B-timeouts"}
+V1C = {"T7.V1c-S1", "T7.V1c-S2"}
+
+
 def test_ledger_joint_result_today():
     res = J.joint_holm(J.load_ledger())
-    assert {r["id"] for r in res if r["reject"]} == {"T14.T1", "T13.E3(A)", "T13.E3(B)", "T3.O2-spread",
-                                                     "T18.H4", "T18.B-spikes", "T18.B-timeouts"}
+    assert {r["id"] for r in res if r["reject"]} == ORIGINAL_REJECTED | V1C
     top = res[0]
-    assert top["id"] == "T14.T1" and top["level"] == pytest.approx(0.05 / 70)
-    assert all(r["p"] == 1.0 for r in res if r["status"] != "done")   # none left: all 70 have a p-value
+    assert top["id"] == "T14.T1" and top["level"] == pytest.approx(0.05 / 72)
     assert all(r["status"] == "done" for r in res)
+
+
+def test_original_table_is_reproduced_without_the_two_added_rows():
+    res = J.joint_holm([r for r in J.load_ledger() if r["id"] not in V1C])
+    assert len(res) == 70 and res[0]["level"] == pytest.approx(0.05 / 70)
+    assert {r["id"] for r in res if r["reject"]} == ORIGINAL_REJECTED
+    kept = (J.LEDGER.parents[2] / "docs" / "nfelo_joint_holm_table_2026-12-17.md").read_text()
+    full = kept[kept.index("## Statistics with a p-value, in Holm order"):kept.index("## Family by test")]
+    lines = [x for x in full.splitlines() if x.startswith("| ") and x.split("|")[1].strip().isdigit()]
+    assert len(lines) == 70
+    for r, x in zip(res, lines):                         # row by row: same rank, statistic, p, level and result
+        assert x.startswith(f"| {r['rank']} | {r['id']} "), x
+        assert f"| {r['p']:.4g} | {r['level']:.6f} | {'**rejected**' if r['reject'] else 'not rejected'} |" in x, x
+
+
+def _checks_module():
+    import importlib.util
+    path = J.LEDGER.parents[2] / "scripts" / "nfelo_joint_holm_checks.py"
+    spec = importlib.util.spec_from_file_location("jh_checks", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_check_p_covers_the_smallest_p_values_and_matches_registered_effects():
+    import json
+    bt = J.LEDGER.parent
+    saved = json.loads((bt / "nfelo_joint_holm_checks.json").read_text())
+    mod = _checks_module()
+    state, ref_check = mod.state_checks()                # the saved file is what the code gives today
+    fresh = state | mod.tempo_checks() | mod.published_checks()
+    for a, b in ((fresh, saved["checks"]), (ref_check, saved["h4_reference"])):
+        assert set(a) == set(b)
+        for k in a:
+            assert a[k] == pytest.approx(b[k], rel=1e-6, abs=1e-12) if not isinstance(a[k], dict) else all(
+                a[k][f] == (b[k][f] if f == "basis" else pytest.approx(b[k][f], rel=1e-6)) for f in a[k]), k
+    pinned = {"T3.O2-spread": (13, 0.0015), "T13.E3(A)": (64, 0.0016), "T13.E3(B)": (17, 0.0033), "T5.PUNT": (68, 0.0015),
+              "T14.T1": (545, 0.0)}
+    for k, (g, p) in pinned.items():                     # weeks in the registered sample; p by hand from the reports' intervals
+        assert fresh[k]["clusters"] == g and fresh[k]["p"] == pytest.approx(p, abs=5e-5), k
+    scaled = ref_check["R1_minus_time_scaled_ref"]
+    assert scaled["effect"] == pytest.approx(-0.0045, abs=5e-5) and scaled["p"] == pytest.approx(0.32, abs=0.005)
+    rows = J.load_ledger()
+    assert set(saved["checks"]) == {r["id"] for r in rows if J.entering_p(r) <= 0.001}
+    hyp = json.loads((bt / "gamesim_state_report_2019_2021_2023_2024.json").read_text())
+    back = json.loads((bt / "gamesim_tempo_back.json").read_text())["V1c_vs_B0c"]
+    ref = {"T18.H4": hyp["hypotheses"]["H4"], "T18.H5": hyp["hypotheses"]["H5"], "T18.B-spikes": hyp["family_B"]["spike"],
+           "T18.B-timeouts": hyp["family_B"]["timeouts"], "T7.V1c-S1": back["S1"], "T7.V1c-S2": back["S2"]}
+    for k, v in ref.items():                             # recomputed from per-game files: same statistic, same clusters
+        assert saved["checks"][k]["effect"] == pytest.approx(v["mean"], rel=1e-9), k
+        assert saved["checks"][k]["clusters"] == v["clusters"], k
+    assert saved["h4_reference"]["registered_ref_refit_max_abs_diff"] < 1e-6
+    out = json.loads((bt / "nfelo_joint_holm.json").read_text())
+    assert set(out["rejected_with_check_p"]) == (ORIGINAL_REJECTED - {"T3.O2-spread", "T13.E3(A)", "T13.E3(B)"}) | V1C | {"T18.H5"}
+
+
+def test_cluster_t_known_answers():
+    mod = _checks_module()
+    from scipy import stats
+    rng = np.random.default_rng(3)
+    x = rng.normal(0.1, 1, 200)
+    one = mod.cluster_t(x, np.arange(200))               # singleton clusters: the ordinary one-sample t-test
+    ref = stats.ttest_1samp(x, 0)
+    assert one["p"] == pytest.approx(ref.pvalue) and one["effect"] / one["se"] == pytest.approx(ref.statistic)
+    dup = mod.cluster_t(np.repeat(x, 5), np.repeat(np.arange(200), 5))     # copies within a cluster add no information
+    assert dup["p"] == pytest.approx(ref.pvalue)
+    assert mod.from_se(-2.0, 1.0, 11, sign=-1)["p"] == pytest.approx(stats.t.sf(2.0, 10))
+
+
+def test_time_scaled_reference_hand_case():
+    import polars as pl
+    mod = _checks_module()
+    # home up 3, favored by 7, 870 s left: tau = (870 + 30)/3600 = 1/4, so 3 - 7 x 3/4 = -2.25, over sqrt(1/4) = -4.5
+    s = pl.DataFrame({"sec": [870], "sc_h": [10], "sc_a": [7], "pos": [0], "yl": [50], "spread_line": [7.0]})
+    assert mod.feats_cover_time(s)[0].tolist() == pytest.approx([1.0, -4.5, 2.0, 0.0])
+    assert mod.ST.feats_cover(s)[0][1] == pytest.approx(-8.0)     # the registered feature: (3 - 7)/0.5
 
 
 def test_untestable_stays_in_the_joint_family_but_not_the_own_one():
