@@ -98,3 +98,22 @@ def test_every_team_of_a_real_download_is_known():
     rows = json.load(gzip.open(sorted((ROOT / "data/live/parlay").glob("*.json.gz"))[-1], "rt"))
     codes = {"ARI", "ATL", "BAL", "BUF", "CAR", "CHI", "CIN", "CLE", "DAL", "DEN", "DET", "GB", "HOU", "IND", "JAX", "KC", "LA", "LAC", "LV", "MIA", "MIN", "NE", "NO", "NYG", "NYJ", "PHI", "PIT", "SEA", "SF", "TB", "TEN", "WAS"}
     assert {TF.TEAMS.get(r[k]) for r in rows for k in ("home_team", "away_team")} <= codes
+
+
+def test_no_download_before_the_start_counts_and_a_lost_record_stops(tmp_path, monkeypatch):
+    import nflreadpy as nr
+    import td_forward as SF
+    early = tmp_path / "20261224T045900Z.json.gz"
+    early.write_bytes(gzip.compress(b"[]"))
+    monkeypatch.setattr(SF, "PRICES", tmp_path)
+    monkeypatch.setattr(SF, "HOME", tmp_path)
+    sched = pl.DataFrame({"game_id": ["2026_16_HOU_PHI"], "season": [2026], "week": [16], "game_type": ["REG"], "home_team": ["PHI"], "away_team": ["HOU"], "gameday": ["2026-12-24"], "gametime": ["20:15"]})
+    assert SF.downloads(2026, sched, None, [])[1]["downloads"] == 0
+    early.rename(tmp_path / "20261224T050000Z.json.gz")
+    assert SF.downloads(2026, sched, None, [])[1]["downloads"] == 1
+    monkeypatch.setattr(nr, "load_schedules", lambda *_: sched)
+    monkeypatch.setattr(nr, "load_players", lambda: None)
+    assert SF.record(2026) == 0                                          # no bets yet
+    (tmp_path / "bets_2026.csv").write_text("x\n")
+    with pytest.raises(AssertionError, match="on record"):
+        SF.record(2026)

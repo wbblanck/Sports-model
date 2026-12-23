@@ -10,6 +10,11 @@ Rules: `docs/edge_audit/anytime_td.md`. Written by `scripts/edge_td_test.py repo
 Each week's 10 likeliest scorers by the model against the 10 likeliest by the books' average price, among the priced players the model covers.
 The gap in 2024-2025 is tested once per model and corrected for 55 models.
 
+*Notes added by hand after an independent review, 2026-12-23; no number changed.*
+- In 8 of the 23 weeks (2024 weeks 3-15 and 2025 week 2) ten or fewer players had prices, so both lists hold the same players and the gap is zero. The comparison rests on 15 weeks. "NOT SHOWN" means exactly that, not "no better".
+- T-props-1 and T-props-2 are the same model on touchdowns.
+- "Average of every model" includes the two player simulators in 2025, though they are not judged alone. Without them the reviewer's own average lost 17.1% on 562 bets, against 16.6% on 565 with them (the judged version: 16.3% on 563).
+
 | Model | 2023: model | 2023: books | 2024-25: model | 2024-25: books | p, corrected | Result | 2026: model | 2026: books |
 |---|---|---|---|---|---|---|---|---|
 | blend_rxe3 | 53.1% | 56.2% | 47.8% | 46.2% | 1.00 | NOT SHOWN | 42.5% | 42.5% |

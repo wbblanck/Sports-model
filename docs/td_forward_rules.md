@@ -1,9 +1,10 @@
 # Paper record of anytime touchdown "yes" bets
 
 Will, 2026-12-23: "Add it as its own fourth rule" (paper record, beside F1, F2 and F4, which stay as they are). Twelfth exception in CLAUDE.md. Paper only: no stakes, no orders. **Unvalidated.**
-Locked before the first price it can count: the first Refresh all run on or after Thursday 2026-12-24 (HOU at PHI). Changes only by dated amendment below.
+Locked before the first price it can count: the first Refresh all run from Thursday 2026-12-24, midnight Eastern (HOU at PHI). Changes only by dated amendment below.
 
-**What past games showed** ([anytime_td_results.md](edge_audit/anytime_td_results.md)): 55 models by three rules, 2024-2025. No model's ten likeliest scorers a week beat the books' own ten by more than luck, and no rule showed a profit.
+**What past games showed** ([anytime_td_results.md](edge_audit/anytime_td_results.md)): 55 models by three rules, 2024-2025. No model's ten likeliest scorers a week beat the books' own ten by more than luck, and no rule showed a profit beyond luck
+(1 of the 165 results was above zero: "B-1.2 + game forecasts" by rule TO, +2.3% on 237 bets, 95% range -28.3% to +32.8%).
 The version recorded here lost 16.3% on 563 bets (95% range -30.2% to -2.3%): 16.5% scored, the prices needed 20.3%, the model said 24.6%. Those prices carry no times. It was chosen by the procedure written before that test
 ([anytime_td.md](edge_audit/anytime_td.md), part 3): no cell passed, so it is F1's idea, the average of every quick model.
 
@@ -29,7 +30,7 @@ Will: "What matters for anytime TD is predicting accurately on the yes's." So th
 - Interim numbers are descriptive.
 
 **Chance of seeing an edge.** At the pace of the past test (563 bets in 16 weeks) 21 weeks give about 740 bets. The test would then find, 80% of the time, picks that truly score 3.7 points more often than their prices need, or a true return of about
-+21%. Smaller edges would mostly end as FAIL. The pace with eight timed books is unknown.
++21%. Smaller edges would mostly end as FAIL. The pace with eight timed books is unknown, and the figure treats bets as independent, so the real chance may be a little lower.
 
 ## Known limits
 - One or a few downloads per game window, so most bets have no later price.

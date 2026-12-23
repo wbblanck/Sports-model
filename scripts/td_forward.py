@@ -22,6 +22,7 @@ HOME, PRICES, DOC = ROOT / "data/live/td_forward", ROOT / "data/live/parlay_td",
 RULE, MODEL = "All", "p_average"                    # docs/td_forward_rules.md
 FIRST, LAST = {2026: 16, 2027: 1}, (2027, 18)       # first week that counts; the last game week before the judgement
 CLOSED = HOME / "graded_games.json"                 # games whose bets are final: no bet may be added to them later
+START = dt.datetime(2026, 12, 24, 5, tzinfo=dt.timezone.utc)      # midnight Eastern, Thursday 2026-12-24: no earlier download counts
 FIXED = [*TF.KEY, "venue", "moment", "forecast_utc", "be", "p"]
 TIMES = ("moment", "forecast_utc", "close_utc")
 
@@ -47,6 +48,8 @@ def downloads(season: int, sched: pl.DataFrame, players: pl.DataFrame, saved: li
     parts, why = [], {"downloads": 0}
     for f in sorted(PRICES.glob("*.json.gz")):
         stamp = dt.datetime.strptime(f.name.split(".")[0], "%Y%m%dT%H%M%SZ").replace(tzinfo=dt.timezone.utc)
+        if stamp < START:
+            continue
         d, n = TF.parse(json.load(gzip.open(f, "rt")), stamp, games)
         parts.append(d)
         why["downloads"] += 1
@@ -105,7 +108,9 @@ def record(season: int) -> int:
     print(json.dumps(why))
     HOME.mkdir(parents=True, exist_ok=True)
     b = TF.bets(TF.with_chances(TF.offers(q, price_edges), saved, MODEL), pick, RULE) if q.height else None
+    f = HOME / f"bets_{season}.csv"
     if b is None or not b.height:
+        assert not f.exists(), "bets are on record but none came back: a saved price or forecast file is missing or changed"
         print(f"no bets yet: {len(saved)} forecasts, {q.height} prices")
         return 0
     kick, now = F.Schedule(sched, (1, 18)).kick, dt.datetime.now(dt.timezone.utc)
@@ -114,7 +119,6 @@ def record(season: int) -> int:
     b = b.with_columns((pl.col("p") / pl.col("be") - 1 >= 0.03).alias("t1"), ((pl.col("next_gap") >= 0.05) & (pl.col("p") / pl.col("be") - 1 >= 0.03)).fill_null(False).alias("to"))
     b = grade(b, season, sched, players, done).join(players.select(pl.col("gsis_id").alias("player_id"), pl.col("display_name").alias("player")).unique("player_id"), on="player_id", how="left")
     b = b.with_columns(pl.col(*TIMES).dt.strftime("%Y-%m-%dT%H:%M:%SZ"), pl.selectors.float().round(6)).sort(*TF.KEY)
-    f = HOME / f"bets_{season}.csv"
     if f.exists():
         unchanged(b, pl.read_csv(f, schema_overrides=dict(b.schema)), set(json.loads(CLOSED.read_text())))
     b.write_csv(f)
