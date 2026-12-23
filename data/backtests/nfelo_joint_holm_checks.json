@@ -1,0 +1,115 @@
+{
+ "rule": "every statistic with entered p <= 0.001",
+ "checks": {
+  "T3.O2-spread": {
+   "effect": 0.09721869404579332,
+   "se": 0.02626369560789967,
+   "clusters": 13,
+   "p": 0.0015133488262839255,
+   "basis": "approximate: published 95% bootstrap interval, 13 weeks"
+  },
+  "T5.PUNT": {
+   "effect": -0.5972395726363424,
+   "se": 0.19350506239675858,
+   "clusters": 68,
+   "p": 0.0014723699346275887,
+   "basis": "approximate: published bootstrap SD, 68 weeks"
+  },
+  "T7.V1c-S1": {
+   "effect": -0.7132019837697346,
+   "se": 0.10259056193951775,
+   "clusters": 64,
+   "p": 2.423565585411845e-09,
+   "basis": "committed per-game files, clustered by season-week"
+  },
+  "T7.V1c-S2": {
+   "effect": -0.14464477300643921,
+   "se": 0.0350297656175164,
+   "clusters": 64,
+   "p": 0.00010906829782335507,
+   "basis": "committed per-game files, clustered by season-week"
+  },
+  "T13.E3(A)": {
+   "effect": 1.7857270924940938,
+   "se": 0.582299766517661,
+   "clusters": 64,
+   "p": 0.0015937012436449593,
+   "basis": "approximate: published 95% bootstrap interval, 64 weeks"
+  },
+  "T13.E3(B)": {
+   "effect": 2.549974708863874,
+   "se": 0.8174981587598721,
+   "clusters": 17,
+   "p": 0.003304000412430228,
+   "basis": "approximate: published 95% bootstrap interval, 17 weeks"
+  },
+  "T14.T1": {
+   "effect": 0.18995643956411506,
+   "se": 0.030816772012829462,
+   "clusters": 545,
+   "p": 6.910542754267534e-10,
+   "basis": "approximate: published 5th bootstrap percentile, games resampled one by one"
+  },
+  "T18.H4": {
+   "effect": -0.014255254022233854,
+   "se": 0.003921722452602567,
+   "clusters": 977,
+   "p": 0.0002925517353783285,
+   "basis": "committed per-state files, clustered by game"
+  },
+  "T18.H5": {
+   "effect": 0.014900541023921292,
+   "se": 0.00407184770538265,
+   "clusters": 1008,
+   "p": 0.00026591722705433276,
+   "basis": "committed per-state files, clustered by game"
+  },
+  "T18.B-spikes": {
+   "effect": -0.04629176314918955,
+   "se": 0.012877577625225942,
+   "clusters": 1008,
+   "p": 0.0003404316078868936,
+   "basis": "committed per-state files, clustered by game"
+  },
+  "T18.B-timeouts": {
+   "effect": -0.3121078398941449,
+   "se": 0.04463118282110923,
+   "clusters": 1008,
+   "p": 4.894659047389465e-12,
+   "basis": "committed per-state files, clustered by game"
+  }
+ },
+ "h4_reference": {
+  "registered_ref_refit_max_abs_diff": 0.0,
+  "R1_minus_registered_ref": {
+   "effect": -0.014255254022233854,
+   "se": 0.003921722452602567,
+   "clusters": 977,
+   "p": 0.0002925517353783285
+  },
+  "R1_minus_time_scaled_ref": {
+   "effect": -0.004541197972515676,
+   "se": 0.004584126677989037,
+   "clusters": 977,
+   "p": 0.32210919186825426
+  },
+  "R1_minus_registered_ref_late_marks": {
+   "effect": -0.01744889612427029,
+   "se": 0.005106425599009588,
+   "clusters": 977,
+   "p": 0.000659170693836624
+  },
+  "R1_minus_time_scaled_ref_late_marks": {
+   "effect": -0.017394257113238703,
+   "se": 0.0056671311328736216,
+   "clusters": 977,
+   "p": 0.002204727615380684
+  },
+  "R1_minus_time_scaled_ref_early_marks": {
+   "effect": 0.0050953074733181185,
+   "se": 0.0055461946353218584,
+   "clusters": 977,
+   "p": 0.35847774942119576
+  }
+ }
+}
