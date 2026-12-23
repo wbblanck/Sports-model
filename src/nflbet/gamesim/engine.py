@@ -478,7 +478,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             if roster is not None:
                 yi = yards.astype(np.int16)
                 for m_, k_, slot in ((thr, "tgt", ri), (comp, "rec", ri)):
-                    P_[k_][ar[m_], p[m_], slot[m_]] += 1
+                    P_[k_][ar[m_], p_start[m_], slot[m_]] += 1     # p has already flipped on an interception
                 P_["ryd"][ar[comp], p[comp], ri[comp]] += yi[comp]
                 P_["cmp"][ar[comp], p[comp]] += 1
                 P_["pyd"][ar[comp], p[comp]] += yi[comp]

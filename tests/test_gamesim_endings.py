@@ -80,6 +80,8 @@ def test_interceptions_go_to_the_team_that_threw_them():
     off["int"][:, 0], off["int"][:, 1] = 2.0, -2.0
     roster = dict(tcum=np.tile([0.5, 1.0], (N, 2, 1)), cshift=np.zeros((N, 2, 2)), yscale=np.ones((N, 2, 2)),
                   rcum=np.tile([0.5, 1.0], (N, 2, 1)), rscale=np.ones((N, 2, 2)))
-    E.simulate(tb, off, dfn, kick, xp, season, 0.0, seed=1, roster=roster)
+    counts = {}
+    E.simulate(tb, off, dfn, kick, xp, season, 0.0, seed=1, roster=roster, counts=counts)
     ints = roster["out"]["int"]
     assert ints[:, 0].mean() > 10 * ints[:, 1].mean()
+    assert np.array_equal(roster["out"]["tgt"].sum(2), counts["att"])     # every throw is a target of the thrower's own team

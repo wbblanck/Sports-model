@@ -50,6 +50,9 @@ rules). The engine kicks as soon as 20 seconds or fewer remain in the half (`eng
 for another snap.
 
 ## Found along the way and fixed
-The simulator's player-level output credited each interception to the other team's quarterback (`engine.py`: `p` is an alias
-of `pos`, which flips on the interception). Game scores were not affected. The saved `pass_int` result for "game simulator
-(player by player)" in `docs/props_all_models_test.md` was computed with the fault and has not been rerun.
+The simulator's player-level output credited each interception, and the target on the intercepted pass, to the other team
+(`engine.py`: `p` is an alias of `pos`, which flips on the interception). The player layer's quarterback pass attempts are
+the sum of targets, so they were affected too. Game scores, completions, yards, receptions, carries and the team attempt
+counts used by the edge audit were not. Saved results computed with the fault, none rerun: the `pass_att` and `pass_int`
+rows for "game simulator (player by player)" in `docs/props_all_models_test.md`, and the `pass_att` row in
+`docs/gamesim_players.md`. Each now carries a dated note.
