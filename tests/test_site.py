@@ -298,3 +298,9 @@ def test_opening_another_spread_redraws_its_season_chart():
     js = (Path(more.__file__).parent / "assets" / "trade.js").read_text()
     side = next(x for x in js.split("\n") if x.startswith("const side = "))
     assert "drawPick(" in side and "drawSpreads(" in side
+
+
+def test_menu_styles_leave_the_details_bar_alone():
+    """The menu and the bar in a pick's details share a class name. A bare .bar rule hid the bar on phones."""
+    css = (Path(more.__file__).parent / "assets" / "base.css").read_text()
+    assert not re.search(r"(?<!nav)\.bar\b", css)
