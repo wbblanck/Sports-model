@@ -95,7 +95,7 @@
 .ui .hm th{font-size:13px;font-weight:450;line-height:1.2;color:var(--soft);padding:6px 4px;vertical-align:bottom}
 .ui .hm th[scope=row],.ui .hm thead th:first-child{position:sticky;left:calc(-1*var(--pad));z-index:1;min-width:118px;max-width:190px;padding-left:var(--pad);background:var(--bg);text-align:left}
 .ui .hm th[scope=row]{font-size:14px;font-weight:600;color:var(--ink);vertical-align:middle}
-.ui .hm th button{display:block;width:100%;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:var(--off);text-underline-offset:3px}
+.ui .hm th button{display:block;width:100%;min-height:40px;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:var(--off);text-underline-offset:3px}
 .ui .hm th button span{display:block;font-size:13px;font-weight:450;color:var(--soft)}
 .ui .hm th[scope=row]>span:not(.lamps){display:block;font-size:13px;font-weight:450;color:var(--soft)}
 .ui .hm.cut{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent)}
