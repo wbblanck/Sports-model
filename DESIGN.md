@@ -1,67 +1,57 @@
 # Dashboard design rules
 
-Everything on the dashboard follows this file. The color values are CSS variables at the top of `src/nflbet/site/assets/field.css`, which loads after `site.css`; the pieces
-are functions in `src/nflbet/site/parts.py`.
+Everything on the dashboard follows this file. It describes the look Will approved on 2026-12-23 ("Looks good. Build it. keep photos and logos
+included."): a trading screen for player props. "This week" and "Player props" are fully in it. The other nine pages share its colors, type and
+menu but keep their earlier charts until each is rebuilt.
 
-## The idea: one line
-Every bet, tracker and test on this site asks the same question: is it better or worse than break-even? So one vertical line sits at the same place
-on every page, 40% across the track. It is always the point where losing turns into winning: what the price needs, the closing number, our own number
-for a game, zero return. Right of the line is better, left is worse, and both sides use the same scale.
-- **Filled blue bar, right of the line:** the model has the side above what the price needs.
-- **Hollow bar, left of the line:** below it.
-- **Hollow ring:** the market's chance with the vig removed.
-- **Dot with a range:** a return and its 95% range. Grey range = it still touches the line. Blue = all of it is right of the line. Red = all of it is left.
-- **TabPFN has no line.** It makes forecasts, not bets, so its page draws ranges only. A test checks this.
+## Where things live (`src/nflbet/site/`)
+| File | Holds |
+|---|---|
+| `trade.py` | the data the two drawn pages use (`payload`), one dictionary written into the page as `trade-data` |
+| `market.py` | saved prices over time and Novig's resting orders, read from `data/` |
+| `tabs.py` | every page as plain HTML. For the two drawn pages this is the table shown without scripts, plus the rules and records under "How to read this page" |
+| `assets/base.css` | color and type variables, the menu, More |
+| `assets/trade.js`, `assets/trade.css` | the two drawn pages, everything under `#app` |
+| `assets/site.js`, `assets/site.css` | links, search, the details panel and the nine other pages, everything under `.old` |
+| `assets/logos.css` | team and sportsbook marks |
+| `assets/photos/` | player photos from ESPN and `players.json` (nflverse player id to ESPN id) |
 
-## The look: a field at night
-From round 13 the page takes its look from football. The bet's number is the **yellow first-down line on a strip of turf**, the lit turf is the side that wins
-the bet, and balls mark where games ended. "This week" and "Player props" are built this way (`field.py`, `assets/field.css`). The other nine tabs share its
-colors and type but still use the vertical-line charts above.
-- **Strip of turf** (`field.strip`): an open side. Zero on the left, the prop's line in yellow, the last five games as balls. A dull ball is a game that would have lost.
-- **Climb** (`field.climb`): a finished side. The stat after every play that moved it. It is drawn only when the plays add up to exactly the graded result.
-- **Replay**: runs all of a week's climbs on the clock times nflverse records. Yards can go back down, so a yardage prop is settled at the end of its game, a count when it passes its line.
-- **Wall** (`field.wall_of`): every graded pick as its team's tile. Lit won; grey with a stroke through it lost.
-- A team tile says which team, nothing else. If the team is not on record it is left blank, never guessed.
+If the drawn pages cannot be made or fail to start, the plain tables show instead. A test checks this.
 
-## Color
-| Role | Night (default) | Day | Used for |
-|---|---|---|---|
-| ground / sheet | `#090c0a` / `#121713` | `#eceee8` / `#ffffff` | page, and anything holding data |
-| ink / soft | `#f3f1e6` / `#a3ada4` | `#10150f` / `#4e584f` | text, the pressed state |
-| line | `#ffd60a` | `#ffd60a` on turf, `#c99700` elsewhere | the number to beat, the countdown, the main button |
-| turf | `#1c5a35`, dark `#0f2a1b` | same | the side that wins, the side that loses |
-| model | `#7f9bff` | `#1746e0` | the model's view in the vertical-line charts |
-| ring | `#909b93` | `#66706a` | the market |
-| loss | `#ff8474` | `#bb3326` | a lost pick, always with ✗ or a stroke |
-| warn | `#ffd27a` on `#3d2f0c` | `#7a4d00` on `#ffe7ae` | "Unvalidated", news against a pick |
+## What each view answers
+- **Board:** which sides are open, at what price, how the price moved, and how far the model is above or below what the price needs.
+- **Heat map:** the same sides, one tile each. A bigger tile is a bigger gap; green moved toward the pick, red away.
+- **All prices:** one side across every sportsbook, best price marked.
+- **One pick:** price history against the model's chance, the last five games against the line, Novig's resting orders, news.
+- **One game:** its sides, both teams' records and injuries.
+- **Player props:** record, profit chart beside what the model expected, open picks, finished weeks.
+- **Week replay:** a finished week's props moving play by play on the clock times nflverse records. A prop is drawn only when its plays add up to exactly the graded result.
 
-Color always means something and is never the only signal. Team colors appear only inside team tiles. No color per tracker.
-
-## Type
-Two families, both embedded and under the OFL. **Saira Extra Condensed** ExtraBold for names, records and any number meant to be read from across a room.
-**Mona Sans** (embedded as "Line Sans") for everything that is read as a sentence. Main sizes: 210 season record, 72 page, 42 section, 27 to 30 names and prices,
-16 reading, 14 to 15 supporting. Nothing under 12. No all-caps, no letter-spaced labels, no monospaced type.
-
-## Space and shape
-Main steps are 4, 8, 12, 16, 24, 32 and 56; a control may sit 2 px off a step to line up its text. Data sheets have 8 to 10 px corners, controls 6. Hairlines separate rows; only a menu floats, so only a menu has a shadow.
-
-## Tables, lists and lines
-On a phone a table row stacks into its name and labelled figures (`parts.table`); a few short columns that are read down stay a table (`tight`). A list over about
-30 rows shows the first ones and a "Show all" button (`data-cap`), and a filter shows every match up to that number. Up to three lines share a chart; four or
-more get one small chart each on the same scale. Venues are always grey.
-
-## Controls
-Buttons and selects are 40 px or taller, 44 on a phone. Every one has hover, pressed, focus and (where it can be off) disabled states.
-One solid button per page: "Refresh now". A whole pick row is a button and opens the same details panel everywhere.
-
-## Motion
-Marks grow out of the line when they come into view, a filter changes or a pick is opened (0.5 to 0.9 s, once). Going to another page slides the menu
-marker and carries the dark panel across (0.4 s); old text is gone before new text appears, so two pages never overlap. Panels slide in (0.28 s). Nothing loops and no graded number counts up.
-"Calm" in Settings and the system's reduced-motion setting turn all of it off.
+## Rules
+- **Color means something.** Green is a price below the model's chance or a win, red is the opposite, yellow is the model's price and the prop's line, white is the price now.
+  Never the only signal: signs, words or marks say it too. Team colors appear only in the player header, a photo's backing and team marks.
+- **Gradients** are for chart fills and the player header. No glow, pulsing dot or decorative icon.
+- **Charts** use straight lines and square marks. An axis states its unit. A line ends at the price printed beside it.
+- **A side is folded away** only when its price is too high for the model. Player props picks and spreads never fold.
+- **Unknown stays blank.** No photo: the team mark. No saved price: no line. Nothing is estimated to fill a gap.
+- **TabPFN forecasts are not picks,** so its page has no break-even line. A test checks this.
+- **"Unvalidated" is on every page.** Rules, caveats and sources may move into a tooltip or "How to read this page", never away.
 
 ## Words
-Say what a number is, in full words. Caveats sit under the title of the thing they qualify, never at the foot of the page. "Unvalidated" is on every page.
-An empty list says why it is empty and what fills it.
+Plain words, full sentences, one term per idea. Buttons name the action. No small labels above headings, no all caps, no dots or bars joining words.
+An empty list says why it is empty.
 
-## Do not
-Copying a sportsbook's layout, cream paper with serif headings, glass, stacked shadows, cards inside cards (a dashed frame around a separate record is not a card), donuts, gauges, emoji, a looping ticker, or pick styling on a forecast.
+## Type and shape
+One family, Mona Sans (embedded as "Line Sans", OFL), with figures of equal width. Nothing under 12 px. Few borders, never one box inside another. Only menus and panels float.
+
+## Controls
+Rows are buttons. Tabs, the filter, an open pick and an open week are all in the address, so Back and shared links work. One filled button at most: "Replay week" on Player props, "Play" in a replay.
+Controls are 40 px tall or more, 44 on a phone. "/" opens search; the up and down arrows step through picks on a laptop.
+
+## Motion
+A photo moves from its row into the pick, rows slide when the list is sorted or filtered, lines draw once, numbers roll once. Nothing loops except a replay the reader started.
+The system's reduced-motion setting and "Calm" in Settings turn it off.
+
+## Images
+Player photos belong to ESPN, sportsbook marks to the sportsbooks, team marks to the teams. Will asked for them to be included in this public repository after being told that.
+A player who is not in `players.json` is fetched from ESPN while the page is built, at most 80 a build; if that fails the team mark shows.

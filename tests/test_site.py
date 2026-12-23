@@ -9,7 +9,7 @@ import pytest
 
 from nflbet import dashboard as D
 from nflbet.site import field as F
-from nflbet.site import page, tabs
+from nflbet.site import page, tabs, trade
 from nflbet.site import parts as P
 
 NOW = dt.datetime(2026, 12, 23, 6, 24, tzinfo=dt.timezone.utc)
@@ -29,7 +29,13 @@ def doc(data):
 
 @pytest.fixture(scope="module")
 def panes(doc):
-    return dict(re.findall(r'<section class="pane" id="(\w+)"[^>]*>(.*?)</section>(?=<section class="pane"|</main>)', doc, re.S))
+    return dict(re.findall(r'<section class="pane" id="(\w+)"[^>]*>(.*?)</section>(?=<section class="pane"|</div></div><section class="more")', doc, re.S))
+
+
+@pytest.fixture(scope="module")
+def drawn(doc):
+    """The data the script draws This week and Player props from."""
+    return json.loads(re.search(r'id="trade-data">(.*?)</script>', doc, re.S).group(1))
 
 
 def test_every_tab_renders_with_its_label(panes):
@@ -40,13 +46,19 @@ def test_every_tab_renders_with_its_label(panes):
         assert "None" not in re.findall(r">\s*(\w+)\s*<", h) and "nan" not in re.findall(r">([^<]*)<", h), t
 
 
-def test_every_link_lands(doc):
+def links(drawn):
+    """Every details panel the two drawn pages can open."""
+    return {k for p in drawn["picks"] + drawn["spreads"] for k in p["src"].values()} | {p["key"] for w in drawn["props"]["weeks"] for p in w["p"]}
+
+
+def test_every_link_lands(doc, drawn):
     ids = set(re.findall(r'\bid="([^"]+)"', doc))
     assert set(page.ALIAS.values()) <= set(IDS)
     for h in re.findall(r'href="#([^"]+)"', doc):
         assert h in ids or h in page.ALIAS, h
-    opened = set(re.findall(r'data-open="([^"]+)"', doc))
+    opened = set(re.findall(r'data-open="([^"$]+)"', doc))
     assert opened and not [o for o in opened if f"d-{o}" not in ids]
+    assert all(f"d-{k}" in ids for k in links(drawn)), [k for k in links(drawn) if f"d-{k}" not in ids]
     for s in json.loads(re.search(r'id="find-data">(.*?)</script>', doc, re.S).group(1)):
         tab, _, pick = s["h"][1:].partition("/pick-")
         assert tab in ids and (not pick or f"d-{pick}" in ids), s
@@ -72,8 +84,10 @@ def test_shadow_record_is_kept_apart(panes):
 
 
 def test_page_loads_nothing_from_elsewhere(doc):
-    assert not re.search(r'<(?:script|img|iframe|link)[^>]+(?:src|href)="(?!data:)', doc)
-    assert not re.search(r"url\((?!data:)|@import|fetch\(|XMLHttpRequest", doc)
+    code = re.sub(r'(?:src|href)="\$\{photo\(p\)\}"', "", doc)                                # player photos, saved beside the page in photos/
+    assert not re.search(r'<(?:script|img|iframe|link)[^>]+(?:src|href)="(?!data:)', code)
+    assert not re.search(r"""url\((?!"?data:|\$\{small\(p\)|#|%23)|@import|fetch\(|XMLHttpRequest""", code)
+    assert set(re.findall(r'["`(](\w+)/(?:s/)?\$\{f', doc)) <= {"photos"} and "photos/" in doc and "espncdn" not in doc
     assert "@" not in re.sub(r"<(script|style).*?</\1>", "", doc, flags=re.S)            # no address of any kind
 
 
@@ -138,25 +152,15 @@ def test_every_model_page_opens_with_its_finding(panes):
         assert first < (panes[t].index("<h2") if "<h2" in panes[t] else 10**9), t
 
 
-def test_game_filters_match_the_games_on_the_page(doc, panes):
-    for t, option in (("board", r'data-f="game" data-v="(?!all)([^"]+)"'), ("mix", r'<option value="([^"]+)">[A-Z]{2,3} at ')):
-        opts = set(re.findall(option, panes[t]))
-        assert opts and opts == set(re.findall(r'data-g="([^"]+)"', panes[t])), t
+def test_game_filter_matches_the_games_on_the_page(panes):
+    opts = set(re.findall(r'<option value="([^"]+)">[A-Z]{2,3} at ', panes["mix"]))
+    assert opts and opts == set(re.findall(r'data-g="([^"]+)"', panes["mix"]))
 
 
 def test_stacked_tables_carry_their_labels():
     t = P.table(["Name", "Bets"], [["a", "1"]] * 9, cap=4)
     assert t.count('data-l="Bets"') == 9 and 'data-cap="4"' in t
     assert "data-cap" not in P.table(["Name", "Bets"], [["a", "1"]] * 5, cap=4)          # no button for one more row
-
-
-def test_lit_turf_is_the_winning_side():
-    under, over = F.strip([(1, "KC", 3.0), (2, "GB", 6.0)], 4.5, "under"), F.strip([(1, "KC", 3.0), (2, "GB", 6.0)], 4.5, "over")
-    line = re.search(r'class="fd" style="left:([\d.]+)%', under).group(1)
-    assert f'class="lit" style="left:0.0%;right:{100 - float(line):.1f}%' in under
-    assert f'class="lit" style="left:{line}%;right:0.0%' in over
-    assert "1 of 2 landed under 4.5" in under and under.count('class="bl hit"') == over.count('class="bl hit"') == 1
-    assert not F.lands(4.0, 4.0, "over") and not F.lands(4.0, 4.0, "under")          # a push wins nothing
 
 
 def plays(gains, market="rush_yds"):
@@ -172,20 +176,75 @@ def test_a_climb_is_drawn_only_when_it_adds_up_to_the_graded_result():
     assert [q[2] for q in d["q"]] == [7.0, 4.0] and d["g"] == "g"
     assert F.climb_data(plays([7, -3]), {**r, "actual": 5}) is None                  # does not match the grade
     assert F.climb_data(None, r) is None and F.climb_data(plays([7]), {**r, "actual": None}) is None
-    low = F.climb_data(plays([-2, 1]), {**r, "actual": -1})
-    tops = [float(x) for x in re.findall(r"top:([\d.]+)%", F.climb(low, 2.5, "under", 3600))]
-    assert all(0 <= t <= 100 for t in tops)                                          # lost yards stay on the field
 
 
 def test_team_tiles_and_missing_teams(data):
-    assert "--x:0;--y:0" in F.tile("ARI") and "--x:7;--y:3" in F.tile("WAS") and F.tile("LAR") == F.tile("LA")
-    assert "none" in F.tile("") and "none" in F.tile("XYZ")
+    css = (page.ASSETS / "logos.css").read_text()
+    assert all(f"\n.{t}{{" in css for t in F.TEAMS) and set(trade.NICK) == set(F.TEAMS)
+    assert "tl WAS" in F.tile("WAS") and F.tile("LAR") == F.tile("LA") and F.tile("") == F.tile("XYZ")
     c = tabs.Ctx({**data, "stats": pl.DataFrame({"player_id": ["p", "p"], "week": [1, 9], "team": ["NYJ", "GB"]})}, NOW)
     r = {"team": "", "player_id": "p", "week": 5, "away": "NYJ", "home": "MIA"}
     assert c.team(r) == "NYJ" and c.team({**r, "week": 9}) == "" and c.team({**r, "team": "MIA"}) == "MIA"       # never a team that is not in the game
 
 
-def test_page_without_play_by_play_still_shows_every_graded_pick(data, panes):
-    done = [r for r in data["rec"].to_dicts() if r["result"] in ("W", "L")]
-    assert panes["props"].count('class="row gd ') >= len(done) and panes["props"].count('class="dc ') == len(done)
-    assert 'class="cb"' not in panes["props"]
+def test_player_props_page_adds_up_to_the_record(data, drawn, panes):
+    s, P_ = D.summarize(D.with_probs(data["rec"])), drawn["props"]
+    assert (P_["W"], P_["L"], P_["units"]) == (s["W"], s["L"], round(s["units"], 2)) and f'{s["W"]}–{s["L"]}' in panes["props"]
+    assert sum(w["W"] for w in P_["weeks"]) == s["W"] and sum(w["L"] for w in P_["weeks"]) == s["L"] and len(P_["eq"]) == s["n"] == sum(k[1] + k[2] for k in P_["kinds"])
+    assert P_["eq"][-1][4] == P_["units"] and abs(sum(q[3] for q in P_["eq"]) - s["units"]) < 0.005 * s["n"] + 1e-9
+    assert sum(p["r"] in "WL" for w in P_["weeks"] for p in w["p"]) == s["n"]                    # shown with no play-by-play loaded
+    assert panes["props"].count('class="rs W"') >= s["W"]                                          # and in the plain table a page without scripts shows
+
+
+def test_every_recorded_side_is_on_the_board_at_its_own_price(data, drawn, panes):
+    c = tabs.Ctx(data, NOW)
+    for t in ("props", "ats", "mix", "outliers"):
+        getattr(tabs, t)(c)
+    lines = [k for g in drawn["games"] for k in g["p"] if k.startswith("ats-")]
+    assert len({b["key"] for b in c.board}) == len(drawn["picks"]) + len(lines) == len({k for g in drawn["games"] for k in g["p"]}) == panes["board"].split("</table>")[0].count("<tr") - 1
+    by = {b["open"]: b for b in c.board}
+    for p in drawn["picks"]:
+        b = by[p["key"]]
+        assert P.odds(p["o"]) == b["price"] and (p["be"], p["p"]) == (b["p"][0], b["p"][2]) if b.get("p") else True
+        assert all(q[-1][0] <= drawn["end"] for q in p["h"].values()), p["n"]                      # no price saved after the run the picks come from
+        for v, o in p["px"]:
+            if v in p["h"]:
+                assert abs(trade.american(p["h"][v][-1][1]) - o) <= 1, (p["n"], v)                 # the chart ends at the price beside it
+    assert not [p for p in drawn["picks"] if p["hi"] and p["p"] > p["be"]]                         # folded away only when the price is too high
+
+
+def test_a_run_replaces_the_snapshot_it_was_made_from():
+    c = type("C", (), {"board": [], "d": {}, "week": 1, "live": None})()
+    x = trade.Prices(c, 100_000, 0)
+    x.hist = {("a.player", "g", "rec", 4.5): {}}
+    r = {"player": "A Player", "home": "GB", "away": "CHI", "market": "rec", "line": 4.5, "side": "under", "player_id": "p"}
+    k = (trade.norm_name(r["player"]), trade.game_key("GB", "CHI"), "rec", 4.5)
+    x.hist = {k: {"Novig": [[50_000, 0.40, 0.55], [89_000, 0.41, 0.56], [120_000, 0.1, 0.9]], "Kalshi": [[50_000, 0.4, None]]}}
+    x.runs = {("p", "rec", "under", 4.5): {90_000: [("Novig", 0.57, 50.0, True), ("Kalshi", 0.6, 1.0, False)]}}
+    x.book = {k: {"t": 7, "under": [[0.55, 20.0], [0.56, 0.4], [0.95, 9.0]], "over": []}}
+    h, orders, at = x.of(r, [["Novig", trade.american(0.57)]])
+    assert h == {"Novig": [[50_000, 0.55], [90_000, 0.57]]} and orders == [[0.55, 20.0]] and at == 7
+    h, *_ = x.of(r, [["Novig", -150]])
+    assert h["Novig"][-1] == [100_000, 0.6]
+
+
+def test_team_records_count_regular_season_games_once():
+    g = lambda i, h, a, hs, as_, t="REG": {"game_id": i, "season_type": t, "home_team": h, "away_team": a, "total_home_score": hs, "total_away_score": as_}
+    r = trade.records(pl.DataFrame([g("1", "GB", "CHI", 0, 3), g("1", "GB", "CHI", 10, 3), g("2", "CHI", "GB", 7, 7), g("3", "GB", "CHI", 1, 0, "PRE")]))
+    assert r["GB"] == [1, 0, 1] and r["CHI"] == [0, 1, 1] and r["DAL"] == [0, 0, 0] and trade.records(None) == {}
+
+
+def test_photos_come_from_the_repo_and_a_new_player_has_none():
+    known = json.loads((trade.PHOTOS / "players.json").read_text())
+    pid = next(iter(known))
+    name, files = trade.photos({pid, "00-none"}, False)
+    assert name == {pid: known[pid]} and all(p.exists() for p in files.values()) and len(files) == 2
+    assert all((trade.PHOTOS / f"{e}.webp").exists() and (trade.PHOTOS / "s" / f"{e}.webp").exists() for e in known.values())
+
+
+def test_plain_tables_stay_when_the_drawn_pages_fail(data, monkeypatch):
+    def broken(c):
+        raise KeyError("x")
+    monkeypatch.setattr(trade, "payload", broken)
+    h = page.html(data, NOW)
+    assert 'id="trade-data">{}<' in h and "could not be built" not in h and h.count('class="plain"') == 2

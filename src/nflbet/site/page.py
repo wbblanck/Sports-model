@@ -1,10 +1,11 @@
-"""Assemble the dashboard: one self-contained document with every tab, the stylesheet, the script and the font inlined. No network call is made
-by the page, and nothing here writes a tracker record."""
+"""Assemble the dashboard: one document with every tab, the stylesheets, the scripts and the font inlined, and the player photos beside it in photos/.
+The page asks no other site for anything, and nothing here writes a tracker record."""
 from __future__ import annotations
 
 import base64
 import datetime as dt
 import json
+import shutil
 import traceback
 from pathlib import Path
 
@@ -15,6 +16,7 @@ from nflbet.props import live as Lv
 from nflbet.site import field as F
 from nflbet.site import parts as P
 from nflbet.site import tabs as T
+from nflbet.site import trade as X
 from nflbet.ui import settle as Sl
 
 ASSETS = Path(__file__).parent / "assets"
@@ -27,6 +29,7 @@ TABS = [("board", "This week", "", "Sides for games still to come"),
         ("outliers", "Outliers", "Live trackers", "One price clear of the rest"), ("weather", "Weather totals", "Live trackers", "Wind and rain unders"),
         ("engine", "Engine", "Models", "Paper fills and Test M"), ("tabpfn", "TabPFN", "Models", "Forecasts only"),
         ("proptypes", "Prop types", "Across trackers", "Record by kind of prop"), ("agreement", "Agreement", "Across trackers", "Where trackers agree"), ("trends", "Trends", "Across trackers", "Every record over time")]
+HOME = ("board", "props", "ats")
 # old links and section names keep working
 ALIAS = {"s1": "props", "week": "props", "weekly": "props", "parlay": "props", "pa": "props", "spreads": "ats", "openers": "ats", "propsmix": "mix", "simulator": "mix", "tab-engine": "engine", "forecasts": "tabpfn",
          "wind": "weather", "totals": "weather", "agree": "agreement", "agreeheat": "agreement", "types": "proptypes", "history": "trends", "home": "board"}
@@ -48,32 +51,39 @@ def updates(data: dict, now: dt.datetime) -> str:
     pg = data.get("pages") or {}
     stamp = lambda t: T.when(t.strftime("%Y-%m-%dT%H:%M:%SZ")) + " ET"
     dk = f'DraftKings and FanDuel prices come from the tracker pull at {stamp(pg["snap_at"])}.' if pg.get("snap_at") else "No DraftKings or FanDuel pull is saved."
-    return (f'<p>Built {stamp(now)}. Nothing on the page updates by itself.</p>'
+    return (f'<p>Built {stamp(now)}, <span data-ago="{now:%Y-%m-%dT%H:%M:%SZ}"></span>. Nothing on the page updates by itself.</p>'
             f'<p>Novig, Polymarket US and Kalshi were read when it was built, for {pg.get("n", 0)} open props mix picks. {dk} Records and grades use each pick\'s own run, not these prices.</p>'
             + (f"<p>{D.settle_note(pg.get('settle'))}</p>" if pg.get("settle") else "")
-            + f'<p><a href="{D.ACTIONS}">Refresh now</a> opens the Refresh all job: new prices, trackers, grades and a rebuilt page. Recent runs took from 6 minutes to nearly 2 hours. '
+            + '<p>Refresh now opens the Refresh all job: new prices, trackers, grades and a rebuilt page. Recent runs took from 6 minutes to nearly 2 hours. '
             f'<a href="{D.REDRAW}">Redraw only</a> rebuilds the page from data already saved.</p><p>For either: sign in to GitHub, press Run workflow, then reload this page when the run is done.</p>'
-            '<p><a class="btn" href="classic.html">Open the previous dashboard</a></p>')
+            f'<a class="pb" href="{D.ACTIONS}">Refresh now</a><p><a href="classic.html">Open the previous dashboard</a></p>')
+
+
+def drawn(c: T.Ctx) -> dict:
+    """The data behind This week and Player props. If it cannot be put together, those pages keep their plain tables."""
+    try:
+        return X.payload(c)
+    except Exception as e:  # noqa: BLE001 - the plain tables are already on the page
+        traceback.print_exc()
+        print(f"This week and Player props stay as plain tables: {type(e).__name__}: {e}")
+        return {}
 
 
 def html(data: dict, now: dt.datetime) -> str:
     c = T.Ctx(data, now)
     built = {t: pane(c, t, n) for t, n, *_ in TABS if t != "board"}
     built["board"] = pane(c, "board", "This week")
-    nav, grp = "", None
-    for t, n, g, _ in TABS:
-        if g != grp:
-            nav += ("</ul>" if grp is not None else "") + (f"<h2>{g}</h2>" if g else "") + "<ul>"
-            grp = g
+    data_ = drawn(c)
+    # "home": the pages always in the bar. The rest are listed on More, each with its record.
+    link = lambda t, n: f'<a href="#{t}" data-to="{t}">{n}</a>'
+    home = "".join(link(t, n) for t, n, *_ in TABS if t in HOME) + link("more", "More")
+    rest = ""
+    for t, n, *_ in TABS:
         r = c.records.get(t, {})
-        tag = f'<small>{P.esc(r["tag"])}</small>' if r.get("tag") and r.get("rec") not in (None, "", "–") else ""
-        nav += (f'<li><a href="#{t}" data-to="{t}"><span>{n}</span><span class="nr">{r.get("rec") or (str(r["open"]) + " open" if r.get("open") else "")}{tag}</span></a></li>')
         c.search.append({"t": n, "s": "Page", "h": f"#{t}"})
-    nav += "</ul>"
-    up = sorted({(b["start"], b["away"], b["home"]) for b in c.board})
-    nxt = (f'<span>Next kickoff <b>{P.esc(up[0][1])} at {P.esc(up[0][2])}</b>, {T.short(up[0][0])} <em class="ko" data-ko="{T.iso(up[0][0])}"></em></span>' if up else "")
-    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    status = f'<span>Built <b>{T.short(stamp)} ET</b> <em data-ago="{stamp}"></em></span>{nxt}'
+        if t not in HOME:
+            tag = f' {P.esc(r["tag"])}' if r.get("tag") and r.get("rec") not in (None, "", "–") else ""
+            rest += f'<li><a href="#{t}"><span>{n}</span><span>{r.get("rec") or (str(r["open"]) + " open" if r.get("open") else "")}{tag}</span></a></li>'
     seen, find = set(), []
     for s in c.search:
         if (s["t"], s["s"]) not in seen:
@@ -81,29 +91,27 @@ def html(data: dict, now: dt.datetime) -> str:
             find.append(s)
     blob = lambda x: json.dumps(x, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     b64 = lambda f: base64.b64encode((ASSETS / f).read_bytes()).decode()
-    font = b64("line-sans.woff2")
-    css = f'@font-face{{font-family:"Line Sans";src:url(data:font/woff2;base64,{font}) format("woff2");font-weight:400 800;font-stretch:75% 125%;font-display:block}}@font-face{{font-family:"Saira XCond";src:url(data:font/woff2;base64,{b64("saira-xcond.woff2")}) format("woff2");font-weight:800;font-display:block}}:root{{--teams:url(data:image/webp;base64,{b64("teams.webp")})}}' + (ASSETS / "site.css").read_text() + (ASSETS / "field.css").read_text()
-    icon = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5a35'/%3E%3Cpath d='M20 0v32' stroke='%23ffd60a' stroke-width='4'/%3E%3Cpath d='M4 16h11' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E"
+    text = lambda f: (ASSETS / f).read_text()
+    css = (f'@font-face{{font-family:"Line Sans";src:url(data:font/woff2;base64,{b64("line-sans.woff2")}) format("woff2");font-weight:400 800;font-stretch:75% 125%;font-display:block}}'
+           + text("base.css") + text("logos.css") + text("site.css") + text("trade.css"))
+    icon = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310141a'/%3E%3Cpath d='M4 11h24' stroke='%23ffd60a' stroke-width='3'/%3E%3Cpath d='M4 25h8v-5h8v-6h8' fill='none' stroke='%2321c07a' stroke-width='4'/%3E%3C/svg%3E"
+    fade = lambda i, v, a: f'<linearGradient id="{i}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--{v})" stop-opacity="{a}"/><stop offset="1" stop-color="var(--{v})" stop-opacity="0"/></linearGradient>'
     return (f'<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">'
-            f'<title>{TITLE}</title><meta name="description" content="{ABOUT}"><meta name="color-scheme" content="light dark"><link rel="icon" href="{icon}"><style>{css}</style>'
+            f'<title>{TITLE}</title><meta name="description" content="{ABOUT}"><meta name="color-scheme" content="dark light"><link rel="icon" href="{icon}"><style>{css}</style>'
             '<script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="light"||t==="auto"&&matchMedia("(prefers-color-scheme:light)").matches?"light":"dark";if(localStorage.getItem("calm")==="1")document.documentElement.dataset.calm="1"}catch(e){}document.documentElement.classList.add("js")</script></head><body>'
-            '<a class="skip" href="#main">Skip to content</a><noscript><p class="alert">JavaScript is off, so every page is shown one after another and picks do not open. The full tables are below.</p></noscript>'
-            f'<nav class="rail" id="rail" aria-label="Trackers"><a class="brand" href="#board"><i aria-hidden="true"></i>{TITLE}</a>{nav}<p class="stand">Unvalidated research.<br>Not a recommendation.</p></nav>'
-            f'<div class="page"><header class="top"><div class="status">{status}</div><div class="acts">'
-            '<button type="button" class="btn" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>'
-            f'<div class="pop"><button type="button" class="btn" data-pop aria-expanded="false" aria-controls="menu">Settings</button><div class="menu" id="menu" hidden>'
-            '<div class="mrow"><span>Theme</span><div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-set="dark">Night</button><button type="button" data-theme-set="light">Day</button><button type="button" data-theme-set="auto">Auto</button></div></div>'
-            '<div class="mrow"><span>Motion</span><div class="seg" role="group" aria-label="Motion"><button type="button" data-calm="0">On</button><button type="button" data-calm="1">Calm</button></div></div>'
-            f'<h2>How this page updates</h2>{updates(data, now)}</div></div><a class="btn pri" href="{D.ACTIONS}">Refresh now</a></div></header>'
-            f'<main id="main" tabindex="-1">{"".join(built[t] for t, *_ in TABS)}</main><footer class="foot">Unvalidated trackers. Every page records what a rule or model selected; none is a recommendation.</footer></div>'
-            '<div class="dock"><button type="button" data-step="-1" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'
-            '<button type="button" class="here" data-rail aria-haspopup="dialog"><b></b><small></small></button><button type="button" data-step="1" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>'
-            '<dialog class="sheet" id="drawer" aria-label="Pick details"><div class="dh"><button type="button" class="btn" data-share aria-live="polite">Copy link</button><button type="button" class="btn" data-close>Close</button></div><div class="dbody"></div></dialog>'
-            '<dialog class="sheet nav" id="navs" aria-label="Pages"><div class="dh"><b>Pages</b><button type="button" class="btn" data-close>Close</button></div><div class="dbody"></div></dialog>'
+            '<a class="skip" href="#main">Skip to content</a><noscript><p>JavaScript is off, so every page is shown one after another and picks do not open. The full tables are below.</p></noscript>'
+            f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{fade("sg", "up", ".5")}{fade("sr", "dn", ".5")}{fade("sn", "ring", ".3")}</defs></svg>'
+            f'<nav class="bar" aria-label="Pages">{home}<button type="button" data-search aria-keyshortcuts="/">Search</button><div id="note"></div><a class="pb" href="{D.ACTIONS}">Refresh now</a></nav>'
+            f'<main id="main" tabindex="-1"><div id="app" hidden></div><div class="old"><div class="page">{"".join(built[t] for t, *_ in TABS)}</div></div>'
+            f'<section class="more" id="more" aria-label="More" hidden><h1 tabindex="-1">More</h1><ul>{rest}</ul><button type="button" class="ln" data-search>Search players, teams and games</button>'
+            '<h2>Settings</h2><div class="set"><span>Theme</span><div role="group" aria-label="Theme"><button type="button" data-theme-set="dark">Night</button><button type="button" data-theme-set="light">Day</button><button type="button" data-theme-set="auto">Auto</button></div></div>'
+            '<div class="set"><span>Motion</span><div role="group" aria-label="Motion"><button type="button" data-calm="0">On</button><button type="button" data-calm="1">Calm</button></div></div>'
+            f'<h2>How this page updates</h2>{updates(data, now)}</section></main><footer class="foot">Unvalidated trackers. Every page records what a rule or model selected; none is a recommendation.</footer><nav class="tabs" aria-label="Pages">{home}</nav>'
+            '<div class="old"><dialog class="sheet" id="drawer" aria-label="Pick details"><div class="dh"><button type="button" class="btn" data-share aria-live="polite">Copy link</button><button type="button" class="btn" data-close>Close</button></div><div class="dbody"></div></dialog>'
             '<dialog class="find" id="find" aria-label="Search"><div class="fh"><input type="search" placeholder="Player, team, game or page" autocomplete="off" spellcheck="false" aria-controls="hits" aria-label="Search"><button type="button" class="btn" data-close>Close</button></div><ul id="hits" role="listbox" aria-label="Results"></ul></dialog>'
-            f'<div class="tip" id="tip" hidden></div>{"".join(c.templates)}'
-            f'<script type="application/json" id="find-data">{blob(find)}</script><script type="application/json" id="alias">{blob(ALIAS)}</script>'
-            f'<script>{(ASSETS / "site.js").read_text()}</script></body></html>')
+            f'<div class="tip" id="tip" hidden></div></div>{"".join(c.templates)}'
+            f'<script type="application/json" id="find-data">{blob(find)}</script><script type="application/json" id="alias">{blob(ALIAS)}</script><script type="application/json" id="trade-data">{blob(data_)}</script>'
+            f'<script>{text("trade.js")}</script><script>{text("site.js")}</script></body></html>')
 
 
 def build_site(out_dir: Path, now: dt.datetime | None = None, fetch: bool = True) -> Path:
@@ -124,7 +132,7 @@ def build_site(out_dir: Path, now: dt.datetime | None = None, fetch: bool = True
             data["pbp"] = nr.load_pbp([D.SEASON]).select(F.PBP)      # draws how graded picks played out; without it those charts are left off
         except Exception as e:  # noqa: BLE001 - the page still builds from the records
             print(f"play-by-play unavailable: {type(e).__name__}: {e}")
-    data["mix_now"] = rows
+    data["mix_now"], data["photo_fetch"] = rows, fetch
     data["pages"] = {"refreshed": now, "snap_at": snap_at, "n": rows.height, "actions": D.ACTIONS, "settle": settled}
     return write(out_dir, data, now)
 
@@ -137,6 +145,10 @@ def write(out_dir: Path, data: dict, now: dt.datetime) -> Path:
     except Exception as e:  # noqa: BLE001 - the new page does not depend on the old one
         print(f"previous dashboard not built: {type(e).__name__}: {e}")
     out.write_text(html(data, now))
+    for name, src in (data.get("photo_files") or {}).items():
+        f = out_dir / "photos" / name
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(src) if isinstance(src, bytes) else shutil.copyfile(src, f)
     (out_dir / ".nojekyll").write_text("")
     print(f"pages: {out} ({data['mix_now'].height if data.get('mix_now') is not None else 0} open picks priced live)")
     return out
