@@ -46,6 +46,8 @@ MARKETS = EF.MARKETS
 MODEL, VERSION = "TabFM", "tabfmp2"                   # the "p2" ending tells edge_run to ask about the added models only
 UNIVERSES = ("old", "old+x", "2026", "2026+x", "2026_early")
 INPUTS = ("offers_old.parquet", "offers_2026.parquet", "offers_2026_early.parquet", "lines.parquet", "chances_old.parquet", "chances_2026.parquet")
+PLAIN = {"All props": "All props", "T1: the model sees 3%+": "All props",                        # each rule without its model
+         "TO: outlier price and the model sees 3%+": "O1: outlier price (5%+ over the next book, 3%+ over fair)"}
 RULES = {"All props": "All props", "T1: the model sees 3%+": "T1 (TabFM 3%+)", "TO: outlier price and the model sees 3%+": "TO (outlier price, TabFM 3%+)"}
 PRIMARY_U = {"old": "2024-2025", "2026": "2026"}
 
@@ -276,7 +278,7 @@ def family(name: str, mine: pl.DataFrame) -> dict:
     agree = sum(abs(check[(r["strategy"], r["model"])] - r["p_holm"]) < 1e-4 for r in slow.iter_rows(named=True))
     new = {(r["strategy"], r["model"]): r["p"] for r in both(mine).filter(pl.col("model").str.starts_with(MODEL)).iter_rows(named=True)}
     adj = C.holm({**{k: r["p"] for k, r in old.items()}, **new})
-    best = min(new, key=lambda k: adj[k]) if new else None
+    best = min(new, key=new.get) if new else None
     return {"earlier": len(old), "tabfm": len(new), "best": best, "best_p": None if best is None else adj[best], "best_raw": None if best is None else new[best],
             "reproduced": f"{agree} of {slow.height}"}
 
@@ -304,6 +306,9 @@ def stage_report() -> None:
          "Rules: `docs/props_tabfm_price_preregistration.md`. Written by `scripts/props_tabfm_price.py report`. Research only: TabFM's",
          "weights are licensed for non-commercial use, and nothing here is a pick. A bet needs a good price (better than the other",
          "books' fair price) AND TabFM's chance above the price's break-even. $5 flat, one bet per player, stat and game.", "",
+         "**Read every number before 2026 with this:** the 2023-2025 prop prices carry no times, so two books may not have been live",
+         "together. A price edge there may use a price that did not exist when the bet was offered. **It is not evidence that the bet was",
+         "available.** \"2026\" means weeks 5-15.", "",
          "## The six tests", "",
          "| Games | Rule | Bets | Won-lost | Return | 95% range | p, corrected | Result | Smallest return it could detect |",
          "|---|---|---|---|---|---|---|---|---|"]
@@ -312,20 +317,25 @@ def stage_report() -> None:
             d = lock[f"{u}|{s}"]["smallest_detectable_return"]
             L.append(f"| {label} | {short} | {cells(rows[(u, s)])} | {'' if ps[(u, s)] == 1.0 else f'{adj[(u, s)]:.2f}'} | {verdict(u, s)} | {'' if d is None else f'{100 * d:.0f}%'} |")
     L += ["", "**PASS:** 100+ bets over 10+ weeks, ahead, and the result survives the correction for six tests. **NOT SHOWN:** it did not.",
-          "**CAN'T TELL:** too few bets.", "",
-          "## The same rules with price alone and with TabPFN", "",
-          "| Games | Rule | Price alone: bets, return | With TabFM | With TabPFN (T-props-2) |", "|---|---|---|---|---|"]
+          "**CAN'T TELL:** too few bets.", ""]
+    f = lambda r: "0" if not r.get("bets") else f"{r['bets']:,}, {pct(r['roi'])}"  # noqa: E731
+    same = {u: Same(u) for u in ("old", "2026", "2026_early")}
+    L += ["## The same rules with price alone and with TabPFN", "",
+          "Price alone is the rule without any model (for T1 that is every good price; for TO it is the audit's outlier-price rule O1).",
+          "TabFM gives no chance for many priced props, so the fair comparison is price alone on the props TabFM covers.", "",
+          "| Games | Rule | Price alone, all props | Price alone, TabFM's props | With TabFM | With TabPFN (T-props-2) |", "|---|---|---|---|---|---|"]
     for u, label in PRIMARY_U.items():
         slow = table(u, "v3bp2", AUDIT)
         for s, short in RULES.items():
-            alone = one(res[u], s, "-", "PRICE ONLY") if s == "All props" else None
-            f = lambda r: "0" if not r.get("bets") else f"{r['bets']:,}, {pct(r['roi'])}"  # noqa: E731
-            L.append(f"| {label} | {short} | {'not a separate row' if alone is None else f(alone)} | {f(rows[(u, s)])} | {f(one(slow, s, 'T-props-2'))} |")
+            alone = one(res[u], PLAIN[s], "-", "PRICE ONLY")
+            L.append(f"| {label} | {short} | {f(alone)} | {f(same[u].price_alone(PLAIN[s], alone))} | {f(rows[(u, s)])} | {f(one(slow, s, 'T-props-2'))} |")
     L += ["", "## Does TabFM's liking the side add anything? (good-priced bets only, every prop)", "",
           "| Games | TabFM likes it: bets, return | TabFM does not: bets, return | Difference | 95% range |", "|---|---|---|---|---|"]
     for u, label in PRIMARY_U.items():
         r = one_contrast(u)
         L.append(f"| {label} | {r['liked']:,}, {pct(r['roi_liked'])} | {r['not_liked']:,}, {pct(r['roi_not'])} | {pct(r['diff'])} | {pct(r['lo'])} to {pct(r['hi'])} |")
+    L += ["", "Here the one best-priced bet per prop is taken first and TabFM is asked about it afterwards, so there are fewer liked bets",
+          "than in the tests, where the best-priced side TabFM likes is taken."]
     L += ["", "## Other views (not tests)", "",
           "| View | Rule | Bets | Won-lost | Return | 95% range |", "|---|---|---|---|---|---|"]
     for u, label in (("old+x", "2024-2025, better-number fair price"), ("2026+x", "2026, better-number fair price"), ("2026_early", "2026, earliest price")):
@@ -338,17 +348,28 @@ def stage_report() -> None:
             span = "too few" if r["clv_bets"] < 2 else f"{pct(r['clv_lo'], 2)} to {pct(r['clv_hi'], 2)}"
             clv.append(f"| {short} | {r['clv_bets']:,} | {pct(r['clv'], 2)} | {span} |")
     alone, liked = one(res["2026_early"], "All props", "-", "PRICE ONLY"), one_contrast("2026_early")
-    L += ["", f"**Beside the earliest-price rows:** price alone, with no model, returned {pct(alone['roi'])} on {alone['bets']:,} bets in the same view. Among good-priced bets,",
+    covered = same["2026_early"].price_alone("All props", alone)
+    L += ["", f"**Beside the earliest-price rows:** price alone returned {pct(alone['roi'])} on {alone['bets']:,} bets, and {pct(covered['roi'])} on the {covered['bets']:,} of them on TabFM's props,",
+          f"so TabFM did not do better than price alone there. Price alone's closing-line value was {pct(alone['clv'], 2)}. Among good-priced bets,",
           f"those TabFM liked returned {pct(liked['roi_liked'])} ({liked['liked']:,}) and those it did not {pct(liked['roi_not'])} ({liked['not_liked']:,}).",
           "", "Closing-line value, 2026 earliest price (how much better the price taken was than the fair price near kickoff):", "",
-          "| Rule | Bets with a closing price | Value | 95% range |", "|---|---|---|---|", *clv,
+          "| Rule | Bets with a closing price | Value | 95% range |", "|---|---|---|---|", *clv, "",
+          "The closing line does not back the earliest-price returns: with TabFM the price taken was on average worse than the fair price",
+          "near kickoff, and the All props and T1 return ranges both include zero.",
           "", "All seasons 2023-2025 (2023 helped choose TabFM's version):", "", "| Rule | Bets | Return |", "|---|---|---|"]
     L += [f"| {short} | {rows[('old', s)]['all_bets']:,} | {pct(rows[('old', s)]['all_roi'])} |" for s, short in RULES.items()]
     L += ["", "2023 alone (price alone against TabFM, every prop):", "", "| Price alone: bets, return | With TabFM |", "|---|---|"]
     b = table("old", what="breakdown").filter(pl.col("split") == "season", pl.col("strategy") == "All props", pl.col("value").cast(pl.String) == "2023")
     a0, a1 = (b.filter(pl.col("model") == m, pl.col("group") == g).row(0, named=True) for m, g in (("-", "PRICE ONLY"), (MODEL, "BOTH")))
     L += [f"| {a0['bets']:,}, {pct(a0['roi'])} | {a1['bets']:,}, {pct(a1['roi'])} |"]
-    L += ["", "## Coverage", "", coverage()]
+    L += ["", "## TabFM's chances against the market's", "",
+          "Log loss on one line per prop, lower is better. A coin flip scores 0.693.", "",
+          "| Games | Props | TabFM | Market's fair price | TabFM's average chance of the over | How often the over hit |", "|---|---|---|---|---|---|"]
+    for u, label in (("old", "2023-2025"), ("2026", "2026")):
+        c = table(u, what="calibration").filter(pl.col("model") == MODEL).row(0, named=True)
+        L.append(f"| {label} | {c['props']:,} | {c['log_loss']:.3f} | {c['log_loss_market']:.3f} | {100 * c['mean_chance']:.1f}% | {100 * c['hit_rate']:.1f}% |")
+    L += ["", "TabFM's chances were less accurate than the price's own, so a good return in one season is weak evidence of skill."]
+    L += ["", "## Coverage", "", coverage(same)]
     L += ["", "## Every audit rule with TabFM", "",
           "**Promising** (the audit's label): ahead, one-sided p 0.10 or less before any correction, and still ahead without its five biggest",
           "wins and without its best market. It is not a pass.", ""]
@@ -361,27 +382,54 @@ def stage_report() -> None:
               f"{n.filter(pl.col('label') == 'Promising').height} labelled Promising by the audit's rule (with TabFM and TabFM blended with the market, "
               f"{info['promising']} against {info['promising_by_luck_mean']:.1f} expected by luck)."]
         if fam["best"]:
-            L += [f"Corrected over all {fam['earlier'] + fam['tabfm']:,} tests that needed both ({fam['tabfm']} of them TabFM's), TabFM's best is "
-                  f"{fam['best'][0]} ({fam['best'][1]}) with p {fam['best_p']:.2f} (uncorrected {fam['best_raw']:.3f}). The same method reproduces {fam['reproduced']} of the audit's own corrected values.", ""]
+            L += [f"Corrected over all {fam['earlier'] + fam['tabfm']:,} tests that needed both ({fam['tabfm']} of them TabFM's), TabFM's closest is "
+                  f"{fam['best'][0]} ({fam['best'][1]}): p {fam['best_raw']:.3f} before correction, {fam['best_p']:.2f} after. The same method reproduces {fam['reproduced']} of the audit's own corrected values.", ""]
         for r in n.filter(pl.col("label") == "Promising").sort("roi", descending=True).iter_rows(named=True):
             price = res[u].filter(pl.col("strategy") == r["strategy"], pl.col("model") == "-", pl.col("group") == "PRICE ONLY")
             beside = "" if not price.height else f" (price alone under the same rule: {price['bets'][0]:,} bets, {pct(price['roi'][0])})"
             L += [f"- Promising: {r['strategy']}: {r['bets']:,} bets, {pct(r['roi'])}{beside}"]
+            if r["strategy"].startswith("Unders"):
+                alone = one(res[u], r["strategy"], "-", "PRICE ONLY")
+                later, later_alone = one(res["2026"], r["strategy"], MODEL), one(res["2026"], r["strategy"], "-", "PRICE ONLY")
+                mine = same[u].price_alone(r["strategy"], alone)
+                L += [f"  On TabFM's props, price alone returned {pct(mine['roi'])} on {mine['bets']:,}. In 2026 the same rule with TabFM returned {pct(later['roi'])} on "
+                      f"{later['bets']:,} (price alone {pct(later_alone['roi'])} on {later_alone['bets']:,}). The rule was picked in an earlier exploration of 2024, one of the judged seasons."]
         L += [""]
     REPORT.write_text("\n".join(L) + "\n")
     print(json.dumps(out, indent=1))
 
 
-def coverage() -> str:
-    """Lines TabPFN has a chance for and TabFM does not (the audit's saved file against this test's)."""
+class Same:
+    """Price alone, rebuilt by the audit's own code, on only the props TabFM gives a chance."""
+
+    def __init__(self, u: str):
+        E.CACHE = CACHE
+        self.u, self.U = u, E.Universe(u, True)
+        self.y = self.U.results()
+        era = "old" if u == "old" else "2026"
+        self.covered = pl.read_parquet(CACHE / f"chances_{era}_part2.parquet").select("market", "game_id", "player_id").unique()
+
+    def pick(self, rule: str, offers: pl.DataFrame) -> dict:
+        d = C.pick(offers.filter(E.STRATEGIES[rule]), "PRICE ONLY", edge=self.U.edge)
+        a, z = E.JUDGED.get(self.u, (2000, 2100))
+        x = E.finish(self.U, d, self.y).filter(pl.col("season").is_between(a, z))
+        return C.summary(x.with_columns(pl.col("edge_used").alias("edge"), pl.col("books_used").alias("n_ind")), boot=False)
+
+    def price_alone(self, rule: str, recorded: dict) -> dict:
+        d = self.U.view(MODEL).with_row_index("row")
+        whole = self.pick(rule, d)                                    # known answer: all props must give the run's own price-alone row
+        assert whole["bets"] == recorded["bets"] and abs(whole["units"] - recorded["units"]) < 1e-4, (self.u, rule, whole["bets"], recorded["bets"])
+        return self.pick(rule, d.join(self.covered, on=["market", "game_id", "player_id"], how="semi"))
+
+
+def coverage(same: dict) -> str:
+    """Priced props (two or more venues) with no TabFM chance."""
     out = []
-    for era, label in (("old", "2023-2025"), ("2026", "2026")):
-        k = ["market", "game_id", "player_id", "line"]
-        pfn = pl.read_parquet(SAVED / f"chances_{era}_part2.parquet").filter(pl.col("model") == "T-props-2")
-        miss = pfn.join(pl.read_parquet(CACHE / f"chances_{era}_part2.parquet"), on=k, how="anti")
-        week1 = miss.filter(pl.col("game_id").str.slice(5, 2) == "01").height
-        out.append(f"{label}: TabFM lacks a chance for {miss.height:,} of the {pfn.height:,} lines TabPFN has ({week1:,} of them week 1)")
-    return ". ".join(out) + "."
+    for u, label in (("old", "2023-2025"), ("2026", "2026")):
+        props = same[u].U.o.select("market", "game_id", "player_id").unique()
+        miss = props.join(same[u].covered, on=["market", "game_id", "player_id"], how="anti").height
+        out.append(f"{label}: TabFM gives no chance for {miss:,} of {props.height:,} priced props")
+    return ". ".join(out) + ". It forecasts only eligible players on its pre-game list, from week 2, and players who did not play have none."
 
 
 def one_contrast(u: str) -> dict:

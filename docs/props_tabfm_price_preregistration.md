@@ -67,3 +67,9 @@ The result page was given more context: price alone beside the earliest-price an
 and a plain meaning of "Promising". A blank range for a rule with one closing price no longer prints as "nan". `report`
 therefore compares every locked file except this one and the script; the bets and results are the run's own.
 
+## Amendment 2 (2026-12-23, after the fresh review; no number or verdict of the six tests changes)
+The reviewer rebuilt the six rows exactly. The result page was corrected: it named the wrong "best" test in the
+all-rules correction (every corrected p was 1.00, so it took the first); it left out the audit's sentence on prices
+without times; price alone is now also shown on only the props TabFM covers, and for all three rules as promised; and
+the closing-line value, log loss against the market, coverage, and the unders row's 2026 result are stated.
+
