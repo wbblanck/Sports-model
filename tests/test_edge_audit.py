@@ -6,7 +6,14 @@ import polars as pl
 import pytest
 
 from nflbet.audit import core as C
+from nflbet.engine.data import player_week as PW
 from nflbet.quant import odds as O
+
+
+@pytest.fixture(autouse=True)
+def positions_put_back(monkeypatch):
+    """edge_frame.stats (locked with the audit) widens this shared list; without this, tests that run later see fullbacks in it."""
+    monkeypatch.setattr(PW, "POSITIONS", PW.POSITIONS)
 
 KEY = {"season": 2025, "week": 3, "game_id": "g", "player_id": "p", "market": "rec"}
 
