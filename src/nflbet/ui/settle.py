@@ -93,7 +93,7 @@ def agreement_grades(data: dict, now: dt.datetime, tables: dict | None = None) -
         from nflbet.engine import outcomes as OC
         from nflbet.engine.data import player_week as PW
 
-        pw, _ = PW.build(nr.load_player_stats([2026]), nr.load_snap_counts([2026]), nr.load_players())
+        pw, _ = PW.graded(nr.load_player_stats([2026]), nr.load_snap_counts([2026]), nr.load_players())
         try:                                 # longest-play sides need play-by-play; if it fails they stay pending
             pw = OC.with_longest(pw, nr.load_pbp([2026]))
         except Exception:                    # noqa: BLE001

@@ -1,0 +1,493 @@
+strategy,model,liked,not_liked,roi_liked,roi_not,diff,se,p,lo,hi
+All props,T-props-1,1027,944,-0.007928,-0.059355,0.051428,0.043913,0.124727,-0.037720,0.140575
+All props,T-props-2,1035,936,-0.013391,-0.053754,0.040363,0.050866,0.216409,-0.062899,0.143626
+All props,TabICLv2,1076,895,-0.026558,-0.039773,0.013215,0.049108,0.394720,-0.086481,0.112910
+All props,c1,1099,951,-0.030341,-0.028995,-0.001346,0.046489,0.511468,-0.095723,0.093031
+All props,c2,1103,947,-0.016051,-0.045633,0.029581,0.055491,0.298674,-0.083072,0.142234
+All props,c3,1107,943,-0.028036,-0.031690,0.003654,0.047038,0.469261,-0.091839,0.099147
+All props,c6,1100,950,-0.028243,-0.031423,0.003180,0.051294,0.475461,-0.100952,0.107312
+All props,r_lgbm_tft,1085,965,-0.039296,-0.018946,-0.020350,0.047075,0.665911,-0.115918,0.075217
+All props,r_tft,1086,964,-0.040677,-0.017369,-0.023307,0.040588,0.715263,-0.105705,0.059090
+All props,tabpfn_v2,1117,933,-0.019737,-0.041664,0.021927,0.048305,0.326339,-0.076137,0.119991
+All props,tft_v1,1116,934,-0.027336,-0.032560,0.005224,0.043565,0.452620,-0.083218,0.093666
+All props,"A-1.0, B-1.1 and T-props-2 all",482,1119,-0.041074,-0.037130,-0.003944,0.053573,0.529117,-0.112940,0.105053
+Unders only (2024 exploration),T-props-1,1006,469,0.098747,0.087121,0.011626,0.053989,0.415376,-0.097977,0.121229
+Unders only (2024 exploration),T-props-2,967,508,0.099998,0.085631,0.014367,0.057149,0.401492,-0.101652,0.130386
+Unders only (2024 exploration),TabICLv2,926,549,0.082771,0.115761,-0.032990,0.050934,0.739296,-0.136392,0.070412
+Unders only (2024 exploration),c1,1035,509,0.074806,0.118124,-0.043318,0.057637,0.771332,-0.160328,0.073692
+Unders only (2024 exploration),c2,1042,502,0.077260,0.113634,-0.036375,0.060534,0.724110,-0.159265,0.086516
+Unders only (2024 exploration),c3,1029,515,0.079002,0.109235,-0.030233,0.053917,0.710724,-0.139690,0.079224
+Unders only (2024 exploration),c6,1035,509,0.069780,0.128342,-0.058562,0.062127,0.823831,-0.184686,0.067562
+Unders only (2024 exploration),r_lgbm_tft,993,551,0.072951,0.118164,-0.045213,0.061185,0.767568,-0.169424,0.078999
+Unders only (2024 exploration),r_tft,969,575,0.069061,0.122833,-0.053773,0.055962,0.828399,-0.167381,0.059836
+Unders only (2024 exploration),tabpfn_v2,1039,505,0.079102,0.109628,-0.030526,0.059144,0.695495,-0.150594,0.089542
+Unders only (2024 exploration),tft_v1,973,571,0.075804,0.111719,-0.035915,0.052725,0.749883,-0.142952,0.071121
+Unders only (2024 exploration),"A-1.0, B-1.1 and T-props-2 all",500,677,0.011103,0.099589,-0.088486,0.056688,0.935961,-0.203819,0.026846
+Overs only,T-props-1,480,1001,-0.119563,-0.057648,-0.061914,0.057649,0.854911,-0.178948,0.055119
+Overs only,T-props-2,525,956,-0.110846,-0.059521,-0.051326,0.064415,0.784530,-0.182094,0.079443
+Overs only,TabICLv2,573,908,-0.120144,-0.050940,-0.069204,0.060504,0.869763,-0.192033,0.053626
+Overs only,c1,527,1019,-0.131876,-0.041666,-0.090210,0.052785,0.951849,-0.197370,0.016949
+Overs only,c2,525,1021,-0.095903,-0.060339,-0.035564,0.065521,0.704643,-0.168578,0.097450
+Overs only,c3,535,1011,-0.119173,-0.047674,-0.071499,0.053824,0.903674,-0.180768,0.037770
+Overs only,c6,536,1010,-0.110961,-0.051961,-0.059000,0.059272,0.836815,-0.179330,0.061329
+Overs only,r_lgbm_tft,549,997,-0.128797,-0.041370,-0.087427,0.057197,0.932316,-0.203542,0.028688
+Overs only,r_tft,562,984,-0.143966,-0.031552,-0.112414,0.048799,0.986350,-0.211481,-0.013348
+Overs only,tabpfn_v2,541,1005,-0.088099,-0.063975,-0.024124,0.053379,0.672948,-0.132490,0.084242
+Overs only,tft_v1,584,962,-0.120980,-0.042935,-0.078046,0.051530,0.930569,-0.182657,0.026566
+Overs only,"A-1.0, B-1.1 and T-props-2 all",173,992,-0.172097,-0.094949,-0.077148,0.082135,0.822794,-0.244254,0.089958
+H1: under at the highest line when books differ,T-props-1,209,117,0.138326,0.075720,0.062606,0.081993,0.229382,-0.114528,0.239741
+H1: under at the highest line when books differ,T-props-2,189,137,0.118685,0.111956,0.006729,0.093261,0.471788,-0.194749,0.208207
+H1: under at the highest line when books differ,TabICLv2,187,139,0.140649,0.082504,0.058145,0.074390,0.224221,-0.102566,0.218855
+H1: under at the highest line when books differ,c1,201,125,0.135678,0.083985,0.051693,0.086074,0.279227,-0.134259,0.237645
+H1: under at the highest line when books differ,c2,199,127,0.147375,0.066471,0.080905,0.078494,0.160737,-0.088672,0.250481
+H1: under at the highest line when books differ,c3,201,125,0.116085,0.115491,0.000594,0.085801,0.497292,-0.184768,0.185955
+H1: under at the highest line when books differ,c6,188,138,0.133985,0.091161,0.042823,0.107724,0.348713,-0.189900,0.275546
+H1: under at the highest line when books differ,r_lgbm_tft,177,149,0.162340,0.060639,0.101701,0.079221,0.110820,-0.069447,0.272848
+H1: under at the highest line when books differ,r_tft,179,147,0.169644,0.050362,0.119283,0.100670,0.128636,-0.098202,0.336767
+H1: under at the highest line when books differ,tabpfn_v2,204,122,0.118430,0.111556,0.006874,0.108687,0.475265,-0.227929,0.241678
+H1: under at the highest line when books differ,tft_v1,175,151,0.197264,0.021512,0.175752,0.128013,0.096497,-0.100802,0.452307
+H1: under at the highest line when books differ,"A-1.0, B-1.1 and T-props-2 all",106,206,0.089697,0.124124,-0.034427,0.108464,0.622012,-0.268750,0.199896
+R1: H1 with 3+ books,T-props-1,105,52,0.185566,0.076637,0.108929,0.159201,0.253416,-0.237940,0.455798
+R1: H1 with 3+ books,T-props-2,92,65,0.147495,0.152308,-0.004813,0.142164,0.513226,-0.314563,0.304936
+R1: H1 with 3+ books,TabICLv2,88,69,0.199691,0.085459,0.114232,0.122066,0.183908,-0.151726,0.380191
+R1: H1 with 3+ books,c1,90,67,0.106176,0.207667,-0.101492,0.081711,0.881034,-0.279524,0.076540
+R1: H1 with 3+ books,c2,88,69,0.131600,0.172301,-0.040701,0.135945,0.615119,-0.336899,0.255497
+R1: H1 with 3+ books,c3,90,67,0.149490,0.149483,0.000007,0.084759,0.499967,-0.184666,0.184681
+R1: H1 with 3+ books,c6,85,72,0.082720,0.228310,-0.145589,0.104670,0.905252,-0.373645,0.082466
+R1: H1 with 3+ books,r_lgbm_tft,84,73,0.097140,0.209723,-0.112583,0.094529,0.871658,-0.318543,0.093378
+R1: H1 with 3+ books,r_tft,85,72,0.151043,0.147651,0.003391,0.107757,0.487706,-0.231391,0.238173
+R1: H1 with 3+ books,tabpfn_v2,89,68,0.118923,0.189491,-0.070567,0.188492,0.642672,-0.481257,0.340122
+R1: H1 with 3+ books,tft_v1,82,75,0.123815,0.177556,-0.053740,0.081074,0.740025,-0.230385,0.122904
+R1: H1 with 3+ books,"A-1.0, B-1.1 and T-props-2 all",49,99,0.040684,0.215045,-0.174361,0.167758,0.840436,-0.539875,0.191153
+R2: H1 priced below -120,T-props-1,13,7,0.094391,0.529670,-0.435279,0.293000,0.918411,-1.073671,0.203113
+R2: H1 priced below -120,T-props-2,13,7,0.094391,0.529670,-0.435279,0.293000,0.918411,-1.073671,0.203113
+R2: H1 priced below -120,TabICLv2,12,8,0.185591,0.338462,-0.152871,0.315504,0.681633,-0.840295,0.534553
+R2: H1 priced below -120,c1,15,5,0.184370,0.433846,-0.249476,0.356747,0.751154,-1.026762,0.527809
+R2: H1 priced below -120,c2,16,4,0.110347,0.792308,-0.681961,0.218056,0.995633,-1.157065,-0.206857
+R2: H1 priced below -120,c3,14,6,0.140396,0.494872,-0.354476,0.318021,0.856582,-1.047383,0.338432
+R2: H1 priced below -120,c6,15,5,0.184370,0.433846,-0.249476,0.356747,0.751154,-1.026762,0.527809
+R2: H1 priced below -120,r_lgbm_tft,13,7,0.230486,0.276923,-0.046437,0.324422,0.555722,-0.753292,0.660418
+R2: H1 priced below -120,r_tft,12,8,0.191008,0.330336,-0.139328,0.254936,0.702638,-0.694786,0.416129
+R2: H1 priced below -120,tabpfn_v2,16,4,0.110347,0.792308,-0.681961,0.218056,0.995633,-1.157065,-0.206857
+R2: H1 priced below -120,tft_v1,11,9,0.138442,0.379102,-0.240660,0.273842,0.801624,-0.837311,0.355991
+R2: H1 priced below -120,"A-1.0, B-1.1 and T-props-2 all",3,12,-0.400000,0.333026,-0.733026,0.577400,0.881952,-2.039196,0.573143
+"R3: H1, high line at BetRivers or BetMGM",T-props-1,77,40,0.191476,0.303101,-0.111625,0.179886,0.727183,-0.500245,0.276995
+"R3: H1, high line at BetRivers or BetMGM",T-props-2,73,44,0.205437,0.269791,-0.064354,0.166519,0.647298,-0.424096,0.295389
+"R3: H1, high line at BetRivers or BetMGM",TabICLv2,71,46,0.267988,0.170446,0.097542,0.146258,0.258243,-0.218429,0.413514
+"R3: H1, high line at BetRivers or BetMGM",c1,75,42,0.222504,0.242379,-0.019875,0.117021,0.566125,-0.272684,0.232934
+"R3: H1, high line at BetRivers or BetMGM",c2,75,42,0.222298,0.242745,-0.020447,0.106829,0.574414,-0.251236,0.210343
+"R3: H1, high line at BetRivers or BetMGM",c3,76,41,0.181512,0.318848,-0.137336,0.135212,0.835850,-0.429444,0.154772
+"R3: H1, high line at BetRivers or BetMGM",c6,72,45,0.221174,0.243182,-0.022008,0.121187,0.570652,-0.283817,0.239801
+"R3: H1, high line at BetRivers or BetMGM",r_lgbm_tft,70,47,0.230326,0.228615,0.001711,0.151356,0.495577,-0.325274,0.328695
+"R3: H1, high line at BetRivers or BetMGM",r_tft,73,44,0.256521,0.185037,0.071484,0.153061,0.324106,-0.259184,0.402151
+"R3: H1, high line at BetRivers or BetMGM",tabpfn_v2,79,38,0.207858,0.274918,-0.067060,0.138158,0.682261,-0.365532,0.231411
+"R3: H1, high line at BetRivers or BetMGM",tft_v1,71,46,0.291843,0.133626,0.158217,0.149587,0.154726,-0.164945,0.481380
+"R3: H1, high line at BetRivers or BetMGM","A-1.0, B-1.1 and T-props-2 all",36,75,0.045366,0.317090,-0.271724,0.180294,0.922154,-0.661226,0.117778
+"D2: under at the higher of DraftKings and FanDuel, below -120",T-props-1,4,3,-0.573944,0.200000,-0.773944,0.527802,0.891781,-2.239358,0.691471
+"D2: under at the higher of DraftKings and FanDuel, below -120",T-props-2,4,3,-0.573944,0.200000,-0.773944,0.527802,0.891781,-2.239358,0.691471
+"D2: under at the higher of DraftKings and FanDuel, below -120",TabICLv2,5,2,-0.299155,-0.100000,-0.199155,0.680192,0.607879,-2.087672,1.689362
+"D2: under at the higher of DraftKings and FanDuel, below -120",c1,5,2,-0.299155,-0.100000,-0.199155,0.982625,0.575360,-2.927360,2.529050
+"D2: under at the higher of DraftKings and FanDuel, below -120",c2,6,1,,,,,,,
+"D2: under at the higher of DraftKings and FanDuel, below -120",c3,4,3,-0.573944,0.200000,-0.773944,0.904480,0.779798,-3.285183,1.737296
+"D2: under at the higher of DraftKings and FanDuel, below -120",c6,5,2,-0.299155,-0.100000,-0.199155,0.982625,0.575360,-2.927360,2.529050
+"D2: under at the higher of DraftKings and FanDuel, below -120",r_lgbm_tft,3,4,-0.431925,-0.100000,-0.331925,0.792820,0.651518,-2.533146,1.869296
+"D2: under at the higher of DraftKings and FanDuel, below -120",r_tft,2,5,-1.000000,0.060845,-1.060845,0.345859,0.981304,-2.021104,-0.100587
+"D2: under at the higher of DraftKings and FanDuel, below -120",tabpfn_v2,6,1,,,,,,,
+"D2: under at the higher of DraftKings and FanDuel, below -120",tft_v1,2,5,-1.000000,0.060845,-1.060845,0.345859,0.981304,-2.021104,-0.100587
+"D2: under at the higher of DraftKings and FanDuel, below -120","A-1.0, B-1.1 and T-props-2 all",2,2,-1.000000,-0.147887,-0.852113,0.000000,NaN,-0.852113,-0.852113
+"P1: DraftKings has the highest line, 10%+ above the projection",T-props-1,33,3,-0.144922,-0.369048,0.224125,0.586509,0.354522,-1.053769,1.502019
+"P1: DraftKings has the highest line, 10%+ above the projection",T-props-2,30,6,-0.185605,-0.053571,-0.132034,0.481402,0.605729,-1.180918,0.916851
+"P1: DraftKings has the highest line, 10%+ above the projection",TabICLv2,29,7,-0.157522,-0.188776,0.031253,0.432399,0.471785,-0.910863,0.973369
+"P1: DraftKings has the highest line, 10%+ above the projection",c1,32,4,-0.118201,-0.526786,0.408585,0.403863,0.165825,-0.471357,1.288526
+"P1: DraftKings has the highest line, 10%+ above the projection",c2,33,3,-0.144922,-0.369048,0.224125,0.668091,0.371531,-1.231521,1.679771
+"P1: DraftKings has the highest line, 10%+ above the projection",c3,32,4,-0.177604,-0.051560,-0.126044,0.409860,0.618144,-1.019051,0.766964
+"P1: DraftKings has the highest line, 10%+ above the projection",c6,31,5,-0.150816,-0.242857,0.092041,0.462235,0.422751,-0.915083,1.099166
+"P1: DraftKings has the highest line, 10%+ above the projection",r_lgbm_tft,33,3,-0.202282,0.261905,-0.464186,0.322478,0.912201,-1.166805,0.238432
+"P1: DraftKings has the highest line, 10%+ above the projection",r_tft,32,4,-0.236505,0.419643,-0.656148,0.320342,0.968468,-1.354112,0.041817
+"P1: DraftKings has the highest line, 10%+ above the projection",tabpfn_v2,33,3,-0.144922,-0.369048,0.224125,0.686650,0.374870,-1.271956,1.720207
+"P1: DraftKings has the highest line, 10%+ above the projection",tft_v1,33,3,-0.202282,0.261905,-0.464186,0.322478,0.912201,-1.166805,0.238432
+"P1: DraftKings has the highest line, 10%+ above the projection","A-1.0, B-1.1 and T-props-2 all",21,15,0.081789,-0.507143,0.588932,0.351254,0.059723,-0.176385,1.354248
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",T-props-1,5,0,,,,,,,
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",T-props-2,5,0,,,,,,,
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",TabICLv2,5,0,,,,,,,
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",c1,4,1,,,,,,,
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",c2,5,0,,,,,,,
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",c3,4,1,,,,,,,
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",c6,4,1,,,,,,,
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",r_lgbm_tft,4,1,,,,,,,
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",r_tft,4,1,,,,,,,
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",tabpfn_v2,5,0,,,,,,,
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",tft_v1,4,1,,,,,,,
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection","A-1.0, B-1.1 and T-props-2 all",4,1,,,,,,,
+Projection 5%+ from the line,T-props-1,717,441,-0.040415,-0.116209,0.075793,0.051555,0.075230,-0.028870,0.180456
+Projection 5%+ from the line,T-props-2,730,428,-0.049009,-0.103852,0.054843,0.056251,0.168131,-0.059352,0.169038
+Projection 5%+ from the line,TabICLv2,710,448,-0.068921,-0.069848,0.000927,0.042224,0.491305,-0.084792,0.086645
+Projection 5%+ from the line,c1,784,434,-0.060938,-0.062444,0.001507,0.052497,0.488634,-0.105067,0.108080
+Projection 5%+ from the line,c2,780,438,-0.039856,-0.099973,0.060116,0.065153,0.181243,-0.072152,0.192385
+Projection 5%+ from the line,c3,780,438,-0.059469,-0.065046,0.005576,0.060693,0.463659,-0.117637,0.128790
+Projection 5%+ from the line,c6,790,428,-0.054109,-0.075070,0.020961,0.055392,0.353709,-0.091492,0.133413
+Projection 5%+ from the line,r_lgbm_tft,790,428,-0.072298,-0.041496,-0.030802,0.061779,0.689407,-0.156220,0.094615
+Projection 5%+ from the line,r_tft,793,425,-0.089960,-0.008323,-0.081637,0.056350,0.921846,-0.196033,0.032760
+Projection 5%+ from the line,tabpfn_v2,779,439,-0.036632,-0.105557,0.068924,0.062085,0.137248,-0.057114,0.194963
+Projection 5%+ from the line,tft_v1,800,418,-0.083052,-0.020178,-0.062874,0.055270,0.868488,-0.175078,0.049330
+Projection 5%+ from the line,"A-1.0, B-1.1 and T-props-2 all",352,563,-0.038323,-0.089792,0.051469,0.061502,0.204343,-0.073658,0.176596
+Projection 10%+ from the line,T-props-1,588,319,-0.064952,-0.122736,0.057784,0.060482,0.172966,-0.065001,0.180569
+Projection 10%+ from the line,T-props-2,601,306,-0.065302,-0.124503,0.059200,0.062940,0.176684,-0.068575,0.186976
+Projection 10%+ from the line,TabICLv2,575,332,-0.083843,-0.087755,0.003912,0.055853,0.472279,-0.109476,0.117300
+Projection 10%+ from the line,c1,648,307,-0.084432,-0.062551,-0.021881,0.063101,0.634578,-0.149984,0.106221
+Projection 10%+ from the line,c2,645,310,-0.072373,-0.087853,0.015480,0.074913,0.418743,-0.136602,0.167563
+Projection 10%+ from the line,c3,644,311,-0.091114,-0.048995,-0.042119,0.069583,0.725560,-0.183380,0.099142
+Projection 10%+ from the line,c6,654,301,-0.081805,-0.067822,-0.013983,0.065347,0.584098,-0.146644,0.118678
+Projection 10%+ from the line,r_lgbm_tft,656,299,-0.100317,-0.027114,-0.073203,0.071044,0.845052,-0.217430,0.071024
+Projection 10%+ from the line,r_tft,653,302,-0.116160,0.006415,-0.122574,0.065761,0.964632,-0.256076,0.010927
+Projection 10%+ from the line,tabpfn_v2,648,307,-0.071458,-0.089935,0.018477,0.076737,0.405564,-0.137308,0.174262
+Projection 10%+ from the line,tft_v1,663,292,-0.100196,-0.025635,-0.074561,0.068478,0.858165,-0.213579,0.064457
+Projection 10%+ from the line,"A-1.0, B-1.1 and T-props-2 all",293,404,-0.058046,-0.127518,0.069472,0.067288,0.154682,-0.067426,0.206370
+Projection 20%+ from the line,T-props-1,365,173,-0.070089,-0.050136,-0.019953,0.088626,0.588409,-0.199874,0.159968
+Projection 20%+ from the line,T-props-2,371,167,-0.052749,-0.087941,0.035192,0.081487,0.334239,-0.130234,0.200619
+Projection 20%+ from the line,TabICLv2,348,190,-0.055623,-0.078416,0.022793,0.086575,0.396942,-0.152964,0.198550
+Projection 20%+ from the line,c1,408,164,-0.068312,-0.038775,-0.029537,0.079579,0.643623,-0.191091,0.132018
+Projection 20%+ from the line,c2,408,164,-0.060668,-0.057793,-0.002874,0.087711,0.512978,-0.180936,0.175188
+Projection 20%+ from the line,c3,403,169,-0.086462,0.003631,-0.090093,0.090091,0.837918,-0.272986,0.092801
+Projection 20%+ from the line,c6,417,155,-0.061843,-0.054465,-0.007378,0.085214,0.534252,-0.180372,0.165615
+Projection 20%+ from the line,r_lgbm_tft,410,162,-0.088183,0.011880,-0.100063,0.097083,0.845122,-0.297152,0.097027
+Projection 20%+ from the line,r_tft,408,164,-0.120946,0.092168,-0.213114,0.090425,0.987921,-0.396685,-0.029542
+Projection 20%+ from the line,tabpfn_v2,408,164,-0.061745,-0.055114,-0.006631,0.088126,0.529775,-0.185536,0.172274
+Projection 20%+ from the line,tft_v1,413,159,-0.083496,0.001594,-0.085090,0.093215,0.816215,-0.274327,0.104146
+Projection 20%+ from the line,"A-1.0, B-1.1 and T-props-2 all",170,211,-0.041405,-0.091206,0.049801,0.087270,0.286049,-0.127751,0.227354
+Projection 30%+ from the line,T-props-1,237,115,-0.058688,-0.023857,-0.034830,0.106666,0.627018,-0.251375,0.181714
+Projection 30%+ from the line,T-props-2,240,112,-0.054578,-0.031731,-0.022847,0.106404,0.584384,-0.238858,0.193164
+Projection 30%+ from the line,TabICLv2,230,122,-0.079736,0.013825,-0.093560,0.093310,0.838553,-0.282989,0.095868
+Projection 30%+ from the line,c1,273,107,-0.060554,0.004066,-0.064620,0.093603,0.752740,-0.254644,0.125404
+Projection 30%+ from the line,c2,274,106,-0.068177,0.024380,-0.092557,0.101904,0.815028,-0.299433,0.114319
+Projection 30%+ from the line,c3,271,109,-0.090845,0.078192,-0.169037,0.106365,0.939498,-0.384968,0.046895
+Projection 30%+ from the line,c6,279,101,-0.061389,0.010211,-0.071600,0.097710,0.765714,-0.269963,0.126762
+Projection 30%+ from the line,r_lgbm_tft,274,106,-0.088318,0.076445,-0.164763,0.105701,0.935976,-0.379347,0.049821
+Projection 30%+ from the line,r_tft,276,104,-0.122615,0.170632,-0.293247,0.097268,0.997619,-0.490711,-0.095782
+Projection 30%+ from the line,tabpfn_v2,273,107,-0.060316,0.003460,-0.063777,0.108493,0.719794,-0.284029,0.156476
+Projection 30%+ from the line,tft_v1,275,105,-0.103648,0.118163,-0.221811,0.102094,0.981666,-0.429073,-0.014548
+Projection 30%+ from the line,"A-1.0, B-1.1 and T-props-2 all",111,123,-0.045900,-0.056851,0.010952,0.116204,0.462771,-0.226368,0.248271
+Player simulator 5+ points from DraftKings,T-props-1,435,157,-0.034787,-0.113458,0.078671,0.090454,0.195271,-0.105153,0.262495
+Player simulator 5+ points from DraftKings,T-props-2,449,143,-0.024476,-0.153533,0.129057,0.090098,0.080579,-0.054044,0.312158
+Player simulator 5+ points from DraftKings,TabICLv2,432,160,-0.038523,-0.101895,0.063372,0.110696,0.285378,-0.161589,0.288334
+Player simulator 5+ points from DraftKings,c1,506,127,-0.050069,-0.065120,0.015051,0.098650,0.439807,-0.185219,0.215321
+Player simulator 5+ points from DraftKings,c2,502,131,-0.037694,-0.112083,0.074389,0.094820,0.219005,-0.118106,0.266884
+Player simulator 5+ points from DraftKings,c3,492,141,-0.065160,-0.010970,-0.054189,0.095987,0.712010,-0.249053,0.140674
+Player simulator 5+ points from DraftKings,c6,509,124,-0.051980,-0.057643,0.005664,0.101382,0.477884,-0.200152,0.211479
+Player simulator 5+ points from DraftKings,r_lgbm_tft,496,137,-0.061219,-0.023653,-0.037566,0.096653,0.650065,-0.233782,0.158649
+Player simulator 5+ points from DraftKings,r_tft,488,145,-0.063991,-0.016399,-0.047592,0.090228,0.699399,-0.230764,0.135580
+Player simulator 5+ points from DraftKings,tabpfn_v2,489,144,-0.043034,-0.087236,0.044202,0.111478,0.347068,-0.182111,0.270515
+Player simulator 5+ points from DraftKings,tft_v1,482,151,-0.037065,-0.104238,0.067173,0.090706,0.231953,-0.116971,0.251316
+Player simulator 5+ points from DraftKings,"A-1.0, B-1.1 and T-props-2 all",292,251,-0.050184,-0.053259,0.003075,0.088239,0.486205,-0.176449,0.182599
+S1 (V1): all four votes,T-props-1,5,0,,,,,,,
+S1 (V1): all four votes,T-props-2,5,0,,,,,,,
+S1 (V1): all four votes,TabICLv2,5,0,,,,,,,
+S1 (V1): all four votes,c1,4,1,,,,,,,
+S1 (V1): all four votes,c2,5,0,,,,,,,
+S1 (V1): all four votes,c3,4,1,,,,,,,
+S1 (V1): all four votes,c6,4,1,,,,,,,
+S1 (V1): all four votes,r_lgbm_tft,4,1,,,,,,,
+S1 (V1): all four votes,r_tft,4,1,,,,,,,
+S1 (V1): all four votes,tabpfn_v2,5,0,,,,,,,
+S1 (V1): all four votes,tft_v1,4,1,,,,,,,
+S1 (V1): all four votes,"A-1.0, B-1.1 and T-props-2 all",3,2,-0.476190,-0.142857,-0.333333,0.755707,0.655499,-2.738329,2.071663
+"S1 V2: three votes, none against",T-props-1,63,17,-0.173158,-0.063805,-0.109352,0.212148,0.694311,-0.549320,0.330615
+"S1 V2: three votes, none against",T-props-2,65,15,-0.141408,-0.186808,0.045400,0.197348,0.410088,-0.363874,0.454675
+"S1 V2: three votes, none against",TabICLv2,60,20,-0.138668,-0.183677,0.045009,0.218445,0.419326,-0.408017,0.498036
+"S1 V2: three votes, none against",c1,68,15,-0.131262,-0.173493,0.042231,0.210689,0.421412,-0.392609,0.477071
+"S1 V2: three votes, none against",c2,69,14,-0.115941,-0.252023,0.136082,0.207710,0.259299,-0.292610,0.564775
+"S1 V2: three votes, none against",c3,67,16,-0.198115,0.109089,-0.307204,0.190938,0.939645,-0.701280,0.086872
+"S1 V2: three votes, none against",c6,69,14,-0.116647,-0.248542,0.131895,0.217017,0.274526,-0.316005,0.579795
+"S1 V2: three votes, none against",r_lgbm_tft,69,14,-0.141421,-0.126442,-0.014979,0.255502,0.523132,-0.542310,0.512352
+"S1 V2: three votes, none against",r_tft,67,16,-0.171539,-0.002195,-0.169344,0.234084,0.761797,-0.652469,0.313781
+"S1 V2: three votes, none against",tabpfn_v2,67,16,-0.143388,-0.120077,-0.023311,0.213901,0.542937,-0.464781,0.418159
+"S1 V2: three votes, none against",tft_v1,69,14,-0.121747,-0.223406,0.101659,0.226752,0.328969,-0.366334,0.569652
+"S1 V2: three votes, none against","A-1.0, B-1.1 and T-props-2 all",45,34,-0.048975,-0.258523,0.209548,0.210006,0.164608,-0.225978,0.645074
+"S1 V3: books, projection, simulator agree, price neutral",T-props-1,45,6,-0.072646,-0.052086,-0.020559,0.381547,0.521043,-0.851880,0.810761
+"S1 V3: books, projection, simulator agree, price neutral",T-props-2,46,5,-0.051122,-0.245990,0.194868,0.350751,0.294355,-0.569352,0.959087
+"S1 V3: books, projection, simulator agree, price neutral",TabICLv2,41,10,-0.074510,-0.052666,-0.021844,0.293523,0.529049,-0.661376,0.617688
+"S1 V3: books, projection, simulator agree, price neutral",c1,45,6,-0.073013,-0.049330,-0.023683,0.377295,0.524509,-0.845739,0.798373
+"S1 V3: books, projection, simulator agree, price neutral",c2,45,6,-0.030215,-0.370318,0.340103,0.373497,0.190220,-0.473678,1.153883
+"S1 V3: books, projection, simulator agree, price neutral",c3,45,6,-0.115623,0.270242,-0.385865,0.305105,0.885004,-1.050632,0.278903
+"S1 V3: books, projection, simulator agree, price neutral",c6,46,5,-0.052357,-0.234635,0.182278,0.410917,0.332616,-0.713033,1.077589
+"S1 V3: books, projection, simulator agree, price neutral",r_lgbm_tft,47,4,-0.071853,-0.051127,-0.020725,0.584924,0.513841,-1.295165,1.253714
+"S1 V3: books, projection, simulator agree, price neutral",r_tft,45,6,-0.114380,0.260924,-0.375304,0.402045,0.815514,-1.251284,0.500676
+"S1 V3: books, projection, simulator agree, price neutral",tabpfn_v2,44,7,-0.051752,-0.186354,0.134601,0.394416,0.369402,-0.724756,0.993959
+"S1 V3: books, projection, simulator agree, price neutral",tft_v1,46,5,-0.092484,0.134537,-0.227021,0.461103,0.684320,-1.231677,0.777635
+"S1 V3: books, projection, simulator agree, price neutral","A-1.0, B-1.1 and T-props-2 all",30,21,0.138344,-0.368185,0.506528,0.231633,0.024646,0.001844,1.011213
+"S1 V4: projection, simulator, price agree, books level",T-props-1,11,7,-0.356872,0.236160,-0.593031,0.375377,0.931766,-1.398136,0.212073
+"S1 V4: projection, simulator, price agree, books level",T-props-2,12,6,-0.260466,0.142186,-0.402652,0.394617,0.837567,-1.249020,0.443716
+"S1 V4: projection, simulator, price agree, books level",TabICLv2,11,7,-0.193235,-0.020983,-0.172252,0.473110,0.639382,-1.186973,0.842469
+"S1 V4: projection, simulator, price agree, books level",c1,16,5,-0.120373,0.023774,-0.144146,0.330742,0.665608,-0.845288,0.556995
+"S1 V4: projection, simulator, price agree, books level",c2,16,5,-0.120373,0.023774,-0.144146,0.330742,0.665608,-0.845288,0.556995
+"S1 V4: projection, simulator, price agree, books level",c3,15,6,-0.290424,0.424877,-0.715301,0.331104,0.976870,-1.417210,-0.013393
+"S1 V4: projection, simulator, price agree, books level",c6,16,5,-0.120373,0.023774,-0.144146,0.330742,0.665608,-0.845288,0.556995
+"S1 V4: projection, simulator, price agree, books level",r_lgbm_tft,16,5,-0.229169,0.371922,-0.601091,0.362314,0.941710,-1.369163,0.166981
+"S1 V4: projection, simulator, price agree, books level",r_tft,16,5,-0.226983,0.364925,-0.591908,0.342180,0.948549,-1.317296,0.133481
+"S1 V4: projection, simulator, price agree, books level",tabpfn_v2,15,6,-0.174375,0.134754,-0.309128,0.320931,0.825116,-0.989472,0.371215
+"S1 V4: projection, simulator, price agree, books level",tft_v1,16,5,-0.125420,0.039925,-0.165345,0.444104,0.642727,-1.106804,0.776113
+"S1 V4: projection, simulator, price agree, books level","A-1.0, B-1.1 and T-props-2 all",10,8,-0.292559,0.081640,-0.374198,0.378282,0.830324,-1.185534,0.437137
+S1 V5: projection 15%,T-props-1,5,0,,,,,,,
+S1 V5: projection 15%,T-props-2,5,0,,,,,,,
+S1 V5: projection 15%,TabICLv2,5,0,,,,,,,
+S1 V5: projection 15%,c1,4,1,,,,,,,
+S1 V5: projection 15%,c2,5,0,,,,,,,
+S1 V5: projection 15%,c3,4,1,,,,,,,
+S1 V5: projection 15%,c6,4,1,,,,,,,
+S1 V5: projection 15%,r_lgbm_tft,4,1,,,,,,,
+S1 V5: projection 15%,r_tft,4,1,,,,,,,
+S1 V5: projection 15%,tabpfn_v2,5,0,,,,,,,
+S1 V5: projection 15%,tft_v1,4,1,,,,,,,
+S1 V5: projection 15%,"A-1.0, B-1.1 and T-props-2 all",3,2,-0.476190,-0.142857,-0.333333,0.755707,0.655499,-2.738329,2.071663
+S1 V6: simulator 8 points,T-props-1,4,0,,,,,,,
+S1 V6: simulator 8 points,T-props-2,4,0,,,,,,,
+S1 V6: simulator 8 points,TabICLv2,4,0,,,,,,,
+S1 V6: simulator 8 points,c1,3,1,,,,,,,
+S1 V6: simulator 8 points,c2,4,0,,,,,,,
+S1 V6: simulator 8 points,c3,3,1,,,,,,,
+S1 V6: simulator 8 points,c6,3,1,,,,,,,
+S1 V6: simulator 8 points,r_lgbm_tft,3,1,,,,,,,
+S1 V6: simulator 8 points,r_tft,3,1,,,,,,,
+S1 V6: simulator 8 points,tabpfn_v2,4,0,,,,,,,
+S1 V6: simulator 8 points,tft_v1,3,1,,,,,,,
+S1 V6: simulator 8 points,"A-1.0, B-1.1 and T-props-2 all",2,2,-1.000000,-0.142857,-0.857143,0.699854,0.845966,-3.084391,1.370106
+S1 V7: price below -110,T-props-1,42,4,-0.202498,-0.057487,-0.145011,0.541322,0.603127,-1.336453,1.046432
+S1 V7: price below -110,T-props-2,42,4,-0.202498,-0.057487,-0.145011,0.541322,0.603127,-1.336453,1.046432
+S1 V7: price below -110,TabICLv2,39,7,-0.238225,0.079415,-0.317640,0.445751,0.754532,-1.298731,0.663450
+S1 V7: price below -110,c1,40,6,-0.162824,-0.370318,0.207494,0.402989,0.308410,-0.679479,1.094466
+S1 V7: price below -110,c2,41,5,-0.183243,-0.244381,0.061138,0.430234,0.444783,-0.885800,1.008076
+S1 V7: price below -110,c3,41,5,-0.183243,-0.244381,0.061138,0.291322,0.418805,-0.580057,0.702333
+S1 V7: price below -110,c6,41,5,-0.137458,-0.619820,0.482362,0.369364,0.109114,-0.330602,1.295326
+S1 V7: price below -110,r_lgbm_tft,42,4,-0.157248,-0.532609,0.375360,0.463228,0.217470,-0.644198,1.394919
+S1 V7: price below -110,r_tft,40,6,-0.209362,-0.060064,-0.149298,0.472841,0.620948,-1.190015,0.891419
+S1 V7: price below -110,tabpfn_v2,41,5,-0.183243,-0.244381,0.061138,0.430234,0.444783,-0.885800,1.008076
+S1 V7: price below -110,tft_v1,41,5,-0.182479,-0.250648,0.068170,0.476559,0.444421,-0.980731,1.117070
+S1 V7: price below -110,"A-1.0, B-1.1 and T-props-2 all",25,21,-0.031654,-0.378263,0.346609,0.303219,0.138633,-0.320771,1.013990
+S1 V8: price below -130,T-props-1,5,0,,,,,,,
+S1 V8: price below -130,T-props-2,5,0,,,,,,,
+S1 V8: price below -130,TabICLv2,5,0,,,,,,,
+S1 V8: price below -130,c1,4,1,,,,,,,
+S1 V8: price below -130,c2,5,0,,,,,,,
+S1 V8: price below -130,c3,4,1,,,,,,,
+S1 V8: price below -130,c6,4,1,,,,,,,
+S1 V8: price below -130,r_lgbm_tft,4,1,,,,,,,
+S1 V8: price below -130,r_tft,4,1,,,,,,,
+S1 V8: price below -130,tabpfn_v2,5,0,,,,,,,
+S1 V8: price below -130,tft_v1,4,1,,,,,,,
+S1 V8: price below -130,"A-1.0, B-1.1 and T-props-2 all",3,2,-0.476190,-0.142857,-0.333333,0.755707,0.655499,-2.738329,2.071663
+S1 V9: DraftKings against FanDuel only,T-props-1,4,0,,,,,,,
+S1 V9: DraftKings against FanDuel only,T-props-2,4,0,,,,,,,
+S1 V9: DraftKings against FanDuel only,TabICLv2,4,0,,,,,,,
+S1 V9: DraftKings against FanDuel only,c1,3,1,,,,,,,
+S1 V9: DraftKings against FanDuel only,c2,4,0,,,,,,,
+S1 V9: DraftKings against FanDuel only,c3,3,1,,,,,,,
+S1 V9: DraftKings against FanDuel only,c6,3,1,,,,,,,
+S1 V9: DraftKings against FanDuel only,r_lgbm_tft,3,1,,,,,,,
+S1 V9: DraftKings against FanDuel only,r_tft,3,1,,,,,,,
+S1 V9: DraftKings against FanDuel only,tabpfn_v2,4,0,,,,,,,
+S1 V9: DraftKings against FanDuel only,tft_v1,3,1,,,,,,,
+S1 V9: DraftKings against FanDuel only,"A-1.0, B-1.1 and T-props-2 all",3,1,,,,,,,
+S1 V10: unders only,T-props-1,4,0,,,,,,,
+S1 V10: unders only,T-props-2,4,0,,,,,,,
+S1 V10: unders only,TabICLv2,4,0,,,,,,,
+S1 V10: unders only,c1,3,1,,,,,,,
+S1 V10: unders only,c2,4,0,,,,,,,
+S1 V10: unders only,c3,3,1,,,,,,,
+S1 V10: unders only,c6,3,1,,,,,,,
+S1 V10: unders only,r_lgbm_tft,3,1,,,,,,,
+S1 V10: unders only,r_tft,3,1,,,,,,,
+S1 V10: unders only,tabpfn_v2,4,0,,,,,,,
+S1 V10: unders only,tft_v1,3,1,,,,,,,
+S1 V10: unders only,"A-1.0, B-1.1 and T-props-2 all",2,2,-0.214286,-0.142857,-0.071429,0.949400,0.527618,-3.092843,2.949986
+"S1 V11: V2, unders only",T-props-1,39,10,-0.246543,0.212069,-0.458611,0.289251,0.935732,-1.061979,0.144757
+"S1 V11: V2, unders only",T-props-2,40,9,-0.220379,0.146743,-0.367122,0.307718,0.876594,-1.009010,0.274765
+"S1 V11: V2, unders only",TabICLv2,40,9,-0.181011,-0.028225,-0.152786,0.321281,0.680227,-0.822967,0.517395
+"S1 V11: V2, unders only",c1,44,5,-0.169623,-0.006211,-0.163412,0.403699,0.655034,-1.005514,0.678690
+"S1 V11: V2, unders only",c2,45,4,-0.188076,0.242236,-0.430312,0.414439,0.844239,-1.294817,0.434194
+"S1 V11: V2, unders only",c3,43,6,-0.233813,0.426583,-0.660397,0.188542,0.998879,-1.053689,-0.267104
+"S1 V11: V2, unders only",c6,44,5,-0.169623,-0.006211,-0.163412,0.403699,0.655034,-1.005514,0.678690
+"S1 V11: V2, unders only",r_lgbm_tft,44,5,-0.169623,-0.006211,-0.163412,0.363579,0.671031,-0.921825,0.595001
+"S1 V11: V2, unders only",r_tft,42,7,-0.215379,0.221637,-0.437016,0.299133,0.920218,-1.060996,0.186964
+"S1 V11: V2, unders only",tabpfn_v2,44,5,-0.208025,0.331720,-0.539744,0.355666,0.927613,-1.281650,0.202161
+"S1 V11: V2, unders only",tft_v1,45,4,-0.154519,-0.135279,-0.019241,0.427054,0.517745,-0.910059,0.871577
+"S1 V11: V2, unders only","A-1.0, B-1.1 and T-props-2 all",31,17,-0.049337,-0.292060,0.242723,0.354393,0.250635,-0.496528,0.981974
+S1 V12: price no worse than -120,T-props-1,45,6,-0.072646,-0.052086,-0.020559,0.381547,0.521043,-0.851880,0.810761
+S1 V12: price no worse than -120,T-props-2,46,5,-0.051122,-0.245990,0.194868,0.350751,0.294355,-0.569352,0.959087
+S1 V12: price no worse than -120,TabICLv2,41,10,-0.074510,-0.052666,-0.021844,0.293523,0.529049,-0.661376,0.617688
+S1 V12: price no worse than -120,c1,45,6,-0.073013,-0.049330,-0.023683,0.377295,0.524509,-0.845739,0.798373
+S1 V12: price no worse than -120,c2,45,6,-0.030215,-0.370318,0.340103,0.373497,0.190220,-0.473678,1.153883
+S1 V12: price no worse than -120,c3,45,6,-0.115623,0.270242,-0.385865,0.305105,0.885004,-1.050632,0.278903
+S1 V12: price no worse than -120,c6,46,5,-0.052357,-0.234635,0.182278,0.410917,0.332616,-0.713033,1.077589
+S1 V12: price no worse than -120,r_lgbm_tft,47,4,-0.071853,-0.051127,-0.020725,0.584924,0.513841,-1.295165,1.253714
+S1 V12: price no worse than -120,r_tft,45,6,-0.114380,0.260924,-0.375304,0.402045,0.815514,-1.251284,0.500676
+S1 V12: price no worse than -120,tabpfn_v2,44,7,-0.051752,-0.186354,0.134601,0.394416,0.369402,-0.724756,0.993959
+S1 V12: price no worse than -120,tft_v1,46,5,-0.092484,0.134537,-0.227021,0.461103,0.684320,-1.231677,0.777635
+S1 V12: price no worse than -120,"A-1.0, B-1.1 and T-props-2 all",30,21,0.138344,-0.368185,0.506528,0.231633,0.024646,0.001844,1.011213
+S1 V13: any price,T-props-1,50,6,-0.099667,-0.052086,-0.047580,0.381360,0.548612,-0.878492,0.783331
+S1 V13: any price,T-props-2,51,5,-0.079724,-0.245990,0.166266,0.344749,0.319142,-0.584878,0.917410
+S1 V13: any price,TabICLv2,46,10,-0.103678,-0.052666,-0.051012,0.303010,0.565444,-0.711215,0.609191
+S1 V13: any price,c1,49,7,-0.081630,-0.185140,0.103510,0.383358,0.395871,-0.731755,0.938774
+S1 V13: any price,c2,50,6,-0.061479,-0.370318,0.308839,0.377884,0.214847,-0.514499,1.132176
+S1 V13: any price,c3,49,7,-0.120762,0.088779,-0.209540,0.310839,0.743492,-0.886800,0.467720
+S1 V13: any price,c6,50,6,-0.062454,-0.362196,0.299742,0.394183,0.230844,-0.559109,1.158593
+S1 V13: any price,r_lgbm_tft,51,5,-0.080223,-0.240902,0.160679,0.568005,0.391043,-1.076898,1.398256
+S1 V13: any price,r_tft,49,7,-0.119620,0.080792,-0.200412,0.451342,0.667541,-1.183802,0.782978
+S1 V13: any price,tabpfn_v2,49,7,-0.081457,-0.186354,0.104897,0.391430,0.396631,-0.747955,0.957748
+S1 V13: any price,tft_v1,50,6,-0.099371,-0.054553,-0.044818,0.490482,0.535649,-1.113488,1.023851
+S1 V13: any price,"A-1.0, B-1.1 and T-props-2 all",33,23,0.082477,-0.348591,0.431068,0.238936,0.048177,-0.089528,0.951664
+P1 at any venue posting DraftKings' line,T-props-1,35,4,-0.144804,-0.038690,-0.106114,0.543782,0.575850,-1.280884,1.068657
+P1 at any venue posting DraftKings' line,T-props-2,32,7,-0.182933,0.090136,-0.273069,0.459585,0.718700,-1.265942,0.719803
+P1 at any venue posting DraftKings' line,TabICLv2,31,8,-0.156576,-0.046131,-0.110445,0.419081,0.601868,-1.015815,0.794924
+P1 at any venue posting DraftKings' line,c1,35,4,-0.089022,-0.526786,0.437764,0.400499,0.147108,-0.427462,1.302990
+P1 at any venue posting DraftKings' line,c2,36,3,-0.114327,-0.369048,0.254721,0.663664,0.353662,-1.179038,1.688479
+P1 at any venue posting DraftKings' line,c3,35,4,-0.143333,-0.051560,-0.091773,0.405029,0.587864,-0.966784,0.783238
+P1 at any venue posting DraftKings' line,c6,34,5,-0.117901,-0.242857,0.124956,0.458205,0.394681,-0.864936,1.114849
+P1 at any venue posting DraftKings' line,r_lgbm_tft,36,3,-0.166906,0.261905,-0.428811,0.324241,0.895603,-1.129290,0.271668
+P1 at any venue posting DraftKings' line,r_tft,35,4,-0.197185,0.419643,-0.616828,0.321029,0.961561,-1.310369,0.076713
+P1 at any venue posting DraftKings' line,tabpfn_v2,36,3,-0.114327,-0.369048,0.254721,0.681179,0.357238,-1.216878,1.726319
+P1 at any venue posting DraftKings' line,tft_v1,36,3,-0.166906,0.261905,-0.428811,0.324241,0.895603,-1.129290,0.271668
+P1 at any venue posting DraftKings' line,"A-1.0, B-1.1 and T-props-2 all",22,16,0.032617,-0.430804,0.463420,0.336955,0.097082,-0.270741,1.197582
+D1 at any venue posting DraftKings' line,T-props-1,7,0,,,,,,,
+D1 at any venue posting DraftKings' line,T-props-2,7,0,,,,,,,
+D1 at any venue posting DraftKings' line,TabICLv2,7,0,,,,,,,
+D1 at any venue posting DraftKings' line,c1,6,1,,,,,,,
+D1 at any venue posting DraftKings' line,c2,7,0,,,,,,,
+D1 at any venue posting DraftKings' line,c3,6,1,,,,,,,
+D1 at any venue posting DraftKings' line,c6,6,1,,,,,,,
+D1 at any venue posting DraftKings' line,r_lgbm_tft,6,1,,,,,,,
+D1 at any venue posting DraftKings' line,r_tft,6,1,,,,,,,
+D1 at any venue posting DraftKings' line,tabpfn_v2,7,0,,,,,,,
+D1 at any venue posting DraftKings' line,tft_v1,6,1,,,,,,,
+D1 at any venue posting DraftKings' line,"A-1.0, B-1.1 and T-props-2 all",5,2,-0.247516,-0.142857,-0.104658,0.750984,0.552698,-2.035124,1.825807
+S1 (V1) at any venue posting DraftKings' line,T-props-1,8,0,,,,,,,
+S1 (V1) at any venue posting DraftKings' line,T-props-2,8,0,,,,,,,
+S1 (V1) at any venue posting DraftKings' line,TabICLv2,7,1,,,,,,,
+S1 (V1) at any venue posting DraftKings' line,c1,7,1,,,,,,,
+S1 (V1) at any venue posting DraftKings' line,c2,8,0,,,,,,,
+S1 (V1) at any venue posting DraftKings' line,c3,7,1,,,,,,,
+S1 (V1) at any venue posting DraftKings' line,c6,7,1,,,,,,,
+S1 (V1) at any venue posting DraftKings' line,r_lgbm_tft,7,1,,,,,,,
+S1 (V1) at any venue posting DraftKings' line,r_tft,7,1,,,,,,,
+S1 (V1) at any venue posting DraftKings' line,tabpfn_v2,8,0,,,,,,,
+S1 (V1) at any venue posting DraftKings' line,tft_v1,7,1,,,,,,,
+S1 (V1) at any venue posting DraftKings' line,"A-1.0, B-1.1 and T-props-2 all",5,3,-0.324424,0.142857,-0.467281,0.543517,0.785390,-1.864437,0.929875
+Market EV M2: 3%+ better than the other books' fair price,T-props-1,54,43,-0.112531,0.295504,-0.408035,0.169107,0.988256,-0.756318,-0.059753
+Market EV M2: 3%+ better than the other books' fair price,T-props-2,55,42,-0.128667,0.326350,-0.455016,0.175315,0.992207,-0.816084,-0.093949
+Market EV M2: 3%+ better than the other books' fair price,TabICLv2,62,35,0.062065,0.079485,-0.017420,0.283728,0.524234,-0.601769,0.566929
+Market EV M2: 3%+ better than the other books' fair price,c1,58,39,-0.041037,0.231030,-0.272067,0.238291,0.867810,-0.762837,0.218704
+Market EV M2: 3%+ better than the other books' fair price,c2,57,40,-0.062809,0.255254,-0.318063,0.277842,0.868426,-0.890290,0.254163
+Market EV M2: 3%+ better than the other books' fair price,c3,61,36,-0.024538,0.225745,-0.250283,0.259919,0.827597,-0.785596,0.285030
+Market EV M2: 3%+ better than the other books' fair price,c6,58,39,-0.041037,0.231030,-0.272067,0.238291,0.867810,-0.762837,0.218704
+Market EV M2: 3%+ better than the other books' fair price,r_lgbm_tft,60,37,-0.046017,0.253813,-0.299830,0.252240,0.877131,-0.819328,0.219668
+Market EV M2: 3%+ better than the other books' fair price,r_tft,60,37,-0.053197,0.265455,-0.318652,0.232195,0.908928,-0.796866,0.159561
+Market EV M2: 3%+ better than the other books' fair price,tabpfn_v2,58,39,-0.049772,0.244021,-0.293794,0.257458,0.867686,-0.824038,0.236451
+Market EV M2: 3%+ better than the other books' fair price,tft_v1,64,33,-0.050042,0.297962,-0.348005,0.263664,0.900583,-0.891030,0.195021
+Market EV M2: 3%+ better than the other books' fair price,"A-1.0, B-1.1 and T-props-2 all",18,29,-0.062457,0.073366,-0.135822,0.243174,0.706168,-0.671044,0.399399
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",T-props-1,53,43,-0.095786,0.295504,-0.391291,0.168366,0.985728,-0.738047,-0.044534
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",T-props-2,54,42,-0.112531,0.326350,-0.438881,0.174614,0.990616,-0.798504,-0.079257
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",TabICLv2,61,35,0.079476,0.079485,-0.000009,0.283214,0.500013,-0.583300,0.583282
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",c1,57,39,-0.024213,0.231030,-0.255243,0.238729,0.852397,-0.746914,0.236429
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",c2,56,40,-0.046074,0.255254,-0.301328,0.278768,0.854977,-0.875461,0.272805
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",c3,60,36,-0.008280,0.225745,-0.234025,0.259718,0.811926,-0.768925,0.300874
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",c6,57,39,-0.024213,0.231030,-0.255243,0.238729,0.852397,-0.746914,0.236429
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",r_lgbm_tft,59,37,-0.029848,0.253813,-0.283661,0.252848,0.863710,-0.804412,0.237090
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",r_tft,59,37,-0.037149,0.265455,-0.302605,0.232456,0.897569,-0.781356,0.176147
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",tabpfn_v2,57,39,-0.033102,0.244021,-0.277123,0.257476,0.853966,-0.807405,0.253159
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",tft_v1,63,33,-0.034964,0.297962,-0.332926,0.264716,0.889934,-0.878120,0.212268
+"O1: outlier price (5%+ over the next book, 3%+ over fair)","A-1.0, B-1.1 and T-props-2 all",17,29,-0.007307,0.073366,-0.080673,0.239728,0.628593,-0.608312,0.446966
+"Market EV M1: any better price, two or more other books",T-props-1,181,166,0.033987,0.007478,0.026509,0.107498,0.403616,-0.194887,0.247905
+"Market EV M1: any better price, two or more other books",T-props-2,183,164,0.013927,0.029539,-0.015613,0.099240,0.561872,-0.220001,0.188776
+"Market EV M1: any better price, two or more other books",TabICLv2,191,156,0.023967,0.018047,0.005920,0.128424,0.481799,-0.258574,0.270414
+"Market EV M1: any better price, two or more other books",c1,187,160,0.020238,0.022554,-0.002316,0.102665,0.508909,-0.213758,0.209127
+"Market EV M1: any better price, two or more other books",c2,188,159,0.044861,-0.006546,0.051408,0.114811,0.329091,-0.185049,0.287865
+"Market EV M1: any better price, two or more other books",c3,191,156,0.016908,0.026691,-0.009783,0.111118,0.534727,-0.238634,0.219068
+"Market EV M1: any better price, two or more other books",c6,193,154,0.040612,-0.002890,0.043503,0.106812,0.343633,-0.176481,0.263486
+"Market EV M1: any better price, two or more other books",r_lgbm_tft,189,158,0.023774,0.018353,0.005421,0.106024,0.479814,-0.212939,0.223781
+"Market EV M1: any better price, two or more other books",r_tft,188,159,0.008827,0.036060,-0.027233,0.088872,0.619091,-0.210268,0.155803
+"Market EV M1: any better price, two or more other books",tabpfn_v2,189,158,0.047499,-0.010027,0.057526,0.102434,0.289699,-0.153441,0.268492
+"Market EV M1: any better price, two or more other books",tft_v1,187,160,0.007929,0.036940,-0.029011,0.099962,0.612979,-0.234887,0.176865
+"Market EV M1: any better price, two or more other books","A-1.0, B-1.1 and T-props-2 all",75,137,-0.141351,-0.071286,-0.070065,0.110352,0.731302,-0.310502,0.170371
+"Screener: one or more signals, none against",T-props-1,232,125,-0.006936,-0.154080,0.147144,0.117470,0.109448,-0.091584,0.385872
+"Screener: one or more signals, none against",T-props-2,230,127,-0.006419,-0.152700,0.146281,0.111219,0.098613,-0.079743,0.372306
+"Screener: one or more signals, none against",TabICLv2,216,141,-0.022910,-0.112912,0.090001,0.105497,0.199781,-0.124394,0.304396
+"Screener: one or more signals, none against",c1,261,120,-0.019643,-0.069210,0.049568,0.104220,0.318655,-0.162010,0.261146
+"Screener: one or more signals, none against",c2,253,128,-0.002462,-0.100072,0.097610,0.103372,0.175755,-0.112246,0.307466
+"Screener: one or more signals, none against",c3,247,134,-0.023625,-0.056691,0.033066,0.111780,0.384561,-0.193859,0.259991
+"Screener: one or more signals, none against",c6,260,121,-0.015873,-0.076902,0.061029,0.108117,0.288017,-0.158461,0.280519
+"Screener: one or more signals, none against",r_lgbm_tft,248,133,-0.005677,-0.090406,0.084729,0.117082,0.237038,-0.152960,0.322417
+"Screener: one or more signals, none against",r_tft,242,139,-0.050143,-0.009334,-0.040809,0.116545,0.635840,-0.277408,0.195790
+"Screener: one or more signals, none against",tabpfn_v2,249,132,-0.016266,-0.071074,0.054807,0.095102,0.284051,-0.138261,0.247876
+"Screener: one or more signals, none against",tft_v1,238,143,-0.003359,-0.088340,0.084981,0.127789,0.255201,-0.174444,0.344405
+"Screener: one or more signals, none against","A-1.0, B-1.1 and T-props-2 all",134,201,0.019611,-0.118559,0.138171,0.106541,0.101834,-0.078589,0.354931
+"Screener: two or more signals, none against",T-props-1,160,68,-0.017013,-0.219538,0.202525,0.148872,0.091605,-0.100716,0.505767
+"Screener: two or more signals, none against",T-props-2,161,67,-0.023495,-0.206986,0.183492,0.148913,0.113425,-0.119834,0.486818
+"Screener: two or more signals, none against",TabICLv2,146,82,-0.042865,-0.138932,0.096066,0.138623,0.246652,-0.186299,0.378431
+"Screener: two or more signals, none against",c1,184,56,-0.027567,-0.147575,0.120008,0.137270,0.194152,-0.159271,0.399286
+"Screener: two or more signals, none against",c2,181,59,-0.030767,-0.131656,0.100888,0.139939,0.238010,-0.183819,0.385596
+"Screener: two or more signals, none against",c3,174,66,-0.045445,-0.082260,0.036816,0.144189,0.400027,-0.256540,0.330171
+"Screener: two or more signals, none against",c6,185,55,-0.032567,-0.132939,0.100371,0.149986,0.254009,-0.204777,0.405519
+"Screener: two or more signals, none against",r_lgbm_tft,175,65,-0.030413,-0.123296,0.092883,0.134839,0.247867,-0.181448,0.367214
+"Screener: two or more signals, none against",r_tft,171,69,-0.073453,-0.011247,-0.062206,0.158425,0.651450,-0.384524,0.260112
+"Screener: two or more signals, none against",tabpfn_v2,176,64,-0.045702,-0.082703,0.037001,0.144301,0.399611,-0.256582,0.330584
+"Screener: two or more signals, none against",tft_v1,164,76,-0.013591,-0.146154,0.132564,0.151916,0.194591,-0.176512,0.441640
+"Screener: two or more signals, none against","A-1.0, B-1.1 and T-props-2 all",94,118,0.034956,-0.183560,0.218516,0.157278,0.087650,-0.103154,0.540187
+Screener: the 3 strongest each week,T-props-1,4,0,,,,,,,
+Screener: the 3 strongest each week,T-props-2,4,0,,,,,,,
+Screener: the 3 strongest each week,TabICLv2,4,0,,,,,,,
+Screener: the 3 strongest each week,c1,4,1,,,,,,,
+Screener: the 3 strongest each week,c2,5,0,,,,,,,
+Screener: the 3 strongest each week,c3,3,2,-0.428571,-0.129630,-0.298942,0.863466,0.626686,-2.696309,2.098425
+Screener: the 3 strongest each week,c6,4,1,,,,,,,
+Screener: the 3 strongest each week,r_lgbm_tft,3,2,-0.428571,-0.129630,-0.298942,0.863466,0.626686,-2.696309,2.098425
+Screener: the 3 strongest each week,r_tft,3,2,-0.428571,-0.129630,-0.298942,0.863466,0.626686,-2.696309,2.098425
+Screener: the 3 strongest each week,tabpfn_v2,5,0,,,,,,,
+Screener: the 3 strongest each week,tft_v1,3,2,-0.428571,-0.129630,-0.298942,0.863466,0.626686,-2.696309,2.098425
+Screener: the 3 strongest each week,"A-1.0, B-1.1 and T-props-2 all",2,2,-1.000000,-0.142857,-0.857143,0.699854,0.845966,-3.084391,1.370106
+Screener: the 5 strongest each week,T-props-1,8,2,-0.116054,0.858716,-0.974769,0.425319,0.964757,-2.068086,0.118547
+Screener: the 5 strongest each week,T-props-2,10,0,,,,,,,
+Screener: the 5 strongest each week,TabICLv2,9,1,,,,,,,
+Screener: the 5 strongest each week,c1,10,1,,,,,,,
+Screener: the 5 strongest each week,c2,11,0,,,,,,,
+Screener: the 5 strongest each week,c3,9,2,0.198778,-0.129630,0.328408,0.677033,0.322414,-1.328233,1.985048
+Screener: the 5 strongest each week,c6,10,1,,,,,,,
+Screener: the 5 strongest each week,r_lgbm_tft,9,2,0.198778,-0.129630,0.328408,0.677033,0.322414,-1.328233,1.985048
+Screener: the 5 strongest each week,r_tft,9,2,0.198778,-0.129630,0.328408,0.677033,0.322414,-1.328233,1.985048
+Screener: the 5 strongest each week,tabpfn_v2,11,0,,,,,,,
+Screener: the 5 strongest each week,tft_v1,9,2,0.198778,-0.129630,0.328408,0.677033,0.322414,-1.328233,1.985048
+Screener: the 5 strongest each week,"A-1.0, B-1.1 and T-props-2 all",8,2,0.134340,-0.142857,0.277197,0.694750,0.353186,-1.508716,2.063110
+Screener: the 10 strongest each week,T-props-1,10,3,-0.112843,0.780810,-0.893653,0.373865,0.978083,-1.755788,-0.031519
+Screener: the 10 strongest each week,T-props-2,12,1,,,,,,,
+Screener: the 10 strongest each week,TabICLv2,10,3,0.067157,0.180810,-0.113653,0.706962,0.561867,-1.743911,1.516605
+Screener: the 10 strongest each week,c1,12,2,0.194145,-0.187500,0.381645,0.620744,0.276949,-1.022576,1.785867
+Screener: the 10 strongest each week,c2,13,1,,,,,,,
+Screener: the 10 strongest each week,c3,11,3,0.144455,0.121914,0.022541,0.517062,0.483090,-1.147133,1.192216
+Screener: the 10 strongest each week,c6,12,2,0.194145,-0.187500,0.381645,0.620744,0.276949,-1.022576,1.785867
+Screener: the 10 strongest each week,r_lgbm_tft,11,3,0.144455,0.121914,0.022541,0.517062,0.483090,-1.147133,1.192216
+Screener: the 10 strongest each week,r_tft,11,3,0.144455,0.121914,0.022541,0.517062,0.483090,-1.147133,1.192216
+Screener: the 10 strongest each week,tabpfn_v2,13,1,,,,,,,
+Screener: the 10 strongest each week,tft_v1,12,2,0.184500,-0.129630,0.314130,0.661513,0.323097,-1.182316,1.810575
+Screener: the 10 strongest each week,"A-1.0, B-1.1 and T-props-2 all",9,4,0.008302,0.284821,-0.276520,0.480816,0.709485,-1.385282,0.832243
+Screener: the 20 strongest each week,T-props-1,19,5,-0.241771,0.422332,-0.664103,0.425194,0.930418,-1.570382,0.242176
+Screener: the 20 strongest each week,T-props-2,21,3,-0.136962,0.131410,-0.268373,0.508209,0.697414,-1.351594,0.814849
+Screener: the 20 strongest each week,TabICLv2,19,5,-0.147034,0.062332,-0.209366,0.508001,0.656966,-1.292144,0.873412
+Screener: the 20 strongest each week,c1,22,3,-0.097067,0.131410,-0.228477,0.473762,0.681924,-1.232807,0.775853
+Screener: the 20 strongest each week,c2,23,2,-0.136325,0.697115,-0.833440,0.174012,0.999900,-1.202329,-0.464552
+Screener: the 20 strongest each week,c3,21,4,-0.136962,0.283743,-0.420705,0.389155,0.852155,-1.245677,0.404266
+Screener: the 20 strongest each week,c6,22,3,-0.097067,0.131410,-0.228477,0.473762,0.681924,-1.232807,0.775853
+Screener: the 20 strongest each week,r_lgbm_tft,21,4,-0.136962,0.283743,-0.420705,0.389155,0.852155,-1.245677,0.404266
+Screener: the 20 strongest each week,r_tft,21,4,-0.136962,0.283743,-0.420705,0.389155,0.852155,-1.245677,0.404266
+Screener: the 20 strongest each week,tabpfn_v2,23,2,-0.136325,0.697115,-0.833440,0.174012,0.999900,-1.202329,-0.464552
+Screener: the 20 strongest each week,tft_v1,22,3,-0.102328,0.169991,-0.272318,0.488117,0.707681,-1.307080,0.762444
+Screener: the 20 strongest each week,"A-1.0, B-1.1 and T-props-2 all",14,9,0.043536,-0.232387,0.275923,0.406277,0.254058,-0.595454,1.147300
+Teammate out: overs for the players left,T-props-1,36,136,-0.170697,-0.110852,-0.059845,0.163928,0.641269,-0.393756,0.274066
+Teammate out: overs for the players left,T-props-2,36,136,-0.170697,-0.110852,-0.059845,0.163928,0.641269,-0.393756,0.274066
+Teammate out: overs for the players left,TabICLv2,30,142,0.024796,-0.154682,0.179479,0.177191,0.159351,-0.181448,0.540405
+Teammate out: overs for the players left,c1,29,144,-0.015001,-0.151292,0.136291,0.197441,0.247495,-0.265884,0.538466
+Teammate out: overs for the players left,c2,26,147,0.016254,-0.154038,0.170292,0.193906,0.193184,-0.224680,0.565265
+Teammate out: overs for the players left,c3,31,142,-0.082526,-0.138470,0.055943,0.204872,0.393279,-0.361368,0.473255
+Teammate out: overs for the players left,c6,27,146,-0.160154,-0.122581,-0.037572,0.177716,0.583049,-0.399567,0.324422
+Teammate out: overs for the players left,r_lgbm_tft,29,144,-0.026724,-0.148931,0.122206,0.203638,0.276328,-0.292591,0.537003
+Teammate out: overs for the players left,r_tft,35,138,-0.082250,-0.140161,0.057912,0.188246,0.380176,-0.325534,0.441357
+Teammate out: overs for the players left,tabpfn_v2,35,138,-0.012212,-0.157924,0.145712,0.205230,0.241425,-0.272328,0.563752
+Teammate out: overs for the players left,tft_v1,35,138,-0.030821,-0.153205,0.122384,0.181982,0.253045,-0.248301,0.493068
+Teammate out: overs for the players left,"A-1.0, B-1.1 and T-props-2 all",23,149,-0.033286,-0.137285,0.103999,0.171892,0.274715,-0.246134,0.454132

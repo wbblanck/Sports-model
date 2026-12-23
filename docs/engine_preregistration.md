@@ -265,3 +265,13 @@ forecast or score of either was made.
 `scripts/engine_test_m_weekly.py`, unchanged, now runs inside Refresh all in the first run after a week ends
 (docs/refresh_all.md); `engine-test-m.yml` stays as a by-hand fallback. Engines, level, statistic, sample and pass rules are
 unchanged.
+
+## Amendment 2026-12-23 (Will approved: "Fix the grading only"): results of a player the stats list at another position
+nflverse's stats list Travis Hunter as a cornerback while the snap counts list him at receiver. The table results are graded on dropped his stat
+row and then added him back with zeros, so every prop of his was graded as if he had no catch. Results now come from `player_week.graded`, which takes
+the position from the snap counts in a week he took offensive snaps at QB, RB, WR or TE. The engines' inputs still come from `player_week.build`:
+nothing in a frozen engine or its forecasts changes. In 2026 he is the only player whose stats had been replaced by zeros.
+*A second mistake of the same kind, found by the reviewer of this fix and corrected with it:* the table had no row for a fullback, so a fullback who played was graded
+void, against the rule that only a player without an offensive snap is void. He now counts as a running back in the grading table.
+- **What it changed in Test M.** Nothing so far: with the old and the new table the interim statistic on weeks 11-15 is the same on all 1,568 props, because
+  no Hunter prop is in it. The change was made after the interim numbers of weeks 11-15 had been seen, and applies to weeks 16-18 and the one verdict.

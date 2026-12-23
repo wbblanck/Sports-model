@@ -103,7 +103,7 @@ def main() -> int:
         paths = forecasts_for(games, books, out / "forecasts", inputs, week)
         names = sorted(p.name for p in EP.INJ.glob("*.json.gz"))
         import nflreadpy as nr
-        pw, _ = PW.build(nr.load_player_stats([SEASON]), nr.load_snap_counts([SEASON]), N.read("players"))
+        pw, _ = PW.graded(nr.load_player_stats([SEASON]), nr.load_snap_counts([SEASON]), N.read("players"))
         pw = pw.filter(pl.col("week") == week)
         cache = {}
         for (mid,), c in books.group_by(["market_id"], maintain_order=True):

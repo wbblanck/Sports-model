@@ -116,7 +116,7 @@ def build(grade: bool = True, now: dt.datetime | None = None) -> dict:
         from nflbet.engine.data import player_week as PW
         players = nr.load_players()
         pools = roster_pool(players)
-        pw, _ = PW.build(nr.load_player_stats([2026]), nr.load_snap_counts([2026]), players)
+        pw, _ = PW.graded(nr.load_player_stats([2026]), nr.load_snap_counts([2026]), players)
         try:                                 # longest-play markets are graded from play-by-play; without it they stay pending
             pw = OC.with_longest(pw, nr.load_pbp([2026]))
         except Exception as e:               # noqa: BLE001 - a failed fetch must not stop the other markets being graded
