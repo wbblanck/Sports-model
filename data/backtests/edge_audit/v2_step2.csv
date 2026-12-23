@@ -1,0 +1,168 @@
+strategy,model,past_bets,past_roi,past_p,bets,weeks,wins,roi,lo,hi,p,label,found_in,read_in,p_holm
+Unders only (2024 exploration),A-1.0,377,0.089001,0.029251,235,11,111,-0.060476,-0.222478,0.101526,0.787523,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),B-1.1 (as run live),280,0.113608,0.013029,242,11,125,0.031502,-0.108691,0.171695,0.313717,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),B-1.2,380,0.097330,0.018642,262,11,130,-0.004058,-0.117724,0.109607,0.530918,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),B-1.2 + game forecasts,383,0.090938,0.025236,259,11,129,-0.000090,-0.110692,0.110512,0.500706,Inconclusive,old,2026,1.000000
+All props,CatBoost,535,0.068323,0.053377,371,11,176,-0.050582,-0.150450,0.049286,0.857278,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),CatBoost,412,0.136187,0.001649,313,11,153,-0.024962,-0.142129,0.092204,0.677404,Inconclusive,old,2026,1.000000
+T1: the model sees 3%+,CatBoost,497,0.051008,0.099675,349,11,169,-0.027759,-0.168988,0.113469,0.664636,Inconclusive,old,2026,1.000000
+All props,R-props-1,540,0.043131,0.095949,372,11,179,-0.035259,-0.146548,0.076029,0.751829,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),R-props-1,405,0.111341,0.006114,314,11,155,-0.015484,-0.123786,0.092818,0.621691,Inconclusive,old,2026,1.000000
+T1: the model sees 3%+,R-props-1,498,0.054893,0.087228,346,11,168,-0.026391,-0.139120,0.086337,0.693361,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),average of every model,427,0.086425,0.039656,295,11,147,-0.001174,-0.133159,0.130811,0.507713,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),average of the 42 models,426,0.088512,0.033617,290,11,143,-0.011233,-0.145066,0.122600,0.572305,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),bayes_od_v1,448,0.087227,0.021840,292,11,147,0.003253,-0.109387,0.115893,0.474979,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),bias2,406,0.106087,0.013671,286,11,146,0.019226,-0.132320,0.170772,0.391597,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),blend_oa,406,0.075795,0.055330,263,11,133,0.009977,-0.155278,0.175231,0.447832,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),blend_rx,407,0.072120,0.067088,268,11,138,0.029438,-0.134516,0.193391,0.348763,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),blend_rx2,406,0.080081,0.043997,274,11,138,0.004540,-0.129606,0.138686,0.470688,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),blend_rx3,407,0.072120,0.067753,276,11,140,0.014057,-0.127879,0.155992,0.414896,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),blend_rxe3,432,0.085745,0.034186,290,11,148,0.018511,-0.112768,0.149791,0.379921,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),c4,411,0.077630,0.067957,281,11,144,0.025303,-0.129612,0.180218,0.361745,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),c5,415,0.082324,0.049477,279,11,141,0.009694,-0.142594,0.161982,0.445014,Inconclusive,old,2026,1.000000
+All props,constant_v1,563,0.057143,0.094796,377,11,185,-0.016248,-0.082127,0.049632,0.702647,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),constant_v1,394,0.116762,0.006850,265,11,134,0.009324,-0.118282,0.136929,0.436958,Inconclusive,old,2026,1.000000
+T1: the model sees 3%+,constant_v1,520,0.055266,0.092146,358,11,177,-0.010194,-0.096806,0.076418,0.600776,Inconclusive,old,2026,1.000000
+Model at 55%+ (props mix rule),constant_v1,425,0.077717,0.070787,293,11,148,-0.002728,-0.088724,0.083267,0.527481,Inconclusive,old,2026,1.000000
+K: model at 55%+ and the price beats fair,constant_v1,425,0.077717,0.070787,293,11,148,-0.002728,-0.088724,0.083267,0.527481,Inconclusive,old,2026,1.000000
+Mo: model at 55%+ and above the price,constant_v1,425,0.077717,0.070787,293,11,148,-0.002728,-0.088724,0.083267,0.527481,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),elo_v1,450,0.088460,0.020294,289,11,145,0.000962,-0.099933,0.101858,0.491733,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),game_sim_props,487,0.081683,0.017724,374,11,195,0.035950,-0.121758,0.193657,0.311265,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),kalman_gs_v1,413,0.071211,0.070100,283,11,140,-0.011592,-0.130950,0.107765,0.583489,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),mkt,395,0.095906,0.023883,267,11,142,0.062950,-0.088264,0.214164,0.187739,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),oa,390,0.089268,0.027450,270,11,143,0.057567,-0.099594,0.214728,0.216713,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),oa_mkt,393,0.102655,0.013291,268,11,141,0.050959,-0.107679,0.209597,0.245264,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),player_sim,399,0.078584,0.036343,340,11,181,0.055216,-0.083804,0.194236,0.198476,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),player_sim_recalibrated,450,0.084053,0.032611,370,11,193,0.036139,-0.073994,0.146271,0.240738,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),r_lgbm,398,0.081553,0.044403,269,11,136,0.012429,-0.127611,0.152470,0.423599,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),recalibrated projection,444,0.077491,0.038441,287,11,145,0.005265,-0.104582,0.115112,0.458531,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),ridge_v1,401,0.093123,0.023925,269,11,135,0.001774,-0.155733,0.159281,0.490235,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),ridge_v2,393,0.104192,0.017627,274,11,142,0.034437,-0.144613,0.213486,0.338672,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),ridge_v2_open,404,0.098782,0.022529,280,11,145,0.033316,-0.141658,0.208290,0.340181,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),ridge_v3,399,0.103482,0.014325,278,11,145,0.037793,-0.133776,0.209362,0.317076,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),ridge_v3_int,398,0.094349,0.023908,275,11,144,0.043744,-0.116804,0.204291,0.278661,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),stack_eq_v2,429,0.075112,0.042449,289,11,145,0.003451,-0.111798,0.118699,0.474064,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),stack_v2,420,0.096689,0.014779,287,11,144,0.000156,-0.119482,0.119794,0.498873,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),w6,398,0.094847,0.028031,277,11,144,0.035944,-0.097374,0.169263,0.280692,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),win10,390,0.095656,0.019619,278,11,141,0.012439,-0.126920,0.151798,0.423171,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),wins,400,0.105849,0.013272,281,11,147,0.043183,-0.122948,0.209314,0.287646,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),xgb_huber_oa,415,0.067220,0.083894,278,11,139,-0.000377,-0.144149,0.143395,0.502273,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),xgb_v1,410,0.066746,0.093124,279,11,138,-0.009122,-0.149252,0.131007,0.556224,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),xgb_v2,409,0.072247,0.083373,280,11,141,0.009553,-0.128799,0.147905,0.440393,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),xgb_v3,408,0.076294,0.069897,279,11,142,0.019063,-0.130600,0.168725,0.391177,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),xgb_v3_deep,415,0.093491,0.024592,291,11,144,-0.011026,-0.160811,0.138759,0.563508,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),xgb_v3_huber,419,0.075917,0.066138,280,11,145,0.036349,-0.116568,0.189265,0.303961,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),xgb_v3_huber_35,415,0.072180,0.070456,273,11,138,0.011576,-0.139673,0.162825,0.433994,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),xgb_v3_shallow,407,0.087457,0.038489,276,11,140,0.015509,-0.136626,0.167644,0.412445,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),props mix,189,0.138670,0.029211,147,11,72,-0.037288,-0.281048,0.206472,0.629862,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),two thirds of the models,389,0.082921,0.038475,254,11,129,0.017152,-0.126080,0.160384,0.397516,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),A-1.0 and B-1.1 both,215,0.074655,0.052786,172,11,85,-0.014036,-0.229156,0.201083,0.556352,Inconclusive,old,2026,1.000000
+Unders only (2024 exploration),A-1.0,928,0.089162,0.003573,408,11,180,-0.095719,-0.258372,0.066934,0.890456,Inconclusive,old+x,2026+x,1.000000
+Unders only (2024 exploration),B-1.1 (as run live),796,0.061255,0.021715,447,11,213,-0.025471,-0.213450,0.162507,0.615549,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,B-1.1 (as run live),206,0.108335,0.061682,74,11,36,-0.080804,-0.315014,0.153406,0.770086,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),B-1.2,941,0.096285,0.000435,468,11,213,-0.067489,-0.219345,0.084367,0.827296,Inconclusive,old+x,2026+x,1.000000
+Unders only (2024 exploration),B-1.2 + game forecasts,938,0.101027,0.000382,467,11,213,-0.063602,-0.225064,0.097860,0.799648,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,B-1.2 + game forecasts,183,0.101773,0.085534,75,11,36,-0.093675,-0.286760,0.099410,0.847457,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+"Engine paper rule on passing TDs, interceptions and combined yards",B-1.2 + game forecasts,228,0.097189,0.066378,20,5,8,-0.127860,-0.748072,0.492351,0.701151,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),CatBoost,1160,0.105509,0.000354,547,11,252,-0.059533,-0.201991,0.082924,0.813143,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,CatBoost,279,0.135143,0.039391,91,11,47,-0.025334,-0.189760,0.139092,0.630760,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+R1: H1 with 3+ books,CatBoost,135,0.156323,0.051646,3,3,2,0.259271,-2.449850,2.968392,0.360220,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+"R3: H1, high line at BetRivers or BetMGM",CatBoost,104,0.222447,0.026642,0,,0,,,,,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,
+Unders only (2024 exploration),P1 projection,1004,0.051934,0.047092,469,11,218,-0.049487,-0.192039,0.093065,0.771439,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,P1 projection,210,0.140383,0.024938,72,11,36,-0.056399,-0.267245,0.154447,0.717791,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),R-props-1,1129,0.088565,0.001585,544,11,251,-0.059952,-0.196545,0.076641,0.824418,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,R-props-1,271,0.112999,0.062121,94,11,49,-0.015563,-0.170338,0.139212,0.586384,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+R1: H1 with 3+ books,R-props-1,129,0.122918,0.077911,3,3,2,0.259271,-2.449850,2.968392,0.360220,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+"R3: H1, high line at BetRivers or BetMGM",R-props-1,102,0.228262,0.029012,0,,0,,,,,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,
+Unders only (2024 exploration),average of every model,1067,0.080071,0.004860,502,11,231,-0.057560,-0.214496,0.099377,0.783578,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,average of every model,204,0.119210,0.071227,76,11,39,-0.031293,-0.199905,0.137319,0.656023,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),average of the 42 models,1067,0.087264,0.002388,496,11,228,-0.057114,-0.218798,0.104569,0.775259,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,average of the 42 models,205,0.132066,0.046646,72,10,38,-0.003656,-0.185083,0.177772,0.517680,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),bayes_od_v1,1091,0.081210,0.003248,495,11,228,-0.060929,-0.210712,0.088855,0.806968,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,bayes_od_v1,213,0.151676,0.013572,76,11,39,-0.031501,-0.192392,0.129391,0.664037,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),bias2,1017,0.077139,0.004933,484,11,221,-0.066990,-0.229280,0.095301,0.810316,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,bias2,198,0.161535,0.020791,70,10,36,-0.029170,-0.205876,0.147536,0.641263,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),blend_oa,1024,0.070574,0.010777,464,11,216,-0.051001,-0.219712,0.117709,0.742075,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,blend_oa,195,0.142415,0.033362,73,10,38,-0.016542,-0.189219,0.156135,0.583367,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),blend_rx,1008,0.073490,0.009699,469,11,220,-0.040589,-0.205401,0.124223,0.702386,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,blend_rx,190,0.132459,0.030688,73,10,39,0.009387,-0.163859,0.182634,0.452568,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),blend_rx2,1020,0.076190,0.008868,474,11,217,-0.064780,-0.223542,0.093982,0.807671,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,blend_rx2,196,0.145958,0.029576,71,11,37,-0.015612,-0.192530,0.161305,0.575970,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),blend_rx3,1012,0.069231,0.017249,472,11,220,-0.047270,-0.209167,0.114626,0.735006,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,blend_rx3,191,0.136284,0.039352,72,10,39,0.023407,-0.147303,0.194117,0.381746,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),blend_rxe3,1035,0.080413,0.004648,495,11,231,-0.047798,-0.197419,0.101823,0.753572,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,blend_rxe3,190,0.141363,0.063040,75,11,40,0.006969,-0.191429,0.205366,0.469581,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),c4,1022,0.074185,0.017619,481,11,222,-0.056091,-0.215731,0.103549,0.774080,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,c4,181,0.126235,0.084294,70,10,38,0.024926,-0.163451,0.213303,0.385742,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),c5,1033,0.074310,0.015527,480,11,219,-0.066908,-0.232820,0.099005,0.804991,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,c5,192,0.149804,0.044575,70,10,38,0.025046,-0.163273,0.213364,0.385179,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),constant_v1,975,0.117201,0.000142,426,11,204,-0.015389,-0.183484,0.152706,0.578771,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,constant_v1,202,0.156468,0.020687,60,11,36,0.131060,-0.042674,0.304794,0.061856,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+K: model at 55%+ and the price beats fair,constant_v1,420,0.065683,0.099487,234,11,119,0.019224,-0.124863,0.163311,0.386168,Inconclusive,old+x,2026+x,1.000000
+Unders only (2024 exploration),elo_v1,1058,0.072063,0.010178,484,11,224,-0.055549,-0.185631,0.074532,0.818108,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,elo_v1,196,0.134974,0.049016,73,11,40,0.033633,-0.176190,0.243457,0.364198,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),game_sim_props,1278,0.052684,0.015901,639,11,307,-0.026757,-0.157218,0.103705,0.671273,Inconclusive,old+x,2026+x,1.000000
+"R3: H1, high line at BetRivers or BetMGM",game_sim_props,106,0.198468,0.025442,2,2,2,0.840395,0.750662,0.930129,0.002675,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,0.441375
+Model at 55%+ (props mix rule),game_sim_props,1226,0.037688,0.056293,565,11,293,0.037564,-0.099866,0.174994,0.278046,Inconclusive,old+x,2026+x,1.000000
+Mo: model at 55%+ and above the price,game_sim_props,1226,0.037688,0.056293,565,11,293,0.037564,-0.099866,0.174994,0.278046,Inconclusive,old+x,2026+x,1.000000
+Unders only (2024 exploration),kalman_gs_v1,1032,0.058213,0.038810,479,11,217,-0.074721,-0.238034,0.088593,0.833988,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,kalman_gs_v1,209,0.146858,0.022251,73,11,38,-0.017310,-0.176879,0.142259,0.593054,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),lgbm,1016,0.070583,0.018158,459,11,212,-0.055386,-0.221838,0.111066,0.762249,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,lgbm,181,0.156960,0.050817,64,10,35,0.033137,-0.168579,0.234853,0.359389,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),mkt,977,0.079598,0.004459,463,11,216,-0.048608,-0.235055,0.137839,0.712915,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,mkt,186,0.134346,0.052469,70,11,35,-0.055520,-0.242884,0.131843,0.737996,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),oa,977,0.072285,0.005222,458,11,214,-0.049079,-0.222967,0.124810,0.728236,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,oa,183,0.133469,0.055384,66,10,34,-0.027338,-0.216368,0.161692,0.624486,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),oa_mkt,985,0.074740,0.004608,458,11,213,-0.053206,-0.223014,0.116602,0.749500,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,oa_mkt,190,0.120697,0.064869,66,10,34,-0.027460,-0.216547,0.161627,0.624983,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),player_sim,1125,0.040799,0.061407,562,11,274,-0.014748,-0.149092,0.119597,0.594142,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,player_sim,238,0.098715,0.091710,88,11,42,-0.097545,-0.271673,0.076583,0.879801,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),player_sim_recalibrated,1235,0.050057,0.039067,636,11,306,-0.023780,-0.142322,0.094762,0.667792,Inconclusive,old+x,2026+x,1.000000
+Unders only (2024 exploration),r_lgbm,1002,0.073622,0.010954,462,11,210,-0.069564,-0.244330,0.105201,0.802018,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,r_lgbm,184,0.138021,0.043498,66,10,33,-0.055639,-0.247616,0.136339,0.735763,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),recalibrated projection,1072,0.068715,0.014914,492,11,229,-0.050187,-0.180324,0.079949,0.794846,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,recalibrated projection,208,0.133582,0.033958,71,11,37,-0.016375,-0.240926,0.208176,0.562918,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),ridge_v1,988,0.073980,0.007266,453,11,205,-0.076185,-0.241976,0.089607,0.834988,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,ridge_v1,191,0.134896,0.041613,66,10,36,0.030755,-0.181453,0.242964,0.375260,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),ridge_v2,981,0.083784,0.002505,466,11,215,-0.057046,-0.228896,0.114804,0.761738,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,ridge_v2,188,0.132807,0.034064,68,10,35,-0.027281,-0.194495,0.139933,0.639695,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),ridge_v2_open,1000,0.070845,0.008744,473,11,216,-0.067415,-0.228617,0.093786,0.813309,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,ridge_v2_open,195,0.102129,0.096967,69,10,35,-0.041378,-0.213847,0.131090,0.699753,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),ridge_v3,982,0.086121,0.001652,476,11,221,-0.054171,-0.228943,0.120601,0.747242,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,ridge_v3,182,0.128501,0.056668,71,10,36,-0.042050,-0.195567,0.111468,0.724566,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),ridge_v3_int,984,0.068961,0.008184,477,11,225,-0.038248,-0.218058,0.141563,0.677143,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,ridge_v3_int,188,0.112538,0.089785,71,10,36,-0.042050,-0.195567,0.111468,0.724566,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),stack_eq_v2,1046,0.065975,0.014813,486,11,226,-0.049417,-0.197051,0.098218,0.763525,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,stack_eq_v2,195,0.122685,0.062482,74,11,40,0.020250,-0.156053,0.196554,0.401598,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),stack_v2,1028,0.083056,0.004052,485,11,226,-0.049266,-0.204903,0.106371,0.751640,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,stack_v2,198,0.123591,0.052373,71,10,38,0.010377,-0.218783,0.239538,0.460326,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),w6,995,0.083265,0.002339,463,11,214,-0.058065,-0.230453,0.114322,0.764880,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,w6,190,0.112049,0.078167,68,10,35,-0.027985,-0.220857,0.164887,0.624876,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),win10,1001,0.076821,0.004786,465,11,210,-0.079520,-0.241085,0.082044,0.850754,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,win10,204,0.155188,0.015785,69,11,33,-0.097302,-0.233203,0.038598,0.929136,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),wins,986,0.082190,0.003030,476,11,222,-0.049071,-0.230125,0.131983,0.720317,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,wins,186,0.114328,0.076787,70,10,36,-0.028365,-0.180810,0.124081,0.658152,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),xgb_huber_oa,1031,0.075027,0.012194,469,11,214,-0.065889,-0.222332,0.090553,0.814933,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,xgb_huber_oa,182,0.140051,0.049224,67,10,36,0.014429,-0.169331,0.198189,0.431474,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),xgb_v1,1034,0.076311,0.009972,473,11,218,-0.055600,-0.226575,0.115374,0.757342,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,xgb_v1,182,0.130063,0.049445,69,10,37,0.012000,-0.166278,0.190278,0.441168,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),xgb_v2,1037,0.075296,0.014967,468,11,217,-0.049867,-0.213307,0.113572,0.743979,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,xgb_v2,193,0.143695,0.045454,66,10,36,0.029316,-0.165202,0.223834,0.370489,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),xgb_v3,1031,0.074763,0.013714,475,11,218,-0.059488,-0.231169,0.112192,0.771032,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,xgb_v3,189,0.128278,0.067566,69,10,37,0.012575,-0.192034,0.217183,0.446246,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),xgb_v3_deep,1039,0.080496,0.007085,491,11,226,-0.060509,-0.231131,0.110114,0.776120,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,xgb_v3_deep,199,0.147232,0.042439,74,10,39,-0.005226,-0.153839,0.143387,0.530833,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),xgb_v3_huber,1030,0.073891,0.014702,476,11,221,-0.049644,-0.211093,0.111805,0.745586,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,xgb_v3_huber,185,0.142962,0.053458,69,10,37,0.012575,-0.164929,0.190079,0.438110,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),xgb_v3_huber_35,1044,0.070880,0.018278,465,11,216,-0.047876,-0.222140,0.126388,0.722946,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,xgb_v3_huber_35,190,0.152122,0.029433,69,10,36,-0.015114,-0.224316,0.194087,0.563106,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),xgb_v3_shallow,1027,0.077629,0.011425,484,11,223,-0.058454,-0.224766,0.107859,0.774147,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,xgb_v3_shallow,181,0.167168,0.039854,70,10,38,0.025037,-0.184518,0.234592,0.396521,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+Unders only (2024 exploration),props mix,236,0.109945,0.096972,181,11,89,-0.026091,-0.261053,0.208871,0.595204,Inconclusive,old+x,2026+x,1.000000
+Unders only (2024 exploration),two thirds of the models,946,0.066718,0.014704,446,11,205,-0.057502,-0.225502,0.110497,0.768356,Inconclusive,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,two thirds of the models,174,0.127970,0.050782,66,10,34,-0.027571,-0.210881,0.155739,0.629259,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,A-1.0 and B-1.1 both,126,0.095890,0.096328,49,10,23,-0.112501,-0.384353,0.159351,0.813184,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+H1: under at the highest line when books differ,projection and player simulator both,137,0.126736,0.019544,61,11,28,-0.133410,-0.444973,0.178153,0.818732,CAN'T TELL — INSUFFICIENT EVIDENCE,old+x,2026+x,1.000000
+All props,"elo_v1 + market, weighted on earlier seasons",698,0.061556,0.082777,478,11,238,0.021951,-0.114884,0.158787,0.364096,Inconclusive,old+x,2026+x,1.000000
+All props,"stack_eq_v2 + market, weighted on earlier seasons",680,0.056439,0.088646,479,11,238,0.020317,-0.121877,0.162510,0.378381,Inconclusive,old+x,2026+x,1.000000
+All props,"A-1.0 and B-1.1 both + market, weighted on earlier seasons",436,0.067371,0.086656,429,11,212,0.018526,-0.153169,0.190220,0.407433,Inconclusive,old+x,2026+x,1.000000
