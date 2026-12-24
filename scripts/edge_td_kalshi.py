@@ -322,6 +322,7 @@ def stage_report() -> None:
     rng = lambda r: "" if r["bets"] < FEW else f"{pct(r['lo'])} to {pct(r['hi'])}"  # noqa: E731
     names = sorted((k.split("|")[0] for k in M if k.endswith("|" + JUDGED)), key=lambda m: (-(M[f"{m}|{JUDGED}"].get("top_test", {}).get("gap") or 0), m))
     top = lambda r: f"{one(r['top'][str(T.TOP_TEST)]['model'])} | {one(r['top'][str(T.TOP_TEST)]['books'])}" if "top" in r else " | "  # noqa: E731
+    gap = lambda w: "" if not w else f"{100 * w['lo']:+.1f} to {100 * w['hi']:+.1f} points"  # noqa: E731
     L = ["# Anytime touchdown for the audit's models at Kalshi's time-stamped prices: results", "",
          "Rules: `docs/edge_audit/anytime_td_kalshi.md`. Written by `scripts/edge_td_kalshi.py report`. Research only, \"yes\" side only, $5 flat, one bet per player and game.", "",
          f"Kalshi markets in the regular seasons: {got['markets']:,}; matched to a player: {got['matched to a player']:,}; with a usable price: {got['with a usable price']:,}.",
@@ -332,7 +333,7 @@ def stage_report() -> None:
     for m in names:
         r = M[f"{m}|{JUDGED}"]
         t, w = r.get("top_test", {}), r.get("top", {}).get(str(T.TOP_TEST))
-        L.append(f"| {m} | {t.get('weeks', 0)} | {top(r)} | {'' if not w else f'{100 * w["lo"]:+.1f} to {100 * w["hi"]:+.1f} points'} | {'' if 'p_holm' not in t else format(t['p_holm'], '.2f')} | {t.get('verdict', 'NOT JUDGED')} | "
+        L.append(f"| {m} | {t.get('weeks', 0)} | {top(r)} | {gap(w)} | {'' if 'p_holm' not in t else format(t['p_holm'], '.2f')} | {t.get('verdict', 'NOT JUDGED')} | "
                  + " | ".join(top(M[f"{m}|{q}"]) for q in BESIDE) + " |")
     L += ["", "## How often the player scored when the chance was in a range (both seasons)", "", "Each cell: players, what was said, what happened. Log loss: lower is better.", "",
           "| Model | " + " | ".join(f"{100 * a:.0f}-{100 * b:.0f}%" for a, b in zip(T.BANDS[:-1], T.BANDS[1:])) + " | Log loss, model | Log loss, Kalshi |", "|---|" + "---|" * (len(T.BANDS) + 1)]
@@ -353,11 +354,11 @@ def stage_report() -> None:
         for m in sorted(names):
             r, d = M[f"{m}|{JUDGED}"][rule], cnt[f"{m}|{JUDGED}"][rule]["smallest_detectable_return"]
             if not r["bets"]:
-                L.append(f"| {m} | 0 |  |  |  |  |  |  | {r['verdict']} |  | 0 | 0 | {short(res['with BetMGM 2025 weeks 16-18'][f'{m}|{JUDGED}'][rule])} |")
+                L.append(f"| {m} | 0 |  |  |  |  |  |  | {r['verdict']} |  | 0 | 0 | {short(res['with BetMGM 2025 weeks 16-18'][m + '|' + JUDGED][rule])} |")
                 continue
             y = r["yes"]
             L.append(f"| {m} | {r['bets']} | {one(y['scored'])} | {one(y['model_said'])} | {one(y['price_needed'])} | {pct(r['roi'])} | {rng(r)} | {'' if r['p_holm'] is None or r['verdict'] != 'NOT SHOWN' and r['verdict'] != 'PASS' else format(r['p_holm'], '.2f')} | "
-                     f"{r['verdict']} | {'' if d is None else f'{100 * d:.0f}%'} | {short(M[f'{m}|2025'][rule])} | {short(M[f'{m}|2026'][rule])} | {short(res['with BetMGM 2025 weeks 16-18'][f'{m}|{JUDGED}'][rule])} |")
+                     f"{r['verdict']} | {'' if d is None else f'{100 * d:.0f}%'} | {short(M[f'{m}|2025'][rule])} | {short(M[f'{m}|2026'][rule])} | {short(res['with BetMGM 2025 weeks 16-18'][m + '|' + JUDGED][rule])} |")
         L.append("")
     L += ["## The model alone, no price condition (not a test)", "", "Every yes the model puts 3%+ above Kalshi's cost. It does not ask for a good price, so it is not one of Will's two-condition rules.", "",
           "| Model | Bets | Scored | Model said | Price needed | Return | 95% range |", "|---|---|---|---|---|---|---|"]

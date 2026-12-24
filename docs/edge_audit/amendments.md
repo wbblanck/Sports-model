@@ -57,3 +57,6 @@ yes-only price, so no model was tested on touchdowns, and the report did not say
 of example games exists for one of them. So the 55 models are 54 different ones; the correction counts 55, which is the stricter count.
 
 **A wrong DraftKings price block, checked 2026-12-23** ([wrong_price_blocks.md](wrong_price_blocks.md)). It moves no judged result by more than 0.95 points in the main tables, and nothing was Validated before or after. The audit's tables stay as run.
+
+**Kalshi touchdown test, 2026-12-24, after its one run.** Four quotation marks in the report writer of `scripts/edge_td_kalshi.py` were changed, because Python 3.11 (the version GitHub's tests use) could not read them. No rule, price, chance or number
+changed, and the changed code writes the same page to the letter. The file therefore no longer matches its fingerprint in `lock_anytime_td_kalshi.json`; the version that ran is in commit 7815694.
