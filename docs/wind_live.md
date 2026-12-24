@@ -1,7 +1,7 @@
 # Live wind unders (unvalidated)
 
 Rules: docs/wind_live_rules.md. **Not validated:** the 2000-2014 test FAILED (docs/wind_totals_report.md). This page records the frozen rule on games after the rules were committed and is graded on final scores.
-Updated 2026-12-23T15:06Z.
+Updated 2026-12-24T13:16Z.
 
 ## Record (official picks, 8 <= forecast wind < 15 knots)
 
@@ -35,6 +35,8 @@ Updated 2026-12-23T15:06Z.
 | 14 | HOU @ WAS | 2026-12-13T18:00Z | 9.25 | 44.5 | -110.0 | DraftKings | 41 | W | 0.9090909090909091 |
 | 15 | CLE @ NYG | 2026-12-20T18:00Z | 8.2 | 40.5 | -107.0 | DraftKings | 34 | W | 0.9345794392523364 |
 | 15 | IND @ TEN | 2026-12-20T18:00Z | 8.4 | 47.5 | -112.0 | DraftKings | 34 | W | 0.8928571428571429 |
+| 16 | HOU @ PHI | 2026-12-25T01:15Z | 9.68 | 35.5 | -107.0 | Draft Kings |  | pending |  |
+| 16 | GB @ CHI | 2026-12-25T18:00Z | 13.35 | 48.5 | -115.0 | Draft Kings |  | pending |  |
 
 ## Descriptive: every recorded outdoor game by forecast bucket (not picks)
 

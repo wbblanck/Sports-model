@@ -374,3 +374,12 @@ run_utc,feed,status,seconds,note
 2026-12-23T15:07:39Z,engine_preview,ok,62.0,
 2026-12-23T15:55:04Z,agreement,ok,10.3,
 2026-12-23T16:31:14Z,agreement,ok,5.8,
+2026-12-24T13:11:53Z,s1_run,ok,109.5,
+2026-12-24T13:11:53Z,s1_grade,ok,0.8,
+2026-12-24T13:11:53Z,mix_run,ok,120.6,
+2026-12-24T13:11:53Z,mix_grade,ok,0.8,
+2026-12-24T13:11:53Z,pinn_board,empty,2.5,"PINNACLE PROPS EMPTY: 0 usable props with 1 game(s) in the next 24 h; the feed sent 218 player-prop entries but none could be read (format change?). 499 NFL entries, categories {'Game Props': 254, 'Pl"
+2026-12-24T13:11:53Z,clv,ok,0.8,
+2026-12-24T13:11:53Z,outliers,ok,17.4,
+2026-12-24T13:11:53Z,wind,ok,2.2,
+2026-12-24T13:11:53Z,wind_rain,ok,2.1,

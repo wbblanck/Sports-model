@@ -1,7 +1,7 @@
 # Live wind-and/or-rain unders C1 (unvalidated)
 
 Rules: docs/wind_rain_rules.md. **Not validated.** The rule comes from market-hawk's own look at 2018-2024, which is exploratory. This page records it on games after the rules were committed and grades final scores.
-Updated 2026-12-23T15:06Z.
+Updated 2026-12-24T13:16Z.
 
 ## Record (official picks: forecast wind >= 15 mph or rain/snow >= 1.0 mm)
 
@@ -30,6 +30,8 @@ Updated 2026-12-23T15:06Z.
 | 14 | CHI @ MIA | 2026-12-13T18:00Z | 15.95 | 0.0 | wind | yes | 39.5 | -107.0 | 52 | L | -1.0 |
 | 14 | PIT @ JAX | 2026-12-15T01:15Z | 4.92 | 3.3 | rain | no | 37.5 | -108.0 | 36 | W | 0.9259259259259259 |
 | 15 | NE @ KC | 2026-12-22T01:15Z | 19.3 | 0.0 | wind | no | 36.5 | -101.0 | 43 | L | -1.0 |
+| 16 | HOU @ PHI | 2026-12-25T01:15Z | 11.12 | 5.0 | rain | yes | 35.5 | -107.0 |  | pending |  |
+| 16 | GB @ CHI | 2026-12-25T18:00Z | 15.35 | 0.0 | wind | yes | 48.5 | -115.0 |  | pending |  |
 
 ## Descriptive: every recorded outdoor game, flagged or not (not picks)
 

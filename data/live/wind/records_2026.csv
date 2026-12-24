@@ -197,3 +197,5 @@ run_utc,game_id,week,kickoff_utc,away_team,home_team,stadium_id,roof,forecast_kn
 2026-12-20T17:54Z,2026_15_IND_TEN,15,2026-12-20T18:00Z,IND,TEN,NAS00,outdoors,8.4,moderate 8-15,under,DraftKings,47.5,-107.0,-112.0,47.5,
 2026-12-20T17:54Z,2026_15_ATL_WAS,15,2026-12-20T18:00Z,ATL,WAS,WAS00,outdoors,6.45,calm <8,,DraftKings,43.5,-109.0,-110.0,43.5,
 2026-12-20T21:34Z,2026_15_NE_KC,15,2026-12-22T01:15Z,NE,KC,KAN00,outdoors,16.77,strong 15+,,DraftKings,36.5,-119.0,-101.0,36.5,
+2026-12-24T13:16Z,2026_16_HOU_PHI,16,2026-12-25T01:15Z,HOU,PHI,PHI00,outdoors,9.68,moderate 8-15,under,Draft Kings,35.5,-112.0,-107.0,35.5,
+2026-12-24T13:16Z,2026_16_GB_CHI,16,2026-12-25T18:00Z,GB,CHI,CHI98,outdoors,13.35,moderate 8-15,under,Draft Kings,48.5,-104.0,-115.0,48.5,
