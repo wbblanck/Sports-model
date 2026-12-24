@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HOME = ROOT / "data" / "live" / "model_forecasts"
 KEY = ["market", "game_id", "player_id", "line"]
 WHO = ["market", "game_id", "player_id", "model"]
-CHANCE = {"pass_td": 1.5, "pass_int": 0.5}
+CHANCE = {"pass_td": 1.5, "pass_int": 0.5, "tds": 0.5}
 
 
 def own_line(d: pl.DataFrame) -> pl.DataFrame:

@@ -2153,11 +2153,17 @@ def tabpfn_forecasts(folder: Path) -> tuple[pl.DataFrame, dict | None]:
 
 
 def model_forecasts(folder: Path) -> tuple[pl.DataFrame, dict | None]:
-    """Newest week's own line of every quick model (scripts/model_forecasts.py) and its record; empty if none yet."""
+    """Newest week's own line of every model (scripts/model_forecasts.py) and its record; empty if none yet. Where the retrained Market Hawk models have
+    forecasts of the week (scripts/mh_training_week.py), they and the average made with them take the place of the first versions."""
     dirs = sorted(d for d in folder.glob("*_w*") if (d / "forecasts.parquet").exists()) if folder.exists() else []
     if not dirs:
         return pl.DataFrame(), None
-    return pl.read_parquet(dirs[-1] / "forecasts.parquet"), _json(dirs[-1] / "manifest.json")
+    fc, man = pl.read_parquet(dirs[-1] / "forecasts.parquet"), _json(dirs[-1] / "manifest.json")
+    if (dirs[-1] / "retrained.parquet").exists():
+        new, more = pl.read_parquet(dirs[-1] / "retrained.parquet"), _json(dirs[-1] / "retrained.json")
+        fc = pl.concat([fc.filter(~pl.col("model").is_in(new["model"].unique().to_list())), new.select(fc.columns)])
+        man = man | {"models": sorted({*man["models"], *more["models"]}), "retrained": more}
+    return fc, man
 
 
 TABPFN_MARKETS = (("pass_att", "Pass attempts", "TabPFN"), ("rush_att", "Rush attempts", "TabPFN"))
