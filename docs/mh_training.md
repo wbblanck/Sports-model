@@ -136,6 +136,28 @@ before and a return on a few hundred bets moves by 10 points or more by luck, so
 | lgbm | -1.03% | -1.28 to -0.79 | over 99.9% |
 | r_lgbm | -0.56% | -0.74 to -0.37 | over 99.9% |
 
+### 8 slow models, same seasons (run once, 2026-12-24)
+`data/backtests/mh_training_slow.json`. 12 props where an old forecast exists: score 0.46% lower (better), range 0.34 to 0.57.
+
+| Model | Change in score | 95% range | On the three longest plays, against retrained ridge_v3 |
+|---|---|---|---|
+| tabpfn_v2 | -0.91% | -1.06 to -0.74 | -0.40% (-0.74 to -0.08) |
+| tft_v1 | +0.04% | +0.01 to +0.06 | -0.13% (-0.46 to +0.20) |
+| c1 | -0.42% | -0.58 to -0.26 | -0.40% (-0.61 to -0.19) |
+| c2 | -0.54% | -0.70 to -0.37 | -0.32% (-0.63 to -0.02) |
+| c3 | -0.44% | -0.58 to -0.30 | -0.49% (-0.73 to -0.25) |
+| c6 | -0.58% | -0.78 to -0.39 | -0.34% (-0.57 to -0.11) |
+| r_tft | -0.28% | -0.38 to -0.18 | -0.30% (-0.51 to -0.10) |
+| r_lgbm_tft | -0.52% | -0.68 to -0.36 | -0.30% (-0.52 to -0.08) |
+
+- TabPFN's classifier was chosen for all three small counts on 2019-2021. On 2024-2026 it changes tabpfn_v2 by -3.61% on anytime touchdowns, -6.96% on interceptions and -0.33% on passing touchdowns.
+- Limits of that: tabpfn_v2's gain is mostly interceptions and touchdowns (six of its 12 props are unchanged by design), and 2025 shows none (2024 0.92%, 2025 0.00%, 2026 1.82%). The passing touchdown range includes zero. Its
+  touchdown forecast is steady now but still 4% to 18% low each season (0.28 to 0.30 a player against 0.31 to 0.36); interceptions run 3% to 16% high, about like ridge_v3.
+- The level step made tabpfn_v2 worse on passing attempts (+0.29%, range 0.08 to 0.50), and tft_v1 slightly worse on passing attempts, completions and receptions (each range includes zero, the average over 12 props does not).
+- **tft_v1 on the 12 older props keeps its old version.** This was decided after seeing the result: only the level step was new for it. The other seven move to the new training.
+- Holm over the 8 models (worked out by hand from the saved p-values): the seven better ones stand, and so does tft_v1 being worse.
+- All eight now have forecasts for longest reception, rush and completion, 2019-2026.
+
 ### Wind missing in 2026 weeks 5-15 (first port, 105 outdoor games)
 24 of the 35 models use the weather columns. With the recorded wind put back, the average forecast of the 35 models moved by:
 passing touchdowns +4.7%, anytime touchdown +3.4%, longest rush -2.9%, interceptions -1.8%, passing + rushing yards -1.2%, longest reception +1.2%, longest completion -1.1%, rushing + receiving yards -1.0%, completions -1.0%,
@@ -164,3 +186,5 @@ A fresh reviewer (2026-12-24) rebuilt ridge_v3 and xgb_v3 forecasts of 2025 from
 gain does not come from the recorded wind: 0.50% on 2024-2025, 0.45% indoors, 0.48% on games whose weather was never missing. It found wrong counts in this file, now corrected. One caution: the
 spread of count props is picked from a coarse grid shared by old and new; a finer one makes the gain 0.48% overall and can move a single count pair by 0.3 points. Not checked: whether every upstream input is strictly from before the game
 (shared by old and new training).
+A second fresh reviewer (same day) checked the slow models: row order, no later games in training, and three pairs rescored with its own code (-3.61%, -6.95% and -0.18%, as here). It asked for the limits listed under the slow models. Not
+checked: refitting TabPFN or the transformer.
