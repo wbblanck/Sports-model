@@ -44,8 +44,8 @@ function helmet(g, team, x, y, z, left) { const [, , h, t] = kit(team), C = {H: 
 /* ---- the saved games: eight characters a play (replays.pack) ---- */
 const num = c => c - (c > 92 ? 36 : 35);
 function read(s) {
-  const P = []; for (let i = 0; i < s.length; i += 8) { const n = k => num(s.charCodeAt(i + k)), sp = n(2) * 91 + n(3), one = Math.floor(sp / 100), kf = n(5), tail = n(6) * 91 + n(7), pt = tail % 18, w = Math.floor(one / 5);
-    P.push({sec: n(0) * 91 + n(1), q: (w >> 1) + 1, side: w & 1, down: one % 5 + 1, yl: sp % 100, togo: n(4), kind: (kf >> 2) - 3, td: (kf & 3) === 1, lost: (kf & 3) === 2, good: (kf & 3) === 3, gain: Math.floor(tail / 18) - 40, h: pt > 8 ? pt - 9 : 0, a: pt > 8 ? 0 : pt}); }
+  const P = []; for (let i = 0; i < s.length; i += 9) { const n = k => num(s.charCodeAt(i + k)), sp = n(2) * 91 + n(3), one = Math.floor(sp / 100), kf = n(5), tail = n(6) * 91 + n(7), pt = tail % 18, w = Math.floor(one / 5);
+    P.push({sec: n(0) * 91 + n(1), q: (w >> 1) + 1, side: w & 1, down: one % 5 + 1, yl: sp % 100, togo: n(4), kind: (kf >> 2) - 3, td: (kf & 3) === 1, lost: (kf & 3) === 2, good: (kf & 3) === 3, gain: Math.floor(tail / 18) - 40, who: n(8), h: pt > 8 ? pt - 9 : 0, a: pt > 8 ? 0 : pt}); }
   let h = 0, a = 0; P.forEach(p => { p.h0 = h; p.a0 = a; h += p.h; a += p.a; p.h1 = h; p.a1 = a; }); return P;
 }
 /* the field runs 0 to 120, end zones included. The visitors go right, the home team left */
@@ -55,7 +55,9 @@ const spot = (p, n) => p.yl === 50 ? "the 50" : `${n[p.yl > 50 === !!p.side ? 0 
 const clock = p => { const s = p.q > 4 ? p.sec : p.sec - (4 - p.q) * 900, t = Math.max(0, Math.min(900, Math.round(s))); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
 const rnd = seed => () => { seed = seed + 0x6d2b79f5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
-function said(p, n, G) {
+/* a player's last name: Kenneth Walker III is Walker, Amon-Ra St. Brown is St. Brown */
+const last_ = s => s.replace(/ (Jr\.|Sr\.|II|III|IV|V)$/, "").replace(/^\S+ /, "");
+function said(p, n, men) {
   const me = n[p.side ? 0 : 1], them = n[p.side ? 1 : 0], y = Math.abs(p.gain), yd = y ? `${y} yard${y === 1 ? "" : "s"}` : "no gain";
   if (p.kind === -1) return `${me} return the kick for a touchdown`;
   if (p.kind === 1) return p.td ? `${them} return the punt for a touchdown` : `${me} punt`;
@@ -64,10 +66,41 @@ function said(p, n, G) {
   if (p.lost || p.td && (p.side ? p.h : p.a)) return `${me} fumble, ${them} ${p.td ? "score" : "recover"}`;
   if (!p.td && (p.side ? p.h : p.a)) return `${me} tackled in the end zone, safety`;
   if (p.kind === 10) return `Penalty, ${yd} ${p.gain < 0 ? "back" : "forward"}`;
-  const w = {[-3]: "spike the ball", [-2]: "kneel", 3: "run", 4: "quarterback runs", 5: "sacked", 6: "pass", 7: "pass, incomplete"}[p.kind];
-  return `${me} ${w}${[3, 4, 6].includes(p.kind) ? (p.td ? `, ${yd}, touchdown` : p.gain < 0 ? `, loss of ${y}` : `, ${yd}`) : p.kind === 5 && y ? `, loss of ${y}` : ""}`;
+  const M = men[p.side ? 0 : 1], one = last_(M[p.who][0]), qb = last_(M[0][0]);
+  const w = {[-3]: `${qb} spikes the ball`, [-2]: `${qb} kneels`, 3: `${one} runs`, 4: `${qb} runs`, 5: `${qb} sacked`, 6: `${qb} to ${one}`, 7: `${qb} to ${one}, incomplete`}[p.kind];
+  return `${w}${[3, 4, 6].includes(p.kind) ? (p.td ? `${y ? `, ${yd}` : ""}, touchdown` : p.gain < 0 ? `, loss of ${y}` : `, ${yd}`) : p.kind === 5 && y ? `, loss of ${y}` : ""}`;
 }
 const banner = p => { const o = p.side ? p.h : p.a; return p.td ? "Touchdown!" : p.kind === 2 ? (p.good ? "Field goal!" : "No good") : p.kind === 8 ? "Intercepted!" : o ? "Safety!" : p.lost ? "Fumble!" : p.kind === 5 ? "Sacked!" : p.kind > 2 && p.kind < 8 && p.down === 4 && p.gain < p.togo ? "Stopped!" : p.kind > 2 && p.kind < 7 && p.gain >= 20 ? p.gain + " yards!" : ""; };
+
+/* ---- the box score: each play counted for the player the simulator gave it to. Index 0 is the visitors, 1 the home team ---- */
+function tally(P) {
+  const T = [0, 1].map(() => ({pass: {}, rush: {}, rec: {}, lost: {}, kick: {made: 0, tries: 0, long: 0, xp: 0}}));
+  const add = (o, i, v) => { const r = o[i] = o[i] || {n: 0, c: 0, y: 0, td: 0, int: 0, sk: 0, long: null}; for (const k in v) r[k] = k === "long" ? r.long === null ? v.long : Math.max(r.long, v.long) : r[k] + v[k]; };
+  for (const p of P) {
+    const t = T[p.side ? 0 : 1], td = p.td && (p.side ? p.a : p.h) ? 1 : 0, y = p.gain, k = p.kind, got = p.a ? 0 : 1;
+    if (k === 3 || k === 4) add(t.rush, p.who, {n: 1, y, td, long: y});
+    if (k === -2) add(t.rush, 0, {n: 1, y: -1, long: -1});
+    if (k === 5) add(t.pass, 0, {sk: 1});
+    if (k > 5 && k < 9) { add(t.pass, 0, {n: 1, c: k === 6 ? 1 : 0, y: k === 6 ? y : 0, td, int: k === 8 ? 1 : 0}); add(t.rec, p.who, k === 6 ? {n: 1, c: 1, y, td, long: y} : {n: 1}); }
+    if (k > 2 && k < 7 && (p.lost || p.td && !td)) t.lost[k === 3 || k === 6 ? p.who : 0] = (t.lost[k === 3 || k === 6 ? p.who : 0] || 0) + 1;
+    if (k === 2) { t.kick.tries++; if (p.good) { t.kick.made++; t.kick.long = Math.max(t.kick.long, p.yl + 18); } }
+    if (p.td && (p.a || p.h) === 7) T[got].kick.xp++;
+  }
+  return T;
+}
+function sheet(T, men, foot, name, team, score) {                          // one team's tables, in the page's own table style
+  const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), sum = (R, k) => R.reduce((s, r) => s + r[k], 0), top = R => Math.max(...R.map(r => r.long === null ? -99 : r.long));
+  const part = (h, cols, o, cells, by) => { const ids = Object.keys(o).filter(i => o[i].n || o[i].sk).sort((a, b) => by(o[b]) - by(o[a]) || o[b].n - o[a].n), R = ids.map(i => o[i]); if (!R.length) return "";
+    const tr = (n, r, c = "") => `<tr${c}><th scope="row" class="l">${n}</th>${cells(r).map(v => `<td>${v < 0 ? "−" + -v : v}</td>`).join("")}</tr>`, all = {n: sum(R, "n"), c: sum(R, "c"), y: sum(R, "y"), td: sum(R, "td"), int: sum(R, "int"), sk: sum(R, "sk"), long: top(R)};
+    return `<div class="tbl${cols.length > 4 ? " few" : ""}"><table><thead><tr><th scope="col" class="l">${h}</th>${cols.map(c => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${ids.map(i => tr(`${esc(men[i][0])} <span>${esc(men[i][1])}</span>`, o[i])).join("")}${R.length > 1 ? tr("Team", all, ' class="all"') : ""}</tbody></table></div>`; };
+  const long = r => r.long === null || r.long < -90 ? "" : r.long, k = T.kick, lost = Object.keys(T.lost).map(i => esc(men[i][0]) + (T.lost[i] > 1 ? ` ${T.lost[i]}` : ""));
+  return `<section><div class="rgh"><i class="tl ${team}" aria-hidden="true"></i><h2>${esc(name)}</h2><b>${score}</b></div>`
+    + part("Passing", ["Passes", "Yards", "TD", "Int", "Sacks"], T.pass, r => [`${r.c}/${r.n}`, r.y, r.td, r.int, r.sk], r => r.y)
+    + part("Rushing", ["Carries", "Yards", "TD", "Long"], T.rush, r => [r.n, r.y, r.td, long(r)], r => r.y)
+    + part("Receiving", ["Caught", "Yards", "TD", "Long"], T.rec, r => [`${r.c}/${r.n}`, r.y, r.td, long(r)], r => r.y)
+    + (k.tries || k.xp ? `<div class="tbl few feet"><table><thead><tr><th scope="col" class="l">Kicking</th><th scope="col">Field goals</th><th scope="col">Long</th><th scope="col">Extra points</th></tr></thead><tbody><tr><th scope="row" class="l">${foot ? `${esc(foot)} <span>K</span>` : "Team"}</th><td>${k.made}/${k.tries}</td><td>${k.made ? k.long : ""}</td><td>${k.xp}</td></tr></tbody></table></div>` : "")
+    + (lost.length ? `<p class="nt">Fumbles lost: ${lost.join(", ")}</p>` : "") + "</section>";
+}
 
 /* ---- the game cut into scenes: the plays that matter are played out, the rest are marched through ---- */
 function cut(P) {
@@ -135,7 +168,7 @@ const tune = a => a.forEach((f, i) => setTimeout(() => beep(f, .13), i * 110));
 
 /* ================================================================ one screen ================================================================ */
 function mount(box, nick) {
-  const $ = q => box.querySelector(q), cv = $("canvas"), g = cv.getContext("2d"), go = $("[data-go]"), skip = $("[data-skip]"), snd = $("[data-sound]"), pick = $("[data-sel=game]"), live = $("[aria-live]");
+  const $ = q => box.querySelector(q), cv = $("canvas"), g = cv.getContext("2d"), go = $("[data-go]"), skip = $("[data-skip]"), snd = $("[data-sound]"), pick = $("[data-sel=game]"), live = $("[aria-live]"), sheets = $("[data-box]");
   let W = 0, H = 0, YD = 7, F0 = 0, FH = 0, turf, crowd, G, N, P, S, at = -1, st, t0 = 0, spent = 0, mode = "title", raf = 0, cam = 60, run = -1, view = null, last = 0;
   const order = {};                                                        // each game's runs come round in the saved order, from a random start
   const lane = y => F0 + 8 + y / 53 * (FH - 16);
@@ -165,7 +198,7 @@ function mount(box, nick) {
     write(g, big ? N[0] : G.away, 10, 5, "#f3f6fa", big ? 2 : 1); write(g, big ? N[1] : G.home, W - 10, 5, "#f3f6fa", big ? 2 : 1, 1);
     const sz = big ? 3 : 2, ax = big ? m - 62 : 10, hx = big ? m + 62 : W - 10, sy = big ? 5 : 16; write(g, String(a), ax, sy, "#ffd23f", sz, big ? 1 : 0); write(g, String(h), hx, sy, "#ffd23f", sz, big ? 0 : 1);
     if (p) { const q = p.q > 4 ? "OT" : ORD[p.q]; write(g, `${q} ${clock(p)}`, m, 5, "#f3f6fa", 1, .5); if (p.kind > 0) write(g, `${ORD[p.down]} & ${p.togo >= p.yl ? "goal" : p.togo}`, m, 16, "#b9c4d2", 1, .5); g.fillStyle = "#ffd23f"; const bx = has ? (big ? W - 16 - len(N[1], 2) - 6 : W - 17 - len(G.home)) : (big ? 16 + len(N[0], 2) : 14 + len(G.away)), by = big ? 9 : 6; g.fillRect(bx, by, 5, 5); }
-    if (msg) { const s = len(msg) > W - 12 ? msg.replace(/ yards?/g, "").replace(/touchdown/, "TD") : msg; write(g, s, m, H - 12, "#f3f6fa", 1, .5); }
+    if (msg) { let s = msg; for (const [a, b] of [[/ yards?|, no gain$/g, ""], [/touchdown/, "TD"], [/^(.+) to (.+), incomplete$/, "$1 misses $2"], [N[0], G.away], [N[1], G.home], [/loss of /, "-"], [/,/g, ""]]) if (len(s) > W - 12) s = s.replace(a, b); write(g, s, m, H - 12, "#f3f6fa", 1, .5); }
   }
   function loud_(s, u) { if (!s) return; const z = len(s, W > 300 ? 5 : 3) < W - 12 ? (W > 300 ? 5 : 3) : 2, y = F0 + FH / 2 - 4 * z, h = 7 * z + 12; g.fillStyle = "#05070c"; g.fillRect(0, y - 6, W, h); g.fillStyle = "#ffd23f"; g.fillRect(0, y - 8, W, 2); g.fillRect(0, y - 6 + h, W, 2); write(g, s, W / 2 + (still.matches ? 0 : (1 - Math.min(1, u * 6)) * W), y, "#fff", z, .5); }
 
@@ -180,7 +213,7 @@ function mount(box, nick) {
     const Z = P[P.length - 1], ot = Z.q > 4, qs = ot ? 5 : 4, big = W > 300, line = [0, 1].map(i => Array.from({length: qs}, (_, k) => P.filter(p => p.q === k + 1).reduce((s, p) => s + (i ? p.h : p.a), 0)));
     g.fillStyle = "#05070c"; g.fillRect(0, 0, W, H); const z = big ? 2 : 1, y = big ? 86 : 92, x0 = big ? 50 : 10, end = W - x0, col = k => end - (big ? 50 : 34) - (qs - 1 - k) * (big ? 40 : ot ? 21 : 25); write(g, "Final", W / 2, big ? 16 : 36, "#fff", big ? 5 : 4, .5);
     for (let k = 0; k < qs; k++) write(g, k > 3 ? "OT" : String(k + 1), col(k), y - (big ? 12 : 14), "#98a4b4", 1, 1);
-    [0, 1].forEach(i => { const v = i ? Z.h1 : Z.a1, o = i ? Z.a1 : Z.h1, b = y + 6 + i * (big ? 44 : 34), c = v >= o ? "#fff" : "#98a4b4"; helmet(g, i ? G.home : G.away, x0, b - (big ? 6 : 3), big ? 2 : 1); write(g, big ? N[i] : i ? G.home : G.away, x0 + (big ? 50 : 26), b, c, big ? 2 : 1); line[i].forEach((q, k) => write(g, String(q), col(k), b, c, z, 1)); write(g, String(v), end, b - (big ? 4 : 4), v >= o ? "#ffd23f" : c, big ? 3 : 2, 1); });
+    [0, 1].forEach(i => { const v = i ? Z.h1 : Z.a1, o = i ? Z.a1 : Z.h1, b = y + 6 + i * (big ? 44 : 34), c = v >= o ? "#fff" : "#98a4b4"; helmet(g, i ? G.home : G.away, x0, b - (big ? 6 : 3), big ? 2 : 1); write(g, i ? G.home : G.away, x0 + (big ? 50 : 26), b, c, big ? 2 : 1); line[i].forEach((q, k) => write(g, String(q), col(k), b, c, z, 1)); write(g, String(v), end, b - (big ? 4 : 4), v >= o ? "#ffd23f" : c, big ? 3 : 2, 1); });
     g.fillStyle = "#374459"; g.fillRect(x0, y + (big ? 35 : 26), end - x0, 1);
   }
 
@@ -188,7 +221,7 @@ function mount(box, nick) {
   const HOLD = 700, STEP = 75, SNAP = 170;
   const span = s => s.t === "march" ? (still.matches ? 500 : SNAP + 160 + STEP * s.ps.length) : s.t === "punt" ? (still.matches ? 400 : 700) : (still.matches ? 0 : s.stage.dur) + (banner(s.p) ? HOLD + (s.p.td ? 600 : 0) : 250);
   function enter(k) { at = k; if (k >= S.length) return done(); const s = S[k]; if (s.p) s.stage = s.stage || stage(s, run * 1000 + s.i + 1); t0 = last; spent = 0; s.said = 0; if (s.t === "play") beep(220, .05); }
-  function tell(s) { if (s.said) return; s.said = 1; const b = banner(s.p); if (b) { live.textContent = `${said(s.p, N)}. ${N[0]} ${s.p.a1}, ${N[1]} ${s.p.h1}.`; if (s.p.td) { tune([392, 523, 659, 784]); roar(1.6); } else if (s.p.good) { tune([523, 659]); roar(.9); } else beep(180, .25, "sawtooth", .04, 90); } }
+  function tell(s) { if (s.said) return; s.said = 1; const b = banner(s.p); if (b) { live.textContent = `${said(s.p, N, G.players)}. ${N[0]} ${s.p.a1}, ${N[1]} ${s.p.h1}.`; if (s.p.td) { tune([392, 523, 659, 784]); roar(1.6); } else if (s.p.good) { tune([523, 659]); roar(.9); } else beep(180, .25, "sawtooth", .04, 90); } }
   function frame(now) {
     const s = S[at], u = spent;
     if (s.t === "march") {
@@ -196,7 +229,7 @@ function mount(box, nick) {
       look(lerp(cam, x + d * 4, still.matches ? 1 : .16)); field(0, now); const leg = still.matches ? 0 : Math.floor(now / 90), go_ = n > 1 && !still.matches, draw = [];
       [...LINE, 6, 46].forEach((y, j) => draw.push([y, O, x - d * (j > 4 ? 1 : 1.4), d < 0, j, 1])); draw.push([26.8, O, x - d * 4, d < 0, 2, 1], [29, O, x - d * 8, d < 0, 1, 1]); [18, 21.8, 25.2, 28.6, 32, 35.6].forEach((y, j) => draw.push([y, E, x + d * 1.6, d > 0, j + 1, 0])); [6, 16, 26, 37, 46].forEach((y, j) => draw.push([y, E, x + d * (j & 1 ? 5.5 : 9), d > 0, j, 0]));
       draw.sort((a, b) => a[0] - b[0]).forEach(([y, t, a, l, c]) => man(t, t === G.away, a, lane(y), go_ ? (leg + c & 1 ? "run0" : "run1") : "set", l, c & 3)); pig(sx(x), lane(26.8) - 2); post();
-      const y = Math.round((X(q) - X(s.ps[0])) * d); board(p, p.h1, p.a1, n > 1 ? `${N[s.side ? 0 : 1]} drive, ${i + 1} play${i ? "s" : ""}, ${y} yard${y === 1 ? "" : "s"}` : said(p, N)); return;
+      const y = Math.round((X(q) - X(s.ps[0])) * d); board(p, p.h1, p.a1, n > 1 ? `${N[s.side ? 0 : 1]} drive, ${i + 1} play${i ? "s" : ""}, ${y} yard${y === 1 ? "" : "s"}` : said(p, N, G.players)); return;
     }
     const p = s.p, z = s.stage, len_ = still.matches ? 0 : s.t === "punt" ? 700 : z.dur, v = still.matches ? 1 : Math.min(1, u / len_), over = v >= 1, d = z.d, O = p.side ? G.away : G.home, E = p.side ? G.home : G.away;
     let cx = z.cam[z.cam.length - 1][1]; for (let i = 1; i < z.cam.length; i++) if (v <= z.cam[i][0]) { cx = lerp(z.cam[i - 1][1], z.cam[i][1], (v - z.cam[i - 1][0]) / (z.cam[i][0] - z.cam[i - 1][0])); break; }
@@ -209,7 +242,7 @@ function mount(box, nick) {
     const where = b => { if (b[1]) { const q = along(b[1].k, v); return [q[0] + .5, q[1], 6]; } return [b[2], b[3], b[4]]; }, w0 = where(b0); let bx = w0;
     if (b1 && (!b0[1] || z.arc && b0[0] >= z.arc[0] - .001)) { const e = b1[1] ? (() => { const q = along(b1[1].k, b1[0]); return [q[0], q[1], 8]; })() : where(b1), f0 = b0[1] ? (() => { const q = along(b0[1].k, b0[0]); return [q[0], q[1], 12]; })() : w0, m = (v - b0[0]) / (b1[0] - b0[0]); bx = [lerp(f0[0], e[0], m), lerp(f0[1], e[1], m), lerp(f0[2], e[2], m) + (z.arc && b0[0] >= z.arc[0] - .001 && b1[0] <= z.arc[1] + .001 ? Math.sin(Math.PI * m) * z.arc[2] : 0)]; if (bx[2] > 10) { g.fillStyle = "#174d21"; g.fillRect(sx(z.x0 + d * bx[0]) - 2, Math.round(lane(bx[1])), 5, 2); } }
     pig(sx(z.x0 + d * bx[0]), lane(bx[1]) - bx[2]); post();
-    board(p, over ? p.h1 : p.h0, over ? p.a1 : p.a0, over ? said(p, N) : s.t === "punt" ? `${N[p.side ? 0 : 1]} punt` : `${N[p.side ? 0 : 1]} ball, ${spot(p, N)}`);
+    board(p, over ? p.h1 : p.h0, over ? p.a1 : p.a0, over ? said(p, N, G.players) : s.t === "punt" ? `${N[p.side ? 0 : 1]} punt` : `${N[p.side ? 0 : 1]} ball, ${spot(p, N)}`);
     if (over) { tell(s); if (s.t === "play") loud_(banner(p), (u - len_) / HOLD); }
   }
   function tick(now) {
@@ -217,11 +250,11 @@ function mount(box, nick) {
     spent += Math.min(60, now - (last || now)); last = now; if (spent >= span(S[at])) enter(at + 1); if (mode !== "on") return; frame(now); raf = requestAnimationFrame(tick);
   }
   const label = s => { go.textContent = s; };
-  function start() { const n = G.runs.length; order[G.id] = order[G.id] === undefined ? Math.floor(Math.random() * n) : (order[G.id] + 1) % n; run = order[G.id]; P = read(G.runs[run]); S = cut(P); mode = "on"; last = 0; cam = X(P[0]); live.textContent = `${N[0]} at ${N[1]}, simulated game`; enter(0); label("Pause"); skip.hidden = false; beep(880, .3, "square", .03, 820); raf = raf || requestAnimationFrame(tick); }
+  function start() { const n = G.runs.length; order[G.id] = order[G.id] === undefined ? Math.floor(Math.random() * n) : (order[G.id] + 1) % n; run = order[G.id]; P = read(G.runs[run]); S = cut(P); mode = "on"; sheets.hidden = true; last = 0; cam = X(P[0]); live.textContent = `${N[0]} at ${N[1]}, simulated game`; enter(0); label("Pause"); skip.hidden = false; beep(880, .3, "square", .03, 820); raf = raf || requestAnimationFrame(tick); }
   function hold() { mode = "held"; label("Resume"); }
-  function done() { mode = "final"; skip.hidden = true; label("Play again"); final(); const Z = P[P.length - 1]; live.textContent = `Final. ${N[0]} ${Z.a1}, ${N[1]} ${Z.h1}.`; tune([523, 494, 440, 392]); alt(); }
+  function done() { mode = "final"; skip.hidden = true; label("Play again"); final(); const Z = P[P.length - 1], T = tally(P); sheets.innerHTML = [0, 1].map(i => sheet(T[i], G.players[i], G.kickers[i], N[i], i ? G.home : G.away, i ? Z.h1 : Z.a1)).join(""); sheets.hidden = false; live.textContent = `Final. ${N[0]} ${Z.a1}, ${N[1]} ${Z.h1}.`; tune([523, 494, 440, 392]); alt(); }
   const alt = () => cv.setAttribute("aria-label", mode === "final" ? live.textContent : `${N[0]} at ${N[1]}. The ${N[0]} win ${Math.round(G.win[0] * 100)}% and the ${N[1]} ${Math.round(G.win[1] * 100)}% of ${D.sims.toLocaleString("en-US")} simulated games.`);
-  function choose() { G = D.games.find(q => q.id === pick.value) || D.games[0]; N = [nick[G.away], nick[G.home]]; turf = null; mode = "title"; skip.hidden = true; label("Play"); live.textContent = ""; if (size()) title(); alt(); }
+  function choose() { G = D.games.find(q => q.id === pick.value) || D.games[0]; N = [nick[G.away], nick[G.home]]; turf = null; mode = "title"; sheets.hidden = true; skip.hidden = true; label("Play"); live.textContent = ""; if (size()) title(); alt(); }
   function paint() { if (!size()) return; if (mode === "title") title(); else if (mode === "final") final(); else frame(performance.now()); }
   go.onclick = () => { if (ac && ac.state === "suspended") ac.resume(); if (mode === "on") hold(); else if (mode === "held") { mode = "on"; last = 0; label("Pause"); raf = raf || requestAnimationFrame(tick); } else start(); };
   cv.onclick = () => go.click();
@@ -229,7 +262,7 @@ function mount(box, nick) {
   snd.onclick = () => { loud = !loud; if (loud && !ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (loud) ac.resume(); snd.setAttribute("aria-pressed", String(loud)); beep(660, .1); };
   document.addEventListener("visibilitychange", () => document.hidden && mode === "on" && hold());
   choose();
-  return {paint, choose, get id() { return G.id; }, debug: {read, cut, stage, X, jump: (r, k, f) => { run = r; P = read(G.runs[r]); S = cut(P); mode = "held"; enter(k); const s = S[k]; spent = f * span(s); cam = s.p ? X(s.p) : X(s.ps[0]); for (let i = 0; i < 40; i++) frame(1000); return s; }, scenes: r => cut(read(G.runs[r])).map(s => [s.t, s.p ? s.p.kind + (s.p.td ? " td" : s.p.lost ? " lost" : "") + " " + s.p.gain : s.ps.length]), time: r => { const o = run; run = r; const a = cut(read(G.runs[r])); a.forEach(s => { if (s.p) s.stage = stage(s, r * 1000 + s.i + 1); }); run = o; return a.reduce((t, s) => t + span(s), 0) / 1000; }}};
+  return {paint, choose, get id() { return G.id; }, debug: {read, cut, tally, stage, X, jump: (r, k, f) => { run = r; P = read(G.runs[r]); S = cut(P); mode = "held"; enter(k); const s = S[k]; spent = f * span(s); cam = s.p ? X(s.p) : X(s.ps[0]); for (let i = 0; i < 40; i++) frame(1000); return s; }, scenes: r => cut(read(G.runs[r])).map(s => [s.t, s.p ? s.p.kind + (s.p.td ? " td" : s.p.lost ? " lost" : "") + " " + s.p.gain : s.ps.length]), time: r => { const o = run; run = r; const a = cut(read(G.runs[r])); a.forEach(s => { if (s.p) s.stage = stage(s, r * 1000 + s.i + 1); }); run = o; return a.reduce((t, s) => t + span(s), 0) / 1000; }}};
 }
 return {mount};
 })();

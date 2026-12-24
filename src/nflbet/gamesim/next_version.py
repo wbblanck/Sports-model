@@ -65,11 +65,12 @@ def add(*shifts: dict) -> dict:
 
 
 def simulate(games: pl.DataFrame, inp: dict, play_action: dict, qb_injury: dict, sims: int = 4000, seed: int = 101, draws: dict | None = None,
-             want_counts: bool = False, plays: list | None = None):
+             want_counts: bool = False, plays: list | None = None, roster: dict | None = None):
     """As package.simulate, with all four pieces, the play-action shift and the quarterback and injury shift."""
     if (True, True) not in inp["factors"]:
         raise ValueError("the next version needs preseason win totals: build the inputs with zv")
-    return PK.simulate(games, inp, on=PIECES, sims=sims, seed=seed, draws=draws, shift=add(play_action, qb_injury), want_counts=want_counts, plays=plays)
+    return PK.simulate(games, inp, on=PIECES, sims=sims, seed=seed, draws=draws, shift=add(play_action, qb_injury), want_counts=want_counts, plays=plays,
+                       roster=roster)
 
 
 def older_simulate(games: pl.DataFrame, pbp: pl.DataFrame, qb_injury: dict, sims: int = 4000, seed: int = 101, draws: dict | None = None):

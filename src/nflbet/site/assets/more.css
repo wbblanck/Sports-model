@@ -279,3 +279,14 @@ html:not(.js) .eight :is(.flt,.vw,.un>button),.fallback .eight .un>button{displa
 .ui .rgc .un{margin-left:auto}
 @media (max-width:639px){.ui .rgc select{flex-basis:calc(100% - 120px);max-width:none}}
 @media (min-width:640px){.ui .rg canvas{aspect-ratio:auto;height:clamp(280px,min(calc(100svh - 190px),44vw),760px)}}
+.ui .rgs{padding:16px 0 8px;background:var(--bg)}
+.ui .rgs section+section{margin-top:24px}
+.ui .rgh{display:flex;align-items:center;gap:8px;padding:0 var(--pad)}
+.ui .rgh b{margin-left:auto;font-size:22px;font-variant-numeric:tabular-nums}
+.ui .rgs table{table-layout:fixed}
+.ui .rgs th.l{width:38%;font-weight:600;color:var(--ink)}
+.ui .rgs tbody th{height:auto;padding:8px 0 8px var(--pad);border-top:1px solid var(--hair);font-size:15px}
+.ui .rgs tbody th span{color:var(--soft);font-weight:400;font-size:13px}
+@media (max-width:639px){.ui .rgs th.l{width:35%}.ui .rgs .few th.l{width:30%}.ui .rgs th:not(.l),.ui .rgs td{padding-left:0}.ui .rgs th:last-child{width:62px}.ui .rgs .feet th:last-child{width:104px}}
+.ui .rgs .all>*{font-weight:600}
+@media (min-width:1000px){.ui .rgs:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.ui .rgs section+section{margin-top:0}}

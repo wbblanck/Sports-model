@@ -556,13 +556,15 @@ def retro(d: dict) -> str:
     keep = len(w["games"][0]["runs"])
     opts = "".join(f'<option value="{esc(g["id"])}"{" selected" if i == 0 else ""}>{NICK[g["away"]]} at {NICK[g["home"]]}</option>' for i, g in enumerate(w["games"]))
     note = (f"<p>Each time you press Play you see one whole game our simulator played, one of {keep} saved for each matchup. They are the first {keep} it played, not picked for their scores.</p>"
-            "<p>Every play, gain, clock and score comes from the simulator. How the players run is drawn, and quieter plays go by fast.</p>"
+            "<p>Every play, gain, clock, score and player's line comes from the simulator. How the players run is drawn, and quieter plays go by fast.</p>"
+            "<p>Players listed Out, Doubtful or on injured reserve when the games were saved do not play. Who gets each throw and run follows each player's recent share. "
+            "In testing, these player lines were worse than DraftKings' own prices, so read them as a story, not a forecast. The simulator does not name defenders or kick returners.</p>"
             f'<p>Saved {when(w["made_utc"])}, week {w["week"]}. It has not beaten the closing line in testing, and no side is picked.</p>')
     nick = esc(json.dumps({t: NICK[t] for g in w["games"] for t in (g["away"], g["home"])}))
     return (f'<div class="rg" data-retro="{nick}"><canvas role="img" aria-label="Simulated football game"></canvas>'
             f'<div class="rgc"><button type="button" class="btn" data-go>Play</button><select data-sel="game" aria-label="Game">{opts}</select>'
             '<button type="button" class="tx" data-sound aria-pressed="false">Sound</button><button type="button" class="tx" data-skip hidden>Skip to final</button>'
-            f'{U.info(note)}</div><p class="sr" aria-live="polite"></p></div>')
+            f'{U.info(note)}</div><p class="sr" aria-live="polite"></p><div class="rgs" data-box hidden></div></div>')
 
 
 def retro_file(d: dict) -> str:
@@ -570,7 +572,7 @@ def retro_file(d: dict) -> str:
     w = d.get("sim_replays")
     if not w:
         return "window.RETRO=null;"
-    keep = {"sims": w["sims"], "games": [{k: g[k] for k in ("id", "away", "home", "win", "runs")} for g in w["games"]]}
+    keep = {"sims": w["sims"], "games": [{k: g[k] for k in ("id", "away", "home", "win", "players", "kickers", "runs")} for g in w["games"]]}
     return "window.RETRO=" + json.dumps(keep, separators=(",", ":")).replace("</", "<\\/") + ";\n" + (Path(__file__).parent / "assets" / "retro.js").read_text()
 
 

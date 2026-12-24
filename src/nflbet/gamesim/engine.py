@@ -607,13 +607,15 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
         if plays is not None:   # record only, no random draw (nflbet.gamesim.replays)
             i = np.flatnonzero(act)
             kind = np.where(pen, 10, ch)
-            lost = np.zeros(N, bool)
+            lost, who = np.zeros(N, bool), np.zeros(N, int)              # who: the roster slot a throw or a run is credited to
             if play.any():
                 kind = np.where(play, np.select([run, scr, sack, comp, inc, intc], [3, 4, 5, 6, 7, 8], 0), kind)
                 lost = fm
+                if roster is not None:
+                    who = np.where(thr, ri, np.where(run, ci, 0))
             gain = np.where(pen, was[1] - yl, yards)
             plays.append(np.c_[i, was[0][i], qtr[i], p_start[i], was[1][i], was[2][i], was[3][i], kind[i], gain[i], scored_td[i], lost[i],
-                               t_fg[i], was[4][i], score[i]])
+                               t_fg[i], was[4][i], score[i], who[i]])
         # ---- clock
         if stats is not None:
             st_['d3'] += (play & (down_pre == 3)).sum() if play.any() else 0; st_['c3'] += (play & (down_pre == 3) & ((yards >= togo_pre) | td)).sum() if play.any() else 0; st_['yds'] += yards[play].sum() if play.any() else 0
