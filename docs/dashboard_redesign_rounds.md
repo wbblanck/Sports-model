@@ -53,6 +53,7 @@ screenshots at 1440 and 390 px in both themes, and loses on none of them.
 | 36 | Will: "Don't I have more models? How is this every combination?" The Agreement list is now named for the five trackers it covers, and the audit's groups of models that must all like a side sit under it | Yes, stronger on 5 |
 | 37 | Will: "Yes" to tracking live how many of the 47 models agree. Agreement shows that paper record by group once games are graded, and the count beside each side the trackers already share | Yes, stronger on 5 |
 | 38 | Will: "D1 and D2, player props, prop mix should be added to the agreement". Rule S1, D1 and D2 join the five trackers on the page (never in the locked test), rows show only the trackers that flagged them, and a new panel splits each of the three into with company and alone | Yes, stronger on 5 |
+| 39 | Will: "Yeah lets have its own tab" for the simulator, then "Yes I want a v2". A Simulator page under More: how far it has missed beside the closing line, this week's forecast from both versions, Props mix version 2's picks and the check run before it. No betting line is shown beside a forecast | Waiting on him |
 
 Tried and dropped along the way: section headings above the round 8 panels (they pushed the finding off a phone's first screen), one label above every
 figure in long phone tables (twice as long to scroll), and a cross-fade between pages (two pages of text overlapped for a moment).

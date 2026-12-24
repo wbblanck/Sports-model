@@ -78,6 +78,9 @@ def load(live: Path | None = None) -> dict:
             "mix_props": _read(live / f"mix_props_{SEASON}.csv"), "mix_runs": _read(live / f"mix_runs_{SEASON}.csv"),
             "mix_rec": _read(live / f"mix_record_{SEASON}.csv"), "mix_best": _read(live / f"mix_bestprice_{SEASON}.csv"),
             "pinn_runs": _read(live / "close" / f"pinnacle_runs_{SEASON}.csv"), "mix_clv": _read(live / f"mix_clv_{SEASON}.csv"),
+            "v2_props": _read(live / f"mix_v2_props_{SEASON}.csv"), "v2_runs": _read(live / f"mix_v2_runs_{SEASON}.csv"),
+            "v2_rec": _read(live / f"mix_v2_record_{SEASON}.csv"), "sim_games": _read(live / f"mix_v2_games_{SEASON}.csv"),
+            "sim_results": _read(live / f"mix_v2_results_{SEASON}.csv"), "sim_tests": sim_tests(),
             "engine_interim": _json(live / "engine_forecasts" / "interim.json"),
             "engine_paper": _json(live / "engine_paper" / "summary.json"),
             "engine_fills": engine_fills_main(engine_fills(live / "engine_paper"), live / "novig_books"),
@@ -89,6 +92,12 @@ def load(live: Path | None = None) -> dict:
             "out_cur": _read(live / "outliers" / "current.csv"), "out_rec": _read(live / "outliers" / f"records_{SEASON}.csv"),
             "out_sum": _json(live / "outliers" / "summary.json"),
             "agree_sum": _json(live / "agreement" / "summary.json"), "agree_cur": _read(live / "agreement" / "current.csv"), "agree_led": agreement_ledger(live), "agree_added": AD.load(live)}
+
+
+def sim_tests() -> dict:
+    """The committed simulator tests the Simulator page reads; a missing one is None."""
+    bt = Path(__file__).resolve().parents[2] / "data" / "backtests"
+    return {k: _json(bt / f"{f}.json") for k, f in (("versions", "gamesim_next_vs_older"), ("close", "gamesim_close_compare"), ("v2", "mix_v2_check"))}
 
 
 def agreement_ledger(live: Path) -> pl.DataFrame:

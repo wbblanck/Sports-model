@@ -1,4 +1,4 @@
-"""The pieces of the ten pages listed under More, in the same look as This week, Player props and Spreads. Everything is plain HTML, so a page reads
+"""The pieces of the eleven pages listed under More, in the same look as This week, Player props and Spreads. Everything is plain HTML, so a page reads
 without a script; assets/site.js adds the drawn charts, sorting and filters. The rules are in DESIGN.md."""
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from nflbet.site import field as F
 from nflbet.site import parts as P
 
 esc, num, pct, signed = P.esc, P.num, P.pct, P.signed
-MORE = [("mix", "Props mix"), ("outliers", "Outliers"), ("weather", "Weather totals"), ("engine", "Engine"), ("tabpfn", "TabPFN"), ("allmodels", "All models"), ("proptypes", "Prop types"), ("agreement", "Agreement"), ("backtests", "Backtests"), ("trends", "Trends")]
+MORE = [("mix", "Props mix"), ("outliers", "Outliers"), ("weather", "Weather totals"), ("engine", "Engine"), ("tabpfn", "TabPFN"), ("allmodels", "All models"), ("simulator", "Simulator"), ("proptypes", "Prop types"), ("agreement", "Agreement"), ("backtests", "Backtests"), ("trends", "Trends")]
 GLASS = '<svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 1.5a7 7 0 100 14 7 7 0 000-14zM13.7 13.7l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
 RIGHT = '<svg class="cv" width="9" height="16" viewBox="0 0 9 16" aria-hidden="true"><path d="M1 1l7 7-7 7" fill="none" stroke="var(--soft)" stroke-width="2"/></svg>'
 
@@ -32,7 +32,7 @@ def info(html: str, label: str = "") -> str:
 
 
 def page(tid: str, note: str, left: str, right: str = "", below: str = "", top: str = "", apart: bool = True, even: bool = False) -> str:
-    """One page: its name, a strip that links the ten pages, then its panels: `top` across, two side by side, and `below` across (kept apart from the rest when `apart`)."""
+    """One page: its name, a strip that links the eleven pages, then its panels: `top` across, two side by side, and `below` across (kept apart from the rest when `apart`)."""
     name, here = dict(MORE)[tid], ' aria-current="page"'
     nav = "".join(f'<a href="#{t}"{here if t == tid else ""}>{n}</a>' for t, n in MORE)
     wide = lambda h, cls="": f'<div class="cols {cls}">{h if cls == "apart" else f"<div>{h}</div>"}</div>' if h else ""
