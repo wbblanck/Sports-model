@@ -5,6 +5,14 @@ Rules: `docs/edge_audit/anytime_td_kalshi.md`. Written by `scripts/edge_td_kalsh
 Kalshi markets in the regular seasons: 10,530; matched to a player: 9,050; with a usable price: 8,721.
 **2025 and 2026 are not fresh**: most of these models' touchdown results on them were seen at sportsbook prices. **2025's sportsbook prices carry no times.**
 
+*Notes added by hand after an independent review, 2026-12-24; no number changed. The reviewer recomputed 57 models with separate code: no difference.*
+- **What the words mean.** PASS: corrected p 0.05 or less and better than Kalshi (or a return above zero). NOT SHOWN: it did not pass, which is not "no better". CAN'T TELL: under 100 bets or 10 weeks. NOT JUDGED: player_sim, game_sim_props and TabFM.
+- **What the accuracy test could find.** The lock's 15.3 points assumed no shared players. From the weekly spread seen, a typical model needed a true gap of about 10 points to be found 80% of the time.
+- **Mostly a 2025 result for the bets.** Good-price bets exist in 22 of the 33 weeks: all 18 of 2025 and weeks 8-11 of 2026. 1,520 of the 1,762 price-alone bets rest on 2025 sportsbook prices, which carry no times. The accuracy comparison needs no sportsbook.
+- **Who is in it.** Models have a chance only for players who played; the rules file does not say so. That removes inactive players from the models' lists, which can only help the models.
+- **Late information in some models** (`methodology_v1.md`, "known leaks"): A-1.0 knows the active list, the P1 projection uses the closing spread and total, several Market Hawk models use recorded weather, and some use the actual starting quarterback. This too mostly helps the models.
+- On the same players, no judged model's log loss beat Kalshi's.
+
 ## Are the yes picks accurate?
 
 Each week's 10 likeliest scorers by the model against the 10 likeliest by Kalshi's middle price, among the players both cover. Tested once per model on both seasons together, corrected for 55 models.
