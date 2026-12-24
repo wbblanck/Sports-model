@@ -136,7 +136,7 @@ def report(out: dict) -> str:
     lines = ["# Target depth and red-zone work in the player-prop forecasts", "",
              "Rules: `docs/props_newinputs_preregistration.md`. Research only; no engine, tracker or dashboard changed.", "",
              ("**Not yet included:** " if not out["tabfm"] else "**Not included:** ") + ("TabFM (still running) and " if not out["tabfm"] else "")
-             + "the second run (CatBoost, TabICLv2, T-props-1, T-props-2, tabpfn_v2, tft_v1, c1, c2, c3, c6, r_tft, r_lgbm_tft).", "",
+             + "the rest of the second run (TabICLv2, T-props-1, T-props-2, tabpfn_v2, tft_v1, c1, c2, c3, c6, r_tft, r_lgbm_tft).", "",
              f"**Accepted (2024-2025 average below zero): {len(yes)} of {len(a)} models.** A negative change means better forecasts.",
              "", "| model | change in score, 2024-25 | chance it helps | 95% range | rows | 2022-23 | shuffled columns, 2024-25 | accepted |",
              "|---|---|---|---|---|---|---|---|"]

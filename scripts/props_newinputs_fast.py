@@ -1,7 +1,7 @@
 """The quicker prop models with, without and with shuffled target depth and red-zone columns
 (docs/props_newinputs_preregistration.md). No price is read.
 
-  python scripts/props_newinputs_fast.py mh|h35|b11|b12|bg|rp without|with|shuffled [market ...]
+  python scripts/props_newinputs_fast.py mh|h35|b11|b12|bg|rp|cb without|with|shuffled [market ...]
 
 mh runs under xgboost 3.4.1 (PYTHONPATH=/tmp/xgb341:src:scripts), which made the saved forecasts; h35 (xgb_v3_huber_35)
 runs under 3.5.0, as its saved run did.
@@ -199,9 +199,9 @@ def engine_market(name: str, market: str) -> list:
     return out
 
 
-# ------------------------------------------------------------------------------------------ R-props-1
+# ------------------------------------------------------------------------------------------ R-props-1, CatBoost
 
-def rp(market: str) -> list:
+def rp(market: str, model: str = "R-props-1") -> list:
     import allmodels_explore as E1
     import allmodels_test as AT
     import arms_events_explore as AE
@@ -223,15 +223,15 @@ def rp(market: str) -> list:
         X = lambda f: AE.inputs(f, market, False)
         col, kmax = AE.outcome(market), AE.KMAX[market]
     Xfit, yfit, Xt, Xd = X(fit), fit[col].to_numpy().astype(float), X(tune), X(test)
-    cdf = AE.forecast("R-props-1", Xfit, yfit, fit["season"].to_numpy(), np.vstack([Xt, Xd]), kmax)
+    cdf = AE.forecast(model, Xfit, yfit, fit["season"].to_numpy(), np.vstack([Xt, Xd]), kmax)
     for f, c in ((tune, cdf[:len(Xt)]), (test, cdf[len(Xt):])):
-        out.append(part("R-props-1", market, f, AT.cdf_score(market, c, f[col].to_numpy().astype(float))))
+        out.append(part(model, market, f, AT.cdf_score(market, c, f[col].to_numpy().astype(float))))
     return out
 
 
 def main() -> int:
     name, arm = sys.argv[1], sys.argv[2]
-    assert name in ("mh", "h35", "b11", "b12", "bg", "rp") and arm in ("without", "with", "shuffled")
+    assert name in ("mh", "h35", "b11", "b12", "bg", "rp", "cb") and arm in ("without", "with", "shuffled")
     if arm != "without":
         NI.patch(table(arm))
     import allmodels_test as AT
@@ -243,7 +243,7 @@ def main() -> int:
         if path.exists():
             continue
         t0 = time.time()
-        parts = mh(m, arm) if name == "mh" else h35(m, arm) if name == "h35" else rp(m) if name == "rp" else engine_market(name, m)
+        parts = mh(m, arm) if name == "mh" else h35(m, arm) if name == "h35" else rp(m) if name == "rp" else rp(m, "CatBoost") if name == "cb" else engine_market(name, m)
         path.parent.mkdir(parents=True, exist_ok=True)
         pl.concat(parts).write_parquet(path)
         print(f"{name} {arm} {m}: done ({time.time() - t0:.0f} s)", flush=True)

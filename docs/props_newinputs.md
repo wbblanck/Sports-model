@@ -2,9 +2,9 @@
 
 Rules: `docs/props_newinputs_preregistration.md`. Research only; no engine, tracker or dashboard changed.
 
-**Not included:** the second run (CatBoost, TabICLv2, T-props-1, T-props-2, tabpfn_v2, tft_v1, c1, c2, c3, c6, r_tft, r_lgbm_tft).
+**Not included:** the rest of the second run (TabICLv2, T-props-1, T-props-2, tabpfn_v2, tft_v1, c1, c2, c3, c6, r_tft, r_lgbm_tft).
 
-**Accepted (2024-2025 average below zero): 25 of 36 models.** A negative change means better forecasts.
+**Accepted (2024-2025 average below zero): 25 of 37 models.** A negative change means better forecasts.
 
 | model | change in score, 2024-25 | chance it helps | 95% range | rows | 2022-23 | shuffled columns, 2024-25 | accepted |
 |---|---|---|---|---|---|---|---|
@@ -40,6 +40,7 @@ Rules: `docs/props_newinputs_preregistration.md`. Research only; no engine, trac
 | w6 | +0.025% | 37% | -0.133% to +0.180% | 33,790 | -0.145% | +0.073% | no |
 | stack_v2 | +0.028% | 24% | -0.055% to +0.108% | 33,790 | -0.009% | +0.013% | no |
 | ridge_v2_open | +0.076% | 17% | -0.082% to +0.237% | 33,790 | +0.125% | +0.207% | no |
+| CatBoost | +0.097% | 10% | -0.051% to +0.246% | 33,790 | +0.052% | not run | no |
 | B-G | +0.351% | 0% | +0.169% to +0.539% | 33,790 | +0.342% | +0.360% | no |
 | B-1.2 | +0.376% | 0% | +0.133% to +0.634% | 32,653 | +0.606% | +0.551% | no |
 | B-1.1 | +0.388% | 0% | +0.204% to +0.578% | 33,790 | +0.357% | +0.382% | no |
@@ -97,24 +98,24 @@ Rules: `docs/props_newinputs_preregistration.md`. Research only; no engine, trac
 
 | market | models that improve | median change | best change | worst change |
 |---|---|---|---|---|
-| long_cmp | 11 of 36 | +0.127% | -0.548% (xgb_huber_oa) | +0.784% (win10) |
-| long_rec | 12 of 36 | +0.030% | -0.091% (oa_mkt) | +0.517% (TabFM) |
-| long_rush | 14 of 36 | +0.075% | -0.443% (TabFM) | +0.278% (xgb_v3) |
-| pass_att | 24 of 36 | -0.076% | -0.473% (w6) | +0.965% (TabFM) |
-| pass_cmp | 21 of 36 | -0.039% | -0.649% (w6) | +1.009% (TabFM) |
-| pass_int | 24 of 36 | -0.118% | -0.314% (xgb_v3) | +3.598% (TabFM) |
-| pass_rush_yds | 7 of 36 | +0.281% | -0.311% (B-1.2) | +1.597% (TabFM) |
-| pass_td | 19 of 36 | -0.006% | -0.741% (TabFM) | +0.388% (B-1.2) |
-| pass_yds | 26 of 36 | -0.207% | -2.470% (R-props-1) | +0.548% (ridge_v2_open) |
-| rec | 35 of 36 | -0.420% | -0.630% (xgb_v1) | +0.116% (TabFM) |
-| rec_yds | 3 of 36 | +0.045% | -0.005% (bias2) | +0.893% (TabFM) |
-| rush_att | 15 of 36 | +0.019% | -0.432% (TabFM) | +0.662% (B-1.2) |
-| rush_rec_yds | 15 of 36 | +0.132% | -0.554% (xgb_huber_oa) | +0.927% (w6) |
-| rush_yds | 27 of 36 | -0.070% | -0.755% (R-props-1) | +0.459% (B-1.1) |
-| tds | 32 of 36 | -0.092% | -0.300% (win10) | +1.364% (TabFM) |
+| long_cmp | 11 of 37 | +0.126% | -0.548% (xgb_huber_oa) | +0.784% (win10) |
+| long_rec | 12 of 37 | +0.033% | -0.091% (oa_mkt) | +0.517% (TabFM) |
+| long_rush | 15 of 37 | +0.052% | -0.443% (TabFM) | +0.278% (xgb_v3) |
+| pass_att | 24 of 37 | -0.072% | -0.473% (w6) | +0.965% (TabFM) |
+| pass_cmp | 21 of 37 | -0.037% | -0.649% (w6) | +1.009% (TabFM) |
+| pass_int | 24 of 37 | -0.113% | -0.314% (xgb_v3) | +3.598% (TabFM) |
+| pass_rush_yds | 7 of 37 | +0.284% | -0.311% (B-1.2) | +1.597% (TabFM) |
+| pass_td | 19 of 37 | -0.000% | -0.741% (TabFM) | +0.725% (CatBoost) |
+| pass_yds | 26 of 37 | -0.173% | -2.470% (R-props-1) | +0.548% (ridge_v2_open) |
+| rec | 36 of 37 | -0.420% | -0.630% (xgb_v1) | +0.116% (TabFM) |
+| rec_yds | 3 of 37 | +0.046% | -0.005% (bias2) | +0.893% (TabFM) |
+| rush_att | 15 of 37 | +0.029% | -0.432% (TabFM) | +0.662% (B-1.2) |
+| rush_rec_yds | 16 of 37 | +0.114% | -0.911% (CatBoost) | +0.927% (w6) |
+| rush_yds | 27 of 37 | -0.060% | -0.755% (R-props-1) | +0.459% (B-1.1) |
+| tds | 33 of 37 | -0.092% | -0.300% (win10) | +1.364% (TabFM) |
 
 ## Footnotes
 
-- Holm correction across the 36 models at 5%: xgb_huber_oa, B-G, B-1.1 (two-sided p; either direction).
-- Reruns without the columns against the saved 2024-2025 scores: 509 of 517 model-markets match row for row and the largest gap in a mean score is 0.017%, so the committed reproduction check is not met exactly. 8 model-markets have no saved score to compare with. For every model except TabFM both arms are refit by the same code on today's feature tables. TabFM was not rerun without the columns: its saved forecasts are used, and its old inputs in the new run were set to the saved values.
+- Holm correction across the 37 models at 5%: xgb_huber_oa, B-G, B-1.1 (two-sided p; either direction).
+- Reruns without the columns against the saved 2024-2025 scores: 524 of 532 model-markets match row for row and the largest gap in a mean score is 0.017%, so the committed reproduction check is not met exactly. 8 model-markets have no saved score to compare with. For every model except TabFM both arms are refit by the same code on today's feature tables. TabFM was not rerun without the columns: its saved forecasts are used, and its old inputs in the new run were set to the saved values.
 - Each market's figures are in `data/backtests/props_newinputs.json`.
