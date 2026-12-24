@@ -1,7 +1,7 @@
 {
  "season": 2026,
  "week": 16,
- "saved_utc": "2026-12-24T18:56:52+00:00",
+ "saved_utc": "2026-12-24T19:57:57+00:00",
  "injuries": "20261223T1210Z_w16.json.gz",
  "beside": "b65bb990fcd6d7b21cb7962b5f1591a965626c34d05c4eb0eb3c5bf76ebe31c4",
  "models": [
@@ -12,8 +12,12 @@
   "blend_rx2",
   "blend_rx3",
   "blend_rxe3",
+  "c1",
+  "c2",
+  "c3",
   "c4",
   "c5",
+  "c6",
   "constant_v1",
   "elo_v1",
   "kalman_gs_v1",
@@ -22,6 +26,8 @@
   "oa",
   "oa_mkt",
   "r_lgbm",
+  "r_lgbm_tft",
+  "r_tft",
   "ridge_v1",
   "ridge_v2",
   "ridge_v2_open",
@@ -29,6 +35,8 @@
   "ridge_v3_int",
   "stack_eq_v2",
   "stack_v2",
+  "tabpfn_v2",
+  "tft_v1",
   "w6",
   "win10",
   "wins",
@@ -107,6 +115,6 @@
    "from": "usual for the stadium and month, dry"
   }
  },
- "rows": 47196,
- "sha256": "e3f08b7fa8f51a9066e66dc8dd9083a4effa8f81381a16263aa7e1cc43cf466b"
+ "rows": 57684,
+ "sha256": "c5e2f5409b31fa97e8656474862149ea547fb6ae94ce372f2fdb958244af9bfa"
 }

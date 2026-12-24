@@ -429,7 +429,7 @@ def test_a_tabpfn_forecast_draws_its_saved_shape_and_no_line_to_beat(data, panes
 def test_all_models_carries_every_saved_forecast_and_no_pick(data, panes):
     fc, man = data["all_models"]
     js = json.loads(more.every_model(data).removeprefix("window.EVERY=").removesuffix(";"))
-    assert sorted(js["models"]) == man["models"] and js["hawk"] == len(more.HAWK.keys() & set(man["models"]))
+    assert sorted(js["models"]) == man["models"] and js["hawk"] == len((more.HAWK | more.SLOW).keys() & set(man["models"]))
     want = {(r["market"], r["player_id"], r["model"]): r for r in fc.to_dicts()}
     seen = 0
     for m, s in js["stats"].items():
