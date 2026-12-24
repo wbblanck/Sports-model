@@ -6,7 +6,7 @@
 /* the glass itself is a layer behind the words, larger than what shows and cut to shape: Chrome leaves sharp text along the rim of a blur, and this puts that
    rim outside. It also lets a note opened from the bar blur the page and not only the bar */
 .tabs,.old .find,.old .tip,:is(.ui,#note) .un .tip{background:none;isolation:isolate}
-:is(.tabs,nav.bar,.old .find,.old .tip,:is(.ui,#note) .un .tip)::before{content:"";position:absolute;z-index:-1;inset:-44px;clip-path:inset(44px round var(--r,0));background:var(--g,var(--gl2));-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8)}
+:is(.tabs,nav.bar,.old .find,.old .tip,:is(.ui,#note) .un .tip)::before{content:"";position:absolute;z-index:-1;inset:var(--out,-44px);clip-path:inset(var(--cut,44px) round var(--r,0px));background:var(--g,var(--gl2));-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8)}
 :is(.tabs,.old .find,.old .tip,:is(.ui,#note) .un .tip)::after{content:"";position:absolute;inset:0;border-radius:var(--r);box-shadow:var(--rim);pointer-events:none}
 .tabs{--r:30px;--g:var(--gl)}.old .find{--r:22px}.old .tip,:is(.ui,#note) .un .tip{--r:14px}
 
@@ -28,7 +28,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 
 @media(min-width:1100px){
 body{padding:0}
-nav.bar{--g:color-mix(in srgb,var(--page) 70%,transparent);background:none;box-shadow:inset 0 -1px 0 #ffffff1a,0 8px 24px #0000004d}
+nav.bar{--out:-44px 0;--cut:44px 0;--g:color-mix(in srgb,var(--page) 80%,transparent);background:none;box-shadow:inset 0 -1px 0 #ffffff1a,0 8px 24px #0000004d}
 :root[data-theme=light] nav.bar{box-shadow:inset 0 -1px 0 #12161b1a}
 }
 @media(prefers-reduced-transparency:reduce){:root,:root[data-theme=light]{--gl:var(--band);--gl2:var(--tipb)}nav.bar{--g:var(--page)}}

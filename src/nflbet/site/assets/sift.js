@@ -47,8 +47,8 @@ function show(f, o) {
   function ink() { const c = getComputedStyle(f), v = n => c.getPropertyValue(n).trim(); S.c = {ink: v("--ink"), soft: v("--soft"), hair: v("--hair"), ax: v("--ax"), ring: v("--ring"), gone: v("--gone"), band: v("--band"), up: v("--up"), dn: v("--dn"), bg: v("--bg")}; }
   /* sizes: side by side when there is room, histogram above the weeks when there is not. One square size for both, as large as fits */
   function lay() {
-    const d = D(), w = S.wrap.clientWidth, side = w >= 820, H = side ? 306 : 450, r = Math.min(2, devicePixelRatio || 1), bins = Math.round((d.hi - d.lo) / d.step);
-    const A = side ? {x: 0, y: 12, w: Math.round(w * .36), h: 250} : {x: 0, y: 12, w, h: 170}, B = side ? {x: A.w + 82, y: 12, w: w - A.w - 82, h: 250} : {x: 34, y: 246, w: w - 34, h: 170};
+    const d = D(), w = S.wrap.clientWidth, side = w >= 820, H = side ? 306 : 372, r = Math.min(2, devicePixelRatio || 1), bins = Math.round((d.hi - d.lo) / d.step);
+    const A = side ? {x: 0, y: 12, w: Math.round(w * .36), h: 250} : {x: 0, y: 12, w, h: 144}, B = side ? {x: A.w + 82, y: 12, w: w - A.w - 82, h: 250} : {x: 34, y: 206, w: w - 34, h: 144};
     const bw = A.w / bins, cw = B.w / S.wk.length, pad = side ? 14 : 6, count = Array(bins).fill(0), won = {}, lost = {};
     S.q.forEach(q => { count[q.b]++; const t = q.u > 0 ? won : lost; t[q.w] = (t[q.w] || 0) + 1; });
     const top = Math.max(...count), mu = Math.max(...Object.values(won)), md = Math.max(...Object.values(lost));
@@ -94,7 +94,7 @@ function show(f, o) {
     g.fillStyle = c.band; g.fillRect(xOf(S.a), A.y, xOf(S.b) - xOf(S.a), A.h);
     g.fillStyle = c.ax; g.fillRect(A.x, A.y + A.h, A.w, 1); g.fillRect(B.x, S.base + 1, B.w, 1);
     g.fillStyle = c.soft; const every = [1, 2, 4, 5, 10].map(k => k * (d.unit === "%" ? 1 : .5)).find(k => k / (d.hi - d.lo) * A.w >= 42);
-    for (let v = Math.ceil(d.lo / every) * every; v <= d.hi + 1e-9; v += every) { const last = v >= d.hi - 1e-9; if (!last && xOf(d.hi) - xOf(v) < 52) continue; g.textAlign = v <= d.lo ? "left" : last ? "right" : "center"; g.fillText((d.unit === "%" ? sgn(v, 0) || "0" : String(v)) + (d.unit === "%" && v ? "%" : "") + (last ? "+" : ""), xOf(v), A.y + A.h + 18); }
+    for (let v = Math.ceil(d.lo / every) * every; v <= d.hi + 1e-9; v += every) { const last = v >= d.hi - 1e-9; if (!last && xOf(d.hi) - xOf(v) < 52) continue; g.textAlign = v <= d.lo ? "left" : last ? "right" : "center"; g.fillText((d.unit === "%" && !last ? sgn(v, 0) : String(v)) + (d.unit === "%" && v ? "%" : "") + (last ? "+" : ""), xOf(v), A.y + A.h + 18); }
     g.textAlign = "left"; g.fillText(d.axis, A.x, A.y + A.h + 36);
     S.wk.forEach((w, i) => { if (S.cw < 30 && i % 2) return; g.textAlign = "center"; g.fillText((S.cw >= 60 ? "Week " : "") + w, B.x + (i + .5) * S.cw, B.y + B.h + 18); });
     g.textAlign = "left"; if (S.cw < 60) g.fillText("Week", B.x - 34, B.y + B.h + 18); g.fillText("Won", B.x - 34, S.base - 5); g.fillText("Lost", B.x - 34, S.base + 16);
