@@ -1,4 +1,4 @@
-"""Assemble the dashboard: one document with every tab, the stylesheets, the scripts and the font inlined, and the player photos beside it in photos/.
+"""Assemble the dashboard: one document with every tab, the stylesheets, the scripts and the font inlined, the player photos beside it in photos/ and the forecasts of All models in models.js.
 The page asks no other site for anything, and nothing here writes a tracker record."""
 from __future__ import annotations
 
@@ -30,12 +30,12 @@ ABOUT = "NFL sides recorded by our betting models, measured against the price ea
 TABS = [("board", "This week", "", "Sides for games still to come"),
         ("props", "Player props", "Live trackers", "Rule S1"), ("ats", "Spreads", "Live trackers", "Against the spread"), ("mix", "Props mix", "Live trackers", "DraftKings blended with the simulator"),
         ("outliers", "Outliers", "Live trackers", "One price clear of the rest"), ("weather", "Weather totals", "Live trackers", "Wind and rain unders"),
-        ("engine", "Engine", "Models", "Paper fills and Test M"), ("tabpfn", "TabPFN", "Models", "Forecasts only"),
+        ("engine", "Engine", "Models", "Paper fills and Test M"), ("tabpfn", "TabPFN", "Models", "Forecasts only"), ("allmodels", "All models", "Models", "Every model's forecast for each player prop"),
         ("proptypes", "Prop types", "Across trackers", "Record by kind of prop"), ("agreement", "Agreement", "Across trackers", "Where trackers agree"), ("backtests", "Backtests", "Across trackers", "2026 beside 2024-25, and the four paper rules"), ("trends", "Trends", "Across trackers", "Every record over time")]
 HOME = ("board", "props", "ats")
 MORE = tuple(t for t, _ in U.MORE)
 # old links and section names keep working
-ALIAS = {"s1": "props", "week": "props", "weekly": "props", "parlay": "props", "pa": "props", "spreads": "ats", "openers": "ats", "propsmix": "mix", "simulator": "mix", "tab-engine": "engine", "forecasts": "tabpfn",
+ALIAS = {"s1": "props", "week": "props", "weekly": "props", "parlay": "props", "pa": "props", "spreads": "ats", "openers": "ats", "propsmix": "mix", "simulator": "mix", "tab-engine": "engine", "forecasts": "tabpfn", "models": "allmodels", "markethawk": "allmodels",
          "wind": "weather", "totals": "weather", "agree": "agreement", "agreeheat": "agreement", "types": "proptypes", "backtest": "backtests", "audit": "backtests", "history": "trends", "home": "board"}
 
 
@@ -111,7 +111,7 @@ def html(data: dict, now: dt.datetime) -> str:
     text = lambda f: (ASSETS / f).read_text()
     css = (f'@font-face{{font-family:"Hanken Grotesk";src:url(data:font/woff2;base64,{b64("hanken.woff2")}) format("woff2");font-weight:400 800;font-display:block}}'
            f'@font-face{{font-family:"Field Numerals";src:url(data:font/woff2;base64,{b64("field-numerals.woff2")}) format("woff2");font-display:block}}'
-           + text("base.css") + text("logos.css") + text("site.css") + text("trade.css") + text("bowl.css") + text("more.css") + text("glass.css"))
+           + text("base.css") + text("logos.css") + text("site.css") + text("trade.css") + text("charts.css") + text("bowl.css") + text("more.css") + text("glass.css"))
     icon = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310141a'/%3E%3Cpath d='M4 11h24' stroke='%23ffd60a' stroke-width='3'/%3E%3Cpath d='M4 25h8v-5h8v-6h8' fill='none' stroke='%2321c07a' stroke-width='4'/%3E%3C/svg%3E"
     fade = lambda i, v, a: f'<linearGradient id="{i}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--{v})" stop-opacity="{a}"/><stop offset="1" stop-color="var(--{v})" stop-opacity="0"/></linearGradient>'
     return (f'<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">'
@@ -171,6 +171,7 @@ def write(out_dir: Path, data: dict, now: dt.datetime) -> Path:
         f = out_dir / "photos" / name
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_bytes(src) if isinstance(src, bytes) else shutil.copyfile(src, f)
+    (out_dir / "models.js").write_text(M.every_model(data))      # read only when All models is opened
     (out_dir / ".nojekyll").write_text("")
     print(f"pages: {out} ({data['mix_now'].height if data.get('mix_now') is not None else 0} open picks priced live)")
     return out

@@ -1,14 +1,15 @@
-"""The pieces of the nine pages listed under More, in the same look as This week, Player props and Spreads. Everything is plain HTML, so a page reads
+"""The pieces of the ten pages listed under More, in the same look as This week, Player props and Spreads. Everything is plain HTML, so a page reads
 without a script; assets/site.js adds the drawn charts, sorting and filters. The rules are in DESIGN.md."""
 from __future__ import annotations
 
 import math
+import re
 
 from nflbet.site import field as F
 from nflbet.site import parts as P
 
 esc, num, pct, signed = P.esc, P.num, P.pct, P.signed
-MORE = [("mix", "Props mix"), ("outliers", "Outliers"), ("weather", "Weather totals"), ("engine", "Engine"), ("tabpfn", "TabPFN"), ("proptypes", "Prop types"), ("agreement", "Agreement"), ("backtests", "Backtests"), ("trends", "Trends")]
+MORE = [("mix", "Props mix"), ("outliers", "Outliers"), ("weather", "Weather totals"), ("engine", "Engine"), ("tabpfn", "TabPFN"), ("allmodels", "All models"), ("proptypes", "Prop types"), ("agreement", "Agreement"), ("backtests", "Backtests"), ("trends", "Trends")]
 GLASS = '<svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 1.5a7 7 0 100 14 7 7 0 000-14zM13.7 13.7l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
 RIGHT = '<svg class="cv" width="9" height="16" viewBox="0 0 9 16" aria-hidden="true"><path d="M1 1l7 7-7 7" fill="none" stroke="var(--soft)" stroke-width="2"/></svg>'
 
@@ -31,10 +32,13 @@ def info(html: str, label: str = "") -> str:
 
 
 def page(tid: str, note: str, left: str, right: str = "", below: str = "", top: str = "", apart: bool = True, even: bool = False) -> str:
-    """One page: its name, a strip that links the nine pages, then its panels: `top` across, two side by side, and `below` across (kept apart from the rest when `apart`)."""
+    """One page: its name, a strip that links the ten pages, then its panels: `top` across, two side by side, and `below` across (kept apart from the rest when `apart`)."""
     name, here = dict(MORE)[tid], ' aria-current="page"'
     nav = "".join(f'<a href="#{t}"{here if t == tid else ""}>{n}</a>' for t, n in MORE)
     wide = lambda h, cls="": f'<div class="cols {cls}">{h if cls == "apart" else f"<div>{h}</div>"}</div>' if h else ""
+    seen: set[str] = set()                                       # each key to the marks is said once, on the panel that needs it first
+    once = lambda m: "" if m[0] in seen or seen.add(m[0]) else m[0]
+    top, left, right, below = (re.sub(re.escape(KEY) + ".*?</p>", once, h) for h in (top, left, right, below))
     return (f'<div class="hd"><h1 tabindex="-1">{name}</h1><div class="hr"><button type="button" class="fi" data-search aria-label="Search">{GLASS}</button>{info(note, "Unvalidated")}</div></div><nav class="gs mn" aria-label="Pages under More">{nav}</nav>'
             + wide(top, "one1") + f'<div class="cols{" even" if even else "" if right else " one1"}"><div>{left}</div>{f"<div>{right}</div>" if right else ""}</div>' + wide(below, "apart" if apart else "one1"))
 
@@ -102,8 +106,16 @@ def ticks(lo: float, hi: float, n: int = 5) -> list[float]:
     return [round(i * step, 10) for i in range(math.ceil(lo / step - 1e-9), math.floor(hi / step + 1e-9) + 1)]
 
 
+KEY = '<p class="nt ky3">'
+
+
+def key(*items: tuple[str, str]) -> str:
+    """What the marks on a chart mean. page() keeps the first of each on a page."""
+    return KEY + "".join(f'<span><i class="{c}"></i>{esc(t)}</span>' for c, t in items) + "</p>"
+
+
 def forest(rows: list[dict], cap: float, unit: str = "bets", fmt=pct, axf=None, zero: str = "") -> str:
-    """One bar per record from break-even, with its 95% range as a thin line. An arrowhead means it runs on past the scale. rows: name, sub, v, lo, hi, thin, href, cls, txt."""
+    """Is it making money? One row per record. The band is its 95% range, red where that loses and green where it wins, and the square is its return. A pointed end means the range runs on past the scale. rows: name, sub, v, lo, hi, thin, href, cls, txt."""
     vs = [x for r in rows for x in (r["v"], r.get("lo"), r.get("hi")) if x is not None] + [0]
     lo, hi = max(-cap, min(vs)), min(cap, max(vs))
     lo, hi = (lo if lo < 0 else -hi * .12), (hi if hi > 0 else -lo * .12)
@@ -117,13 +129,19 @@ def forest(rows: list[dict], cap: float, unit: str = "bets", fmt=pct, axf=None, 
         name = f'<a href="{r["href"]}">{r["name"]}</a>' if r.get("href") else f'<b>{r["name"]}</b>'
         q = x(v) if v is not None else z
         rng = (r["txt"][1] if r.get("txt") else P.span_text(r["lo"], r["hi"], fmt)) if has else f"too few {unit}" if v is not None else ""
-        bar = (f'<i class="fill{" dn" if v < 0 else ""}" style="left:{min(q, z):.1f}%;width:{abs(q - z):.1f}%"></i>' if v is not None else "") + (
-            f'<i class="wh{" ol" if r["lo"] < lo - 1e-9 else ""}{" or" if r["hi"] > hi + 1e-9 else ""}" style="left:{x(r["lo"]):.1f}%;width:{x(r["hi"]) - x(r["lo"]):.1f}%"></i>' if has
-            else f'<i class="wh one {"ol" if v < lo else "or"}" style="left:{q:.1f}%;width:0"></i>' if v is not None and not lo - 1e-9 <= v <= hi + 1e-9 else "")
-        out += (f'<li class="fo {"dim" if r.get("thin") else ""} {r.get("cls", "")}"><span class="n">{name}<span>{r["sub"]}</span></span><span class="bx" style="--z:{z:.1f}%" aria-hidden="true">{bar}</span>'
+        bar = f'<i class="z" style="left:{z:.1f}%"></i>'
+        if has:
+            l, w = x(r["lo"]), max(.6, x(r["hi"]) - x(r["lo"]))
+            within = lambda p: f"{max(0.0, min(100.0, (p - l) / w * 100)):.0f}%"
+            bar += f'<i class="rb{" ol" if r["lo"] < lo - 1e-9 else ""}{" or" if r["hi"] > hi + 1e-9 else ""}" style="left:{l:.1f}%;width:{w:.1f}%;--c:{within(z)};--m:{within(q)}"></i>'
+        if v is not None:
+            bar += f'<i class="sq" style="left:{q:.1f}%"></i>'
+        out += (f'<li class="fo {"dim" if r.get("thin") else ""} {r.get("cls", "")}"><span class="n">{name}<span>{r["sub"]}</span></span><span class="bx" aria-hidden="true">{bar}</span>'
                 f'<span class="q">{val(None if r.get("thin") else v, r["txt"][0] if r.get("txt") else fmt(v) if v is not None else "–")}<span>{rng}</span></span></li>')
-    tk = "".join(f'<span style="left:{x(t):.1f}%">{(zero or "0") if abs(t) < 1e-9 else axf(t)}</span>' for t in ticks(lo, hi, 4) if 4 < x(t) < 96)
-    return f'<ul class="fos">{out}</ul><div class="fo fox" aria-hidden="true"><span></span><span class="bx">{tk}</span></div>'
+    tk = "".join(f'<span style="left:{x(t):.1f}%">{"0" if abs(t) < 1e-9 else axf(t)}</span>' for t in ticks(lo, hi, 4) if 4 < x(t) < 96)
+    ends = (f'<span class="l">{"Worse" if zero else "Loses money"}</span>' if z > 26 else "") + (f'<span class="w">{"Better" if zero else "Makes money"}</span>' if z < 74 else "")
+    return (f'<div class="fo foh" style="--z:{z:.1f}%" aria-hidden="true"><span></span><span class="bx">{ends}</span></div><ul class="fos">{out}</ul><div class="fo fox" aria-hidden="true"><span></span><span class="bx">{tk}</span></div>'
+            + key(("sq", "Result" if zero else "Return"), ("rb", "Where the true figure likely is (95%)"), ("yl", zero or "Break-even")))
 
 
 def hist(vals: list[float], step: float, span: float, mean: float, label: str, ends: tuple = ()) -> str:
@@ -195,12 +213,15 @@ def pair(a: str, h: str) -> str:
     return f'<span class="two2">{F.tile(a)}{F.tile(h)}</span>'
 
 
+def stretch(d: float, text: str, label: str, under: str = "") -> str:
+    """A bar from the line to beat (yellow, in the middle) to where something stands: green past it, red short of it. d: -1 to 1."""
+    d = max(-1.0, min(1.0, d)) * 49
+    return f'<span class="gt" role="img" aria-label="{esc(label)}"><em aria-hidden="true">{text}</em><span class="tr"><i class="{"u" if d >= 0 else "d"}" style="left:{min(50, 50 + d):.1f}%;width:{abs(d):.1f}%"></i><i class="z" style="left:50%"></i></span>{f"<em aria-hidden=true>{under}</em>" if under else ""}</span>'
+
+
 def gap(be: float, p: float, mk: float | None = None, span: float = 0.15) -> str:
-    """From what the price needs (the middle) to the model's chance (yellow), with the market's as a hollow mark."""
-    x = lambda v: 50 + max(-1.0, min(1.0, (v - be) / span)) * 48
-    q = x(p)
-    return (f'<span class="gt" role="img" aria-label="Price needs {P.share(be, 1)}, model {P.share(p, 1)}{f", market {P.share(mk, 1)}" if mk is not None else ""}"><i class="tick mid" style="left:50%"></i>'
-            f'<i class="fill {"" if p >= be else "dn"}" style="left:{min(50, q):.1f}%;width:{abs(q - 50):.1f}%"></i>' + (f'<i class="mkt" style="left:{x(mk):.1f}%"></i>' if mk is not None else "") + f'<i class="ours" style="left:{q:.1f}%"></i></span>')
+    """Does the model beat the price? From the chance the price needs to the chance the model gives."""
+    return stretch((p - be) / span, f"<b>{P.share(p, 1)}</b>", f"Model {P.share(p, 1)}, price needs {P.share(be, 1)}" + (f", market {P.share(mk, 1)}" if mk is not None else ""), f"needs {P.share(be, 1)}")
 
 
 def chip(v: float, text: str, full: float = 0.14) -> str:

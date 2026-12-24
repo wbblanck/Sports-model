@@ -45,6 +45,13 @@ screenshots at 1440 and 390 px in both themes, and loses on none of them.
 | 28 | Liquid Glass, asked for by Will, on what floats above the page: the menu, search, notes and the handles of the drag chart. Solid for readers who ask for less transparency | Yes |
 | 29 | Backtests by bet type, asked for by Will: ten prop types, spreads, totals and moneylines, each with the average of every model on its row and every model inside. Listed by name, never by result | Yes |
 | 30 | The stadium, picked by Will from three heroes (a football, a stadium, a call sheet), on top of This week: every graded Props mix pick is a seat. Its lettering, night blue and yellow replace the old type and grey on every page. The page is about 30 KB lighter | Yes |
+| 31 | The charts in the rows, asked for by Will: every record, price gap and forecast range is a strip of field. The yellow line is the line to beat, the ball is where it stands, the first-down chain is the 95% range. A TabPFN forecast is 20 balls, each 1 of 20 equally likely results | No, replaced by round 34 |
+| 32 | The big charts, asked for by Will: the 65 models as X, O and triangle with the average as the ball, and the season lines as routes. White, orange and blue on dark grass, the same in day and night | No, replaced by round 34 |
+| 33 | New page, All models, asked for by Will: every model that forecast week 16's player props, 35 of 47 from Market Hawk, with each one's own number for each player. Forecasts only: no price, no side | Yes |
+| 34 | Will: the field charts are "more hard to understand". Every one redrawn on a plain ground around the one question it answers: bands split at break-even, price against model in figures, the shape of a forecast, corners that say what they mean, lines named at their end, wins up and losses down | Yes, stronger on 1, 4 and 5 |
+| 35 | Will: the boxes on All models are "hard to understand" and "smushed". Each model is now one square, piled up where models agree, on the player's own scale | Yes, stronger on 1 and 4 |
+| 36 | Will: "Don't I have more models? How is this every combination?" The Agreement list is now named for the five trackers it covers, and the audit's groups of models that must all like a side sit under it | Yes, stronger on 5 |
+| 37 | Will: "Yes" to tracking live how many of the 47 models agree. Agreement shows that paper record by group once games are graded, and the count beside each side the trackers already share | Yes, stronger on 5 |
 
 Tried and dropped along the way: section headings above the round 8 panels (they pushed the finding off a phone's first screen), one label above every
 figure in long phone tables (twice as long to scroll), and a cross-fade between pages (two pages of text overlapped for a moment).

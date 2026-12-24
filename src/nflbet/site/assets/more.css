@@ -25,7 +25,7 @@
 .ui .st b .s,.ui td .s{font-weight:450}
 .ui .st b .s{font-size:14px}
 .ui .pc.low{height:200px!important}
-/* a bar from break-even, with the 95% range as a thin line */
+/* one record a row: name, its band (assets/charts.css), its figure */
 .ui .fos{list-style:none}
 .ui .fo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:10px var(--pad)}
 .ui .fos .fo{position:relative}
@@ -37,24 +37,11 @@
 .ui .fo .q{grid-column:2;grid-row:1;text-align:right;white-space:nowrap}
 .ui .fo .q b{font-size:16px;line-height:20px}
 .ui .fo .bx{grid-column:1/-1;position:relative;display:block;height:20px}
-.ui .fo .bx::before{content:"";position:absolute;left:var(--z);top:-5px;bottom:-5px;width:1px;background:var(--ax)}
 .ui .bx i{position:absolute;top:50%}
-.ui .bx .fill{height:14px;margin-top:-7px;background:linear-gradient(90deg,#13774b,var(--up))}
-.ui .bx .fill.dn{background:linear-gradient(90deg,var(--dn),#a83c41)}
-.ui .bx .wh{height:2px;margin-top:-1px;background:var(--soft2)}
-.ui .bx .wh::before,.ui .bx .wh::after{content:"";position:absolute;left:0;top:-4px;width:2px;height:10px;background:var(--soft2)}
-.ui .bx .wh::after{left:auto;right:0}
-/* the range goes on past the edge of the scale */
-.ui .bx .wh.ol::before{width:0;height:0;left:-3px;top:-5px;background:none;border:6px solid transparent;border-right:9px solid var(--soft2);border-left:0}
-.ui .bx .wh.or::after{width:0;height:0;right:-3px;top:-5px;background:none;border:6px solid transparent;border-left:9px solid var(--soft2);border-right:0}
-.ui .bx .wh.one.ol::after,.ui .bx .wh.one.or::before{display:none}
-.ui .fo.dim .fill{opacity:.35}
-.ui .fo.dim .wh{opacity:.5}
 .ui .fo.sub .n{padding-left:16px}
 .ui .fo.sub .n b{font-weight:450}
 .ui .fo.roll{background:var(--band)}
 .ui .fox{padding-top:0;padding-bottom:6px;font-size:13px;color:var(--soft)}
-.ui .fox .bx::before{display:none}
 .ui .fox .bx span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 /* histogram */
 .ui .hi{margin:44px var(--pad) 10px}
@@ -135,7 +122,6 @@
 .ui .two2{position:relative;display:block;width:32px;height:32px}
 .ui .two2 .tl{position:absolute;width:21px;height:21px}
 .ui .two2 .tl+.tl{right:0;bottom:0;outline:2px solid var(--bg)}
-.ui .gt .mkt{width:8px;height:8px;margin:-4px 0 0 -4px;border:2px solid var(--soft2);background:var(--bg)}
 .ui .gm>.gp b{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:14px}
 .ui .gm>.gp .two2{display:flex;width:auto;height:auto}
 .ui .gm>.gp .two2 .tl{position:static;width:22px;height:22px;outline:0}
@@ -201,25 +187,14 @@ html:not(.js) .sift{display:none}
 .ui .fc .q{grid-column:3;grid-row:1;text-align:right}
 .ui .fc .q b{font-size:18px;line-height:21px}
 .ui .rgx{grid-column:1/-1;position:relative;height:26px}
-.ui .rgx i,.ui .ky2 i{position:absolute;top:50%}
-.ui .w80{height:6px;margin-top:-3px;background:linear-gradient(90deg,transparent,var(--mid) 30%,var(--mid) 70%,transparent)}
-.ui .w50{height:18px;margin-top:-9px;background:linear-gradient(90deg,var(--mid),var(--soft2),var(--mid))}
-.ui .wm{width:3px;height:26px;margin:-13px 0 0 -1px;background:var(--ink)}
 .ui .fcx{padding-top:0;font-size:13px;color:var(--soft)}
 .ui .fcx .rgx{height:18px}
 .ui .fcx .rgx span{position:absolute;transform:translateX(-50%)}
-.ui .ky2{display:flex;flex-wrap:wrap;gap:4px 20px}
-.ui .ky2 span{display:flex;align-items:center;gap:8px}
-.ui .ky2 i{position:static;margin:0;width:22px}
-.ui .ky2 .w50{height:12px}
-.ui .ky2 .wm{width:3px;height:16px}
 /* drawn charts */
 .ui .fg{padding:8px var(--pad) 0;min-height:120px}
 .ui .fg svg{width:100%;overflow:visible}
 .ui .fg text{font:500 13px "Hanken Grotesk";fill:var(--soft)}
 .ui .fg text.v{fill:var(--ink);font-weight:650}
-.ui .fg .gr{stroke:var(--hair)}
-.ui .fg .z{stroke:var(--ax)}
 .ui .fg .dot{cursor:pointer}
 .ui .sm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,46%),1fr));gap:20px 24px}
 .ui .sm p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;color:var(--soft);margin-bottom:4px}
@@ -229,9 +204,6 @@ html:not(.js) .sift{display:none}
 .ui .lgd span{display:flex;align-items:center;gap:7px}
 .ui .lgd i{width:16px;height:3px}
 .ui .lgd i.ud{height:8px;background:linear-gradient(var(--up) 50%,var(--dn) 50%)}
-.ui .lgd i.sq{width:10px;height:10px;background:var(--soft2)}
-.ui .lgd i.av{background:var(--lt)}
-.ui .lgd i.ho{background:none;box-shadow:inset 0 0 0 2.5px var(--soft2)}
 .ui .lgd .ds{background:repeating-linear-gradient(90deg,var(--soft2) 0 5px,transparent 5px 8px)}
 .ui .lgd b{color:var(--ink)}
 .ui .fg .dd{margin:6px calc(-1*var(--pad)) 0;border:0}

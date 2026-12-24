@@ -4,6 +4,7 @@ no chance and no verdict of its own.
     from nflbet.audit import board
     board.backtests()   {"props": {...}, "types": [...], "games": {...}, "moneylines": {...}, "tds": {...}}
     board.records()     one entry per paper rule, also before its first bet
+    board.crowd()       the paper record of how many models agree; board.agreeing() counts them for sides already recorded
 """
 from __future__ import annotations
 
@@ -12,6 +13,7 @@ from pathlib import Path
 
 import polars as pl
 
+from nflbet.audit import crowd as K
 from nflbet.audit import forward as FW
 from nflbet.audit import td_forward as TF
 from nflbet.config import ROOT
@@ -119,6 +121,27 @@ def ledger(home: Path) -> pl.DataFrame | None:
     b = pl.concat([pl.read_csv(x, infer_schema_length=None) for x in f], how="diagonal_relaxed")
     num = [c for c in b.columns if c in ("y", "profit") or c.startswith("clv") or c in ("close_value",)]             # empty, so read as text, before the first graded game
     return b.with_columns(pl.col(num).cast(pl.Float64), pl.col("result").cast(pl.Utf8))
+
+
+def crowd(root: Path = ROOT) -> dict:
+    """The paper record of how many models agree (docs/crowd_forward_rules.md): its good-price list by group, and the newest saved chances of each week."""
+    home = root / "data/live/crowd_forward"
+    b = ledger(home)
+    good = None if b is None else b.filter(pl.col("rule") == "good")
+    return {"from": FROM, "models": max((len(json.loads(f.read_text())["models"]) for f in home.glob("*_w*/manifest_*.json")), default=0),
+            "bands": {k: FW.tally(good.filter(pl.col("band") == k)) for k in K.BANDS} if good is not None else {},
+            "chances": {f.parent.name: f for f in sorted(home.glob("*_w*/chances_*.parquet"))}}
+
+
+def agreeing(files: dict, sides: list[dict]) -> dict[tuple, tuple[int, int]]:
+    """(game, player, stat, line, side) -> (models that agree at that price, models with a chance), for sides the trackers already hold. A price outside the stored range has no count."""
+    d = pl.DataFrame([s for s in sides if K.FAR[0] <= s["be"] <= K.FAR[1]], schema={"game_id": pl.Utf8, "player_id": pl.Utf8, "market": pl.Utf8, "line": pl.Float64, "side": pl.Utf8, "be": pl.Float64})
+    out = {}
+    for wk, f in files.items():
+        x = d.filter(pl.col("game_id").str.starts_with(wk.replace("_w", "_") + "_"))
+        if x.height:
+            out |= {(r["game_id"], r["player_id"], r["market"], r["line"], r["side"]): (r["likes"], r["models"]) for r in K.likes(x, pl.read_parquet(f)).filter(pl.col("models").is_not_null()).to_dicts()}
+    return out
 
 
 def records(root: Path = ROOT) -> list[dict]:
