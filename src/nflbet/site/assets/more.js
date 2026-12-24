@@ -224,23 +224,26 @@ function draw(p, force) {
   $$("[data-line],.fg", p).forEach(f => { const w = f.clientWidth; if (!w || !force && f._w === w) return; try { f.dataset.line ? total(f) : C[f.dataset.chart](f, f._d || (f._d = JSON.parse(f.dataset.d))); } catch (e) { console.error(e); f.textContent = f.getAttribute("aria-label"); } f._w = w; });
   $$(".sift", p).forEach(f => { const w = f.clientWidth, k = w + ctls(p).map(c => c.get()).join(); if (!w || f._k === k) return; f._k = k; SIFT.show(f, {which: () => ($("[data-f=by][aria-pressed=true]", p) || {dataset: {v: Object.keys(f._all)[0]}}).dataset.v, calm, hide, tip: tipAt, changed: () => { f._k = w + ctls(p).map(c => c.get()).join(); keep(p); }}); });
 }
-/* ---- All models: every model's own line for one stat. Every player is on the same scale: the thin line runs from the lowest model to the highest, the block holds the middle 8 in 10 ---- */
+/* ---- All models: one square per model, piled up where models agree. Each player's row runs from the lowest model to the highest, with both numbers under its ends ---- */
 function every(p) {
   const f = $("[data-every]", p); if (!f || p.hidden) return;
   if (window.EVERY === undefined) { if (!f._s) { f._s = document.body.appendChild(el("script", {src: "models.js"})); f._s.onload = () => every(p); f._s.onerror = () => { f.textContent = ""; f.appendChild(el("p", {class: "nt"}, "The forecasts could not be loaded. Reload the page to try again.")); }; } return; }
   const E = window.EVERY, v = Object.fromEntries(ctls(p).map(c => [c.k, c.get()])), W = f.clientWidth, key = [v.stat, v.m, v.g, W].join(); if (!E || !W || f._k === key) return; const what = [v.stat, v.g].join(); if (f._w !== what) f._all = 0; f._w = what; f._k = key;
   const S = E.stats[v.stat], c = E.models.indexOf(v.m), R = S.rows.filter(r => !v.g || r[3] === v.g), fm = q => q === -2 ? "–" : q === -1 ? "under " + S.low : S.pct ? q + "%" : (q / S.k).toFixed(S.k > 1 ? 1 : 0), at = q => q === -1 ? S.low * S.k : q;
-  const n = nice(0, Math.max(...S.rows.map(r => Math.max(...r[5].map(at)))), 5), x = z => 1 + at(z) / n.b * 98 + "%";
+  $(".chs", f.previousElementSibling).parentNode.hidden = c < 0;
   f.textContent = ""; const L = f.appendChild(el("ul", {class: "fcs"})), show = f._all ? R : R.slice(0, 20);
   show.forEach(r => {
     const li = L.appendChild(el("li")), b = li.appendChild(el("button", {type: "button", class: "fc", "aria-expanded": "false"})), mid = at(r[4]), got = r[5].map((q, i) => [q, i]).filter(q => q[0] > -2), lo = Math.min(...got.map(q => at(q[0]))), hi = Math.max(...got.map(q => at(q[0]))), T = q => S.pct ? q + "%" : (q / S.k).toFixed(S.k > 1 ? 1 : 0);
     b.innerHTML = TRADE.mug(r[0], r[2]); const nm = b.appendChild(el("span", {class: "n"})); nm.appendChild(el("b", {}, r[1])); nm.appendChild(el("span", {}, r[3]));
-    const s = b.appendChild(el("span", {class: "evs"})), q = b.appendChild(el("span", {class: "q"})); q.appendChild(el("b", {}, fm(c < 0 ? r[4] : r[5][c]))); q.appendChild(el("span", {}, c < 0 ? `${T(lo)} to ${T(hi)}` : `average ${fm(r[4])}`));
-    const Q = got.map(z => at(z[0])).sort((y, z) => y - z), q1 = Q[Math.floor(Q.length * .1)], q3 = Q[Math.ceil(Q.length * .9) - 1]; s.style.setProperty("--s", n.s / n.b * 98 + "%"); s.setAttribute("role", "img"); s.setAttribute("aria-label", `Average ${fm(r[4])}, 8 in 10 models from ${T(q1)} to ${T(q3)}, all from ${T(lo)} to ${T(hi)}`);
-    const bar = (k, u, z) => { const e = s.appendChild(el("i", {class: k})); e.style.left = x(u); if (z != null) e.style.width = (z - u) / n.b * 98 + "%"; }; bar("thn", lo, hi); bar("hlf", q1, q3); bar("sq", mid); if (c > -1 && r[5][c] > -2) bar("chs", r[5][c]);
+    const s = b.appendChild(el("span", {class: "evs"})), q = b.appendChild(el("span", {class: "q"})); q.appendChild(el("b", {}, fm(c < 0 ? r[4] : r[5][c]))); if (c > -1) q.appendChild(el("span", {}, `average ${fm(r[4])}`));
+    s.setAttribute("role", "img"); s.setAttribute("aria-label", `One square for each of ${got.length} models, from ${T(lo)} to ${T(hi)}. Average ${fm(r[4])}`);
+    const w = s.clientWidth, N = Math.floor((w + 2) / 10), X = z => 4 + (hi > lo ? (at(z) - lo) / (hi - lo) : .5) * (N - 1) * 10, piles = {}; got.forEach(([z, i]) => { const k = hi > lo ? Math.round((X(z) - 4) / 10) : Math.floor(N / 2); (piles[k] = piles[k] || []).push(i); });
+    const top = Math.max(...Object.values(piles).map(k => k.length)), st = Math.min(10, 90 / top), H = Math.ceil(top * st), g = sv("svg", {viewBox: `0 0 ${w} ${H + 28}`, height: H + 28}, s);
+    Object.entries(piles).forEach(([k, a]) => a.sort((y, z) => (z === c) - (y === c)).forEach((i, j) => sv("rect", {x: k * 10, y: H - (j + 1) * st, width: 8, height: st - Math.min(2, st / 4), class: c < 0 ? "one" : i === c ? "one on" : "one off"}, g)));
+    sv("line", {x1: 0, x2: w, y1: H + 2, y2: H + 2, class: "ax"}, g); const m = X(mid), word = Math.max(30, Math.min(w - 30, m)); sv("path", {d: `M${m.toFixed(1)} ${H + 4}l5 7h-10z`, class: "av"}, g);
+    sv("text", {x: 0, y: H + 22}, g, T(lo)); if (hi > lo) sv("text", {x: w, y: H + 22, "text-anchor": "end"}, g, T(hi)); if (word > 62 && word < w - 62) sv("text", {x: word, y: H + 22, "text-anchor": "middle"}, g, "average");
     b.onclick = () => { const on = b.getAttribute("aria-expanded") === "true"; b.setAttribute("aria-expanded", String(!on)); if (li.children[1]) { li.children[1].hidden = on; return; } const d = li.appendChild(el("div", {class: "evl"})); [["Market Hawk", got.filter(z => z[1] < E.hawk)], ["This project", got.filter(z => z[1] >= E.hawk)]].forEach(([t, a]) => { d.appendChild(el("h3", {}, t)); const o = d.appendChild(el("ul")); a.sort((y, z) => at(z[0]) - at(y[0])).forEach(z => { const e = o.appendChild(el("li", z[1] === c ? {class: "on"} : {})); e.appendChild(el("span", {}, E.models[z[1]])); e.appendChild(el("b", {}, fm(z[0]))); }); }); };
   });
-  if (R.length) { const X = f.appendChild(el("div", {class: "fc fcx", "aria-hidden": "true"})).appendChild(el("span", {class: "rgx"})); steps(n).forEach((z, i, o) => { if (i < o.length - 1 || !S.pct) { const e = X.appendChild(el("span", {}, S.pct ? z + "%" : z / S.k)); e.style.left = x(z); } }); }
   if (!R.length) f.appendChild(el("p", {class: "nt"}, "No player in this game has a forecast for this stat."));
   if (show.length < R.length) { const b = f.appendChild(el("button", {type: "button", class: "rest"}, "Show all " + R.length)); b.onclick = () => { f._all = 1; f._k = ""; every(p); $$(".fc", f)[20].focus({preventScroll: true}); }; }
 }

@@ -54,6 +54,7 @@ If the drawn pages cannot be made or fail to start, the plain tables show instea
 - **A record is a square with its 95% range as a band,** cut at break-even into a red and a green part and strongest at the return. "Loses money" and "Makes money" stand over the two sides. All share one scale in a list. Under 30 bets or 5 games it is faded.
 - **Model against price** in a row: a bar from what the price needs to the model's chance, with both figures written out.
 - **Two figures against each other:** each corner says what it means and how many are in it.
+- **What every model says** about a player: one square per model, piled up where they agree, on the player's own scale with the lowest and highest written at its ends. No boxes on boxes (Will, 2026-12-24).
 - **Lines** carry their name and last figure at their end, or their names on top on a phone. More than three lines become small charts on one scale. Wins and losses are bars, wins up and losses down.
 - **Tables** of three or more rows sort by any column; text left, figures right. Long ones show their first rows and a button for the rest.
 

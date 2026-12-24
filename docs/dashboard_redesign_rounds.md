@@ -49,6 +49,8 @@ screenshots at 1440 and 390 px in both themes, and loses on none of them.
 | 32 | The big charts, asked for by Will: the 65 models as X, O and triangle with the average as the ball, and the season lines as routes. White, orange and blue on dark grass, the same in day and night | No, replaced by round 34 |
 | 33 | New page, All models, asked for by Will: every model that forecast week 16's player props, 35 of 47 from Market Hawk, with each one's own number for each player. Forecasts only: no price, no side | Yes |
 | 34 | Will: the field charts are "more hard to understand". Every one redrawn on a plain ground around the one question it answers: bands split at break-even, price against model in figures, the shape of a forecast, corners that say what they mean, lines named at their end, wins up and losses down | Yes, stronger on 1, 4 and 5 |
+| 35 | Will: the boxes on All models are "hard to understand" and "smushed". Each model is now one square, piled up where models agree, on the player's own scale | Yes, stronger on 1 and 4 |
+| 36 | Will: "Don't I have more models? How is this every combination?" The Agreement list is now named for the five trackers it covers, and the audit's groups of models that must all like a side sit under it | Yes, stronger on 5 |
 
 Tried and dropped along the way: section headings above the round 8 panels (they pushed the finding off a phone's first screen), one label above every
 figure in long phone tables (twice as long to scroll), and a cross-fade between pages (two pages of text overlapped for a moment).
