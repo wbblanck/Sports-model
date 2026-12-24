@@ -268,3 +268,14 @@ html:not(.js) .eight :is(.flt,.vw,.un>button),.fallback .eight .un>button{displa
 .ui .tbl .simvs>span{display:flex;gap:2px;flex:none}
 .ui .tbl .simvs .tl{position:static;width:22px;height:22px;flex:none}
 @media (max-width:640px){.ui .tbl .simvs{flex-direction:column;align-items:flex-start;gap:4px}}
+/* the retro game (Simulator): a screen of square pixels and the row of controls under it */
+.ui .rg{background:#05070c}
+.ui .rg canvas{display:block;width:100%;aspect-ratio:240/224;image-rendering:pixelated;cursor:pointer}
+.ui .rgc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px var(--pad);background:var(--bg)}
+.ui .rgc .btn{min-width:112px;height:44px}
+.ui .rgc select{appearance:none;flex:1 1 140px;min-width:0;max-width:260px;height:44px;padding:0 28px 0 12px;border:0;border-radius:0;font:600 14px "Hanken Grotesk";color:var(--ink);text-overflow:ellipsis;cursor:pointer;background:var(--on) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%238b949e' stroke-width='2'/%3E%3C/svg%3E") right 11px center/11px 7px no-repeat}
+.ui .rgc .tx{height:44px;padding:0 8px;font-weight:600;color:var(--soft)}
+.ui .rgc .tx[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.ui .rgc .un{margin-left:auto}
+@media (max-width:639px){.ui .rgc select{flex-basis:calc(100% - 120px);max-width:none}}
+@media (min-width:640px){.ui .rg canvas{aspect-ratio:auto;height:clamp(280px,min(calc(100svh - 190px),44vw),760px)}}

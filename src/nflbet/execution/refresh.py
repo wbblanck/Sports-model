@@ -305,6 +305,8 @@ def main_feeds() -> list[Feed]:
         Feed("mix_v2_run", "Props mix v2 scoring (the same snapshot, the newer simulator)", "Simulator",
              [_py("scripts/mix_v2.py", "run")], needs=("s1_run",)),
         Feed("mix_v2_grade", "Props mix v2 grading", "Simulator", [_py("scripts/mix_v2.py", "grade")], gap=False),
+        Feed("sim_replays", "Simulated games for the retro game (kept if under 20 hours old)", "Simulator", [_py("scripts/sim_replays.py")], gap=False,
+             skip_marker="; kept"),
         Feed("recap", "Weekly recap (tick 'recap' on Tuesday after Monday night)", "Player props",
              [_py("scripts/recap.py")], gap=False, optional_flag="recap"),
     ]

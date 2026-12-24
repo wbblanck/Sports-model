@@ -1,4 +1,4 @@
-"""Assemble the dashboard: one document with every tab, the stylesheets, the scripts and the font inlined, the player photos beside it in photos/ and the forecasts of All models in models.js.
+"""Assemble the dashboard: one document with every tab, the stylesheets, the scripts and the font inlined, the player photos beside it in photos/ and the forecasts of All models in models.js and the retro game in retro.js.
 The page asks no other site for anything, and nothing here writes a tracker record."""
 from __future__ import annotations
 
@@ -173,6 +173,7 @@ def write(out_dir: Path, data: dict, now: dt.datetime) -> Path:
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_bytes(src) if isinstance(src, bytes) else shutil.copyfile(src, f)
     (out_dir / "models.js").write_text(M.every_model(data))      # read only when All models is opened
+    (out_dir / "retro.js").write_text(M.retro_file(data))        # read only when Simulator is opened
     (out_dir / ".nojekyll").write_text("")
     print(f"pages: {out} ({data['mix_now'].height if data.get('mix_now') is not None else 0} open picks priced live)")
     return out
