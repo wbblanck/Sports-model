@@ -90,7 +90,7 @@ function show(f, o) {
   }
   function draw() {
     const g = S.cv.getContext("2d"), {A, B, c, s, d} = S, wide = S.wk.length; g.setTransform(S.r, 0, 0, S.r, 0, 0); g.clearRect(0, 0, S.w, S.H);
-    g.font = '450 13px "Line Sans",system-ui,sans-serif'; g.textBaseline = "alphabetic";
+    g.font = '450 13px "Hanken Grotesk",system-ui,sans-serif'; g.textBaseline = "alphabetic";
     g.fillStyle = c.band; g.fillRect(xOf(S.a), A.y, xOf(S.b) - xOf(S.a), A.h);
     g.fillStyle = c.ax; g.fillRect(A.x, A.y + A.h, A.w, 1); g.fillRect(B.x, S.base + 1, B.w, 1);
     g.fillStyle = c.soft; const every = [1, 2, 4, 5, 10].map(k => k * (d.unit === "%" ? 1 : .5)).find(k => k / (d.hi - d.lo) * A.w >= 42);

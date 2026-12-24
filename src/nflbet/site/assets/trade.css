@@ -24,7 +24,7 @@
 .ui .hd{display:flex;justify-content:space-between;align-items:center;height:52px;padding:0 var(--pad)}
 :is(.ui,#note) .un{position:relative}
 :is(.ui,#note) .un>button{display:flex;align-items:center;gap:6px;min-height:44px;font-size:14px;color:var(--soft)}
-:is(.ui,#note) .un>button i{width:17px;height:17px;border:1.5px solid;border-radius:50%;font:700 11px/14px "Line Sans";text-align:center}
+:is(.ui,#note) .un>button i{width:17px;height:17px;border:1.5px solid;border-radius:50%;font:700 11px/14px "Hanken Grotesk";text-align:center}
 :is(.ui,#note) .un .tip{position:absolute;z-index:30;right:0;top:42px;width:min(320px,calc(100vw - 32px));background:var(--tipb);padding:12px 14px;font-size:14px;font-weight:450;color:var(--ink);white-space:normal}
 .ui .tip p+p{margin-top:8px}
 .ui .gs{display:flex;overflow-x:auto;scrollbar-width:none;border-block:1px solid var(--hair);padding:0 calc(var(--pad) - 6px)}
@@ -80,11 +80,11 @@
 .ui .ti h2{font-size:20px}
 .ui .ti p{color:var(--soft)}
 .ui .pr{display:flex;align-items:baseline;gap:10px;padding:14px var(--pad) 0;flex-wrap:wrap}
-.ui .pr b{font-size:40px;line-height:1;font-weight:650;letter-spacing:-.01em}
+.ui .pr b{font-size:40px;line-height:1}
 .ui .mv{padding:4px var(--pad) 0;min-height:24px}
 .ui .pc{position:relative;height:270px;margin-top:8px;touch-action:pan-y;cursor:crosshair}
 .ui .pc svg{width:100%;height:100%;overflow:visible}
-.ui .pc text{font:500 13px "Line Sans";fill:var(--soft)}
+.ui .pc text{font:500 13px "Hanken Grotesk";fill:var(--soft)}
 .ui .pc .tg{font-weight:650;fill:var(--onl)}
 .ui .st{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--hair);margin-top:12px}
 .ui .st div{padding:10px 0 10px var(--pad)}
@@ -124,7 +124,7 @@
 .ui .nt.w{color:var(--warn);font-size:15px}
 /* player props and replay */
 .ui .acc{padding:6px var(--pad) 0}
-.ui .acc .big{font-size:44px;font-weight:650;line-height:1.1;letter-spacing:-.01em}
+.ui .acc .big{font-size:44px;line-height:1.1}
 .ui .acc p+p,.ui .acc .rt{display:flex;align-items:center;gap:6px;min-height:44px}
 .ui .btn{height:36px;padding:0 14px;background:var(--ink);color:var(--bg);font-weight:650;text-align:center}
 .ui .wk{display:grid;grid-template-columns:62px minmax(0,1fr) 46px 54px 9px;gap:0 10px;align-items:center;width:100%;min-height:48px;padding:7px var(--pad)}
@@ -142,13 +142,13 @@
 .ui .wk b,.ui .wk>span+span{text-align:right;white-space:nowrap}
 .ui .lo2{position:relative;background-blend-mode:luminosity;background-color:#3a424b!important}
 .ui .lo2::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:var(--dn);transform:rotate(-45deg)}
-.ui .big .rl{display:inline-block;height:1em;overflow:hidden;position:relative;vertical-align:top}
+.ui .big .rl{display:inline-block;width:.65em;height:1em;overflow:hidden;position:relative;vertical-align:top}
 .ui .rl>span{display:block;transition:transform .5s var(--ease)}
 .ui .rl em{display:block;height:1em;line-height:1}
 .ui .rh{position:sticky;top:0;z-index:5;background:var(--bg);padding-bottom:4px;border-bottom:1px solid var(--hair)}
 .ui .cl{font-weight:600;min-height:44px}
 .ui .sc{display:flex;justify-content:space-between;align-items:center;padding:0 var(--pad)}
-.ui .sc .big{font-size:44px;font-weight:650;line-height:1;display:flex}
+.ui .sc .big{font-size:44px;line-height:1;display:flex}
 .ui .sc .x{font-size:18px;font-weight:600}
 .ui input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:calc(100% - 2*var(--pad));height:44px;margin:0 var(--pad);background:linear-gradient(var(--ink),var(--ink)) left/var(--at,100%) 3px no-repeat,linear-gradient(var(--off),var(--off)) left/100% 3px no-repeat;touch-action:pan-y;cursor:pointer}
 .ui input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:0;background:var(--ink)}
@@ -158,7 +158,7 @@
 .ui .rp .L{color:var(--dn);font-weight:600}
 .ui .rp .W{color:var(--up);font-weight:600}
 .ui .rp svg{width:100%;height:72px;background:var(--band);overflow:visible}
-.ui .rp text{font:500 13px "Line Sans";fill:var(--ink)}
+.ui .rp text{font:500 13px "Hanken Grotesk";fill:var(--ink)}
 .ui .pop{transform-box:fill-box;transform-origin:center;animation:pop .35s var(--ease)}
 @keyframes pop{from{transform:scale(2.6)}}
 .ui .go{position:fixed;z-index:10;left:0;right:0;bottom:0;padding:10px var(--pad) calc(12px + env(safe-area-inset-bottom));background:var(--bg)}
@@ -168,7 +168,7 @@
 /* every sportsbook side by side */
 .ui .vw{display:flex;justify-content:space-between;align-items:center;gap:12px;height:44px;padding:0 var(--pad);border-bottom:1px solid var(--hair)}
 .ui .vw div{display:flex;gap:18px;height:100%}
-.ui .vw select{appearance:none;font:600 14px "Line Sans";color:var(--soft);border:0;height:44px;max-width:124px;padding:0 16px 0 4px;text-align:right;text-align-last:right;border-radius:0;text-overflow:ellipsis;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%238b949e' stroke-width='2'/%3E%3C/svg%3E") right 0 center/11px 7px no-repeat}
+.ui .vw select{appearance:none;font:600 14px "Hanken Grotesk";color:var(--soft);border:0;height:44px;max-width:124px;padding:0 16px 0 4px;text-align:right;text-align-last:right;border-radius:0;text-overflow:ellipsis;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%238b949e' stroke-width='2'/%3E%3C/svg%3E") right 0 center/11px 7px no-repeat}
 .ui .vw option{background:var(--bg);color:var(--ink)}
 .ui .vw button{color:var(--soft);font-weight:600;border-bottom:2px solid transparent}
 .ui .vw [aria-pressed=true]{color:var(--ink);border-color:var(--ink)}

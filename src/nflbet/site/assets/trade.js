@@ -150,7 +150,13 @@ function table() {
     + (k && S.view !== "map" ? `<button type="button" class="mo" data-hi aria-expanded="${S.hi}"><span>${S.hi ? "Hide" : "Show"} ${k} where the price is too high</span>${chev}</button>` : "") + (S.g && !wideQ.matches ? hurt(S.g) : "");
 }
 const none = () => '<p class="nt">No tracker has a side for a game still to come. Runs are started by hand before each game window.</p>';
-const board = () => !D.games.length ? head("board") + none() : head("board") + strip() + (wideQ.matches ? `<div class="term g ${S.view ? "one" : ""}"><div id="list">${table()}</div>${S.view ? "" : panes(cur())}</div>` : `<div id="list">${table()}</div>`);
+/* the stadium stands above the board. It goes away while one pick is open from a link, so the pick is what the page opens on */
+const dome = window.BOWL && BOWL(D.mix, calm, sgn);
+let domed = false;
+const stand = () => { const at = document.getElementById("stand"); if (at) { at.replaceWith(dome.el); dome.show(); } dock(); };
+/* on a laptop the lists scroll inside their panels only once the board has reached the top; before that the wheel moves the page */
+const dock = () => { const t = main.querySelector(".term"); t && t.classList.toggle("float", !!(domed && wideQ.matches && dome.el.isConnected && scrollY < dome.el.offsetHeight - 4)); };
+const board = () => head("board") + (domed ? '<div id="stand"></div>' : "") + (!D.games.length ? none() : strip() + (wideQ.matches ? `<div class="term g ${S.view ? "one" : ""}"><div id="list">${table()}</div>${S.view ? "" : panes(cur())}</div>` : `<div id="list">${table()}</div>`));
 
 /* ---- one pick ---- */
 const WORDS = ["", "Last game", "Last two games", "Last three games", "Last four games", "Last five games"];
@@ -250,8 +256,7 @@ function drawPick(anim = 500) {
 }
 
 /* ---- player props ---- */
-const DW = (() => { const c = document.createElement("canvas").getContext("2d"); let w = null; return n => { if (!w) { c.font = "650 100px Line Sans"; w = [..."0123456789"].map(q => c.measureText(q).width / 100); } return w[n].toFixed(3) + "em"; }; })();
-const digit = (n, cls = "") => `<span class="rl ${cls}" data-n="${n}" style="width:${DW(n)}"><span style="transform:translateY(${-n}em)">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => `<em>${k}</em>`).join("")}</span></span>`;
+const digit = (n, cls = "") => `<span class="rl ${cls}" data-n="${n}"><span style="transform:translateY(${-n}em)">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => `<em>${k}</em>`).join("")}</span></span>`;
 const digits = (a, b) => [...String(a)].map(q => digit(+q)).join("") + "<span>–</span>" + [...String(b)].map(q => digit(+q)).join("");
 function props() {
   const P = D.props; if (!P.weeks.length && !P.open.length) return head("props") + '<p class="nt">No pick is recorded yet. The rule runs when someone starts it by hand.</p>';
@@ -342,7 +347,7 @@ const quarter = s => { if (s >= 3600) return "Overtime"; const q = Math.floor(s 
 function roll(box, a, b) {
   const want = [...String(a), "–", ...String(b)], have = [...box.children];
   if (want.length !== have.length) { box.innerHTML = digits(a, b); return; }
-  want.forEach((q, k) => { const e = have[k]; if (q !== "–" && e.dataset.n !== q) { e.dataset.n = q; e.style.width = DW(q); e.firstChild.style.transform = `translateY(${-q * 1}em)`; } });
+  want.forEach((q, k) => { const e = have[k]; if (q !== "–" && e.dataset.n !== q) { e.dataset.n = q; e.firstChild.style.transform = `translateY(${-q * 1}em)`; } });
 }
 function paint() {
   const T = wallAt(R.u); let W = 0, L = 0;
@@ -407,10 +412,10 @@ function render(fresh, anim) {
   const n = document.getElementById("note"); n.innerHTML = wideQ.matches ? info(NOTE[S.tab]) : "";
   if (S.week) { startReplay(auto && !calm.matches); auto = false; }
   if (fresh) main.querySelectorAll(".r,.o[data-pick]").forEach((e, i) => e.style.setProperty("--i", i));
-  drawMap(); drawPick(anim); drawEq(fresh ? 1100 : 0); drawSpreads(fresh ? 1100 : 0);
+  stand(); drawMap(); drawPick(anim); drawEq(fresh ? 1100 : 0); drawSpreads(fresh ? 1100 : 0);
 }
 function route(h) {
-  const was = shownAs; read(h); shownAs = page(); render(true);
+  const was = shownAs; read(h); shownAs = page(); domed = !!dome && S.tab === "board" && !S.open; render(true);
   const home = was.endsWith("p") && was.slice(0, -1) === shownAs || /^props[1-9]/.test(was) && shownAs === "props0";
   scrollTo(0, home ? y0[shownAs] || 0 : 0);
 }
@@ -421,9 +426,9 @@ function go(h) {
   back_ && !main.hidden ? morph(f, () => { const i = main.querySelector(".he img,.mu .tl"); if (i) i.style.viewTransitionName = "face"; }) : f();
 }
 function leave() { if (R) R.on = false; R = null; shownAs = ""; main.innerHTML = ""; document.getElementById("note").innerHTML = ""; root.classList.remove("one", "replay"); }
-addEventListener("scroll", () => { if (shownAs) y0[shownAs] = scrollY; }, {passive: true});
+addEventListener("scroll", () => { if (shownAs) y0[shownAs] = scrollY; if (domed) dock(); }, {passive: true});
 wideQ.addEventListener("change", () => { if (!shownAs) return; shownAs = page(); render(); });
-let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (!shownAs) return; if (R) paint(); drawMap(); drawPick(0); drawEq(0); drawSpreads(0); }, 120); });
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (!shownAs) return; if (R) paint(); if (domed) dome.size(); dock(); drawMap(); drawPick(0); drawEq(0); drawSpreads(0); }, 120); });
 setInterval(() => document.querySelectorAll("[data-left]").forEach(e => { e.textContent = left(e.dataset.left); }), 2e4);
 
 const side = anim => { const p = cur(), m = document.getElementById("mid"), r = document.getElementById("rt"), x = document.createElement("div"); x.innerHTML = panes(p); m.innerHTML = x.children[0].innerHTML; r.innerHTML = x.children[1].innerHTML; m.scrollTop = 0; drawPick(anim); drawSpreads(0); };
@@ -440,7 +445,8 @@ document.addEventListener("click", ev => {
   if (!ev.target.closest(".un")) closeTips();
   if (!b || !b.closest("#app") && !b.hasAttribute("data-tip")) return;
   const d = b.dataset, terminal = term();
-  if (b.hasAttribute("data-tip")) { const t = b.nextElementSibling, on = t.hidden; closeTips(t); t.hidden = !on; b.setAttribute("aria-expanded", on); if (on) { t.style.transform = ""; const r = t.getBoundingClientRect(), box = b.closest("#list") ? b.closest("#list").getBoundingClientRect().left : 0; if (r.left < box + 12) t.style.transform = `translateX(${box + 12 - r.left}px)`; } }
+  if (b.classList.contains("goto")) scrollTo({top: scrollY + (main.querySelector(".gs") || dome.el.nextElementSibling).getBoundingClientRect().top - (wideQ.matches ? 50 : 0), behavior: calm.matches ? "auto" : "smooth"});
+  else if (b.hasAttribute("data-tip")) { const t = b.nextElementSibling, on = t.hidden; closeTips(t); t.hidden = !on; b.setAttribute("aria-expanded", on); if (on) { t.style.transform = ""; const r = t.getBoundingClientRect(), box = b.closest("#list") ? b.closest("#list").getBoundingClientRect().left : 0; if (r.left < box + 12) t.style.transform = `translateX(${box + 12 - r.left}px)`; } }
   else if ("game" in d) { S.g = d.game; S.pick = null; S.open = false; save(); flip(() => { if (wideQ.matches) render(false, 500); else { relist(1); main.querySelector(".gs").className = "gs " + (S.g ? "" : "no"); main.querySelectorAll(".gs button").forEach(e => e.setAttribute("aria-pressed", e.dataset.game === S.g)); } }); const f = main.querySelector(`.gs [data-game="${S.g}"]`); f.focus({preventScroll: true}); }
   else if (d.sort) { S.sort = d.sort; flip(() => relist(1)); main.querySelector(`[data-sort="${d.sort}"]`).focus({preventScroll: true}); }
   else if ("view" in d) { S.view = d.view; S.pick = null; if (S.sort === "move") S.sort = "time"; save(); shownAs = page(); render(true, 500); main.querySelector(`[data-view="${d.view}"]`).focus({preventScroll: true}); }
@@ -477,5 +483,5 @@ document.addEventListener("keydown", ev => {
   const n = {ArrowDown: 1, j: 1, ArrowUp: -1, k: -1}[k];
   if (n && term() && !(S.tab === "board" && S.view)) { ev.preventDefault(); step(n); }
 });
-return {tabs: Object.keys(NAMES), go, leave, plot, has: q => { const k = q.replace(/\/by-[a-z]+$/, ""); return D.picks.some(p => p.key === k || p.src.props === k) || D.spreads.some(p => p.key === k); }, ready: Promise.all([document.fonts.load("650 100px Line Sans"), document.fonts.load("450 15px Line Sans")])};
+return {tabs: Object.keys(NAMES), go, leave, plot, has: q => { const k = q.replace(/\/by-[a-z]+$/, ""); return D.picks.some(p => p.key === k || p.src.props === k) || D.spreads.some(p => p.key === k); }, ready: Promise.all([document.fonts.load("650 100px Hanken Grotesk"), document.fonts.load("450 15px Hanken Grotesk")])};
 })();

@@ -306,6 +306,18 @@ def test_menu_styles_leave_the_details_bar_alone():
     assert not re.search(r"(?<!nav)\.bar\b", css)
 
 
+def test_the_stadium_seats_every_graded_props_mix_pick(data, drawn, panes):
+    rec = data["mix_rec"].filter(pl.col("result").is_in(["W", "L"]))
+    m = drawn["mix"]
+    assert sum(w["W"] + w["L"] for w in m) == rec.height and sum(w["W"] for w in m) == rec.filter(pl.col("result") == "W").height
+    assert abs(sum(w["u"] for w in m) - rec["units"].cast(pl.Float64).sum()) < .01
+    assert f'{sum(w["W"] for w in m)}–{sum(w["L"] for w in m)}' in panes["mix"]                         # the record its own page shows
+    for w in m:
+        be = [-o / (100 - o) if o < 0 else 100 / (100 + o) for o in rec.filter(pl.col("week").cast(pl.Int64) == w["w"])["odds"].cast(pl.Float64)]
+        assert abs(sum(be) - w["need"]) <= .051, w["w"]
+    assert sum(w["open"] for w in m) == sum("mix" in p["src"] for p in drawn["picks"])
+
+
 def test_backtests_show_the_audits_numbers_and_no_pick(panes):
     from nflbet.audit import board
     h, b = panes["backtests"], board.backtests()
@@ -339,7 +351,7 @@ def test_backtests_show_the_audits_numbers_and_no_pick(panes):
         assert at[:at.index("</tbody>")].count("<tr><td") == len(ms), n
     win = part[part.index("picking the winner"):]
     assert all(f'<b>{m["winners"]["model"] * 100:.1f}%</b>' in win for m in ml if m["winners"])
-    assert "No moneyline result passed its test" in part and part.count("a lead, not a finding") >= 1 and "a lead, not a finding" in kinds
+    assert "Nothing here passed its test" in part and "The 2014 to 2024 spread gain is a lead, not a finding" in part and "2025 is almost entirely missing" in part and "a lead, not a finding" in kinds
     assert "data-sortable" not in h and "carry no times" in h and "Nothing here is validated" in h
 
 

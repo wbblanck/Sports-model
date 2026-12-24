@@ -650,20 +650,20 @@ def backtests(c: Ctx) -> str:
     game.append(("Moneylines", "Longer record: 2014 to 2026", {"y2026": mean(ml)["y2026"], "long": mean(ml)["all"]}, versus(ml, "Model", 12, short("all", "2014 to 2026"))))
     win = sorted((m for m in ml if m["winners"]), key=lambda m: (not m["name"].startswith("average"), m["name"].lower()))
     right += U.sec("Spreads, totals and moneylines", kinds(game, (("y2026", "2026"), ("long", "Longer record")))
-                   + U.more("Moneylines, favorites and underdogs", versus(ml, "Model", 12, (("favorites", "Favorites"), ("underdogs", "Underdogs"))) + U.note("2014 to 2026."))
+                   + U.note("Nothing here passed its test. Since 2022 there were too few well-priced spread and total bets to tell. The 2014 to 2024 spread gain is a lead, not a finding: some models were built using those seasons, and it does not hold up after allowing for how many models and rules were tried.")
+                   + U.more("Moneylines, favorites and underdogs", versus(ml, "Model", 12, (("favorites", "Favorites"), ("underdogs", "Underdogs"))) + U.note("2014 to 2026. 2025 is almost entirely missing."))
                    + U.more("Moneylines, picking the winner", U.table(["Model", "Picked right", "Market"], [[f'{esc(m["name"])}<span class="s sub2">{m["winners"]["games"]:,} games</span>', f'<b>{share(m["winners"]["model"], 1)}</b>', share(m["winners"]["market"], 1)] for m in win], cap=12, cls="vs", sort=False)
-                            + U.note("Share of games where the side given the better chance won, 2014 to 2026. Market is the average sportsbook price."))
-                   + U.note("No moneyline result passed its test. Bet types were never judged one by one, so a good-looking one is a lead, not a finding."),
-                   f"<p>A good price and a model that likes the side. A model made {games_span(games)} spread or total bets in 2026, too few to read. Sportsbook prices for spreads, totals and moneylines carry no times, so some of these bets may not have been available. Exchange prices saved more than 6 hours before kickoff are left out. {link('docs/edge_audit/moneyline_results.md', 'Moneyline results')}.</p>", sid="games")
+                            + U.note("Share of games where the side given the better chance won, 2014 to 2026. Market is the average sportsbook price. 2025 is almost entirely missing.")),
+                   f"<p>A good price and a model that likes the side. {games_most(games)} Most models with no bets in 2026 made no forecasts that year, so they were not tested. The moneyline record has almost no 2025 games. Sportsbook prices for spreads, totals and moneylines carry no times, so some of these bets may not have been available. Exchange prices saved more than 6 hours before kickoff are left out. {link('docs/edge_audit/moneyline_results.md', 'Moneyline results')}.</p>", sid="games")
     right += U.more("Rules and sources", U.why([link("docs/edge_audit/report_tables.md", "Every table of the audit") + ", with a label for each row.", link("docs/edge_audit/methodology_v1.md", "How it was tested") + ", written before the results.",
                     "Two or more sportsbooks had to price the same line. One bet per player, prop and game.", "The 95% range treats each week as one block, because bets in a week move together. Under 20 bets no range is shown."]))
     c.records["backtests"] = {"rec": f'{len(p["models"])} models', "open": sum(r["tally"]["open"] for r in rules), "tag": ""}
     return U.page("backtests", tip, left, right, f"<div>{models}</div><div>{every}</div>")
 
 
-def games_span(games: dict) -> str:
-    n = [m["y2026"]["bets"] if m["y2026"] else 0 for k in ("spreads", "totals") for m in games[k]]
-    return f"{min(n)} to {max(n)}"
+def games_most(games: dict) -> str:
+    n = {k: max((m["y2026"]["bets"] for m in games[k] if m["y2026"]), default=0) for k in ("spreads", "totals")}
+    return f"No model made more than {n['spreads']} spread bets or {n['totals']} total bets in 2026, too few to read."
 
 
 # ------------------------------------------------------------------------------------------------ trends

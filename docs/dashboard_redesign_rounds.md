@@ -44,6 +44,7 @@ screenshots at 1440 and 390 px in both themes, and loses on none of them.
 | 27 | Trends: "Do bigger edges win more?", asked for by Will. Every graded pick of the props mix and of Spreads is a square on a histogram of its edge; a dragged range moves to the weeks and the record counts only that range | Yes |
 | 28 | Liquid Glass, asked for by Will, on what floats above the page: the menu, search, notes and the handles of the drag chart. Solid for readers who ask for less transparency | Yes |
 | 29 | Backtests by bet type, asked for by Will: ten prop types, spreads, totals and moneylines, each with the average of every model on its row and every model inside. Listed by name, never by result | Yes |
+| 30 | The stadium, picked by Will from three heroes (a football, a stadium, a call sheet), on top of This week: every graded Props mix pick is a seat. Its lettering, night blue and yellow replace the old type and grey on every page. The page is about 30 KB lighter | Yes |
 
 Tried and dropped along the way: section headings above the round 8 panels (they pushed the finding off a phone's first screen), one label above every
 figure in long phone tables (twice as long to scroll), and a cross-fade between pages (two pages of text overlapped for a moment).
