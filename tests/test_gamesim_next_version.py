@@ -18,17 +18,23 @@ def test_it_is_the_package_plus_the_shift(league):  # noqa: F811
     games, kicks, xps, punt, pace = world(gs)
     inp = inputs(gs, zv, kicks, xps, punt, pace)
     _, package = PK.simulate(games, inp, on=NV.PIECES, sims=200)
-    _, none = NV.simulate(games, inp, {}, sims=200)
+    _, none = NV.simulate(games, inp, {}, {}, sims=200)
     assert np.array_equal(package, none)
     home = games["home_team"][0]
     shift = {(games["game_id"][0], home): {"ypc": 0.5}}                  # a large planted boost for one home team
-    _, boosted = NV.simulate(games, inp, shift, sims=200)
+    _, boosted = NV.simulate(games, inp, {}, shift, sims=200)
     assert boosted[0].mean() > none[0].mean() + 1                        # the games share one random stream, so only the mean is compared
 
 
 def test_needs_win_totals():
     with pytest.raises(ValueError, match="win totals"):
-        NV.simulate(pl.DataFrame(), {"factors": {(False, False): None}}, {})
+        NV.simulate(pl.DataFrame(), {"factors": {(False, False): None}}, {}, {})
+
+
+def test_shifts_are_summed_rate_by_rate():
+    g = ("g", "A")
+    assert NV.add({g: {"ypc": 0.5}}, {g: {"ypc": 0.25, "comp": -1.0}, ("g", "B"): {"int": 2.0}}) == {
+        g: {"ypc": 0.75, "comp": -1.0}, ("g", "B"): {"int": 2.0}}
 
 
 def plays(rate):

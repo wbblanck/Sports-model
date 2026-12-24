@@ -1,10 +1,12 @@
-"""The simulator's next version (docs/gamesim_next_version.md): step C, the four-piece package and play action.
+"""The simulator's next version (docs/gamesim_next_version.md): step C, the four-piece package, play action and the
+quarterback and injury layer.
 
 Nothing live calls it, and every frozen test keeps its own configuration.
 
     inp = package.build(pbp, league_season, zv)             # zv = preseason win totals, required
-    shift = play_action_shift(pbp, ftn)                     # ftn = nflverse FTN charting, 2022 on
-    out, margins = simulate(games, inp, shift)
+    pa = play_action_shift(pbp, ftn)                        # ftn = nflverse FTN charting, 2022 on
+    qb = qb_injury_shift(pbp, schedules, injuries, snaps, players)    # pbp from 2015 on
+    out, margins = simulate(games, inp, pa, qb)
 """
 from __future__ import annotations
 
@@ -14,7 +16,7 @@ import polars as pl
 
 from nflbet import config
 
-from . import ftn_test as F, league as L, package as PK
+from . import ftn_test as F, league as L, package as PK, personnel as P
 
 PIECES = ("pace", "opponent", "win_total", "punting")        # the timeout repair was dropped before the package was tested
 BASE = (2022, 2023)                                          # seasons the play-action coefficient and league values come from
@@ -35,8 +37,28 @@ def play_action_shift(pbp: pl.DataFrame, ftn: pl.DataFrame) -> dict:
     return F.pa_shift(pre.with_columns((pl.col("pre") - league_pa).alias("pa_off")), frozen["ypc_league"])
 
 
-def simulate(games: pl.DataFrame, inp: dict, shift: dict, sims: int = 4000, seed: int = 101, draws: dict | None = None):
-    """As package.simulate, with all four pieces and the play-action shift."""
+def qb_injury_shift(pbp: pl.DataFrame, schedules: pl.DataFrame, injuries: pl.DataFrame, snaps: pl.DataFrame, players: pl.DataFrame) -> dict:
+    """{(game_id, team): {rate: shift}} from the starting quarterback and players listed Out or Doubtful (docs/gamesim_confirm.md),
+    with the frozen 2016-2021 coefficients. A game whose schedule row names no quarterback gets no quarterback shift."""
+    k = json.loads((config.ROOT / "data" / "backtests" / "gamesim_constants.json").read_text())["personnel"]
+    qg = P.qb_games(pbp)
+    qbd = P.qb_delta(schedules, qg, P.QBRater(qg, k["replacement"]))
+    return P.shifts(P.inputs(qbd, P.injury_loss(injuries, snaps, players, schedules), schedules), k["coefs"])
+
+
+def add(*shifts: dict) -> dict:
+    """Sum per team-game input shifts, rate by rate."""
+    out: dict = {}
+    for shift in shifts:
+        for key, rates in shift.items():
+            cell = out.setdefault(key, {})
+            for rate, v in rates.items():
+                cell[rate] = cell.get(rate, 0.0) + v
+    return out
+
+
+def simulate(games: pl.DataFrame, inp: dict, play_action: dict, qb_injury: dict, sims: int = 4000, seed: int = 101, draws: dict | None = None):
+    """As package.simulate, with all four pieces, the play-action shift and the quarterback and injury shift."""
     if (True, True) not in inp["factors"]:
         raise ValueError("the next version needs preseason win totals: build the inputs with zv")
-    return PK.simulate(games, inp, on=PIECES, sims=sims, seed=seed, draws=draws, shift=shift)
+    return PK.simulate(games, inp, on=PIECES, sims=sims, seed=seed, draws=draws, shift=add(play_action, qb_injury))
