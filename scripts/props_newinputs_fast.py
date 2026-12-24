@@ -166,6 +166,14 @@ def engine_market(name: str, market: str) -> list:
     from nflbet.engine import baselines as BL
     e = engine(name)
     P, out = e["P"], []
+    if market in AT.SIX and name != "bg":
+        for k, f in enumerate(e["eras"]):
+            masks = T.masks(f)
+            if ("runs", k) not in e:
+                e[("runs", k)] = J.simulate(P, e["rho"], f, masks, SB.SIMS, np.random.default_rng(SB.SEED))[0]
+            d = f.filter(pl.Series(masks[market]))
+            out.append(part(e["label"], market, d, S.crps_samples(e[("runs", k)][market], d[BL.MARKETS[market][0]].to_numpy().astype(float))))
+        return out
     if market in AT.SIX:
         i = AT.SIX.index(market)
         for f in e["eras"]:
@@ -184,9 +192,11 @@ def engine_market(name: str, market: str) -> list:
             out.append(part(e["label"], market, j, NT.score_samples(market, arr[j["r"].to_numpy()], j["outcome"].to_numpy().astype(float))))
         return out
     chosen = e["record"][e["label"]][market]["chosen"]
-    d, y = E1.rows_of(e["df"].filter(pl.col("season").is_in(SCORED)), market)
-    kind, x = AT.head_cdf_or_runs(P, e["df"], market, chosen, d)
-    return [part(e["label"], market, d, AT.dist_score(market, kind, x, y))]
+    for seasons in (AT.TUNE, AT.TEST):
+        d, y = E1.rows_of(e["df"].filter(pl.col("season").is_in(seasons)), market)
+        kind, x = AT.head_cdf_or_runs(P, e["df"], market, chosen, d)
+        out.append(part(e["label"], market, d, AT.dist_score(market, kind, x, y)))
+    return out
 
 
 # ------------------------------------------------------------------------------------------ R-props-1

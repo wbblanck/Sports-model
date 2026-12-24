@@ -1,7 +1,7 @@
 """Verdicts of docs/props_newinputs_preregistration.md from the saved per-row scores. Writes
 data/backtests/props_newinputs.json and docs/props_newinputs.md.
 
-  python scripts/props_newinputs_report.py"""
+  python scripts/props_newinputs_report.py [--without-tabfm]      (the flag: TabFM's run is not finished yet)"""
 from __future__ import annotations
 
 import os
@@ -9,6 +9,7 @@ os.environ.setdefault("ENGINE_B_VERSION", "B-1.2")
 
 import glob
 import json
+import sys
 
 import numpy as np
 import polars as pl
@@ -40,7 +41,7 @@ def tabfm() -> list[pl.DataFrame]:
 
 
 def load() -> pl.DataFrame:
-    parts = tabfm()
+    parts = [] if "--without-tabfm" in sys.argv else tabfm()
     for f in sorted(glob.glob(f"{SCORES}/*.parquet")):
         arm = f.rsplit("/", 1)[1].split("_")[1]
         parts.append(pl.read_parquet(f).with_columns(pl.lit(arm).alias("arm")))
@@ -54,7 +55,7 @@ def paired(d: pl.DataFrame, arm: str) -> pl.DataFrame:
     key = ["player_id", "game_id", "model", "market"]
     a, b = d.filter(pl.col("arm") == "without"), d.filter(pl.col("arm") == arm).select(*key, pl.col("score").alias("new"))
     j = a.join(b, on=key, how="inner")
-    assert j.height == b.height, (arm, j.height, b.height)
+    assert j.height == b.height == a.filter(pl.col("model").is_in(b["model"].unique().to_list())).height, (arm, a.height, b.height, j.height)
     return j
 
 
@@ -103,14 +104,17 @@ def known_answer(d: pl.DataFrame) -> dict:
 
 def main() -> int:
     d = load()
-    out = {"known_answer": known_answer(d), "eras": {}, "shuffled": {}}
+    out = {"known_answer": known_answer(d), "eras": {}, "shuffled": {}, "real_vs_shuffled": {}, "tabfm": "--without-tabfm" not in sys.argv}
     for era, seasons in ERAS.items():
         e = d.filter(pl.col("season").is_in(seasons))
         out["eras"][era] = {m: bundle(g) for (m,), g in paired(e, "with").group_by(["model"], maintain_order=True)}
         sh = e.filter(pl.col("arm") == "shuffled")
         if sh.height:
-            keep = e.filter(pl.col("model").is_in(sh["model"].unique()))
+            keep = e.filter(pl.col("model").is_in(sh["model"].unique().to_list()))
             out["shuffled"][era] = {m: bundle(g) for (m,), g in paired(keep, "shuffled").group_by(["model"], maintain_order=True)}
+            # added after review: the real columns measured against the shuffled ones, the same columns carrying nothing
+            swap = keep.filter(pl.col("arm") != "without").with_columns(pl.col("arm").replace({"shuffled": "without"}))
+            out["real_vs_shuffled"][era] = {m: bundle(g) for (m,), g in paired(swap, "with").group_by(["model"], maintain_order=True)}
     main_era = out["eras"]["2024-2025"]
     short = {m: v["markets_n"] for m, v in main_era.items() if v["markets_n"] != MARKETS}
     assert not short, f"models without all {MARKETS} markets: {short}"
@@ -131,6 +135,8 @@ def report(out: dict) -> str:
     k = out["known_answer"]
     lines = ["# Target depth and red-zone work in the player-prop forecasts", "",
              "Rules: `docs/props_newinputs_preregistration.md`. Research only; no engine, tracker or dashboard changed.", "",
+             ("**Not yet included:** " if not out["tabfm"] else "**Not included:** ") + ("TabFM (still running) and " if not out["tabfm"] else "")
+             + "the second run (CatBoost, TabICLv2, T-props-1, T-props-2, tabpfn_v2, tft_v1, c1, c2, c3, c6, r_tft, r_lgbm_tft).", "",
              f"**Accepted (2024-2025 average below zero): {len(yes)} of {len(a)} models.** A negative change means better forecasts.",
              "", "| model | change in score, 2024-25 | chance it helps | 95% range | rows | 2022-23 | shuffled columns, 2024-25 | accepted |",
              "|---|---|---|---|---|---|---|---|"]
@@ -139,6 +145,26 @@ def report(out: dict) -> str:
         s = f"{sh[m]['change_pct']:+.3f}%" if m in sh else "not run"
         lines.append(f"| {m} | {v['change_pct']:+.3f}% | {100 * v['chance_helps']:.0f}% | {v['lo']:+.3f}% to {v['hi']:+.3f}% | {v['rows']:,} "
                      f"| {b[m]['change_pct']:+.3f}% | {s} | {'yes' if v['accepted'] else 'no'} |")
+    vs = out["real_vs_shuffled"].get("2024-2025", {})
+    below = [m for m in order if a[m]["hi"] < 0]
+    lines += ["", "## Read this with the table (added after a fresh review)", "",
+              f"- The changes are small: the best is {a[order[0]]['change_pct']:+.3f}% of the score. Only {len(below)} models have a 95% range "
+              f"wholly below zero ({', '.join(below)}).",
+              f"- {sum(b[m]['change_pct'] >= 0 for m in yes)} of the {len(yes)} accepted models did not improve on 2022-2023.",
+              "- The models share parts (the blends are built from the others), so the count of accepted models is not a count of "
+              "separate confirmations.",
+              f"- Real columns beat shuffled ones in {sum(v['change_pct'] < 0 for v in vs.values())} of {len(vs)} models, so they carry some "
+              "information. For many models the cost of 22 more columns eats most of it."]
+    if "R-props-1" in vs:
+        v = vs["R-props-1"]
+        lines.append(f"- R-props-1: on passing yards and rushing yards its gain comes from the spread it puts around a forecast changing "
+                     "(the added columns make it choose a stronger penalty), while its point forecasts got slightly worse there (the "
+                     f"reviewer's check, not pre-registered). Across all 15 markets shuffled columns move it {sh['R-props-1']['change_pct']:+.3f}%.")
+    lines += ["", "## Real columns against shuffled ones, 2024-2025 (added after review; descriptive)", "",
+              "| model | change | chance the real ones help | 95% range |", "|---|---|---|---|"]
+    for m in sorted(vs, key=lambda m: vs[m]["change_pct"]):
+        v = vs[m]
+        lines.append(f"| {m} | {v['change_pct']:+.3f}% | {100 * v['chance_helps']:.0f}% | {v['lo']:+.3f}% to {v['hi']:+.3f}% |")
     markets = sorted({x for v in a.values() for x in v["markets"]})
     lines += ["", "## By market, 2024-2025 (descriptive; not picked from)", "",
               "| market | models that improve | median change | best change | worst change |", "|---|---|---|---|---|"]
@@ -151,7 +177,9 @@ def report(out: dict) -> str:
     lines += ["", "## Footnotes", "",
               f"- Holm correction across the {len(a)} models at 5%: " + (", ".join(holm_yes) if holm_yes else "none") + " (two-sided p; either direction).",
               f"- Reruns without the columns against the saved 2024-2025 scores: {k['exact']} of {k['compared']} model-markets "
-              f"match row for row; the largest gap in a mean score is {k['largest_gap_pct']:.3f}%.",
+              f"match row for row and the largest gap in a mean score is {k['largest_gap_pct']:.3f}%, so the committed reproduction check "
+              f"is not met exactly. {len(a) * MARKETS - k['compared']} model-markets have no saved score to compare with. Both arms of "
+              "every comparison are refit by the same code on today's feature tables.",
               "- Each market's figures are in `data/backtests/props_newinputs.json`.", ""]
     return "\n".join(lines)
 

@@ -1,5 +1,5 @@
 """Target depth and red-zone work, added to every prop model that reads Engine B's inputs
-(docs/props_depth_redzone_preregistration.md). Research only. No price is read.
+(docs/props_newinputs_preregistration.md). Research only. No price is read.
 
 Each column is a ratio of sums over the player's EARLIER games (the engine's own running-total builder), so nothing from
 the game itself or a later one can enter a row. `patch()` appends the columns to `design.matrix`, which every one of
