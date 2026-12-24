@@ -148,7 +148,7 @@ def compare(seasons: tuple) -> dict:
     return out
 
 
-def summarize(got: dict, seasons: tuple) -> dict:
+def summarize(got: dict, seasons: tuple, models: tuple = MODELS) -> dict:
     """Change in score, percent (negative = new is better), with whole weeks drawn together. A row of the table is the plain average over its
     prop types (or models)."""
     weeks = sorted({w for v in got.values() for w in v})
@@ -170,13 +170,13 @@ def summarize(got: dict, seasons: tuple) -> dict:
         return {"change_pct": round(p, 3), "low": round(float(np.quantile(x, 0.025)), 3), "high": round(float(np.quantile(x, 0.975)), 3), "se": round(float(x.std()), 3),
                 "chance_better": round(float((x < 0).mean()), 4), "p_two_sided": round(float(2 * min((x < 0).mean(), (x > 0).mean()) + 1 / DRAWS), 5)}
     m_, k_ = np.array([p[0] for p in pairs]), np.array([p[1] for p in pairs])
-    out = {"seasons": seasons, "weeks": len(weeks), "all": line(np.ones(len(pairs), bool)), "model": {n: line(m_ == n) for n in MODELS}, "market": {m: line(k_ == m) for m in ORDER},
+    out = {"seasons": seasons, "weeks": len(weeks), "all": line(np.ones(len(pairs), bool)), "model": {n: line(m_ == n) for n in models}, "market": {m: line(k_ == m) for m in ORDER if (k_ == m).any()},
            "pair": {f"{n}|{m}": line((m_ == n) & (k_ == m)) | {"old": round(sum(v[1] for v in got[n, m].values()) / sum(v[0] for v in got[n, m].values()), 5), "rows": sum(v[0] for v in got[n, m].values())} for n, m in pairs}}
     if len(seasons) > 1:
         out["season"] = {}
         for y in seasons:
             c = 100 * (A[1][:, yr == y].sum(1) / A[0][:, yr == y].sum(1) - 1)
-            out["season"][str(y)] = {"all": round(float(c.mean()), 3), "model": {n: round(float(c[m_ == n].mean()), 3) for n in MODELS}, "market": {m: round(float(c[k_ == m].mean()), 3) for m in ORDER}}
+            out["season"][str(y)] = {"all": round(float(c.mean()), 3), "model": {n: round(float(c[m_ == n].mean()), 3) for n in models}, "market": {m: round(float(c[k_ == m].mean()), 3) for m in ORDER if (k_ == m).any()}}
     return out
 
 

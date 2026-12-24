@@ -29,10 +29,11 @@ through week 18; moving them to the new training needs a dated amendment.
 ## Attempts (2019-2021 choose, 2022-2023 looked at beside it)
 Everything below was tried on 2019-2021 with 2022-2023 printed beside it, so 2022-2023 is a check, not a clean test.
 - Trees 50 to 900 for xgb_v1, xgb_v2, xgb_v3, shallow, deep, Huber (bend 10, and 0.75 of the stat's standard deviation) and LightGBM: kept, picked per prop type.
-- Poisson loss for counts: no better than plain trees with the right number of trees. Not used.
+- Poisson loss for the seven count props: against xgb_v3 with its best number of trees, lower error in 2022-2023 on passing attempts, carries and passing touchdowns, higher on completions,
+  receptions, touchdowns and interceptions. It is not a Market Hawk model, so it is left out here and listed as an idea.
 - Ridge penalty from three seasons, 13 values: kept. Refits during the season: kept for all (linear models weekly; trees before weeks 1, 5, 9, 13, for computing time).
 - Learning from every player who played instead of those above the usage bar: ridge got worse on 9 of 15 props by up to 6%; trees level.
-  Kept only for the two combined props, with the narrower "passing attempts" or "carries" rows (error 3% to 9% lower).
+  Kept only for the two combined props, with the narrower "passing attempts" or "carries" rows (squared error 2% to 9% lower).
 - Straightening a count forecast with a line fitted on its own past ("level"): helped 2020-2021 on passing attempts, completions and receptions, not on carries,
   touchdowns, passing touchdowns or interceptions. Used on those three only.
 
@@ -64,3 +65,10 @@ Full table: `data/backtests/mh_training_check.json`.
 - c1, c2, c3, c6, r_tft and r_lgbm_tft: same recipes, with the new parts. The level step follows the prop type's decision above.
 - Old against new on the same seasons and score, as a second table with its own Holm family of 8 models. On the longest plays there is no old forecast, so those are compared with ridge_v3 (new training) and
   are not counted in the 8.
+
+## Price look (rules written 2026-12-24, before it was run; no verdict)
+Will's goal is a bet with both a good price and a model that likes the side, so the retrained models are also put through rules F1 and F2 on the edge audit's saved prices (2024-2025, and 2026 weeks 5-15).
+Both conditions required: the price beats the other books' fair price under all four house-cut methods, and the average of the 46 quick models is above the break-even chance. F1: any side, two or more other books.
+F2: unders, one or more. Run twice: with the average as the audit saved it (it must give the audit's own bet counts), and with the 35 Market Hawk chances replaced by the retrained ones; the 11 other models stay the same.
+Reported: bets, return, the paired difference by week, and the log loss of the average's chance on every offered line beside the other books' fair chance. These seasons, prices and rules have all been read
+before and a return on a few hundred bets moves by 10 points or more by luck, so this can show a large change only. It changes no paper record. `python scripts/mh_training_prices.py`.
