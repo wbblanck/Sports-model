@@ -59,13 +59,21 @@ different change and a different score.
 
 - Each test is new minus current, two-sided, Holm over the four at 0.05. Intervals and p values from 10,000 resamples of whole
   season-weeks, seed 7.
-- **Verdict:** the change is offered for adoption if S3 and S4 are both lower after Holm, and neither S1 nor S2 is higher after
-  Holm. A test that is not rejected is reported as "cannot tell", with its detectable size. "S1 and S2 not shown worse" is weaker
-  than "shown not worse". Adoption is Will's decision.
+- **Adoption rule** (see the amendment below): the change is offered for adoption if S1 and S2 added together (both are in
+  points) are more likely lower than higher for new than for current, meaning more than half of the resamples have the sum
+  lower. Statistical significance does not decide it. Under this rule a change with no real effect would pass about half the time.
+- For each of S1 to S4 and for the sum, the report gives the difference, its 95% interval and the share of resamples that favor
+  the new version. The Holm p values and detectable sizes are listed too, as information. S3 and S4 show whether the change did
+  what it was built to do. Adoption is Will's decision.
 - Reported beside the tests, with no pass rule: the full table of the endings check for both versions, including games decided by
   3 and 7.
 - A fresh reviewer checks the verdict before it is reported.
 - One run. No second look on 2016-2021 for a revised version.
+
+## Amendment 1 (2026-12-24, before anything was run)
+The first version offered adoption only if S3 and S4 were lower after Holm and neither S1 nor S2 was higher after Holm. Will
+wrote on 2026-12-24, about another test: "de-emphasize statistical significance and accept changes if they're more likely to
+help than hurt the result". It is applied here, reading "the result" as the game's margin and total points (S1 and S2).
 
 ## Known answers before step 1 and before step 2
 - Switch off: the same scores, game for game, as today.
