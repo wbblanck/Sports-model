@@ -60,3 +60,20 @@ error of 0.06% to 0.07% of the score over 36 weeks of 2024-2025, so a change nea
 - **Shuffled control** (Engine B and the fitted Market Hawk models): the same 22 columns with rows mixed up within each
   season. It shows how far a score moves from columns that carry nothing. Descriptive.
 - A fresh reviewer checks the verdicts.
+
+## Amendment 2026-12-24 (1): picking the side of real lines (written before any side was counted)
+Will, 2026-12-24: "Are you comparing to properly picking which side of the line?" Added after the accuracy results were
+seen; it does not change the accuracy verdicts above.
+
+- **Lines:** 2024-2025, DraftKings' line for each player-game and market (`dk_line` in the edge audit's saved offers, the
+  file its lock names). 11 markets: passing attempts, completions, yards and touchdowns, interceptions, rushing attempts and
+  yards, receptions, receiving yards, passing + rushing and rushing + receiving yards. Anytime touchdown and the three
+  longest-play markets have no line in that file and are not covered. These lines carry no time.
+- **Pick:** over if the model's chance of going over is above 50%, otherwise under. A result equal to the line, or a player
+  who did not play, is left out.
+- **Compared:** the share of picks that win, with and without the columns, on the same lines; whole weeks resampled (20,000
+  draws, seed 0). A model accepts the columns on this measure if its share goes up. All lines pooled decides; markets are
+  shown and not picked from. "Always under" on the same lines is shown beside it.
+- **Models:** every model reported in the accuracy table, starting with TabFM (its forecasts were saved; the others are
+  rerun, unchanged, to save theirs).
+- This is a model-only measure: no price is read, so it says nothing by itself about making money.
