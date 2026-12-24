@@ -50,17 +50,19 @@ def test_game_rows_drop_started_games():
     assert (g["margin_v2"][0], g["margin_v1"][0]) == (3.0, 2.0)
 
 
-def test_judge_scores_all_three_on_the_same_props():
+def test_judge_settles_like_picks_and_scores_all_three_on_the_same_props():
     base = {c: "0" for c in M.PROP_COLS}
-    rows = [dict(base, run_utc="2026-12-27T10:00:00Z", an_game_id="1", week="17", player_id=p, market="rec", line="3.5",
-                 p_over_dk="0.5", p_mix=v2, p_mix_v1=v1) for p, v2, v1 in (("p1", "0.8", "0.6"), ("p2", "0.2", "0.4"))]
-    pr = pl.DataFrame(rows)
+    rows = [dict(base, run_utc="2026-12-27T10:00:00Z", an_game_id="1", week="17", player_id=p, player=p, team="KC", market="rec",
+                 line="3.5", over_odds="-110", under_odds="-110", p_over_dk="0.5", p_mix=v2, p_mix_v1=v1)
+            for p, v2, v1 in (("Over Guy", "0.8", "0.6"), ("Snaps Only", "0.2", "0.4"), ("Sat Out", "0.9", "0.9"))]
     runs = pl.DataFrame({"run_utc": ["2026-12-27T10:00:00Z"], "an_game_id": ["1"], "start_time": ["2026-12-27T18:00:00Z"],
-                         "props_scored": ["2"], "week": ["17"]})
-    st = pl.DataFrame({"player_id": ["p1", "p2"], "week": [17, 17], **{m: [None, None] for m in ML.P.STAT}}) \
-        .with_columns(pl.Series("rec", [6.0, 1.0]))
-    j = M.judge(pr, runs, 2026, st)
-    assert j["n"] == 2 and j["ll_v2"] < j["ll_v1"] < j["ll_dk"]
+                         "props_scored": ["3"], "week": ["17"], "home": ["KC"], "away": ["SF"]})
+    sched = pl.DataFrame({"game_type": ["REG"], "week": [17], "home_team": ["KC"], "away_team": ["SF"], "result": [3]})
+    st = pl.DataFrame({"player_id": ["Over Guy"], "week": [17], "team": ["KC"], **{m: [None] for m in ML.P.STAT}}) \
+        .with_columns(pl.Series("rec", [6.0]))
+    snaps = pl.DataFrame({"week": [17], "team": ["KC"], "player": ["Snaps Only"]})
+    j = M.judge(pl.DataFrame(rows), runs, 2026, sched, st, snaps)
+    assert j["n"] == 2 and j["ll_v2"] < j["ll_v1"] < j["ll_dk"]          # one over, one graded 0; the player who sat out is void
 
 
 def test_results_take_the_last_forecast_before_kickoff():

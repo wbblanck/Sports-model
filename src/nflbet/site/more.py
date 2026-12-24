@@ -550,14 +550,15 @@ def simulator(c: Ctx) -> str:
     """The game simulator: how far off it has been, its forecasts for the latest week, and props mix v2. A forecast has no line
     to beat here, so no side is marked."""
     d, t = c.d, c.d.get("sim_tests") or {}
-    tip = ("<p>Our play-by-play game simulator. It plays each game thousands of times. The new version adds team pace, opponent strength, preseason win totals, punting, play action and injuries to the older one.</p>"
+    tip = ("<p>Our play-by-play game simulator. It plays each game thousands of times. The new version adds team pace, opponent strength, preseason win totals, punting and play action to the older one, which already adjusts for the quarterback and injuries.</p>"
            "<p>It has not beaten the closing line in testing.</p>" + NOT_PASSED)
     games = sim_rows(d.get("sim_games", pl.DataFrame()), d.get("sim_results", pl.DataFrame()))
     rec, props, runs = (d.get(k, pl.DataFrame()) for k in ("v2_rec", "v2_props", "v2_runs"))
     g = rec.filter(pl.col("result").is_in(["W", "L"])) if rec.height else rec
     w = int((g["result"] == "W").sum()) if g.height else 0
     open_ = rec.filter(pl.col("result") == "pending").height if rec.height else 0
-    c.records["simulator"] = {"rec": P.record(w, g.height - w) if g.height else "Forecasts", "open": open_, "tag": ""}
+    push = rec.filter(pl.col("result") == "P").height if rec.height else 0
+    c.records["simulator"] = {"rec": P.record(w, g.height - w, push) if g.height else "Forecasts", "open": open_, "tag": ""}
     v = t.get("versions")
     head = ""
     if v:
@@ -570,11 +571,12 @@ def simulator(c: Ctx) -> str:
         rows = []
         for r in games:
             f = r["result"]
-            rows.append([f'<span class="simvs"><span>{F.tile(r["away"])}{F.tile(r["home"])}</span>{esc(r["away"])} at {esc(r["home"])}</span>', f'{by(r["margin_v2"], r["home"], r["away"])}, total {r["total_v2"]:.1f}',
-                         f'{by(r["margin_v1"], r["home"], r["away"])}, total {r["total_v1"]:.1f}',
-                         f'{by(float(f["actual_margin"]), r["home"], r["away"])}, total {float(f["actual_total"]):g}' if f else when(r["start_time"])])
+            rows.append([f'<span class="simvs"><span>{F.tile(r["away"])}{F.tile(r["home"])}</span>{esc(r["away"])} at {esc(r["home"])}</span>', f'{esc(by(r["margin_v2"], r["home"], r["away"]))}, total {r["total_v2"]:.1f}',
+                         f'{esc(by(r["margin_v1"], r["home"], r["away"]))}, total {r["total_v1"]:.1f}',
+                         f'{esc(by(float(f["actual_margin"]), r["home"], r["away"]))}, total {float(f["actual_total"]):g}' if f else when(r["start_time"])])
         left += U.sec(f'Week {games[0]["week"]} games', U.table(["Game", "New", "Older", "Final or kickoff"], rows, left=4, sort=False),
-                      "<p>Each forecast is the last one saved before kickoff. No betting line is shown beside it and no side is picked.</p>")
+                      "<p>Each forecast is the last one saved before kickoff. It uses the starting quarterback and injury list published by then, which can change. "
+                      "The 2022 to 2025 figures used the quarterback who did start.</p><p>No betting line is shown beside it and no side is picked.</p>")
     else:
         left += U.sec("Upcoming games", U.note("No forecast is saved yet. The first one is made at the next refresh."))
     if rec.height:
@@ -584,7 +586,7 @@ def simulator(c: Ctx) -> str:
         except Exception:  # noqa: BLE001 - stats feed unavailable
             j = {"n": 0}
         ll = U.note(f'Log loss on {j["n"]:,} graded props, smaller is better: version 2 {j["ll_v2"]:.4f}, version 1 {j["ll_v1"]:.4f}, DraftKings {j["ll_dk"]:.4f}.') if j.get("n") else ""
-        summary = U.acc(P.record(w, g.height - w), f'{U.val(units, f"{signed(units, 2)} units")} at DraftKings') if g.height else U.note("No pick is graded yet.")
+        summary = U.acc(P.record(w, g.height - w, push), f'{U.val(units, f"{signed(units, 2)} units")} at DraftKings') if g.height else U.note("No pick is graded yet.")
         wk = int(rec["week"].cast(pl.Int64).max())
         rows = [[esc(r["player"]), esc(said(r["side"], r["line"], r["market"])), P.odds(float(r["odds"])), share(float(r["p_side"])),
                  r["result"] if r["result"] != "pending" else "Open"]

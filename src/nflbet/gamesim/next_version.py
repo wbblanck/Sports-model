@@ -25,12 +25,13 @@ BASE = (2022, 2023)                                          # seasons the play-
 def play_action_shift(pbp: pl.DataFrame, ftn: pl.DataFrame, upcoming: pl.DataFrame | None = None) -> dict:
     """{(game_id, team): {"ypc": shift}} from each team's play-action rate in strictly earlier games
     (docs/ftn_pa_preregistration.md). pbp and ftn must both start at 2022. Covers games that have play-by-play, plus those
-    in `upcoming` (season, week, game_id, home_team, away_team)."""
+    in `upcoming` (season, week, game_id, home_team, away_team). A game FTN has not charted yet is left out of the rates."""
     frozen = json.loads((config.ROOT / "data" / "backtests" / "ftn_pa_effect.json").read_text())
     league_pa = frozen["league_pa_2022_23"]
     pbp = pbp.filter(pl.col("season") >= BASE[0]).with_columns(pl.col("play_id").cast(pl.Int64))
     ftn = ftn.with_columns(pl.col("nflverse_play_id").cast(pl.Int64).alias("play_id"), pl.col("nflverse_game_id").alias("game_id"))
-    plays = L.scrimmage(pbp).join(ftn.drop("season", "week"), on=["game_id", "play_id"], how="left")
+    charted = pbp.filter(pl.col("game_id").is_in(ftn["game_id"].unique().implode()))       # charting can lag a few days
+    plays = L.scrimmage(charted).join(ftn.drop("season", "week"), on=["game_id", "play_id"], how="left")
     off, _ = F.ftn_counts(plays)
     order = pbp.select("game_id", "season", "week").unique()
     base = off.join(order.filter(pl.col("season").is_in(BASE)), on="game_id", how="semi")

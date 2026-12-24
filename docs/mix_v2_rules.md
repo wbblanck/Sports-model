@@ -30,6 +30,10 @@ the judgment.
 - Runs in the same step as v1, after it, from the first run after this reaches `main`. A v2 failure does not change v1.
 - Each prop is saved with both versions' probability. A pick is a side v2 gives 55% or more, at DraftKings' price.
 - The official record for a game is the last run before kickoff.
+- Each run also saves both simulators' margin and total for each game not yet started (`mix_v2_games_2026.csv`). Grading puts the
+  final score and nflverse's closing spread and total beside the last one (`mix_v2_results_2026.csv`). Shown on the dashboard's
+  Simulator page; no line is shown beside an unplayed game and no side is picked.
+- A game FTN has not charted yet is left out of the play-action rates.
 - **Inputs:** play-by-play 2015 on; schedules; injury reports; snap counts; players; FTN charting 2022 on; preseason win
   totals (`nfelosrs/Manual Data/win_totals.csv`, greerreNFL/nfelosrs commit `8f0503703c6d199368352407acab974cf2d66d3b`,
   SHA-256 `f8806756ab873564398c74b38006ec939d64372e803323c406e1dd5d707fa360`, never committed). League level from 2025.
@@ -43,7 +47,7 @@ On every official prop that has both probabilities (2026 from the first v2 run t
 1. log loss, v2 blend minus v1 blend;
 2. log loss, v2 blend minus DraftKings' de-vigged price.
 
-Week-resampled bootstrap, two-sided, Holm over these two at 0.05. Report first the estimate, the chance v2 is better, the range
+Outcomes are settled as picks are (snaps and no stat row count 0, neither is void). Week-resampled bootstrap, two-sided, Holm over these two at 0.05. Report first the estimate, the chance v2 is better, the range
 and the sample. Nothing switches without Will's word. Units at DraftKings prices are reported, described only.
 
 2027 needs its own season inputs (win totals, league level) set by a dated amendment before 2027 week 1.

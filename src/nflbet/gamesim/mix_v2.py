@@ -17,7 +17,7 @@ import numpy as np
 import polars as pl
 
 from nflbet.gamesim import mix_live as ML, next_version as NV, package as PK, wintotal as WT
-from nflbet.props import core as P, live as Lv
+from nflbet.props import live as Lv
 
 SEASON = ML.SEASON
 BT = ML.BT
@@ -141,17 +141,17 @@ def results(games: pl.DataFrame, sched: pl.DataFrame) -> pl.DataFrame:
     return last.join(s, on="game_id", how="inner").sort("start_time", "game_id")
 
 
-def judge(props: pl.DataFrame, runs: pl.DataFrame, season: int = SEASON, stats: pl.DataFrame | None = None) -> dict:
-    """Running log loss on official props of final games: v2 blend, v1 blend and DraftKings (descriptive until the judgment)."""
-    num = ["line", "p_over_dk", "p_mix", "p_mix_v1"]
-    off = ML.official_props(props, runs).with_columns(pl.col("week").cast(pl.Int64), *[pl.col(c).cast(pl.Float64) for c in num])
-    st = P.load_stats(season) if stats is None else stats
-    long = st.unpivot(index=["player_id", "week"], on=list(P.STAT), variable_name="market", value_name="actual") \
-        .with_columns(pl.col("week").cast(pl.Int64), pl.col("actual").cast(pl.Float64))
-    d = off.join(long, on=["player_id", "week", "market"], how="inner").filter(pl.col("actual") != pl.col("line")).drop_nulls("p_mix_v1")
+def judge(props: pl.DataFrame, runs: pl.DataFrame, season: int = SEASON, sched: pl.DataFrame | None = None,
+          stats: pl.DataFrame | None = None, snaps: pl.DataFrame | None = None) -> dict:
+    """Running log loss on official props of final games: v2 blend, v1 blend and DraftKings (descriptive until the judgment).
+    Outcomes are settled as picks are (`live.settle_official`): snaps and no stat row count 0, neither is void."""
+    num = ["p_over_dk", "p_mix", "p_mix_v1"]
+    off = ML.official_props(props, runs).with_columns(*[pl.col(c).cast(pl.Float64) for c in num], pl.lit("over").alias("side"),
+                                                     pl.col("over_odds").alias("odds"))
+    d = Lv.settle_official(off, runs, season, sched, stats, snaps).filter(pl.col("result").is_in(["W", "L"])).drop_nulls("p_mix_v1")
     if not d.height:
         return {"n": 0}
-    y = (d["actual"] > d["line"]).cast(pl.Float64).to_numpy()
+    y = (d["result"] == "W").cast(pl.Float64).to_numpy()
 
     def ll(col):
         p = np.clip(d[col].to_numpy(), 0.02, 0.98)
