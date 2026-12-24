@@ -19,7 +19,7 @@ import mh_training_eval as V
 from nflbet.engine import scoring as S
 
 LINE = ["market", "game_id", "player_id", "line"]
-CLIP, LEAST, AVERAGE = 0.01, 30, "average of every model"
+CLIP, LEAST, AVERAGE = 0.001, 30, "average of every model"
 
 
 def over(market: str, w: dict, mean: np.ndarray, line: np.ndarray) -> np.ndarray:

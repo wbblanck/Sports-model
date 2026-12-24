@@ -72,3 +72,88 @@ Both conditions required: the price beats the other books' fair price under all 
 F2: unders, one or more. Run twice: with the average as the audit saved it (it must give the audit's own bet counts), and with the 35 Market Hawk chances replaced by the retrained ones; the 11 other models stay the same.
 Reported: bets, return, the paired difference by week, and the log loss of the average's chance on every offered line beside the other books' fair chance. These seasons, prices and rules have all been read
 before and a return on a few hundred bets moves by 10 points or more by luck, so this can show a large change only. It changes no paper record. `python scripts/mh_training_prices.py`.
+
+## Results
+### 35 quick models, 2024, 2025 and 2026 weeks 1-15 (run once, 2026-12-24)
+47,720 player-game outcomes over 51 weeks. `data/backtests/mh_training_test.json`.
+- **All 525 pairs: score 0.49% lower (better), 95% range 0.36 to 0.62, chance it helps over 99.9%.** 2024: 0.42%. 2025: 0.59%. 2026: 0.44%. p 0.0001.
+- **All 35 models and all 15 props have a better estimate.** 435 of 525 pairs are better. After Holm over 50 tests, 45 stand; elo_v1, kalman_gs_v1, rushing yards, rushing + receiving yards and longest completion do not.
+
+| Prop type | Change in score | 95% range | Chance it helps |
+|---|---|---|---|
+| Passing attempts | -0.56% | -0.91 to -0.22 | over 99.9% |
+| Completions | -0.57% | -0.79 to -0.34 | over 99.9% |
+| Passing yards | -0.53% | -0.72 to -0.35 | over 99.9% |
+| Carries | -0.41% | -0.54 to -0.28 | over 99.9% |
+| Rushing yards | -0.13% | -0.28 to +0.01 | 96.3% |
+| Receptions | -0.34% | -0.49 to -0.20 | over 99.9% |
+| Receiving yards | -0.17% | -0.24 to -0.10 | over 99.9% |
+| Passing + rushing yards | -3.33% | -4.94 to -1.77 | over 99.9% |
+| Rushing + receiving yards | -0.20% | -0.61 to +0.21 | 83.7% |
+| Anytime touchdown | -0.24% | -0.31 to -0.18 | over 99.9% |
+| Passing touchdowns | -0.31% | -0.48 to -0.14 | over 99.9% |
+| Interceptions | -0.18% | -0.28 to -0.08 | over 99.9% |
+| Longest reception | -0.11% | -0.16 to -0.07 | over 99.9% |
+| Longest rush | -0.20% | -0.33 to -0.07 | 99.8% |
+| Longest completion | -0.04% | -0.18 to +0.10 | 70.5% |
+
+| Model | Change in score | 95% range | Chance it helps |
+|---|---|---|---|
+| constant_v1 | -0.37% | -0.53 to -0.20 | over 99.9% |
+| ridge_v1 | -0.30% | -0.45 to -0.14 | over 99.9% |
+| ridge_v2 | -0.32% | -0.46 to -0.17 | over 99.9% |
+| ridge_v3 | -0.36% | -0.51 to -0.20 | over 99.9% |
+| ridge_v3_int | -0.37% | -0.54 to -0.19 | over 99.9% |
+| ridge_v2_open | -0.26% | -0.41 to -0.10 | over 99.9% |
+| bias2 | -0.40% | -0.55 to -0.24 | over 99.9% |
+| win10 | -0.43% | -0.58 to -0.27 | over 99.9% |
+| w6 | -0.50% | -0.66 to -0.33 | over 99.9% |
+| wins | -0.34% | -0.48 to -0.19 | over 99.9% |
+| xgb_v1 | -0.48% | -0.67 to -0.29 | over 99.9% |
+| xgb_v2 | -0.55% | -0.76 to -0.34 | over 99.9% |
+| xgb_v3 | -0.68% | -0.89 to -0.48 | over 99.9% |
+| xgb_v3_shallow | -0.46% | -0.66 to -0.27 | over 99.9% |
+| xgb_v3_deep | -0.39% | -0.63 to -0.13 | 99.8% |
+| xgb_v3_huber | -1.08% | -1.35 to -0.82 | over 99.9% |
+| xgb_v3_huber_35 | -1.22% | -1.50 to -0.95 | over 99.9% |
+| elo_v1 | -0.09% | -0.17 to -0.01 | 98.9% |
+| kalman_gs_v1 | -0.10% | -0.23 to +0.04 | 92.5% |
+| bayes_od_v1 | -0.28% | -0.38 to -0.18 | over 99.9% |
+| blend_rx2 | -0.35% | -0.51 to -0.20 | over 99.9% |
+| blend_rx3 | -0.44% | -0.61 to -0.28 | over 99.9% |
+| blend_rxe3 | -0.32% | -0.45 to -0.19 | over 99.9% |
+| blend_rx | -0.65% | -0.85 to -0.45 | over 99.9% |
+| c4 | -0.72% | -0.92 to -0.51 | over 99.9% |
+| c5 | -0.62% | -0.80 to -0.44 | over 99.9% |
+| stack_v2 | -0.42% | -0.60 to -0.25 | over 99.9% |
+| stack_eq_v2 | -0.16% | -0.26 to -0.05 | 99.7% |
+| oa | -0.37% | -0.52 to -0.22 | over 99.9% |
+| mkt | -0.44% | -0.59 to -0.28 | over 99.9% |
+| oa_mkt | -0.44% | -0.58 to -0.29 | over 99.9% |
+| xgb_huber_oa | -1.04% | -1.32 to -0.78 | over 99.9% |
+| blend_oa | -0.63% | -0.83 to -0.44 | over 99.9% |
+| lgbm | -1.03% | -1.28 to -0.79 | over 99.9% |
+| r_lgbm | -0.56% | -0.74 to -0.37 | over 99.9% |
+
+### Wind missing in 2026 weeks 5-15 (first port, 105 outdoor games)
+24 of the 35 models use the weather columns. With the recorded wind put back, the average forecast of the 35 models moved by:
+passing touchdowns +4.7%, anytime touchdown +3.4%, longest rush -2.9%, interceptions -1.8%, passing + rushing yards -1.2%, longest reception +1.2%, longest completion -1.1%, rushing + receiving yards -1.0%, completions -1.0%,
+rushing yards -0.9%, passing attempts -0.9%, receiving yards +0.6%, passing yards -0.3%, receptions +0.3%, carries +0.2%. ridge_v3 moved most: touchdowns +10.8%, passing touchdowns +10.6%, longest rush -7.2%.
+Scores of the affected models improved by 0.08% on average (8 props better, 7 worse). The saved week 16 forecasts have the same gap for their outdoor games; week 16 itself was not measured, because it needs forecast wind.
+
+### Price look (both conditions required)
+| Rule | Seasons | First port | Retrained | Difference (95% range) |
+|---|---|---|---|---|
+| F1 | 2024-2025 | 178 bets, -3.9% | 177 bets, -3.3% | +0.5 points (-1.3 to +2.3) |
+| F1 | 2026 weeks 5-15 | 239 bets, +6.4% | 245 bets, +4.8% | -1.6 points (-3.4 to +0.3) |
+| F2 | 2024-2025 | 427 bets, +8.6% | 426 bets, +9.3% | +0.6 points (-1.3 to +2.4) |
+| F2 | 2026 weeks 5-15 | 295 bets, -0.1% | 296 bets, +0.2% | +0.3 points (-3.0 to +3.0) |
+
+The rules pick almost the same bets either way (232 to 420 shared), and the ranges include zero. On all offered lines the average of the 46 models is a worse guide than the other books' own fair chance with either training: log loss 0.712 against 0.688
+on 8,681 lines of 2024-2025, and 0.705 against 0.682 on 9,004 lines of 2026. It also says "over" too seldom: 44% where 47% went over, and 46% where 49% did. The first look at 2026 stopped because this
+machine lacked 2026 results, and an average was first clipped at 1% instead of the audit's 0.1%; both were corrected and the look rerun under the same rules.
+
+## Ideas not tried here
+- Learn the level only from players with a posted line (the averages say "over" too seldom there).
+- Poisson loss for counts.
+- Weekly refits for the tree models (now every four weeks).
