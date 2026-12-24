@@ -322,6 +322,41 @@ def test_the_stadium_seats_every_graded_props_mix_pick(data, drawn, panes):
     assert sum(w["open"] for w in m) == sum("mix" in p["src"] for p in drawn["picks"])
 
 
+def test_every_game_to_come_has_a_block(drawn):
+    """This week opens on the games, so a game nobody has a side in still needs its line and ours."""
+    ids = [g["id"] for g in drawn["games"]]
+    assert len(ids) == len(set(ids)) and {s["g"] for s in drawn["spreads"]} <= set(ids)
+
+
+SIZES = {13, 14, 15, 16, 22, 44}
+
+
+def test_text_keeps_to_the_sizes_in_design_md():
+    """DESIGN.md, Type. The stadium's own lettering (bowl.css) is the one exception."""
+    for f in ("base", "site", "trade", "more", "charts", "glass"):
+        css = (page.ASSETS / f"{f}.css").read_text()
+        found = {float(x) for x in re.findall(r"font(?:-size)?:[^;}]*?([\d.]+)px", css)}
+        assert found <= SIZES, (f, found - SIZES)
+
+
+def test_text_colors_can_be_read_on_every_ground():
+    """4.5:1 for each text color on the page, a block, a band and a chosen row, dark and light."""
+    css = (page.ASSETS / "base.css").read_text()
+    dark, light = (dict(re.findall(r"--([\w]+):(#[0-9a-f]{3,6})\b", b)) for b in (css[css.index(":root{"):css.index(":root[data-theme=light]")], css[css.index(":root[data-theme=light]"):css.index("*{box-sizing")]))
+
+    def lum(h):
+        h = h[1:] if len(h) == 7 else "".join(c * 2 for c in h[1:])
+        v = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+        return sum(w * (x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4) for w, x in zip((.2126, .7152, .0722), v))
+    for theme in (dark, {**dark, **light}):
+        for fg in ("ink", "soft", "soft2", "up", "dn", "lt"):
+            for bg in ("page", "bg", "band", "on"):
+                a, b = sorted((lum(theme[fg]), lum(theme[bg])))
+                assert (b + .05) / (a + .05) >= 4.5, (fg, theme[fg], bg, theme[bg])
+        a, b = sorted((lum(theme["up"]), lum(theme["upbg"])))
+        assert (b + .05) / (a + .05) >= 4.5
+
+
 def test_backtests_show_the_audits_numbers_and_no_pick(panes):
     from nflbet.audit import board
     h, b = panes["backtests"], board.backtests()

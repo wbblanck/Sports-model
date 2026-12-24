@@ -5,7 +5,7 @@ included."): a trading screen for player props. All fourteen pages are in it: "T
 data, and the eleven pages under More are plain HTML that a script sorts, filters and adds charts to.
 
 Read "The system" before changing any page. It was drawn on 2026-12-24 from ten live sites in this field, listed under "References", and from Will's
-own rules, which win where the two differ. The live pages do not meet all of it yet: "Not met yet" lists the gaps, and they are closed in one build, from the mockup Will chooses.
+own rules, which win where the two differ. The pages were built to it the same day, from the mockup Will chose ("1 Games").
 
 ## The system
 
@@ -15,7 +15,7 @@ own rules, which win where the two differ. The live pages do not meet all of it 
 - **One heading over a column, not a label in every row.** If a figure needs a caption to make sense, move it under a heading that already says it.
 - **Two sides of one game sit in two rows of one block,** so their figures line up and can be compared without reading.
 - **A list on the left, the chosen item on the right** on a laptop. On a phone the item opens over the list.
-- **Games are grouped by day,** with the day said once above its games.
+- **A game says its own day and time,** so the blocks fill the page without gaps between days.
 - **One level of box.** A block on the page, rows inside it. No box inside a row except the one filled cell that holds the number to look at.
 
 ### Type
@@ -31,17 +31,20 @@ own rules, which win where the two differ. The live pages do not meet all of it 
 Hanken Grotesk everywhere else, figures of equal width. Weight and brightness make the order of reading, not more sizes. The stadium's field and scoreboard keep their own larger lettering.
 
 ### Color
+One set of values for every screen size. On a phone a page is one block edge to edge (`--bg`), except This week, whose blocks lie on `--page`.
+
 | Name in `base.css` | Dark | Light | Means |
 |---|---|---|---|
-| `--page` | #070a10 (#0a0f17 on a phone) | #e6eaef (#ffffff on a phone) | the page |
-| `--bg` | #0e1520 (#0a0f17 on a phone) | #ffffff | a block on it |
-| `--band` | #151f2e (#121b28 on a phone) | #f2f4f7 | a row under the pointer, a table's heading |
-| `--on` | #1e2b3f (#1b2739 on a phone) | #e4eaf1 | chosen, or the one filled cell |
+| `--page` | #070a10 | #e6eaef | the page |
+| `--bg` | #0e1520 | #ffffff | a block on it |
+| `--band` | #151f2e | #f2f4f7 | a row under the pointer, a table's heading |
+| `--on` | #1e2b3f | #e4eaf1 | chosen, or the one filled cell |
 | `--ink` | #f3f6fa | #12161b | what to read first |
-| `--soft` | #98a4b4 | #59626c | what to read second |
-| `--up` | #21c07a | #0a7a49 | a win, or a price below the model's chance |
-| `--dn` | #ff5d5d | #c93333 | the opposite |
-| `--line`, `--lt` as text | #ffd23f | #ffcc00, #765700 as text | the line to beat |
+| `--soft` | #98a4b4 | #525b65 | what to read second |
+| `--up` | #21c07a | #086b3f | a win, or a price below the model's chance |
+| `--dn` | #ff5d5d | #b92a2a | the opposite |
+| `--upbg` | #12382f | #d8f0e4 | the filled cell when the model likes the side |
+| `--line`, `--lt` as text | #ffd23f | #ffcc00, #6d5000 as text | the line to beat |
 
 Most of a page is dark blue and white text. Color is spent on the figure that matters. A team's color stays beside its logo.
 
@@ -53,20 +56,20 @@ Most of a page is dark blue and white text. Color is spent on the figure that ma
 ### Contrast
 - Text is 4.5:1 or more against what is behind it, 3:1 when it is 24 px or larger, or 18.7 px and bold. A mark that carries meaning is 3:1.
 - Measure it on every changed page, in dark and light, before any polish or motion. Report the ratio, and name the pages and states not measured.
-- Worked out from the color values above on 2026-12-24, not measured on the pages:
+- Two tests hold this: `test_text_colors_can_be_read_on_every_ground` works out every pair below, and `test_text_keeps_to_the_sizes_in_design_md` keeps the sizes.
+- Worked out from the color values above, on the page, a block, a band and a chosen row:
 
 | Text | Dark, lowest | Light, lowest |
 |---|---|---|
-| `--ink` on page, block, band, chosen | 13.16 | 14.99 |
-| `--soft` | 5.64 | 5.12 |
-| `--up` | 6.03 | 4.45 on chosen, 4.46 on page: too low for small text |
-| `--dn` | 4.74 | 4.33 on chosen, 4.34 on page: too low for small text |
-| `--lt` | 9.88 | 5.53 |
+| `--ink` | 13.16 | 14.99 |
+| `--soft` | 5.64 | 5.70 |
+| `--up` | 6.03 | 5.44 |
+| `--up` on `--upbg` | 5.44 | 5.50 |
+| `--dn` | 4.74 | 5.06 |
+| `--lt` | 9.88 | 6.20 |
 | `--ax`, `--mid` | 3.18 and 2.52 | 2.54 for both: never for text |
 
-### Not met yet
-- The style sheets use 28 text sizes, 12 px among them, and many gaps outside the steps above.
-- Light green and light red are just under 4.5:1 on the page and on a chosen row. They need a slightly darker value, or a white block behind them.
+- Text on a colored fill (an edge chip, a heat map tile, a bar's figure) is white, `--ink` or the chip's own dark green, and the fill stops short of the strength where that drops under 4.5:1.
 
 ## Where things live (`src/nflbet/site/`)
 | File | Holds |
@@ -80,7 +83,7 @@ Most of a page is dark blue and white text. Color is spent on the figure that ma
 | `assets/trade.js`, `assets/trade.css` | the three drawn pages; the styles are shared with the other ten under `.ui` |
 | `assets/more.js`, `assets/more.css` | sorting, filters and charts of the eleven pages |
 | `assets/site.js`, `assets/site.css` | links, search, the details panel and the plain tables, everything under `.old` |
-| `assets/bowl.js`, `assets/bowl.css` | the stadium at the top of This week, and the scoreboard face |
+| `assets/bowl.js`, `assets/bowl.css` | the stadium at the top of Props mix (put there by `more.js`), and the scoreboard face |
 | `assets/charts.css` | every chart that sits in a row, and the colors of the drawn ones (`ground`, `mark`, `cross`, `trace` in more.js) |
 | `models.js` (built) | every model's forecast for All models, read only when that page opens. Made by `scripts/model_forecasts.py`, once a week after `edge_week.py save` |
 | `assets/sift.js` | the drag chart on Trends: picks by edge, and by week once chosen |
@@ -91,10 +94,13 @@ Most of a page is dark blue and white text. Color is spent on the figure that ma
 If the drawn pages cannot be made or fail to start, the plain tables show instead. A test checks this.
 
 ## What each view answers
-- **Stadium:** has the Props mix beaten its prices, week by week? One block of seats a week, one seat a graded prop: a fan won, an empty seat lost, an outline is still to play. The yellow rail is the wins the prices needed. It is hidden while a pick is open from a link.
-- **Board:** which sides are open, at what price, how the price moved, and how far the model is above or below what the price needs.
+- **Games** (This week opens on it): which games does our rating or a model see differently from the market? One block a game: each team with the market's line and ours, the
+  filled cell green where the best line beats ours and the game is marked Bet Now, Wait or Monitor, then a face for each player with a price below the model's chance.
+- **The chosen game,** beside the blocks on a laptop, its own page on a phone: where the line and ours fall, its spread and props with the best price, what is folded away, injuries. A side opens in the same place.
+- **Props mix season:** units a week, under the chosen game. It opens Props mix.
+- **Stadium,** on Props mix: has the Props mix beaten its prices, week by week? One block of seats a week, one seat a graded prop: a fan won, an empty seat lost, an outline is still to play. The yellow rail is the wins the prices needed.
 - **Heat map:** the same sides, one tile each. A bigger tile is a bigger gap; green moved toward the pick, red away.
-- **All prices:** one side across every sportsbook, best price marked.
+- **All prices:** every side across every sportsbook, best price marked, with its move and edge. It sorts by kickoff, edge or move.
 - **One pick:** price history against the model's chance, the last five games against the line, Novig's resting orders, news.
 - **One game:** its sides, both teams' records and injuries.
 - **Player props:** record, profit chart beside what the model expected, open picks, finished weeks.
@@ -103,7 +109,7 @@ If the drawn pages cannot be made or fail to start, the plain tables show instea
 - **Week replay:** a finished week's props moving play by play on the clock times nflverse records. A prop is drawn only when its plays add up to exactly the graded result.
 
 ## Rules
-- **Color means something.** Green is a price below the model's chance or a win, red is the opposite, yellow is the model's price and the prop's line, white is the price now.
+- **Color means something.** Green is a price below the model's chance or a win, red is the opposite, yellow is what has to be beaten: the market's line, the chance a price needs, a prop's line. Our own number is white, or green when it wins.
   Never the only signal: signs, words or marks say it too. Team colors appear only in the player header, a photo's backing and team marks.
 - **Glass** is for what floats above the page: the menu, search, notes and drag handles. Never behind figures or tables. It turns solid for readers who ask for less transparency.
 - **Gradients** are for chart fills and the player header. No glow, pulsing dot or decorative icon.

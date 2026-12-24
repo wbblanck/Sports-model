@@ -1,4 +1,4 @@
-/* The nine pages under More: tables that sort, lists that filter, and the charts. The pages are already on screen as plain HTML; this adds to them. */
+/* The eleven pages under More: tables that sort, lists that filter, and the charts. The pages are already on screen as plain HTML; this adds to them. */
 window.MORE = (() => {
 "use strict";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -255,6 +255,7 @@ function wide(p) { $$(".hm,.tbl", p).forEach(h => { if (!h.clientWidth) return; 
 function show(p) {
   const n = $(".mn [aria-current]", p), s = $(".mn", p), note = document.getElementById("note"); if (n && s.scrollWidth > s.clientWidth) s.scrollLeft = n.offsetLeft - 60;
   const u = $(".hd .un", p); if (u && matchMedia("(min-width:1100px)").matches) note.replaceChildren(u.cloneNode(true));
+  if (p.id === "mix" && TR && TR.dome && $(".cols", p)) { if (!TR.dome.el.isConnected) $(".cols", p).before(TR.dome.el); TR.dome.show(); }
   draw(p);
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b || !eight(b)) return; $$("button", b.parentNode).forEach(x => x.setAttribute("aria-pressed", String(x === b))); const p = b.closest(".pane"); if (b.dataset.f === "by") sift(p).dataset.r = ""; apply(p); keep(p); draw(p); });
