@@ -76,3 +76,15 @@ def test_level_line():
     assert abs(a - 1) < 1e-9 and abs(b - 0.5) < 1e-9
     a, b = T.straighten(f, 5 - f)                                 # a forecast that points the wrong way is flattened, not flipped
     assert b == 0 and abs(a - (5 - f).mean()) < 1e-9
+
+
+def test_expected_count_from_class_chances():
+    slow = pytest.importorskip("mh_training_slow")
+
+    class Fake:
+        classes_ = np.array([0, 1, 3])
+
+        def predict_proba(self, X):
+            return np.tile([0.5, 0.25, 0.25], (len(X), 1))
+
+    assert np.allclose(slow.mean_of_classes(Fake(), np.zeros((4500, 2))), 1.0) and len(slow.mean_of_classes(Fake(), np.zeros((4500, 2)))) == 4500
