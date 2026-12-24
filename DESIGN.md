@@ -86,6 +86,7 @@ Most of a page is dark blue and white text. Color is spent on the figure that ma
 | `assets/bowl.js`, `assets/bowl.css` | the stadium at the top of Props mix (put there by `more.js`), and the scoreboard face |
 | `assets/charts.css` | every chart that sits in a row, and the colors of the drawn ones (`ground`, `mark`, `cross`, `trace` in more.js) |
 | `models.js` (built) | every model's forecast for All models, read only when that page opens. Made by `scripts/model_forecasts.py`, once a week after `edge_week.py save` |
+| `assets/retro.js` | the retro game at the top of Simulator. The build writes it to `retro.js` with the saved games, read only when that page opens. Games come from `scripts/sim_replays.py`, run in Refresh all |
 | `assets/sift.js` | the drag chart on Trends: picks by edge, and by week once chosen |
 | `assets/glass.css` | Liquid Glass; loaded last |
 | `assets/logos.css` | team and sportsbook marks, run through svgo (one decimal) |
@@ -99,6 +100,7 @@ If the drawn pages cannot be made or fail to start, the plain tables show instea
 - **The chosen game,** beside the blocks on a laptop, its own page on a phone: where the line and ours fall, its spread and props with the best price, what is folded away, injuries. A side opens in the same place.
 - **Props mix season:** units a week, under the chosen game. It opens Props mix.
 - **Stadium,** on Props mix: has the Props mix beaten its prices, week by week? One block of seats a week, one seat a graded prop: a fan won, an empty seat lost, an outline is still to play. The yellow rail is the wins the prices needed.
+- **Retro game,** on Simulator: press Play and one whole simulated game runs in about a minute, in square pixels with its own lettering. Every play, gain, clock and score is the simulator's; only where the players run is drawn. The caption names the passer, runner or receiver. When the game ends, each team's box score opens under the screen in the page's own table style, counted from the plays just shown. It shows how often each team wins, never a line or a side. Its pixels, team shirts and grass stay inside that screen.
 - **Heat map:** the same sides, one tile each. A bigger tile is a bigger gap; green moved toward the pick, red away.
 - **All prices:** every side across every sportsbook, best price marked, with its move and edge. It sorts by kickoff, edge or move.
 - **One pick:** price history against the model's chance, the last five games against the line, Novig's resting orders, news.

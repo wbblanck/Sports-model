@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 import polars as pl
 
 from nflbet import config
+from nflbet.gamesim import replays as RP
 from nflbet.props import agreement_added as AD
 from nflbet.ui import agree as Ag
 from nflbet.ui import cards as Cd
@@ -80,7 +81,7 @@ def load(live: Path | None = None) -> dict:
             "pinn_runs": _read(live / "close" / f"pinnacle_runs_{SEASON}.csv"), "mix_clv": _read(live / f"mix_clv_{SEASON}.csv"),
             "v2_props": _read(live / f"mix_v2_props_{SEASON}.csv"), "v2_runs": _read(live / f"mix_v2_runs_{SEASON}.csv"),
             "v2_rec": _read(live / f"mix_v2_record_{SEASON}.csv"), "sim_games": _read(live / f"mix_v2_games_{SEASON}.csv"),
-            "sim_results": _read(live / f"mix_v2_results_{SEASON}.csv"), "sim_tests": sim_tests(),
+            "sim_results": _read(live / f"mix_v2_results_{SEASON}.csv"), "sim_tests": sim_tests(), "sim_replays": RP.latest(live / "sim_replays"),
             "engine_interim": _json(live / "engine_forecasts" / "interim.json"),
             "engine_paper": _json(live / "engine_paper" / "summary.json"),
             "engine_fills": engine_fills_main(engine_fills(live / "engine_paper"), live / "novig_books"),
