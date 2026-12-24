@@ -6,7 +6,10 @@
 mh runs under xgboost 3.4.1 (PYTHONPATH=/tmp/xgb341:src:scripts), which made the saved forecasts; h35 (xgb_v3_huber_35)
 runs under 3.5.0, as its saved run did.
 
-Each market's per-row scores of 2022-2025 are saved once to data/cache/newinputs_scores/ (resumable)."""
+Each market's per-row scores of 2022-2025 are saved once to data/cache/newinputs_scores/ (resumable).
+
+SIDES=1 reruns the same forecasts and saves each model's chance of going over DraftKings' line (amendment 1) to
+data/cache/newinputs_sides/. Run b11, b12 and bg with OMP_NUM_THREADS=1: on more threads their simulations draw differently."""
 from __future__ import annotations
 
 import os
@@ -42,13 +45,45 @@ def table(arm: str) -> pl.DataFrame:
     return extra.with_columns([pl.Series(n, values[:, j]) for j, n in enumerate(NI.NAMES)])
 
 
-def part(model, market, keys, per) -> pl.DataFrame:
+SIDES = os.environ.get("SIDES") == "1"
+_chances: dict = {}
+_lines = None
+
+
+def record(model, market, keys, kind, x) -> None:
+    """x: a [rows, k] cdf ("cdf") or [rows, sims] draws ("runs"). Kept for the rows that have a line."""
+    global _lines
+    import newinputs_sides as NS
+    if _lines is None:
+        _lines = NS.lines()
+    j = keys.select("player_id", "game_id").with_row_index("_i").join(
+        _lines.filter(pl.col("market") == market), on=["player_id", "game_id"], how="inner")
+    if not j.height:
+        return
+    at, line = j["_i"].to_numpy(), j["line"].to_numpy()
+    p = NS.chances_from_cdf(x[at], line) if kind == "cdf" else (x[at] > line[:, None]).mean(1)
+    _chances.setdefault((model, market), []).append((j.select("player_id", "game_id"), p))
+
+
+def part(model, market, keys, per, dist=None) -> pl.DataFrame:
     assert len(per) == keys.height and np.isfinite(per).all(), (model, market)
+    if SIDES and dist is not None:
+        record(model, market, keys, *dist)
     return keys.select("player_id", "game_id").with_columns(pl.lit(model).alias("model"), pl.lit(market).alias("market"),
                                                             pl.Series("score", np.asarray(per, float)))
 
 
 # ------------------------------------------------------------------------------------------ Market Hawk models
+
+def dist_of(market: str, w: dict, mean: np.ndarray):
+    """The distribution allmodels_lib.score puts around each forecast."""
+    import allmodels_lib as AM
+    from nflbet.engine import scoring as S
+    mean = np.asarray(mean, float)
+    if market in AM.COUNT_KMAX:
+        return "cdf", S.nb_cdf(np.maximum(mean, 1e-3), w["size"], AM.COUNT_KMAX[market])
+    return "runs", mean[:, None] + w["q"][np.searchsorted(w["edges"], mean, side="right")]
+
 
 def mh(market: str, arm: str) -> list:
     import allmodels_explore as E1
@@ -100,7 +135,8 @@ def mh(market: str, arm: str) -> list:
         for s in SCORED:
             past = (season >= 2019) & (season < s)
             w = AM.fit_wrapper(market, v[past], y[past])
-            out.append(part(n, market, d.filter(pl.col("season") == s), AM.score(market, w, v[season == s], y[season == s])))
+            out.append(part(n, market, d.filter(pl.col("season") == s), AM.score(market, w, v[season == s], y[season == s]),
+                            dist_of(market, w, v[season == s]) if SIDES else None))
     return out
 
 
@@ -118,7 +154,8 @@ def h35(market: str, arm: str) -> list:
     for s in SCORED:
         past = (season >= 2019) & (season < s)
         w = AM.fit_wrapper(market, v[past], y[past])
-        out.append(part("xgb_v3_huber_35", market, d.filter(pl.col("season") == s), AM.score(market, w, v[season == s], y[season == s])))
+        out.append(part("xgb_v3_huber_35", market, d.filter(pl.col("season") == s), AM.score(market, w, v[season == s], y[season == s]),
+                        dist_of(market, w, v[season == s]) if SIDES else None))
     return out
 
 
@@ -172,14 +209,15 @@ def engine_market(name: str, market: str) -> list:
             if ("runs", k) not in e:
                 e[("runs", k)] = J.simulate(P, e["rho"], f, masks, SB.SIMS, np.random.default_rng(SB.SEED))[0]
             d = f.filter(pl.Series(masks[market]))
-            out.append(part(e["label"], market, d, S.crps_samples(e[("runs", k)][market], d[BL.MARKETS[market][0]].to_numpy().astype(float))))
+            out.append(part(e["label"], market, d, S.crps_samples(e[("runs", k)][market], d[BL.MARKETS[market][0]].to_numpy().astype(float)),
+                            ("runs", e[("runs", k)][market])))
         return out
     if market in AT.SIX:
         i = AT.SIX.index(market)
         for f in e["eras"]:
             d = f.filter(pl.Series(M.sample(f, market)))
             x = M.simulate(P, d, market, 4000, np.random.default_rng([1, i]))
-            out.append(part(e["label"], market, d, S.crps_samples(x, d[BL.MARKETS[market][0]].to_numpy().astype(float))))
+            out.append(part(e["label"], market, d, S.crps_samples(x, d[BL.MARKETS[market][0]].to_numpy().astype(float)), ("runs", x)))
         return out
     if market in TN.COMBOS:
         for f in e["eras"]:
@@ -189,13 +227,14 @@ def engine_market(name: str, market: str) -> list:
             d, y = E1.rows_of(AT.frame(), market)
             keys = d.select("player_id", "game_id").with_columns(pl.Series("outcome", y))
             j = sub.select("player_id", "game_id").with_row_index("r").join(keys, on=["player_id", "game_id"], how="inner", maintain_order="left")
-            out.append(part(e["label"], market, j, NT.score_samples(market, arr[j["r"].to_numpy()], j["outcome"].to_numpy().astype(float))))
+            out.append(part(e["label"], market, j, NT.score_samples(market, arr[j["r"].to_numpy()], j["outcome"].to_numpy().astype(float)),
+                            ("runs", arr[j["r"].to_numpy()])))
         return out
     chosen = e["record"][e["label"]][market]["chosen"]
     for seasons in (AT.TUNE, AT.TEST):
         d, y = E1.rows_of(e["df"].filter(pl.col("season").is_in(seasons)), market)
         kind, x = AT.head_cdf_or_runs(P, e["df"], market, chosen, d)
-        out.append(part(e["label"], market, d, AT.dist_score(market, kind, x, y)))
+        out.append(part(e["label"], market, d, AT.dist_score(market, kind, x, y), (kind, x)))
     return out
 
 
@@ -225,7 +264,7 @@ def rp(market: str, model: str = "R-props-1") -> list:
     Xfit, yfit, Xt, Xd = X(fit), fit[col].to_numpy().astype(float), X(tune), X(test)
     cdf = AE.forecast(model, Xfit, yfit, fit["season"].to_numpy(), np.vstack([Xt, Xd]), kmax)
     for f, c in ((tune, cdf[:len(Xt)]), (test, cdf[len(Xt):])):
-        out.append(part(model, market, f, AT.cdf_score(market, c, f[col].to_numpy().astype(float))))
+        out.append(part(model, market, f, AT.cdf_score(market, c, f[col].to_numpy().astype(float)), ("cdf", c)))
     return out
 
 
@@ -240,12 +279,25 @@ def main() -> int:
         assert xgboost.__version__ == ("3.4.1" if name == "mh" else "3.5.0"), xgboost.__version__
     for m in sys.argv[3:] or AT.MARKETS:
         path = AT.ROOT / "data" / "cache" / "newinputs_scores" / f"{name}_{arm}_{m}.parquet"
-        if path.exists():
+        done = AT.ROOT / "data" / "cache" / "newinputs_sides_done" / f"{name}_{arm}_{m}"
+        if done.exists() if SIDES else path.exists():
             continue
         t0 = time.time()
         parts = mh(m, arm) if name == "mh" else h35(m, arm) if name == "h35" else rp(m) if name == "rp" else rp(m, "CatBoost") if name == "cb" else engine_market(name, m)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        pl.concat(parts).write_parquet(path)
+        if SIDES:                                                    # the same forecasts as the saved scores, then the chances
+            import newinputs_sides as NS
+            key = ["player_id", "game_id", "model"]
+            j = pl.concat(parts).join(pl.read_parquet(path).select(*key, pl.col("score").alias("saved")), on=key, how="inner")
+            gap = float((j["score"] - j["saved"]).abs().max())
+            print(f"  {name} {arm} {m}: rerun against saved scores, largest row gap {gap:.1e} on {j.height:,} rows", flush=True)
+            for (model, market), got in _chances.items():
+                NS.save(model, arm, market, pl.concat([k for k, _ in got]), np.concatenate([p for _, p in got]))
+            _chances.clear()
+            done.parent.mkdir(parents=True, exist_ok=True)
+            done.touch()
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            pl.concat(parts).write_parquet(path)
         print(f"{name} {arm} {m}: done ({time.time() - t0:.0f} s)", flush=True)
     print("DONE", flush=True)
     return 0

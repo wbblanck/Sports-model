@@ -14,6 +14,7 @@ import sys
 import numpy as np
 import polars as pl
 
+import newinputs_sides as NS
 from nflbet.config import ROOT
 
 SCORES = ROOT / "data" / "cache" / "newinputs_scores"
@@ -23,6 +24,7 @@ ERAS = {"2024-2025": (2024, 2025), "2022-2023": (2022, 2023)}
 DRAWS, SEED = 20_000, 0
 ALIAS = {"B-1.1": ("B-1.1 live", "B-1.1 new heads"), "B-1.2": ("B-1.2 live", "B-1.2 new heads")}
 MARKETS = 15
+DOUBLED = ("tds", "pass_rush_yds", "rush_rec_yds")             # two volumes, so the input builder appends the columns twice
 
 
 def tabfm() -> list[pl.DataFrame]:
@@ -116,8 +118,17 @@ def main() -> int:
             swap = keep.filter(pl.col("arm") != "without").with_columns(pl.col("arm").replace({"shuffled": "without"}))
             out["real_vs_shuffled"][era] = {m: bundle(g) for (m,), g in paired(swap, "with").group_by(["model"], maintain_order=True)}
     main_era = out["eras"]["2024-2025"]
-    short = {m: v["markets_n"] for m, v in main_era.items() if v["markets_n"] != MARKETS}
-    assert not short, f"models without all {MARKETS} markets: {short}"
+    short = {m: v["markets_n"] for m, v in main_era.items() if v["markets_n"] != (4 if m == "T-props-1" else MARKETS)}
+    assert not short, f"models without all their markets: {short}"
+    if "T-props-1" in main_era:                                # known answer: its 2024-2025 confirm run
+        rec = json.loads((ROOT / "data" / "backtests" / "props_tabpfn_T-props-1_confirm.json").read_text())["markets"]
+        out["tp1_known"] = {m: {"now": x["without"], "recorded": rec[m]["crps"]["T"]} for m, x in main_era["T-props-1"]["markets"].items()}
+    out["no_dup"] = {m: bundle(g) for (m,), g in paired(d.filter(pl.col("season") >= 2024, ~pl.col("market").is_in(DOUBLED)),
+                                                        "with").group_by(["model"], maintain_order=True)}
+    out["sides"] = NS.table()                                  # amendment 1: which side of DraftKings' line
+    assert set(out["sides"]) == set(main_era), set(out["sides"]) ^ set(main_era)
+    short = {m: len(v["markets"]) for m, v in out["sides"].items() if len(v["markets"]) != (4 if m == "T-props-1" else 11)}
+    assert not short, f"sides without all their markets: {short}"
     passed = holm({m: v["p"] for m, v in main_era.items()})
     for m, v in main_era.items():
         v["accepted"], v["holm"] = v["change_pct"] < 0, m in passed
@@ -125,6 +136,35 @@ def main() -> int:
     REPORT.write_text(report(out))
     print(REPORT.read_text())
     return 0
+
+
+def sides(s: dict) -> list[str]:
+    order = sorted(s, key=lambda m: -s[m]["all"]["change"])
+    up = [m for m in order if s[m]["all"]["change"] > 0]
+    over_under = [m for m in order if s[m]["all"]["with"] > s[m]["all"]["under"]]
+    lines = ["", "## Picking the side of DraftKings' line, 2024-2025 (amendment 1)", "",
+             "Over if the model puts the chance of over above 50%, otherwise under. No price is read, so this says nothing by "
+             "itself about money. T-props-1 covers 4 markets and the rest cover 11. Models do not all have the same lines (B-1.2, "
+             "TabFM, T-props-2 and T-props-1 have fewer), so compare a model with itself, not one model with another.", "",
+             f"**Share of winning picks goes up: {len(up)} of {len(s)} models.** With the columns, {len(over_under)} of {len(s)} "
+             "beat always taking the under on the same lines" + (f" ({', '.join(over_under)})." if over_under else "."), "",
+             "| model | lines | without | with | change (points) | chance it helps | 95% range | always under |", "|---|---|---|---|---|---|---|---|"]
+    for m in order:
+        v = s[m]["all"]
+        lines.append(f"| {m} | {v['picks']:,} | {v['without']:.2f}% | {v['with']:.2f}% | {v['change']:+.2f} | {100 * v['chance_helps']:.0f}% "
+                     f"| {v['lo']:+.2f} to {v['hi']:+.2f} | {v['under']:.2f}% |")
+    lines += ["", "### By market (descriptive; not picked from)", "",
+              "| market | models that go up | median change (points) | highest share with the columns | always under |", "|---|---|---|---|---|"]
+    for x in sorted({x for v in s.values() for x in v["markets"]}):
+        c = {m: s[m]["markets"][x] for m in s if x in s[m]["markets"]}
+        best = max(c, key=lambda m: c[m]["with"])
+        lines.append(f"| {x} | {sum(v['change'] > 0 for v in c.values())} of {len(c)} | {np.median([v['change'] for v in c.values()]):+.2f} "
+                     f"| {c[best]['with']:.1f}% ({best}, {c[best]['picks']:,} lines) | {c[best]['under']:.1f}% |")
+    return lines
+
+
+def change(d: dict, m: str) -> float:
+    return d[m]["change_pct"]
 
 
 def report(out: dict) -> str:
@@ -136,7 +176,8 @@ def report(out: dict) -> str:
     lines = ["# Target depth and red-zone work in the player-prop forecasts", "",
              "Rules: `docs/props_newinputs_preregistration.md`. Research only; no engine, tracker or dashboard changed.", "",
              ("**Not yet included:** " if not out["tabfm"] else "**Not included:** ") + ("TabFM (still running) and " if not out["tabfm"] else "")
-             + "the rest of the second run (TabICLv2, T-props-1, T-props-2, tabpfn_v2, tft_v1, c1, c2, c3, c6, r_tft, r_lgbm_tft).", "",
+             + "TabICLv2, tabpfn_v2, tft_v1, c1, c2, c3, c6, r_tft, r_lgbm_tft, and T-props-1 outside its four frozen markets "
+             "(passing attempts and yards, rushing attempts and yards).", "",
              f"**Accepted (2024-2025 average below zero): {len(yes)} of {len(a)} models.** A negative change means better forecasts.",
              "", "| model | change in score, 2024-25 | chance it helps | 95% range | rows | 2022-23 | shuffled columns, 2024-25 | accepted |",
              "|---|---|---|---|---|---|---|---|"]
@@ -165,23 +206,41 @@ def report(out: dict) -> str:
     for m in sorted(vs, key=lambda m: vs[m]["change_pct"]):
         v = vs[m]
         lines.append(f"| {m} | {v['change_pct']:+.3f}% | {100 * v['chance_helps']:.0f}% | {v['lo']:+.3f}% to {v['hi']:+.3f}% |")
+    nd = out["no_dup"]
+    flips = [m for m in order if (nd[m]["change_pct"] < 0) != a[m]["accepted"]]
+    lines += ["", "## Found by the review of the TabPFN and side results", "",
+              "- T-props-2 first ran with its frozen inputs rounded to single precision in the run with the columns and not in the "
+              "saved run without them, in six markets. Precision alone moves TabPFN. Those six were rerun at the frozen precision; "
+              "the figures here are the rerun.",
+              "- A departure from the rules: anytime/count touchdowns, passing + rushing yards and rushing + receiving yards are built "
+              "from two volumes, and each appended the 22 columns, so these three got them twice (44). Not rerun. Leaving the three "
+              f"markets out of the average, {sum(v['change_pct'] < 0 for v in nd.values())} of {len(nd)} models improve "
+              + (f"(verdict differs for {', '.join(f'{m} {change(nd, m):+.3f}%' for m in flips)})." if flips else "(no verdict differs)."),
+              "- Engine B simulations give different draws on more than one processor thread. Saved scores and side chances were "
+              "made on one thread and match each other row for row."]
     markets = sorted({x for v in a.values() for x in v["markets"]})
+    tp = [m for m in ("T-props-2", "T-props-1") if m in a]
+    if tp:
+        lines += ["", "## T-props-2 and T-props-1 by market, 2024-2025", "", "| model | market | without | with | change |", "|---|---|---|---|---|"]
+        lines += [f"| {m} | {x} | {v['without']:.4f} | {v['with']:.4f} | {v['change_pct']:+.3f}% |" for m in tp for x, v in sorted(a[m]["markets"].items())]
     lines += ["", "## By market, 2024-2025 (descriptive; not picked from)", "",
               "| market | models that improve | median change | best change | worst change |", "|---|---|---|---|---|"]
     for x in markets:
-        c = {m: a[m]["markets"][x]["change_pct"] for m in a}
+        c = {m: a[m]["markets"][x]["change_pct"] for m in a if x in a[m]["markets"]}
         best, worst = min(c, key=c.get), max(c, key=c.get)
         lines.append(f"| {x} | {sum(v < 0 for v in c.values())} of {len(c)} | {np.median(list(c.values())):+.3f}% "
                      f"| {c[best]:+.3f}% ({best}) | {c[worst]:+.3f}% ({worst}) |")
+    lines += sides(out["sides"])
     holm_yes = [m for m in order if a[m]["holm"]]
     lines += ["", "## Footnotes", "",
               f"- Holm correction across the {len(a)} models at 5%: " + (", ".join(holm_yes) if holm_yes else "none") + " (two-sided p; either direction).",
               f"- Reruns without the columns against the saved 2024-2025 scores: {k['exact']} of {k['compared']} model-markets "
-              f"match row for row and the largest gap in a mean score is {k['largest_gap_pct']:.3f}%, so the committed reproduction check "
-              f"is not met exactly. {len(a) * MARKETS - k['compared'] - (MARKETS if out['tabfm'] else 0)} model-markets have no saved "
-              "score to compare with. For every model except TabFM both arms are refit by the same code on today's feature tables. "
-              "TabFM was not rerun without the columns: its saved forecasts are used, and its old inputs in the new run were set "
-              "to the saved values.",
+              f"match row for row and the largest gap in a mean score is {k['largest_gap_pct']:.3f}%, so the committed reproduction "
+              "check is not met exactly. B-1.1 passing attempts and yards and six B-1.2 markets have no saved score to compare with. "
+              "TabFM and T-props-2 were not rerun without the columns: their saved forecasts are used, and their old inputs in the "
+              "new run are the saved values." + (" T-props-1 was run both ways here; without the columns its 2024-2025 means against its "
+              "own confirm run are " + ", ".join(f"{m} {v['now']:.4f} (recorded {v['recorded']:.4f})" for m, v in sorted(out["tp1_known"].items()))
+              + "." if "tp1_known" in out else ""),
               "- Each market's figures are in `data/backtests/props_newinputs.json`.", ""]
     return "\n".join(lines)
 
