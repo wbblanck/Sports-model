@@ -645,7 +645,7 @@ def backtests(c: Ctx) -> str:
 
 
 def games_span(games: dict) -> str:
-    n = [m["y2026"]["bets"] for k in games for m in games[k]]
+    n = [m["y2026"]["bets"] if m["y2026"] else 0 for k in ("spreads", "totals") for m in games[k]]
     return f"{min(n)} to {max(n)}"
 
 
