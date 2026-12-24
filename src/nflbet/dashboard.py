@@ -138,7 +138,7 @@ def week_ci(d: pl.DataFrame, reps: int = 4000, seed: int = 7) -> tuple[float, fl
     if g.select(pl.col("week").n_unique()).item() < 3:
         return None
     by = {w: (float(x["units"].sum()), x.height) for (w,), x in g.group_by("week")}
-    weeks = list(by)
+    weeks = sorted(by)         # group_by has no fixed order, and the seed only repeats if the order does
     rng = random.Random(seed)
     out = []
     for _ in range(reps):

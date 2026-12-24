@@ -1,0 +1,371 @@
+"""The public dashboard page: every tab builds, every link lands, and nothing on it claims more than its record."""
+import datetime as dt
+import json
+import re
+from pathlib import Path
+
+import polars as pl
+import pytest
+
+from nflbet import dashboard as D
+from nflbet.site import field as F
+from nflbet.site import more, page, tabs, trade
+from nflbet.site import parts as P
+from nflbet.site import ui as U
+
+NOW = dt.datetime(2026, 12, 23, 6, 24, tzinfo=dt.timezone.utc)
+IDS = [t[0] for t in page.TABS]
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture(scope="module")
+def data():
+    return D.load()
+
+
+@pytest.fixture(scope="module")
+def doc(data):
+    return page.html(data, NOW)
+
+
+@pytest.fixture(scope="module")
+def panes(doc):
+    return dict(re.findall(r'<section class="pane" id="(\w+)"[^>]*>(.*?)</section>(?=<section class="pane"|</div></div><div class="ui eight">|</div><section class="more")', doc, re.S))
+
+
+@pytest.fixture(scope="module")
+def drawn(doc):
+    """The data the script draws This week and Player props from."""
+    return json.loads(re.search(r'id="trade-data">(.*?)</script>', doc, re.S).group(1))
+
+
+def test_every_tab_renders_with_its_label(panes):
+    assert list(panes) == IDS
+    for t, h in panes.items():
+        assert "could not be built" not in h, t
+        assert h.count("<h1") == 1 and "Unvalidated" in h, t
+        assert "None" not in re.findall(r">\s*(\w+)\s*<", h) and "nan" not in re.findall(r">([^<]*)<", h), t
+
+
+def links(drawn):
+    """Every details panel the two drawn pages can open."""
+    return {k for p in drawn["picks"] + drawn["spreads"] for k in p["src"].values()} | {p["key"] for w in drawn["props"]["weeks"] for p in w["p"]}
+
+
+def test_every_link_lands(doc, drawn):
+    ids = set(re.findall(r'\bid="([^"]+)"', doc))
+    assert set(page.ALIAS.values()) <= set(IDS)
+    for h in re.findall(r'href="#([^"]+)"', doc):
+        assert h in ids or h in page.ALIAS, h
+    opened = set(re.findall(r'data-open="([^"$]+)"', doc))
+    assert opened and not [o for o in opened if f"d-{o}" not in ids]
+    assert all(f"d-{k}" in ids for k in links(drawn)), [k for k in links(drawn) if f"d-{k}" not in ids]
+    for s in json.loads(re.search(r'id="find-data">(.*?)</script>', doc, re.S).group(1)):
+        tab, _, pick = s["h"][1:].partition("/pick-")
+        assert tab in ids and (not pick or f"d-{pick}" in ids), s
+
+
+def test_ids_are_unique(doc):
+    ids = re.findall(r'<(?!template)\w+[^>]*?\sid="([^"]+)"', re.sub(r"<script.*?</script>", "", doc, flags=re.S))
+    assert len(ids) == len(set(ids)), {i for i in ids if ids.count(i) > 1}
+
+
+def test_forecast_tab_has_nothing_that_looks_like_a_pick(panes):
+    h = panes["tabpfn"]
+    for mark in ('class="g row', "data-open", 'class="bar"', 'class="mk"', 'class="rs', 'class="p"', 'class="pk', 'class="gt"', 'class="eg', 'class="bl ', "good to", "Bet Now"):
+        assert mark not in h, mark
+    assert "No side, no price, no pick" in h
+
+
+def test_shadow_record_is_kept_apart(panes):
+    head, _, shadow = panes["engine"].partition('id="shadow"')
+    assert "Engine B-1.2, " not in head and "T-props-2" not in re.sub(r"<p.*?</p>", "", head, flags=re.S)
+    if shadow:
+        assert "fewer weeks" in shadow
+
+
+def test_page_loads_nothing_from_elsewhere(doc):
+    code = re.sub(r'(?:src|href)="\$\{photo\(p\)\}"', "", doc)                                # player photos, saved beside the page in photos/
+    assert not re.search(r'<(?:script|img|iframe|link)[^>]+(?:src|href)="(?!data:)', code)
+    assert not re.search(r"""url\((?!"?data:|\$\{small\(p\)|photos/|#|%23)|@import|fetch\(|XMLHttpRequest""", code)
+    assert set(re.findall(r'["`(](\w+)/(?:s/)?\$\{f', doc)) <= {"photos"} and "photos/" in doc and "espncdn" not in doc
+    assert "@" not in re.sub(r"<(script|style).*?</\1>", "", doc, flags=re.S)            # no address of any kind
+
+
+def test_page_facts(doc):
+    assert '<meta name="description"' in doc and 'rel="icon"' in doc and "<title>" in doc and 'lang="en"' in doc
+    assert "lorem" not in doc.lower() and "todo" not in doc.lower()
+
+
+def test_one_bad_tab_does_not_take_the_page_down(data, monkeypatch):
+    def broken(c):
+        raise ValueError("unreadable <file>")
+    monkeypatch.setattr(more, "mix", broken)
+    h = page.html(data, NOW)
+    assert h.count("could not be built") == 1 and "classic.html" in h and h.count('class="pane"') == len(IDS)
+    assert "unreadable <file>" not in h
+
+
+def test_empty_season_still_builds(tmp_path):
+    h = page.html(D.load(tmp_path), NOW)
+    assert "could not be built" not in h
+    assert h.count('class="pane"') == len(IDS) and h.endswith("</body></html>")
+
+
+def test_line_geometry():
+    assert P.at(0, 0.6) == P.LINE and P.at(0.6, 0.6) == 100 and P.at(-9, 0.6) >= 0
+    up, dn = P.edge(0.5, 0.52, 0.55), P.edge(0.5, 0.48, 0.47)
+    assert "+5.0" in up and 'class="tr up"' in up and "−3.0" in dn and 'class="tr dn"' in dn
+    assert P.span_text(-0.13, -0.004) == "−13% to −0.4%" and P.span_text(-0.05, 0.06) == "−5% to +6%"
+
+
+def test_good_to_price_is_where_the_weaker_check_ends():
+    assert tabs.good_to({"_p": 0.574, "_fair": 0.568}) == "−131"
+
+
+def test_no_timers():
+    for f in (ROOT / ".github" / "workflows").glob("*.yml"):
+        assert not re.search(r"^\s*schedule:", f.read_text(), re.M), f.name
+
+
+def test_caveats_stay_on_the_page(doc, panes):
+    assert "none is a recommendation" in doc
+    assert "None is proven to make money" in panes["board"] and "adds no picks" in panes["board"] and "good to" not in panes["board"].lower()
+    assert "Descriptive, no verdict yet" in panes["weather"] or "No pick is recorded" in panes["weather"]
+    assert "will look good by luck" in panes["agreement"] and "will look good by luck" in panes["proptypes"] or "noise" in panes["proptypes"]
+    assert "not a measured edge" in panes["mix"] and "line shopping, not a forecast" in panes["mix"]
+
+
+def test_label_beside_a_mark_never_leaves_the_track():
+    assert "right:60.00%" in P.tag(40, False, "−1") and f"left:{P.LINE}%" in P.tag(3, False, "−12") and "left:70.00%" in P.tag(70, True, "+3")
+
+
+def test_interim_week_range_repeats():
+    import polars as pl
+    d = pl.DataFrame({"week": [1, 1, 2, 3, 3, 4, 5], "result": list("WLWLWLW"), "units": [0.9, -1.0, 0.8, -1.0, 1.1, -1.0, 0.7]})
+    assert D.week_ci(d) == D.week_ci(d.sample(fraction=1, shuffle=True, seed=3).sort("week", descending=True))
+
+
+def test_every_model_page_opens_with_its_finding(panes):
+    for t in ("engine", "agreement", "proptypes", "trends", "tabpfn"):
+        first = panes[t].index('class="acc')
+        assert 'class="big"' in panes[t][first:first + 400], t
+        assert first < (panes[t].index("<h2") if "<h2" in panes[t] else 10**9), t
+
+
+def test_game_filter_matches_the_games_on_the_page(panes):
+    opts = set(re.findall(r'<option value="([^"]+)"[^>]*>[A-Z]{2,3} at ', panes["mix"]))
+    assert opts and opts == set(re.findall(r'data-g="([^"]+)"', panes["mix"]))
+
+
+def test_stacked_tables_carry_their_labels():
+    t = P.table(["Name", "Bets"], [["a", "1"]] * 9, cap=4)
+    assert t.count('data-l="Bets"') == 9 and 'data-cap="4"' in t
+    assert "data-cap" not in P.table(["Name", "Bets"], [["a", "1"]] * 5, cap=4)          # no button for one more row
+
+
+def plays(gains, market="rush_yds"):
+    who, col = F.CREDIT[market]
+    base = {c: None for c in F.PBP}
+    return pl.DataFrame([{**base, "game_id": "g", "week": 3, "play_id": i, "qtr": 1, "time": f"{14 - i}:00", "game_seconds_remaining": 3600 - 60 * (i + 1), "time_of_day": f"2026-09-20T17:0{i}:00Z",
+                          "play_type": "run", who: "p", col: float(g)} for i, g in enumerate(gains)], infer_schema_length=None)
+
+
+def test_a_climb_is_drawn_only_when_it_adds_up_to_the_graded_result():
+    r = {"week": 3, "player_id": "p", "market": "rush_yds", "actual": 4}
+    d = F.climb_data(plays([7, -3]), r)
+    assert [q[2] for q in d["q"]] == [7.0, 4.0] and d["g"] == "g"
+    assert F.climb_data(plays([7, -3]), {**r, "actual": 5}) is None                  # does not match the grade
+    assert F.climb_data(None, r) is None and F.climb_data(plays([7]), {**r, "actual": None}) is None
+
+
+def test_team_tiles_and_missing_teams(data):
+    css = (page.ASSETS / "logos.css").read_text()
+    assert all(f"\n.{t}{{" in css for t in F.TEAMS) and set(trade.NICK) == set(F.TEAMS)
+    assert "tl WAS" in F.tile("WAS") and F.tile("LAR") == F.tile("LA") and F.tile("") == F.tile("XYZ")
+    c = tabs.Ctx({**data, "stats": pl.DataFrame({"player_id": ["p", "p"], "week": [1, 9], "team": ["NYJ", "GB"]})}, NOW)
+    r = {"team": "", "player_id": "p", "week": 5, "away": "NYJ", "home": "MIA"}
+    assert c.team(r) == "NYJ" and c.team({**r, "week": 9}) == "" and c.team({**r, "team": "MIA"}) == "MIA"       # never a team that is not in the game
+
+
+def test_player_props_page_adds_up_to_the_record(data, drawn, panes):
+    s, P_ = D.summarize(D.with_probs(data["rec"])), drawn["props"]
+    assert (P_["W"], P_["L"], P_["units"]) == (s["W"], s["L"], round(s["units"], 2)) and f'{s["W"]}–{s["L"]}' in panes["props"]
+    assert sum(w["W"] for w in P_["weeks"]) == s["W"] and sum(w["L"] for w in P_["weeks"]) == s["L"] and len(P_["eq"]) == s["n"] == sum(k[1] + k[2] for k in P_["kinds"])
+    assert P_["eq"][-1][4] == P_["units"] and abs(sum(q[3] for q in P_["eq"]) - s["units"]) < 0.005 * s["n"] + 1e-9
+    assert sum(p["r"] in "WL" for w in P_["weeks"] for p in w["p"]) == s["n"]                    # shown with no play-by-play loaded
+    assert panes["props"].count('class="rs W"') >= s["W"]                                          # and in the plain table a page without scripts shows
+
+
+def test_every_recorded_side_is_on_the_board_at_its_own_price(data, drawn, panes):
+    c = tabs.Ctx(data, NOW)
+    for t in ("props", "ats", "mix", "outliers"):
+        getattr(tabs if hasattr(tabs, t) else more, t)(c)
+    lines = [k for g in drawn["games"] for k in g["p"] if k.startswith("ats-")]
+    assert len({b["key"] for b in c.board}) == len(drawn["picks"]) + len(lines) == len({k for g in drawn["games"] for k in g["p"]}) == panes["board"].split("</table>")[0].count("<tr") - 1
+    by = {b["open"]: b for b in c.board}
+    for p in drawn["picks"]:
+        b = by[p["key"]]
+        assert P.odds(p["o"]) == b["price"] and (p["be"], p["p"]) == (b["p"][0], b["p"][2]) if b.get("p") else True
+        assert all(q[-1][0] <= drawn["end"] for q in p["h"].values()), p["n"]                      # no price saved after the run the picks come from
+        for v, o in p["px"]:
+            if v in p["h"]:
+                assert abs(trade.american(p["h"][v][-1][1]) - o) <= 1, (p["n"], v)                 # the chart ends at the price beside it
+    assert not [p for p in drawn["picks"] if p["hi"] and p["p"] > p["be"]]                         # folded away only when the price is too high
+
+
+def test_a_run_replaces_the_snapshot_it_was_made_from():
+    c = type("C", (), {"board": [], "d": {}, "week": 1, "live": None})()
+    x = trade.Prices(c, 100_000, 0)
+    x.hist = {("a.player", "g", "rec", 4.5): {}}
+    r = {"player": "A Player", "home": "GB", "away": "CHI", "market": "rec", "line": 4.5, "side": "under", "player_id": "p"}
+    k = (trade.norm_name(r["player"]), trade.game_key("GB", "CHI"), "rec", 4.5)
+    x.hist = {k: {"Novig": [[50_000, 0.40, 0.55], [89_000, 0.41, 0.56], [120_000, 0.1, 0.9]], "Kalshi": [[50_000, 0.4, None]]}}
+    x.runs = {("p", "rec", "under", 4.5): {90_000: [("Novig", 0.57, 50.0, True), ("Kalshi", 0.6, 1.0, False)]}}
+    x.book = {k: {"t": 7, "under": [[0.55, 20.0], [0.56, 0.4], [0.95, 9.0]], "over": []}}
+    h, orders, at = x.of(r, [["Novig", trade.american(0.57)]])
+    assert h == {"Novig": [[50_000, 0.55], [90_000, 0.57]]} and orders == [[0.55, 20.0]] and at == 7
+    h, *_ = x.of(r, [["Novig", -150]])
+    assert h["Novig"][-1] == [100_000, 0.6]
+
+
+def test_team_records_count_regular_season_games_once():
+    g = lambda i, h, a, hs, as_, t="REG": {"game_id": i, "season_type": t, "home_team": h, "away_team": a, "total_home_score": hs, "total_away_score": as_}
+    r = trade.records(pl.DataFrame([g("1", "GB", "CHI", 0, 3), g("1", "GB", "CHI", 10, 3), g("2", "CHI", "GB", 7, 7), g("3", "GB", "CHI", 1, 0, "PRE")]))
+    assert r["GB"] == [1, 0, 1] and r["CHI"] == [0, 1, 1] and r["DAL"] == [0, 0, 0] and trade.records(None) == {}
+
+
+def test_photos_come_from_the_repo_and_a_new_player_has_none():
+    known = json.loads((trade.PHOTOS / "players.json").read_text())
+    pid = next(iter(known))
+    name, files = trade.photos({pid, "00-none"}, False)
+    assert name == {pid: known[pid]} and all(p.exists() for p in files.values()) and len(files) == 2
+    assert all((trade.PHOTOS / f"{e}.webp").exists() and (trade.PHOTOS / "s" / f"{e}.webp").exists() for e in known.values())
+
+
+def test_plain_tables_stay_when_the_drawn_pages_fail(data, monkeypatch):
+    def broken(c):
+        raise KeyError("x")
+    monkeypatch.setattr(trade, "payload", broken)
+    h = page.html(data, NOW)
+    assert 'id="trade-data">{}<' in h and "could not be built" not in h and h.count('class="plain"') == 3
+
+
+def test_the_previous_dashboard_links_back(data, tmp_path):
+    page.write(tmp_path, data, NOW)
+    assert (tmp_path / "classic.html").read_text().count('<a href="index.html"') == 1 and 'href="classic.html"' in (tmp_path / "index.html").read_text()
+
+
+def test_spreads_page_adds_up_to_the_record(data, drawn):
+    g = data["ats_rec"].filter(pl.col("result_ats").is_in(["W", "L", "P"]), pl.col("label") == "Bet Now")
+    a, u = drawn["ats"], float(g["units"].cast(pl.Float64).sum())
+    assert {r: a[r] for r in "WLP"} == {r: g.filter(pl.col("result_ats") == r).height for r in "WLP"} and a["units"] == round(u, 2)
+    graded = [q for q in a["eq"] if q[5] in ("W", "L")]
+    assert len(graded) == a["W"] + a["L"] and a["eq"][-1][3] == a["units"] and abs(sum(q[2] for q in a["eq"]) - u) < 0.005 * len(a["eq"]) + 1e-9
+
+
+def test_every_heat_map_figure_can_be_seen(panes):
+    """A rule that hides one class once hid every gain on Prop types, because both used the same short name."""
+    css = re.sub(r"/\*.*?\*/", "", "".join((page.ASSETS / f).read_text() for f in ("base.css", "trade.css", "more.css")), flags=re.S)
+    hidden = {s.strip() for sel in re.findall(r"([^{}]+)\{[^{}]*display:none", css) for s in sel.split(",")}
+    for t in ("proptypes", "agreement"):
+        cells = re.findall(r'<td class="(hc[^"]*)"[^>]*><b>([^<]+)</b>', panes[t])
+        assert any(v[0] == "+" for _, v in cells) and any(v[0] == "−" for _, v in cells)
+        assert all(("neg0" in c.split()) == (v[0] == "−") for c, v in cells if v != "0%"), t
+        used = {c for cl, _ in cells for c in cl.split()} | {"hm"}
+        assert not [s for s in hidden if re.search(r"\.(%s)(?![\w-])" % "|".join(used), s.split()[-1])], t
+
+
+def test_sortable_columns_carry_numbers():
+    t = U.table(["Week", "Cost"], [["1", ("$1,200", 1200.0)], ["2", ("$90", 90.0)], ["3", ("–", None)]])
+    assert "data-sortable" in t and 'data-v="1200.0"' in t and t.count("data-v") == 2
+    assert "data-sortable" not in U.table(["Week"], [["1"], ["2"]])                              # nothing to sort
+
+
+def test_a_running_total_ends_where_its_games_do():
+    r = U.running([(9, "a", 1.0), (9, "b", -1.0), (10, "c", 0.5)], second=[1, 1, 1], name="x")
+    assert r["p"][-1] == [3, 0.5] and r["v"] == [[0, 2, 0.0], [2, 3, 0.5]] and r["e"][-1] == [3, 3.0]
+
+
+def test_unread_sources_say_so_without_an_age(data):
+    c = tabs.Ctx(data, NOW)
+    c._trend = {**c.trend, "fresh": [{"name": "Props mix run", "at": None, "age": None, "stale": True}]}
+    assert "never" in more.trends(c)
+
+
+def test_opening_another_spread_redraws_its_season_chart():
+    """The right column is rebuilt with the pick, so both of its charts have to be drawn again."""
+    js = (Path(more.__file__).parent / "assets" / "trade.js").read_text()
+    side = next(x for x in js.split("\n") if x.startswith("const side = "))
+    assert "drawPick(" in side and "drawSpreads(" in side
+
+
+def test_menu_styles_leave_the_details_bar_alone():
+    """The menu and the bar in a pick's details share a class name. A bare .bar rule hid the bar on phones."""
+    css = (Path(more.__file__).parent / "assets" / "base.css").read_text()
+    assert not re.search(r"(?<!nav)\.bar\b", css)
+
+
+def test_backtests_show_the_audits_numbers_and_no_pick(panes):
+    from nflbet.audit import board
+    h, b = panes["backtests"], board.backtests()
+    best, td = b["props"]["needs"][0], next(m for m in b["tds"]["models"] if m["name"] == "average of every model")["top10"]
+    lead = re.findall(r'<p class="big">([^<]+)</p><p class="rt">([^<]+)<br>', h)
+    assert lead == [(P.pct(best[k]["roi"]), f'{y}, {best[k]["bets"]:,} bets') for k, y in more.Y]
+    for k, _ in more.Y:
+        assert f'</span>{td[k]["model"] * 100:.1f}%' in h and f'</span>{td[k]["books"] * 100:.1f}%' in h
+    # every model once, with both returns, in the order of its name and never sortable: the top of a sorted list would read as a pick
+    part = h[h.index('id="models"'):h.index('id="rules"')]
+    rows = [re.findall(r"<td[^>]*>(.*?)</td>", r) for r in re.findall(r"<tr>(<td.*?)</tr>", part)]
+    ms = {m["name"]: m for m in b["props"]["models"]}
+    assert len(rows) == len(ms) and [r[0] for r in rows] == sorted(ms, key=lambda n: (not n.startswith("average"), n.lower()))
+    assert all(r[1:] == [more.result(ms[r[0]][k]) for k, _ in more.Y] for r in rows)
+    assert "data-sortable" not in h and "carry no times" in h and "Nothing here is validated" in h
+
+
+def test_a_backtest_is_colored_only_when_its_whole_range_is_on_one_side():
+    x = {"bets": 47, "roi": 0.21, "lo": -1.5, "hi": 1.9}
+    assert 'class=""' in more.result(x) and 'class="u"' in more.result({**x, "lo": 0.01}) and "no bets" in more.result({**x, "bets": 0, "roi": None}) and "too few" in more.result({**x, "lo": None, "hi": None})
+
+
+def test_paper_rules_read_before_and_after_their_first_bet():
+    from nflbet.audit import forward as FW, td_forward as TF
+    r = {"id": "F1", "name": "Overs", "needs": "x", "rows": [], "tally": {"bets": 0, "open": 0, "voids": 0, "net_usd": 0.0}}
+    assert "No bets yet" in more.paper_rule(r) and more.paper_bets([r]) == ""
+    d = {"season": 2026, "week": 16, "player_id": "p", "player": "A B", "venue": "Novig", "be": 0.4, "p": 0.5, "moment": "2026-12-24T01:00:00Z"}
+    p = pl.DataFrame({**d, "side": "under", "line": 55.5, "market": "rush_yds", "profit": [1.0, None], "result": ["win", None], "clv": [0.1, None]})
+    one = more.paper_rule({**r, "tally": FW.tally(p)})
+    assert "1–0" in one and "2 bets, 1 open" in one and "+$5.00 on paper" in one and "too few for a range" in one and "nan" not in one
+    t = pl.DataFrame({**d, "profit": [-1.0], "result": ["loss"]})
+    td = more.paper_rule({**r, "id": "TD", "tally": TF.tally(t)})
+    assert "0–1" in td and "−$5.00" in td and "prices needed 40.0%" in td
+    assert "None finished" in more.paper_rule({**r, "tally": FW.tally(p.tail(1))})
+    all_ = more.paper_bets([{**r, "rows": p.to_dicts()}, {**r, "id": "TD", "rows": t.to_dicts()}])
+    assert "Every paper bet, 3" in all_ and "under 55.5" in all_ and "to score" in all_ and "Open" in all_ and "data-sortable" not in all_
+
+
+def test_the_page_stays_under_400_kb_zipped(doc):
+    import gzip
+    assert len(gzip.compress(doc.encode())) < 400_000
+
+
+def test_drag_chart_holds_every_graded_pick_once(data, panes):
+    """The squares behind "Do bigger edges win more?" add up to the trackers' own records, and the numbers under it add up to the squares."""
+    e = more.edge_picks(data)
+    mix, ats = data["mix_rec"], data["ats_rec"]
+    for k, rec, col in (("mix", mix, "result"), ("ats", ats, "result_ats")):
+        g, p = rec.filter(pl.col(col).is_in(["W", "L"])), e[k]["p"]
+        assert len(p) == g.height and sum(q[1] > 0 for q in p) == (g[col] == "W").sum(), k
+        assert abs(sum(q[1] for q in p) - g["units"].cast(pl.Float64).sum()) < 0.0001 * len(p) and {q[3] for q in p} == set(range(e[k]["g"])), k
+        assert e[k]["lo"] <= min(q[0] for q in p) and e[k]["lo"] < e[k]["a"] < e[k]["hi"], k
+        w, l = map(sum, zip(*((int(a), int(b)) for a, b in re.findall(r"<td>(\d+)–(\d+)</td>", more.edge_table(e[k])))))
+        assert (w, l) == ((g[col] == "W").sum(), (g[col] == "L").sum()), k
+    assert 'class="sift"' in panes["trends"] and "this is not a test" in panes["trends"]
+    empty = {"mix_rec": mix.clear(), "ats_rec": ats.clear()}
+    assert more.edge_picks(empty) == {}
+
+
+def test_glass_stays_off_figures_and_has_a_solid_fallback():
+    css = re.sub(r"/\*.*?\*/", "", (page.ASSETS / "glass.css").read_text(), flags=re.S)
+    assert "prefers-reduced-transparency" in css and "@supports not" in css
+    assert not re.search(r"\.(sec|tbl|cols|acc|pk|fo|pc|fg)\b", css)

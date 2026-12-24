@@ -1,0 +1,37 @@
+/* Liquid Glass: only on what floats above the page (the menu, search, notes, chart notes and the handles of the drag chart), never on figures or tables.
+   Loaded last. The page shows through blurred, brighter at the top edge as if lit from above. Solid where the browser or the reader asks for it. */
+:root{--gl:#171c23b8;--gl2:#1c222bdb;--rim:inset 0 1px 0 #ffffff3d,inset 0 0 0 1px #ffffff14,inset 0 -10px 18px -14px #ffffff40;--drop:0 10px 30px #0000008c;--blob:linear-gradient(#ffffff33,#ffffff14)}
+:root[data-theme=light]{--gl:#ffffffb3;--gl2:#ffffffe0;--rim:inset 0 1px 0 #fff,inset 0 0 0 1px #12161b14,inset 0 -10px 18px -14px #12161b33;--drop:0 10px 30px #12161b33;--blob:linear-gradient(#12161b0f,#12161b1f)}
+
+/* the glass itself is a layer behind the words, larger than what shows and cut to shape: Chrome leaves sharp text along the rim of a blur, and this puts that
+   rim outside. It also lets a note opened from the bar blur the page and not only the bar */
+.tabs,.old .find,.old .tip,:is(.ui,#note) .un .tip{background:none;isolation:isolate}
+:is(.tabs,nav.bar,.old .find,.old .tip,:is(.ui,#note) .un .tip)::before{content:"";position:absolute;z-index:-1;inset:var(--out,-44px);clip-path:inset(var(--cut,44px) round var(--r,0px));background:var(--g,var(--gl2));-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8)}
+:is(.tabs,.old .find,.old .tip,:is(.ui,#note) .un .tip)::after{content:"";position:absolute;inset:0;border-radius:var(--r);box-shadow:var(--rim);pointer-events:none}
+.tabs{--r:30px;--g:var(--gl)}.old .find{--r:22px}.old .tip,:is(.ui,#note) .un .tip{--r:14px}
+
+/* phone: the menu is a capsule, and the lens under the open page slides to the next one */
+.tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom)*.6);border:0;border-radius:30px;padding:5px;box-shadow:var(--drop)}
+.tabs a{position:relative;flex:1;height:50px;padding:0 4px;border-radius:25px;white-space:nowrap}
+.tabs .lens{position:absolute;left:0;top:5px;height:50px;border-radius:25px;background:var(--blob);box-shadow:var(--rim);transition:transform .5s cubic-bezier(.3,1.35,.5,1),width .5s cubic-bezier(.3,1.35,.5,1)}
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+
+/* notes, search and chart notes */
+:is(.ui,#note) .un .tip,.old .tip{color:var(--ink);border-radius:14px;box-shadow:var(--drop)}
+.old .find{border-radius:22px;box-shadow:var(--drop)}
+.old .find::backdrop{background:#05070a66}
+.old .fh{border-color:#ffffff1f}:root[data-theme=light] .old .fh{border-color:#12161b1f}
+.old .find li{border-radius:12px}
+
+/* the handles of the drag chart */
+.ui .sfh::after{left:4px;width:20px;height:40px;margin-top:-20px;border-radius:10px;background:var(--gl);-webkit-backdrop-filter:blur(3px) saturate(1.8) brightness(1.25);backdrop-filter:blur(3px) saturate(1.8) brightness(1.25);box-shadow:var(--rim),inset 0 0 0 1.5px var(--ink),0 4px 12px #0006}
+
+@media(min-width:1100px){
+body{padding:0}
+nav.bar{--out:-44px 0;--cut:44px 0;--g:color-mix(in srgb,var(--page) 80%,transparent);background:none;box-shadow:inset 0 -1px 0 #ffffff1a,0 8px 24px #0000004d}
+:root[data-theme=light] nav.bar{box-shadow:inset 0 -1px 0 #12161b1a}
+}
+@media(prefers-reduced-transparency:reduce){:root,:root[data-theme=light]{--gl:var(--band);--gl2:var(--tipb)}nav.bar{--g:var(--page)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root,:root[data-theme=light]{--gl:var(--band);--gl2:var(--tipb)}nav.bar{--g:var(--page)}}
+html[data-calm] .tabs .lens{transition:none}
+@media(prefers-reduced-motion:reduce){.tabs .lens{transition:none}}
