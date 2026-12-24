@@ -412,6 +412,20 @@ def test_all_models_carries_every_saved_forecast_and_no_pick(data, panes):
     assert "No side, no price, no pick" in h and all(f"<dt>{n}</dt>" in h or f">{n}</a></dt>" in h for n in [*more.HAWK, *more.SLOW]) and all(n in h for n in more.NEVER)
 
 
+def test_simulator_page_shows_forecasts_without_a_line_to_beat(data, panes):
+    h = panes["simulator"]
+    v = data["sim_tests"]["versions"]["mean_miss"]
+    assert f'{v["next"]["margin"]:.2f}' in h and f'{v["older"]["total"]:.2f}' in h and "has not beaten the closing line" in h
+    for mark in ("data-open", 'class="eg', 'class="bl ', "Bet Now"):
+        assert mark not in h, mark
+    games = pl.DataFrame([{"run_utc": run, "week": "17", "game_id": "g", "start_time": "2027-01-03T18:00:00Z", "home": "PHI", "away": "HOU",
+                           "margin_v2": m, "total_v2": "41.5", "margin_v1": "-1.0", "total_v1": "42.0"}
+                          for run, m in (("2027-01-02T10:00:00Z", "1.0"), ("2027-01-03T10:00:00Z", "3.1"), ("2027-01-03T19:00:00Z", "9.0"))])
+    rows = more.sim_rows(games, pl.DataFrame())
+    assert [r["margin_v2"] for r in rows] == [3.1] and rows[0]["result"] is None
+    assert more.by(3.1, "PHI", "HOU") == "PHI by 3.1" and more.by(-1.0, "PHI", "HOU") == "HOU by 1" and more.by(0.02, "PHI", "HOU") == "Even"
+
+
 def test_a_models_own_line_is_where_over_and_under_are_even():
     sys.path.insert(0, str(ROOT / "scripts"))
     from model_forecasts import own_line

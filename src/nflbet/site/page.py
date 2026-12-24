@@ -31,11 +31,12 @@ TABS = [("board", "This week", "", "Sides for games still to come"),
         ("props", "Player props", "Live trackers", "Rule S1"), ("ats", "Spreads", "Live trackers", "Against the spread"), ("mix", "Props mix", "Live trackers", "DraftKings blended with the simulator"),
         ("outliers", "Outliers", "Live trackers", "One price clear of the rest"), ("weather", "Weather totals", "Live trackers", "Wind and rain unders"),
         ("engine", "Engine", "Models", "Paper fills and Test M"), ("tabpfn", "TabPFN", "Models", "Forecasts only"), ("allmodels", "All models", "Models", "Every model's forecast for each player prop"),
+        ("simulator", "Simulator", "Models", "The game simulator's forecasts and how far off it has been"),
         ("proptypes", "Prop types", "Across trackers", "Record by kind of prop"), ("agreement", "Agreement", "Across trackers", "Where trackers agree"), ("backtests", "Backtests", "Across trackers", "2026 beside 2024-25, and the four paper rules"), ("trends", "Trends", "Across trackers", "Every record over time")]
 HOME = ("board", "props", "ats")
 MORE = tuple(t for t, _ in U.MORE)
 # old links and section names keep working
-ALIAS = {"s1": "props", "week": "props", "weekly": "props", "parlay": "props", "pa": "props", "spreads": "ats", "openers": "ats", "propsmix": "mix", "simulator": "mix", "tab-engine": "engine", "forecasts": "tabpfn", "models": "allmodels", "markethawk": "allmodels",
+ALIAS = {"s1": "props", "week": "props", "weekly": "props", "parlay": "props", "pa": "props", "spreads": "ats", "openers": "ats", "propsmix": "mix", "sim": "simulator", "gamesim": "simulator", "tab-engine": "engine", "forecasts": "tabpfn", "models": "allmodels", "markethawk": "allmodels",
          "wind": "weather", "totals": "weather", "agree": "agreement", "agreeheat": "agreement", "types": "proptypes", "backtest": "backtests", "audit": "backtests", "history": "trends", "home": "board"}
 
 

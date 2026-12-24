@@ -51,6 +51,18 @@ jobs:
           if [ "$STEP" = run ]; then python scripts/mix_live.py run || BAD=1; fi
           python scripts/mix_live.py grade || BAD=1
           exit $BAD
+      - name: Props mix v2 (docs/mix_v2_rules.md)
+        id: mixv2
+        # Unvalidated tracker, its own step so it can never change or stop the first props mix.
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          STEP="${{ github.event.inputs.step }}"
+          BAD=0
+          if [ "$STEP" = run ]; then python scripts/mix_v2.py run || BAD=1; fi
+          python scripts/mix_v2.py grade || BAD=1
+          exit $BAD
       - name: Pinnacle board and props CLV (docs/props_clv_rules.md)
         id: pinn
         # Display and record only: Pinnacle's prop board for the dashboard column (1 PinnRadar request per run) and CLV
@@ -75,7 +87,7 @@ jobs:
         run: |
           git config user.name "nfl-betting-model"
           git config user.email "nfl-betting-model@users.noreply.github.com"
-          for f in data/live/s1_picks_2026.csv data/live/s1_runs_2026.csv data/live/s1_record_2026.csv data/live/s1pa_picks_2026.csv data/live/s1pa_runs_2026.csv data/live/s1pa_record_2026.csv data/live/ats_runs_2026.csv data/live/ats_record_2026.csv data/live/s1_bestprice_2026.csv data/live/s1_yv_2026.csv data/live/s1_yv_record_2026.csv data/live/ats_yv_runs_2026.csv data/live/ats_yv_record_2026.csv data/live/mix_props_2026.csv data/live/mix_runs_2026.csv data/live/mix_record_2026.csv data/live/mix_bestprice_2026.csv docs/mix_live.md docs/s1_live.md; do
+          for f in data/live/s1_picks_2026.csv data/live/s1_runs_2026.csv data/live/s1_record_2026.csv data/live/s1pa_picks_2026.csv data/live/s1pa_runs_2026.csv data/live/s1pa_record_2026.csv data/live/ats_runs_2026.csv data/live/ats_record_2026.csv data/live/s1_bestprice_2026.csv data/live/s1_yv_2026.csv data/live/s1_yv_record_2026.csv data/live/ats_yv_runs_2026.csv data/live/ats_yv_record_2026.csv data/live/mix_props_2026.csv data/live/mix_runs_2026.csv data/live/mix_record_2026.csv data/live/mix_bestprice_2026.csv data/live/mix_v2_props_2026.csv data/live/mix_v2_runs_2026.csv data/live/mix_v2_record_2026.csv data/live/mix_v2_games_2026.csv data/live/mix_v2_results_2026.csv docs/mix_v2_live.md docs/mix_live.md docs/s1_live.md; do
             [ -f "$f" ] && git add "$f"
           done
           [ -d data/live/close ] && git add data/live/close
@@ -104,5 +116,6 @@ jobs:
           BAD=0
           if [ -f data/live/tmp/ALERT ]; then cat data/live/tmp/ALERT; BAD=1; fi
           if [ "${{ steps.mix.outcome }}" = failure ]; then echo "::error::props mix failed (run or grade)"; BAD=1; fi
+          if [ "${{ steps.mixv2.outcome }}" = failure ]; then echo "::error::props mix v2 failed (run or grade)"; BAD=1; fi
           if [ "${{ steps.pinn.outcome }}" = failure ]; then echo "::error::Pinnacle board or props CLV failed"; BAD=1; fi
           exit $BAD

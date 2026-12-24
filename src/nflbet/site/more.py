@@ -1,4 +1,4 @@
-"""The ten pages listed under More, one function per page. Each returns the page's HTML; every number comes from `data` (dashboard.load) through the same
+"""The eleven pages listed under More, one function per page. Each returns the page's HTML; every number comes from `data` (dashboard.load) through the same
 helpers the trackers use. The pieces they are built from are in ui.py."""
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import polars as pl
 from nflbet import dashboard as D
 from nflbet.audit import board as Bd
 from nflbet.gamesim import mix_live as Mx
+from nflbet.gamesim import mix_v2 as M2
 from nflbet.props import agreement as AG
 from nflbet.props import agreement_added as AD
 from nflbet.props import live as Lv
@@ -496,6 +497,106 @@ def allmodels(c: Ctx) -> str:
         right += U.sec("Not in this week", U.note(f'{len(gone)} more Market Hawk models take too long to run each week. Their past results are on <a href="#backtests">Backtests</a>.') + what(gone, SLOW)
                        + U.note(f'Never built for player props: {", ".join(NEVER[:-1])} and {NEVER[-1]}, which refit TabPFN every week.'), sid="slow")
     return U.page("allmodels", tip, left, right)
+
+
+# ------------------------------------------------------------------------------------------------ simulator
+
+def by(margin: float, home: str, away: str) -> str:
+    """A home margin in words: 'PHI by 3.1'."""
+    v = round(margin, 1)
+    return "Even" if not v else f"{home if v > 0 else away} by {abs(v):g}"
+
+
+def sim_rows(games: pl.DataFrame, results: pl.DataFrame) -> list[dict]:
+    """One row per game of the latest week: the last forecast saved before kickoff, and the final score once graded."""
+    if not games.height:
+        return []
+    g = games.with_columns(pl.col("week").cast(pl.Int64), *[pl.col(x).cast(pl.Float64) for x in ("margin_v2", "total_v2", "margin_v1", "total_v1")])
+    g = g.filter(pl.col("week") == g["week"].max(), pl.col("run_utc") < pl.col("start_time")).sort("run_utc").unique("game_id", keep="last", maintain_order=True)
+    done = {r["game_id"]: r for r in results.iter_rows(named=True)} if results.height else {}
+    return [dict(r, result=done.get(r["game_id"])) for r in g.sort("start_time", "game_id").iter_rows(named=True)]
+
+
+def version_table(t: dict) -> str:
+    v, close = t.get("versions"), t.get("close")
+    if not v:
+        return U.note("No saved test.")
+    miss = v["mean_miss"]
+    rows = [["New simulator", f'{miss["next"]["margin"]:.2f}', f'{miss["next"]["total"]:.2f}'],
+            ["Older simulator", f'{miss["older"]["margin"]:.2f}', f'{miss["older"]["total"]:.2f}']]
+    if close:
+        rows.append(["Closing line", f'{close["G3"]["spread"]["mae_close"]:.2f}', f'{close["G3"]["total"]["mae_close"]:.2f}'])
+    return U.table(["", "Winner's margin", "Total points"], rows, sort=False)
+
+
+def check_table(x: dict | None) -> str:
+    """The check run before v2 started (docs/mix_v2_rules.md): smaller is better in every row."""
+    if not x:
+        return ""
+    v, p = x["volumes"], x["props"]
+    rows = [["Team pass attempts, average miss", f'{v["att"]["miss"]["older"]:.2f}', f'{v["att"]["miss"]["next"]:.2f}'],
+            ["Team carries, average miss", f'{v["car"]["miss"]["older"]:.2f}', f'{v["car"]["miss"]["next"]:.2f}'],
+            ["Props blend, 2025 log loss", f'{p["log_loss"]["v1"]:.4f}', f'{p["log_loss"]["v2"]:.4f}']]
+    c = p["v2_minus_v1"]
+    side = "new" if c["difference"] < 0 else "older"
+    odds = c["chance_new_better"] if c["difference"] < 0 else 1 - c["chance_new_better"]
+    say = (f'On {p["test_props"]:,} props from 2025 the blend with the {side} simulator was closer to what happened. '
+           f'Resampling weeks, it stays closer {share(odds)} of the time. DraftKings\' own price scored {p["log_loss"]["dk"]:.4f}.')
+    return U.sec("Before version 2 started", U.table(["Smaller is better", "Older", "New"], rows, sort=False) + U.note(say),
+                 "<p>Both seasons had been used before, and the new simulator's league tables are fitted on 2025, which leans the check its way. Volumes are 2022 to 2025.</p>")
+
+
+def simulator(c: Ctx) -> str:
+    """The game simulator: how far off it has been, its forecasts for the latest week, and props mix v2. A forecast has no line
+    to beat here, so no side is marked."""
+    d, t = c.d, c.d.get("sim_tests") or {}
+    tip = ("<p>Our play-by-play game simulator. It plays each game thousands of times. The new version adds team pace, opponent strength, preseason win totals, punting, play action and injuries to the older one.</p>"
+           "<p>It has not beaten the closing line in testing.</p>" + NOT_PASSED)
+    games = sim_rows(d.get("sim_games", pl.DataFrame()), d.get("sim_results", pl.DataFrame()))
+    rec, props, runs = (d.get(k, pl.DataFrame()) for k in ("v2_rec", "v2_props", "v2_runs"))
+    g = rec.filter(pl.col("result").is_in(["W", "L"])) if rec.height else rec
+    w = int((g["result"] == "W").sum()) if g.height else 0
+    open_ = rec.filter(pl.col("result") == "pending").height if rec.height else 0
+    c.records["simulator"] = {"rec": P.record(w, g.height - w) if g.height else "Forecasts", "open": open_, "tag": ""}
+    v = t.get("versions")
+    head = ""
+    if v:
+        close = t.get("close")
+        line_ = f' The closing line misses by {close["G3"]["spread"]["mae_close"]:.2f}.' if close else ""
+        head = U.acc(f'{v["mean_miss"]["next"]["margin"]:.2f}', f"points: how far the new simulator misses the final margin on average, {v['games']:,} games from 2022 to 2025.{line_}")
+    left = head + U.sec("Average miss in points, 2022 to 2025", version_table(t),
+                        "<p>How far the forecast was from the final score, on average. Smaller is better.</p><p>Not a fresh test: parts of the new version were chosen or fitted on these seasons, so it leans its way.</p>")
+    if games:
+        rows = []
+        for r in games:
+            f = r["result"]
+            rows.append([f'<span class="simvs"><span>{F.tile(r["away"])}{F.tile(r["home"])}</span>{esc(r["away"])} at {esc(r["home"])}</span>', f'{by(r["margin_v2"], r["home"], r["away"])}, total {r["total_v2"]:.1f}',
+                         f'{by(r["margin_v1"], r["home"], r["away"])}, total {r["total_v1"]:.1f}',
+                         f'{by(float(f["actual_margin"]), r["home"], r["away"])}, total {float(f["actual_total"]):g}' if f else when(r["start_time"])])
+        left += U.sec(f'Week {games[0]["week"]} games', U.table(["Game", "New", "Older", "Final or kickoff"], rows, left=4, sort=False),
+                      "<p>Each forecast is the last one saved before kickoff. No betting line is shown beside it and no side is picked.</p>")
+    else:
+        left += U.sec("Upcoming games", U.note("No forecast is saved yet. The first one is made at the next refresh."))
+    if rec.height:
+        units = float(g["units"].cast(pl.Float64).sum()) if g.height else 0.0
+        try:
+            j = M2.judge(props, runs)
+        except Exception:  # noqa: BLE001 - stats feed unavailable
+            j = {"n": 0}
+        ll = U.note(f'Log loss on {j["n"]:,} graded props, smaller is better: version 2 {j["ll_v2"]:.4f}, version 1 {j["ll_v1"]:.4f}, DraftKings {j["ll_dk"]:.4f}.') if j.get("n") else ""
+        summary = U.acc(P.record(w, g.height - w), f'{U.val(units, f"{signed(units, 2)} units")} at DraftKings') if g.height else U.note("No pick is graded yet.")
+        wk = int(rec["week"].cast(pl.Int64).max())
+        rows = [[esc(r["player"]), esc(said(r["side"], r["line"], r["market"])), P.odds(float(r["odds"])), share(float(r["p_side"])),
+                 r["result"] if r["result"] != "pending" else "Open"]
+                for r in rec.filter(pl.col("week").cast(pl.Int64) == wk).sort("start_time", "player").iter_rows(named=True)]
+        body = summary + ll + U.table(["Player", "Pick", "DraftKings", "Chance", "Result"], rows, left=2, cap=10)
+    else:
+        body = U.note("No version 2 pick is recorded yet.")
+    right = U.sec("Props mix version 2", body,
+                  '<p>The same blend as <a href="#mix">Props mix</a>, with pass attempts and carries from the new simulator. A side it gives 55% or more is recorded at DraftKings\' price. '
+                  "Judged once after the 2027 regular season.</p>", sid="v2")
+    right += check_table(t.get("v2"))
+    return U.page("simulator", tip, left, right)
 
 
 # ------------------------------------------------------------------------------------------------ prop types

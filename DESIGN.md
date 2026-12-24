@@ -1,20 +1,20 @@
 # Dashboard design rules
 
 Everything on the dashboard follows this file. It describes the look Will approved on 2026-12-23 ("Looks good. Build it. keep photos and logos
-included."): a trading screen for player props. All thirteen pages are in it: "This week", "Player props" and "Spreads" are drawn by a script from one set of
-data, and the ten pages under More are plain HTML that a script sorts, filters and adds charts to.
+included."): a trading screen for player props. All fourteen pages are in it: "This week", "Player props" and "Spreads" are drawn by a script from one set of
+data, and the eleven pages under More are plain HTML that a script sorts, filters and adds charts to.
 
 ## Where things live (`src/nflbet/site/`)
 | File | Holds |
 |---|---|
 | `trade.py` | the data the three drawn pages use (`payload`), one dictionary written into the page as `trade-data` |
 | `market.py` | saved prices over time and Novig's resting orders, read from `data/` |
-| `more.py` | the ten pages under More: Props mix, Outliers, Weather totals, Engine, TabPFN, All models, Prop types, Agreement, Backtests, Trends |
+| `more.py` | the eleven pages under More: Props mix, Outliers, Weather totals, Engine, TabPFN, All models, Simulator, Prop types, Agreement, Backtests, Trends |
 | `ui.py` | the pieces those pages are built from: titled parts, player rows, range bars, sortable tables, heat map, filters, notes |
 | `tabs.py` | This week, Player props and Spreads as plain HTML, and the details panel of each pick. For the three drawn pages this is the table shown without scripts, plus the rules and records under "How to read this page" |
 | `assets/base.css` | color and type variables, the menu, More |
 | `assets/trade.js`, `assets/trade.css` | the three drawn pages; the styles are shared with the other ten under `.ui` |
-| `assets/more.js`, `assets/more.css` | sorting, filters and charts of the ten pages |
+| `assets/more.js`, `assets/more.css` | sorting, filters and charts of the eleven pages |
 | `assets/site.js`, `assets/site.css` | links, search, the details panel and the plain tables, everything under `.old` |
 | `assets/bowl.js`, `assets/bowl.css` | the stadium at the top of This week, and the scoreboard face |
 | `assets/charts.css` | every chart that sits in a row, and the colors of the drawn ones (`ground`, `mark`, `cross`, `trace` in more.js) |
@@ -35,7 +35,7 @@ If the drawn pages cannot be made or fail to start, the plain tables show instea
 - **One game:** its sides, both teams' records and injuries.
 - **Player props:** record, profit chart beside what the model expected, open picks, finished weeks.
 - **Spreads:** each game's label, the gap from our number to the best line with 3 and 7 marked, and results by week.
-- **The ten pages under More** open with their one main figure, then its range, then the rows it comes from.
+- **The eleven pages under More** open with their one main figure, then its range, then the rows it comes from.
 - **Week replay:** a finished week's props moving play by play on the clock times nflverse records. A prop is drawn only when its plays add up to exactly the graded result.
 
 ## Rules
