@@ -56,3 +56,16 @@ def test_results_and_profit_are_the_ledgers_own():
     assert open_["result"].to_list() == ["pending"]
     assert AD.regrade(open_, pw, NOW).select("result", "profit").rows() == [("win", pytest.approx(0.4 / 0.6))]
     assert AD.regrade(x, pw.with_columns(receptions=pl.lit(9.0)), NOW).equals(x)          # a graded side is kept as saved
+
+
+def test_the_page_stands_without_the_added_file_and_reads_an_ungraded_side_as_open(tmp_path):
+    from nflbet.site import more
+    led = AG.enrich(AG.build_ledger([AG.frame([side("A")])]), pl.DataFrame(), None, NOW)
+    (tmp_path / "agreement").mkdir()
+    (tmp_path / "agreement/extra_2026.csv").touch()
+    assert AD.load(tmp_path) is None and more.company(AD.combined(led, None)) == []
+    x, pw = extra(side("D1", cost=0.6))
+    led = AG.enrich(AG.build_ledger([AG.frame([side("A")])]), pl.DataFrame(), pw, NOW)
+    assert more.company(AD.combined(led, x))[0]["v"] == pytest.approx(0.4 / 0.6)
+    stale = AD.combined(led, x.with_columns(profit=pl.lit(None, dtype=pl.Float64)))
+    assert more.company(stale) == []

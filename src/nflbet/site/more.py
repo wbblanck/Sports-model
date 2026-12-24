@@ -577,10 +577,10 @@ AGREE_NOTE = ("<p>If agreement helps, the top two rows should sit to the right o
 def company(led: pl.DataFrame) -> list[dict]:
     """The added trackers' sides at their own price: with another tracker on the same side, and alone."""
     out = []
-    for f in AD.ADDED:
+    for f in (f for f in AD.ADDED if f"cost_{f}" in led.columns):
         mine = led.filter(pl.col(f"cost_{f}").is_not_null())
         for name, d, cls in ((f"{FLAG_NAME[f].split(',')[0]} with another tracker", mine.filter(pl.col("n_src") > 1), ""), ("Alone", mine.filter(pl.col("n_src") == 1), "sub")):
-            x = Pt.cell([{"game": r["game"], "result": {"win": "W", "loss": "L", "push": "P"}.get(r["result"], r["result"]), "stake": 1.0, "profit": r[f"profit_{f}"]} for r in d.iter_rows(named=True)])
+            x = Pt.cell([{"game": r["game"], "result": {"win": "W", "loss": "L", "push": "P"}.get(r["result"], r["result"]) if r[f"profit_{f}"] is not None else "pending", "stake": 1.0, "profit": r[f"profit_{f}"]} for r in d.iter_rows(named=True)])
             if x["n"]:
                 out.append(frow("", x, name=name, unit="sides", cls=cls))
     return out
@@ -623,8 +623,8 @@ def agreement(c: Ctx) -> str:
         combo += wrap(basis, (U.forest(big, 0.6, "sides") if big else U.note("No combination has enough sides yet.")) + (U.more(f"{len(few)} more combinations with too few sides to read", U.forest(few, 0.6, "sides")) if few else ""))
         heats += wrap(basis, U.heat(ht, ["All props"] + [Pt.LABEL[m] for m in Pt.AG_COLS] + ["Other props"], "Flagged by", 99, Pt.verdict, f"under {Pt.MIN_BETS} bets or {Pt.MIN_GAMES} games"))
     left = f'<div id="pay"><div class="vw">{U.tabs("basis", [("cheap", "Cheapest price"), ("dear", "Dearest price")], "Price each side at the cheapest or the dearest of the prices its trackers recorded")}</div>{head}</div>'
-    left += U.sec("When these eight trackers agree", who + combo, f"<p>The letters are the trackers that flagged the side, and only those. Player props is rule S1. D1 is the under when DraftKings' line is above FanDuel's and at least 10% above our projection. D2 is the under at the higher of the two lines when it costs more than -120, with no model behind it. S1, D1 and D2 joined on December 24, after weeks 11 to 15 were played, so they are shown and never judged here. D1, D2 and S1 often react to the same line gap, and S1 and the props mix share a simulator, so two of them agreeing can be one idea counted twice. {link('docs/agreement_rules.md', 'Rules')}.</p><p> Many sides are the same player at several lines, so the counts overstate the evidence. The range counts games and does not.</p>")
-    left += U.sec("Player props, D1 and D2", U.forest(company(led), 0.6, "sides"), "<p>Each one's own sides at its own price, split by whether any of the other seven flagged the same side. Weeks 11 on, in-sample.</p>", sid="added")
+    left += U.sec("When these eight trackers agree", who + combo, f"<p>The letters are the trackers that flagged the side, and only those. Player props is rule S1. D1 is the under when DraftKings' line is above FanDuel's and our projection is at least 10% under it. D2 is the under at the higher of the two lines when it costs more than -120, with no model behind it. S1, D1 and D2 joined on December 24, after weeks 11 to 15 were played, so they are shown and never judged here. D1, D2 and S1 often react to the same line gap, and S1 and the props mix share a simulator, so two of them agreeing can be one idea counted twice. {link('docs/agreement_rules.md', 'Rules')}.</p><p> Many sides are the same player at several lines, so the counts overstate the evidence. The range counts games and does not.</p>")
+    left += "" if not (co := company(led)) else U.sec("Player props, D1 and D2", U.forest(co, 0.6, "sides"), "<p>Each one's own sides at its own price, split by whether any of the other seven flagged the same side. Weeks 11 on, in-sample.</p>", sid="added")
     cr = Bd.crowd()
     if cr["models"]:
         live = [{"name": esc(CROWD[k]), "sub": f'{t["settled"]:,} bets, {P.record(t["wins"], t["losses"])}', "v": t["roi"]["mean"], "lo": None if t["settled"] < 20 else plain(t["roi"]["lo"]), "hi": None if t["settled"] < 20 else plain(t["roi"]["hi"])}
@@ -668,7 +668,7 @@ def agreement(c: Ctx) -> str:
     if ol:
         ph_html = U.table(["Tracker's own price", "Agree", "Alone", "Status"], [[f'{lamps(r["ref"])}<span class="s sub2">{"with another model" if r["kind"] == "model" and r["ref"] != "O" else "with Outliers" if r["kind"] == "O" else "with a model"}</span>',
                            (f'{pct(r["agree_clv"])}<span class="s sub2">{r["agree_n"]} of 30</span>', r["agree_clv"]), (f'{pct(r["alone_clv"])}<span class="s sub2">{r["alone_n"]} of 30</span>', r["alone_clv"]), f'{"Enough" if r["eligible"] else "Too few"}<span class="s sub2">{r["agree_weeks"]} of 5 weeks</span>'] for r in ol.values()]) + ph_html
-    right += U.sec("The planned test", ph_html, f"<p>Judged once after week 18, on closing-line value, not on the returns above: when another tracker agrees, against when it stands alone. Judged only with 30 or more rows with a close in each group from 5 or more weeks. No verdict until then. {link('docs/agreement_rules.md', 'Rules')}.</p>", sid="test")
+    right += U.sec("The planned test", ph_html, f"<p>Judged once after week 18, on closing-line value, not on the returns above: for the first five trackers only: when another of the five agrees, against when it stands alone among them. Judged only with 30 or more rows with a close in each group from 5 or more weeks. No verdict until then. {link('docs/agreement_rules.md', 'Rules')}.</p>", sid="test")
     right += U.more("What is left out", U.why([f'{s["unmatched_outliers"]:,} outlier players were left out because no single roster match was found. Game lines are not in the ledger. Engine sides are provisional until the week is run. The B flag stays on Engine B-1.1.']))
     return U.page("agreement", tip, left, right)
 

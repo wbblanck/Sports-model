@@ -19,7 +19,7 @@ BOOKS = {"dk": "DraftKings", "fd": "FanDuel"}
 
 def load(live: Path) -> pl.DataFrame | None:
     f = live / "agreement" / "extra_2026.csv"
-    return pl.read_csv(f, schema_overrides=COLS) if f.exists() else None
+    return pl.read_csv(f, schema_overrides=COLS) if f.exists() and f.stat().st_size else None
 
 
 def s1_sides(rec: pl.DataFrame) -> pl.DataFrame:
