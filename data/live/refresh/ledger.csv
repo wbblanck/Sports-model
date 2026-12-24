@@ -417,3 +417,8 @@ run_utc,feed,status,seconds,note
 2026-12-24T18:52:40Z,wind_rain,ok,3.0,
 2026-12-24T18:52:40Z,mix_v2_run,ok,180.5,
 2026-12-24T18:52:40Z,mix_v2_grade,ok,0.7,
+2026-12-24T19:02:31Z,injuries,ok,1.5,
+2026-12-24T19:02:31Z,novig,ok,1.3,
+2026-12-24T19:02:31Z,dk_after_novig,empty,0.2,DraftKings not downloaded again: the Novig run saved no books
+2026-12-24T19:02:31Z,td_prices,ok,3.3,
+2026-12-24T19:02:31Z,engine_preview,ok,33.0,
