@@ -6,7 +6,7 @@ import polars as pl
 import pytest
 
 from nflbet.audit import crowd as K, forward as FW
-from tests.test_edge_forward import EVEN, T0, quote, table
+from test_edge_forward import EVEN, T0, quote, table
 
 BEFORE = T0 - dt.timedelta(hours=1)
 
