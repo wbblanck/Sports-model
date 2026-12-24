@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import math
+from pathlib import Path
 from urllib.parse import quote
 
 import polars as pl
@@ -20,6 +21,7 @@ from nflbet.props import market_ev as Mev
 from nflbet.site import field as F
 from nflbet.site import parts as P
 from nflbet.site import ui as U
+from nflbet.site.trade import NICK
 from nflbet.site.tabs import LOWER, MARKET, Ctx, link, mix_details, mix_rows, short, when
 from nflbet.sources.ids import TEAMS
 from nflbet.ui import agree as Ag
@@ -572,6 +574,34 @@ def check_table(x: dict | None) -> str:
                  "<p>All these seasons had been used before, and the new simulator's league tables are fitted on 2025, which leans the check its way.</p>")
 
 
+def retro(d: dict) -> str:
+    """The retro game: pick a game of the week, press Play and watch one simulated game (assets/retro.js, gamesim/replays.py)."""
+    w = d.get("sim_replays")
+    if not w:
+        return ""
+    keep = len(w["games"][0]["runs"])
+    opts = "".join(f'<option value="{esc(g["id"])}"{" selected" if i == 0 else ""}>{NICK[g["away"]]} at {NICK[g["home"]]}</option>' for i, g in enumerate(w["games"]))
+    note = (f"<p>Each time you press Play you see one whole game our simulator played, one of {keep} saved for each matchup. They are the first {keep} it played, not picked for their scores.</p>"
+            "<p>Every play, gain, clock, score and player's line comes from the simulator. How the players run is drawn, and quieter plays go by fast.</p>"
+            "<p>Players listed Out, Doubtful or on injured reserve when the games were saved do not play. Who gets each throw and run follows each player's recent share. "
+            "In testing, these player lines were worse than DraftKings' own prices, so read them as a story, not a forecast. The simulator does not name defenders or kick returners.</p>"
+            f'<p>Saved {when(w["made_utc"])}, week {w["week"]}. It has not beaten the closing line in testing, and no side is picked.</p>')
+    nick = esc(json.dumps({t: NICK[t] for g in w["games"] for t in (g["away"], g["home"])}))
+    return (f'<div class="rg" data-retro="{nick}"><canvas role="img" aria-label="Simulated football game"></canvas>'
+            f'<div class="rgc"><button type="button" class="btn" data-go>Play</button><select data-sel="game" aria-label="Game">{opts}</select>'
+            '<button type="button" class="tx" data-sound aria-pressed="false">Sound</button><button type="button" class="tx" data-skip hidden>Skip to final</button>'
+            f'{U.info(note)}</div><p class="sr" aria-live="polite"></p><div class="rgs" data-box hidden></div></div>')
+
+
+def retro_file(d: dict) -> str:
+    """retro.js: the saved games and the player that shows them. Read only when the Simulator page is opened."""
+    w = d.get("sim_replays")
+    if not w:
+        return "window.RETRO=null;"
+    keep = {"sims": w["sims"], "games": [{k: g[k] for k in ("id", "away", "home", "win", "players", "kickers", "runs")} for g in w["games"]]}
+    return "window.RETRO=" + json.dumps(keep, separators=(",", ":")).replace("</", "<\\/") + ";\n" + (Path(__file__).parent / "assets" / "retro.js").read_text()
+
+
 def simulator(c: Ctx) -> str:
     """The game simulator: how far off it has been, its forecasts for the latest week, and props mix v2. A forecast has no line
     to beat here, so no side is marked."""
@@ -625,7 +655,7 @@ def simulator(c: Ctx) -> str:
                   '<p>The same blend as <a href="#mix">Props mix</a>, with pass attempts and carries from the new simulator. A side it gives 55% or more is recorded at DraftKings\' price. '
                   "Judged once after the 2027 regular season.</p>", sid="v2")
     right += check_table(t.get("v2"))
-    return U.page("simulator", tip, left, right)
+    return U.page("simulator", tip, left, right, top=retro(d))
 
 
 # ------------------------------------------------------------------------------------------------ prop types

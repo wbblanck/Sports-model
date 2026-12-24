@@ -479,6 +479,18 @@ def test_simulator_page_shows_forecasts_without_a_line_to_beat(data, panes):
     assert more.by(3.1, "PHI", "HOU") == "PHI by 3.1" and more.by(-1.0, "PHI", "HOU") == "HOU by 1" and more.by(0.02, "PHI", "HOU") == "Even"
 
 
+def test_the_retro_game_replays_saved_games_and_picks_no_side(data, panes):
+    w, h = data["sim_replays"], panes["simulator"]
+    assert [m for m in re.findall(r'<option value="([^"]+)"', h) if "_" in m] == [g["id"] for g in w["games"]]
+    js = more.retro_file(data)
+    kept = json.loads(js[len("window.RETRO="):js.index(";\n")])
+    assert kept["sims"] == w["sims"] and [(g["win"], g["runs"]) for g in kept["games"]] == [(g["win"], g["runs"]) for g in w["games"]]
+    assert "one whole game our simulator played" in h and "no side is picked" in h
+    assert all(g["players"] and g["kickers"] for g in kept["games"]) and "data-box hidden" in h and "read them as a story, not a forecast" in h
+    assert more.retro({}) == "" and more.retro_file({}) == "window.RETRO=null;"
+    assert set(re.findall(r"\b([A-Z]{2,3}): \"[0-9a-f]", js)) == set(trade.NICK)                     # every team has a shirt
+
+
 def test_a_models_own_line_is_where_over_and_under_are_even():
     sys.path.insert(0, str(ROOT / "scripts"))
     from model_forecasts import own_line

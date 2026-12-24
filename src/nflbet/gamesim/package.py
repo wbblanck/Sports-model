@@ -104,7 +104,8 @@ def to_late() -> float:
 
 
 def simulate(games: pl.DataFrame, inp: dict, on=PIECES, sims: int = 4000, seed: int = 101, late: float | None = None,
-             draws: dict | None = None, shift: dict | None = None, want_counts: bool = False):
+             draws: dict | None = None, shift: dict | None = None, want_counts: bool = False, plays: list | None = None,
+             roster: dict | None = None):
     """Step C with the pieces named in `on`. `shift` = per team-game input shifts (run.simulate_games), None = none. Returns run.simulate_games' frame (fair, sim_total, sim_snaps) and the margins (G, sims); with want_counts, also each
     simulation's pass attempts and carries (G, sims, 2)."""
     bad = set(on) - set(PIECES)
@@ -117,4 +118,4 @@ def simulate(games: pl.DataFrame, inp: dict, on=PIECES, sims: int = 4000, seed: 
         games, inp["factors"][("opponent" in on, "win_total" in on)], E.Tables(_json("gamesim_league_2025_26_full.json")), inp["kicks"], inp["xps"],
         _json("gamesim_constants.json")["hfa"], sims=sims, seed=seed, ext=ext, want_snaps=True, draws=draws,
         stm_fac=inp["punt"] if "punting" in on else None, tempo=TP.game_arrays(games, inp["pace"]) if "pace" in on else None, shift=shift,
-        want_counts=want_counts)
+        want_counts=want_counts, plays=plays, roster=roster)

@@ -69,7 +69,7 @@ def simulate_games(games: pl.DataFrame, fac: pl.DataFrame, tb: E.Tables, kicks, 
                    seed: int = 0, chunk: int = 60000, shift: dict | None = None,
                    want_counts: bool = False, cover: tuple | None = None, ext=None, stm_fac: pl.DataFrame | None = None,
                    tempo: np.ndarray | None = None, want_snaps: bool = False, clock_mult: float = 1.0,
-                   draws: dict | None = None):
+                   draws: dict | None = None, plays: list | None = None, roster: dict | None = None):
     """games: season, week, game_id, home_team, away_team, neutral. fac: per team-game factors (o*/d*).
     shift: optional extra per-team-game factor shifts {(game_id, team): {factor: value}} (personnel layer).
     cover: optional (coverage dict from nflbet.gamesim.coverage.pregame, k_cov) for the coverage layer.
@@ -77,6 +77,8 @@ def simulate_games(games: pl.DataFrame, fac: pl.DataFrame, tb: E.Tables, kicks, 
     tempo: optional (G, 2) log multipliers on snap seconds (home, away offense), docs/gamesim_tempo_preregistration.md.
     clock_mult: the engine's league-wide clock scalar (default 1.0 = as before).
     draws: optional dict that receives every simulated total, draws['totals'] (G, sims), next to the margins returned.
+    plays: optional list that receives every step (engine.simulate `plays`), for one game at a time.
+    roster: optional players on every play (players.draw for this game), for one game at a time; their totals come back in roster['out'].
     want_snaps: add `sim_snaps` (mean scrimmage snaps per game over the simulations) to the output.
     Returns per game: mean home margin (fair), mean total, P(margin > x) is left to the caller via `margins`."""
     g, pools, pidx, xp = prep(games, fac, kicks, xps)
@@ -86,6 +88,8 @@ def simulate_games(games: pl.DataFrame, fac: pl.DataFrame, tb: E.Tables, kicks, 
         sa = stm_fac.select("game_id", pl.col("team").alias("away_team"), *[pl.col(c).alias("a_" + c) for c in nums])
         g = g.join(sh, on=["game_id", "home_team"], how="left").join(sa, on=["game_id", "away_team"], how="left").fill_null(0.0)
     G = g.height
+    if (plays is not None or roster is not None) and (G != 1 or sims > chunk):
+        raise ValueError("plays and players are recorded for one game at a time")
     margins = np.zeros((G, sims), dtype=np.float32)
     totals = np.zeros((G, sims), dtype=np.float32)
     per = max(1, chunk // sims)
@@ -110,7 +114,7 @@ def simulate_games(games: pl.DataFrame, fac: pl.DataFrame, tb: E.Tables, kicks, 
             from . import coverage as CV
             cv = CV.arrays(gg, sims, cover[0], cover[1])
         hh, aa = _sim_hfa(tb, off, dfn, (pools, np.repeat(pidx[sl], sims)), np.repeat(xp[sl], sims),
-                          np.repeat(gg["season"].to_numpy(), sims), h, seed + c0, cnt, cv, ext, stm, tmp, clock_mult)
+                          np.repeat(gg["season"].to_numpy(), sims), h, seed + c0, cnt, cv, ext, stm, tmp, clock_mult, plays, roster)
         if want_counts:
             att[sl] = cnt["att"].reshape(-1, sims, 2)
             car[sl] = cnt["car"].reshape(-1, sims, 2)
@@ -129,7 +133,7 @@ def simulate_games(games: pl.DataFrame, fac: pl.DataFrame, tb: E.Tables, kicks, 
     return out, margins
 
 
-def _sim_hfa(tb, off, dfn, kick, xp, season, h, seed, cnt=None, cv=None, ext=None, stm=None, tempo=None, clock_mult=1.0):
+def _sim_hfa(tb, off, dfn, kick, xp, season, h, seed, cnt=None, cv=None, ext=None, stm=None, tempo=None, clock_mult=1.0, plays=None, roster=None):
     """Per-element home-field: the engine takes one scalar; split elements by their h value."""
     N = len(xp)
     hh, aa = np.zeros(N), np.zeros(N)
@@ -141,10 +145,13 @@ def _sim_hfa(tb, off, dfn, kick, xp, season, h, seed, cnt=None, cv=None, ext=Non
         o = {f: a[m] for f, a in off.items()}
         d = {f: a[m] for f, a in dfn.items()}
         c = {} if cnt is not None else None
+        r = None if roster is None else {k: a[m] for k, a in roster.items() if k != "out"}
         a1, a2 = E.simulate(tb, o, d, (kick[0], kick[1][m]), xp[m], season[m], float(v), seed=seed + int(v * 1000), counts=c,
                             cover=None if cv is None else {kk: a[m] for kk, a in cv.items()}, ext=ext,
                             stm=None if stm is None else {kk: a[m] for kk, a in stm.items()},
-                            tempo=None if tempo is None else tempo[m], clock_mult=clock_mult)
+                            tempo=None if tempo is None else tempo[m], clock_mult=clock_mult, plays=plays, roster=r)
+        if r is not None:
+            roster["out"] = r["out"]              # one game, so one home-field value
         hh[m], aa[m] = a1, a2
         if cnt is not None:
             cnt["att"][m], cnt["car"][m] = c["att"], c["car"]

@@ -220,7 +220,7 @@ const C = {
 /* draw what is on screen, at its real width; hidden charts wait until they are shown */
 function draw(p, force) {
   if (!eight(p)) return;
-  wide(p); every(p);
+  wide(p); every(p); retro(p);
   $$("[data-line],.fg", p).forEach(f => { const w = f.clientWidth; if (!w || !force && f._w === w) return; try { f.dataset.line ? total(f) : C[f.dataset.chart](f, f._d || (f._d = JSON.parse(f.dataset.d))); } catch (e) { console.error(e); f.textContent = f.getAttribute("aria-label"); } f._w = w; });
   $$(".sift", p).forEach(f => { const w = f.clientWidth, k = w + ctls(p).map(c => c.get()).join(); if (!w || f._k === k) return; f._k = k; SIFT.show(f, {which: () => ($("[data-f=by][aria-pressed=true]", p) || {dataset: {v: Object.keys(f._all)[0]}}).dataset.v, calm, hide, tip: tipAt, changed: () => { f._k = w + ctls(p).map(c => c.get()).join(); keep(p); }}); });
 }
@@ -246,6 +246,12 @@ function every(p) {
   });
   if (!R.length) f.appendChild(el("p", {class: "nt"}, "No player in this game has a forecast for this stat."));
   if (show.length < R.length) { const b = f.appendChild(el("button", {type: "button", class: "rest"}, "Show all " + R.length)); b.onclick = () => { f._all = 1; f._k = ""; every(p); $$(".fc", f)[20].focus({preventScroll: true}); }; }
+}
+/* ---- Simulator: the retro game, loaded when the page first opens ---- */
+function retro(p) {
+  const b = $("[data-retro]", p); if (!b || p.hidden) return; if (b._r) return b._r.id === $("[data-sel=game]", b).value ? b._r.paint() : b._r.choose(); if (b._s) return;
+  const up = () => { b._r = RETROGAME.mount(b, JSON.parse(b.dataset.retro)); }; if (window.RETROGAME) return up();
+  b._s = document.body.appendChild(el("script", {src: "retro.js"})); b._s.onload = up; b._s.onerror = () => { b.replaceWith(el("p", {class: "nt"}, "The game could not be loaded. Reload the page.")); };
 }
 /* a tracker's name in the heat map opens its rows below */
 document.addEventListener("click", e => { const b = e.target.closest("[data-pickt]"); if (!b) return; const s = $("[data-tracker]", b.closest(".pane")); s.value = b.dataset.pickt; s.dispatchEvent(new Event("change", {bubbles: true})); s.closest(".sec").scrollIntoView({behavior: calm() ? "auto" : "smooth"}); s.focus({preventScroll: true}); });
