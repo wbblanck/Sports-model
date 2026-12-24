@@ -71,11 +71,11 @@ function spark(p) {
   const c = p.move > 0 ? UP : p.move < 0 ? DN : AX;
   return `<svg class="sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}V${H}H1Z" fill="url(#${p.move > 0 ? "sg" : p.move < 0 ? "sr" : "sn"})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
 }
-/* a spread's gap on a strip of field: our line (yellow) and the best line (the ball), on a scale from giving 11 points to getting 11, with ticks at 3 and 7 */
+/* a spread: from our line (yellow, in the middle) to the best line, 7 points either way. Green when the best line gives more points than ours. The thin lines are where 3 and 7 fall */
 function reach(p) {
   if (p.best == null) return "<span></span>";
-  const x = v => (Math.max(-11, Math.min(11, v)) + 11) / 22 * 100, a = x(p.fair), b = x(p.best);
-  return `<span class="gt turf" style="--z:${a.toFixed(1)}%" role="img" aria-label="Our line ${sgn(p.fair)}, best line ${sgn(p.best)}">${[-7, -3, 3, 7].map(v => `<i class="tick" style="left:${x(v).toFixed(1)}%"></i>`).join("")}<i class="fb" style="left:${b.toFixed(1)}%"></i></span>`;
+  const x = v => 50 + Math.max(-7, Math.min(7, v - p.fair)) * 7, b = x(p.best), up = p.best >= p.fair;
+  return `<span class="gt" role="img" aria-label="Our line ${sgn(p.fair)}, best line ${sgn(p.best)}"><em aria-hidden="true">Ours <b>${sgn(p.fair)}</b></em><span class="tr">${[-7, -3, 3, 7].filter(v => Math.abs(v - p.fair) < 7).map(v => `<i class="tick" style="left:${x(v).toFixed(1)}%"></i>`).join("")}<i class="${up ? "u" : "d"}" style="left:${Math.min(50, b).toFixed(1)}%;width:${Math.abs(b - 50).toFixed(1)}%"></i><i class="z" style="left:50%"></i></span></span>`;
 }
 const row = (p, d) => `<button type="button" class="r" data-pick="${p.key}" ${term() && cur() && cur().key === p.key ? 'aria-current="true"' : ""}>${face(p)}<span class="n"><b>${esc(p.n)}</b><span>${esc(d || p.d || p.lab)}${p.f.map(f => `<span class="w">${esc(f)}</span>`).join("")}</span></span>${S.tab === "ats" && isS(p) ? reach(p) : spark(p)}`
   + `<span class="q"><b>${p.v ? mark(p.v, 1) : ""} ${odds(p.o)}</b>${val(p)}</span><b class="c">${odds(p.o)}</b><span class="bk">${p.v ? mark(p.v, 1) : ""}</span><span class="c ${color(p.move)}">${mvT(p)}</span>${eg(p, "c")}</button>`;

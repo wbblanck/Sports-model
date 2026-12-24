@@ -380,11 +380,15 @@ def test_paper_rules_read_before_and_after_their_first_bet():
     assert "Every paper bet, 3" in all_ and "under 55.5" in all_ and "to score" in all_ and "Open" in all_ and "data-sortable" not in all_
 
 
-def test_a_tabpfn_forecast_is_twenty_equally_likely_results(data, panes):
+def test_a_tabpfn_forecast_draws_its_saved_shape_and_no_line_to_beat(data, panes):
     fc = data["tabpfn"][0]
     rows = panes["tabpfn"].split('<li class="fc">')[1:]
     assert len(rows) == fc.filter(pl.col("market").is_in(["pass_att", "rush_att"])).height > 0
-    assert all(r.split("</li>")[0].count('class="fb') == 20 for r in rows)
+    x = [r for m in ("pass_att", "rush_att") for r in fc.filter(pl.col("market") == m).sort("mean", descending=True).to_dicts()]
+    for r, row in zip(x, rows, strict=True):  # the tallest bar stands at the likeliest count
+        chance = [p - q for p, q in zip(r["cdf"], [0, *r["cdf"]])]
+        assert f"M{chance.index(max(chance))} 40V2h1" in row
+    assert all('class="z"' not in r and 'class="u"' not in r and 'class="d"' not in r for r in rows)
 
 
 def test_all_models_carries_every_saved_forecast_and_no_pick(data, panes):

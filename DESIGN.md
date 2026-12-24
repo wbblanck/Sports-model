@@ -17,7 +17,7 @@ data, and the ten pages under More are plain HTML that a script sorts, filters a
 | `assets/more.js`, `assets/more.css` | sorting, filters and charts of the ten pages |
 | `assets/site.js`, `assets/site.css` | links, search, the details panel and the plain tables, everything under `.old` |
 | `assets/bowl.js`, `assets/bowl.css` | the stadium at the top of This week, and the scoreboard face |
-| `assets/turf.css` | the field: strips in rows and the ground of the big charts (`field`, `route`, `mark` in more.js) |
+| `assets/charts.css` | every chart that sits in a row, and the colors of the drawn ones (`ground`, `mark`, `cross`, `trace` in more.js) |
 | `models.js` (built) | every model's forecast for All models, read only when that page opens. Made by `scripts/model_forecasts.py`, once a week after `edge_week.py save` |
 | `assets/sift.js` | the drag chart on Trends: picks by edge, and by week once chosen |
 | `assets/glass.css` | Liquid Glass; loaded last |
@@ -49,10 +49,12 @@ If the drawn pages cannot be made or fail to start, the plain tables show instea
 - **TabPFN forecasts are not picks,** so its page has no break-even line. A test checks this.
 - **"Unvalidated" is on every page.** Rules, caveats and sources may move into a tooltip or "How to read this page", never away.
 
-- **Charts are drawn on a field.** The yellow line is always the line to beat, the grass is lit past it and in shade short of it, and the ball is where something stands. A forecast has no yellow line, because it has nothing to beat.
-- **A record is a ball with its 95% range as the first-down chain.** All share one scale in a list. Under 30 bets or 5 games it is faded.
-- **The gap chart** in a row: the yellow line is what the price needs, the ball is the model's chance, the hollow ball is the market.
-- **On the big charts** marks and routes are white, orange or blue, never green or red: a place on the field is not a verdict. A line is a route with a ring where it starts and an arrow where it stands; a sportsbook beside a model is blue. O is up in both, a triangle up in one, X down in both. More than three lines become small fields on one scale.
+- **A chart answers one question, on a plain ground, in words anyone can read.** Will found charts drawn as football fields harder to understand (2026-12-24), so the theme stays in the stadium, the lettering and the logos, never in a chart.
+- **Colors.** Yellow is always the line to beat. Green is past it and red short of it. Grey is the market or a mixed result. Blue and orange only tell two lines apart. A forecast has nothing to beat, so it is blue with no yellow, green or red.
+- **A record is a square with its 95% range as a band,** cut at break-even into a red and a green part and strongest at the return. "Loses money" and "Makes money" stand over the two sides. All share one scale in a list. Under 30 bets or 5 games it is faded.
+- **Model against price** in a row: a bar from what the price needs to the model's chance, with both figures written out.
+- **Two figures against each other:** each corner says what it means and how many are in it.
+- **Lines** carry their name and last figure at their end, or their names on top on a phone. More than three lines become small charts on one scale. Wins and losses are bars, wins up and losses down.
 - **Tables** of three or more rows sort by any column; text left, figures right. Long ones show their first rows and a button for the rest.
 
 ## Words
@@ -61,7 +63,7 @@ An empty list says why it is empty.
 
 ## Type and shape
 A panel lays out its rows by its own width (container queries), so the same row is one line in a wide panel and two in a narrow one or on a phone.
-Will chose the stadium on 2026-12-24, and its type and night-blue colors run through every page. Hanken Grotesk (OFL) for everything, with figures of equal width. "Field Numerals" (a cut-down Graduate, OFL), the lettering of a scoreboard, is only for the paint on the field and a page's one main figure. Nothing under 12 px. Few borders, never one box inside another. Only menus and panels float.
+Will chose the stadium on 2026-12-24, and its type and night-blue colors run through every page. Hanken Grotesk (OFL) for everything, with figures of equal width. "Field Numerals" (a cut-down Graduate, OFL), the lettering of a scoreboard, is only for the paint on the stadium's field and a page's one main figure. Nothing under 12 px. Few borders, never one box inside another. Only menus and panels float.
 
 ## Controls
 Rows that open something are buttons. Tabs, filters, the order of Spreads, an open pick and an open week are all in the address, so Back and shared links work. One filled button at most: "Replay week" on Player props, "Play" in a replay.

@@ -111,7 +111,7 @@ def html(data: dict, now: dt.datetime) -> str:
     text = lambda f: (ASSETS / f).read_text()
     css = (f'@font-face{{font-family:"Hanken Grotesk";src:url(data:font/woff2;base64,{b64("hanken.woff2")}) format("woff2");font-weight:400 800;font-display:block}}'
            f'@font-face{{font-family:"Field Numerals";src:url(data:font/woff2;base64,{b64("field-numerals.woff2")}) format("woff2");font-display:block}}'
-           + text("base.css") + text("logos.css") + text("site.css") + text("trade.css") + text("turf.css") + text("bowl.css") + text("more.css") + text("glass.css"))
+           + text("base.css") + text("logos.css") + text("site.css") + text("trade.css") + text("charts.css") + text("bowl.css") + text("more.css") + text("glass.css"))
     icon = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310141a'/%3E%3Cpath d='M4 11h24' stroke='%23ffd60a' stroke-width='3'/%3E%3Cpath d='M4 25h8v-5h8v-6h8' fill='none' stroke='%2321c07a' stroke-width='4'/%3E%3C/svg%3E"
     fade = lambda i, v, a: f'<linearGradient id="{i}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--{v})" stop-opacity="{a}"/><stop offset="1" stop-color="var(--{v})" stop-opacity="0"/></linearGradient>'
     return (f'<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">'

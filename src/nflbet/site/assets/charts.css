@@ -1,0 +1,37 @@
+/* Charts that answer one question each. Used by U.forest, U.gap and the forecasts (ui.py, more.py), by the Spreads list (trade.js) and by the drawn charts (more.js).
+   Yellow is always the line to beat. Green is on the winning side of it and red on the losing side. Grey is the market or a mixed result. Blue and orange only tell two lines apart. */
+:root{--c1:#62b4ff;--c2:#ff9d4d;--c3:#c9d3df}:root[data-theme=light]{--c1:#1767ab;--c2:#b4540a;--c3:#5b6673}
+.ui .sq{display:block;width:11px;height:11px;background:var(--ink);box-shadow:0 0 0 2px var(--bg)}
+/* is it making money: the band is where the true return likely is, cut in two at break-even and strongest at the return itself */
+.ui .rb{--c:0%;--m:50%;height:16px;margin-top:-8px;background:linear-gradient(90deg,var(--dn) var(--c),var(--up) 0);-webkit-mask-image:linear-gradient(90deg,#0004,#000 var(--m),#0004);mask-image:linear-gradient(90deg,#0004,#000 var(--m),#0004)}
+.ui .rb.ol{clip-path:polygon(0 50%,9px 0,100% 0,100% 100%,9px 100%)}.ui .rb.or{clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%)}.ui .rb.ol.or{clip-path:polygon(0 50%,9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%)}
+.ui .fo .bx>.sq{z-index:2;margin:-5.5px 0 0 -5.5px}.ui .fo.dim .bx>i:not(.z){opacity:.45}
+.ui .bx .z,.ui .gt .z{top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}.ui .fos .bx .z{top:-1px;bottom:-1px}
+.ui .foh .bx{height:18px;font-size:13px;line-height:18px}.ui .foh .bx span{position:absolute;white-space:nowrap}.ui .foh{padding-bottom:0!important}.ui .foh .l{right:calc(100% - var(--z) + 8px);color:var(--dn)}.ui .foh .w{left:calc(var(--z) + 8px);color:var(--up)}
+/* does the model beat the price: a bar from what the price needs to what the model says, with both in words */
+.ui .gt{height:auto;text-align:left}.ui .gt em{display:block;font-size:13px;line-height:16px;color:var(--soft);white-space:nowrap}.ui .gt em b{font-size:14px!important;line-height:16px!important;color:var(--ink)}
+.ui .gt .tr{position:relative;display:block;height:8px;margin:1px 0;background:var(--band)}.ui .gt .tr>i{top:0;bottom:0}.ui .gt .tr>.z{top:-2px;bottom:-2px}
+.ui .gt .u{background:linear-gradient(90deg,color-mix(in srgb,var(--up) 45%,transparent),var(--up))}.ui .gt .d{background:linear-gradient(270deg,color-mix(in srgb,var(--dn) 45%,transparent),var(--dn))}
+.ui .gt .tick{top:0;bottom:0;width:1px;height:auto;margin:0;background:var(--mid)}
+/* how many is he likely to get: the shape is the saved forecast. No line to beat, so no yellow, green or red */
+.ui .rgx svg{position:absolute;inset:0;width:100%;height:100%}.ui .rgx .far{fill:var(--c1);opacity:.28}.ui .rgx .mid{fill:var(--c1)}.ui .rgx .ex{position:absolute;top:0;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink)}
+.ui .fc .rgx:not(.fcx *){height:38px;border-bottom:1px solid var(--ax)}
+/* what the marks mean */
+.ui .ky3{display:flex;flex-wrap:wrap;gap:4px 18px}.ui .ky3 span{display:flex;align-items:center;gap:8px}.ui .ky3 i{flex:none;width:18px;height:10px;box-shadow:none}
+.ui .ky3 .rb{margin:0;--c:50%}.ui .ky3 .sq{width:10px}.ui .ky3 .yl{width:2px;height:16px;background:var(--line)}.ui .ky3 .ex{width:2px;height:16px;background:var(--ink)}
+.ui .ky3 .mid{background:var(--c1)}.ui .ky3 .far{background:var(--c1);opacity:.28}.ui .ky3 .hlf{background:var(--mid)}.ui .ky3 .thn{height:2px;background:var(--mid)}.ui .ky3 .chs{width:5px;height:16px;background:var(--c1)}
+.ui .ky3 :is(.gd,.gh){width:10px;background:var(--soft)}.ui .ky3 .gh{background:none;box-shadow:inset 0 0 0 2px var(--soft)}
+/* the drawn charts */
+.ui .fg .gu{fill:var(--up);opacity:.13}.ui .fg .gd{fill:var(--dn);opacity:.13}.ui .fg .gl{stroke:var(--hair)}.ui .fg .be{stroke:var(--line);stroke-width:2}.ui .fg .zn{fill:var(--mid);opacity:.18}
+.ui .fg text.tu{fill:var(--up)}.ui .fg text.td{fill:var(--dn)}.ui .fg :is(text.tu,text.td,text.tm){font-weight:600}.ui .fg text.on{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.ui .fg .mk{stroke:var(--bg);stroke-width:1.5}.ui .fg .mk.u{fill:var(--up)}.ui .fg .mk.d{fill:var(--dn)}.ui .fg .mk.m{fill:var(--mid)}.ui .fg .mk.a{fill:var(--ink)}.ui .fg .mk.h{fill:var(--bg);stroke-width:2.5}.ui .fg .mk.h.u{stroke:var(--up)}.ui .fg .mk.h.d{stroke:var(--dn)}
+.ui .lgd.rt i{height:4px;background:var(--c)}
+/* All models: a row opens to every model by name */
+.ui .evm li>.fc{width:100%;text-align:left;cursor:pointer}.ui .evs{grid-column:1/-1;position:relative;display:block;height:26px;background:repeating-linear-gradient(90deg,var(--hair) 0 1px,transparent 1px var(--s))}
+.ui .evs i{position:absolute;top:50%}.ui .evs .thn{height:2px;margin-top:-1px;background:var(--mid)}.ui .evs .hlf{height:16px;margin-top:-8px;background:var(--mid)}.ui .evs .sq{margin:-5.5px 0 0 -5.5px;z-index:1}.ui .evs .chs{top:0;bottom:0;width:5px;margin-left:-2.5px;background:var(--c1);z-index:2;box-shadow:0 0 0 2px var(--bg)}
+.ui .evl{padding:4px var(--pad) 18px}.ui .evl h3{font-size:14px;font-weight:500;color:var(--soft);padding:12px 0 4px}.ui .evl ul{list-style:none;columns:2;column-gap:24px}
+.ui .evl li{display:flex;justify-content:space-between;gap:8px;break-inside:avoid;padding:5px 0;font-size:14px;border-bottom:1px solid var(--hair)}.ui .evl li span{overflow:hidden;text-overflow:ellipsis}.ui .evl li.on{color:var(--lt)}
+.ui .mdl>div{padding:9px var(--pad);border-top:1px solid var(--hair)}.ui .mdl dt{font-weight:600;font-size:15px}.ui .mdl dd{font-size:14px;color:var(--soft);line-height:20px}.ui .mdl a{text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:3px}
+@container (min-width:600px){.ui .evs{grid-column:3;grid-row:1}.ui .evl ul{columns:3}.ui .mdl>div{display:grid;grid-template-columns:200px 1fr;gap:12px}}
+
+@container (min-width:600px){.ui .fos .bx .z{top:-18px;bottom:-18px}}

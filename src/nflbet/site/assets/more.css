@@ -25,7 +25,7 @@
 .ui .st b .s,.ui td .s{font-weight:450}
 .ui .st b .s{font-size:14px}
 .ui .pc.low{height:200px!important}
-/* a strip of field: the ball is the return, the chain its 95% range (assets/turf.css) */
+/* one record a row: name, its band (assets/charts.css), its figure */
 .ui .fos{list-style:none}
 .ui .fo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:10px var(--pad)}
 .ui .fos .fo{position:relative}
