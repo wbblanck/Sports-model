@@ -58,7 +58,7 @@ Comparators: the frozen simple baseline and Engine B-1.2 (live today). B-1.2 for
 | ridge_v1 | 1,115 | 5.7268 | 6.2854 | -0.5586 (-0.7728 to -0.3584) | PASS | 5.4526 | +0.3120 (+0.2328 to +0.3910) | WORSE |
 | ridge_v2_open | 1,115 | 5.7477 | 6.2854 | -0.5378 (-0.7500 to -0.3383) | PASS | 5.4526 | +0.3161 (+0.1911 to +0.4381) | WORSE |
 | stack_eq_v2 | 1,115 | 5.8368 | 6.2854 | -0.4486 (-0.6012 to -0.3016) | PASS | 5.4526 | +0.4265 (+0.2939 to +0.5688) | WORSE |
-| game simulator (player by player) (2025 only) † | 481 | 5.3849 | 5.4989 | -0.1140 (-0.3570 to +0.1356) | NOT SHOWN | 5.1215 | +0.2982 (+0.0342 to +0.5559) | NOT SHOWN |
+| game simulator (player by player) (2025 only) † ‡ | 481 | 5.3849 | 5.4989 | -0.1140 (-0.3570 to +0.1356) | NOT SHOWN | 5.1215 | +0.2982 (+0.0342 to +0.5559) | NOT SHOWN |
 | bayes_od_v1 | 1,115 | 6.1969 | 6.2854 | -0.0885 (-0.2014 to +0.0265) | NOT SHOWN | 5.4526 | +0.7827 (+0.6010 to +0.9819) | WORSE |
 | prop simulator (2025 only) | 534 | 6.0178 | 6.0893 | -0.0716 (-0.2732 to +0.1421) | NOT SHOWN | 5.2675 | +0.7946 (+0.5007 to +1.1180) | WORSE |
 | elo_v1 | 1,115 | 6.2670 | 6.2854 | -0.0184 (-0.1412 to +0.1093) | NOT SHOWN | 5.4526 | +0.8605 (+0.6590 to +1.0755) | WORSE |
@@ -67,6 +67,8 @@ Comparators: the frozen simple baseline and Engine B-1.2 (live today). B-1.2 for
 | recalibrated projection | 1,115 | 6.4343 | 6.2854 | +0.1489 (-0.0039 to +0.3080) | NOT SHOWN | 5.4526 | +1.0359 (+0.8211 to +1.2617) | WORSE |
 | constant_v1 | 1,115 | 6.5729 | 6.2854 | +0.2875 (+0.1620 to +0.4220) | WORSE | 5.4526 | +1.1759 (+0.9141 to +1.4444) | WORSE |
 | game simulator (team volume) (2025 only) | 534 | 7.3248 | 6.0893 | +1.2355 (+0.9665 to +1.5269) | WORSE | 5.2675 | +2.0647 (+1.7583 to +2.3919) | WORSE |
+
+‡ Note added 2026-12-23: this row was computed with a fault in the simulator (quarterback pass attempts, which are the sum of the team's targets, counted the opponent's intercepted passes and left out the team's own). The fault is fixed in `engine.py`; the test was run once and the numbers are left as recorded.
 
 ## pass_cmp
 
@@ -623,7 +625,9 @@ Comparators: the frozen simple baseline and Engine A-1.0 (live today).
 | kalman_gs_v1 | 1,115 | 0.4045 | 0.3993 | +0.0052 (-0.0031 to +0.0138) | NOT SHOWN | 0.3876 | +0.0169 (+0.0115 to +0.0222) | WORSE |
 | recalibrated projection | 1,115 | 0.4189 | 0.3993 | +0.0197 (+0.0074 to +0.0324) | NOT SHOWN | 0.3876 | +0.0314 (+0.0238 to +0.0393) | WORSE |
 | P1 projection | 1,115 | 0.4196 | 0.3993 | +0.0204 (+0.0080 to +0.0328) | NOT SHOWN | 0.3876 | +0.0321 (+0.0236 to +0.0406) | WORSE |
-| game simulator (player by player) (2025 only) † | 481 | 0.4264 | 0.4012 | +0.0252 (+0.0132 to +0.0379) | WORSE | 0.3963 | +0.0301 (+0.0089 to +0.0518) | NOT SHOWN |
+| game simulator (player by player) (2025 only) † ‡ | 481 | 0.4264 | 0.4012 | +0.0252 (+0.0132 to +0.0379) | WORSE | 0.3963 | +0.0301 (+0.0089 to +0.0518) | NOT SHOWN |
+
+‡ Note added 2026-12-23: this row was computed with a fault in the simulator (each quarterback was credited with the other team's interceptions). The fault is fixed in `engine.py`; the test was run once and the numbers are left as recorded.
 
 ## long_rec
 
