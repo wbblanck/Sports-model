@@ -225,7 +225,7 @@ def gap(be: float, p: float, mk: float | None = None, span: float = 0.15) -> str
 
 
 def chip(v: float, text: str, full: float = 0.14) -> str:
-    return f'<span class="eg{" d" if v < 0 else ""}" style="--a:{min(.62, .14 + max(0, v) / full * .48):.2f}">{text}</span>'
+    return f'<span class="eg{" d" if v < 0 else ""}" style="--a:{min(.42, .14 + max(0, v) / full * .28):.2f}">{text}</span>'
 
 
 def pick(img: str, name: str, sub: str, cells: list[str], price: str = "", ven: str = "", chip_: str = "", rid: str = "", flags: str = "", data: str = "") -> str:
