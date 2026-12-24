@@ -39,7 +39,7 @@ def play_action_shift(pbp: pl.DataFrame, ftn: pl.DataFrame) -> dict:
 
 def qb_injury_shift(pbp: pl.DataFrame, schedules: pl.DataFrame, injuries: pl.DataFrame, snaps: pl.DataFrame, players: pl.DataFrame) -> dict:
     """{(game_id, team): {rate: shift}} from the starting quarterback and players listed Out or Doubtful (docs/gamesim_confirm.md),
-    with the frozen 2016-2021 coefficients. A game whose schedule row names no quarterback gets no quarterback shift."""
+    with the frozen 2016-2020 coefficients. A game whose schedule row names no quarterback gets no quarterback shift."""
     k = json.loads((config.ROOT / "data" / "backtests" / "gamesim_constants.json").read_text())["personnel"]
     qg = P.qb_games(pbp)
     qbd = P.qb_delta(schedules, qg, P.QBRater(qg, k["replacement"]))

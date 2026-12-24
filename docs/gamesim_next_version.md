@@ -19,9 +19,11 @@ Step C (the configuration in the January check) plus:
 
 - Inside the package, taking out win totals raised spread error by 0.053; taking out any of the other three changed it by 0.005
   or less (reported, not judged, `gamesim_five_piece_results.md`).
-- **The three have never been tested together**, and play action was not tested on margin or total error.
+- **The three have never been tested together**, and play action has no registered test on margin or total error (on
+  2025, 272 games, described only: margin 10.330 to 10.277, total 10.804 to 10.746, `ftn_pa_effect.json`).
 - The play-action coefficient was fitted beside team numbers without the opponent adjustment, and the quarterback and injury
-  coefficients beside the older simulator (2016-2021).
+  coefficients beside the older simulator (2016-2020).
+- The quarterback result uses the quarterback who did start, which a forecast would have to know before kickoff.
 - **The whole next version has not been compared with the older simulator.** On 2022-25, step C plus the quarterback and injury
   layer missed the final margin by 10.016 points and the total by 10.661; the older simulator plus the same layer by 9.980 and
   10.402 (`gamesim_close_row3.parquet`, `gamesim_stepc_qb.parquet`).
