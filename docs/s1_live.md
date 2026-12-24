@@ -2,9 +2,9 @@
 
 Rule S1: bet only props where all four signals agree (docs/simulator_confirm.md). NOT validated: in 2025 it
 went 38-23 (+5.2%) on 61 bets, an interval of -16% to +27%. Official pick = the last run before kickoff.
-Updated 2026-12-24 13:13 UTC.
+Updated 2026-12-24 15:27 UTC.
 
-**Season: 23-14, 62.2% wins, +1.18 units, ROI +3.2%** (pending 9, void 1)
+**Season: 23-14, 62.2% wins, +1.18 units, ROI +3.2%** (pending 6, void 1)
 
 | Week | W-L-P | Win % | Units | ROI |
 |---|---|---|---|---|
@@ -20,7 +20,7 @@ Updated 2026-12-24 13:13 UTC.
 News flags (descriptive; S1 unchanged), from ESPN at the pick's run. **Injury against** = an under whose teammate at the same position is Out / Doubtful / IR, or an over whose player is himself listed (from 2026-10-03). **Depth chart against** = the team's listed QB / RB starter differs from its recent usage leader, and the pick is an under on the new starter or an over on the old leader (from 2026-10-03).
 - Injury against: 5-2-0, +1.44 units (pending 0)
 - Depth chart against: 0-0-0 (pending 0)
-- Neither flag against: 18-12-0, -0.26 units (pending 9)
+- Neither flag against: 18-12-0, -0.26 units (pending 6)
 
 ## Picks
 
@@ -28,12 +28,9 @@ News flags (descriptive; S1 unchanged), from ESPN at the pick's run. **Injury ag
 |---|---|---|---|---|---|---|---|---|
 | 16 | GB@CHI | Savion Williams | rec | under | 3.5 | -155 |  | pending |
 | 16 | BUF@DEN | Ray Davis | rush_yds | over | 1.5 | -121 |  | pending |
-| 16 | CIN@IND | Colbie Young | rec | under | 1.5 | -218 | self: Questionable | pending |
 | 16 | WAS@MIN | Jordan Addison | rec | under | 4.5 | -167 |  | pending |
 | 16 | NE@NYJ | Hunter Henry | rec | over | 2.5 | -173 |  | pending |
-| 16 | LAC@MIA | Ladd McConkey | rec | under | 5.5 | -154 |  | pending |
 | 16 | LAC@MIA | Omarion Hampton | rec | under | 2.5 | -174 |  | pending |
-| 16 | SF@KC | Noah Gray | rec | under | 2.5 | -188 |  | pending |
 | 16 | JAX@DAL | Brevyn Spann-Ford | rec | under | 2.5 | -164 |  | pending |
 | 15 | SF@LAC | Keaton Mitchell | rec | over | 0.5 | -189 |  | W |
 | 15 | ATL@WAS | Andy Dalton | rush_yds | under | 2.5 | -121 |  | W |
