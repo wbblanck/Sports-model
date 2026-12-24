@@ -17,7 +17,6 @@
 .ui .duo .rt{min-height:0!important;color:var(--soft);font-size:14px}
 .ui .duo .big{line-height:1.15}
 .ui .duo>.un{margin-left:-24px;margin-bottom:-12px}
-.ui .big b,.ui .big{font-weight:650}
 .ui h2.ph{padding:18px var(--pad) 0}
 .ui .why a,.ui .tip a{padding:4px 0}
 .ui .nt a,.ui .why a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ring)}
@@ -148,7 +147,7 @@
 .ui .vw button span{font-weight:450;color:var(--soft)}
 .ui .flt{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding:12px var(--pad)}
 .ui .flt label{display:block;font-size:13px;color:var(--soft)}
-.ui .flt select{appearance:none;display:block;width:100%;height:42px;margin-top:3px;padding:0 28px 0 11px;border:0;border-radius:0;font:600 14px "Line Sans";color:var(--ink);text-overflow:ellipsis;cursor:pointer;background:var(--on) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%238b949e' stroke-width='2'/%3E%3C/svg%3E") right 11px center/11px 7px no-repeat}
+.ui .flt select{appearance:none;display:block;width:100%;height:42px;margin-top:3px;padding:0 28px 0 11px;border:0;border-radius:0;font:600 14px "Hanken Grotesk";color:var(--ink);text-overflow:ellipsis;cursor:pointer;background:var(--on) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%238b949e' stroke-width='2'/%3E%3C/svg%3E") right 11px center/11px 7px no-repeat}
 .ui .flt select.set1{box-shadow:inset 0 0 0 1px var(--ink)}
 .ui .clr{margin:10px var(--pad);height:40px;padding:0 14px;background:var(--on);font-weight:600}
 .ui .nt:empty{display:none}
@@ -182,6 +181,10 @@ html:not(.js) .sift{display:none}
 /* the backtests: two periods side by side, and the paper rules */
 .ui .vs td{white-space:nowrap;vertical-align:top}
 .ui .vs td>.s:not(.sub2){font-size:13px}
+.ui .tyh,.ui .ty>.dd>summary>span:first-child{display:grid;flex:1;grid-template-columns:minmax(0,1fr) 112px 112px;gap:0 8px}
+.ui .tyh{padding:0 calc(var(--pad) + 28px) 6px var(--pad);font-size:14px;color:var(--soft)}.ui .tyh span+span,.ui .ty .c{text-align:right}
+.ui .tyh+.dd,.ui .ty+.dd{margin-top:0}.ui .ty>.dd>summary{padding-block:8px;font-weight:400}.ui .ty>.dd>summary b{font-weight:600}.ui .ty .c{white-space:nowrap}.ui .ty .c>.s:not(.sub2){font-size:13px}
+@media(max-width:400px){.ui .tyh,.ui .ty>.dd>summary>span:first-child{grid-template-columns:minmax(0,1fr) 100px 100px;gap:0 6px}}
 .ui .prules{list-style:none}
 .ui .prule{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px var(--pad)}
 .ui .prule+.prule{border-top:1px solid var(--hair)}
@@ -213,7 +216,7 @@ html:not(.js) .sift{display:none}
 /* drawn charts */
 .ui .fg{padding:8px var(--pad) 0;min-height:120px}
 .ui .fg svg{width:100%;overflow:visible}
-.ui .fg text{font:500 13px "Line Sans";fill:var(--soft)}
+.ui .fg text{font:500 13px "Hanken Grotesk";fill:var(--soft)}
 .ui .fg text.v{fill:var(--ink);font-weight:650}
 .ui .fg .gr{stroke:var(--hair)}
 .ui .fg .z{stroke:var(--ax)}

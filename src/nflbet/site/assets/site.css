@@ -21,7 +21,7 @@
 .old .btn:active{transform:translateY(1px)}
 /* page head and sections */
 .old .th{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;padding:20px 0 28px;align-items:start}
-.old h1{font-size:52px;line-height:1.02;font-weight:760;font-stretch:120%;letter-spacing:-.025em}
+.old h1{font-size:52px;line-height:1.02;font-weight:760;letter-spacing:-.025em}
 .old .dek{grid-column:1;font-size:19px;line-height:1.4;max-width:58ch;color:var(--soft);margin-top:10px;text-wrap:pretty}
 .old .bs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;padding-top:14px}
 .old .badge{display:inline-block;font-size:13px;font-weight:600;line-height:1;padding:5px 8px;border-radius:4px;border:1px solid var(--hair);color:var(--soft);white-space:nowrap}
@@ -30,7 +30,7 @@
 .old .badge.thin{margin-left:8px;padding:3px 6px}
 .old .sec{margin-top:56px}
 .old .sh{margin-bottom:16px}
-.old .sec h2,.old .apx h2{font-size:26px;line-height:1.15;font-weight:700;font-stretch:110%;letter-spacing:-.012em}
+.old .sec h2,.old .apx h2{font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.012em}
 .old .nt{max-width:72ch;margin-top:8px;color:var(--soft);font-size:15px;display:grid;gap:6px;text-wrap:pretty}
 .old .sec h3,.old .apb h3{font-size:17px;font-weight:680;margin:28px 0 8px}
 .old .cap{font-size:14px;line-height:1.45;color:var(--soft);margin-top:10px;max-width:76ch;text-wrap:pretty}
@@ -56,13 +56,13 @@
 .old button.row:hover{background:var(--press)}
 .old button.row:active{background:var(--hair)}
 .old button.row:focus-visible{outline-offset:-3px}
-.old .nm b{font-size:17px;font-weight:680;font-stretch:104%}
+.old .nm b{font-size:17px;font-weight:680}
 .old .nm small{margin-left:8px}
 .old .bt{display:block;font-size:15px;color:var(--soft)}
 .old .bt b{color:var(--ink)}
 .old .bt .sd{color:var(--ink);font-weight:600}
 .old .fl{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.old .row .p b{font-size:19px;font-weight:680;font-stretch:92%}
+.old .row .p b{font-size:19px;font-weight:680}
 .old .ven{text-decoration:none;font-size:12px;font-weight:650;margin-left:6px;color:var(--soft)}
 .old .row .r{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:14px;line-height:1.25}
 .old .mt small{margin-left:-6px}
@@ -92,15 +92,15 @@
 .old .ev>.g{padding:0 16px}
 .old .ev>.g>.l{grid-column:1/3;padding:22px 8px 18px}
 .old .ev>.g>.t{grid-column:3;padding:22px 0 14px}
-.old .rec{white-space:nowrap;font-size:92px;line-height:.86;font-weight:700;font-stretch:78%;letter-spacing:-.035em}
+.old .rec{white-space:nowrap;font-size:92px;line-height:.86;font-weight:700;letter-spacing:-.035em}
 .old .ev>.g>.l .s{margin-top:12px;color:var(--soft);font-size:15px}
 .old .ev>.g>.t>*{position:relative}
 .old .ev>.g>.t::before{bottom:auto;height:var(--lh,118px)}
 .old .ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border-top:1px solid var(--hair)}
 .old .kc{padding:14px 24px 16px}
 .old .kc dt{font-size:14px;color:var(--soft)}
-.old .kc dd{font-size:22px;font-weight:680;font-stretch:92%;line-height:1.25}
-.old .kc dd.s{font-size:13px;font-weight:400;font-stretch:100%;color:var(--soft)}
+.old .kc dd{font-size:22px;font-weight:680;line-height:1.25}
+.old .kc dd.s{font-size:13px;font-weight:400;color:var(--soft)}
 .old .mt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:14px}
 .old .mt b{font-weight:600}
 .old .sg{display:flex;gap:2px}
@@ -115,7 +115,7 @@
 .old .ev:has(.dots)>.g>.t::before{height:auto;bottom:62px}
 /* games, results */
 .old .gm>h3{display:flex;align-items:baseline;gap:10px;margin:0;padding:20px 16px 8px;font-size:16px;font-weight:500;color:var(--soft)}
-.old .gm>h3 b{color:var(--ink);font-weight:740;font-stretch:110%}
+.old .gm>h3 b{color:var(--ink);font-weight:740}
 .old .gm>h3 span{margin-left:8px;font-size:14px}
 .old .gm>h3 .ko{font-size:14px;margin-left:auto}
 .old .gm .rows{border-radius:8px;overflow:hidden}
@@ -168,13 +168,13 @@
 .old .dh{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:var(--sheet)}
 .old .dbody{padding:8px 24px 48px}
 .old .dm{color:var(--soft);font-size:15px}
-.old .dbody h2{font-size:36px;line-height:1.05;font-weight:740;font-stretch:112%;letter-spacing:-.02em;margin:4px 0 8px;outline:0}
+.old .dbody h2{font-size:36px;line-height:1.05;font-weight:740;letter-spacing:-.02em;margin:4px 0 8px;outline:0}
 .old .db{font-size:18px;color:var(--soft)}
 .old .db b{color:var(--ink)}
 .old .dbody h3{font-size:16px;font-weight:680;margin:28px 0 8px}
 .old .tri{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 8px}
 .old .tri dt{font-size:14px;color:var(--soft)}
-.old .tri dd{font-size:26px;font-weight:680;font-stretch:90%}
+.old .tri dd{font-size:26px;font-weight:680}
 .old .dbody>.tr{height:44px}
 .old .dbody>.tr::before{content:"";position:absolute;left:calc(40% - 1px);top:0;bottom:0;width:2px;background:var(--ink)}
 .old .facts{display:grid;gap:0;margin-top:16px}
@@ -333,13 +333,13 @@ html:not([data-calm]) .old .sheet[open]{animation-name:rise2}
 }
 /* fitted to the new look: its type sizes, its colours, the team marks */
 .old{font-size:16px;line-height:1.5}
-.old h1{font-size:32px;font-stretch:100%;font-weight:650;letter-spacing:-.01em;line-height:1.15}
+.old h1{font-size:32px;font-weight:650;letter-spacing:-.01em;line-height:1.15}
 .old .dek{font-size:16px}
-.old .sec h2,.old .apx h2{font-size:21px;font-stretch:100%;font-weight:650;letter-spacing:0}
-.old .rec{font-size:64px;font-stretch:100%;font-weight:650;letter-spacing:-.01em;line-height:1}
-.old .dbody h2{font-size:28px;font-stretch:100%;font-weight:650;letter-spacing:-.01em}
+.old .sec h2,.old .apx h2{font-size:21px;font-weight:650;letter-spacing:0}
+.old .rec{font-size:64px;font-weight:650;letter-spacing:-.01em;line-height:1}
+.old .dbody h2{font-size:28px;font-weight:650;letter-spacing:-.01em}
 .old .gm>h3{align-items:center}
-.old .gm>h3 b{font-stretch:100%;font-weight:650}
+.old .gm>h3 b{;font-weight:650}
 .old .sec{margin-top:40px}
 .old .page{max-width:1240px;margin:0 auto;padding:0 24px}
 .old #props,.old #board{padding:0}
@@ -373,7 +373,7 @@ html:not([data-calm]) .old .sheet[open]{animation-name:rise2}
 }
 .old dialog::backdrop{background:#05070ab8}
 .old .sheet .tr,.old .sheet .axis,.old .sheet .axw{width:calc(100% - 60px)}
-.old .kc dd,.old .row .p b,.old .tri dd{font-stretch:100%;font-weight:650}
+.old .kc dd,.old .row .p b,.old .tri dd{;font-weight:650}
 .old .tx{background:none;border:0;padding:0;font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:var(--ring);text-underline-offset:3px}
 .old .who1{display:flex;align-items:center;gap:14px}
 .old .who1 .tl{position:relative;width:64px;height:64px}.old .tl.k{background-image:none}.old .tl.k>i{position:absolute;inset:0;background-size:cover;background-position:center bottom}.old .bl{display:inline-block;width:20px;height:20px;background-size:cover;border-radius:4px;vertical-align:-4px}

@@ -238,6 +238,21 @@ def photos(ids: set[str], fetch: bool) -> tuple[dict[str, str], dict[str, Path |
     return name, files
 
 
+def bowl(c, picks: list[dict]) -> list[dict]:
+    """The stadium: every week of the Props mix. Wins, losses, units at DraftKings, the wins the prices needed, and the sides still to play."""
+    rec, weeks = c.d["mix_rec"], {}
+    new = lambda w: weeks.setdefault(int(w), {"w": int(w), "W": 0, "L": 0, "need": 0.0, "u": 0.0, "open": 0})
+    for r in rec.filter(pl.col("result").is_in(["W", "L"])).iter_rows(named=True) if rec.height else ():
+        x = new(r["week"])
+        x[r["result"]] += 1
+        x["u"] += float(r["units"])
+        x["need"] += D.break_even(float(r["odds"]))
+    n = sum("mix" in p["src"] for p in picks)
+    if n:
+        new(c.week)["open"] = n
+    return [{**weeks[w], "u": round(weeks[w]["u"], 3), "need": round(weeks[w]["need"], 1)} for w in sorted(weeks)]
+
+
 def payload(c) -> dict:
     """Everything the two pages draw. Also leaves the photo files to write in c.d['photo_files']."""
     d = c.d
@@ -255,5 +270,5 @@ def payload(c) -> dict:
     ids = {p["id"] for p in picks if p.get("id")} | {p["id"] for w in prop["weeks"] for p in w["p"]} | c.pids
     ph, d["photo_files"] = photos(ids, bool(d.get("photo_fetch")))
     prop["open"] = open_
-    return {"week": c.week, "end": end, "spriced": unix(d["ats_runs"]["run_utc"].max()) if d["ats_runs"].height else 0, "picks": picks, "spreads": lines, "games": games(picks, lines), "props": prop, "nick": NICK, "ats": c.ats, "rec": records(d.get("pbp")),
+    return {"week": c.week, "end": end, "spriced": unix(d["ats_runs"]["run_utc"].max()) if d["ats_runs"].height else 0, "picks": picks, "spreads": lines, "games": games(picks, lines), "props": prop, "mix": bowl(c, picks), "nick": NICK, "ats": c.ats, "rec": records(d.get("pbp")),
             "inj": inj, "injt": injt, "ph": ph}

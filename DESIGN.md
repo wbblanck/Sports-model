@@ -16,6 +16,7 @@ data, and the nine pages under More are plain HTML that a script sorts, filters 
 | `assets/trade.js`, `assets/trade.css` | the three drawn pages; the styles are shared with the other nine under `.ui` |
 | `assets/more.js`, `assets/more.css` | sorting, filters and charts of the nine pages |
 | `assets/site.js`, `assets/site.css` | links, search, the details panel and the plain tables, everything under `.old` |
+| `assets/bowl.js`, `assets/bowl.css` | the stadium at the top of This week, and the scoreboard face |
 | `assets/sift.js` | the drag chart on Trends: picks by edge, and by week once chosen |
 | `assets/glass.css` | Liquid Glass; loaded last |
 | `assets/logos.css` | team and sportsbook marks, run through svgo (one decimal) |
@@ -24,6 +25,7 @@ data, and the nine pages under More are plain HTML that a script sorts, filters 
 If the drawn pages cannot be made or fail to start, the plain tables show instead. A test checks this.
 
 ## What each view answers
+- **Stadium:** has the Props mix beaten its prices, week by week? One block of seats a week, one seat a graded prop: a fan won, an empty seat lost, an outline is still to play. The yellow rail is the wins the prices needed. It is hidden while a pick is open from a link.
 - **Board:** which sides are open, at what price, how the price moved, and how far the model is above or below what the price needs.
 - **Heat map:** the same sides, one tile each. A bigger tile is a bigger gap; green moved toward the pick, red away.
 - **All prices:** one side across every sportsbook, best price marked.
@@ -56,7 +58,7 @@ An empty list says why it is empty.
 
 ## Type and shape
 A panel lays out its rows by its own width (container queries), so the same row is one line in a wide panel and two in a narrow one or on a phone.
-One family, Mona Sans (embedded as "Line Sans", OFL), with figures of equal width. Nothing under 12 px. Few borders, never one box inside another. Only menus and panels float.
+Will chose the stadium on 2026-12-24, and its type and night-blue colors run through every page. Hanken Grotesk (OFL) for everything, with figures of equal width. "Field Numerals" (a cut-down Graduate, OFL), the lettering of a scoreboard, is only for the paint on the field and a page's one main figure. Nothing under 12 px. Few borders, never one box inside another. Only menus and panels float.
 
 ## Controls
 Rows that open something are buttons. Tabs, filters, the order of Spreads, an open pick and an open week are all in the address, so Back and shared links work. One filled button at most: "Replay week" on Player props, "Play" in a replay.
