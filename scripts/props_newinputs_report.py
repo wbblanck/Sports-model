@@ -154,7 +154,7 @@ def report(out: dict) -> str:
               "- The models share parts (the blends are built from the others), so the count of accepted models is not a count of "
               "separate confirmations.",
               f"- Real columns beat shuffled ones in {sum(v['change_pct'] < 0 for v in vs.values())} of {len(vs)} models, so they carry some "
-              "information. For many models the cost of 22 more columns eats most of it."]
+              "information. For many models the cost of 22 more columns eats most of it. TabFM has no shuffled control."]
     if "R-props-1" in vs:
         v = vs["R-props-1"]
         lines.append(f"- R-props-1: on passing yards and rushing yards its gain comes from the spread it puts around a forecast changing "
@@ -178,8 +178,10 @@ def report(out: dict) -> str:
               f"- Holm correction across the {len(a)} models at 5%: " + (", ".join(holm_yes) if holm_yes else "none") + " (two-sided p; either direction).",
               f"- Reruns without the columns against the saved 2024-2025 scores: {k['exact']} of {k['compared']} model-markets "
               f"match row for row and the largest gap in a mean score is {k['largest_gap_pct']:.3f}%, so the committed reproduction check "
-              f"is not met exactly. {len(a) * MARKETS - k['compared']} model-markets have no saved score to compare with. Both arms of "
-              "every comparison are refit by the same code on today's feature tables.",
+              f"is not met exactly. {len(a) * MARKETS - k['compared'] - (MARKETS if out['tabfm'] else 0)} model-markets have no saved "
+              "score to compare with. For every model except TabFM both arms are refit by the same code on today's feature tables. "
+              "TabFM was not rerun without the columns: its saved forecasts are used, and its old inputs in the new run were set "
+              "to the saved values.",
               "- Each market's figures are in `data/backtests/props_newinputs.json`.", ""]
     return "\n".join(lines)
 

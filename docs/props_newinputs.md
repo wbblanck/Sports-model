@@ -2,9 +2,9 @@
 
 Rules: `docs/props_newinputs_preregistration.md`. Research only; no engine, tracker or dashboard changed.
 
-**Not yet included:** TabFM (still running) and the second run (CatBoost, TabICLv2, T-props-1, T-props-2, tabpfn_v2, tft_v1, c1, c2, c3, c6, r_tft, r_lgbm_tft).
+**Not included:** the second run (CatBoost, TabICLv2, T-props-1, T-props-2, tabpfn_v2, tft_v1, c1, c2, c3, c6, r_tft, r_lgbm_tft).
 
-**Accepted (2024-2025 average below zero): 25 of 35 models.** A negative change means better forecasts.
+**Accepted (2024-2025 average below zero): 25 of 36 models.** A negative change means better forecasts.
 
 | model | change in score, 2024-25 | chance it helps | 95% range | rows | 2022-23 | shuffled columns, 2024-25 | accepted |
 |---|---|---|---|---|---|---|---|
@@ -43,13 +43,14 @@ Rules: `docs/props_newinputs_preregistration.md`. Research only; no engine, trac
 | B-G | +0.351% | 0% | +0.169% to +0.539% | 33,790 | +0.342% | +0.360% | no |
 | B-1.2 | +0.376% | 0% | +0.133% to +0.634% | 32,653 | +0.606% | +0.551% | no |
 | B-1.1 | +0.388% | 0% | +0.204% to +0.578% | 33,790 | +0.357% | +0.382% | no |
+| TabFM | +0.473% | 2% | +0.028% to +0.940% | 31,506 | +0.753% | not run | no |
 
 ## Read this with the table (added after a fresh review)
 
 - The changes are small: the best is -0.199% of the score. Only 3 models have a 95% range wholly below zero (R-props-1, xgb_huber_oa, xgb_v3_huber_35).
 - 12 of the 25 accepted models did not improve on 2022-2023.
 - The models share parts (the blends are built from the others), so the count of accepted models is not a count of separate confirmations.
-- Real columns beat shuffled ones in 32 of 35 models, so they carry some information. For many models the cost of 22 more columns eats most of it.
+- Real columns beat shuffled ones in 32 of 35 models, so they carry some information. For many models the cost of 22 more columns eats most of it. TabFM has no shuffled control.
 - R-props-1: on passing yards and rushing yards its gain comes from the spread it puts around a forecast changing (the added columns make it choose a stronger penalty), while its point forecasts got slightly worse there (the reviewer's check, not pre-registered). Across all 15 markets shuffled columns move it +0.121%.
 
 ## Real columns against shuffled ones, 2024-2025 (added after review; descriptive)
@@ -96,24 +97,24 @@ Rules: `docs/props_newinputs_preregistration.md`. Research only; no engine, trac
 
 | market | models that improve | median change | best change | worst change |
 |---|---|---|---|---|
-| long_cmp | 10 of 35 | +0.129% | -0.548% (xgb_huber_oa) | +0.784% (win10) |
-| long_rec | 12 of 35 | +0.027% | -0.091% (oa_mkt) | +0.142% (xgb_v3_deep) |
-| long_rush | 13 of 35 | +0.098% | -0.227% (ridge_v1) | +0.278% (xgb_v3) |
-| pass_att | 24 of 35 | -0.080% | -0.473% (w6) | +0.292% (B-1.2) |
-| pass_cmp | 21 of 35 | -0.040% | -0.649% (w6) | +0.252% (B-1.2) |
-| pass_int | 24 of 35 | -0.123% | -0.314% (xgb_v3) | +3.203% (B-1.2) |
-| pass_rush_yds | 7 of 35 | +0.277% | -0.311% (B-1.2) | +1.031% (xgb_v2) |
-| pass_td | 18 of 35 | -0.000% | -0.532% (R-props-1) | +0.388% (B-1.2) |
-| pass_yds | 25 of 35 | -0.173% | -2.470% (R-props-1) | +0.548% (ridge_v2_open) |
-| rec | 35 of 35 | -0.420% | -0.630% (xgb_v1) | -0.124% (B-1.1) |
-| rec_yds | 3 of 35 | +0.044% | -0.005% (bias2) | +0.230% (R-props-1) |
-| rush_att | 14 of 35 | +0.029% | -0.124% (xgb_v3_huber) | +0.662% (B-1.2) |
-| rush_rec_yds | 14 of 35 | +0.151% | -0.554% (xgb_huber_oa) | +0.927% (w6) |
-| rush_yds | 26 of 35 | -0.060% | -0.755% (R-props-1) | +0.459% (B-1.1) |
-| tds | 32 of 35 | -0.092% | -0.300% (win10) | +0.302% (B-1.2) |
+| long_cmp | 11 of 36 | +0.127% | -0.548% (xgb_huber_oa) | +0.784% (win10) |
+| long_rec | 12 of 36 | +0.030% | -0.091% (oa_mkt) | +0.517% (TabFM) |
+| long_rush | 14 of 36 | +0.075% | -0.443% (TabFM) | +0.278% (xgb_v3) |
+| pass_att | 24 of 36 | -0.076% | -0.473% (w6) | +0.965% (TabFM) |
+| pass_cmp | 21 of 36 | -0.039% | -0.649% (w6) | +1.009% (TabFM) |
+| pass_int | 24 of 36 | -0.118% | -0.314% (xgb_v3) | +3.598% (TabFM) |
+| pass_rush_yds | 7 of 36 | +0.281% | -0.311% (B-1.2) | +1.597% (TabFM) |
+| pass_td | 19 of 36 | -0.006% | -0.741% (TabFM) | +0.388% (B-1.2) |
+| pass_yds | 26 of 36 | -0.207% | -2.470% (R-props-1) | +0.548% (ridge_v2_open) |
+| rec | 35 of 36 | -0.420% | -0.630% (xgb_v1) | +0.116% (TabFM) |
+| rec_yds | 3 of 36 | +0.045% | -0.005% (bias2) | +0.893% (TabFM) |
+| rush_att | 15 of 36 | +0.019% | -0.432% (TabFM) | +0.662% (B-1.2) |
+| rush_rec_yds | 15 of 36 | +0.132% | -0.554% (xgb_huber_oa) | +0.927% (w6) |
+| rush_yds | 27 of 36 | -0.070% | -0.755% (R-props-1) | +0.459% (B-1.1) |
+| tds | 32 of 36 | -0.092% | -0.300% (win10) | +1.364% (TabFM) |
 
 ## Footnotes
 
-- Holm correction across the 35 models at 5%: xgb_huber_oa, B-G, B-1.1 (two-sided p; either direction).
-- Reruns without the columns against the saved 2024-2025 scores: 509 of 517 model-markets match row for row and the largest gap in a mean score is 0.017%, so the committed reproduction check is not met exactly. 8 model-markets have no saved score to compare with. Both arms of every comparison are refit by the same code on today's feature tables.
+- Holm correction across the 36 models at 5%: xgb_huber_oa, B-G, B-1.1 (two-sided p; either direction).
+- Reruns without the columns against the saved 2024-2025 scores: 509 of 517 model-markets match row for row and the largest gap in a mean score is 0.017%, so the committed reproduction check is not met exactly. 8 model-markets have no saved score to compare with. For every model except TabFM both arms are refit by the same code on today's feature tables. TabFM was not rerun without the columns: its saved forecasts are used, and its old inputs in the new run were set to the saved values.
 - Each market's figures are in `data/backtests/props_newinputs.json`.

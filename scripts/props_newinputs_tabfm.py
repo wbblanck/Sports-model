@@ -1,7 +1,7 @@
 """TabFM with the target depth and red-zone columns (docs/props_newinputs_preregistration.md).
 
   python scripts/props_newinputs_tabfm.py rows       build both phases' rows with the columns, check them against the old rows
-  python scripts/props_newinputs_tabfm.py run        TabFM forecasts, frozen arms only, saved unit by unit (resumable)
+  python scripts/props_newinputs_tabfm.py run [SECONDS]   TabFM forecasts, frozen arms only, saved unit by unit (resumable)
 
 The TabFM run without the columns is the saved one in data/cache/tabfm; it is not rerun."""
 from __future__ import annotations
@@ -10,6 +10,7 @@ import os
 os.environ.setdefault("ENGINE_B_VERSION", "B-1.2")
 
 import sys
+import time
 
 import numpy as np
 import polars as pl
@@ -52,8 +53,11 @@ def main() -> int:
                 print(f"{era} {m}: same rows, {int(added.sum())} columns added, {moved} rows had an old input rebuilt differently")
         return 0
     arms = {m: v["arm"] for m, v in P.frozen()["markets"].items()}
+    budget, t0 = float(sys.argv[2]) if len(sys.argv) > 2 else 1e9, time.time()
     for era in P.ERAS:
-        P.stage_run(era, 1e9, P.MARKETS, arms)
+        if not P.stage_run(era, budget - (time.time() - t0), P.MARKETS, arms):
+            print("MORE LEFT: run the same command again", flush=True)
+            return 0
     print("DONE", flush=True)
     return 0
 
