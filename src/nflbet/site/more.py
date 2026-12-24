@@ -540,10 +540,10 @@ def check_table(x: dict | None) -> str:
     c = p["v2_minus_v1"]
     side = "new" if c["difference"] < 0 else "older"
     odds = c["chance_new_better"] if c["difference"] < 0 else 1 - c["chance_new_better"]
-    say = (f'On {p["test_props"]:,} props from 2025 the blend with the {side} simulator was closer to what happened. '
-           f'Resampling weeks, it stays closer {share(odds)} of the time. DraftKings\' own price scored {p["log_loss"]["dk"]:.4f}.')
-    return U.sec("Before version 2 started", U.table(["Smaller is better", "Older", "New"], rows, sort=False) + U.note(say),
-                 "<p>Both seasons had been used before, and the new simulator's league tables are fitted on 2025, which leans the check its way. Volumes are 2022 to 2025.</p>")
+    say = f'The {side} one is ahead in {share(odds)} of resampled weeks. DraftKings\' price alone: {p["log_loss"]["dk"]:.4f}.'
+    return U.sec("Checked before version 2 started", U.table(["", "Older", "New"], rows, sort=False) + U.note(say),
+                 f"<p>Smaller is better in every row. The props row uses {p['test_props']:,} props. Volumes are 2022 to 2025.</p>"
+                 "<p>All these seasons had been used before, and the new simulator's league tables are fitted on 2025, which leans the check its way.</p>")
 
 
 def simulator(c: Ctx) -> str:
@@ -560,25 +560,26 @@ def simulator(c: Ctx) -> str:
     push = rec.filter(pl.col("result") == "P").height if rec.height else 0
     c.records["simulator"] = {"rec": P.record(w, g.height - w, push) if g.height else "Forecasts", "open": open_, "tag": ""}
     v = t.get("versions")
-    head = ""
-    if v:
-        close = t.get("close")
-        line_ = f' The closing line misses by {close["G3"]["spread"]["mae_close"]:.2f}.' if close else ""
-        head = U.acc(f'{v["mean_miss"]["next"]["margin"]:.2f}', f"points: how far the new simulator misses the final margin on average, {v['games']:,} games from 2022 to 2025.{line_}")
-    left = head + U.sec("Average miss in points, 2022 to 2025", version_table(t),
-                        "<p>How far the forecast was from the final score, on average. Smaller is better.</p><p>Not a fresh test: parts of the new version were chosen or fitted on these seasons, so it leans its way.</p>")
+    head = U.acc(f'{v["mean_miss"]["next"]["margin"]:.2f}', "points of average miss on the final margin") if v else ""
+    left = head + U.sec("Average miss, 2022 to 2025", version_table(t),
+                        f"<p>Points between the forecast and the final score, over {v['games']:,} games. Smaller is better.</p>"
+                        "<p>Not a fresh test: parts of the new version were chosen or fitted on these seasons, so it leans its way.</p>" if v else "")
     if games:
         rows = []
         for r in games:
             f = r["result"]
-            rows.append([f'<span class="simvs"><span>{F.tile(r["away"])}{F.tile(r["home"])}</span>{esc(r["away"])} at {esc(r["home"])}</span>', f'{esc(by(r["margin_v2"], r["home"], r["away"]))}, total {r["total_v2"]:.1f}',
-                         f'{esc(by(r["margin_v1"], r["home"], r["away"]))}, total {r["total_v1"]:.1f}',
-                         f'{esc(by(float(f["actual_margin"]), r["home"], r["away"]))}, total {float(f["actual_total"]):g}' if f else when(r["start_time"])])
-        left += U.sec(f'Week {games[0]["week"]} games', U.table(["Game", "New", "Older", "Final or kickoff"], rows, left=4, sort=False),
-                      "<p>Each forecast is the last one saved before kickoff. It uses the starting quarterback and injury list published by then, which can change. "
+            if f:                                                   # away score first, as the game is written
+                total, margin = float(f["actual_total"]), float(f["actual_margin"])
+                last = f"{(total - margin) / 2:g}–{(total + margin) / 2:g}"
+            else:
+                last = when(r["start_time"])
+            rows.append([f'<span class="simvs"><span>{F.tile(r["away"])}{F.tile(r["home"])}</span>{esc(r["away"])} at {esc(r["home"])}</span>',
+                         esc(by(r["margin_v2"], r["home"], r["away"])), f'{r["total_v2"]:.1f}', last])
+        left += U.sec(f'Week {games[0]["week"]}', U.table(["Game", "Margin", "Total", "Kickoff or score"], rows, left=2, sort=False),
+                      "<p>The new simulator's last forecast before kickoff, using the starting quarterback and injury list published by then. "
                       "The 2022 to 2025 figures used the quarterback who did start.</p><p>No betting line is shown beside it and no side is picked.</p>")
     else:
-        left += U.sec("Upcoming games", U.note("No forecast is saved yet. The first one is made at the next refresh."))
+        left += U.sec("Upcoming games", U.note("The first forecast is saved at the next refresh."))
     if rec.height:
         units = float(g["units"].cast(pl.Float64).sum()) if g.height else 0.0
         try:

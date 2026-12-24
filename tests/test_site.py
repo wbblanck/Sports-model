@@ -415,7 +415,7 @@ def test_all_models_carries_every_saved_forecast_and_no_pick(data, panes):
 def test_simulator_page_shows_forecasts_without_a_line_to_beat(data, panes):
     h = panes["simulator"]
     v = data["sim_tests"]["versions"]["mean_miss"]
-    assert f'{v["next"]["margin"]:.2f}' in h and f'{v["older"]["total"]:.2f}' in h and "has not beaten the closing line" in h
+    assert f'{v["next"]["margin"]:.2f}' in h and f'{v["older"]["total"]:.2f}' in h and "has not beaten the closing line" in h and "Closing line" in h
     for mark in ("data-open", 'class="eg', 'class="bl ', "Bet Now"):
         assert mark not in h, mark
     games = pl.DataFrame([{"run_utc": run, "week": "17", "game_id": "g", "start_time": "2027-01-03T18:00:00Z", "home": "PHI", "away": "HOU",
