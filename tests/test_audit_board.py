@@ -32,6 +32,27 @@ def test_touchdowns_and_games_have_2026():
     assert any(m["name"] == "average of all models" for m in b["games"]["spreads"]) and b["games"]["totals"]
 
 
+def test_prop_types_add_up_to_all_props():
+    b = board.backtests()
+    models = {m["name"]: m for m in b["props"]["models"]}
+    for k in ("y2026", "y2024_25"):
+        for name, m in models.items():
+            parts = [x[k] for t in b["types"] for x in t["models"] if x["name"] == name and x[k]]
+            assert sum(x["bets"] for x in parts) == ((m[k] or {}).get("bets") or 0), (name, k)
+            if parts:
+                assert abs(sum(x["bets"] * x["roi"] for x in parts) / m[k]["bets"] - m[k]["roi"]) < 1e-5
+
+
+def test_moneylines_and_games_read_as_in_their_tables():
+    b, page = board.backtests(), (ROOT / "docs/edge_audit/moneyline_results.md").read_text().split("## 2014-2026")[1]
+    assert len(b["moneylines"]["models"]) == 106
+    for m in b["moneylines"]["models"]:
+        if m["all"]:
+            assert f"| {m['name']} | {m['all']['bets']} | " in page and pct(m["all"]["roi"]) in page
+    e = next(m for m in b["games"]["spreads"] if m["name"] == "elo_market_start")
+    assert (e["y2026"]["bets"], pct(e["y2026"]["roi"]), e["y2014_24"]["bets"], pct(e["y2014_24"]["roi"])) == (15, "-5.6%", 212, "+17.3%")
+
+
 def test_the_four_rules_show_before_and_after_their_first_bet(tmp_path):
     for d in ("edge_forward", "td_forward"):
         shutil.copytree(ROOT / "data/live" / d, tmp_path / "data/live" / d, ignore=shutil.ignore_patterns("bets_*"))

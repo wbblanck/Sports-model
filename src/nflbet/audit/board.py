@@ -2,7 +2,7 @@
 no chance and no verdict of its own.
 
     from nflbet.audit import board
-    board.backtests()   {"props": {...}, "games": {...}, "tds": {...}}
+    board.backtests()   {"props": {...}, "types": [...], "games": {...}, "moneylines": {...}, "tds": {...}}
     board.records()     one entry per paper rule, also before its first bet
 """
 from __future__ import annotations
@@ -56,15 +56,47 @@ def props(root: Path) -> dict:
             "models": [{"name": m, **pair(("All props", "BOTH", m))} for m in sorted({m for s, g, m in now if (s, g) == ("All props", "BOTH")})]}
 
 
+TYPES = {"pass_yds": "Passing yards", "pass_att": "Pass attempts", "pass_cmp": "Completions", "pass_td": "Passing touchdowns", "pass_int": "Interceptions", "rush_yds": "Rushing yards",
+         "rush_att": "Rush attempts", "rec": "Receptions", "rec_yds": "Receiving yards", "rush_rec_yds": "Rushing + receiving yards", "pass_rush_yds": "Passing + rushing yards"}
+
+
+def types(root: Path) -> list[dict]:
+    """Props one type at a time, good price and model, every model in both periods. `average` is the average of every model; no verdict was ever given by type."""
+    got: dict = {}
+    for k, u in (("y2026", "2026"), ("y2024_25", "old")):
+        for v in RUNS:
+            b = pl.read_csv(root / AUDIT / f"{v}_{u}_breakdown.csv.gz", infer_schema_length=None).filter(
+                pl.col("split") == "market", pl.col("group") == "BOTH", pl.col("strategy") == "All props", ~pl.col("model").str.contains("market, weighted"))
+            for r in b.iter_rows(named=True):
+                got.setdefault(r["value"], {}).setdefault(r["model"], {"y2026": None, "y2024_25": None})
+                got[r["value"]][r["model"]][k] = got[r["value"]][r["model"]][k] or cell(r)
+    assert set(got) <= set(TYPES), set(got) - set(TYPES)
+    none = {"y2026": None, "y2024_25": None}
+    return [{"id": m, "name": n, "average": got[m].get(AVERAGE["props"], none), "models": [{"name": x, **c} for x, c in sorted(got[m].items())]} for m, n in TYPES.items() if m in got]
+
+
 def games(root: Path) -> dict:
-    """Spreads and totals with both conditions, 2026 only: the audit judged them on earlier seasons, so 2026 is one season of the breakdown."""
+    """Spreads and totals with both conditions: 2026 beside 2014-2024, without the exchange prices saved more than 6 hours before kickoff (scripts/edge_games_fresh.py)."""
+    d = pl.read_csv(root / AUDIT / "games_fresh_prices.csv.gz", infer_schema_length=None).filter(pl.col("prices") == "fresh", pl.col("bets") > 0)
     out: dict = {"All spreads": {}, "All totals": {}}
-    for v in RUNS:
-        b = pl.read_csv(root / AUDIT / f"{v}_games_breakdown.csv.gz", infer_schema_length=None).filter(
-            pl.col("split") == "season", pl.col("value") == "2026", pl.col("group") == "BOTH", pl.col("strategy").is_in(list(out)), ~pl.col("model").str.contains("market, weighted"))
-        for r in b.iter_rows(named=True):
-            out[r["strategy"]].setdefault(r["model"], cell(r))
-    return {"spreads": [{"name": m, "y2026": x} for m, x in sorted(out["All spreads"].items())], "totals": [{"name": m, "y2026": x} for m, x in sorted(out["All totals"].items())]}
+    for r in d.filter(pl.col("strategy").is_in(list(out))).iter_rows(named=True):
+        k = {"2026": "y2026", "2014-2024": "y2014_24"}.get(r["seasons"])
+        if k:
+            out[r["strategy"]].setdefault(r["model"], {"y2026": None, "y2014_24": None})[k] = cell(r)
+    return {n: [{"name": m, **x} for m, x in sorted(out[s].items())] for n, s in (("spreads", "All spreads"), ("totals", "All totals"))}
+
+
+def moneylines(root: Path) -> dict:
+    """The moneyline test, seasons 2014-2026 (docs/edge_audit/moneyline_results.md): bets with both conditions, 2026 alone, favorites and underdogs, and how often each model picked the winner."""
+    d, out = json.loads((root / AUDIT / "moneyline.json").read_text())["models"], []
+    one = lambda r: cell(r) if r and r.get("bets") else None  # noqa: E731
+    for m in sorted({k.rsplit("|", 1)[0] for k in d}):
+        r = d[f"{m}|all"]
+        a, b = r["accuracy"], r["All"]
+        out.append({"name": m, "all": one({**b, "label": b.get("verdict") or CANT.upper()}), "y2026": one({**(b.get("seasons") or {}).get("2026", {}), "label": CANT.upper()}),
+                    "favorites": one((b.get("split") or {}).get("favorites")), "underdogs": one((b.get("split") or {}).get("underdogs")),
+                    "winners": None if not a.get("games") else {"games": a["games"], "model": a["winner_right"], "market": a["winner_right_market"], "log_loss": a["log_loss"], "log_loss_market": a["log_loss_market"]}})
+    return {"models": out}
 
 
 def tds(root: Path) -> dict:
@@ -77,7 +109,7 @@ def tds(root: Path) -> dict:
 
 
 def backtests(root: Path = ROOT) -> dict:
-    return {"props": props(root), "games": games(root), "tds": tds(root)}
+    return {"props": props(root), "types": types(root), "games": games(root), "moneylines": moneylines(root), "tds": tds(root)}
 
 
 def ledger(home: Path) -> pl.DataFrame | None:

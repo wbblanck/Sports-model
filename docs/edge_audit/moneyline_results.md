@@ -4,6 +4,16 @@ Rules: `docs/edge_audit/moneyline.md`. Written by `scripts/edge_ml.py report`. R
 
 **ESPN's saved prices and the archive's closing prices carry no times, so two of them may not have been live together.** A good price before 2026 may not have existed when the bet was offered.
 
+## Read with care (added by hand after an independent review)
+
+The reviewer rebuilt every bet count, return, win rate, log loss, p and verdict of the three rules with separate code: 0 of 4,682 cells differ. The favorites, underdogs, home and road splits, the shared-luck column and the blends were not rebuilt.
+- **This does not show that the models lose money on moneylines.** The ranges are wide. Under All in 2014-2026 the average of all models would have needed a true return of about 31% to be found.
+- **None of the positive returns is evidence of an edge** (1 of 39 judged rows in 2022-2026 and 34 of 262 in 2014-2026).
+- 2025 is nearly absent: only 2 games have two price makers.
+- Some inputs flatter some models: elo_qb_actual_starter knows the actual starter, several Market Hawk models use the weather recorded at the game, and the two "2025-centered" simulators use 2025 scoring for earlier seasons. None passed anyway.
+- TO asks only for a price 5%+ above the next best, not for a price better than the fair one. For the average of all models, 173 of its 320 bets in 2014-2026 had no edge against the fair price.
+- ESPN rows without a spread price were left out, moneyline included (434 of 30,439). The rules do not say so.
+
 ## 2022-2026, the judged seasons
 
 ### Win chances against the market's (105 tests)
