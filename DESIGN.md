@@ -85,7 +85,7 @@ Most of a page is dark blue and white text. Color is spent on the figure that ma
 | `assets/site.js`, `assets/site.css` | links, search, the details panel and the plain tables, everything under `.old` |
 | `assets/bowl.js`, `assets/bowl.css` | the stadium at the top of Props mix (put there by `more.js`), and the scoreboard face |
 | `assets/charts.css` | every chart that sits in a row, and the colors of the drawn ones (`ground`, `mark`, `cross`, `trace` in more.js) |
-| `models.js` (built) | every model's forecast for All models, read only when that page opens. Made by `scripts/model_forecasts.py`, once a week after `edge_week.py save` |
+| `models.js` (built) | every model's forecast for All models, read only when that page opens. Made by `scripts/model_forecasts.py`, once a week after `edge_week.py save`. Where `scripts/mh_training_week.py` saved the week too, the retrained Market Hawk models take the place of the first versions |
 | `assets/sift.js` | the drag chart on Trends: picks by edge, and by week once chosen |
 | `assets/glass.css` | Liquid Glass; loaded last |
 | `assets/logos.css` | team and sportsbook marks, run through svgo (one decimal) |

@@ -427,7 +427,9 @@ def tabpfn(c: Ctx) -> str:
 
 AVERAGE = "average of every quick model"
 STATS = (("rec_yds", "Receiving yards"), ("rec", "Receptions"), ("rush_yds", "Rushing yards"), ("rush_att", "Rushing attempts"), ("pass_yds", "Passing yards"), ("pass_att", "Passing attempts"), ("pass_cmp", "Completions"),
-         ("pass_td", "Passing touchdowns, chance of 2 or more"), ("pass_int", "Interceptions, chance of 1 or more"), ("rush_rec_yds", "Rushing and receiving yards"), ("pass_rush_yds", "Passing and rushing yards"))
+         ("pass_td", "Passing touchdowns, chance of 2 or more"), ("pass_int", "Interceptions, chance of 1 or more"), ("rush_rec_yds", "Rushing and receiving yards"), ("pass_rush_yds", "Passing and rushing yards"),
+         ("tds", "Anytime touchdown, chance"), ("long_rec", "Longest reception"), ("long_rush", "Longest rush"), ("long_cmp", "Longest completion"))
+CHANCES = ("pass_td", "pass_int", "tds")
 # what each model is, from docs/edge_audit/model_inventory.psv and docs/props_all_models_preregistration.md
 HAWK = {"constant_v1": "The average for the position", "ridge_v1": "Straight-line fit on player history, team ratings and rest", "ridge_v2": "ridge_v1 plus team efficiency and quarterback status", "ridge_v2_open": "ridge_v2 without that week's injury list and depth chart",
         "ridge_v3": "ridge_v2 plus weather", "ridge_v3_int": "ridge_v3 plus weather times offense", "bias2": "ridge_v3 corrected by its recent average miss", "win10": "ridge_v3 on the last 10 seasons only", "w6": "ridge_v3 with older seasons counting less",
@@ -451,13 +453,13 @@ def every_model(data: dict) -> str:
     fc, man = data.get("all_models") or (pl.DataFrame(), None)
     if not man or not fc.height:
         return "window.EVERY=null;"
-    names = [m for m in (*HAWK, *OWN) if m in man["models"]] + sorted(set(man["models"]) - HAWK.keys() - OWN.keys())
-    out = {"models": names, "hawk": sum(m in HAWK for m in names), "stats": {}}
+    names = [m for m in (*HAWK, *SLOW, *OWN) if m in man["models"]] + sorted(set(man["models"]) - HAWK.keys() - SLOW.keys() - OWN.keys())
+    out = {"models": names, "hawk": sum(m in HAWK or m in SLOW for m in names), "stats": {}}
     for m, label in STATS:
         d = fc.filter(pl.col("market") == m)
         if not d.height:
             continue
-        k = 1 if "yds" in m else 100 if m in ("pass_td", "pass_int") else 10
+        k = 1 if "yds" in m or "long" in m else 100 if m in CHANCES else 10
         low = d.filter(pl.col("where") == "low")["value"]
         rows = []
         for (pid, game, who, team), x in d.group_by(["player_id", "game_id", "player_name", "team"], maintain_order=True):
@@ -468,6 +470,19 @@ def every_model(data: dict) -> str:
     return "window.EVERY=" + json.dumps(out, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/") + ";"
 
 
+def retraining() -> str:
+    """How much smaller the Market Hawk models' misses are after retraining, by prop type, and by model when opened (docs/mh_training.md)."""
+    quick, slow = (json.loads((Bd.ROOT / "data" / "backtests" / f).read_text()) for f in ("mh_training_test.json", "mh_training_slow.json"))
+    names = {m: n.split(",")[0] for m, n in STATS}
+    row = lambda name, x: {"name": esc(name), "sub": "", "v": -x["change_pct"] / 100, "lo": -x["high"] / 100, "hi": -x["low"] / 100}
+    fmt = lambda v, *_: pct(v, 1)
+    props = sorted((row(names[m], x) for m, x in quick["market"].items()), key=lambda r: -r["v"])
+    models = [row(m, (quick["model"] | slow["old_vs_new"]["model"])[m]) for m in (*HAWK, *SLOW)]
+    return U.sec("How much retraining helped", U.forest(props, .05, "weeks", fmt, fmt, zero="No change") + U.more("By model", U.forest(models, .05, "weeks", fmt, fmt, zero="No change")),
+                 f"<p>How much smaller the forecast error became, on 2024, 2025 and 2026 weeks 1 to 15, with the 95% range. By prop type it is the average of 35 models. tft_v1 did not improve, so it keeps its first version except on the three longest plays. "
+                 f"Bets with a good price that the models also like returned about the same before and after. {link('docs/mh_training.md', 'Full results')}.</p>", sid="retrained")
+
+
 def allmodels(c: Ctx) -> str:
     """Every quick model's own line, player by player. Like TabPFN: no price, side or result, and no line to beat."""
     fc, man = c.d.get("all_models") or (pl.DataFrame(), None)
@@ -475,9 +490,9 @@ def allmodels(c: Ctx) -> str:
     c.records["allmodels"] = {"rec": "Forecasts", "open": 0, "tag": ""}
     if not man or not fc.height:
         return U.page("allmodels", tip, U.note("No forecasts are saved yet. No side, no price, no pick is ever shown here."))
-    here, late = set(man["models"]), int(man["week"]) < c.week
-    hawk, own = [m for m in HAWK if m in here], [m for m in OWN if m in here]
-    extra = sorted(here - HAWK.keys() - OWN.keys())
+    here, late, new = set(man["models"]), int(man["week"]) < c.week, man.get("retrained")
+    hawk, own = [m for m in (*HAWK, *SLOW) if m in here], [m for m in OWN if m in here]
+    extra = sorted(here - HAWK.keys() - SLOW.keys() - OWN.keys())
     for m in hawk + own + extra:
         c.search.append({"t": m, "s": "Player prop model", "h": f"#allmodels/m-{quote(m)}"})
     games = sorted({tuple(g.split("_")[2:4]) for g in fc["game_id"].unique().to_list()})
@@ -485,17 +500,28 @@ def allmodels(c: Ctx) -> str:
     pick = f'<label>Model<select data-sel="m"><option value="">Average of all</option>{grp("Market Hawk", hawk)}{grp("This project", own + extra)}</select></label>'
     ctl = '<div class="flt">' + U.pickone("stat", "Stat", [(m, n) for m, n in STATS if fc["market"].is_in([m]).any()]) + pick + U.pickone("g", "Game", [("", "Every game")] + [(f"{a} at {h}", f"{a} at {h}") for a, h in games]) + "</div>"
     what = lambda ms, d: '<dl class="mdl">' + "".join(f'<div><dt><a href="#allmodels/m-{quote(m)}">{esc(m)}</a></dt><dd>{esc(d[m])}</dd></div>' if m in here else f"<div><dt>{esc(m)}</dt><dd>{esc(d[m])}</dd></div>" for m in ms) + "</dl>"
-    head = U.acc(f"{len(here)} models", f'Week {man["week"]} player props',
-                 f'<p>Forecasts saved {when(man["saved_utc"].replace("+00:00", "Z"))} ET. Injury news after that is not in them, and outdoor games are entered as dry and without wind. In weeks 5 to 15, missing wind left the 35 Market Hawk models about 5% too low on passing touchdowns outdoors, and under 2% off on every other stat here. These 35 are their first versions, kept unchanged through week 18 because the paper records use them. Better trained versions exist and are not shown.</p><p>Each figure is the model\'s own line: the number it thinks the player is as likely to go over as under. Passing touchdowns and interceptions show a chance instead.</p><p>Squares pile up where models agree, and each row runs from its own lowest model to its highest. Open a player for every model by name.</p>')
+    at = lambda t: when(t.replace("+00:00", "Z")) + " ET"
+    if new:
+        sky = [g["from"] for g in new["weather"].values()]
+        told = sum("forecast" in x for x in sky)
+        words = (f'<p>The {len(new["models"])} Market Hawk models are the versions retrained on December 24, 2026, saved {at(new["saved_utc"])}. This project\'s models were saved {at(man["saved_utc"])}. All of them use the injury list of the earlier time.</p>'
+                 f'<p>Of {len(sky)} outdoor games, {told} {"has" if told == 1 else "have"} a weather forecast in the Market Hawk models' + (". The rest use the usual weather for that stadium and month.</p>" if told < len(sky) else ".</p>")
+                 + "<p>The paper records keep the first versions of the Market Hawk models through week 18. Touchdowns and the three longest plays have Market Hawk forecasts only.</p>")
+    else:
+        words = (f'<p>Forecasts saved {at(man["saved_utc"])}. Injury news after that is not in them, and outdoor games are entered as dry and without wind. In weeks 5 to 15, missing wind left the 35 Market Hawk models about 5% too low on passing touchdowns outdoors, and under 2% off on every other stat here.</p>'
+                 "<p>These 35 are their first versions. This week has no forecasts from the retrained ones.</p>")
+    head = U.acc(f"{len(here)} models", f'Week {man["week"]} player props', words
+                 + '<p>Each figure is the model\'s own line: the number it thinks the player is as likely to go over as under. Touchdowns and interceptions show a chance instead.</p><p>Squares pile up where models agree, and each row runs from its own lowest model to its highest. Open a player for every model by name.</p>')
     if late:
         head += U.note(f"No week {c.week} forecast is saved yet.")
     left = head + ctl + U.key(("one", "Each square is one model"), ("chs", "The model you chose")) + '<div class="evm" data-every><p class="nt">Loading the forecasts.</p></div>'
-    right = U.sec(f"{len(hawk)} from Market Hawk", what(hawk, HAWK), "<p>Market Hawk forecasts games, not players. These are its methods, fitted here to player props.</p>", sid="hawk")
+    right = retraining() + U.sec(f"{len(hawk)} from Market Hawk", what(hawk, HAWK | SLOW), "<p>Market Hawk forecasts games, not players. These are its methods, fitted here to player props."
+                                 + (f' {", ".join(m for m in SLOW if m in here)} are not in the average.' if new else "") + "</p>", sid="hawk")
     right += U.sec(f"{len(own)} from this project", what(own, OWN), sid="own")
     gone = [m for m in SLOW if m not in here]
     if gone:
-        right += U.sec("Not in this week", U.note(f'{len(gone)} more Market Hawk models take too long to run each week. Their past results are on <a href="#backtests">Backtests</a>.') + what(gone, SLOW)
-                       + U.note(f'Never built for player props: {", ".join(NEVER[:-1])} and {NEVER[-1]}, which refit TabPFN every week.'), sid="slow")
+        right += U.sec("Not in this week", U.note(f"{len(gone)} more Market Hawk models have no forecast this week.") + what(gone, SLOW), sid="slow")
+    right += U.note(f'Never built for player props: {", ".join(NEVER[:-1])} and {NEVER[-1]}, which refit TabPFN every week.')
     return U.page("allmodels", tip, left, right)
 
 
@@ -862,7 +888,7 @@ def backtests(c: Ctx) -> str:
     left += U.sec("What each condition adds", U.forest(rows, 0.15), "<p>The same props, kept by price, by model, by both or by neither. Negative evidence: the whole range is below break-even. Inconclusive: it is not, and the result did not pass the checks for promising either.</p>", sid="needs")
     pts = [[round(m["y2026"]["roi"] * 100, 1), round(m["y2024_25"]["roi"] * 100, 1), m["name"], m["y2026"]["bets"], m["y2024_25"]["bets"], int(m["name"] == Bd.AVERAGE["props"])] for m in p["models"] if all(m[k] and m[k]["bets"] >= 20 for k, _ in Y)]
     models = U.sec(f'All {len(p["models"])} models, both conditions', P.chart("cloud", pts, f"Return in 2026 against return in 2024-25 for {len(pts)} models. Every figure is in the table below.") + versus(p["models"], "Model", 12),
-                  f'<p>Each square is one model. The yellow lines are break-even. With this many models, some land in the top right by luck. They bet many of the same props, so they rise and fall together. Listed by name, not by result. Green or red only when the whole 95% range is on one side of zero. {link("docs/edge_audit/model_inventory.psv", "What each model is")}.</p>', sid="models")
+                  f'<p>Each square is one model. The yellow lines are break-even. With this many models, some land in the top right by luck. They bet many of the same props, so they rise and fall together. The Market Hawk models here are their first versions. Listed by name, not by result. Green or red only when the whole 95% range is on one side of zero. {link("docs/edge_audit/model_inventory.psv", "What each model is")}.</p>', sid="models")
     full = [r for r in p["rules"] if r["name"] != "All props"]
     many, few = [r for r in full if r["y2026"] and r["y2026"]["bets"] >= 20], [r for r in full if not r["y2026"] or r["y2026"]["bets"] < 20]
     every = U.sec(f"All {len(full)} rules, both conditions", versus(many, "Rule", 10) + (U.more(f"{len(few)} rules with under 20 bets in 2026", versus(few, "Rule", 12)) if few else ""),

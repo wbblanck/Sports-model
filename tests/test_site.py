@@ -447,6 +447,24 @@ def test_all_models_carries_every_saved_forecast_and_no_pick(data, panes):
     assert "No side, no price, no pick" in h and all(f"<dt>{n}</dt>" in h or f">{n}</a></dt>" in h for n in [*more.HAWK, *more.SLOW]) and all(n in h for n in more.NEVER)
 
 
+def test_retrained_market_hawk_models_take_the_place_of_the_first_versions(tmp_path):
+    """The page's forecasts: every model once, the retrained ones where there are any, the rest untouched. The first versions' own file stays as saved."""
+    import hashlib
+    row = lambda model, v, m="rec": {"market": m, "game_id": "2026_16_A_B", "player_id": "p", "model": model, "value": v, "where": "", "player_name": "P", "team": "A"}
+    wk = tmp_path / "2026_w16"
+    wk.mkdir()
+    pl.DataFrame([row("ridge_v3", 1.0), row("A-1.0", 2.0), row(more.AVERAGE, 3.0)]).write_parquet(wk / "forecasts.parquet")
+    (wk / "manifest.json").write_text(json.dumps({"models": ["A-1.0", "ridge_v3"]}))
+    assert D.model_forecasts(tmp_path)[0].height == 3 and "retrained" not in D.model_forecasts(tmp_path)[1]
+    pl.DataFrame([row("ridge_v3", 5.0), row("tabpfn_v2", 6.0), row(more.AVERAGE, 7.0)]).write_parquet(wk / "retrained.parquet")
+    (wk / "retrained.json").write_text(json.dumps({"models": ["ridge_v3", "tabpfn_v2"]}))
+    fc, man = D.model_forecasts(tmp_path)
+    assert dict(fc.select("model", "value").iter_rows()) == {"A-1.0": 2.0, "ridge_v3": 5.0, "tabpfn_v2": 6.0, more.AVERAGE: 7.0} and man["models"] == ["A-1.0", "ridge_v3", "tabpfn_v2"]
+    for f in (ROOT / "data" / "live" / "model_forecasts").glob("*_w*/retrained.json"):
+        r, first = json.loads(f.read_text()), json.loads((f.parent / "manifest.json").read_text())
+        assert r["sha256"] == hashlib.sha256((f.parent / "retrained.parquet").read_bytes()).hexdigest() and r["beside"] == first["sha256"] == hashlib.sha256((f.parent / "forecasts.parquet").read_bytes()).hexdigest()
+
+
 def test_simulator_page_shows_forecasts_without_a_line_to_beat(data, panes):
     h = panes["simulator"]
     v = data["sim_tests"]["versions"]["mean_miss"]

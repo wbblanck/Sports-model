@@ -176,6 +176,17 @@ The rules pick almost the same bets either way (176 to 420 shared), and the rang
 on 8,681 lines of 2024-2025, and 0.705 against 0.682 on 9,004 lines of 2026. It also says "over" too seldom: 44% where 47% went over, and 46% where 49% did. The first look at 2026 stopped because this
 machine lacked 2026 results, and an average was first clipped at 1% instead of the audit's 0.1%; both were corrected and the look rerun under the same rules.
 
+## On the dashboard
+The All models page shows the retrained models from week 16 of 2026 on, asked for by Will (2026-12-24): "Make sure the dashboard is updated too". `scripts/mh_training_week.py` makes a week's file,
+`data/live/model_forecasts/<season>_w<week>/retrained.parquet`, beside the first versions' `forecasts.parquet`, which stays as saved. It is display only. The paper records (F1, F2, F4, the touchdown rule and the
+count of models that agree) read their own saved chances and keep the first versions through week 18.
+- Players and injury list are those of the week's first forecast, so the page has one list of players. Depth charts are the newest when the file is made (Tanner McKee became Philadelphia's first quarterback on them on December 23, after the first forecast). A rerun of 2026 weeks 1-15 by this code gives the test's saved forecasts back exactly.
+- Weather of a coming outdoor game: the Open-Meteo forecast (mean wind and temperature and total rain or snow from kickoff through three hours later, as Market Hawk reads it); if that is refused, the newest wind and rain saved
+  by the wind-and-rain tracker with the usual cold; if there is none, the average of that stadium's games of the month since 2010, dry. `retrained.json` names the source for each game.
+- The average on the page is still the average of the quick models (35 retrained and 11 of this project). The 8 slow models and T-props-1 are shown, not averaged.
+- Touchdowns and the three longest plays show Market Hawk's models only. This project's other models were not forecast there for this page.
+- **Weeks 17 and 18:** after `edge_week.py save` and `model_forecasts.py`, on the same machine, run the steps listed at the top of `scripts/mh_training_week.py`. Without them the page goes back to the first versions and says so.
+
 ## Ideas not tried here
 - Learn the level only from players with a posted line (the averages say "over" too seldom there).
 - Poisson loss for counts.
