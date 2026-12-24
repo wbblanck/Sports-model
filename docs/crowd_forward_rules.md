@@ -39,6 +39,8 @@ The every-prop list had 4,277 sides, 2,903 with two thirds or more.
   inconclusive. The two-thirds mark comes from there, chosen before those results; it counted the 46 quick models with 10 or more needed. None of those bets count here.
 - The limits of F1's record apply: most games have a single price run and so no close; a lasting disagreement between one venue and the rest scores as closing value; news after the weekly forecast is not in it; the models' average sits below
   posted lines, so most sides will be unders.
+- *Added 2026-12-24, before the first game; no rule changes:* week 16's outdoor games were forecast without wind. In 2026 weeks 5-15 missing wind left the 35 Market Hawk models among the 47 4.7% too low on passing touchdowns outdoors on average, and
+  under 2% off on each other stat counted here (measured in `docs/mh_training.md`, not yet on main). Week 16 itself was not measured. F1's average has the same gap.
 - 2027 waits for the same amendment as F1 (models refitted with 2026, a price reader for 2027). The recorder refuses 2027 until then.
 
 ## How it runs
