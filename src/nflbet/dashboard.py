@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 import polars as pl
 
 from nflbet import config
+from nflbet.props import agreement_added as AD
 from nflbet.ui import agree as Ag
 from nflbet.ui import cards as Cd
 from nflbet.ui import fx as Fx
@@ -87,7 +88,7 @@ def load(live: Path | None = None) -> dict:
             "tabpfn": tabpfn_forecasts(live / "tabpfn_forecasts"), "all_models": model_forecasts(live / "model_forecasts"),
             "out_cur": _read(live / "outliers" / "current.csv"), "out_rec": _read(live / "outliers" / f"records_{SEASON}.csv"),
             "out_sum": _json(live / "outliers" / "summary.json"),
-            "agree_sum": _json(live / "agreement" / "summary.json"), "agree_cur": _read(live / "agreement" / "current.csv"), "agree_led": agreement_ledger(live)}
+            "agree_sum": _json(live / "agreement" / "summary.json"), "agree_cur": _read(live / "agreement" / "current.csv"), "agree_led": agreement_ledger(live), "agree_added": AD.load(live)}
 
 
 def agreement_ledger(live: Path) -> pl.DataFrame:

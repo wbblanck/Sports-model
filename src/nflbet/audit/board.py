@@ -133,14 +133,23 @@ def crowd(root: Path = ROOT) -> dict:
             "chances": {f.parent.name: f for f in sorted(home.glob("*_w*/chances_*.parquet"))}}
 
 
+def teams_sorted(game_id: str) -> str:
+    """The game's id with its two teams in alphabetical order, as the Agreement ledger names a game: 2026_16_SF_KC -> 2026_16_KC_SF."""
+    s, w, *t = game_id.split("_")
+    return "_".join([s, w, *sorted(t)])
+
+
 def agreeing(files: dict, sides: list[dict]) -> dict[tuple, tuple[int, int]]:
-    """(game, player, stat, line, side) -> (models that agree at that price, models with a chance), for sides the trackers already hold. A price outside the stored range has no count."""
+    """(game, player, stat, line, side) -> (models that agree at that price, models with a chance), for sides the trackers already hold.
+    A game is named with its teams in alphabetical order (`teams_sorted`). A price outside the stored range has no count."""
     d = pl.DataFrame([s for s in sides if K.FAR[0] <= s["be"] <= K.FAR[1]], schema={"game_id": pl.Utf8, "player_id": pl.Utf8, "market": pl.Utf8, "line": pl.Float64, "side": pl.Utf8, "be": pl.Float64})
     out = {}
     for wk, f in files.items():
         x = d.filter(pl.col("game_id").str.starts_with(wk.replace("_w", "_") + "_"))
         if x.height:
-            out |= {(r["game_id"], r["player_id"], r["market"], r["line"], r["side"]): (r["likes"], r["models"]) for r in K.likes(x, pl.read_parquet(f)).filter(pl.col("models").is_not_null()).to_dicts()}
+            ch = pl.read_parquet(f)
+            ch = ch.with_columns(pl.col("game_id").replace_strict({g: teams_sorted(g) for g in ch["game_id"].unique()}))
+            out |= {(r["game_id"], r["player_id"], r["market"], r["line"], r["side"]): (r["likes"], r["models"]) for r in K.likes(x, ch).filter(pl.col("models").is_not_null()).to_dicts()}
     return out
 
 
