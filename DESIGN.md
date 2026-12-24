@@ -4,6 +4,70 @@ Everything on the dashboard follows this file. It describes the look Will approv
 included."): a trading screen for player props. All thirteen pages are in it: "This week", "Player props" and "Spreads" are drawn by a script from one set of
 data, and the ten pages under More are plain HTML that a script sorts, filters and adds charts to.
 
+Read "The system" before changing any page. It was drawn on 2026-12-24 from ten live sites in this field, listed under "References", and from Will's
+own rules, which win where the two differ. The live pages do not meet all of it yet: "Not met yet" lists the gaps, and they are closed in one build, from the mockup Will chooses.
+
+## The system
+
+### Layout
+- **The first screen is data.** The page's one main figure or its rows start at the top. No welcome line, no banner, nothing for sale.
+- **A row reads left to right as who, which side, prices, our number.** Logo or photo first, then the name, then figures in fixed columns, with the model's number last and set apart by a filled cell.
+- **One heading over a column, not a label in every row.** If a figure needs a caption to make sense, move it under a heading that already says it.
+- **Two sides of one game sit in two rows of one block,** so their figures line up and can be compared without reading.
+- **A list on the left, the chosen item on the right** on a laptop. On a phone the item opens over the list.
+- **Games are grouped by day,** with the day said once above its games.
+- **One level of box.** A block on the page, rows inside it. No box inside a row except the one filled cell that holds the number to look at.
+
+### Type
+| Use | Size and weight |
+|---|---|
+| The page's one main figure | 44 px, "Field Numerals" |
+| Page title | 22 px, 650 |
+| Heading of a part | 16 px, 650 |
+| Names and the figure to read in a row | 15 px, 600 |
+| Everything else in a row, notes, axis figures | 14 px, 450 |
+| Smallest allowed: a price under its line, a chart's scale | 13 px, 450 |
+
+Hanken Grotesk everywhere else, figures of equal width. Weight and brightness make the order of reading, not more sizes. The stadium's field and scoreboard keep their own larger lettering.
+
+### Color
+| Name in `base.css` | Dark | Light | Means |
+|---|---|---|---|
+| `--page` | #070a10 (#0a0f17 on a phone) | #e6eaef (#ffffff on a phone) | the page |
+| `--bg` | #0e1520 (#0a0f17 on a phone) | #ffffff | a block on it |
+| `--band` | #151f2e (#121b28 on a phone) | #f2f4f7 | a row under the pointer, a table's heading |
+| `--on` | #1e2b3f (#1b2739 on a phone) | #e4eaf1 | chosen, or the one filled cell |
+| `--ink` | #f3f6fa | #12161b | what to read first |
+| `--soft` | #98a4b4 | #59626c | what to read second |
+| `--up` | #21c07a | #0a7a49 | a win, or a price below the model's chance |
+| `--dn` | #ff5d5d | #c93333 | the opposite |
+| `--line`, `--lt` as text | #ffd23f | #ffcc00, #765700 as text | the line to beat |
+
+Most of a page is dark blue and white text. Color is spent on the figure that matters. A team's color stays beside its logo.
+
+### Spacing
+- Steps of 4, 8, 12, 16, 24 and 40 px, nothing between them. 8 inside a row, 16 between blocks and at a block's edge, 24 between parts, 40 before the end of a page.
+- Rows are 48 px tall with one line and 56 px with two. A price cell is 40 px tall, 44 on a phone.
+- Corners: 4 px on cells and controls, 10 px on blocks and menus.
+
+### Contrast
+- Text is 4.5:1 or more against what is behind it, 3:1 when it is 24 px or larger, or 18.7 px and bold. A mark that carries meaning is 3:1.
+- Measure it on every changed page, in dark and light, before any polish or motion. Report the ratio, and name the pages and states not measured.
+- Worked out from the color values above on 2026-12-24, not measured on the pages:
+
+| Text | Dark, lowest | Light, lowest |
+|---|---|---|
+| `--ink` on page, block, band, chosen | 13.16 | 14.99 |
+| `--soft` | 5.64 | 5.12 |
+| `--up` | 6.03 | 4.45 on chosen, 4.46 on page: too low for small text |
+| `--dn` | 4.74 | 4.33 on chosen, 4.34 on page: too low for small text |
+| `--lt` | 9.88 | 5.53 |
+| `--ax`, `--mid` | 3.18 and 2.52 | 2.54 for both: never for text |
+
+### Not met yet
+- The style sheets use 28 text sizes, 12 px among them, and many gaps outside the steps above.
+- Light green and light red are just under 4.5:1 on the page and on a chosen row. They need a slightly darker value, or a white block behind them.
+
 ## Where things live (`src/nflbet/site/`)
 | File | Holds |
 |---|---|
@@ -59,12 +123,14 @@ If the drawn pages cannot be made or fail to start, the plain tables show instea
 - **Tables** of three or more rows sort by any column; text left, figures right. Long ones show their first rows and a button for the rest.
 
 ## Words
+"Cut taglines, helper text and secondary labels. If a screen needs them to make sense, fix the layout." (Will, 2026-12-24)
+Column headings, an axis's unit and a chart's names are not secondary labels. "Unvalidated", rules, caveats and sources are not helper text: they stay, shortened or in a tooltip.
 Plain words, full sentences, one term per idea. Buttons name the action. No small labels above headings, no all caps, no dots or bars joining words.
 An empty list says why it is empty.
 
 ## Type and shape
 A panel lays out its rows by its own width (container queries), so the same row is one line in a wide panel and two in a narrow one or on a phone.
-Will chose the stadium on 2026-12-24, and its type and night-blue colors run through every page. Hanken Grotesk (OFL) for everything, with figures of equal width. "Field Numerals" (a cut-down Graduate, OFL), the lettering of a scoreboard, is only for the paint on the stadium's field and a page's one main figure. Nothing under 12 px. Few borders, never one box inside another. Only menus and panels float.
+Will chose the stadium on 2026-12-24, and its type and night-blue colors run through every page. Hanken Grotesk (OFL) for everything, with figures of equal width. "Field Numerals" (a cut-down Graduate, OFL), the lettering of a scoreboard, is only for the paint on the stadium's field and a page's one main figure. Nothing under 13 px. Few borders, never one box inside another. Only menus and panels float.
 
 ## Controls
 Rows that open something are buttons. Tabs, filters, the order of Spreads, an open pick and an open week are all in the address, so Back and shared links work. One filled button at most: "Replay week" on Player props, "Play" in a replay.
@@ -77,3 +143,26 @@ The system's reduced-motion setting and "Calm" in Settings turn it off.
 ## Images
 Player photos belong to ESPN, sportsbook marks to the sportsbooks, team marks to the teams. Will asked for them to be included in this public repository after being told that.
 A player who is not in `players.json` is fetched from ESPN while the page is built, at most 80 a build; if that fails the team mark shows.
+
+## References
+Ten live sites, opened 2026-12-24 at 1440 by 900. Only the first screen of one page each was seen. Colors come from the page's own styles or the picture, sizes in px are read off the picture, and typefaces are what the page declares.
+The pictures are other companies' work, so they are kept out of this public repository.
+
+| Site | Layout | Type | Colors | Spacing | We take |
+|---|---|---|---|---|---|
+| [Novig](https://novig.com/) | Games strip on top, menu left, one big game in the middle, order slip right | One plain sans; white names, blue chances. Typeface not readable | Three near-blacks (#050505, #121212, #1c1c1c) and one blue, #179be7 (5.58:1 in the order book) | Order book rows about 36, menu rows about 46 | Order book bars drawn behind the figures. One accent for every number you could act on |
+| [nfelo](https://www.nfeloapp.com/games/) | One column a day, one block a game, two rows a team pair | System sans; line large, price small under it | #151515 and #1a1a1a; color only on a side the model likes, plus logos | Columns about 300 wide, 16 apart | Open, current and model in fixed columns, with only the model's cell filled |
+| [Polymarket](https://polymarket.com/sports/nfl) | Games left, trade panel right; headings once a day | Inter; one 60 px title, all else about 16 and under | White, #23272d text, blue #2e5cff; each team's color fills only its win price (8.7:1 on Houston's) | Price buttons about 140 by 40, 8 apart | Every price the same size and place, so the eye runs straight down |
+| [Kalshi](https://kalshi.com/category/sports/football) | Menu left, games in the middle, ticket right | Its own sans, a narrow cut for titles and big numbers | White with one green; the 51% is 2.63:1, too faint | About 64 by 36 around each chance | The team-colored bar under each name, as long as its chance |
+| [Linemate](https://linemate.io/nfl) | Nine games in a three by three grid, then lists | Inter, 14 to 17, two weights | Near-white; each card carries a faint wash of its two teams' colors | Cards about 327 by 124, 16 apart | Two large logos and a time are a whole game card. No sentence needed |
+| [Action Network](https://www.actionnetwork.com/nfl/odds) | One wide grid: a game per block, a sportsbook per column | Poppins title, Mona Sans; line bold, price tiny | #f7f8fd and #ebecf5 cells; the price is about 2.03:1, too faint | Cells about 80 by 40, 6 apart | Sportsbook logos as column headings, and the best price in its own first column |
+| [Outlier](https://www.outlier.bet/) | Centered title, then the product itself | Inter, 72 px title | #020202 with one teal to orange gradient, used on the title and the button | Large empty space around one message | One gradient, saved for the one thing that matters |
+| [Props.Cash](https://props.cash/) | Player list left, title right | Diatype, with a narrow cut at 128 px | #0f0f0f and one green, #27da8e | Player rows of equal height: photo, name, count | A narrow, heavy face for the single big figure; round photos that make a list quick to scan |
+| [Pikkit](https://pikkit.com/) | One centered column, one phone | SF Pro Display, 48 px title, 17 px text | #0e0e0e across about four fifths of the screen, pale blue #8bb9fe | Wide gaps, one idea a screen | Sportsbooks told apart by logo and price alone |
+| [SumerSports](https://sumersports.com/) | Title, then a wall of blocks of different widths on one grid | Elza, 44 px title | Near-black, white, a little gold | Even gaps between blocks | A wide table beside small charts and player photos, all sharing edges |
+
+**What the best of them share:** one near-black or white ground, one accent, logos before words, figures in fixed columns, and hierarchy from weight and brightness.
+
+**What we leave behind:** adverts and sign-up offers, glows around blocks (Outlier, Pikkit, SumerSports), all-capital labels (Kalshi, nfelo, Action Network), a box around every number (Action Network), pale small text, and any word that tells the reader to bet.
+
+Also opened and left out: Unabated (its first screen is a slogan over a dimmed odds grid), Dimers (a slogan and rows of links) and Rithmm (one large slogan).

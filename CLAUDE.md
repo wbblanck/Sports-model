@@ -32,6 +32,12 @@ scores, judged once after the 2027 regular season; the 8-15 knot wind tracker st
 - Season roles so far: 2024 and 2025 explored; 2026 is the test season for R1-R3 and P1 (README). ATS power rating:
   2016-2021 explored, 2022-2025 confirm (docs/ats_declaration.md).
 
+## Design and decisions (Will, 2026-12-24, his words)
+- Cut taglines, helper text and secondary labels. If a screen needs them to make sense, fix the layout.
+- Make the best decision that will elevate all three: the user experience (UX), developer experience (DX), and agent experience (AX) always, without breaking anything.
+
+Before changing any page, read `DESIGN.md`. It says which words must stay.
+
 ## Data traps (each already caused a bug)
 - **Partial-game props:** from 2025 week 13 Action Network files first-half/quarter props under the same market
   type. The fetch keeps `period == "event"` only, and `props.load_lines` refuses a file where a book has two
