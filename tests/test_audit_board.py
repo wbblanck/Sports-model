@@ -72,7 +72,7 @@ def test_the_agreement_record_and_its_counts(tmp_path):
     assert board.crowd(tmp_path) == {"from": board.FROM, "models": 0, "bands": {}, "chances": {}}
     (home / "2026_w16").mkdir(parents=True)
     (home / "2026_w16/manifest_1.json").write_text(json.dumps({"models": [f"m{i}" for i in range(40)]}))
-    K.pack(pl.DataFrame({"market": "rec", "game_id": "2026_16_A_B", "player_id": "p", "line": 4.5, "model": [f"m{i}" for i in range(40)], "p": [0.6] * 25 + [0.4] * 15})).write_parquet(home / "2026_w16/chances_1.parquet")
+    K.pack(pl.DataFrame({"market": "rec", "game_id": "2026_16_B_A", "player_id": "p", "line": 4.5, "model": [f"m{i}" for i in range(40)], "p": [0.6] * 25 + [0.4] * 15})).write_parquet(home / "2026_w16/chances_1.parquet")
     b = {"rule": ["good", "good", "any"], "season": 2026, "week": 16, "band": ["most", "few", "most"], "result": ["win", "loss", "loss"], "profit": [0.9, -1.0, -1.0], "clv": [0.1, None, None]}
     pl.DataFrame(b).write_csv(home / "bets_2026.csv")
     x = board.crowd(tmp_path)

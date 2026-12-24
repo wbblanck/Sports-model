@@ -163,3 +163,22 @@ nothing in a frozen engine or its forecasts changes. In 2026 he is the only play
 void, against the rule that only a player without an offensive snap is void. He now counts as a running back in the grading table.
 - **What it changed here.** The ledger is graded afresh at each rebuild, so the first Refresh all after this change reaches `main` corrects it: the same week-11 side
   (receptions under 0.5) turns from a win into a loss, and the fullbacks' sides get a result instead of void. No flag, cost, closing-line value, sample or comparison changes.
+
+## Amendment 2026-12-24 (before HOU at PHI, the first game it applies to): rule S1, D1 and D2 are shown beside the five flags
+Will, 2026-12-24: "D1 and D2, player props, prop mix should be added to the agreement". The props mix is already flag M. "Player props" is the dashboard's name for rule S1. Three flags are added, **shown and never judged here**:
+
+| Flag | Source | What counts (each source's own frozen rule, unchanged) | Entry price |
+|---|---|---|---|
+| S1 | rule S1 (docs/s1_live_rules.md) | an official pick in `data/live/s1_record_2026.csv` | its recorded DraftKings price |
+| D1 | rule D1 (docs/dkfd_rules_preregistration.md) | the under at DraftKings' line when it is above FanDuel's and at least 10% above the projection | DraftKings' under |
+| D2 | rule D2 (same file) | the under at the higher of the two books' lines when priced below -120 | that book's under |
+
+- **What they need.** S1 needs four signals together: the books disagree, the projection, the simulator, and the price. D1 needs a line gap and a projection. D2 needs only a line gap and a price, no model.
+- **The locked test does not change.** The ledger, its labels, the nine comparisons and their arms are built from M, A, B, T and O only, as registered: "flagged by A only" there still means alone among those five. The added sides are kept in
+  their own file, `data/live/agreement/extra_2026.csv`, which the one look never reads.
+- **D1 and D2** come from the code of their own test (`scripts/dkfd_rules.py`) on the saved DraftKings and FanDuel snapshots: the last one before kickoff that has both books. D1 uses that test's projection once the week's stats are out; before that,
+  the projection the S1 run makes for a coming week, so an open D1 side is provisional, as the engines' pre-game sides are. Their own one-time verdict after week 18 stays in their own report.
+- **Same join and grading** as the other flags: exact player, stat, line and side; names matched or left out, never guessed; Pinnacle close; results from nflverse.
+- **Weeks 11-15 are shown too.** Their results already existed when this was written, so every combination with these flags is descriptive, in-sample, and proves nothing.
+- **They are not independent.** D1 and D2 often fire on the same line gap, S1 uses that kind of gap as one of its four signals, S1 and the props mix share the simulator, and S1 and D1 share the projection. "Two agree" can be one idea counted twice.
+- They are not in the count of the 47 models (docs/crowd_forward_rules.md): that count needs a chance for every line, and D1 and D2 give none.
