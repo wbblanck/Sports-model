@@ -202,3 +202,6 @@ run_utc,game_id,week,kickoff_utc,away_team,home_team,stadium_id,roof,forecast_kn
 2026-12-24T15:30Z,2026_16_HOU_PHI,16,2026-12-25T01:15Z,HOU,PHI,PHI00,outdoors,9.28,moderate 8-15,under,DraftKings,35.5,-114.0,-105.0,35.5,
 2026-12-24T15:30Z,2026_16_GB_CHI,16,2026-12-25T18:00Z,GB,CHI,CHI98,outdoors,12.43,moderate 8-15,under,DraftKings,48.5,-104.0,-115.0,48.5,
 2026-12-24T15:30Z,2026_16_BUF_DEN,16,2026-12-25T21:30Z,BUF,DEN,DEN00,outdoors,5.97,calm <8,,DraftKings,52.5,-108.0,-111.0,52.5,
+2026-12-24T18:58Z,2026_16_HOU_PHI,16,2026-12-25T01:15Z,HOU,PHI,PHI00,outdoors,9.5,moderate 8-15,under,Draft Kings,35.5,-115.0,-104.0,35.5,
+2026-12-24T18:58Z,2026_16_GB_CHI,16,2026-12-25T18:00Z,GB,CHI,CHI98,outdoors,12.43,moderate 8-15,under,Draft Kings,48.5,-104.0,-115.0,48.5,
+2026-12-24T18:58Z,2026_16_BUF_DEN,16,2026-12-25T21:30Z,BUF,DEN,DEN00,outdoors,5.97,calm <8,,Draft Kings,52.5,-108.0,-111.0,52.5,
