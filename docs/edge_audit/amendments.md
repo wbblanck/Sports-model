@@ -57,3 +57,15 @@ yes-only price, so no model was tested on touchdowns, and the report did not say
 of example games exists for one of them. So the 55 models are 54 different ones; the correction counts 55, which is the stricter count.
 
 **A wrong DraftKings price block, checked 2026-12-23** ([wrong_price_blocks.md](wrong_price_blocks.md)). It moves no judged result by more than 0.95 points in the main tables, and nothing was Validated before or after. The audit's tables stay as run.
+
+**Kalshi touchdown test, 2026-12-24, after its one run.** Four quotation marks in the report writer of `scripts/edge_td_kalshi.py` were changed, because Python 3.11 (the version GitHub's tests use) could not read them. No rule, price, chance or number
+changed, and the changed code writes the same page to the letter. The file therefore no longer matches its fingerprint in `lock_anytime_td_kalshi.json`; the version that ran is in commit 7815694.
+
+**Moneyline test, 2026-12-24.** The lock and the one run went ahead while one of the five hand cases was failing: the command did not stop at the failure, as it should have. The case's own expectation was wrong, not the code: it expected no bet on a game where
+the other team was a good price that the model liked, and the code rightly bet it. The case was corrected after the run; no locked file, rule or number changed, and all five pass.
+
+**Spreads and totals in 2026: old Novig prices, found 2026-12-24 while building the moneyline test.** The audit took Novig's last saved look before kickoff, however old, and compared it with the last price ESPN shows for DraftKings. 620 of the 1,309 Novig spread and total quotes that pass the
+price screen were saved more than 6 hours before kickoff, some of them days, so DraftKings' price could know news that Novig's did not, and a "good price" could be hindsight. `scripts/edge_games_fresh.py` repeats every spread and total rule for every model without them, after repeating the audit's own 2,968 all-season rows exactly.
+- No label changes in the judged seasons (2022-2026), and none of the headline rows change in either set of seasons. In all seasons together, 31 of the 2,968 model-and-rule rows change: 21 to CAN'T TELL (7 of them from Promising), 4 from Promising to Inconclusive, 6 from Inconclusive to Promising.
+- 2026 alone moves a lot because it is so few bets: elo_market_start on spreads goes from +20.9% on 35 bets to -5.6% on 15; the average of all models from -9.7% on 25 to -43.3% on 11. Every 2026 spread and total row was too few bets to judge before and still is.
+- Props are not affected: their 2026 prices all come from one 15-minute window. The dashboard's 2026 spreads and totals now use the corrected table (`data/backtests/edge_audit/games_fresh_prices.csv.gz`). The audit's own files stay as they were.
