@@ -14,7 +14,8 @@ Those of the TabFM thread's Kalshi test (its rules, 72de698, and price code, 589
 ## Models
 The finished test's 55 judged models, same forecasts, plus three not judged: player_sim and game_sim_props (no chance for a player who ended without a stat line) and TabFM (it has its own test).
 Quick models already had a chance for every player with enough recent carries or targets. The slow ones (T-props-1, TabICLv2, tabpfn_v2, tft_v1, c1, c2, c3, c6, r_tft, r_lgbm_tft) had answered only players two sportsbooks priced, so
-the same programs now answer every player Kalshi priced. T-props-2 gives exactly T-props-1's chance on touchdowns, so it is copied; the two count as two models, the stricter count.
+the same programs now answer every player Kalshi priced. All 55 models cover
+the same 4,921 player-games (2,479 in 2025, 2,442 in 2026). Repeated answers equal the finished test's, except T-props-1's in 2025 (0.7 points apart on average, 3.3 at most; it is not exactly repeatable). T-props-2 gives exactly T-props-1's chance on touchdowns, so it is copied; the two count as two models, the stricter count.
 
 ## Judged, on both seasons together
 1. **Accuracy of the yes picks (first).** Each week, the model's ten likeliest scorers against the ten likeliest by Kalshi's middle price (halfway between bid and ask, no house cut), among the players both cover. One-sided t over weeks, one test
