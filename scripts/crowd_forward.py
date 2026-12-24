@@ -27,7 +27,6 @@ from nflbet.config import ROOT  # noqa: E402
 
 HOME, DOC = ROOT / "data/live/crowd_forward", ROOT / "docs/crowd_forward.md"
 CLOSED = HOME / "graded_games.json"
-FIXED = [*EF.FIXED, "models", "likes", "band"]
 
 
 def schedule(season: int) -> pl.DataFrame:
@@ -50,6 +49,8 @@ def save(season: int, week: int, file: str | None = None) -> int:
     have = old.filter(pl.col("p_average").is_not_null())
     back = have.join(EW.average(d).with_columns(pl.col("p_average").cast(pl.Float32).alias("again")).select(*K.KEY, "again"), on=K.KEY, how="left", maintain_order="left")
     assert back["again"].equals(have["p_average"], null_equal=False), "these are not the chances behind the committed average"
+    t = old.filter(pl.col("p_tprops1").is_not_null()).join(d.filter(pl.col("model") == "T-props-1").select(*K.KEY, pl.col("p").cast(pl.Float32).alias("again")), on=K.KEY, how="left", maintain_order="left")
+    assert t["again"].equals(t["p_tprops1"], null_equal=False), "not the T-props-1 chances of the committed file"
     named = {(m, x) for m, xs in man["models"].items() for x in xs}
     assert set(d.select("market", "model").unique().rows()) == named, "not the models the week's manifest names"
     now, kick = dt.datetime.now(dt.timezone.utc), kickoffs(season)

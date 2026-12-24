@@ -554,6 +554,18 @@ def named(label: str) -> str:
     return ", ".join(Pt.AG_NAME[f] for f in FLAG if f in label.split("+"))
 
 
+CROWD = {"most": "Two thirds or more agree", "half": "Half to two thirds", "few": "Under half"}
+ENGINE_STAT = {"int": "pass_int"}
+
+
+def cheapest(r: dict) -> tuple[str, float]:
+    return min(((f, v) for f in FLAG if (v := num(r.get(f"cost_{f}"))) is not None), key=lambda x: x[1])
+
+
+def crowd_key(r: dict) -> tuple:
+    return (f'2026_{int(r["week"]):02d}_{r["game"].replace("|", "_")}', r["player_id"], ENGINE_STAT.get(r["market"], r["market"]), float(r["line"]), r["side"].lower())
+
+
 AGREE_NOTE = ("<p>If agreement helps, the top two rows should sit to the right of the bottom one. All graded sides from week 11 on, 1 unit each. The cheapest price flatters rows with more trackers, because they get the best of several prices. "
               "If a row only looks good on one setting, the price is doing the work. With this many rows a few will look good by luck.</p>")
 
@@ -595,7 +607,13 @@ def agreement(c: Ctx) -> str:
         heats += wrap(basis, U.heat(ht, ["All props"] + [Pt.LABEL[m] for m in Pt.AG_COLS] + ["Other props"], "Flagged by", 99, Pt.verdict, f"under {Pt.MIN_BETS} bets or {Pt.MIN_GAMES} games"))
     left = f'<div id="pay"><div class="vw">{U.tabs("basis", [("cheap", "Cheapest price"), ("dear", "Dearest price")], "Price each side at the cheapest or the dearest of the prices its trackers recorded")}</div>{head}</div>'
     left += U.sec("When these five trackers agree", who + combo, "<p>The live record was set up on December 4 to compare these five and no other model. Lit letters are the trackers that flagged the side, and only those. Many sides are the same player at several lines, so the counts overstate the evidence. The range counts games and does not.</p>")
-    left += U.sec("When more models agree", U.forest(crowds(Bd.backtests()["props"]), 0.35) + U.note('Backtests, not live picks. Every model by name is on <a href="#backtests">Backtests</a>.'),
+    cr = Bd.crowd()
+    if cr["models"]:
+        live = [{"name": esc(CROWD[k]), "sub": f'{t["settled"]:,} bets, {P.record(t["wins"], t["losses"])}', "v": t["roi"]["mean"], "lo": None if t["settled"] < 20 else plain(t["roi"]["lo"]), "hi": None if t["settled"] < 20 else plain(t["roi"]["hi"])}
+                for k, t in cr["bands"].items() if t["settled"]]
+        left += U.sec(f"How many of the {cr['models']} models agree", (U.forest(live, 0.35) if live else "") + U.note("$5 on paper for each good price, grouped by how many models like the side." if live else f"Starts with {esc(cr['from'].replace(', 2026', ''))}. Results show after each week's games."),
+                      f"<p>Every good price is recorded, whatever the models say. A good price beats the fair price of two or more other sportsbooks. Then it is grouped by the share of the {cr['models']} models that give the side a better chance than its price needs. Many models share methods, so they are not separate opinions. Unvalidated, no orders, judged once after week 18 of 2027. {link('docs/crowd_forward_rules.md', 'Rules')}.</p>", sid="count")
+    left += U.sec("When more models agreed in past games", U.forest(crowds(Bd.backtests()["props"]), 0.35) + U.note('Backtests, not live picks. Every model by name is on <a href="#backtests">Backtests</a>.'),
                   "<p>Props where the price beat the fair price of the other sportsbooks and every model in the group liked the side. Two thirds means at least that share of the models that had a forecast for the prop. The slow models are not counted in it: T-props-1, T-props-2, TabICLv2, tabpfn_v2, tft_v1, c1, c2, c3, c6, r_tft and r_lgbm_tft. Prices for 2024-25 carry no times, so those bets may not have been available. Under 20 bets no range is shown.</p>", sid="crowd")
     rest_ = ", ".join(sorted(Pt.LABEL.get(m, m) for m in led["market"].unique().to_list() if m not in Pt.AG_COLS))
     left += U.sec("By prop", heats, (f"<p>Other props: {esc(rest_)}.</p>" if rest_ else "") + "<p>With this many cells a few will look good by luck. Read whole rows first.</p>")
@@ -604,17 +622,18 @@ def agreement(c: Ctx) -> str:
     cur, fin = multi.filter(pl.col("kickoff") > stamp), multi.filter(pl.col("kickoff") <= stamp, pl.col("phase").is_in(["sample", "new_markets"]))
 
     def rows(df: pl.DataFrame, lim: int) -> str:
-        h = ""
-        for r in Ag.one_per_prop(df.sort(["kickoff", "n_src"], descending=[True, True]).to_dicts())[:lim]:
-            lo = min(((f, v) for f in FLAG if (v := num(r.get(f"cost_{f}"))) is not None), key=lambda x: x[1])
+        h, show = "", Ag.one_per_prop(df.sort(["kickoff", "n_src"], descending=[True, True]).to_dicts())[:lim]
+        agree = Bd.agreeing(cr["chances"], [dict(zip(("game_id", "player_id", "market", "line", "side"), crowd_key(r)), be=cheapest(r)[1]) for r in show])
+        for r in show:
+            lo, n = cheapest(r), agree.get(crowd_key(r))
             a, b = r["game"].split("|")
             res = {"win": "W", "loss": "L", "push": "P", "void": "void"}.get(r["result"])
-            h += U.pick(U.face(c, r["player_id"], c.team({**r, "away": a, "home": b, "team": None})), r["player"], esc(said(r["side"], r["line"], r["market"])) + (f', {len(r["alts"])} more line{"" if len(r["alts"]) == 1 else "s"}' if r["alts"] else ""), [lamps(r["srcs"])], P.american(lo[1]), U.book(r.get(f"venue_{lo[0]}")),
+            h += U.pick(U.face(c, r["player_id"], c.team({**r, "away": a, "home": b, "team": None})), r["player"], esc(said(r["side"], r["line"], r["market"])) + (f', {len(r["alts"])} more line{"" if len(r["alts"]) == 1 else "s"}' if r["alts"] else "") + (f'<span class="s sub2">{n[0]} of {n[1]} models agree</span>' if n else ""), [lamps(r["srcs"])], P.american(lo[1]), U.book(r.get(f"venue_{lo[0]}")),
                         U.outcome(res, r["kickoff"] <= stamp), "", f'Opposite side: {esc(named(r["opp"]))}' if r.get("opp") else "")
         return U.listing(h, ["Side", "Flagged by", "Cheapest", "Result"], "112px 72px 44px", 10, cls="ag")
     c.records["agreement"]["open"] = cur.height
     right = U.sec("Sides two or more trackers share", (rows(cur, 200) if cur.height else U.note("No game still to come has a shared side in the last ledger. Engine sides join within hours of kickoff.")),
-                  f'<p>Ledger built {when(s["built_utc"])} ET with {s["rows"]:,} sides. Nothing here is a new pick except the TabPFN rule: a forecast that beats the best DraftKings or FanDuel price by 3% or more, pass and rush attempts only.</p>', sid="shared")
+                  f'<p>Ledger built {when(s["built_utc"])} ET with {s["rows"]:,} sides. Nothing here is a new pick except the TabPFN rule: a forecast that beats the best DraftKings or FanDuel price by 3% or more, pass and rush attempts only.</p><p>Models agree when they give the side a better chance than the price shown needs, from forecasts made once before the week. A side with no count is a long shot or a line the models have no forecast for.</p>', sid="shared")
     if fin.height:
         n = len(Ag.one_per_prop(fin.to_dicts()))
         right += U.sec("Finished shared sides", rows(fin, 60), f"<p>The latest {min(60, n)} of {n:,}.</p>")

@@ -14,28 +14,29 @@ counts: HOU at PHI, 2026-12-24, 8:15 PM ET. Changes only by dated amendment belo
 | List | Which side | Model needed? | Judged? |
 |---|---|---|---|
 | Good price | At the first moment any side of the player's stat has F1's good price (two or more other venues, better than fair under all four methods): the side with the largest price edge | No. The models are not looked at when the side is chosen; the share is written beside it | Yes |
-| Every prop | At the first moment two venues price the same line: the side, line and venue with the largest share of models; ties go to the better price | The share is the whole choice; the price need not be good | No, reported only |
+| Every prop | At the first moment two venues price the same line: among the lines two venues price then, the side, line and venue with the largest share of models; ties go to the better price | The share is the whole choice; the price need not be good | No, reported only |
 
 One side per list, player, stat and game. The good-price list has both of Will's conditions, a good price AND models that like the side, only in its "two thirds or more" group; the other two groups are there to compare with.
 The chances are the newest saved before the moment. They are saved with their time and fingerprint, committed before kickoff and never rewritten; the judgement leaves out any row whose chances were not. Chances are rounded to a tenth of a
-point. On a line where every model is below 25% or every model is above 75%, one word is stored instead of the chances: no price that passes the screen needs a chance out there, and the program stops if one does.
+point and the count is taken on the rounded chance, which can move it by a model or so. On a line where every model is below 25% or every model is above 75%, one word is stored instead of the chances: no price that passes the screen needs a chance out there, and the program stops if one does.
 
 ## How it is judged (once, after week 18 of 2027: `python scripts/crowd_forward.py judge`)
 Both questions use the good-price list and closing-line value measured as for F1, one-sided, by whole weeks, Holm-corrected together.
 - **T1.** Is the closing-line value above zero where two thirds or more agree? Pass: corrected p at or below 0.05 AND a return above zero.
-- **T2.** Is it higher where two thirds or more agree than on the rest of the good prices? Pass: corrected p at or below 0.05 AND a higher return than the rest.
+- **T2.** Is it higher where two thirds or more agree than on the rest of the good prices? Pass: corrected p at or below 0.05 AND a higher return than the rest. A T2 pass alone does not mean those bets make money: only T1 asks that.
 - Fewer than 100 bets with a close or fewer than 10 weeks: CAN'T TELL (for T2, in either group; T2 also needs enough for T1). Otherwise FAIL.
 - The three groups, the every-prop list, single stats and single models are descriptive. Numbers before the judgement are descriptive.
 
 **Chance of seeing an edge** (the recorder run on the saved prices of 2026 weeks 5-15 with the audit's chances; only counts and spread were read, no average, win rate or return): 1,028 good-price sides, of which 500 / 75 / 453 had two thirds
 or more / half to two thirds / under half; 268 / 46 / 231 had a close. At that pace 21 weeks give about 512 closes for T1 against 529 for the rest, and the test would find a true value of about +0.6% (T1) or a true difference of about 1.2
-points (T2) 80% of the time. Week 11 had many more price runs than a normal week; without it: 319 and 344 closes, +0.9% and 1.8 points. These use the strictest Holm step. A pass also needs the return condition, so a full pass is less likely.
+points (T2) 80% of the time. Week 11 had many more price runs than a normal week; without it: 319 and 344 closes, +0.9% and 2.0 points. These use the strictest Holm step. A pass also needs the return condition, so a full pass is less likely.
 The every-prop list had 4,277 sides, 2,903 with two thirds or more.
 
 ## Known limits
-- **T1 is close to F1, not a second proof of it.** Both start from the same good prices; F1 asks what the average of 46 models says, T1 how many of 47 agree. They are judged in separate families, so read them together.
-- Will's earlier look at past seasons ([docs/edge_audit](edge_audit/)) had good prices that two thirds of the models liked: +0.9% on 321 bets in 2026 (range -11% to +12%) and +1.3% on 509 in 2024-25 (-7% to +10%). Neither shows an edge. The two-thirds
-  mark was taken from there, and those bets are not counted here.
+- **T1 is close to F1, not a second proof of it.** Both start from the same good prices; F1 asks what the average of 46 models says, T1 how many of 47 agree. In week 16 this record starts a day later than F1's (chances saved 2026-12-24 13:20 UTC), so early prices count
+  there and not here. They are judged in separate families, so read them together.
+- The audit already tested "two thirds of the models" on past games, with a price better than the fair price of one or more other venues (here two or more are needed) ([report_tables.md](edge_audit/report_tables.md)): +0.9% on 321 bets in 2026 (range -10.6% to +12.5%) and +1.3% on 509 in 2024-25 (-7.2% to +9.8%), both
+  inconclusive. The two-thirds mark comes from there, chosen before those results; it counted the 46 quick models with 10 or more needed. None of those bets count here.
 - The limits of F1's record apply: most games have a single price run and so no close; a lasting disagreement between one venue and the rest scores as closing value; news after the weekly forecast is not in it; the models' average sits below
   posted lines, so most sides will be unders.
 - 2027 waits for the same amendment as F1 (models refitted with 2026, a price reader for 2027). The recorder refuses 2027 until then.

@@ -63,3 +63,20 @@ def test_the_four_rules_show_before_and_after_their_first_bet(tmp_path):
     pl.DataFrame(b).write_csv(tmp_path / "data/live/td_forward/bets_2026.csv")
     r = {x["id"]: x["tally"] for x in board.records(tmp_path)}
     assert (r["F1"]["bets"], r["F1"]["wins"], r["F1"]["open"]) == (2, 1, 1) and r["F2"]["bets"] == 0 and (r["TD"]["scored"], r["TD"]["open"]) == (1, 1)
+
+
+def test_the_agreement_record_and_its_counts(tmp_path):
+    import json
+    from nflbet.audit import crowd as K
+    home = tmp_path / "data/live/crowd_forward"
+    assert board.crowd(tmp_path) == {"from": board.FROM, "models": 0, "bands": {}, "chances": {}}
+    (home / "2026_w16").mkdir(parents=True)
+    (home / "2026_w16/manifest_1.json").write_text(json.dumps({"models": [f"m{i}" for i in range(40)]}))
+    K.pack(pl.DataFrame({"market": "rec", "game_id": "2026_16_A_B", "player_id": "p", "line": 4.5, "model": [f"m{i}" for i in range(40)], "p": [0.6] * 25 + [0.4] * 15})).write_parquet(home / "2026_w16/chances_1.parquet")
+    b = {"rule": ["good", "good", "any"], "season": 2026, "week": 16, "band": ["most", "few", "most"], "result": ["win", "loss", "loss"], "profit": [0.9, -1.0, -1.0], "clv": [0.1, None, None]}
+    pl.DataFrame(b).write_csv(home / "bets_2026.csv")
+    x = board.crowd(tmp_path)
+    assert x["models"] == 40 and {k: (t["wins"], t["losses"]) for k, t in x["bands"].items()} == {"most": (1, 0), "half": (0, 0), "few": (0, 1)}      # the every-prop list is not mixed in
+    side = {"game_id": "2026_16_A_B", "player_id": "p", "market": "rec", "line": 4.5}
+    got = board.agreeing(x["chances"], [{**side, "side": "over", "be": 0.5}, {**side, "side": "under", "be": 0.62}, {**side, "side": "over", "be": 0.9}, {**side, "side": "over", "line": 5.5, "be": 0.5}])
+    assert got == {("2026_16_A_B", "p", "rec", 4.5, "over"): (25, 40), ("2026_16_A_B", "p", "rec", 4.5, "under"): (0, 40)}

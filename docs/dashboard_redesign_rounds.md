@@ -51,6 +51,7 @@ screenshots at 1440 and 390 px in both themes, and loses on none of them.
 | 34 | Will: the field charts are "more hard to understand". Every one redrawn on a plain ground around the one question it answers: bands split at break-even, price against model in figures, the shape of a forecast, corners that say what they mean, lines named at their end, wins up and losses down | Yes, stronger on 1, 4 and 5 |
 | 35 | Will: the boxes on All models are "hard to understand" and "smushed". Each model is now one square, piled up where models agree, on the player's own scale | Yes, stronger on 1 and 4 |
 | 36 | Will: "Don't I have more models? How is this every combination?" The Agreement list is now named for the five trackers it covers, and the audit's groups of models that must all like a side sit under it | Yes, stronger on 5 |
+| 37 | Will: "Yes" to tracking live how many of the 47 models agree. Agreement shows that paper record by group once games are graded, and the count beside each side the trackers already share | Yes, stronger on 5 |
 
 Tried and dropped along the way: section headings above the round 8 panels (they pushed the finding off a phone's first screen), one label above every
 figure in long phone tables (twice as long to scroll), and a cross-fade between pages (two pages of text overlapped for a moment).
