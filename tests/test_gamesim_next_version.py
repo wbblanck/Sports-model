@@ -1,10 +1,15 @@
 """Known answers for docs/gamesim_next_version.md. Synthetic data only."""
+import sys
+from pathlib import Path
+
 import numpy as np
 import polars as pl
 import pytest
 
 from nflbet.gamesim import next_version as NV, package as PK, wintotal as WT
 from test_gamesim_package import LG, league, world  # noqa: F401  (league is a fixture)
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 
 def inputs(gs, zv, kicks, xps, punt, pace):
@@ -61,3 +66,15 @@ def test_play_action_uses_earlier_games_only():
     changed = dict(rate) | {(2022, 3): (0.0, 1.0)}                        # rewriting week 3 moves nothing at week 3
     again = NV.play_action_shift(*plays(changed))
     assert again[("2022_03_A_B", "A")]["ypc"] == pytest.approx(a3)
+
+
+def test_comparison_scoring_on_planted_answers():
+    from gamesim_next_vs_older import report
+    r = np.random.default_rng(3)
+    n = 400
+    x = pl.DataFrame({"season": np.repeat([2022, 2023], n // 2), "week": np.tile(np.arange(1, 21), n // 20),
+                      "result": r.integers(-20, 21, n), "total": r.integers(20, 71, n), "fair": r.normal(0, 7, n), "sim_total": r.normal(44, 4, n)})
+    x = x.with_columns(pl.col("result").cast(pl.Float64).alias("fair_new"), (pl.col("sim_total") + 5).alias("sim_total_new"))
+    out = report(x)["next_minus_older"]
+    assert out["margin"]["diff"] < 0 and out["margin"]["chance_helps"] == 1.0        # the planted perfect margin is found
+    assert out["total_level_removed"]["diff"] == pytest.approx(0, abs=1e-9)          # a constant shift is not an improvement

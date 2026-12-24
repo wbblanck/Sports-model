@@ -16,7 +16,7 @@ import polars as pl
 
 from nflbet import config
 
-from . import ftn_test as F, league as L, package as PK, personnel as P
+from . import engine as E, ftn_test as F, league as L, package as PK, personnel as P, run as R, teams as TM
 
 PIECES = ("pace", "opponent", "win_total", "punting")        # the timeout repair was dropped before the package was tested
 BASE = (2022, 2023)                                          # seasons the play-action coefficient and league values come from
@@ -62,3 +62,14 @@ def simulate(games: pl.DataFrame, inp: dict, play_action: dict, qb_injury: dict,
     if (True, True) not in inp["factors"]:
         raise ValueError("the next version needs preseason win totals: build the inputs with zv")
     return PK.simulate(games, inp, on=PIECES, sims=sims, seed=seed, draws=draws, shift=add(play_action, qb_injury))
+
+
+def older_simulate(games: pl.DataFrame, pbp: pl.DataFrame, qb_injury: dict, sims: int = 4000, seed: int = 101, draws: dict | None = None):
+    """The older simulator with the quarterback and injury layer (docs/gamesim_confirm.md), set up as row 3 of
+    scripts/gamesim_close_compare.py: the comparison for the next version. pbp from 2015 on."""
+    bt = config.ROOT / "data" / "backtests"
+    kk = json.loads((bt / "gamesim_constants.json").read_text())
+    tables = json.loads((bt / "gamesim_league.json").read_text())
+    fac = TM.factors(TM.game_stats(pbp, tables), kk["league"], kk["h"], kk["k"], kk["r"])
+    kicks, xps = R.kick_pools(pbp)
+    return R.simulate_games(games, fac, E.Tables(tables), kicks, xps, kk["hfa"], sims=sims, seed=seed, shift=qb_injury, draws=draws)

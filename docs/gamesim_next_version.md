@@ -24,9 +24,15 @@ Step C (the configuration in the January check) plus:
 - The play-action coefficient was fitted beside team numbers without the opponent adjustment, and the quarterback and injury
   coefficients beside the older simulator (2016-2020).
 - The quarterback result uses the quarterback who did start, which a forecast would have to know before kickoff.
-- **The whole next version has not been compared with the older simulator.** On 2022-25, step C plus the quarterback and injury
-  layer missed the final margin by 10.016 points and the total by 10.661; the older simulator plus the same layer by 9.980 and
-  10.402 (`gamesim_close_row3.parquet`, `gamesim_stepc_qb.parquet`).
+- **The whole next version against the older simulator with the same quarterback and injury layer, 2022-25** (1,023 games,
+  1,000 simulations, descriptive, `gamesim_next_vs_older.json`): margin miss 9.879 against 9.980 (chance better 98%), total miss
+  10.362 against 10.402 (81%; with each version's usual level miss taken out, 10.318 against 10.405, 98%). Both remain behind
+  the closing lines (9.537 and 10.162).
+- **That is not a fresh test, and it leans toward the next version.** Its pieces were chosen partly on these seasons, its league
+  tables and rules are fitted on 2025 (and 2026 weeks 1-12) while the older simulator's are fitted on 2016-2020, and the
+  play-action coefficient is fitted on 2022-23, which it is scored on here.
+- Without the package and play action, step C plus the layer was behind on margin (10.016 against 9.980) and level on total once
+  each version's usual miss is taken out (10.407 against 10.405).
 - When building the inputs, set `league_season` to the last finished season.
 
 Code: `nflbet.gamesim.next_version` (`play_action_shift`, `qb_injury_shift`, `simulate`). It uses `package.simulate`, which gained an optional
