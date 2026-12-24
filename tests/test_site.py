@@ -2,7 +2,9 @@
 import datetime as dt
 import json
 import re
+import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 import polars as pl
 import pytest
@@ -56,12 +58,14 @@ def test_every_link_lands(doc, drawn):
     ids = set(re.findall(r'\bid="([^"]+)"', doc))
     assert set(page.ALIAS.values()) <= set(IDS)
     for h in re.findall(r'href="#([^"]+)"', doc):
-        assert h in ids or h in page.ALIAS, h
+        tab, _, model = h.partition("/m-")                        # All models with one model chosen
+        assert tab in ids or tab in page.ALIAS, h
+        assert not model or f'<option value="{P.esc(unquote(model))}">' in doc, h
     opened = set(re.findall(r'data-open="([^"$]+)"', doc))
     assert opened and not [o for o in opened if f"d-{o}" not in ids]
     assert all(f"d-{k}" in ids for k in links(drawn)), [k for k in links(drawn) if f"d-{k}" not in ids]
     for s in json.loads(re.search(r'id="find-data">(.*?)</script>', doc, re.S).group(1)):
-        tab, _, pick = s["h"][1:].partition("/pick-")
+        tab, _, pick = s["h"][1:].partition("/m-")[0].partition("/pick-")
         assert tab in ids and (not pick or f"d-{pick}" in ids), s
 
 
@@ -374,6 +378,42 @@ def test_paper_rules_read_before_and_after_their_first_bet():
     assert "None finished" in more.paper_rule({**r, "tally": FW.tally(p.tail(1))})
     all_ = more.paper_bets([{**r, "rows": p.to_dicts()}, {**r, "id": "TD", "rows": t.to_dicts()}])
     assert "Every paper bet, 3" in all_ and "under 55.5" in all_ and "to score" in all_ and "Open" in all_ and "data-sortable" not in all_
+
+
+def test_a_tabpfn_forecast_is_twenty_equally_likely_results(data, panes):
+    fc = data["tabpfn"][0]
+    rows = panes["tabpfn"].split('<li class="fc">')[1:]
+    assert len(rows) == fc.filter(pl.col("market").is_in(["pass_att", "rush_att"])).height > 0
+    assert all(r.split("</li>")[0].count('class="fb') == 20 for r in rows)
+
+
+def test_all_models_carries_every_saved_forecast_and_no_pick(data, panes):
+    fc, man = data["all_models"]
+    js = json.loads(more.every_model(data).removeprefix("window.EVERY=").removesuffix(";"))
+    assert sorted(js["models"]) == man["models"] and js["hawk"] == len(more.HAWK.keys() & set(man["models"]))
+    want = {(r["market"], r["player_id"], r["model"]): r for r in fc.to_dicts()}
+    seen = 0
+    for m, s in js["stats"].items():
+        for pid, _, _, _, avg, vals in s["rows"]:
+            for n, v in [*zip(js["models"], vals), (more.AVERAGE, avg)]:
+                r = want.get((m, pid, n))
+                assert (r is None) == (v == -2)
+                if r:
+                    seen += 1
+                    assert v == -1 and r["value"] == s["low"] if r["where"] == "low" else abs(v / s["k"] - r["value"]) <= 0.51 / s["k"]
+    assert seen == fc.height
+    h = panes["allmodels"]
+    for mark in ("data-open", 'class="pk', 'class="gt', 'class="eg', 'class="bl ', "Bet Now"):
+        assert mark not in h, mark
+    assert "No side, no price, no pick" in h and all(f"<dt>{n}</dt>" in h or f">{n}</a></dt>" in h for n in [*more.HAWK, *more.SLOW]) and all(n in h for n in more.NEVER)
+
+
+def test_a_models_own_line_is_where_over_and_under_are_even():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from model_forecasts import own_line
+    row = lambda who, ps, m="rec": [{"market": m, "game_id": "g", "player_id": who, "model": "x", "line": i + .5, "p": p} for i, p in enumerate(ps)]
+    got = {r["player_id"]: (r["value"], r["where"]) for r in own_line(pl.DataFrame(row("mid", [.9, .6, .4]) + row("low", [.4, .2]) + row("high", [.9, .8]) + row("int", [.3, .1], "pass_int") + row("td", [.7, .25], "pass_td"))).to_dicts()}
+    assert got == {"mid": (pytest.approx(2.0), ""), "low": (.5, "low"), "high": (1.5, "high"), "int": (.3, "chance"), "td": (.25, "chance")}
 
 
 def test_the_page_stays_under_400_kb_zipped(doc):

@@ -33,7 +33,7 @@ const COLS = `<p>Edge on a prop is the model's chance minus the chance the price
 const NOTE = {
   board: `<p>None of these picks has passed a test on new games. Each one is what a tracker's own rules recorded, and none is a recommendation.</p>${COLS}`,
   props: "<p>These picks have not passed a test on new games. The record uses the DraftKings price saved with each pick, 1 unit each.</p>",
-  ats: `<p>In the list, the yellow mark is our line and the white mark is the best line you can get. The ticks are 3 and 7, the margins games land on most.</p><p>These sides have not passed a test on new games, and none is a recommendation. Our rating did not beat closing spreads from 2022 to 2025.</p>${COLS}`};
+  ats: `<p>In the list, the yellow line is ours and the ball is the best line you can get. Past the yellow line the grass is lit. The white marks are 3 and 7, the margins games land on most.</p><p>These sides have not passed a test on new games, and none is a recommendation. Our rating did not beat closing spreads from 2022 to 2025.</p>${COLS}`};
 const S = {tab: "board", view: "", inj: false, g: "", from: "", sort: "time", pick: null, book: "", hi: false, week: 0, weeks: false, rest: false, by: "label", rw: 0};
 const color = v => v > 0 ? "u" : v < 0 ? "d" : "s";
 
@@ -71,11 +71,11 @@ function spark(p) {
   const c = p.move > 0 ? UP : p.move < 0 ? DN : AX;
   return `<svg class="sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}V${H}H1Z" fill="url(#${p.move > 0 ? "sg" : p.move < 0 ? "sr" : "sn"})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
 }
-/* a spread's gap: from our line (yellow) to the best line (white), on a scale from giving 11 points to getting 11, with ticks at 3 and 7 */
+/* a spread's gap on a strip of field: our line (yellow) and the best line (the ball), on a scale from giving 11 points to getting 11, with ticks at 3 and 7 */
 function reach(p) {
   if (p.best == null) return "<span></span>";
-  const x = v => (Math.max(-11, Math.min(11, v)) + 11) / 22 * 100, a = x(p.fair), b = x(p.best), up = p.best >= p.fair;
-  return `<span class="gt" role="img" aria-label="Our line ${sgn(p.fair)}, best line ${sgn(p.best)}">${[-7, -3, 3, 7].map(v => `<i class="tick" style="left:${x(v).toFixed(1)}%"></i>`).join("")}<i class="tick mid" style="left:50%"></i><i class="fill ${up ? "" : "dn"}" style="left:${Math.min(a, b).toFixed(1)}%;width:${Math.abs(b - a).toFixed(1)}%"></i><i class="ours" style="left:${a.toFixed(1)}%"></i><i class="best" style="left:${b.toFixed(1)}%"></i></span>`;
+  const x = v => (Math.max(-11, Math.min(11, v)) + 11) / 22 * 100, a = x(p.fair), b = x(p.best);
+  return `<span class="gt turf" style="--z:${a.toFixed(1)}%" role="img" aria-label="Our line ${sgn(p.fair)}, best line ${sgn(p.best)}">${[-7, -3, 3, 7].map(v => `<i class="tick" style="left:${x(v).toFixed(1)}%"></i>`).join("")}<i class="fb" style="left:${b.toFixed(1)}%"></i></span>`;
 }
 const row = (p, d) => `<button type="button" class="r" data-pick="${p.key}" ${term() && cur() && cur().key === p.key ? 'aria-current="true"' : ""}>${face(p)}<span class="n"><b>${esc(p.n)}</b><span>${esc(d || p.d || p.lab)}${p.f.map(f => `<span class="w">${esc(f)}</span>`).join("")}</span></span>${S.tab === "ats" && isS(p) ? reach(p) : spark(p)}`
   + `<span class="q"><b>${p.v ? mark(p.v, 1) : ""} ${odds(p.o)}</b>${val(p)}</span><b class="c">${odds(p.o)}</b><span class="bk">${p.v ? mark(p.v, 1) : ""}</span><span class="c ${color(p.move)}">${mvT(p)}</span>${eg(p, "c")}</button>`;
@@ -483,5 +483,5 @@ document.addEventListener("keydown", ev => {
   const n = {ArrowDown: 1, j: 1, ArrowUp: -1, k: -1}[k];
   if (n && term() && !(S.tab === "board" && S.view)) { ev.preventDefault(); step(n); }
 });
-return {tabs: Object.keys(NAMES), go, leave, plot, has: q => { const k = q.replace(/\/by-[a-z]+$/, ""); return D.picks.some(p => p.key === k || p.src.props === k) || D.spreads.some(p => p.key === k); }, ready: Promise.all([document.fonts.load("650 100px Hanken Grotesk"), document.fonts.load("450 15px Hanken Grotesk")])};
+return {tabs: Object.keys(NAMES), go, leave, plot, mug: (id, t) => face({id, t}), has: q => { const k = q.replace(/\/by-[a-z]+$/, ""); return D.picks.some(p => p.key === k || p.src.props === k) || D.spreads.some(p => p.key === k); }, ready: Promise.all([document.fonts.load("650 100px Hanken Grotesk"), document.fonts.load("450 15px Hanken Grotesk")])};
 })();

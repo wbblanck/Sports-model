@@ -84,7 +84,7 @@ def load(live: Path | None = None) -> dict:
             "engine_clv_b12t2": _read(live / "engine_paper_b12t2" / "clv.csv"),
             "engine_preview": engine_preview(live / "engine_paper", live / "novig_books"),
             "engine_preview_b12t2": engine_preview(live / "engine_paper_b12t2", live / "novig_books"),
-            "tabpfn": tabpfn_forecasts(live / "tabpfn_forecasts"),
+            "tabpfn": tabpfn_forecasts(live / "tabpfn_forecasts"), "all_models": model_forecasts(live / "model_forecasts"),
             "out_cur": _read(live / "outliers" / "current.csv"), "out_rec": _read(live / "outliers" / f"records_{SEASON}.csv"),
             "out_sum": _json(live / "outliers" / "summary.json"),
             "agree_sum": _json(live / "agreement" / "summary.json"), "agree_cur": _read(live / "agreement" / "current.csv"), "agree_led": agreement_ledger(live)}
@@ -2138,7 +2138,15 @@ def tabpfn_forecasts(folder: Path) -> tuple[pl.DataFrame, dict | None]:
     dirs = sorted(d for d in folder.glob("*_w*") if (d / "forecasts.parquet").exists()) if folder.exists() else []
     if not dirs:
         return pl.DataFrame(), None
-    return pl.read_parquet(dirs[-1] / "forecasts.parquet").drop("cdf"), _json(dirs[-1] / "manifest.json")
+    return pl.read_parquet(dirs[-1] / "forecasts.parquet"), _json(dirs[-1] / "manifest.json")
+
+
+def model_forecasts(folder: Path) -> tuple[pl.DataFrame, dict | None]:
+    """Newest week's own line of every quick model (scripts/model_forecasts.py) and its record; empty if none yet."""
+    dirs = sorted(d for d in folder.glob("*_w*") if (d / "forecasts.parquet").exists()) if folder.exists() else []
+    if not dirs:
+        return pl.DataFrame(), None
+    return pl.read_parquet(dirs[-1] / "forecasts.parquet"), _json(dirs[-1] / "manifest.json")
 
 
 TABPFN_MARKETS = (("pass_att", "Pass attempts", "TabPFN"), ("rush_att", "Rush attempts", "TabPFN"))
