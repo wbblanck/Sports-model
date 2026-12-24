@@ -42,7 +42,7 @@ def test_the_rules_need_both_conditions_and_a_tie_returns_the_stake():
     yes, no = (M.view(o, pl.DataFrame({"game_id": ["g"], "p": [p]})) for p in (0.5, 0.40))
     b = M.pick(yes, "All", "BOTH")
     assert b.select("venue", "side").rows() == [("A", "over")] and M.pick(no, "All", "BOTH").select("venue", "side").rows() == [("B", "under")]   # the other side's good price
-    assert M.pick(yes, "TO", "BOTH").height == 1 and M.pick(M.view(o, pl.DataFrame({"game_id": ["g"], "p": [0.42]})), "T1", "BOTH").height == 0
+    assert M.pick(yes, "TO", "BOTH").height == 1 and M.pick(M.view(o, pl.DataFrame({"game_id": ["g"], "p": [0.42]})), "T1", "BOTH")["side"].to_list() == ["under"]   # 0.8% value on A, 10% on B's away side
     for margin, profit in ((3, 1.4), (0, 0.0), (-1, -1.0)):
         assert M.C.settle(b, y([("g", margin)]))["profit"][0] == pytest.approx(profit)
 
