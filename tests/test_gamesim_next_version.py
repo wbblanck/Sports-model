@@ -6,7 +6,7 @@ import numpy as np
 import polars as pl
 import pytest
 
-from nflbet.gamesim import next_version as NV, package as PK, wintotal as WT
+from nflbet.gamesim import next_version as NV, package as PK, teams as TM, tempo as TP, wintotal as WT
 from test_gamesim_package import LG, league, world  # noqa: F401  (league is a fixture)
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -78,3 +78,33 @@ def test_comparison_scoring_on_planted_answers():
     out = report(x)["next_minus_older"]
     assert out["margin"]["diff"] < 0 and out["margin"]["chance_helps"] == 1.0        # the planted perfect margin is found
     assert out["total_level_removed"]["diff"] == pytest.approx(0, abs=1e-9)          # a constant shift is not an improvement
+
+
+def test_an_unplayed_week_gets_the_same_pregame_numbers(league):  # noqa: F811
+    """Hide the last week's counts and add it back as upcoming games: every pre-game number must equal the full-data one."""
+    gs, zv, _ = league
+    last = (pl.col("season") == 2017) & (pl.col("week") == gs.filter(pl.col("season") == 2017)["week"].max())
+    games = gs.filter(last).sort("game_id", "team").group_by("season", "week", "game_id", maintain_order=True).agg(
+        pl.col("team").first().alias("home_team"), pl.col("team").last().alias("away_team"))
+    cut = TM.with_upcoming(gs.filter(~last), games)
+    assert cut.height == gs.height
+    coefs = {k: {"coef": [0.5, 0.0, 0.05]} for k in WT.KEYS}
+    num = ["o" + f for f in TM.FACT] + ["d" + f for f in TM.FACT]
+    rows = lambda f: f.filter(pl.col("game_id").is_in(games["game_id"].implode())).sort("game_id", "team")  # noqa: E731
+    for opponent in (False, True):
+        for win_total in (False, True):
+            a, b = (rows(PK.team_factors(x, LG, zv, opponent, win_total, coefs)) for x in (gs, cut))
+            assert a.height == b.height == 2 * games.height
+            for c in num:
+                np.testing.assert_array_equal(a[c].to_numpy(), b[c].to_numpy(), err_msg=f"{opponent} {win_total} {c}")
+    tg = gs.select("season", "week", "game_id", "team", "opp", (pl.col("db") * 30.0).alias("obs"), (pl.col("run") * 31.0).alias("exp"),
+                   pl.col("db").alias("n"))
+    a, b = (rows(TP.tempo_factors(x, *PK.PACE_HKR)) for x in (tg, TM.with_upcoming(tg.filter(~last), games)))
+    np.testing.assert_array_equal(a.select("otempo", "dtempo").to_numpy(), b.select("otempo", "dtempo").to_numpy())
+
+
+def test_upcoming_games_already_played_are_not_added_twice(league):  # noqa: F811
+    gs, _, _ = league
+    games = gs.head(1).select("season", "week", "game_id", pl.col("team").alias("home_team"), pl.col("opp").alias("away_team"))
+    assert TM.with_upcoming(gs, games).height == gs.height
+    assert TM.with_upcoming(gs, None).height == gs.height
