@@ -99,8 +99,8 @@ def to_late() -> float:
 
 
 def simulate(games: pl.DataFrame, inp: dict, on=PIECES, sims: int = 4000, seed: int = 101, late: float | None = None,
-             draws: dict | None = None):
-    """Step C with the pieces named in `on`. Returns run.simulate_games' frame (fair, sim_total, sim_snaps) and the margins (G, sims)."""
+             draws: dict | None = None, shift: dict | None = None):
+    """Step C with the pieces named in `on`. `shift` = per team-game input shifts (run.simulate_games), None = none. Returns run.simulate_games' frame (fair, sim_total, sim_snaps) and the margins (G, sims)."""
     bad = set(on) - set(PIECES)
     if bad:
         raise ValueError(f"unknown pieces {bad}")
@@ -110,4 +110,4 @@ def simulate(games: pl.DataFrame, inp: dict, on=PIECES, sims: int = 4000, seed: 
     return R.simulate_games(
         games, inp["factors"][("opponent" in on, "win_total" in on)], E.Tables(_json("gamesim_league_2025_26_full.json")), inp["kicks"], inp["xps"],
         _json("gamesim_constants.json")["hfa"], sims=sims, seed=seed, ext=ext, want_snaps=True, draws=draws,
-        stm_fac=inp["punt"] if "punting" in on else None, tempo=TP.game_arrays(games, inp["pace"]) if "pace" in on else None)
+        stm_fac=inp["punt"] if "punting" in on else None, tempo=TP.game_arrays(games, inp["pace"]) if "pace" in on else None, shift=shift)
