@@ -347,3 +347,25 @@ def test_paper_rules_read_before_and_after_their_first_bet():
 def test_the_page_stays_under_400_kb_zipped(doc):
     import gzip
     assert len(gzip.compress(doc.encode())) < 400_000
+
+
+def test_drag_chart_holds_every_graded_pick_once(data, panes):
+    """The squares behind "Do bigger edges win more?" add up to the trackers' own records, and the numbers under it add up to the squares."""
+    e = more.edge_picks(data)
+    mix, ats = data["mix_rec"], data["ats_rec"]
+    for k, rec, col in (("mix", mix, "result"), ("ats", ats, "result_ats")):
+        g, p = rec.filter(pl.col(col).is_in(["W", "L"])), e[k]["p"]
+        assert len(p) == g.height and sum(q[1] > 0 for q in p) == (g[col] == "W").sum(), k
+        assert abs(sum(q[1] for q in p) - g["units"].cast(pl.Float64).sum()) < 0.0001 * len(p) and {q[3] for q in p} == set(range(e[k]["g"])), k
+        assert e[k]["lo"] <= min(q[0] for q in p) and e[k]["lo"] < e[k]["a"] < e[k]["hi"], k
+        w, l = map(sum, zip(*((int(a), int(b)) for a, b in re.findall(r"<td>(\d+)–(\d+)</td>", more.edge_table(e[k])))))
+        assert (w, l) == ((g[col] == "W").sum(), (g[col] == "L").sum()), k
+    assert 'class="sift"' in panes["trends"] and "this is not a test" in panes["trends"]
+    empty = {"mix_rec": mix.clear(), "ats_rec": ats.clear()}
+    assert more.edge_picks(empty) == {}
+
+
+def test_glass_stays_off_figures_and_has_a_solid_fallback():
+    css = re.sub(r"/\*.*?\*/", "", (page.ASSETS / "glass.css").read_text(), flags=re.S)
+    assert "prefers-reduced-transparency" in css and "@supports not" in css
+    assert not re.search(r"\.(sec|tbl|cols|acc|pk|fo|pc|fg)\b", css)

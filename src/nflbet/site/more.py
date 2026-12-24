@@ -651,6 +651,42 @@ def games_span(games: dict) -> str:
 
 # ------------------------------------------------------------------------------------------------ trends
 
+def edge_picks(d: dict) -> dict:
+    """The graded picks behind "Do bigger edges win more?", one entry per tracker. p: [edge, profit in units, week, game, chance the price needs, what it was].
+    lo, hi and step cut the histogram (the last bar holds everything above hi), a is where the first selection starts."""
+    out = {}
+    order = lambda t, x: (str(t), str(x))  # noqa: E731
+    if d["mix_rec"].height:
+        r = sorted(d["mix_rec"].filter(pl.col("result").is_in(["W", "L"])).to_dicts(), key=lambda x: order(x["start_time"], x["player"]))
+        g = {k: i for i, k in enumerate(dict.fromkeys(x["an_game_id"] for x in r))}
+        p = [[round(float(x["edge"]) * 100, 3), round(float(x["units"]), 4), int(x["week"]), g[x["an_game_id"]], round(D.break_even(float(x["odds"])), 4), f'{x["player"]} {said(x["side"], x["line"], x["market"])}'] for x in r]
+        out["mix"] = {"name": "Props mix", "unit": "%", "axis": "Edge at DraftKings", "step": 1, "hi": 8, "a": 0, "p": p, "g": len(g)}
+    if d["ats_rec"].height:
+        r = sorted(d["ats_rec"].filter(pl.col("result_ats").is_in(["W", "L"])).to_dicts(), key=lambda x: order(x["start_time"], x["game_id"]))
+        g = {k: i for i, k in enumerate(dict.fromkeys(x["game_id"] for x in r))}
+        p = [[round(float(x["gap"]), 2), round(float(x["units"]), 4), int(x["week"]), g[x["game_id"]], round(D.break_even(float(x["best_odds"])), 4), f'{x["side"]} {signed(float(x["best_line"]), 1)}, {x["label"]}'] for x in r]
+        out["ats"] = {"name": "Spreads", "unit": "pts", "axis": "Edge, in points", "step": 0.5, "hi": 8, "a": 3, "p": p, "g": len(g)}
+    for k in [k for k, x in out.items() if not x["p"]]:
+        del out[k]
+    for x in out.values():
+        lo = math.floor(min(q[0] for q in x["p"]) / x["step"]) * x["step"]
+        x["lo"] = lo if lo < x["a"] else x["a"] - x["step"]
+    return out
+
+
+def edge_table(x: dict) -> str:
+    """The same picks by edge, one row per bar of the histogram, for a reader without the chart."""
+    bars: dict[float, list] = {}
+    for q in x["p"]:
+        bars.setdefault(min(x["hi"] - x["step"], math.floor(q[0] / x["step"] + 1e-9) * x["step"]), []).append(q)
+    f = (lambda v: pct(v / 100, 0) if v else "0%") if x["unit"] == "%" else (lambda v: f"{v:g}")
+    rows = []
+    for b in sorted(bars):
+        s = Pt.cell([{"game": q[3], "result": "W" if q[1] > 0 else "L", "profit": q[1], "stake": 1.0} for q in bars[b]])
+        rows.append([f'{f(b)} or more' if b >= x["hi"] - x["step"] else f'{f(b)} to {f(b + x["step"])}', P.record(s["W"], s["L"]), U.val(s["profit"], signed(s["profit"], 2)), pct(s["roi"])])
+    return U.table(["Edge", "Record", "Units", "Return"], rows, sort=False)
+
+
 def trends(c: Ctx) -> str:
     d, t = c.d, c.trend
     tip = "<p>Every record on one line, and how each got there. Descriptive records of unvalidated trackers, not advice.</p>" + NOT_PASSED
@@ -681,5 +717,14 @@ def trends(c: Ctx) -> str:
     wk = [str(w) for w in range(t["first"], t["last"] + 1)]
     ch = "".join(f'<div class="tc">{U.sec(x["title"], P.chart("lines", x, x["title"]), f"""<p>{esc(x["note"])}</p>""")}</div>' for x in t["charts"])
     below = U.sec("Week by week", f'<div class="flt">{U.pickone("from", "From week", [(w, w) for w in wk], "data-from", str(t["first"]))}{U.pickone("to", "To week", [(w, w) for w in wk], "data-to", str(t["last"]))}</div><div class="tcs">{ch}</div>', "<p>Rebuilt from the saved files each time the page is built.</p>", sid="weeks")
+    e = edge_picks(d)
+    if e:
+        first = next(iter(e.values()))
+        names = " and ".join(x["name"] for x in e.values())
+        tables = "".join(f'<div data-by="{k}"{"" if x is first else " hidden"}>{edge_table(x)}</div>' for k, x in e.items())
+        slim = {k: {z: v for z, v in x.items() if z != "name"} for k, x in e.items()}
+        below = U.sec("Do bigger edges win more?", (f'<div class="vw">{U.tabs("by", [(k, x["name"]) for k, x in e.items()], "Tracker")}</div>' if len(e) > 1 else "")
+                      + f'<div class="sift" data-sift="{P.data_attr(slim)}" data-r=""></div>' + U.note("Drag across the bars to choose a range. One found after the results are in can look good by luck, so this is not a test.") + U.more("Show the numbers", tables),
+                      f"<p>Every graded pick of {names}, one square each, at the price it was recorded at. A props mix edge is the mix's chance less the chance the price needs. A spread's is the points between our line and the best line. The picks in the range move to the week they were played: won above the line, lost below. The 95% range resamples whole games. Pushes are left out.</p>", sid="sift") + below
     c.records["trends"] = {"rec": f"{len(rows)} records", "open": 0, "tag": ""}
     return U.page("trends", tip, left, right, below, apart=False)

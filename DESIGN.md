@@ -16,6 +16,8 @@ data, and the nine pages under More are plain HTML that a script sorts, filters 
 | `assets/trade.js`, `assets/trade.css` | the three drawn pages; the styles are shared with the other nine under `.ui` |
 | `assets/more.js`, `assets/more.css` | sorting, filters and charts of the nine pages |
 | `assets/site.js`, `assets/site.css` | links, search, the details panel and the plain tables, everything under `.old` |
+| `assets/sift.js` | the drag chart on Trends: picks by edge, and by week once chosen |
+| `assets/glass.css` | Liquid Glass; loaded last |
 | `assets/logos.css` | team and sportsbook marks, run through svgo (one decimal) |
 | `assets/photos/` | player photos from ESPN and `players.json` (nflverse player id to ESPN id) |
 
@@ -35,6 +37,7 @@ If the drawn pages cannot be made or fail to start, the plain tables show instea
 ## Rules
 - **Color means something.** Green is a price below the model's chance or a win, red is the opposite, yellow is the model's price and the prop's line, white is the price now.
   Never the only signal: signs, words or marks say it too. Team colors appear only in the player header, a photo's backing and team marks.
+- **Glass** is for what floats above the page: the menu, search, notes and drag handles. Never behind figures or tables. It turns solid for readers who ask for less transparency.
 - **Gradients** are for chart fills and the player header. No glow, pulsing dot or decorative icon.
 - **Charts** use straight lines and square marks. An axis states its unit. A line ends at the price printed beside it.
 - **A side is folded away** only when its price is too high for the model. Player props picks and spreads never fold.

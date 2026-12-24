@@ -12,12 +12,15 @@ function keep(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}ca
 function still(){return root.dataset.calm==="1"||matchMedia("(prefers-reduced-motion:reduce)").matches}
 /* a page swap fades; the two drawn pages move their own pieces */
 function turn(from,to,f){if(!from||from===to||!document.startViewTransition||still()||document.hidden||document.querySelector("dialog[open]"))return f();document.startViewTransition(f).ready.catch(function(){})}
+/* the glass under the open page's name in the phone menu */
+function lens(){var a=$(".tabs [aria-current]"),l=$(".tabs .lens");if(!a||!a.offsetWidth)return;l.hidden=false;l.style.width=a.offsetWidth+"px";l.style.transform="translateX("+a.offsetLeft+"px)"}
+addEventListener("resize",lens);
 function drawn(id){return TR&&TR.tabs.indexOf(id)>=0}
 function gone(id){var p=document.getElementById(id),o=$(".gone",p);if(o)o.remove();var n=el("p",{"class":"alert gone",role:"status"},"That pick is no longer on the page. It may have been replaced by a newer run.");p.insertBefore(n,p.children[1]||null);setUrl("#"+id)}
 function show(id){
   if(id===current)return;var was=current;current=id;
   panes.forEach(function(p){p.hidden=p.id!==id});more.hidden=id!=="more";app.hidden=!drawn(id);if(TR&&!drawn(id))TR.leave();
-  var home=$$('.bar [data-to="'+id+'"]').length?id:"more";$$("[data-to]").forEach(function(a){a.dataset.to===home?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+  var home=$$('.bar [data-to="'+id+'"]').length?id:"more";$$("[data-to]").forEach(function(a){a.dataset.to===home?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});lens();
   var p=document.getElementById(id);document.title=(id==="more"?"More":p.getAttribute("aria-label"))+", NFL betting research";
   if(p.closest(".eight"))MORE.show(p)}
 function openPick(id,from){

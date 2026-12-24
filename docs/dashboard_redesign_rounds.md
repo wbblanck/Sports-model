@@ -41,6 +41,8 @@ screenshots at 1440 and 390 px in both themes, and loses on none of them.
 | 24 | Fault found in round 23 by the reviewer: closing a pick jumped the list to the top. The list now stays where it was | Yes |
 | 25 | The bar in a pick's details shows on phones too (it was hidden there in the original as well), names on This week are no longer cut off on a laptop, Back closes details on This week, Player props and Spreads | Yes |
 | 26 | New page, Backtests: the 2026 backtests beside 2024-25 and the four paper rules, listed by name and not sortable. Search button on the nine pages under More on phones. Team marks run through svgo, so the page is 351 KB zipped instead of 393 | Yes |
+| 27 | Trends: "Do bigger edges win more?", asked for by Will. Every graded pick of the props mix and of Spreads is a square on a histogram of its edge; a dragged range moves to the weeks and the record counts only that range | Yes |
+| 28 | Liquid Glass, asked for by Will, on what floats above the page: the menu, search, notes and the handles of the drag chart. Solid for readers who ask for less transparency | Yes |
 
 Tried and dropped along the way: section headings above the round 8 panels (they pushed the finding off a phone's first screen), one label above every
 figure in long phone tables (twice as long to scroll), and a cross-fade between pages (two pages of text overlapped for a moment).

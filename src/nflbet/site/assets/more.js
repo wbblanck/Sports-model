@@ -26,8 +26,9 @@ function hover(n, lines, click) {
 addEventListener("scroll", hide, {passive: true});
 
 /* ---- choices in the address: #mix/chk-both/book-Novig ---- */
-const ctls = p => $$("[data-sel],[role=group]", p).map(e => e.dataset.sel ? {k: e.dataset.sel, e, get: () => e.value, first: (e.querySelector("option[selected]") || e.options[0]).value, set: v => { if ([...e.options].some(o => o.value === v)) e.value = v; }}
-  : {k: $("button", e).dataset.f, e, get: () => $("[aria-pressed=true]", e).dataset.v, first: $("button", e).dataset.v, set: v => { const b = $$("button", e).find(q => q.dataset.v === v); if (b) $$("button", e).forEach(q => q.setAttribute("aria-pressed", String(q === b))); }});
+const ctls = p => [...$$(".sift", p).map(e => ({k: "edge", e, get: () => e.dataset.r || "", first: "", set: v => { e.dataset.r = v; }})), ...$$("[data-sel],[role=group]", p).map(e => e.dataset.sel ? {k: e.dataset.sel, e, get: () => e.value, first: (e.querySelector("option[selected]") || e.options[0]).value, set: v => { if ([...e.options].some(o => o.value === v)) e.value = v; }}
+  : {k: $("button", e).dataset.f, e, get: () => $("[aria-pressed=true]", e).dataset.v, first: $("button", e).dataset.v, set: v => { const b = $$("button", e).find(q => q.dataset.v === v); if (b) $$("button", e).forEach(q => q.setAttribute("aria-pressed", String(q === b))); }})];
+const sift = p => $(".sift", p);
 const address = p => "#" + [p.id, ...ctls(p).filter(c => c.k && c.get() !== c.first).map(c => c.k + "-" + encodeURIComponent(c.get()))].join("/");
 const keep = p => { try { history.replaceState(history.state, "", address(p)); } catch (e) { /* some embedded previews forbid it */ } };
 function restore(p, tail) {
@@ -38,6 +39,7 @@ function apply(p) {
   const v = Object.fromEntries(ctls(p).map(c => [c.k, c.get()]));
   $$("select[data-sel]", p).forEach(s => s.classList.toggle("set1", s.value !== (s.querySelector("option[selected]") || s.options[0]).value && !("tracker" in s.dataset)));
   if ("basis" in v) $$("[data-b]", p).forEach(x => { x.hidden = x.dataset.b !== v.basis; });
+  if ("by" in v) $$("[data-by]", p).forEach(x => { x.hidden = x.dataset.by !== v.by; });
   if ("tracker" in v) $$("[data-t]", p).forEach(x => { x.hidden = x.dataset.t !== v.tracker; });
   const c = $("[data-list]", p); if (c) list(c, v);
   $$("[data-only]", p).forEach(g => { const L = document.getElementById(g.dataset.only), on = v[$("button", g).dataset.f]; cut(L, $$(".pk:not(.pkh)", L).filter(r => !(r.hidden = on !== "all" && r.dataset.k !== on))); });
@@ -171,6 +173,7 @@ function draw(p, force) {
   if (!eight(p)) return;
   wide(p);
   $$("[data-line],.fg", p).forEach(f => { const w = f.clientWidth; if (!w || !force && f._w === w) return; try { f.dataset.line ? total(f) : C[f.dataset.chart](f, f._d || (f._d = JSON.parse(f.dataset.d))); } catch (e) { console.error(e); f.textContent = f.getAttribute("aria-label"); } f._w = w; });
+  $$(".sift", p).forEach(f => { const w = f.clientWidth, k = w + ctls(p).map(c => c.get()).join(); if (!w || f._k === k) return; f._k = k; SIFT.show(f, {which: () => ($("[data-f=by][aria-pressed=true]", p) || {dataset: {v: Object.keys(f._all)[0]}}).dataset.v, calm, hide, tip: tipAt, changed: () => { f._k = w + ctls(p).map(c => c.get()).join(); keep(p); }}); });
 }
 /* a tracker's name in the heat map opens its rows below */
 document.addEventListener("click", e => { const b = e.target.closest("[data-pickt]"); if (!b) return; const s = $("[data-tracker]", b.closest(".pane")); s.value = b.dataset.pickt; s.dispatchEvent(new Event("change", {bubbles: true})); s.closest(".sec").scrollIntoView({behavior: calm() ? "auto" : "smooth"}); s.focus({preventScroll: true}); });
@@ -182,7 +185,7 @@ function show(p) {
   const u = $(".hd .un", p); if (u && matchMedia("(min-width:1100px)").matches) note.replaceChildren(u.cloneNode(true));
   draw(p);
 }
-document.addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b || !eight(b)) return; $$("button", b.parentNode).forEach(x => x.setAttribute("aria-pressed", String(x === b))); const p = b.closest(".pane"); apply(p); keep(p); draw(p); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b || !eight(b)) return; $$("button", b.parentNode).forEach(x => x.setAttribute("aria-pressed", String(x === b))); const p = b.closest(".pane"); if (b.dataset.f === "by") sift(p).dataset.r = ""; apply(p); keep(p); draw(p); });
 document.addEventListener("change", e => {
   const s = e.target, p = eight(s) && s.closest(".pane"); if (!p) return;
   if ("from" in s.dataset || "to" in s.dataset) { const a = $("[data-from]", p), z = $("[data-to]", p); if (+a.value > +z.value) (s === a ? z : a).value = s.value; draw(p, true); }

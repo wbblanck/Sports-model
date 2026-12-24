@@ -110,7 +110,7 @@ def html(data: dict, now: dt.datetime) -> str:
     b64 = lambda f: base64.b64encode((ASSETS / f).read_bytes()).decode()
     text = lambda f: (ASSETS / f).read_text()
     css = (f'@font-face{{font-family:"Line Sans";src:url(data:font/woff2;base64,{b64("line-sans.woff2")}) format("woff2");font-weight:400 800;font-stretch:75% 125%;font-display:block}}'
-           + text("base.css") + text("logos.css") + text("site.css") + text("trade.css") + text("more.css"))
+           + text("base.css") + text("logos.css") + text("site.css") + text("trade.css") + text("more.css") + text("glass.css"))
     icon = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310141a'/%3E%3Cpath d='M4 11h24' stroke='%23ffd60a' stroke-width='3'/%3E%3Cpath d='M4 25h8v-5h8v-6h8' fill='none' stroke='%2321c07a' stroke-width='4'/%3E%3C/svg%3E"
     fade = lambda i, v, a: f'<linearGradient id="{i}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--{v})" stop-opacity="{a}"/><stop offset="1" stop-color="var(--{v})" stop-opacity="0"/></linearGradient>'
     return (f'<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">'
@@ -123,12 +123,12 @@ def html(data: dict, now: dt.datetime) -> str:
             f'<section class="more" id="more" aria-label="More" hidden><h1 tabindex="-1">More</h1><ul>{rest}</ul><button type="button" class="ln" data-search>Search players, teams and games</button>'
             '<h2>Settings</h2><div class="set"><span>Theme</span><div role="group" aria-label="Theme"><button type="button" data-theme-set="dark">Night</button><button type="button" data-theme-set="light">Day</button><button type="button" data-theme-set="auto">Auto</button></div></div>'
             '<div class="set"><span>Motion</span><div role="group" aria-label="Motion"><button type="button" data-calm="0">On</button><button type="button" data-calm="1">Calm</button></div></div>'
-            f'<h2>How this page updates</h2>{updates(data, now)}</section></main><footer class="foot">Unvalidated trackers. Every page records what a rule or model selected; none is a recommendation.</footer><nav class="tabs" aria-label="Pages">{home}</nav>'
+            f'<h2>How this page updates</h2>{updates(data, now)}</section></main><footer class="foot">Unvalidated trackers. Every page records what a rule or model selected; none is a recommendation.</footer><nav class="tabs" aria-label="Pages">{home}<i class="lens" aria-hidden="true" hidden></i></nav>'
             '<div class="old"><dialog class="sheet" id="drawer" aria-label="Pick details"><div class="dh"><button type="button" class="btn" data-share aria-live="polite">Copy link</button><button type="button" class="btn" data-close>Close</button></div><div class="dbody"></div></dialog>'
             '<dialog class="find" id="find" aria-label="Search"><div class="fh"><input type="search" placeholder="Player, team, game or page" autocomplete="off" spellcheck="false" aria-controls="hits" aria-label="Search"><button type="button" class="btn" data-close>Close</button></div><ul id="hits" role="listbox" aria-label="Results"></ul></dialog>'
             f'<div class="tip" id="tip" hidden></div></div>{photographed("".join(c.templates), data_.get("ph", {}))}'
             f'<script type="application/json" id="find-data">{blob(find)}</script><script type="application/json" id="alias">{blob(ALIAS)}</script><script type="application/json" id="trade-data">{blob(data_)}</script>'
-            f'<script>{text("trade.js")}</script><script>{text("more.js")}</script><script>{text("site.js")}</script></body></html>')
+            f'<script>{text("trade.js")}</script><script>{text("sift.js")}</script><script>{text("more.js")}</script><script>{text("site.js")}</script></body></html>')
 
 
 BACK = ('<a href="index.html" style="position:fixed;right:16px;bottom:16px;z-index:99;padding:13px 18px;background:#12161b;color:#fff;'
