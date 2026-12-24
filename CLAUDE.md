@@ -65,6 +65,8 @@ Before changing any page, read `DESIGN.md`. It says which words must stay.
 - **PinnRadar (Pinnacle) free key** (secret `PINN_API`): 100 requests a day in total, 429 until UTC midnight. One
   `prematch/fixtures?sport_id=5&include_specials=1` call returns every NFL prop; no price history. Props show max_risk 250.
   Used only for the record-only props CLV (docs/props_clv_rules.md) and a dashboard chip, never as a pick input.
+- **nflverse wind and temperature** are empty from 2026 week 5 on (and in 81 outdoor games of 2022, 30 of 2023); the play-by-play `weather` text has them
+  (`mh_training.fill_weather`). Models that saw a gap as "missing" forecast outdoor touchdowns too low.
 - Sandbox cannot reach Action Network. ESPN's API hosts (`site.api.espn.com`, `site.web.api.espn.com`, `sports.core.api.espn.com`) are open in Will's "API's" cloud environment (added 2026-12-06), so a session on it can read ESPN directly; on any other environment they are blocked, so fetch in GitHub Actions. Nothing runs on a schedule (no `schedule:` triggers, no pinger): workflows are dispatched by hand or by cron-job.org jobs Will creates himself, one dispatch per game window (docs/scheduler.md).
 
 ## Player-prop engine (Will's blueprint, 2026-11-12; docs/engine/README.md)
