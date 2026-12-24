@@ -5,6 +5,8 @@ anytime touchdown, CRPS for the rest. No price is read.
     python scripts/mh_training_eval.py level             which count prop types get the level step (scores of 2020-2021), added to the settings
     python scripts/mh_training_eval.py report check      2022-2023, looked at before freezing
     python scripts/mh_training_eval.py report test       2024, 2025 and 2026 weeks 1-15, once, after freezing
+    python scripts/mh_training_eval.py holm              which of the 50 tests stand after Holm, from the saved test file
+    python scripts/mh_training_eval.py wind              the first port in 2026 weeks 5-15 with and without the wind (descriptive)
 """
 from __future__ import annotations
 
@@ -192,10 +194,48 @@ def report(which: str) -> None:
     print("pairs better:", sum(v["change_pct"] < 0 for v in r["pair"].values()), "of", len(r["pair"]), {y: v["all"] for y, v in r["season"].items()})
 
 
+def holm() -> None:
+    """The one family of docs/mh_training.md: 35 models and 15 prop types at 0.05."""
+    f = ROOT / "data" / "backtests" / "mh_training_test.json"
+    r = json.loads(f.read_text())
+    p = {n: v["p_two_sided"] for g in ("model", "market") for n, v in r[g].items()}
+    order, stand = sorted(p, key=p.get), []
+    for i, n in enumerate(order):
+        if p[n] > 0.05 / (len(p) - i):
+            break
+        stand.append(n)
+    r["holm"] = {"tests": len(p), "stand": len(stand), "do_not": [n for n in p if n not in stand]}
+    f.write_text(json.dumps(r, separators=(",", ":")) + "\n")
+    print(r["holm"])
+
+
+def wind() -> None:
+    """Same fitted models, same spread; only the weather of the 2026 outdoor games that had no wind differs."""
+    num = lambda c: pl.col(c).cast(pl.Float64).fill_nan(None)
+    was = pl.read_parquet(ROOT / "data/cache/edge_audit/mh_game_inputs_2026.parquet")
+    gap = was.filter(pl.col("season") == 2026, pl.col("wx_outdoor") == 1, num("wx_wind").is_null(), pl.col("game_week") <= 15)["game_id"].to_list()
+    out = {"games": len(gap), "market": {}}
+    for m in ORDER:
+        d = new_forecasts(m, 2026)
+        s, y = d["season"].to_numpy(), d["outcome"].to_numpy()
+        a, b, k = old_forecasts(m, d), old_forecasts(m, d, True), d["game_id"].is_in(gap).to_numpy()
+        moved, change = [n for n in MODELS if np.abs(a[n][k] - b[n][k]).max() > 1e-9], []
+        for n in moved:
+            w = AM.fit_wrapper(m, a[n][s < 2026], y[s < 2026])
+            change.append(100 * (AM.score(m, w, b[n][k], y[k]).mean() / AM.score(m, w, a[n][k], y[k]).mean() - 1))
+        pct = lambda names: round(float(100 * (np.mean([b[n][k].mean() for n in names]) / np.mean([a[n][k].mean() for n in names]) - 1)), 2)
+        out["market"][m] = {"rows": int(k.sum()), "models moved": len(moved), "average of 35 forecast pct": pct(MODELS), "ridge_v3 forecast pct": pct(["ridge_v3"]), "score of moved models pct": round(float(np.mean(change)), 3)}
+        print(m, out["market"][m], flush=True)
+    v = [x["score of moved models pct"] for x in out["market"].values()]
+    out["score pct"], out["props better"] = round(float(np.mean(v)), 3), sum(x < 0 for x in v)
+    print(out["games"], out["score pct"], out["props better"])
+    (ROOT / "data" / "backtests" / "mh_training_wind.json").write_text(json.dumps(out, indent=1) + "\n")
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "old2026":
         old2026("35" in sys.argv)
-    elif sys.argv[1] == "level":
-        level()
+    elif sys.argv[1] in ("level", "holm", "wind"):
+        {"level": level, "holm": holm, "wind": wind}[sys.argv[1]]()
     else:
         report(sys.argv[2])

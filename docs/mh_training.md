@@ -2,7 +2,8 @@
 
 Asked for by Will (2026-12-24): "Make sure that the market hawk models and the variants are proper trained for player props".
 Code: `scripts/mh_training.py`, `scripts/mh_training_eval.py`. Settings and every setting tried:
-`data/backtests/mh_training_settings.json`. No price is read here. This says whether the forecasts are better, not whether a bet wins.
+`data/backtests/mh_training_settings.json`. The training and its test read no player-prop price (the mkt models use past
+game lines, as before); only the "Price look" at the end does. The test says whether the forecasts are better, not whether a bet wins.
 
 The first port (`scripts/allmodels_*.py`) is unchanged. The frozen paper rules (F1, F2, F4 and the touchdown rule) keep using it
 through week 18; moving them to the new training needs a dated amendment.
@@ -27,13 +28,13 @@ through week 18; moving them to the new training needs a dated amendment.
    tabpfn_v2_wk, c1w, c2w, c3w and c6w were never built (Will, 2026-12-22: "Skip them for now").
 
 ## Attempts (2019-2021 choose, 2022-2023 looked at beside it)
-Everything below was tried on 2019-2021 with 2022-2023 printed beside it, so 2022-2023 is a check, not a clean test.
-- Trees 50 to 900 for xgb_v1, xgb_v2, xgb_v3, shallow, deep, Huber (bend 10, and 0.75 of the stat's standard deviation) and LightGBM: kept, picked per prop type.
+Everything below was tried on 2019-2021 with 2022-2023 printed beside it, so 2022-2023 is a check, not a clean test. Raw output of the trials: `data/backtests/mh_training_trials.txt`.
+- Trees 50 to 900 in the first trials, 50 to 600 in the final choice, for xgb_v1, xgb_v2, xgb_v3, shallow, deep, Huber (bend 10, and 0.75 of the stat's standard deviation) and LightGBM: kept, picked per prop type.
 - Poisson loss for the seven count props: against xgb_v3 with its best number of trees, lower error in 2022-2023 on passing attempts, carries and passing touchdowns, higher on completions,
   receptions, touchdowns and interceptions. It is not a Market Hawk model, so it is left out here and listed as an idea.
 - Ridge penalty from three seasons, 13 values: kept. Refits during the season: kept for all (linear models weekly; trees before weeks 1, 5, 9, 13, for computing time).
 - Learning from every player who played instead of those above the usage bar: ridge got worse on 9 of 15 props by up to 6%; trees level.
-  Kept only for the two combined props, with the narrower "passing attempts" or "carries" rows (squared error 2% to 9% lower).
+  Kept only for the two combined props, with the narrower "passing attempts" or "carries" rows (squared error 1% to 6% lower in the settings file).
 - Straightening a count forecast with a line fitted on its own past ("level"): helped 2020-2021 on passing attempts, completions and receptions, not on carries,
   touchdowns, passing touchdowns or interceptions. Used on those three only.
 
@@ -55,7 +56,7 @@ Full table: `data/backtests/mh_training_check.json`.
 - **Decision (Will, 2026-12-24: accept what is more likely to help than hurt):** the new training of a prop type is proposed when its estimate is better than the old. Significance is
   reported last.
 - **Also reported, no verdict:** each season alone; and, with the old models untouched, 2026 weeks 5-15 with and without the wind.
-- The new forecasts use the wind recorded at the game. Live forecasts have only a weather forecast, so 2022, 2023 and 2026 flatter the new training a little; 2024 and 2025, with 9
+- The new forecasts use the wind recorded at the game. Live forecasts have only a weather forecast, so 2022, 2023 and 2026 flatter the new training a little; 2024 and 2025, with 8
   games filled in, do not.
 
 ## Slow models (rules frozen the same day, before their run)
@@ -139,7 +140,7 @@ before and a return on a few hundred bets moves by 10 points or more by luck, so
 24 of the 35 models use the weather columns. With the recorded wind put back, the average forecast of the 35 models moved by:
 passing touchdowns +4.7%, anytime touchdown +3.4%, longest rush -2.9%, interceptions -1.8%, passing + rushing yards -1.2%, longest reception +1.2%, longest completion -1.1%, rushing + receiving yards -1.0%, completions -1.0%,
 rushing yards -0.9%, passing attempts -0.9%, receiving yards +0.6%, passing yards -0.3%, receptions +0.3%, carries +0.2%. ridge_v3 moved most: touchdowns +10.8%, passing touchdowns +10.6%, longest rush -7.2%.
-Scores of the affected models improved by 0.08% on average (8 props better, 7 worse). The saved week 16 forecasts have the same gap for their outdoor games; week 16 itself was not measured, because it needs forecast wind.
+Scores of the affected models improved by 0.08% on average (9 props better, 6 worse; `data/backtests/mh_training_wind.json`). The saved week 16 forecasts have the same gap for their outdoor games; week 16 itself was not measured, because it needs forecast wind.
 
 ### Price look (both conditions required)
 | Rule | Seasons | First port | Retrained | Difference (95% range) |
@@ -149,7 +150,7 @@ Scores of the affected models improved by 0.08% on average (8 props better, 7 wo
 | F2 | 2024-2025 | 427 bets, +8.6% | 426 bets, +9.3% | +0.6 points (-1.3 to +2.4) |
 | F2 | 2026 weeks 5-15 | 295 bets, -0.1% | 296 bets, +0.2% | +0.3 points (-3.0 to +3.0) |
 
-The rules pick almost the same bets either way (232 to 420 shared), and the ranges include zero. On all offered lines the average of the 46 models is a worse guide than the other books' own fair chance with either training: log loss 0.712 against 0.688
+The rules pick almost the same bets either way (176 to 420 shared), and the ranges include zero. On all offered lines the average of the 46 models is a worse guide than the other books' own fair chance with either training: log loss 0.712 against 0.688
 on 8,681 lines of 2024-2025, and 0.705 against 0.682 on 9,004 lines of 2026. It also says "over" too seldom: 44% where 47% went over, and 46% where 49% did. The first look at 2026 stopped because this
 machine lacked 2026 results, and an average was first clipped at 1% instead of the audit's 0.1%; both were corrected and the look rerun under the same rules.
 
@@ -157,3 +158,9 @@ machine lacked 2026 results, and an average was first clipped at 1% instead of t
 - Learn the level only from players with a posted line (the averages say "over" too seldom there).
 - Poisson loss for counts.
 - Weekly refits for the tree models (now every four weeks).
+
+## Review
+A fresh reviewer (2026-12-24) rebuilt ridge_v3 and xgb_v3 forecasts of 2025 from scratch (same to 11 decimals), rescored three pairs with its own code, and reproduced the 0.49%, the 435 pairs, the 45 of 50 and the price look. The
+gain does not come from the recorded wind: 0.50% on 2024-2025, 0.45% indoors, 0.48% on games whose weather was never missing. It found wrong counts in this file, now corrected. One caution: the
+spread of count props is picked from a coarse grid shared by old and new; a finer one makes the gain 0.48% overall and can move a single count pair by 0.3 points. Not checked: whether every upstream input is strictly from before the game
+(shared by old and new training).
