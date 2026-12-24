@@ -182,6 +182,10 @@ html:not(.js) .sift{display:none}
 /* the backtests: two periods side by side, and the paper rules */
 .ui .vs td{white-space:nowrap;vertical-align:top}
 .ui .vs td>.s:not(.sub2){font-size:13px}
+.ui .tyh,.ui .ty>.dd>summary>span:first-child{display:grid;flex:1;grid-template-columns:minmax(0,1fr) 112px 112px;gap:0 8px}
+.ui .tyh{padding:0 calc(var(--pad) + 28px) 6px var(--pad);font-size:14px;color:var(--soft)}.ui .tyh span+span,.ui .ty .c{text-align:right}
+.ui .tyh+.dd,.ui .ty+.dd{margin-top:0}.ui .ty>.dd>summary{padding-block:8px;font-weight:400}.ui .ty>.dd>summary b{font-weight:600}.ui .ty .c{white-space:nowrap}.ui .ty .c>.s:not(.sub2){font-size:13px}
+@media(max-width:400px){.ui .tyh,.ui .ty>.dd>summary>span:first-child{grid-template-columns:minmax(0,1fr) 100px 100px;gap:0 6px}}
 .ui .prules{list-style:none}
 .ui .prule{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px var(--pad)}
 .ui .prule+.prule{border-top:1px solid var(--hair)}

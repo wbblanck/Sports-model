@@ -320,6 +320,26 @@ def test_backtests_show_the_audits_numbers_and_no_pick(panes):
     ms = {m["name"]: m for m in b["props"]["models"]}
     assert len(rows) == len(ms) and [r[0] for r in rows] == sorted(ms, key=lambda n: (not n.startswith("average"), n.lower()))
     assert all(r[1:] == [more.result(ms[r[0]][k]) for k, _ in more.Y] for r in rows)
+    # each prop type: the average of every model on its row, then every model by name when opened
+    kinds = h[h.index('id="types"'):h.index('id="games"')] if h.index('id="types"') < h.index('id="games"') else h[h.index('id="types"'):]
+    for x in b["types"]:
+        at = kinds[kinds.index(f'<b>{x["name"]}</b>'):]
+        head, body = at[:at.index("</summary>")], at[at.index("<tbody>"):at.index("</tbody>")]
+        assert re.findall(r'</i>(.*?</span>)</span>', head) == [more.result(x["average"][k]) for k, _ in more.Y], x["name"]
+        by = {m["name"]: m for m in x["models"]}
+        got = [re.findall(r"<td[^>]*>(.*?)</td>", r) for r in re.findall(r"<tr>(<td.*?)</tr>", body)]
+        assert [r[0] for r in got] == sorted(by, key=lambda n: (not n.startswith("average"), n.lower())), x["name"]
+        assert all(r[1:] == [more.result(by[r[0]][k]) for k, _ in more.Y] for r in got), x["name"]
+    # spreads, totals and moneylines: 2026 beside the longer record, then the winners each model picked beside the market's
+    part = h[h.index('id="games"'):]
+    ml, mean = b["moneylines"]["models"], lambda ms: next(m for m in ms if m["name"].startswith("average"))
+    for n, ms, k in (("Spreads", b["games"]["spreads"], "y2014_24"), ("Totals", b["games"]["totals"], "y2014_24"), ("Moneylines", ml, "all")):
+        at = part[part.index(f"<b>{n}</b>"):]
+        assert re.findall(r'</i>(.*?</span>)</span>', at[:at.index("</summary>")]) == [more.result(mean(ms)["y2026"]), more.result(mean(ms)[k])], n
+        assert at[:at.index("</tbody>")].count("<tr><td") == len(ms), n
+    win = part[part.index("picking the winner"):]
+    assert all(f'<b>{m["winners"]["model"] * 100:.1f}%</b>' in win for m in ml if m["winners"])
+    assert "No moneyline result passed its test" in part and part.count("a lead, not a finding") >= 1 and "a lead, not a finding" in kinds
     assert "data-sortable" not in h and "carry no times" in h and "Nothing here is validated" in h
 
 
@@ -335,7 +355,7 @@ def test_paper_rules_read_before_and_after_their_first_bet():
     d = {"season": 2026, "week": 16, "player_id": "p", "player": "A B", "venue": "Novig", "be": 0.4, "p": 0.5, "moment": "2026-12-24T01:00:00Z"}
     p = pl.DataFrame({**d, "side": "under", "line": 55.5, "market": "rush_yds", "profit": [1.0, None], "result": ["win", None], "clv": [0.1, None]})
     one = more.paper_rule({**r, "tally": FW.tally(p)})
-    assert "1–0" in one and "2 bets, 1 open" in one and "+$5.00 on paper" in one and "too few for a range" in one and "nan" not in one
+    assert "1–0" in one and "2 bets, 1 open" in one and "+$5.00 on paper" in one and "too few bets" in one and "nan" not in one
     t = pl.DataFrame({**d, "profit": [-1.0], "result": ["loss"]})
     td = more.paper_rule({**r, "id": "TD", "tally": TF.tally(t)})
     assert "0–1" in td and "−$5.00" in td and "prices needed 40.0%" in td
