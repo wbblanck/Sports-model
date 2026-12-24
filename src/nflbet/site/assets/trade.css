@@ -291,7 +291,7 @@
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 .ui .pc .lg{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;animation:in .3s .35s backwards}
 .ui .pc .ar{animation:in .5s .2s backwards}
-.ui .pc .gap{font-size:16px;font-weight:650;paint-order:stroke;stroke:var(--bg);stroke-width:6px}
+.ui .pc .gap{font-size:16px;font-weight:650}.ui .pc .gapb{fill:var(--bg)}
 .ui .vl rect{transform-box:fill-box;animation:up .35s var(--ease) calc(var(--k)*14ms) backwards}
 .ui .vl .p{transform-origin:bottom}
 .ui .vl .m{transform-origin:top}
