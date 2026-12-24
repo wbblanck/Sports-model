@@ -51,3 +51,22 @@ Outcomes are settled as picks are (snaps and no stat row count 0, neither is voi
 and the sample. Nothing switches without Will's word. Units at DraftKings prices are reported, described only.
 
 2027 needs its own season inputs (win totals, league level) set by a dated amendment before 2027 week 1.
+
+## Result of the check (2026-12-24, after the runs; nothing above changed by it)
+`data/backtests/mix_v2_check.json`. Older means the older simulator with the quarterback and injury layer (v1's).
+
+| Measure (smaller is better) | Older | Next version | Chance the next version is better |
+|---|---|---|---|
+| A. Team pass attempts, average miss, 2022-2025 (2,046 team-games) | 6.264 | 6.107 | over 99% |
+| A. Team pass attempts, CRPS | 4.444 | 4.389 | 96% |
+| A. Team carries, average miss | 5.887 | 5.871 | 79% |
+| A. Team carries, CRPS | 4.178 | 4.186 | 27% |
+| B. Blend log loss on 2025 (8,960 props) | 0.68870 | 0.68875 | 17% |
+
+- Average over (+) or under (-) per team-game: pass attempts +1.22 older, -0.74 next; carries -0.76 older, -1.28 next.
+- DraftKings' de-vigged price on the same props: 0.68987.
+- **B says v2 is more likely slightly worse than v1** (+0.00005, range -0.00006 to +0.00016), so Will is told before anything is
+  recorded.
+- The blend gives the simulator little weight (receiving -0.05, rushing +0.15, passing -0.02 for v2), so the two versions sit
+  close: on the rehearsal of 2026 week 16 (544 props) both picked 118 sides, 116 of them the same.
+- Refitting v1's weights on today's data reproduces the frozen ones to within 0.0044.
