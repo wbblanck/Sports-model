@@ -1,0 +1,292 @@
+offer,model,group,fills
+2 cents better than fair,-,PRICE ONLY,1614
+2 cents better than fair,A-1.0,BOTH,581
+2 cents better than fair,A-1.0,model does not like it,511
+2 cents better than fair,B-1.1 (as run live),BOTH,559
+2 cents better than fair,B-1.1 (as run live),model does not like it,533
+2 cents better than fair,B-1.2,BOTH,588
+2 cents better than fair,B-1.2,model does not like it,504
+2 cents better than fair,B-1.2 + game forecasts,BOTH,590
+2 cents better than fair,B-1.2 + game forecasts,model does not like it,502
+2 cents better than fair,CatBoost,BOTH,622
+2 cents better than fair,CatBoost,model does not like it,470
+2 cents better than fair,P1 projection,BOTH,581
+2 cents better than fair,P1 projection,model does not like it,511
+2 cents better than fair,R-props-1,BOTH,619
+2 cents better than fair,R-props-1,model does not like it,473
+2 cents better than fair,average of every model,BOTH,598
+2 cents better than fair,average of every model,model does not like it,494
+2 cents better than fair,average of the 42 models,BOTH,596
+2 cents better than fair,average of the 42 models,model does not like it,496
+2 cents better than fair,bayes_od_v1,BOTH,568
+2 cents better than fair,bayes_od_v1,model does not like it,524
+2 cents better than fair,bias2,BOTH,590
+2 cents better than fair,bias2,model does not like it,502
+2 cents better than fair,blend_oa,BOTH,587
+2 cents better than fair,blend_oa,model does not like it,505
+2 cents better than fair,blend_rx,BOTH,583
+2 cents better than fair,blend_rx,model does not like it,509
+2 cents better than fair,blend_rx2,BOTH,586
+2 cents better than fair,blend_rx2,model does not like it,506
+2 cents better than fair,blend_rx3,BOTH,585
+2 cents better than fair,blend_rx3,model does not like it,507
+2 cents better than fair,blend_rxe3,BOTH,581
+2 cents better than fair,blend_rxe3,model does not like it,511
+2 cents better than fair,c4,BOTH,597
+2 cents better than fair,c4,model does not like it,495
+2 cents better than fair,c5,BOTH,596
+2 cents better than fair,c5,model does not like it,496
+2 cents better than fair,constant_v1,BOTH,606
+2 cents better than fair,constant_v1,model does not like it,486
+2 cents better than fair,elo_v1,BOTH,578
+2 cents better than fair,elo_v1,model does not like it,514
+2 cents better than fair,game_sim_props,BOTH,826
+2 cents better than fair,game_sim_props,model does not like it,698
+2 cents better than fair,kalman_gs_v1,BOTH,600
+2 cents better than fair,kalman_gs_v1,model does not like it,492
+2 cents better than fair,lgbm,BOTH,604
+2 cents better than fair,lgbm,model does not like it,488
+2 cents better than fair,mkt,BOTH,579
+2 cents better than fair,mkt,model does not like it,513
+2 cents better than fair,oa,BOTH,588
+2 cents better than fair,oa,model does not like it,504
+2 cents better than fair,oa_mkt,BOTH,584
+2 cents better than fair,oa_mkt,model does not like it,508
+2 cents better than fair,player_sim,BOTH,809
+2 cents better than fair,player_sim,model does not like it,715
+2 cents better than fair,player_sim_recalibrated,BOTH,843
+2 cents better than fair,player_sim_recalibrated,model does not like it,681
+2 cents better than fair,r_lgbm,BOTH,585
+2 cents better than fair,r_lgbm,model does not like it,507
+2 cents better than fair,recalibrated projection,BOTH,565
+2 cents better than fair,recalibrated projection,model does not like it,527
+2 cents better than fair,ridge_v1,BOTH,592
+2 cents better than fair,ridge_v1,model does not like it,500
+2 cents better than fair,ridge_v2,BOTH,592
+2 cents better than fair,ridge_v2,model does not like it,500
+2 cents better than fair,ridge_v2_open,BOTH,592
+2 cents better than fair,ridge_v2_open,model does not like it,500
+2 cents better than fair,ridge_v3,BOTH,586
+2 cents better than fair,ridge_v3,model does not like it,506
+2 cents better than fair,ridge_v3_int,BOTH,580
+2 cents better than fair,ridge_v3_int,model does not like it,512
+2 cents better than fair,stack_eq_v2,BOTH,591
+2 cents better than fair,stack_eq_v2,model does not like it,501
+2 cents better than fair,stack_v2,BOTH,584
+2 cents better than fair,stack_v2,model does not like it,508
+2 cents better than fair,w6,BOTH,585
+2 cents better than fair,w6,model does not like it,507
+2 cents better than fair,win10,BOTH,572
+2 cents better than fair,win10,model does not like it,520
+2 cents better than fair,wins,BOTH,579
+2 cents better than fair,wins,model does not like it,513
+2 cents better than fair,xgb_huber_oa,BOTH,596
+2 cents better than fair,xgb_huber_oa,model does not like it,496
+2 cents better than fair,xgb_v1,BOTH,602
+2 cents better than fair,xgb_v1,model does not like it,490
+2 cents better than fair,xgb_v2,BOTH,599
+2 cents better than fair,xgb_v2,model does not like it,493
+2 cents better than fair,xgb_v3,BOTH,595
+2 cents better than fair,xgb_v3,model does not like it,497
+2 cents better than fair,xgb_v3_deep,BOTH,577
+2 cents better than fair,xgb_v3_deep,model does not like it,515
+2 cents better than fair,xgb_v3_huber,BOTH,592
+2 cents better than fair,xgb_v3_huber,model does not like it,500
+2 cents better than fair,xgb_v3_huber_35,BOTH,593
+2 cents better than fair,xgb_v3_huber_35,model does not like it,499
+2 cents better than fair,xgb_v3_shallow,BOTH,587
+2 cents better than fair,xgb_v3_shallow,model does not like it,505
+3 cents better than fair,-,PRICE ONLY,1197
+3 cents better than fair,A-1.0,BOTH,461
+3 cents better than fair,A-1.0,model does not like it,344
+3 cents better than fair,B-1.1 (as run live),BOTH,437
+3 cents better than fair,B-1.1 (as run live),model does not like it,368
+3 cents better than fair,B-1.2,BOTH,459
+3 cents better than fair,B-1.2,model does not like it,346
+3 cents better than fair,B-1.2 + game forecasts,BOTH,461
+3 cents better than fair,B-1.2 + game forecasts,model does not like it,344
+3 cents better than fair,CatBoost,BOTH,468
+3 cents better than fair,CatBoost,model does not like it,337
+3 cents better than fair,P1 projection,BOTH,454
+3 cents better than fair,P1 projection,model does not like it,351
+3 cents better than fair,R-props-1,BOTH,463
+3 cents better than fair,R-props-1,model does not like it,342
+3 cents better than fair,average of every model,BOTH,470
+3 cents better than fair,average of every model,model does not like it,335
+3 cents better than fair,average of the 42 models,BOTH,469
+3 cents better than fair,average of the 42 models,model does not like it,336
+3 cents better than fair,bayes_od_v1,BOTH,446
+3 cents better than fair,bayes_od_v1,model does not like it,359
+3 cents better than fair,bias2,BOTH,462
+3 cents better than fair,bias2,model does not like it,343
+3 cents better than fair,blend_oa,BOTH,460
+3 cents better than fair,blend_oa,model does not like it,345
+3 cents better than fair,blend_rx,BOTH,459
+3 cents better than fair,blend_rx,model does not like it,346
+3 cents better than fair,blend_rx2,BOTH,463
+3 cents better than fair,blend_rx2,model does not like it,342
+3 cents better than fair,blend_rx3,BOTH,461
+3 cents better than fair,blend_rx3,model does not like it,344
+3 cents better than fair,blend_rxe3,BOTH,447
+3 cents better than fair,blend_rxe3,model does not like it,358
+3 cents better than fair,c4,BOTH,469
+3 cents better than fair,c4,model does not like it,336
+3 cents better than fair,c5,BOTH,463
+3 cents better than fair,c5,model does not like it,342
+3 cents better than fair,constant_v1,BOTH,476
+3 cents better than fair,constant_v1,model does not like it,329
+3 cents better than fair,elo_v1,BOTH,439
+3 cents better than fair,elo_v1,model does not like it,366
+3 cents better than fair,game_sim_props,BOTH,631
+3 cents better than fair,game_sim_props,model does not like it,497
+3 cents better than fair,kalman_gs_v1,BOTH,471
+3 cents better than fair,kalman_gs_v1,model does not like it,334
+3 cents better than fair,lgbm,BOTH,467
+3 cents better than fair,lgbm,model does not like it,338
+3 cents better than fair,mkt,BOTH,461
+3 cents better than fair,mkt,model does not like it,344
+3 cents better than fair,oa,BOTH,456
+3 cents better than fair,oa,model does not like it,349
+3 cents better than fair,oa_mkt,BOTH,463
+3 cents better than fair,oa_mkt,model does not like it,342
+3 cents better than fair,player_sim,BOTH,631
+3 cents better than fair,player_sim,model does not like it,497
+3 cents better than fair,player_sim_recalibrated,BOTH,635
+3 cents better than fair,player_sim_recalibrated,model does not like it,493
+3 cents better than fair,r_lgbm,BOTH,465
+3 cents better than fair,r_lgbm,model does not like it,340
+3 cents better than fair,recalibrated projection,BOTH,433
+3 cents better than fair,recalibrated projection,model does not like it,372
+3 cents better than fair,ridge_v1,BOTH,462
+3 cents better than fair,ridge_v1,model does not like it,343
+3 cents better than fair,ridge_v2,BOTH,466
+3 cents better than fair,ridge_v2,model does not like it,339
+3 cents better than fair,ridge_v2_open,BOTH,468
+3 cents better than fair,ridge_v2_open,model does not like it,337
+3 cents better than fair,ridge_v3,BOTH,458
+3 cents better than fair,ridge_v3,model does not like it,347
+3 cents better than fair,ridge_v3_int,BOTH,461
+3 cents better than fair,ridge_v3_int,model does not like it,344
+3 cents better than fair,stack_eq_v2,BOTH,461
+3 cents better than fair,stack_eq_v2,model does not like it,344
+3 cents better than fair,stack_v2,BOTH,451
+3 cents better than fair,stack_v2,model does not like it,354
+3 cents better than fair,w6,BOTH,465
+3 cents better than fair,w6,model does not like it,340
+3 cents better than fair,win10,BOTH,466
+3 cents better than fair,win10,model does not like it,339
+3 cents better than fair,wins,BOTH,458
+3 cents better than fair,wins,model does not like it,347
+3 cents better than fair,xgb_huber_oa,BOTH,458
+3 cents better than fair,xgb_huber_oa,model does not like it,347
+3 cents better than fair,xgb_v1,BOTH,474
+3 cents better than fair,xgb_v1,model does not like it,331
+3 cents better than fair,xgb_v2,BOTH,472
+3 cents better than fair,xgb_v2,model does not like it,333
+3 cents better than fair,xgb_v3,BOTH,462
+3 cents better than fair,xgb_v3,model does not like it,343
+3 cents better than fair,xgb_v3_deep,BOTH,442
+3 cents better than fair,xgb_v3_deep,model does not like it,363
+3 cents better than fair,xgb_v3_huber,BOTH,459
+3 cents better than fair,xgb_v3_huber,model does not like it,346
+3 cents better than fair,xgb_v3_huber_35,BOTH,468
+3 cents better than fair,xgb_v3_huber_35,model does not like it,337
+3 cents better than fair,xgb_v3_shallow,BOTH,455
+3 cents better than fair,xgb_v3_shallow,model does not like it,350
+5 cents better than fair,-,PRICE ONLY,636
+5 cents better than fair,A-1.0,BOTH,251
+5 cents better than fair,A-1.0,model does not like it,163
+5 cents better than fair,B-1.1 (as run live),BOTH,251
+5 cents better than fair,B-1.1 (as run live),model does not like it,163
+5 cents better than fair,B-1.2,BOTH,259
+5 cents better than fair,B-1.2,model does not like it,155
+5 cents better than fair,B-1.2 + game forecasts,BOTH,257
+5 cents better than fair,B-1.2 + game forecasts,model does not like it,157
+5 cents better than fair,CatBoost,BOTH,251
+5 cents better than fair,CatBoost,model does not like it,163
+5 cents better than fair,P1 projection,BOTH,258
+5 cents better than fair,P1 projection,model does not like it,156
+5 cents better than fair,R-props-1,BOTH,252
+5 cents better than fair,R-props-1,model does not like it,162
+5 cents better than fair,average of every model,BOTH,252
+5 cents better than fair,average of every model,model does not like it,162
+5 cents better than fair,average of the 42 models,BOTH,252
+5 cents better than fair,average of the 42 models,model does not like it,162
+5 cents better than fair,bayes_od_v1,BOTH,251
+5 cents better than fair,bayes_od_v1,model does not like it,163
+5 cents better than fair,bias2,BOTH,248
+5 cents better than fair,bias2,model does not like it,166
+5 cents better than fair,blend_oa,BOTH,259
+5 cents better than fair,blend_oa,model does not like it,155
+5 cents better than fair,blend_rx,BOTH,250
+5 cents better than fair,blend_rx,model does not like it,164
+5 cents better than fair,blend_rx2,BOTH,254
+5 cents better than fair,blend_rx2,model does not like it,160
+5 cents better than fair,blend_rx3,BOTH,253
+5 cents better than fair,blend_rx3,model does not like it,161
+5 cents better than fair,blend_rxe3,BOTH,248
+5 cents better than fair,blend_rxe3,model does not like it,166
+5 cents better than fair,c4,BOTH,260
+5 cents better than fair,c4,model does not like it,154
+5 cents better than fair,c5,BOTH,253
+5 cents better than fair,c5,model does not like it,161
+5 cents better than fair,constant_v1,BOTH,252
+5 cents better than fair,constant_v1,model does not like it,162
+5 cents better than fair,elo_v1,BOTH,244
+5 cents better than fair,elo_v1,model does not like it,170
+5 cents better than fair,game_sim_props,BOTH,341
+5 cents better than fair,game_sim_props,model does not like it,252
+5 cents better than fair,kalman_gs_v1,BOTH,272
+5 cents better than fair,kalman_gs_v1,model does not like it,142
+5 cents better than fair,lgbm,BOTH,257
+5 cents better than fair,lgbm,model does not like it,157
+5 cents better than fair,mkt,BOTH,254
+5 cents better than fair,mkt,model does not like it,160
+5 cents better than fair,oa,BOTH,250
+5 cents better than fair,oa,model does not like it,164
+5 cents better than fair,oa_mkt,BOTH,253
+5 cents better than fair,oa_mkt,model does not like it,161
+5 cents better than fair,player_sim,BOTH,335
+5 cents better than fair,player_sim,model does not like it,258
+5 cents better than fair,player_sim_recalibrated,BOTH,352
+5 cents better than fair,player_sim_recalibrated,model does not like it,241
+5 cents better than fair,r_lgbm,BOTH,258
+5 cents better than fair,r_lgbm,model does not like it,156
+5 cents better than fair,recalibrated projection,BOTH,243
+5 cents better than fair,recalibrated projection,model does not like it,171
+5 cents better than fair,ridge_v1,BOTH,258
+5 cents better than fair,ridge_v1,model does not like it,156
+5 cents better than fair,ridge_v2,BOTH,252
+5 cents better than fair,ridge_v2,model does not like it,162
+5 cents better than fair,ridge_v2_open,BOTH,253
+5 cents better than fair,ridge_v2_open,model does not like it,161
+5 cents better than fair,ridge_v3,BOTH,246
+5 cents better than fair,ridge_v3,model does not like it,168
+5 cents better than fair,ridge_v3_int,BOTH,243
+5 cents better than fair,ridge_v3_int,model does not like it,171
+5 cents better than fair,stack_eq_v2,BOTH,256
+5 cents better than fair,stack_eq_v2,model does not like it,158
+5 cents better than fair,stack_v2,BOTH,252
+5 cents better than fair,stack_v2,model does not like it,162
+5 cents better than fair,w6,BOTH,252
+5 cents better than fair,w6,model does not like it,162
+5 cents better than fair,win10,BOTH,250
+5 cents better than fair,win10,model does not like it,164
+5 cents better than fair,wins,BOTH,253
+5 cents better than fair,wins,model does not like it,161
+5 cents better than fair,xgb_huber_oa,BOTH,256
+5 cents better than fair,xgb_huber_oa,model does not like it,158
+5 cents better than fair,xgb_v1,BOTH,259
+5 cents better than fair,xgb_v1,model does not like it,155
+5 cents better than fair,xgb_v2,BOTH,263
+5 cents better than fair,xgb_v2,model does not like it,151
+5 cents better than fair,xgb_v3,BOTH,259
+5 cents better than fair,xgb_v3,model does not like it,155
+5 cents better than fair,xgb_v3_deep,BOTH,248
+5 cents better than fair,xgb_v3_deep,model does not like it,166
+5 cents better than fair,xgb_v3_huber,BOTH,256
+5 cents better than fair,xgb_v3_huber,model does not like it,158
+5 cents better than fair,xgb_v3_huber_35,BOTH,253
+5 cents better than fair,xgb_v3_huber_35,model does not like it,161
+5 cents better than fair,xgb_v3_shallow,BOTH,258
+5 cents better than fair,xgb_v3_shallow,model does not like it,156

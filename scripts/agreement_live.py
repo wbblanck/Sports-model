@@ -19,8 +19,9 @@ from pathlib import Path
 import polars as pl
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 from nflbet.props import agreement as AG  # noqa: E402
+from nflbet.props import agreement_added as AD  # noqa: E402
 from nflbet.sources import parlay as P  # noqa: E402
 from nflbet.sources.ids import TEAMS, game_key, norm_name  # noqa: E402
 
@@ -102,6 +103,33 @@ def tabpfn_part() -> pl.DataFrame:
     return pl.concat(parts, how="vertical_relaxed") if parts else AG.empty()
 
 
+def added_sides(now: dt.datetime, pool_of) -> tuple[pl.DataFrame, list[dict]]:
+    """Rule S1, D1 and D2 (amendment 2026-12-24), from their own records and code. D1 uses its test's projection for a game with stats, and the S1 run's projection of a coming week before that."""
+    import dkfd_rules as DK
+    import nflreadpy as nr
+
+    from nflbet.props import live as LV
+    sched = nr.load_schedules([2026]).filter(pl.col("game_type") == "REG", pl.col("week") >= AG.FIRST_WEEK)
+    ko = {(r["week"], game_key(AG.fix(r["home_team"]), AG.fix(r["away_team"]))): AG.et_to_utc(f'{r["gameday"]} {r["gametime"]}') for r in sched.iter_rows(named=True)}
+    parts, miss = [AD.s1_sides(read(LIVE / "s1_record_2026.csv"))], []
+    p = DK.pairs(range(AG.FIRST_WEEK, 19))
+    if p.height:
+        done = DK.projections()
+        have = set(done.select("week", "team").unique().iter_rows())
+        ahead = []
+        for w in sorted({w for w, g in p.select("week", "game").unique().iter_rows() if not any((w, t) in have for t in g.split("|"))}):
+            up = LV.upcoming_rows(2026, w)
+            names = up.select("player_id", pl.col("player_display_name").map_elements(norm_name, return_dtype=pl.Utf8).alias("nkey"))
+            x = LV._projections_with_upcoming(2026, up).filter(pl.col("week") == w).join(names, on="player_id").select(pl.col("week").cast(pl.Int32), "nkey", "market", "team", "proj")
+            ahead.append(x.filter(~pl.struct("week", "team").map_elements(lambda r: (r["week"], r["team"]) in have, return_dtype=pl.Boolean)))
+        proj = pl.concat([done, *ahead], how="vertical_relaxed").with_columns(pl.col("week").cast(p.schema["week"]))
+        for src, bets in (("D1", DK.rule_d1(p, proj)), ("D2", DK.rule_d2(p))):
+            x, m = AD.dkfd_sides(src, bets, ko, pool_of)
+            parts.append(x)
+            miss += m
+    return pl.concat(parts), miss
+
+
 def build(grade: bool = True, now: dt.datetime | None = None) -> dict:
     now = now or dt.datetime.now(dt.timezone.utc)
     mix = AG.load_mix(read(LIVE / "mix_record_2026.csv"))
@@ -116,7 +144,7 @@ def build(grade: bool = True, now: dt.datetime | None = None) -> dict:
         from nflbet.engine.data import player_week as PW
         players = nr.load_players()
         pools = roster_pool(players)
-        pw, _ = PW.build(nr.load_player_stats([2026]), nr.load_snap_counts([2026]), players)
+        pw, _ = PW.graded(nr.load_player_stats([2026]), nr.load_snap_counts([2026]), players)
         try:                                 # longest-play markets are graded from play-by-play; without it they stay pending
             pw = OC.with_longest(pw, nr.load_pbp([2026]))
         except Exception as e:               # noqa: BLE001 - a failed fetch must not stop the other markets being graded
@@ -136,7 +164,8 @@ def build(grade: bool = True, now: dt.datetime | None = None) -> dict:
     out = pl.concat(o_rows, how="vertical_relaxed") if o_rows else AG.empty()
     tab = tabpfn_part()
     led = AG.build_ledger([mix, eng, out, tab])
-    led = AG.enrich(led, pinnacle_table(out_rec), pw, now)
+    pin = pinnacle_table(out_rec)
+    led = AG.enrich(led, pin, pw, now)
     summary = AG.summarize(led, len(miss))
     summary["built_utc"] = AG.iso(now)
     summary["graded"] = grade
@@ -146,6 +175,13 @@ def build(grade: bool = True, now: dt.datetime | None = None) -> dict:
     cur = led.filter(pl.col("n_src") >= 2, pl.col("kickoff") > AG.iso(now)) if led.height else led
     cur.write_csv(OUT / "current.csv")
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    if grade:                                # the added flags need nflverse; if they fail, the ledger above is already written and theirs stays as it was
+        try:
+            sides, left_out = added_sides(now, pool_of)
+            AD.graded(sides, pin, pw, now).write_csv(OUT / "extra_2026.csv")
+            pl.DataFrame(left_out, schema={"side_id": pl.Utf8, "why": pl.Utf8}).write_csv(OUT / "extra_unmatched_2026.csv")
+        except Exception as e:               # noqa: BLE001
+            print(f"::warning::rule S1, D1 and D2 were not added to Agreement this time: {type(e).__name__}: {e}")
     return summary
 
 

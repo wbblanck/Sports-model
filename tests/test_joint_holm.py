@@ -280,3 +280,10 @@ def test_double_rule_matches_the_registered_two_sided_interval_rule():
         r = _row(k, 17, v, B=4000); r["p_rule"] = "double"; rows.append(r)
     own = J.own_family_holm(rows)
     assert {k for k, (_, rej) in own.items() if rej} == {"T17.PA-B"}
+
+
+def test_note_j4_the_timeout_row_does_not_carry_any_other_rejection():
+    rows = J.load_ledger()
+    before = {r["id"] for r in J.joint_holm(rows) if r["reject"]}
+    after = {r["id"] for r in J.joint_holm([{**r, "p_reported": "1"} if r["id"] == "T18.B-timeouts" else r for r in rows]) if r["reject"]}
+    assert before - after == {"T18.B-timeouts"} and not after - before

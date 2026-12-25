@@ -1,0 +1,3443 @@
+{
+ "judged_betting_tests": [
+  "A-1.0|2025-2026|All",
+  "A-1.0|2025-2026|T1",
+  "B-1.2|2025-2026|All",
+  "B-1.2|2025-2026|T1",
+  "B-1.2 + game forecasts|2025-2026|All",
+  "B-1.2 + game forecasts|2025-2026|T1",
+  "CatBoost|2025-2026|All",
+  "CatBoost|2025-2026|T1",
+  "P1 projection|2025-2026|All",
+  "P1 projection|2025-2026|T1",
+  "R-props-1|2025-2026|All",
+  "R-props-1|2025-2026|T1",
+  "T-props-1|2025-2026|All",
+  "T-props-1|2025-2026|T1",
+  "T-props-2|2025-2026|All",
+  "T-props-2|2025-2026|T1",
+  "TabICLv2|2025-2026|All",
+  "TabICLv2|2025-2026|T1",
+  "average of every model|2025-2026|All",
+  "average of every model|2025-2026|T1",
+  "average of the 42 models|2025-2026|All",
+  "average of the 42 models|2025-2026|T1",
+  "bayes_od_v1|2025-2026|All",
+  "bayes_od_v1|2025-2026|T1",
+  "bias2|2025-2026|All",
+  "bias2|2025-2026|T1",
+  "blend_oa|2025-2026|All",
+  "blend_oa|2025-2026|T1",
+  "blend_rx|2025-2026|All",
+  "blend_rx|2025-2026|T1",
+  "blend_rx2|2025-2026|All",
+  "blend_rx2|2025-2026|T1",
+  "blend_rx3|2025-2026|All",
+  "blend_rx3|2025-2026|T1",
+  "blend_rxe3|2025-2026|All",
+  "blend_rxe3|2025-2026|T1",
+  "c1|2025-2026|All",
+  "c1|2025-2026|T1",
+  "c2|2025-2026|All",
+  "c2|2025-2026|T1",
+  "c3|2025-2026|All",
+  "c3|2025-2026|T1",
+  "c4|2025-2026|All",
+  "c4|2025-2026|T1",
+  "c5|2025-2026|All",
+  "c5|2025-2026|T1",
+  "c6|2025-2026|All",
+  "c6|2025-2026|T1",
+  "constant_v1|2025-2026|All",
+  "constant_v1|2025-2026|T1",
+  "constant_v1|2025-2026|TO",
+  "elo_v1|2025-2026|All",
+  "elo_v1|2025-2026|T1",
+  "kalman_gs_v1|2025-2026|All",
+  "kalman_gs_v1|2025-2026|T1",
+  "lgbm|2025-2026|All",
+  "lgbm|2025-2026|T1",
+  "mkt|2025-2026|All",
+  "mkt|2025-2026|T1",
+  "oa|2025-2026|All",
+  "oa|2025-2026|T1",
+  "oa_mkt|2025-2026|All",
+  "oa_mkt|2025-2026|T1",
+  "r_lgbm|2025-2026|All",
+  "r_lgbm|2025-2026|T1",
+  "r_lgbm_tft|2025-2026|All",
+  "r_lgbm_tft|2025-2026|T1",
+  "r_tft|2025-2026|All",
+  "r_tft|2025-2026|T1",
+  "recalibrated projection|2025-2026|All",
+  "recalibrated projection|2025-2026|T1",
+  "ridge_v1|2025-2026|All",
+  "ridge_v1|2025-2026|T1",
+  "ridge_v2|2025-2026|All",
+  "ridge_v2|2025-2026|T1",
+  "ridge_v2_open|2025-2026|All",
+  "ridge_v2_open|2025-2026|T1",
+  "ridge_v3|2025-2026|All",
+  "ridge_v3|2025-2026|T1",
+  "ridge_v3_int|2025-2026|All",
+  "ridge_v3_int|2025-2026|T1",
+  "stack_eq_v2|2025-2026|All",
+  "stack_eq_v2|2025-2026|T1",
+  "stack_v2|2025-2026|All",
+  "stack_v2|2025-2026|T1",
+  "tabpfn_v2|2025-2026|All",
+  "tabpfn_v2|2025-2026|T1",
+  "tft_v1|2025-2026|All",
+  "tft_v1|2025-2026|T1",
+  "w6|2025-2026|All",
+  "w6|2025-2026|T1",
+  "win10|2025-2026|All",
+  "win10|2025-2026|T1",
+  "wins|2025-2026|All",
+  "wins|2025-2026|T1",
+  "xgb_huber_oa|2025-2026|All",
+  "xgb_huber_oa|2025-2026|T1",
+  "xgb_v1|2025-2026|All",
+  "xgb_v1|2025-2026|T1",
+  "xgb_v2|2025-2026|All",
+  "xgb_v2|2025-2026|T1",
+  "xgb_v3|2025-2026|All",
+  "xgb_v3|2025-2026|T1",
+  "xgb_v3_deep|2025-2026|All",
+  "xgb_v3_deep|2025-2026|T1",
+  "xgb_v3_huber|2025-2026|All",
+  "xgb_v3_huber|2025-2026|T1",
+  "xgb_v3_huber_35|2025-2026|All",
+  "xgb_v3_huber_35|2025-2026|T1",
+  "xgb_v3_shallow|2025-2026|All",
+  "xgb_v3_shallow|2025-2026|T1"
+ ],
+ "factor": 4.161,
+ "judged_accuracy_tests": 55,
+ "smallest_detectable_accuracy_gap_at_most": 0.153,
+ "counts": {
+  "A-1.0|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 338,
+    "weeks": 22,
+    "smallest_detectable_return": 0.46
+   },
+   "T1": {
+    "bets_with_voids": 296,
+    "weeks": 22,
+    "smallest_detectable_return": 0.504
+   },
+   "TO": {
+    "bets_with_voids": 72,
+    "weeks": 21,
+    "smallest_detectable_return": 1.105
+   }
+  },
+  "A-1.0|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 303,
+    "weeks": 18,
+    "smallest_detectable_return": 0.483
+   },
+   "T1": {
+    "bets_with_voids": 266,
+    "weeks": 18,
+    "smallest_detectable_return": 0.53
+   },
+   "TO": {
+    "bets_with_voids": 67,
+    "weeks": 18,
+    "smallest_detectable_return": 1.127
+   }
+  },
+  "A-1.0|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 35,
+    "weeks": 4,
+    "smallest_detectable_return": 1.482
+   },
+   "T1": {
+    "bets_with_voids": 30,
+    "weeks": 4,
+    "smallest_detectable_return": 1.622
+   },
+   "TO": {
+    "bets_with_voids": 5,
+    "weeks": 3,
+    "smallest_detectable_return": 5.011
+   }
+  },
+  "B-1.2|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 269,
+    "weeks": 22,
+    "smallest_detectable_return": 0.519
+   },
+   "T1": {
+    "bets_with_voids": 222,
+    "weeks": 22,
+    "smallest_detectable_return": 0.593
+   },
+   "TO": {
+    "bets_with_voids": 62,
+    "weeks": 20,
+    "smallest_detectable_return": 1.194
+   }
+  },
+  "B-1.2|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 237,
+    "weeks": 18,
+    "smallest_detectable_return": 0.55
+   },
+   "T1": {
+    "bets_with_voids": 190,
+    "weeks": 18,
+    "smallest_detectable_return": 0.642
+   },
+   "TO": {
+    "bets_with_voids": 54,
+    "weeks": 17,
+    "smallest_detectable_return": 1.278
+   }
+  },
+  "B-1.2|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 32,
+    "weeks": 4,
+    "smallest_detectable_return": 1.552
+   },
+   "T1": {
+    "bets_with_voids": 32,
+    "weeks": 4,
+    "smallest_detectable_return": 1.552
+   },
+   "TO": {
+    "bets_with_voids": 8,
+    "weeks": 3,
+    "smallest_detectable_return": 3.354
+   }
+  },
+  "B-1.2 + game forecasts|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 245,
+    "weeks": 22,
+    "smallest_detectable_return": 0.552
+   },
+   "T1": {
+    "bets_with_voids": 205,
+    "weeks": 22,
+    "smallest_detectable_return": 0.624
+   },
+   "TO": {
+    "bets_with_voids": 62,
+    "weeks": 20,
+    "smallest_detectable_return": 1.193
+   }
+  },
+  "B-1.2 + game forecasts|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 212,
+    "weeks": 18,
+    "smallest_detectable_return": 0.594
+   },
+   "T1": {
+    "bets_with_voids": 176,
+    "weeks": 18,
+    "smallest_detectable_return": 0.674
+   },
+   "TO": {
+    "bets_with_voids": 55,
+    "weeks": 17,
+    "smallest_detectable_return": 1.259
+   }
+  },
+  "B-1.2 + game forecasts|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 33,
+    "weeks": 4,
+    "smallest_detectable_return": 1.505
+   },
+   "T1": {
+    "bets_with_voids": 29,
+    "weeks": 4,
+    "smallest_detectable_return": 1.651
+   },
+   "TO": {
+    "bets_with_voids": 7,
+    "weeks": 3,
+    "smallest_detectable_return": 3.702
+   }
+  },
+  "CatBoost|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 294,
+    "weeks": 22,
+    "smallest_detectable_return": 0.51
+   },
+   "T1": {
+    "bets_with_voids": 254,
+    "weeks": 22,
+    "smallest_detectable_return": 0.566
+   },
+   "TO": {
+    "bets_with_voids": 71,
+    "weeks": 21,
+    "smallest_detectable_return": 1.15
+   }
+  },
+  "CatBoost|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 260,
+    "weeks": 18,
+    "smallest_detectable_return": 0.539
+   },
+   "T1": {
+    "bets_with_voids": 222,
+    "weeks": 18,
+    "smallest_detectable_return": 0.603
+   },
+   "TO": {
+    "bets_with_voids": 62,
+    "weeks": 17,
+    "smallest_detectable_return": 1.224
+   }
+  },
+  "CatBoost|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 34,
+    "weeks": 4,
+    "smallest_detectable_return": 1.574
+   },
+   "T1": {
+    "bets_with_voids": 32,
+    "weeks": 4,
+    "smallest_detectable_return": 1.644
+   },
+   "TO": {
+    "bets_with_voids": 9,
+    "weeks": 4,
+    "smallest_detectable_return": 3.35
+   }
+  },
+  "P1 projection|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 370,
+    "weeks": 22,
+    "smallest_detectable_return": 0.377
+   },
+   "T1": {
+    "bets_with_voids": 330,
+    "weeks": 22,
+    "smallest_detectable_return": 0.407
+   },
+   "TO": {
+    "bets_with_voids": 67,
+    "weeks": 19,
+    "smallest_detectable_return": 0.998
+   }
+  },
+  "P1 projection|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 326,
+    "weeks": 18,
+    "smallest_detectable_return": 0.398
+   },
+   "T1": {
+    "bets_with_voids": 290,
+    "weeks": 18,
+    "smallest_detectable_return": 0.43
+   },
+   "TO": {
+    "bets_with_voids": 60,
+    "weeks": 16,
+    "smallest_detectable_return": 1.031
+   }
+  },
+  "P1 projection|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 44,
+    "weeks": 4,
+    "smallest_detectable_return": 1.166
+   },
+   "T1": {
+    "bets_with_voids": 40,
+    "weeks": 4,
+    "smallest_detectable_return": 1.255
+   },
+   "TO": {
+    "bets_with_voids": 7,
+    "weeks": 3,
+    "smallest_detectable_return": 3.626
+   }
+  },
+  "R-props-1|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 238,
+    "weeks": 22,
+    "smallest_detectable_return": 0.561
+   },
+   "T1": {
+    "bets_with_voids": 209,
+    "weeks": 22,
+    "smallest_detectable_return": 0.606
+   },
+   "TO": {
+    "bets_with_voids": 56,
+    "weeks": 17,
+    "smallest_detectable_return": 1.218
+   }
+  },
+  "R-props-1|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 211,
+    "weeks": 18,
+    "smallest_detectable_return": 0.593
+   },
+   "T1": {
+    "bets_with_voids": 184,
+    "weeks": 18,
+    "smallest_detectable_return": 0.645
+   },
+   "TO": {
+    "bets_with_voids": 50,
+    "weeks": 14,
+    "smallest_detectable_return": 1.27
+   }
+  },
+  "R-props-1|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 27,
+    "weeks": 4,
+    "smallest_detectable_return": 1.716
+   },
+   "T1": {
+    "bets_with_voids": 25,
+    "weeks": 4,
+    "smallest_detectable_return": 1.777
+   },
+   "TO": {
+    "bets_with_voids": 6,
+    "weeks": 3,
+    "smallest_detectable_return": 4.152
+   }
+  },
+  "T-props-1|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 157,
+    "weeks": 22,
+    "smallest_detectable_return": 0.547
+   },
+   "T1": {
+    "bets_with_voids": 136,
+    "weeks": 22,
+    "smallest_detectable_return": 0.6
+   },
+   "TO": {
+    "bets_with_voids": 26,
+    "weeks": 15,
+    "smallest_detectable_return": 1.666
+   }
+  },
+  "T-props-1|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 138,
+    "weeks": 18,
+    "smallest_detectable_return": 0.591
+   },
+   "T1": {
+    "bets_with_voids": 120,
+    "weeks": 18,
+    "smallest_detectable_return": 0.648
+   },
+   "TO": {
+    "bets_with_voids": 24,
+    "weeks": 13,
+    "smallest_detectable_return": 1.786
+   }
+  },
+  "T-props-1|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 19,
+    "weeks": 4,
+    "smallest_detectable_return": 1.429
+   },
+   "T1": {
+    "bets_with_voids": 16,
+    "weeks": 4,
+    "smallest_detectable_return": 1.555
+   },
+   "TO": {
+    "bets_with_voids": 2,
+    "weeks": 2,
+    "smallest_detectable_return": 3.17
+   }
+  },
+  "T-props-2|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 157,
+    "weeks": 22,
+    "smallest_detectable_return": 0.547
+   },
+   "T1": {
+    "bets_with_voids": 136,
+    "weeks": 22,
+    "smallest_detectable_return": 0.6
+   },
+   "TO": {
+    "bets_with_voids": 26,
+    "weeks": 15,
+    "smallest_detectable_return": 1.666
+   }
+  },
+  "T-props-2|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 138,
+    "weeks": 18,
+    "smallest_detectable_return": 0.591
+   },
+   "T1": {
+    "bets_with_voids": 120,
+    "weeks": 18,
+    "smallest_detectable_return": 0.648
+   },
+   "TO": {
+    "bets_with_voids": 24,
+    "weeks": 13,
+    "smallest_detectable_return": 1.786
+   }
+  },
+  "T-props-2|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 19,
+    "weeks": 4,
+    "smallest_detectable_return": 1.429
+   },
+   "T1": {
+    "bets_with_voids": 16,
+    "weeks": 4,
+    "smallest_detectable_return": 1.555
+   },
+   "TO": {
+    "bets_with_voids": 2,
+    "weeks": 2,
+    "smallest_detectable_return": 3.17
+   }
+  },
+  "TabICLv2|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 371,
+    "weeks": 22,
+    "smallest_detectable_return": 0.432
+   },
+   "T1": {
+    "bets_with_voids": 325,
+    "weeks": 22,
+    "smallest_detectable_return": 0.475
+   },
+   "TO": {
+    "bets_with_voids": 92,
+    "weeks": 22,
+    "smallest_detectable_return": 0.942
+   }
+  },
+  "TabICLv2|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 329,
+    "weeks": 18,
+    "smallest_detectable_return": 0.457
+   },
+   "T1": {
+    "bets_with_voids": 291,
+    "weeks": 18,
+    "smallest_detectable_return": 0.5
+   },
+   "TO": {
+    "bets_with_voids": 85,
+    "weeks": 18,
+    "smallest_detectable_return": 0.968
+   }
+  },
+  "TabICLv2|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 42,
+    "weeks": 4,
+    "smallest_detectable_return": 1.312
+   },
+   "T1": {
+    "bets_with_voids": 34,
+    "weeks": 4,
+    "smallest_detectable_return": 1.512
+   },
+   "TO": {
+    "bets_with_voids": 7,
+    "weeks": 4,
+    "smallest_detectable_return": 3.914
+   }
+  },
+  "average of every model|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 264,
+    "weeks": 22,
+    "smallest_detectable_return": 0.55
+   },
+   "T1": {
+    "bets_with_voids": 226,
+    "weeks": 22,
+    "smallest_detectable_return": 0.606
+   },
+   "TO": {
+    "bets_with_voids": 63,
+    "weeks": 17,
+    "smallest_detectable_return": 1.224
+   }
+  },
+  "average of every model|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 235,
+    "weeks": 18,
+    "smallest_detectable_return": 0.581
+   },
+   "T1": {
+    "bets_with_voids": 201,
+    "weeks": 18,
+    "smallest_detectable_return": 0.642
+   },
+   "TO": {
+    "bets_with_voids": 54,
+    "weeks": 13,
+    "smallest_detectable_return": 1.315
+   }
+  },
+  "average of every model|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 29,
+    "weeks": 4,
+    "smallest_detectable_return": 1.721
+   },
+   "T1": {
+    "bets_with_voids": 25,
+    "weeks": 4,
+    "smallest_detectable_return": 1.846
+   },
+   "TO": {
+    "bets_with_voids": 9,
+    "weeks": 4,
+    "smallest_detectable_return": 3.342
+   }
+  },
+  "average of the 42 models|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 264,
+    "weeks": 22,
+    "smallest_detectable_return": 0.549
+   },
+   "T1": {
+    "bets_with_voids": 227,
+    "weeks": 22,
+    "smallest_detectable_return": 0.605
+   },
+   "TO": {
+    "bets_with_voids": 62,
+    "weeks": 17,
+    "smallest_detectable_return": 1.236
+   }
+  },
+  "average of the 42 models|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 236,
+    "weeks": 18,
+    "smallest_detectable_return": 0.579
+   },
+   "T1": {
+    "bets_with_voids": 202,
+    "weeks": 18,
+    "smallest_detectable_return": 0.64
+   },
+   "TO": {
+    "bets_with_voids": 53,
+    "weeks": 13,
+    "smallest_detectable_return": 1.33
+   }
+  },
+  "average of the 42 models|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 28,
+    "weeks": 4,
+    "smallest_detectable_return": 1.734
+   },
+   "T1": {
+    "bets_with_voids": 25,
+    "weeks": 4,
+    "smallest_detectable_return": 1.846
+   },
+   "TO": {
+    "bets_with_voids": 9,
+    "weeks": 4,
+    "smallest_detectable_return": 3.342
+   }
+  },
+  "bayes_od_v1|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 294,
+    "weeks": 22,
+    "smallest_detectable_return": 0.506
+   },
+   "T1": {
+    "bets_with_voids": 271,
+    "weeks": 22,
+    "smallest_detectable_return": 0.533
+   },
+   "TO": {
+    "bets_with_voids": 70,
+    "weeks": 18,
+    "smallest_detectable_return": 1.095
+   }
+  },
+  "bayes_od_v1|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 252,
+    "weeks": 18,
+    "smallest_detectable_return": 0.545
+   },
+   "T1": {
+    "bets_with_voids": 232,
+    "weeks": 18,
+    "smallest_detectable_return": 0.575
+   },
+   "TO": {
+    "bets_with_voids": 59,
+    "weeks": 14,
+    "smallest_detectable_return": 1.186
+   }
+  },
+  "bayes_od_v1|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 42,
+    "weeks": 4,
+    "smallest_detectable_return": 1.363
+   },
+   "T1": {
+    "bets_with_voids": 39,
+    "weeks": 4,
+    "smallest_detectable_return": 1.419
+   },
+   "TO": {
+    "bets_with_voids": 11,
+    "weeks": 4,
+    "smallest_detectable_return": 2.846
+   }
+  },
+  "bias2|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 322,
+    "weeks": 22,
+    "smallest_detectable_return": 0.466
+   },
+   "T1": {
+    "bets_with_voids": 288,
+    "weeks": 22,
+    "smallest_detectable_return": 0.502
+   },
+   "TO": {
+    "bets_with_voids": 78,
+    "weeks": 20,
+    "smallest_detectable_return": 1.035
+   }
+  },
+  "bias2|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 284,
+    "weeks": 18,
+    "smallest_detectable_return": 0.496
+   },
+   "T1": {
+    "bets_with_voids": 253,
+    "weeks": 18,
+    "smallest_detectable_return": 0.536
+   },
+   "TO": {
+    "bets_with_voids": 70,
+    "weeks": 17,
+    "smallest_detectable_return": 1.084
+   }
+  },
+  "bias2|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 38,
+    "weeks": 4,
+    "smallest_detectable_return": 1.353
+   },
+   "T1": {
+    "bets_with_voids": 35,
+    "weeks": 4,
+    "smallest_detectable_return": 1.426
+   },
+   "TO": {
+    "bets_with_voids": 8,
+    "weeks": 3,
+    "smallest_detectable_return": 3.444
+   }
+  },
+  "blend_oa|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 281,
+    "weeks": 22,
+    "smallest_detectable_return": 0.532
+   },
+   "T1": {
+    "bets_with_voids": 249,
+    "weeks": 22,
+    "smallest_detectable_return": 0.574
+   },
+   "TO": {
+    "bets_with_voids": 73,
+    "weeks": 19,
+    "smallest_detectable_return": 1.117
+   }
+  },
+  "blend_oa|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 251,
+    "weeks": 18,
+    "smallest_detectable_return": 0.561
+   },
+   "T1": {
+    "bets_with_voids": 221,
+    "weeks": 18,
+    "smallest_detectable_return": 0.607
+   },
+   "TO": {
+    "bets_with_voids": 64,
+    "weeks": 15,
+    "smallest_detectable_return": 1.184
+   }
+  },
+  "blend_oa|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 30,
+    "weeks": 4,
+    "smallest_detectable_return": 1.67
+   },
+   "T1": {
+    "bets_with_voids": 28,
+    "weeks": 4,
+    "smallest_detectable_return": 1.746
+   },
+   "TO": {
+    "bets_with_voids": 9,
+    "weeks": 4,
+    "smallest_detectable_return": 3.342
+   }
+  },
+  "blend_rx|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 286,
+    "weeks": 22,
+    "smallest_detectable_return": 0.526
+   },
+   "T1": {
+    "bets_with_voids": 252,
+    "weeks": 22,
+    "smallest_detectable_return": 0.569
+   },
+   "TO": {
+    "bets_with_voids": 73,
+    "weeks": 20,
+    "smallest_detectable_return": 1.117
+   }
+  },
+  "blend_rx|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 256,
+    "weeks": 18,
+    "smallest_detectable_return": 0.554
+   },
+   "T1": {
+    "bets_with_voids": 224,
+    "weeks": 18,
+    "smallest_detectable_return": 0.602
+   },
+   "TO": {
+    "bets_with_voids": 64,
+    "weeks": 16,
+    "smallest_detectable_return": 1.185
+   }
+  },
+  "blend_rx|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 30,
+    "weeks": 4,
+    "smallest_detectable_return": 1.692
+   },
+   "T1": {
+    "bets_with_voids": 28,
+    "weeks": 4,
+    "smallest_detectable_return": 1.74
+   },
+   "TO": {
+    "bets_with_voids": 9,
+    "weeks": 4,
+    "smallest_detectable_return": 3.342
+   }
+  },
+  "blend_rx2|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 287,
+    "weeks": 22,
+    "smallest_detectable_return": 0.525
+   },
+   "T1": {
+    "bets_with_voids": 257,
+    "weeks": 22,
+    "smallest_detectable_return": 0.566
+   },
+   "TO": {
+    "bets_with_voids": 75,
+    "weeks": 20,
+    "smallest_detectable_return": 1.105
+   }
+  },
+  "blend_rx2|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 257,
+    "weeks": 18,
+    "smallest_detectable_return": 0.553
+   },
+   "T1": {
+    "bets_with_voids": 228,
+    "weeks": 18,
+    "smallest_detectable_return": 0.599
+   },
+   "TO": {
+    "bets_with_voids": 66,
+    "weeks": 16,
+    "smallest_detectable_return": 1.17
+   }
+  },
+  "blend_rx2|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 30,
+    "weeks": 4,
+    "smallest_detectable_return": 1.692
+   },
+   "T1": {
+    "bets_with_voids": 29,
+    "weeks": 4,
+    "smallest_detectable_return": 1.739
+   },
+   "TO": {
+    "bets_with_voids": 9,
+    "weeks": 4,
+    "smallest_detectable_return": 3.342
+   }
+  },
+  "blend_rx3|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 287,
+    "weeks": 22,
+    "smallest_detectable_return": 0.525
+   },
+   "T1": {
+    "bets_with_voids": 257,
+    "weeks": 22,
+    "smallest_detectable_return": 0.563
+   },
+   "TO": {
+    "bets_with_voids": 76,
+    "weeks": 20,
+    "smallest_detectable_return": 1.094
+   }
+  },
+  "blend_rx3|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 257,
+    "weeks": 18,
+    "smallest_detectable_return": 0.552
+   },
+   "T1": {
+    "bets_with_voids": 228,
+    "weeks": 18,
+    "smallest_detectable_return": 0.596
+   },
+   "TO": {
+    "bets_with_voids": 67,
+    "weeks": 16,
+    "smallest_detectable_return": 1.157
+   }
+  },
+  "blend_rx3|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 30,
+    "weeks": 4,
+    "smallest_detectable_return": 1.692
+   },
+   "T1": {
+    "bets_with_voids": 29,
+    "weeks": 4,
+    "smallest_detectable_return": 1.706
+   },
+   "TO": {
+    "bets_with_voids": 9,
+    "weeks": 4,
+    "smallest_detectable_return": 3.342
+   }
+  },
+  "blend_rxe3|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 308,
+    "weeks": 22,
+    "smallest_detectable_return": 0.507
+   },
+   "T1": {
+    "bets_with_voids": 276,
+    "weeks": 22,
+    "smallest_detectable_return": 0.543
+   },
+   "TO": {
+    "bets_with_voids": 76,
+    "weeks": 20,
+    "smallest_detectable_return": 1.088
+   }
+  },
+  "blend_rxe3|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 267,
+    "weeks": 18,
+    "smallest_detectable_return": 0.544
+   },
+   "T1": {
+    "bets_with_voids": 242,
+    "weeks": 18,
+    "smallest_detectable_return": 0.578
+   },
+   "TO": {
+    "bets_with_voids": 67,
+    "weeks": 16,
+    "smallest_detectable_return": 1.15
+   }
+  },
+  "blend_rxe3|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 41,
+    "weeks": 4,
+    "smallest_detectable_return": 1.412
+   },
+   "T1": {
+    "bets_with_voids": 34,
+    "weeks": 4,
+    "smallest_detectable_return": 1.581
+   },
+   "TO": {
+    "bets_with_voids": 9,
+    "weeks": 4,
+    "smallest_detectable_return": 3.342
+   }
+  },
+  "c1|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 312,
+    "weeks": 22,
+    "smallest_detectable_return": 0.501
+   },
+   "T1": {
+    "bets_with_voids": 283,
+    "weeks": 22,
+    "smallest_detectable_return": 0.533
+   },
+   "TO": {
+    "bets_with_voids": 79,
+    "weeks": 21,
+    "smallest_detectable_return": 1.072
+   }
+  },
+  "c1|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 296,
+    "weeks": 18,
+    "smallest_detectable_return": 0.513
+   },
+   "T1": {
+    "bets_with_voids": 269,
+    "weeks": 18,
+    "smallest_detectable_return": 0.545
+   },
+   "TO": {
+    "bets_with_voids": 75,
+    "weeks": 18,
+    "smallest_detectable_return": 1.092
+   }
+  },
+  "c1|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 16,
+    "weeks": 4,
+    "smallest_detectable_return": 2.332
+   },
+   "T1": {
+    "bets_with_voids": 14,
+    "weeks": 4,
+    "smallest_detectable_return": 2.581
+   },
+   "TO": {
+    "bets_with_voids": 4,
+    "weeks": 3,
+    "smallest_detectable_return": 5.378
+   }
+  },
+  "c2|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 309,
+    "weeks": 22,
+    "smallest_detectable_return": 0.505
+   },
+   "T1": {
+    "bets_with_voids": 289,
+    "weeks": 22,
+    "smallest_detectable_return": 0.528
+   },
+   "TO": {
+    "bets_with_voids": 79,
+    "weeks": 20,
+    "smallest_detectable_return": 1.081
+   }
+  },
+  "c2|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 300,
+    "weeks": 18,
+    "smallest_detectable_return": 0.509
+   },
+   "T1": {
+    "bets_with_voids": 282,
+    "weeks": 18,
+    "smallest_detectable_return": 0.531
+   },
+   "TO": {
+    "bets_with_voids": 77,
+    "weeks": 18,
+    "smallest_detectable_return": 1.085
+   }
+  },
+  "c2|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 9,
+    "weeks": 4,
+    "smallest_detectable_return": 3.53
+   },
+   "T1": {
+    "bets_with_voids": 7,
+    "weeks": 4,
+    "smallest_detectable_return": 4.264
+   },
+   "TO": {
+    "bets_with_voids": 2,
+    "weeks": 2,
+    "smallest_detectable_return": 8.901
+   }
+  },
+  "c3|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 333,
+    "weeks": 22,
+    "smallest_detectable_return": 0.476
+   },
+   "T1": {
+    "bets_with_voids": 308,
+    "weeks": 22,
+    "smallest_detectable_return": 0.501
+   },
+   "TO": {
+    "bets_with_voids": 85,
+    "weeks": 20,
+    "smallest_detectable_return": 1.003
+   }
+  },
+  "c3|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 322,
+    "weeks": 18,
+    "smallest_detectable_return": 0.482
+   },
+   "T1": {
+    "bets_with_voids": 298,
+    "weeks": 18,
+    "smallest_detectable_return": 0.506
+   },
+   "TO": {
+    "bets_with_voids": 82,
+    "weeks": 17,
+    "smallest_detectable_return": 1.016
+   }
+  },
+  "c3|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 11,
+    "weeks": 4,
+    "smallest_detectable_return": 2.979
+   },
+   "T1": {
+    "bets_with_voids": 10,
+    "weeks": 4,
+    "smallest_detectable_return": 3.209
+   },
+   "TO": {
+    "bets_with_voids": 3,
+    "weeks": 3,
+    "smallest_detectable_return": 6.072
+   }
+  },
+  "c4|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 274,
+    "weeks": 22,
+    "smallest_detectable_return": 0.551
+   },
+   "T1": {
+    "bets_with_voids": 249,
+    "weeks": 22,
+    "smallest_detectable_return": 0.589
+   },
+   "TO": {
+    "bets_with_voids": 67,
+    "weeks": 21,
+    "smallest_detectable_return": 1.211
+   }
+  },
+  "c4|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 239,
+    "weeks": 18,
+    "smallest_detectable_return": 0.589
+   },
+   "T1": {
+    "bets_with_voids": 218,
+    "weeks": 18,
+    "smallest_detectable_return": 0.627
+   },
+   "TO": {
+    "bets_with_voids": 60,
+    "weeks": 17,
+    "smallest_detectable_return": 1.269
+   }
+  },
+  "c4|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 35,
+    "weeks": 4,
+    "smallest_detectable_return": 1.571
+   },
+   "T1": {
+    "bets_with_voids": 31,
+    "weeks": 4,
+    "smallest_detectable_return": 1.724
+   },
+   "TO": {
+    "bets_with_voids": 7,
+    "weeks": 4,
+    "smallest_detectable_return": 4.004
+   }
+  },
+  "c5|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 274,
+    "weeks": 22,
+    "smallest_detectable_return": 0.547
+   },
+   "T1": {
+    "bets_with_voids": 246,
+    "weeks": 22,
+    "smallest_detectable_return": 0.587
+   },
+   "TO": {
+    "bets_with_voids": 70,
+    "weeks": 21,
+    "smallest_detectable_return": 1.168
+   }
+  },
+  "c5|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 243,
+    "weeks": 18,
+    "smallest_detectable_return": 0.578
+   },
+   "T1": {
+    "bets_with_voids": 220,
+    "weeks": 18,
+    "smallest_detectable_return": 0.619
+   },
+   "TO": {
+    "bets_with_voids": 62,
+    "weeks": 17,
+    "smallest_detectable_return": 1.233
+   }
+  },
+  "c5|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 31,
+    "weeks": 4,
+    "smallest_detectable_return": 1.668
+   },
+   "T1": {
+    "bets_with_voids": 26,
+    "weeks": 4,
+    "smallest_detectable_return": 1.869
+   },
+   "TO": {
+    "bets_with_voids": 8,
+    "weeks": 4,
+    "smallest_detectable_return": 3.623
+   }
+  },
+  "c6|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 291,
+    "weeks": 22,
+    "smallest_detectable_return": 0.526
+   },
+   "T1": {
+    "bets_with_voids": 264,
+    "weeks": 22,
+    "smallest_detectable_return": 0.56
+   },
+   "TO": {
+    "bets_with_voids": 75,
+    "weeks": 22,
+    "smallest_detectable_return": 1.12
+   }
+  },
+  "c6|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 269,
+    "weeks": 18,
+    "smallest_detectable_return": 0.544
+   },
+   "T1": {
+    "bets_with_voids": 244,
+    "weeks": 18,
+    "smallest_detectable_return": 0.58
+   },
+   "TO": {
+    "bets_with_voids": 70,
+    "weeks": 18,
+    "smallest_detectable_return": 1.147
+   }
+  },
+  "c6|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 22,
+    "weeks": 4,
+    "smallest_detectable_return": 2.032
+   },
+   "T1": {
+    "bets_with_voids": 20,
+    "weeks": 4,
+    "smallest_detectable_return": 2.115
+   },
+   "TO": {
+    "bets_with_voids": 5,
+    "weeks": 4,
+    "smallest_detectable_return": 4.933
+   }
+  },
+  "constant_v1|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 363,
+    "weeks": 22,
+    "smallest_detectable_return": 0.472
+   },
+   "T1": {
+    "bets_with_voids": 341,
+    "weeks": 22,
+    "smallest_detectable_return": 0.493
+   },
+   "TO": {
+    "bets_with_voids": 111,
+    "weeks": 22,
+    "smallest_detectable_return": 0.876
+   }
+  },
+  "constant_v1|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 308,
+    "weeks": 18,
+    "smallest_detectable_return": 0.513
+   },
+   "T1": {
+    "bets_with_voids": 286,
+    "weeks": 18,
+    "smallest_detectable_return": 0.541
+   },
+   "TO": {
+    "bets_with_voids": 96,
+    "weeks": 18,
+    "smallest_detectable_return": 0.941
+   }
+  },
+  "constant_v1|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 55,
+    "weeks": 4,
+    "smallest_detectable_return": 1.202
+   },
+   "T1": {
+    "bets_with_voids": 55,
+    "weeks": 4,
+    "smallest_detectable_return": 1.202
+   },
+   "TO": {
+    "bets_with_voids": 15,
+    "weeks": 4,
+    "smallest_detectable_return": 2.409
+   }
+  },
+  "elo_v1|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 334,
+    "weeks": 22,
+    "smallest_detectable_return": 0.474
+   },
+   "T1": {
+    "bets_with_voids": 306,
+    "weeks": 22,
+    "smallest_detectable_return": 0.504
+   },
+   "TO": {
+    "bets_with_voids": 82,
+    "weeks": 19,
+    "smallest_detectable_return": 1.008
+   }
+  },
+  "elo_v1|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 285,
+    "weeks": 18,
+    "smallest_detectable_return": 0.513
+   },
+   "T1": {
+    "bets_with_voids": 263,
+    "weeks": 18,
+    "smallest_detectable_return": 0.543
+   },
+   "TO": {
+    "bets_with_voids": 72,
+    "weeks": 15,
+    "smallest_detectable_return": 1.068
+   }
+  },
+  "elo_v1|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 49,
+    "weeks": 4,
+    "smallest_detectable_return": 1.246
+   },
+   "T1": {
+    "bets_with_voids": 43,
+    "weeks": 4,
+    "smallest_detectable_return": 1.353
+   },
+   "TO": {
+    "bets_with_voids": 10,
+    "weeks": 4,
+    "smallest_detectable_return": 3.034
+   }
+  },
+  "game_sim_props|2025-2026": {
+   "player_games": 2585,
+   "weeks": 22,
+   "All": {
+    "bets_with_voids": 292,
+    "weeks": 22,
+    "smallest_detectable_return": 0.489
+   },
+   "T1": {
+    "bets_with_voids": 248,
+    "weeks": 22,
+    "smallest_detectable_return": 0.545
+   },
+   "TO": {
+    "bets_with_voids": 62,
+    "weeks": 21,
+    "smallest_detectable_return": 1.17
+   }
+  },
+  "game_sim_props|2025": {
+   "player_games": 2426,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 253,
+    "weeks": 18,
+    "smallest_detectable_return": 0.527
+   },
+   "T1": {
+    "bets_with_voids": 217,
+    "weeks": 18,
+    "smallest_detectable_return": 0.582
+   },
+   "TO": {
+    "bets_with_voids": 54,
+    "weeks": 17,
+    "smallest_detectable_return": 1.243
+   }
+  },
+  "game_sim_props|2026": {
+   "player_games": 159,
+   "weeks": 4,
+   "All": {
+    "bets_with_voids": 39,
+    "weeks": 4,
+    "smallest_detectable_return": 1.313
+   },
+   "T1": {
+    "bets_with_voids": 31,
+    "weeks": 4,
+    "smallest_detectable_return": 1.549
+   },
+   "TO": {
+    "bets_with_voids": 8,
+    "weeks": 4,
+    "smallest_detectable_return": 3.442
+   }
+  },
+  "kalman_gs_v1|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 319,
+    "weeks": 22,
+    "smallest_detectable_return": 0.447
+   },
+   "T1": {
+    "bets_with_voids": 288,
+    "weeks": 22,
+    "smallest_detectable_return": 0.476
+   },
+   "TO": {
+    "bets_with_voids": 68,
+    "weeks": 18,
+    "smallest_detectable_return": 1.052
+   }
+  },
+  "kalman_gs_v1|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 282,
+    "weeks": 18,
+    "smallest_detectable_return": 0.474
+   },
+   "T1": {
+    "bets_with_voids": 254,
+    "weeks": 18,
+    "smallest_detectable_return": 0.506
+   },
+   "TO": {
+    "bets_with_voids": 62,
+    "weeks": 15,
+    "smallest_detectable_return": 1.085
+   }
+  },
+  "kalman_gs_v1|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 37,
+    "weeks": 4,
+    "smallest_detectable_return": 1.326
+   },
+   "T1": {
+    "bets_with_voids": 34,
+    "weeks": 4,
+    "smallest_detectable_return": 1.399
+   },
+   "TO": {
+    "bets_with_voids": 6,
+    "weeks": 3,
+    "smallest_detectable_return": 4.049
+   }
+  },
+  "lgbm|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 296,
+    "weeks": 22,
+    "smallest_detectable_return": 0.531
+   },
+   "T1": {
+    "bets_with_voids": 275,
+    "weeks": 22,
+    "smallest_detectable_return": 0.557
+   },
+   "TO": {
+    "bets_with_voids": 79,
+    "weeks": 22,
+    "smallest_detectable_return": 1.094
+   }
+  },
+  "lgbm|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 258,
+    "weeks": 18,
+    "smallest_detectable_return": 0.567
+   },
+   "T1": {
+    "bets_with_voids": 240,
+    "weeks": 18,
+    "smallest_detectable_return": 0.595
+   },
+   "TO": {
+    "bets_with_voids": 71,
+    "weeks": 18,
+    "smallest_detectable_return": 1.145
+   }
+  },
+  "lgbm|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 38,
+    "weeks": 4,
+    "smallest_detectable_return": 1.508
+   },
+   "T1": {
+    "bets_with_voids": 35,
+    "weeks": 4,
+    "smallest_detectable_return": 1.588
+   },
+   "TO": {
+    "bets_with_voids": 8,
+    "weeks": 4,
+    "smallest_detectable_return": 3.664
+   }
+  },
+  "mkt|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 307,
+    "weeks": 22,
+    "smallest_detectable_return": 0.484
+   },
+   "T1": {
+    "bets_with_voids": 275,
+    "weeks": 22,
+    "smallest_detectable_return": 0.52
+   },
+   "TO": {
+    "bets_with_voids": 72,
+    "weeks": 20,
+    "smallest_detectable_return": 1.097
+   }
+  },
+  "mkt|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 272,
+    "weeks": 18,
+    "smallest_detectable_return": 0.514
+   },
+   "T1": {
+    "bets_with_voids": 242,
+    "weeks": 18,
+    "smallest_detectable_return": 0.555
+   },
+   "TO": {
+    "bets_with_voids": 64,
+    "weeks": 17,
+    "smallest_detectable_return": 1.156
+   }
+  },
+  "mkt|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 35,
+    "weeks": 4,
+    "smallest_detectable_return": 1.426
+   },
+   "T1": {
+    "bets_with_voids": 33,
+    "weeks": 4,
+    "smallest_detectable_return": 1.493
+   },
+   "TO": {
+    "bets_with_voids": 8,
+    "weeks": 3,
+    "smallest_detectable_return": 3.444
+   }
+  },
+  "oa|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 304,
+    "weeks": 22,
+    "smallest_detectable_return": 0.485
+   },
+   "T1": {
+    "bets_with_voids": 272,
+    "weeks": 22,
+    "smallest_detectable_return": 0.523
+   },
+   "TO": {
+    "bets_with_voids": 73,
+    "weeks": 20,
+    "smallest_detectable_return": 1.08
+   }
+  },
+  "oa|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 268,
+    "weeks": 18,
+    "smallest_detectable_return": 0.517
+   },
+   "T1": {
+    "bets_with_voids": 240,
+    "weeks": 18,
+    "smallest_detectable_return": 0.559
+   },
+   "TO": {
+    "bets_with_voids": 65,
+    "weeks": 17,
+    "smallest_detectable_return": 1.137
+   }
+  },
+  "oa|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 36,
+    "weeks": 4,
+    "smallest_detectable_return": 1.391
+   },
+   "T1": {
+    "bets_with_voids": 32,
+    "weeks": 4,
+    "smallest_detectable_return": 1.493
+   },
+   "TO": {
+    "bets_with_voids": 8,
+    "weeks": 3,
+    "smallest_detectable_return": 3.444
+   }
+  },
+  "oa_mkt|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 309,
+    "weeks": 22,
+    "smallest_detectable_return": 0.481
+   },
+   "T1": {
+    "bets_with_voids": 276,
+    "weeks": 22,
+    "smallest_detectable_return": 0.52
+   },
+   "TO": {
+    "bets_with_voids": 75,
+    "weeks": 20,
+    "smallest_detectable_return": 1.063
+   }
+  },
+  "oa_mkt|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 274,
+    "weeks": 18,
+    "smallest_detectable_return": 0.511
+   },
+   "T1": {
+    "bets_with_voids": 245,
+    "weeks": 18,
+    "smallest_detectable_return": 0.552
+   },
+   "TO": {
+    "bets_with_voids": 67,
+    "weeks": 17,
+    "smallest_detectable_return": 1.117
+   }
+  },
+  "oa_mkt|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 35,
+    "weeks": 4,
+    "smallest_detectable_return": 1.433
+   },
+   "T1": {
+    "bets_with_voids": 31,
+    "weeks": 4,
+    "smallest_detectable_return": 1.551
+   },
+   "TO": {
+    "bets_with_voids": 8,
+    "weeks": 3,
+    "smallest_detectable_return": 3.444
+   }
+  },
+  "player_sim|2025-2026": {
+   "player_games": 2585,
+   "weeks": 22,
+   "All": {
+    "bets_with_voids": 316,
+    "weeks": 22,
+    "smallest_detectable_return": 0.453
+   },
+   "T1": {
+    "bets_with_voids": 277,
+    "weeks": 22,
+    "smallest_detectable_return": 0.493
+   },
+   "TO": {
+    "bets_with_voids": 64,
+    "weeks": 21,
+    "smallest_detectable_return": 1.105
+   }
+  },
+  "player_sim|2025": {
+   "player_games": 2426,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 279,
+    "weeks": 18,
+    "smallest_detectable_return": 0.481
+   },
+   "T1": {
+    "bets_with_voids": 244,
+    "weeks": 18,
+    "smallest_detectable_return": 0.523
+   },
+   "TO": {
+    "bets_with_voids": 54,
+    "weeks": 17,
+    "smallest_detectable_return": 1.196
+   }
+  },
+  "player_sim|2026": {
+   "player_games": 159,
+   "weeks": 4,
+   "All": {
+    "bets_with_voids": 37,
+    "weeks": 4,
+    "smallest_detectable_return": 1.351
+   },
+   "T1": {
+    "bets_with_voids": 33,
+    "weeks": 4,
+    "smallest_detectable_return": 1.473
+   },
+   "TO": {
+    "bets_with_voids": 10,
+    "weeks": 4,
+    "smallest_detectable_return": 2.88
+   }
+  },
+  "r_lgbm|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 296,
+    "weeks": 22,
+    "smallest_detectable_return": 0.519
+   },
+   "T1": {
+    "bets_with_voids": 272,
+    "weeks": 22,
+    "smallest_detectable_return": 0.549
+   },
+   "TO": {
+    "bets_with_voids": 77,
+    "weeks": 21,
+    "smallest_detectable_return": 1.09
+   }
+  },
+  "r_lgbm|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 263,
+    "weeks": 18,
+    "smallest_detectable_return": 0.549
+   },
+   "T1": {
+    "bets_with_voids": 241,
+    "weeks": 18,
+    "smallest_detectable_return": 0.581
+   },
+   "TO": {
+    "bets_with_voids": 68,
+    "weeks": 17,
+    "smallest_detectable_return": 1.152
+   }
+  },
+  "r_lgbm|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 33,
+    "weeks": 4,
+    "smallest_detectable_return": 1.605
+   },
+   "T1": {
+    "bets_with_voids": 31,
+    "weeks": 4,
+    "smallest_detectable_return": 1.658
+   },
+   "TO": {
+    "bets_with_voids": 9,
+    "weeks": 4,
+    "smallest_detectable_return": 3.342
+   }
+  },
+  "r_lgbm_tft|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 297,
+    "weeks": 22,
+    "smallest_detectable_return": 0.514
+   },
+   "T1": {
+    "bets_with_voids": 259,
+    "weeks": 22,
+    "smallest_detectable_return": 0.568
+   },
+   "TO": {
+    "bets_with_voids": 75,
+    "weeks": 21,
+    "smallest_detectable_return": 1.11
+   }
+  },
+  "r_lgbm_tft|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 264,
+    "weeks": 18,
+    "smallest_detectable_return": 0.543
+   },
+   "T1": {
+    "bets_with_voids": 228,
+    "weeks": 18,
+    "smallest_detectable_return": 0.603
+   },
+   "TO": {
+    "bets_with_voids": 66,
+    "weeks": 17,
+    "smallest_detectable_return": 1.176
+   }
+  },
+  "r_lgbm_tft|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 33,
+    "weeks": 4,
+    "smallest_detectable_return": 1.604
+   },
+   "T1": {
+    "bets_with_voids": 31,
+    "weeks": 4,
+    "smallest_detectable_return": 1.679
+   },
+   "TO": {
+    "bets_with_voids": 9,
+    "weeks": 4,
+    "smallest_detectable_return": 3.342
+   }
+  },
+  "r_tft|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 293,
+    "weeks": 22,
+    "smallest_detectable_return": 0.504
+   },
+   "T1": {
+    "bets_with_voids": 250,
+    "weeks": 22,
+    "smallest_detectable_return": 0.561
+   },
+   "TO": {
+    "bets_with_voids": 67,
+    "weeks": 18,
+    "smallest_detectable_return": 1.164
+   }
+  },
+  "r_tft|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 263,
+    "weeks": 18,
+    "smallest_detectable_return": 0.529
+   },
+   "T1": {
+    "bets_with_voids": 224,
+    "weeks": 18,
+    "smallest_detectable_return": 0.592
+   },
+   "TO": {
+    "bets_with_voids": 60,
+    "weeks": 15,
+    "smallest_detectable_return": 1.225
+   }
+  },
+  "r_tft|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 30,
+    "weeks": 4,
+    "smallest_detectable_return": 1.638
+   },
+   "T1": {
+    "bets_with_voids": 26,
+    "weeks": 4,
+    "smallest_detectable_return": 1.752
+   },
+   "TO": {
+    "bets_with_voids": 7,
+    "weeks": 3,
+    "smallest_detectable_return": 3.74
+   }
+  },
+  "recalibrated projection|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 241,
+    "weeks": 22,
+    "smallest_detectable_return": 0.506
+   },
+   "T1": {
+    "bets_with_voids": 213,
+    "weeks": 22,
+    "smallest_detectable_return": 0.556
+   },
+   "TO": {
+    "bets_with_voids": 46,
+    "weeks": 18,
+    "smallest_detectable_return": 1.292
+   }
+  },
+  "recalibrated projection|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 210,
+    "weeks": 18,
+    "smallest_detectable_return": 0.539
+   },
+   "T1": {
+    "bets_with_voids": 185,
+    "weeks": 18,
+    "smallest_detectable_return": 0.593
+   },
+   "TO": {
+    "bets_with_voids": 41,
+    "weeks": 15,
+    "smallest_detectable_return": 1.362
+   }
+  },
+  "recalibrated projection|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 31,
+    "weeks": 4,
+    "smallest_detectable_return": 1.473
+   },
+   "T1": {
+    "bets_with_voids": 28,
+    "weeks": 4,
+    "smallest_detectable_return": 1.586
+   },
+   "TO": {
+    "bets_with_voids": 5,
+    "weeks": 3,
+    "smallest_detectable_return": 4.073
+   }
+  },
+  "ridge_v1|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 312,
+    "weeks": 22,
+    "smallest_detectable_return": 0.48
+   },
+   "T1": {
+    "bets_with_voids": 281,
+    "weeks": 22,
+    "smallest_detectable_return": 0.514
+   },
+   "TO": {
+    "bets_with_voids": 72,
+    "weeks": 21,
+    "smallest_detectable_return": 1.091
+   }
+  },
+  "ridge_v1|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 271,
+    "weeks": 18,
+    "smallest_detectable_return": 0.514
+   },
+   "T1": {
+    "bets_with_voids": 244,
+    "weeks": 18,
+    "smallest_detectable_return": 0.552
+   },
+   "TO": {
+    "bets_with_voids": 64,
+    "weeks": 17,
+    "smallest_detectable_return": 1.143
+   }
+  },
+  "ridge_v1|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 41,
+    "weeks": 4,
+    "smallest_detectable_return": 1.338
+   },
+   "T1": {
+    "bets_with_voids": 37,
+    "weeks": 4,
+    "smallest_detectable_return": 1.419
+   },
+   "TO": {
+    "bets_with_voids": 8,
+    "weeks": 4,
+    "smallest_detectable_return": 3.592
+   }
+  },
+  "ridge_v2|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 319,
+    "weeks": 22,
+    "smallest_detectable_return": 0.47
+   },
+   "T1": {
+    "bets_with_voids": 281,
+    "weeks": 22,
+    "smallest_detectable_return": 0.515
+   },
+   "TO": {
+    "bets_with_voids": 74,
+    "weeks": 21,
+    "smallest_detectable_return": 1.08
+   }
+  },
+  "ridge_v2|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 274,
+    "weeks": 18,
+    "smallest_detectable_return": 0.509
+   },
+   "T1": {
+    "bets_with_voids": 244,
+    "weeks": 18,
+    "smallest_detectable_return": 0.553
+   },
+   "TO": {
+    "bets_with_voids": 63,
+    "weeks": 17,
+    "smallest_detectable_return": 1.164
+   }
+  },
+  "ridge_v2|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 45,
+    "weeks": 4,
+    "smallest_detectable_return": 1.233
+   },
+   "T1": {
+    "bets_with_voids": 37,
+    "weeks": 4,
+    "smallest_detectable_return": 1.4
+   },
+   "TO": {
+    "bets_with_voids": 11,
+    "weeks": 4,
+    "smallest_detectable_return": 2.899
+   }
+  },
+  "ridge_v2_open|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 319,
+    "weeks": 22,
+    "smallest_detectable_return": 0.47
+   },
+   "T1": {
+    "bets_with_voids": 281,
+    "weeks": 22,
+    "smallest_detectable_return": 0.515
+   },
+   "TO": {
+    "bets_with_voids": 74,
+    "weeks": 21,
+    "smallest_detectable_return": 1.08
+   }
+  },
+  "ridge_v2_open|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 274,
+    "weeks": 18,
+    "smallest_detectable_return": 0.509
+   },
+   "T1": {
+    "bets_with_voids": 244,
+    "weeks": 18,
+    "smallest_detectable_return": 0.553
+   },
+   "TO": {
+    "bets_with_voids": 63,
+    "weeks": 17,
+    "smallest_detectable_return": 1.164
+   }
+  },
+  "ridge_v2_open|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 45,
+    "weeks": 4,
+    "smallest_detectable_return": 1.233
+   },
+   "T1": {
+    "bets_with_voids": 37,
+    "weeks": 4,
+    "smallest_detectable_return": 1.4
+   },
+   "TO": {
+    "bets_with_voids": 11,
+    "weeks": 4,
+    "smallest_detectable_return": 2.899
+   }
+  },
+  "ridge_v3|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 311,
+    "weeks": 22,
+    "smallest_detectable_return": 0.478
+   },
+   "T1": {
+    "bets_with_voids": 277,
+    "weeks": 22,
+    "smallest_detectable_return": 0.518
+   },
+   "TO": {
+    "bets_with_voids": 74,
+    "weeks": 20,
+    "smallest_detectable_return": 1.07
+   }
+  },
+  "ridge_v3|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 277,
+    "weeks": 18,
+    "smallest_detectable_return": 0.507
+   },
+   "T1": {
+    "bets_with_voids": 246,
+    "weeks": 18,
+    "smallest_detectable_return": 0.55
+   },
+   "TO": {
+    "bets_with_voids": 66,
+    "weeks": 17,
+    "smallest_detectable_return": 1.125
+   }
+  },
+  "ridge_v3|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 34,
+    "weeks": 4,
+    "smallest_detectable_return": 1.436
+   },
+   "T1": {
+    "bets_with_voids": 31,
+    "weeks": 4,
+    "smallest_detectable_return": 1.527
+   },
+   "TO": {
+    "bets_with_voids": 8,
+    "weeks": 3,
+    "smallest_detectable_return": 3.444
+   }
+  },
+  "ridge_v3_int|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 307,
+    "weeks": 22,
+    "smallest_detectable_return": 0.483
+   },
+   "T1": {
+    "bets_with_voids": 279,
+    "weeks": 22,
+    "smallest_detectable_return": 0.516
+   },
+   "TO": {
+    "bets_with_voids": 76,
+    "weeks": 20,
+    "smallest_detectable_return": 1.057
+   }
+  },
+  "ridge_v3_int|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 273,
+    "weeks": 18,
+    "smallest_detectable_return": 0.513
+   },
+   "T1": {
+    "bets_with_voids": 248,
+    "weeks": 18,
+    "smallest_detectable_return": 0.548
+   },
+   "TO": {
+    "bets_with_voids": 68,
+    "weeks": 17,
+    "smallest_detectable_return": 1.109
+   }
+  },
+  "ridge_v3_int|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 34,
+    "weeks": 4,
+    "smallest_detectable_return": 1.436
+   },
+   "T1": {
+    "bets_with_voids": 31,
+    "weeks": 4,
+    "smallest_detectable_return": 1.542
+   },
+   "TO": {
+    "bets_with_voids": 8,
+    "weeks": 3,
+    "smallest_detectable_return": 3.444
+   }
+  },
+  "stack_eq_v2|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 308,
+    "weeks": 22,
+    "smallest_detectable_return": 0.495
+   },
+   "T1": {
+    "bets_with_voids": 268,
+    "weeks": 22,
+    "smallest_detectable_return": 0.541
+   },
+   "TO": {
+    "bets_with_voids": 65,
+    "weeks": 18,
+    "smallest_detectable_return": 1.177
+   }
+  },
+  "stack_eq_v2|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 269,
+    "weeks": 18,
+    "smallest_detectable_return": 0.527
+   },
+   "T1": {
+    "bets_with_voids": 234,
+    "weeks": 18,
+    "smallest_detectable_return": 0.577
+   },
+   "TO": {
+    "bets_with_voids": 57,
+    "weeks": 14,
+    "smallest_detectable_return": 1.243
+   }
+  },
+  "stack_eq_v2|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 39,
+    "weeks": 4,
+    "smallest_detectable_return": 1.424
+   },
+   "T1": {
+    "bets_with_voids": 34,
+    "weeks": 4,
+    "smallest_detectable_return": 1.551
+   },
+   "TO": {
+    "bets_with_voids": 8,
+    "weeks": 4,
+    "smallest_detectable_return": 3.603
+   }
+  },
+  "stack_v2|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 289,
+    "weeks": 22,
+    "smallest_detectable_return": 0.522
+   },
+   "T1": {
+    "bets_with_voids": 256,
+    "weeks": 22,
+    "smallest_detectable_return": 0.561
+   },
+   "TO": {
+    "bets_with_voids": 65,
+    "weeks": 20,
+    "smallest_detectable_return": 1.194
+   }
+  },
+  "stack_v2|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 254,
+    "weeks": 18,
+    "smallest_detectable_return": 0.554
+   },
+   "T1": {
+    "bets_with_voids": 226,
+    "weeks": 18,
+    "smallest_detectable_return": 0.594
+   },
+   "TO": {
+    "bets_with_voids": 57,
+    "weeks": 16,
+    "smallest_detectable_return": 1.264
+   }
+  },
+  "stack_v2|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 35,
+    "weeks": 4,
+    "smallest_detectable_return": 1.554
+   },
+   "T1": {
+    "bets_with_voids": 30,
+    "weeks": 4,
+    "smallest_detectable_return": 1.716
+   },
+   "TO": {
+    "bets_with_voids": 8,
+    "weeks": 4,
+    "smallest_detectable_return": 3.603
+   }
+  },
+  "tabpfn_v2|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 340,
+    "weeks": 21,
+    "smallest_detectable_return": 0.47
+   },
+   "T1": {
+    "bets_with_voids": 315,
+    "weeks": 21,
+    "smallest_detectable_return": 0.495
+   },
+   "TO": {
+    "bets_with_voids": 88,
+    "weeks": 18,
+    "smallest_detectable_return": 0.986
+   }
+  },
+  "tabpfn_v2|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 336,
+    "weeks": 18,
+    "smallest_detectable_return": 0.47
+   },
+   "T1": {
+    "bets_with_voids": 311,
+    "weeks": 18,
+    "smallest_detectable_return": 0.496
+   },
+   "TO": {
+    "bets_with_voids": 88,
+    "weeks": 18,
+    "smallest_detectable_return": 0.986
+   }
+  },
+  "tabpfn_v2|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 4,
+    "weeks": 3,
+    "smallest_detectable_return": 5.758
+   },
+   "T1": {
+    "bets_with_voids": 4,
+    "weeks": 3,
+    "smallest_detectable_return": 5.758
+   },
+   "TO": {
+    "bets_with_voids": 0,
+    "weeks": 0,
+    "smallest_detectable_return": null
+   }
+  },
+  "tft_v1|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 287,
+    "weeks": 22,
+    "smallest_detectable_return": 0.512
+   },
+   "T1": {
+    "bets_with_voids": 240,
+    "weeks": 22,
+    "smallest_detectable_return": 0.58
+   },
+   "TO": {
+    "bets_with_voids": 65,
+    "weeks": 19,
+    "smallest_detectable_return": 1.203
+   }
+  },
+  "tft_v1|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 252,
+    "weeks": 18,
+    "smallest_detectable_return": 0.543
+   },
+   "T1": {
+    "bets_with_voids": 212,
+    "weeks": 18,
+    "smallest_detectable_return": 0.614
+   },
+   "TO": {
+    "bets_with_voids": 58,
+    "weeks": 15,
+    "smallest_detectable_return": 1.263
+   }
+  },
+  "tft_v1|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 35,
+    "weeks": 4,
+    "smallest_detectable_return": 1.518
+   },
+   "T1": {
+    "bets_with_voids": 28,
+    "weeks": 4,
+    "smallest_detectable_return": 1.761
+   },
+   "TO": {
+    "bets_with_voids": 7,
+    "weeks": 4,
+    "smallest_detectable_return": 3.928
+   }
+  },
+  "w6|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 313,
+    "weeks": 22,
+    "smallest_detectable_return": 0.477
+   },
+   "T1": {
+    "bets_with_voids": 275,
+    "weeks": 22,
+    "smallest_detectable_return": 0.518
+   },
+   "TO": {
+    "bets_with_voids": 79,
+    "weeks": 19,
+    "smallest_detectable_return": 1.029
+   }
+  },
+  "w6|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 276,
+    "weeks": 18,
+    "smallest_detectable_return": 0.508
+   },
+   "T1": {
+    "bets_with_voids": 244,
+    "weeks": 18,
+    "smallest_detectable_return": 0.551
+   },
+   "TO": {
+    "bets_with_voids": 71,
+    "weeks": 16,
+    "smallest_detectable_return": 1.077
+   }
+  },
+  "w6|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 37,
+    "weeks": 4,
+    "smallest_detectable_return": 1.383
+   },
+   "T1": {
+    "bets_with_voids": 31,
+    "weeks": 4,
+    "smallest_detectable_return": 1.52
+   },
+   "TO": {
+    "bets_with_voids": 8,
+    "weeks": 3,
+    "smallest_detectable_return": 3.444
+   }
+  },
+  "win10|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 306,
+    "weeks": 22,
+    "smallest_detectable_return": 0.483
+   },
+   "T1": {
+    "bets_with_voids": 271,
+    "weeks": 22,
+    "smallest_detectable_return": 0.525
+   },
+   "TO": {
+    "bets_with_voids": 79,
+    "weeks": 21,
+    "smallest_detectable_return": 1.03
+   }
+  },
+  "win10|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 268,
+    "weeks": 18,
+    "smallest_detectable_return": 0.516
+   },
+   "T1": {
+    "bets_with_voids": 239,
+    "weeks": 18,
+    "smallest_detectable_return": 0.558
+   },
+   "TO": {
+    "bets_with_voids": 70,
+    "weeks": 17,
+    "smallest_detectable_return": 1.08
+   }
+  },
+  "win10|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 38,
+    "weeks": 4,
+    "smallest_detectable_return": 1.373
+   },
+   "T1": {
+    "bets_with_voids": 32,
+    "weeks": 4,
+    "smallest_detectable_return": 1.541
+   },
+   "TO": {
+    "bets_with_voids": 9,
+    "weeks": 4,
+    "smallest_detectable_return": 3.342
+   }
+  },
+  "wins|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 290,
+    "weeks": 22,
+    "smallest_detectable_return": 0.505
+   },
+   "T1": {
+    "bets_with_voids": 248,
+    "weeks": 22,
+    "smallest_detectable_return": 0.561
+   },
+   "TO": {
+    "bets_with_voids": 71,
+    "weeks": 20,
+    "smallest_detectable_return": 1.105
+   }
+  },
+  "wins|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 260,
+    "weeks": 18,
+    "smallest_detectable_return": 0.533
+   },
+   "T1": {
+    "bets_with_voids": 223,
+    "weeks": 18,
+    "smallest_detectable_return": 0.59
+   },
+   "TO": {
+    "bets_with_voids": 63,
+    "weeks": 17,
+    "smallest_detectable_return": 1.166
+   }
+  },
+  "wins|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 30,
+    "weeks": 4,
+    "smallest_detectable_return": 1.582
+   },
+   "T1": {
+    "bets_with_voids": 25,
+    "weeks": 4,
+    "smallest_detectable_return": 1.802
+   },
+   "TO": {
+    "bets_with_voids": 8,
+    "weeks": 3,
+    "smallest_detectable_return": 3.444
+   }
+  },
+  "xgb_huber_oa|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 278,
+    "weeks": 22,
+    "smallest_detectable_return": 0.549
+   },
+   "T1": {
+    "bets_with_voids": 252,
+    "weeks": 22,
+    "smallest_detectable_return": 0.586
+   },
+   "TO": {
+    "bets_with_voids": 69,
+    "weeks": 21,
+    "smallest_detectable_return": 1.186
+   }
+  },
+  "xgb_huber_oa|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 242,
+    "weeks": 18,
+    "smallest_detectable_return": 0.587
+   },
+   "T1": {
+    "bets_with_voids": 220,
+    "weeks": 18,
+    "smallest_detectable_return": 0.625
+   },
+   "TO": {
+    "bets_with_voids": 62,
+    "weeks": 17,
+    "smallest_detectable_return": 1.241
+   }
+  },
+  "xgb_huber_oa|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 36,
+    "weeks": 4,
+    "smallest_detectable_return": 1.545
+   },
+   "T1": {
+    "bets_with_voids": 32,
+    "weeks": 4,
+    "smallest_detectable_return": 1.691
+   },
+   "TO": {
+    "bets_with_voids": 7,
+    "weeks": 4,
+    "smallest_detectable_return": 4.004
+   }
+  },
+  "xgb_v1|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 285,
+    "weeks": 22,
+    "smallest_detectable_return": 0.54
+   },
+   "T1": {
+    "bets_with_voids": 249,
+    "weeks": 22,
+    "smallest_detectable_return": 0.589
+   },
+   "TO": {
+    "bets_with_voids": 67,
+    "weeks": 21,
+    "smallest_detectable_return": 1.21
+   }
+  },
+  "xgb_v1|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 248,
+    "weeks": 18,
+    "smallest_detectable_return": 0.577
+   },
+   "T1": {
+    "bets_with_voids": 217,
+    "weeks": 18,
+    "smallest_detectable_return": 0.629
+   },
+   "TO": {
+    "bets_with_voids": 60,
+    "weeks": 17,
+    "smallest_detectable_return": 1.268
+   }
+  },
+  "xgb_v1|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 37,
+    "weeks": 4,
+    "smallest_detectable_return": 1.522
+   },
+   "T1": {
+    "bets_with_voids": 32,
+    "weeks": 4,
+    "smallest_detectable_return": 1.682
+   },
+   "TO": {
+    "bets_with_voids": 7,
+    "weeks": 4,
+    "smallest_detectable_return": 4.004
+   }
+  },
+  "xgb_v2|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 282,
+    "weeks": 22,
+    "smallest_detectable_return": 0.544
+   },
+   "T1": {
+    "bets_with_voids": 255,
+    "weeks": 22,
+    "smallest_detectable_return": 0.582
+   },
+   "TO": {
+    "bets_with_voids": 69,
+    "weeks": 21,
+    "smallest_detectable_return": 1.19
+   }
+  },
+  "xgb_v2|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 247,
+    "weeks": 18,
+    "smallest_detectable_return": 0.579
+   },
+   "T1": {
+    "bets_with_voids": 222,
+    "weeks": 18,
+    "smallest_detectable_return": 0.623
+   },
+   "TO": {
+    "bets_with_voids": 62,
+    "weeks": 17,
+    "smallest_detectable_return": 1.245
+   }
+  },
+  "xgb_v2|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 35,
+    "weeks": 4,
+    "smallest_detectable_return": 1.581
+   },
+   "T1": {
+    "bets_with_voids": 33,
+    "weeks": 4,
+    "smallest_detectable_return": 1.641
+   },
+   "TO": {
+    "bets_with_voids": 7,
+    "weeks": 4,
+    "smallest_detectable_return": 4.004
+   }
+  },
+  "xgb_v3|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 283,
+    "weeks": 22,
+    "smallest_detectable_return": 0.543
+   },
+   "T1": {
+    "bets_with_voids": 255,
+    "weeks": 22,
+    "smallest_detectable_return": 0.581
+   },
+   "TO": {
+    "bets_with_voids": 70,
+    "weeks": 22,
+    "smallest_detectable_return": 1.176
+   }
+  },
+  "xgb_v3|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 246,
+    "weeks": 18,
+    "smallest_detectable_return": 0.582
+   },
+   "T1": {
+    "bets_with_voids": 221,
+    "weeks": 18,
+    "smallest_detectable_return": 0.623
+   },
+   "TO": {
+    "bets_with_voids": 62,
+    "weeks": 18,
+    "smallest_detectable_return": 1.242
+   }
+  },
+  "xgb_v3|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 37,
+    "weeks": 4,
+    "smallest_detectable_return": 1.519
+   },
+   "T1": {
+    "bets_with_voids": 34,
+    "weeks": 4,
+    "smallest_detectable_return": 1.613
+   },
+   "TO": {
+    "bets_with_voids": 8,
+    "weeks": 4,
+    "smallest_detectable_return": 3.623
+   }
+  },
+  "xgb_v3_deep|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 273,
+    "weeks": 22,
+    "smallest_detectable_return": 0.535
+   },
+   "T1": {
+    "bets_with_voids": 225,
+    "weeks": 22,
+    "smallest_detectable_return": 0.611
+   },
+   "TO": {
+    "bets_with_voids": 54,
+    "weeks": 19,
+    "smallest_detectable_return": 1.381
+   }
+  },
+  "xgb_v3_deep|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 244,
+    "weeks": 18,
+    "smallest_detectable_return": 0.561
+   },
+   "T1": {
+    "bets_with_voids": 203,
+    "weeks": 18,
+    "smallest_detectable_return": 0.637
+   },
+   "TO": {
+    "bets_with_voids": 49,
+    "weeks": 16,
+    "smallest_detectable_return": 1.432
+   }
+  },
+  "xgb_v3_deep|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 29,
+    "weeks": 4,
+    "smallest_detectable_return": 1.744
+   },
+   "T1": {
+    "bets_with_voids": 22,
+    "weeks": 4,
+    "smallest_detectable_return": 2.108
+   },
+   "TO": {
+    "bets_with_voids": 5,
+    "weeks": 3,
+    "smallest_detectable_return": 5.032
+   }
+  },
+  "xgb_v3_huber|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 277,
+    "weeks": 22,
+    "smallest_detectable_return": 0.55
+   },
+   "T1": {
+    "bets_with_voids": 249,
+    "weeks": 22,
+    "smallest_detectable_return": 0.59
+   },
+   "TO": {
+    "bets_with_voids": 68,
+    "weeks": 22,
+    "smallest_detectable_return": 1.197
+   }
+  },
+  "xgb_v3_huber|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 242,
+    "weeks": 18,
+    "smallest_detectable_return": 0.587
+   },
+   "T1": {
+    "bets_with_voids": 218,
+    "weeks": 18,
+    "smallest_detectable_return": 0.628
+   },
+   "TO": {
+    "bets_with_voids": 61,
+    "weeks": 18,
+    "smallest_detectable_return": 1.252
+   }
+  },
+  "xgb_v3_huber|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 35,
+    "weeks": 4,
+    "smallest_detectable_return": 1.581
+   },
+   "T1": {
+    "bets_with_voids": 31,
+    "weeks": 4,
+    "smallest_detectable_return": 1.724
+   },
+   "TO": {
+    "bets_with_voids": 7,
+    "weeks": 4,
+    "smallest_detectable_return": 4.004
+   }
+  },
+  "xgb_v3_huber_35|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 275,
+    "weeks": 22,
+    "smallest_detectable_return": 0.553
+   },
+   "T1": {
+    "bets_with_voids": 249,
+    "weeks": 22,
+    "smallest_detectable_return": 0.591
+   },
+   "TO": {
+    "bets_with_voids": 67,
+    "weeks": 20,
+    "smallest_detectable_return": 1.213
+   }
+  },
+  "xgb_v3_huber_35|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 240,
+    "weeks": 18,
+    "smallest_detectable_return": 0.59
+   },
+   "T1": {
+    "bets_with_voids": 218,
+    "weeks": 18,
+    "smallest_detectable_return": 0.629
+   },
+   "TO": {
+    "bets_with_voids": 61,
+    "weeks": 17,
+    "smallest_detectable_return": 1.258
+   }
+  },
+  "xgb_v3_huber_35|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 35,
+    "weeks": 4,
+    "smallest_detectable_return": 1.581
+   },
+   "T1": {
+    "bets_with_voids": 31,
+    "weeks": 4,
+    "smallest_detectable_return": 1.709
+   },
+   "TO": {
+    "bets_with_voids": 6,
+    "weeks": 3,
+    "smallest_detectable_return": 4.447
+   }
+  },
+  "xgb_v3_shallow|2025-2026": {
+   "player_games": 4921,
+   "weeks": 33,
+   "All": {
+    "bets_with_voids": 278,
+    "weeks": 22,
+    "smallest_detectable_return": 0.538
+   },
+   "T1": {
+    "bets_with_voids": 236,
+    "weeks": 22,
+    "smallest_detectable_return": 0.602
+   },
+   "TO": {
+    "bets_with_voids": 61,
+    "weeks": 19,
+    "smallest_detectable_return": 1.284
+   }
+  },
+  "xgb_v3_shallow|2025": {
+   "player_games": 2479,
+   "weeks": 18,
+   "All": {
+    "bets_with_voids": 246,
+    "weeks": 18,
+    "smallest_detectable_return": 0.569
+   },
+   "T1": {
+    "bets_with_voids": 208,
+    "weeks": 18,
+    "smallest_detectable_return": 0.638
+   },
+   "TO": {
+    "bets_with_voids": 54,
+    "weeks": 15,
+    "smallest_detectable_return": 1.354
+   }
+  },
+  "xgb_v3_shallow|2026": {
+   "player_games": 2442,
+   "weeks": 15,
+   "All": {
+    "bets_with_voids": 32,
+    "weeks": 4,
+    "smallest_detectable_return": 1.652
+   },
+   "T1": {
+    "bets_with_voids": 28,
+    "weeks": 4,
+    "smallest_detectable_return": 1.808
+   },
+   "TO": {
+    "bets_with_voids": 7,
+    "weeks": 4,
+    "smallest_detectable_return": 4.004
+   }
+  },
+  "TabFM|2025-2026": {
+   "player_games": 4595,
+   "weeks": 31,
+   "All": {
+    "bets_with_voids": 137,
+    "weeks": 21,
+    "smallest_detectable_return": 0.782
+   },
+   "T1": {
+    "bets_with_voids": 113,
+    "weeks": 21,
+    "smallest_detectable_return": 0.888
+   },
+   "TO": {
+    "bets_with_voids": 29,
+    "weeks": 17,
+    "smallest_detectable_return": 1.825
+   }
+  },
+  "TabFM|2025": {
+   "player_games": 2334,
+   "weeks": 17,
+   "All": {
+    "bets_with_voids": 121,
+    "weeks": 17,
+    "smallest_detectable_return": 0.818
+   },
+   "T1": {
+    "bets_with_voids": 98,
+    "weeks": 17,
+    "smallest_detectable_return": 0.944
+   },
+   "TO": {
+    "bets_with_voids": 23,
+    "weeks": 13,
+    "smallest_detectable_return": 1.993
+   }
+  },
+  "TabFM|2026": {
+   "player_games": 2261,
+   "weeks": 14,
+   "All": {
+    "bets_with_voids": 16,
+    "weeks": 4,
+    "smallest_detectable_return": 2.559
+   },
+   "T1": {
+    "bets_with_voids": 15,
+    "weeks": 4,
+    "smallest_detectable_return": 2.593
+   },
+   "TO": {
+    "bets_with_voids": 6,
+    "weeks": 4,
+    "smallest_detectable_return": 4.416
+   }
+  }
+ },
+ "matching": {
+  "markets": 10530,
+  "matched to a player": 9050,
+  "with a usable price": 8721
+ },
+ "sha256": {
+  "docs/edge_audit/anytime_td_kalshi.md": "357d7fb3070391ca5ffad9da868df2140ff7fc47519ecd8bde413f75bb926bab",
+  "scripts/edge_td_kalshi.py": "c8ad03996c482e17d1da9b51037e171af99f4f3ad2e78e64be7081a981b7c55b",
+  "scripts/edge_td_test.py": "100e5388a0f9363db858648aaa9af20c12392d0b15ab968289c24ea479426683",
+  "scripts/edge_td.py": "a307f1992e59735a122ac56b96fae3ccce54cd039cf6371bb313cc6967cad765",
+  "src/nflbet/audit/core.py": "9eb103ea82d2b758bd34fc717d970562e3fda2cee1added782eaee4410e8c52b",
+  "data/cache/edge_td_kalshi/candles.jsonl": "14b0018b8b2e1a39a63424355fd19122490e579b52f5f243b6da69bc7fc17620",
+  "data/cache/edge_td_kalshi/offers.parquet": "79816a04b010049f057ff1ac0591a529a16a27071433f7c5642ac6666d2b6f3e",
+  "data/cache/edge_td_kalshi/offers_with.parquet": "81ca2e57f18926a72e6b6c2bac8ea3a8a080f580796c02cee892a8bee2f2ea7e",
+  "data/cache/edge_td_kalshi/chances.parquet": "482c1a8195b3ac4d95eec90d4583a1662a2f7fa5c5a649cdcead15ff5253839f",
+  "data/cache/edge_td/tabfm.parquet": "33e232085e2a4323be73b54281df57d14a5b013baaa68a19a73882dfb6ce4637"
+ }
+}

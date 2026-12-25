@@ -1,0 +1,1736 @@
+strategy,model,seasons,p,p_holm,p_fdr,p_romano_wolf
+All totals,mh bias2,judged,0.489476,1.000000,0.934239,0.997200
+All totals,mh c1,judged,0.457926,1.000000,0.934239,0.995550
+All totals,mh c2,judged,0.273882,1.000000,0.934239,0.976801
+All totals,mh c3,judged,0.423164,1.000000,0.934239,0.993250
+All totals,mh c6,judged,0.433314,1.000000,0.934239,0.994300
+All totals,mh r_lgbm_tft,judged,0.298867,1.000000,0.934239,0.980951
+All totals,mh r_tft,judged,0.471816,1.000000,0.934239,0.996050
+All totals,mh tabpfn both,judged,0.382399,1.000000,0.934239,0.991300
+All totals,mh tabpfn line,judged,0.338301,1.000000,0.934239,0.987051
+All totals,mh tabpfn qb,judged,0.295570,1.000000,0.934239,0.980051
+All totals,mh tabpfn_v2,judged,0.214805,1.000000,0.934239,0.953502
+All totals,mh tft both,judged,0.765392,1.000000,0.934239,1.000000
+All totals,mh tft line,judged,0.556540,1.000000,0.934239,0.998050
+All totals,mh tft qb,judged,0.597088,1.000000,0.934239,0.998400
+All totals,mh tft_v1,judged,0.623860,1.000000,0.934239,0.998900
+All spreads,ats_rating,judged,0.775129,1.000000,0.934239,1.000000
+"Spread, off-key numbers (not 3 or 7)",ats_rating,judged,0.857965,1.000000,0.934239,1.000000
+All spreads,average of all models,judged,0.892626,1.000000,0.934239,1.000000
+All totals,average of all models,judged,0.260555,1.000000,0.934239,0.971601
+Total: model 1.5+ points past the line (simulator rule),average of all models,judged,0.476521,1.000000,0.934239,0.996300
+"Spread, off-key numbers (not 3 or 7)",average of all models,judged,0.890310,1.000000,0.934239,1.000000
+All spreads,elo,judged,0.440014,1.000000,0.934239,0.994800
+All totals,elo,judged,0.664872,1.000000,0.934239,0.999450
+Total overs,elo,judged,0.837284,1.000000,0.934239,1.000000
+Total: model 1.5+ points past the line (simulator rule),elo,judged,0.640654,1.000000,0.934239,0.999050
+Total: model 3+ points past the line,elo,judged,0.771261,1.000000,0.934239,1.000000
+"Spread, off-key numbers (not 3 or 7)",elo,judged,0.468214,1.000000,0.934239,0.995900
+All spreads,elo_market_start,judged,0.327852,1.000000,0.934239,0.985901
+"Spread, off-key numbers (not 3 or 7)",elo_market_start,judged,0.364430,1.000000,0.934239,0.990150
+All spreads,elo_qb_actual_starter,judged,0.157703,1.000000,0.934239,0.920954
+All totals,elo_qb_actual_starter,judged,0.635361,1.000000,0.934239,0.999000
+Total overs,elo_qb_actual_starter,judged,0.837284,1.000000,0.934239,1.000000
+Total: model 1.5+ points past the line (simulator rule),elo_qb_actual_starter,judged,0.667444,1.000000,0.934239,0.999500
+Total: model 3+ points past the line,elo_qb_actual_starter,judged,0.771261,1.000000,0.934239,1.000000
+"Spread, off-key numbers (not 3 or 7)",elo_qb_actual_starter,judged,0.204029,1.000000,0.934239,0.951652
+All spreads,elo_qb_expected_starter,judged,0.393707,1.000000,0.934239,0.991600
+All totals,elo_qb_expected_starter,judged,0.662224,1.000000,0.934239,0.999400
+Total overs,elo_qb_expected_starter,judged,0.837284,1.000000,0.934239,1.000000
+Total: model 1.5+ points past the line (simulator rule),elo_qb_expected_starter,judged,0.707152,1.000000,0.934239,0.999700
+Total: model 3+ points past the line,elo_qb_expected_starter,judged,0.771261,1.000000,0.934239,1.000000
+"Spread, off-key numbers (not 3 or 7)",elo_qb_expected_starter,judged,0.417890,1.000000,0.934239,0.992900
+All spreads,kalman,judged,0.514752,1.000000,0.934239,0.997900
+"Spread, off-key numbers (not 3 or 7)",kalman,judged,0.564611,1.000000,0.934239,0.998050
+All totals,mh bayes_od_v1,judged,0.553592,1.000000,0.934239,0.998050
+All totals,mh blend_oa,judged,0.437479,1.000000,0.934239,0.994750
+All totals,mh blend_rx,judged,0.288756,1.000000,0.934239,0.977951
+All totals,mh blend_rx2,judged,0.354961,1.000000,0.934239,0.988601
+All totals,mh blend_rx3,judged,0.453479,1.000000,0.934239,0.995250
+All totals,mh blend_rxe3,judged,0.316847,1.000000,0.934239,0.983601
+All totals,mh c1w,judged,0.536295,1.000000,0.934239,0.998050
+All totals,mh c2w,judged,0.466018,1.000000,0.934239,0.995900
+All totals,mh c3w,judged,0.491576,1.000000,0.934239,0.997250
+All totals,mh c4,judged,0.239256,1.000000,0.934239,0.965102
+All totals,mh c5,judged,0.325135,1.000000,0.934239,0.985151
+All totals,mh c6w,judged,0.399354,1.000000,0.934239,0.991900
+All totals,mh constant_v1,judged,0.743626,1.000000,0.934239,0.999950
+All totals,mh ebm,judged,0.310742,1.000000,0.934239,0.983451
+All totals,mh elo_v1,judged,0.564628,1.000000,0.934239,0.998050
+Total: model 1.5+ points past the line (simulator rule),mh elo_v1,judged,0.545231,1.000000,0.934239,0.998050
+All totals,mh huber both,judged,0.057446,1.000000,0.934239,0.678966
+All totals,mh huber line,judged,0.080328,1.000000,0.934239,0.773311
+All totals,mh huber qb,judged,0.081275,1.000000,0.934239,0.767062
+All totals,mh lgbm,judged,0.337779,1.000000,0.934239,0.987051
+All totals,mh lgbm both,judged,0.018984,1.000000,0.934239,0.410679
+All totals,mh lgbm line,judged,0.096859,1.000000,0.934239,0.809160
+All totals,mh lgbm qb,judged,0.042831,1.000000,0.934239,0.593920
+All totals,mh mkt,judged,0.737649,1.000000,0.934239,0.999950
+All totals,mh ngboost,judged,0.110544,1.000000,0.934239,0.842958
+All totals,mh oa,judged,0.676701,1.000000,0.934239,0.999550
+All totals,mh oa_mkt,judged,0.651272,1.000000,0.934239,0.999300
+All totals,mh r_lgbm,judged,0.347029,1.000000,0.934239,0.987601
+All totals,mh ridge both,judged,0.482055,1.000000,0.934239,0.996700
+All totals,mh ridge line,judged,0.596618,1.000000,0.934239,0.998400
+All totals,mh ridge qb,judged,0.187272,1.000000,0.934239,0.939053
+All totals,mh ridge_v1,judged,0.376333,1.000000,0.934239,0.991050
+All totals,mh ridge_v2,judged,0.273925,1.000000,0.934239,0.976451
+All totals,mh ridge_v3,judged,0.413865,1.000000,0.934239,0.992850
+All totals,mh ridge_v3_int,judged,0.165025,1.000000,0.934239,0.924004
+All totals,mh stack_v2,judged,0.081390,1.000000,0.934239,0.768912
+All spreads,mh tabpfn_v2_wk,judged,0.276974,1.000000,0.934239,0.977501
+All totals,mh tabpfn_v2_wk,judged,0.309434,1.000000,0.934239,0.983451
+Total overs,mh tabpfn_v2_wk,judged,0.767475,1.000000,0.934239,1.000000
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn_v2_wk,judged,0.387096,1.000000,0.934239,0.991600
+"Spread, off-key numbers (not 3 or 7)",mh tabpfn_v2_wk,judged,0.255508,1.000000,0.934239,0.971701
+All totals,mh w6,judged,0.237876,1.000000,0.934239,0.966052
+All totals,mh win10,judged,0.468689,1.000000,0.934239,0.995900
+All totals,mh wins,judged,0.485690,1.000000,0.934239,0.996850
+All totals,mh xgb both,judged,0.045025,1.000000,0.934239,0.617569
+All totals,mh xgb line,judged,0.087813,1.000000,0.934239,0.784461
+All totals,mh xgb qb,judged,0.071854,1.000000,0.934239,0.745913
+All totals,mh xgb refitted once a season,judged,0.051531,1.000000,0.934239,0.667717
+All totals,mh xgb_huber_oa,judged,0.294750,1.000000,0.934239,0.979401
+All totals,mh xgb_v1,judged,0.196840,1.000000,0.934239,0.945303
+All totals,mh xgb_v2,judged,0.036147,1.000000,0.934239,0.588921
+All totals,mh xgb_v3,judged,0.320787,1.000000,0.934239,0.984201
+All totals,mh xgb_v3_deep,judged,0.239249,1.000000,0.934239,0.966802
+All totals,mh xgb_v3_huber,judged,0.113430,1.000000,0.934239,0.842958
+All totals,mh xgb_v3_shallow,judged,0.297281,1.000000,0.934239,0.980501
+All spreads,ridge_rating,judged,0.870282,1.000000,0.934239,1.000000
+"Spread, off-key numbers (not 3 or 7)",ridge_rating,judged,0.858821,1.000000,0.934239,1.000000
+All spreads,ridge_v2 (Sports-model copy),judged,0.840928,1.000000,0.934239,1.000000
+All totals,ridge_v2 (Sports-model copy),judged,0.628115,1.000000,0.934239,0.998900
+Total overs,ridge_v2 (Sports-model copy),judged,0.947572,1.000000,0.953847,1.000000
+Total: model 1.5+ points past the line (simulator rule),ridge_v2 (Sports-model copy),judged,0.746989,1.000000,0.934239,0.999950
+"Spread, off-key numbers (not 3 or 7)",ridge_v2 (Sports-model copy),judged,0.847011,1.000000,0.934239,1.000000
+All spreads,score model: negative binomial,judged,0.449219,1.000000,0.934239,0.995250
+"Spread, off-key numbers (not 3 or 7)",score model: negative binomial,judged,0.525967,1.000000,0.934239,0.998050
+All spreads,score model: shared touchdowns,judged,0.409789,1.000000,0.934239,0.992850
+"Spread, off-key numbers (not 3 or 7)",score model: shared touchdowns,judged,0.440243,1.000000,0.934239,0.994800
+All spreads,score model: touchdowns and field goals,judged,0.241129,1.000000,0.934239,0.967452
+"Spread, off-key numbers (not 3 or 7)",score model: touchdowns and field goals,judged,0.286686,1.000000,0.934239,0.978251
+All totals,sim G2,judged,0.622356,1.000000,0.934239,0.998850
+All totals,sim G2 + Part A,judged,0.725827,1.000000,0.934239,0.999850
+All totals,sim G3,judged,0.537236,1.000000,0.934239,0.998050
+All totals,sim G3 + Part A,judged,0.700774,1.000000,0.934239,0.999700
+All totals,sim Step C engine,judged,0.807778,1.000000,0.934239,1.000000
+All totals,sim Step C engine + Part A,judged,0.714101,1.000000,0.934239,0.999850
+All totals,"sim Step C engine + Part A, 2025-centered",judged,0.565019,1.000000,0.934239,0.998050
+All totals,"sim Step C engine, 2025-centered",judged,0.642651,1.000000,0.934239,0.999050
+All spreads,sim special teams base,judged,0.955044,1.000000,0.955044,1.000000
+All totals,sim special teams base,judged,0.821925,1.000000,0.934239,1.000000
+Total: model 1.5+ points past the line (simulator rule),sim special teams base,judged,0.739681,1.000000,0.934239,0.999950
+All totals,sim special teams bundle,judged,0.727110,1.000000,0.934239,0.999850
+Total: model 1.5+ points past the line (simulator rule),sim special teams bundle,judged,0.929453,1.000000,0.948167,1.000000
+All totals,sim special teams fg,judged,0.575911,1.000000,0.934239,0.998050
+All totals,sim special teams ko,judged,0.620407,1.000000,0.934239,0.998750
+All totals,sim special teams punt,judged,0.579826,1.000000,0.934239,0.998050
+All totals,sim special teams step C base,judged,0.565019,1.000000,0.934239,0.998050
+All totals,sim special teams step C bundle,judged,0.570174,1.000000,0.934239,0.998050
+All totals,sim tempo B0,judged,0.820830,1.000000,0.934239,1.000000
+Total: model 1.5+ points past the line (simulator rule),sim tempo B0,judged,0.596572,1.000000,0.934239,0.998400
+All totals,sim tempo B0c,judged,0.704016,1.000000,0.934239,0.999700
+Total: model 1.5+ points past the line (simulator rule),sim tempo B0c,judged,0.718356,1.000000,0.934239,0.999750
+All spreads,sim tempo O1c,judged,0.888817,1.000000,0.934239,1.000000
+All totals,sim tempo O1c,judged,0.518943,1.000000,0.934239,0.997900
+Total: model 1.5+ points past the line (simulator rule),sim tempo O1c,judged,0.493882,1.000000,0.934239,0.997400
+All totals,sim tempo P1c,judged,0.758422,1.000000,0.934239,1.000000
+Total: model 1.5+ points past the line (simulator rule),sim tempo P1c,judged,0.849921,1.000000,0.934239,1.000000
+All totals,sim tempo T1,judged,0.795181,1.000000,0.934239,1.000000
+Total: model 1.5+ points past the line (simulator rule),sim tempo T1,judged,0.896463,1.000000,0.934239,1.000000
+All totals,sim tempo T1c,judged,0.871822,1.000000,0.934239,1.000000
+Total: model 1.5+ points past the line (simulator rule),sim tempo T1c,judged,0.928836,1.000000,0.948167,1.000000
+All spreads,sim tempo T2c,judged,0.761332,1.000000,0.934239,1.000000
+All totals,sim tempo T2c,judged,0.740093,1.000000,0.934239,0.999950
+Total: model 1.5+ points past the line (simulator rule),sim tempo T2c,judged,0.892227,1.000000,0.934239,1.000000
+All totals,sim tempo V1c,judged,0.907416,1.000000,0.938281,1.000000
+Total: model 1.5+ points past the line (simulator rule),sim tempo V1c,judged,0.769825,1.000000,0.934239,1.000000
+All spreads,xgb_margin,judged,0.897361,1.000000,0.934239,1.000000
+"Spread, off-key numbers (not 3 or 7)",xgb_margin,judged,0.857800,1.000000,0.934239,1.000000
+All spreads,two thirds of the models,judged,0.886307,1.000000,0.934239,1.000000
+All totals,two thirds of the models,judged,0.277535,1.000000,0.934239,0.977101
+"Spread, off-key numbers (not 3 or 7)",two thirds of the models,judged,0.936220,1.000000,0.948703,1.000000
+All spreads,mh bias2,all,0.135807,1.000000,0.282611,0.998050
+All totals,mh bias2,all,0.212709,1.000000,0.340597,0.999800
+Home sides,mh bias2,all,0.126603,1.000000,0.277487,0.997400
+Road sides,mh bias2,all,0.304440,1.000000,0.398618,1.000000
+Favorites,mh bias2,all,0.520253,1.000000,0.569737,1.000000
+Underdogs,mh bias2,all,0.073248,1.000000,0.254607,0.985251
+Total overs,mh bias2,all,0.275614,1.000000,0.380049,1.000000
+Total unders,mh bias2,all,0.355964,1.000000,0.436477,1.000000
+Spread: model 1+ points past the line,mh bias2,all,0.276624,1.000000,0.381110,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh bias2,all,0.093597,1.000000,0.262373,0.993050
+Spread: model 2.5+ points past the line,mh bias2,all,0.224966,1.000000,0.348114,0.999800
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh bias2,all,0.676893,1.000000,0.700341,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh bias2,all,0.637167,1.000000,0.663576,1.000000
+Spread: line moved 1+ away from the side,mh bias2,all,0.191994,1.000000,0.324803,0.999550
+Total: line moved 1+ away from the side,mh bias2,all,0.047709,1.000000,0.231386,0.960002
+Total: model 1.5+ points past the line (simulator rule),mh bias2,all,0.386719,1.000000,0.459247,1.000000
+Total: model 3+ points past the line,mh bias2,all,0.241741,1.000000,0.358198,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh bias2,all,0.012624,1.000000,0.224615,0.764812
+"Spread, three or more other books",mh bias2,all,0.212789,1.000000,0.340597,0.999800
+"Spread, off-key numbers (not 3 or 7)",mh bias2,all,0.344764,1.000000,0.429733,1.000000
+All spreads,mh c1,all,0.009782,1.000000,0.224615,0.696365
+All totals,mh c1,all,0.143621,1.000000,0.289297,0.998400
+Home sides,mh c1,all,0.019674,1.000000,0.224615,0.854707
+Road sides,mh c1,all,0.155997,1.000000,0.296451,0.999050
+Favorites,mh c1,all,0.073428,1.000000,0.254607,0.984301
+Underdogs,mh c1,all,0.032847,1.000000,0.224615,0.925854
+Total overs,mh c1,all,0.220729,1.000000,0.345270,0.999800
+Total unders,mh c1,all,0.288642,1.000000,0.388807,1.000000
+Spread: model 1+ points past the line,mh c1,all,0.033210,1.000000,0.224615,0.925204
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c1,all,0.150537,1.000000,0.294926,0.998600
+Spread: model 2.5+ points past the line,mh c1,all,0.112659,1.000000,0.273890,0.996200
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c1,all,0.215193,1.000000,0.340597,0.999800
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c1,all,0.139243,1.000000,0.284796,0.998250
+Spread: line moved 1+ away from the side,mh c1,all,0.029958,1.000000,0.224615,0.915804
+Total: line moved 1+ away from the side,mh c1,all,0.037075,1.000000,0.224615,0.932003
+Total: model 1.5+ points past the line (simulator rule),mh c1,all,0.080970,1.000000,0.254823,0.988801
+Total: model 3+ points past the line,mh c1,all,0.346102,1.000000,0.430722,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh c1,all,0.010922,1.000000,0.224615,0.744563
+"Spread, three or more other books",mh c1,all,0.005190,1.000000,0.224615,0.617619
+"Spread, off-key numbers (not 3 or 7)",mh c1,all,0.063029,1.000000,0.241528,0.980451
+All spreads,mh c2,all,0.078711,1.000000,0.254823,0.988901
+All totals,mh c2,all,0.038577,1.000000,0.224615,0.939553
+Home sides,mh c2,all,0.071221,1.000000,0.253354,0.985101
+Road sides,mh c2,all,0.340883,1.000000,0.427589,1.000000
+Favorites,mh c2,all,0.291799,1.000000,0.390356,1.000000
+Underdogs,mh c2,all,0.084901,1.000000,0.256865,0.991250
+Total overs,mh c2,all,0.132616,1.000000,0.280281,0.997900
+Total unders,mh c2,all,0.131877,1.000000,0.280032,0.997550
+Spread: model 1+ points past the line,mh c2,all,0.112624,1.000000,0.273890,0.996250
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c2,all,0.176334,1.000000,0.310842,0.999400
+Spread: model 2.5+ points past the line,mh c2,all,0.191036,1.000000,0.324133,0.999550
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c2,all,0.079676,1.000000,0.254823,0.989951
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c2,all,0.063574,1.000000,0.241528,0.981001
+Spread: line moved 1+ away from the side,mh c2,all,0.071938,1.000000,0.254367,0.984351
+Total: line moved 1+ away from the side,mh c2,all,0.008779,1.000000,0.224615,0.647968
+Total: model 1.5+ points past the line (simulator rule),mh c2,all,0.085207,1.000000,0.256865,0.990250
+Total: model 3+ points past the line,mh c2,all,0.430739,1.000000,0.494819,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh c2,all,0.026390,1.000000,0.224615,0.905205
+"Spread, off-key numbers (not 3 or 7)",mh c2,all,0.168841,1.000000,0.305409,0.999300
+All spreads,mh c3,all,0.012159,1.000000,0.224615,0.752262
+All totals,mh c3,all,0.288998,1.000000,0.388807,1.000000
+Home sides,mh c3,all,0.021959,1.000000,0.224615,0.877806
+Road sides,mh c3,all,0.167380,1.000000,0.304543,0.999300
+Favorites,mh c3,all,0.095010,1.000000,0.262373,0.993250
+Underdogs,mh c3,all,0.031824,1.000000,0.224615,0.924804
+Total overs,mh c3,all,0.206606,1.000000,0.337173,0.999800
+Total unders,mh c3,all,0.515020,1.000000,0.566164,1.000000
+Spread: model 1+ points past the line,mh c3,all,0.036798,1.000000,0.224615,0.938203
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c3,all,0.081735,1.000000,0.255202,0.989201
+Spread: model 2.5+ points past the line,mh c3,all,0.123414,1.000000,0.277487,0.997050
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c3,all,0.499590,1.000000,0.551885,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c3,all,0.460983,1.000000,0.520126,1.000000
+Spread: line moved 1+ away from the side,mh c3,all,0.074950,1.000000,0.254823,0.986951
+Total: line moved 1+ away from the side,mh c3,all,0.046815,1.000000,0.231386,0.957902
+Total: model 1.5+ points past the line (simulator rule),mh c3,all,0.136655,1.000000,0.282778,0.998100
+Total: model 3+ points past the line,mh c3,all,0.264757,1.000000,0.372543,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh c3,all,0.016693,1.000000,0.224615,0.824909
+"Spread, three or more other books",mh c3,all,0.011135,1.000000,0.224615,0.784911
+"Spread, off-key numbers (not 3 or 7)",mh c3,all,0.103057,1.000000,0.265798,0.995050
+All spreads,mh c6,all,0.034891,1.000000,0.224615,0.931203
+All totals,mh c6,all,0.043817,1.000000,0.226673,0.953152
+Home sides,mh c6,all,0.038194,1.000000,0.224615,0.943903
+Road sides,mh c6,all,0.249768,1.000000,0.361251,1.000000
+Underdogs,mh c6,all,0.048609,1.000000,0.231719,0.964702
+Total overs,mh c6,all,0.234379,1.000000,0.354367,1.000000
+Total unders,mh c6,all,0.086553,1.000000,0.257389,0.990700
+Spread: model 1+ points past the line,mh c6,all,0.076502,1.000000,0.254823,0.986651
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c6,all,0.116109,1.000000,0.274740,0.996250
+Spread: model 2.5+ points past the line,mh c6,all,0.141430,1.000000,0.286296,0.998200
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c6,all,0.144990,1.000000,0.290691,0.998500
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c6,all,0.061245,1.000000,0.241528,0.979851
+Spread: line moved 1+ away from the side,mh c6,all,0.041805,1.000000,0.224615,0.952102
+Total: line moved 1+ away from the side,mh c6,all,0.010191,1.000000,0.224615,0.685066
+Total: model 1.5+ points past the line (simulator rule),mh c6,all,0.068843,1.000000,0.249379,0.982501
+Total: model 3+ points past the line,mh c6,all,0.413159,1.000000,0.481259,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh c6,all,0.008296,1.000000,0.224615,0.682566
+"Spread, off-key numbers (not 3 or 7)",mh c6,all,0.109757,1.000000,0.272932,0.996150
+All spreads,mh r_lgbm_tft,all,0.091722,1.000000,0.260724,0.992750
+All totals,mh r_lgbm_tft,all,0.014283,1.000000,0.224615,0.781961
+Home sides,mh r_lgbm_tft,all,0.127606,1.000000,0.277487,0.997350
+Road sides,mh r_lgbm_tft,all,0.313796,1.000000,0.403640,1.000000
+Favorites,mh r_lgbm_tft,all,0.572719,1.000000,0.610926,1.000000
+Underdogs,mh r_lgbm_tft,all,0.062217,1.000000,0.241528,0.978701
+Total overs,mh r_lgbm_tft,all,0.215374,1.000000,0.340597,0.999800
+Total unders,mh r_lgbm_tft,all,0.054319,1.000000,0.240188,0.970601
+Spread: model 1+ points past the line,mh r_lgbm_tft,all,0.080826,1.000000,0.254823,0.988951
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh r_lgbm_tft,all,0.072662,1.000000,0.254607,0.983851
+Spread: model 2.5+ points past the line,mh r_lgbm_tft,all,0.075975,1.000000,0.254823,0.987051
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh r_lgbm_tft,all,0.469866,1.000000,0.527516,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh r_lgbm_tft,all,0.305093,1.000000,0.399080,1.000000
+Spread: line moved 1+ away from the side,mh r_lgbm_tft,all,0.144883,1.000000,0.290691,0.998400
+Total: line moved 1+ away from the side,mh r_lgbm_tft,all,0.017637,1.000000,0.224615,0.811259
+Total: model 1.5+ points past the line (simulator rule),mh r_lgbm_tft,all,0.051530,1.000000,0.236157,0.967852
+Total: model 3+ points past the line,mh r_lgbm_tft,all,0.351378,1.000000,0.433540,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh r_lgbm_tft,all,0.030202,1.000000,0.224615,0.920554
+"Spread, off-key numbers (not 3 or 7)",mh r_lgbm_tft,all,0.194673,1.000000,0.325759,0.999650
+All spreads,mh r_tft,all,0.100146,1.000000,0.264218,0.994400
+All totals,mh r_tft,all,0.041735,1.000000,0.224615,0.951052
+Home sides,mh r_tft,all,0.162774,1.000000,0.302786,0.999200
+Road sides,mh r_tft,all,0.213568,1.000000,0.340597,0.999800
+Favorites,mh r_tft,all,0.368553,1.000000,0.447214,1.000000
+Underdogs,mh r_tft,all,0.096755,1.000000,0.262373,0.993800
+Total overs,mh r_tft,all,0.189897,1.000000,0.323233,0.999550
+Total unders,mh r_tft,all,0.124375,1.000000,0.277487,0.997050
+Spread: model 1+ points past the line,mh r_tft,all,0.056807,1.000000,0.241528,0.973001
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh r_tft,all,0.077099,1.000000,0.254823,0.987251
+Spread: model 2.5+ points past the line,mh r_tft,all,0.038089,1.000000,0.224615,0.940203
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh r_tft,all,0.363223,1.000000,0.443281,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh r_tft,all,0.314523,1.000000,0.403640,1.000000
+Spread: line moved 1+ away from the side,mh r_tft,all,0.120025,1.000000,0.275362,0.996800
+Total: line moved 1+ away from the side,mh r_tft,all,0.026963,1.000000,0.224615,0.889856
+Total: model 1.5+ points past the line (simulator rule),mh r_tft,all,0.096840,1.000000,0.262373,0.993750
+Total: model 3+ points past the line,mh r_tft,all,0.215327,1.000000,0.340597,0.999800
+"Spread, outlier price: 3%+ better than the other books",mh r_tft,all,0.032422,1.000000,0.224615,0.924904
+"Spread, off-key numbers (not 3 or 7)",mh r_tft,all,0.169316,1.000000,0.305618,0.999300
+All spreads,mh tabpfn both,all,0.086439,1.000000,0.257389,0.991250
+All totals,mh tabpfn both,all,0.168263,1.000000,0.305108,0.999300
+Home sides,mh tabpfn both,all,0.153623,1.000000,0.296099,0.999100
+Road sides,mh tabpfn both,all,0.148179,1.000000,0.293209,0.998500
+Favorites,mh tabpfn both,all,0.247636,1.000000,0.360688,1.000000
+Underdogs,mh tabpfn both,all,0.088208,1.000000,0.257633,0.991550
+Total overs,mh tabpfn both,all,0.447948,1.000000,0.510880,1.000000
+Total unders,mh tabpfn both,all,0.223842,1.000000,0.347053,0.999800
+Spread: model 1+ points past the line,mh tabpfn both,all,0.040938,1.000000,0.224615,0.951702
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn both,all,0.047912,1.000000,0.231386,0.964852
+Spread: model 2.5+ points past the line,mh tabpfn both,all,0.136596,1.000000,0.282778,0.998200
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn both,all,0.201866,1.000000,0.333624,0.999800
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn both,all,0.126571,1.000000,0.277487,0.997350
+Spread: line moved 1+ away from the side,mh tabpfn both,all,0.124652,1.000000,0.277487,0.997100
+Total: line moved 1+ away from the side,mh tabpfn both,all,0.112585,1.000000,0.273890,0.996250
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn both,all,0.290070,1.000000,0.388807,1.000000
+Total: model 3+ points past the line,mh tabpfn both,all,0.099495,1.000000,0.263821,0.994400
+"Spread, outlier price: 3%+ better than the other books",mh tabpfn both,all,0.113784,1.000000,0.274001,0.996250
+"Spread, off-key numbers (not 3 or 7)",mh tabpfn both,all,0.257844,1.000000,0.366398,1.000000
+All spreads,mh tabpfn line,all,0.030777,1.000000,0.224615,0.920154
+All totals,mh tabpfn line,all,0.178735,1.000000,0.312438,0.999450
+Home sides,mh tabpfn line,all,0.063479,1.000000,0.241528,0.982151
+Road sides,mh tabpfn line,all,0.193078,1.000000,0.324845,0.999550
+Favorites,mh tabpfn line,all,0.190575,1.000000,0.324038,0.999550
+Underdogs,mh tabpfn line,all,0.061854,1.000000,0.241528,0.978551
+Total overs,mh tabpfn line,all,0.319074,1.000000,0.408322,1.000000
+Total unders,mh tabpfn line,all,0.307514,1.000000,0.400470,1.000000
+Spread: model 1+ points past the line,mh tabpfn line,all,0.252089,1.000000,0.362186,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn line,all,0.279605,1.000000,0.383548,1.000000
+Spread: model 2.5+ points past the line,mh tabpfn line,all,0.134407,1.000000,0.282151,0.998100
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn line,all,0.405751,1.000000,0.475802,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn line,all,0.458525,1.000000,0.518789,1.000000
+Spread: line moved 1+ away from the side,mh tabpfn line,all,0.130689,1.000000,0.279191,0.997550
+Total: line moved 1+ away from the side,mh tabpfn line,all,0.039122,1.000000,0.224615,0.938303
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn line,all,0.268929,1.000000,0.374419,1.000000
+Total: model 3+ points past the line,mh tabpfn line,all,0.296344,1.000000,0.392460,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh tabpfn line,all,0.037473,1.000000,0.224615,0.947553
+"Spread, off-key numbers (not 3 or 7)",mh tabpfn line,all,0.091784,1.000000,0.260724,0.993300
+All spreads,mh tabpfn qb,all,0.145801,1.000000,0.291786,0.998400
+All totals,mh tabpfn qb,all,0.035922,1.000000,0.224615,0.934053
+Home sides,mh tabpfn qb,all,0.154424,1.000000,0.296099,0.999100
+Road sides,mh tabpfn qb,all,0.243044,1.000000,0.358771,1.000000
+Favorites,mh tabpfn qb,all,0.166154,1.000000,0.303341,0.999300
+Underdogs,mh tabpfn qb,all,0.175594,1.000000,0.309883,0.999400
+Total overs,mh tabpfn qb,all,0.216905,1.000000,0.342120,0.999800
+Total unders,mh tabpfn qb,all,0.119335,1.000000,0.274975,0.996700
+Spread: model 1+ points past the line,mh tabpfn qb,all,0.031862,1.000000,0.224615,0.923654
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn qb,all,0.146528,1.000000,0.292334,0.998600
+Spread: model 2.5+ points past the line,mh tabpfn qb,all,0.080923,1.000000,0.254823,0.989751
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn qb,all,0.017659,1.000000,0.224615,0.813859
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn qb,all,0.046849,1.000000,0.231386,0.959202
+Spread: line moved 1+ away from the side,mh tabpfn qb,all,0.078598,1.000000,0.254823,0.988051
+Total: line moved 1+ away from the side,mh tabpfn qb,all,0.020506,1.000000,0.224615,0.843158
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn qb,all,0.150732,1.000000,0.294944,0.998700
+Total: model 3+ points past the line,mh tabpfn qb,all,0.249040,1.000000,0.361017,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh tabpfn qb,all,0.031325,1.000000,0.224615,0.923904
+"Spread, off-key numbers (not 3 or 7)",mh tabpfn qb,all,0.322367,1.000000,0.410875,1.000000
+All spreads,mh tabpfn_v2,all,0.017331,1.000000,0.224615,0.823009
+All totals,mh tabpfn_v2,all,0.102941,1.000000,0.265798,0.994600
+Home sides,mh tabpfn_v2,all,0.049493,1.000000,0.234224,0.967552
+Road sides,mh tabpfn_v2,all,0.153948,1.000000,0.296099,0.998900
+Favorites,mh tabpfn_v2,all,0.157188,1.000000,0.297670,0.999150
+Underdogs,mh tabpfn_v2,all,0.038536,1.000000,0.224615,0.944853
+Total overs,mh tabpfn_v2,all,0.085328,1.000000,0.256865,0.991100
+Total unders,mh tabpfn_v2,all,0.377027,1.000000,0.453176,1.000000
+Spread: model 1+ points past the line,mh tabpfn_v2,all,0.118204,1.000000,0.274975,0.996650
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn_v2,all,0.181648,1.000000,0.314950,0.999450
+Spread: model 2.5+ points past the line,mh tabpfn_v2,all,0.067706,1.000000,0.247718,0.983501
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tabpfn_v2,all,0.194024,1.000000,0.325614,0.999650
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tabpfn_v2,all,0.165643,1.000000,0.303341,0.999250
+Spread: line moved 1+ away from the side,mh tabpfn_v2,all,0.054876,1.000000,0.241302,0.971901
+Total: line moved 1+ away from the side,mh tabpfn_v2,all,0.010465,1.000000,0.224615,0.686266
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn_v2,all,0.111332,1.000000,0.273661,0.995750
+Total: model 3+ points past the line,mh tabpfn_v2,all,0.172701,1.000000,0.307520,0.999300
+"Spread, outlier price: 3%+ better than the other books",mh tabpfn_v2,all,0.023057,1.000000,0.224615,0.883256
+"Spread, off-key numbers (not 3 or 7)",mh tabpfn_v2,all,0.091093,1.000000,0.260724,0.993000
+All spreads,mh tft both,all,0.192145,1.000000,0.324803,0.999550
+All totals,mh tft both,all,0.061078,1.000000,0.241528,0.977901
+Home sides,mh tft both,all,0.126551,1.000000,0.277487,0.997300
+Road sides,mh tft both,all,0.467390,1.000000,0.525125,1.000000
+Favorites,mh tft both,all,0.277477,1.000000,0.381290,1.000000
+Underdogs,mh tft both,all,0.214747,1.000000,0.340597,0.999800
+Total overs,mh tft both,all,0.278517,1.000000,0.382388,1.000000
+Total unders,mh tft both,all,0.055367,1.000000,0.241528,0.973451
+Spread: model 1+ points past the line,mh tft both,all,0.009482,1.000000,0.224615,0.682716
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft both,all,0.013260,1.000000,0.224615,0.752812
+Spread: model 2.5+ points past the line,mh tft both,all,0.024577,1.000000,0.224615,0.867407
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft both,all,0.073986,1.000000,0.254607,0.985101
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft both,all,0.040135,1.000000,0.224615,0.946503
+Spread: line moved 1+ away from the side,mh tft both,all,0.056324,1.000000,0.241528,0.974601
+Total: line moved 1+ away from the side,mh tft both,all,0.016902,1.000000,0.224615,0.800710
+Total: model 1.5+ points past the line (simulator rule),mh tft both,all,0.045370,1.000000,0.230727,0.960452
+Total: model 3+ points past the line,mh tft both,all,0.277333,1.000000,0.381290,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh tft both,all,0.045996,1.000000,0.231386,0.958552
+"Spread, three or more other books",mh tft both,all,0.052933,1.000000,0.237751,0.975051
+"Spread, off-key numbers (not 3 or 7)",mh tft both,all,0.281339,1.000000,0.384028,1.000000
+All spreads,mh tft line,all,0.125613,1.000000,0.277487,0.997150
+All totals,mh tft line,all,0.029470,1.000000,0.224615,0.914504
+Home sides,mh tft line,all,0.090527,1.000000,0.260238,0.992700
+Road sides,mh tft line,all,0.470337,1.000000,0.527671,1.000000
+Favorites,mh tft line,all,0.334939,1.000000,0.422140,1.000000
+Underdogs,mh tft line,all,0.165044,1.000000,0.303341,0.999250
+Total overs,mh tft line,all,0.201169,1.000000,0.333107,0.999700
+Total unders,mh tft line,all,0.062992,1.000000,0.241528,0.981001
+Spread: model 1+ points past the line,mh tft line,all,0.083561,1.000000,0.256021,0.990050
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft line,all,0.042819,1.000000,0.224615,0.947553
+Spread: model 2.5+ points past the line,mh tft line,all,0.086474,1.000000,0.257389,0.991500
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft line,all,0.108227,1.000000,0.272678,0.995650
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft line,all,0.149288,1.000000,0.294073,0.998600
+Spread: line moved 1+ away from the side,mh tft line,all,0.119758,1.000000,0.275148,0.996800
+Total: line moved 1+ away from the side,mh tft line,all,0.013352,1.000000,0.224615,0.744213
+Total: model 1.5+ points past the line (simulator rule),mh tft line,all,0.096599,1.000000,0.262373,0.994400
+Total: model 3+ points past the line,mh tft line,all,0.616945,1.000000,0.647199,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh tft line,all,0.041487,1.000000,0.224615,0.952302
+"Spread, off-key numbers (not 3 or 7)",mh tft line,all,0.165340,1.000000,0.303341,0.999250
+All spreads,mh tft qb,all,0.402362,1.000000,0.474265,1.000000
+All totals,mh tft qb,all,0.034218,1.000000,0.224615,0.921704
+Home sides,mh tft qb,all,0.331883,1.000000,0.419625,1.000000
+Road sides,mh tft qb,all,0.543799,1.000000,0.586000,1.000000
+Favorites,mh tft qb,all,0.537091,1.000000,0.581699,1.000000
+Underdogs,mh tft qb,all,0.376126,1.000000,0.452664,1.000000
+Total overs,mh tft qb,all,0.223671,1.000000,0.347053,0.999800
+Total unders,mh tft qb,all,0.075972,1.000000,0.254823,0.986701
+Spread: model 1+ points past the line,mh tft qb,all,0.117561,1.000000,0.274975,0.996650
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft qb,all,0.047889,1.000000,0.231386,0.961652
+Spread: model 2.5+ points past the line,mh tft qb,all,0.370066,1.000000,0.448557,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft qb,all,0.383313,1.000000,0.457260,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft qb,all,0.230339,1.000000,0.351292,0.999900
+Spread: line moved 1+ away from the side,mh tft qb,all,0.230065,1.000000,0.351292,0.999900
+Total: line moved 1+ away from the side,mh tft qb,all,0.056632,1.000000,0.241528,0.971001
+Total: model 1.5+ points past the line (simulator rule),mh tft qb,all,0.092967,1.000000,0.261862,0.992900
+Total: model 3+ points past the line,mh tft qb,all,0.247358,1.000000,0.360688,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh tft qb,all,0.026634,1.000000,0.224615,0.900555
+"Spread, three or more other books",mh tft qb,all,0.139442,1.000000,0.284796,0.998200
+"Spread, off-key numbers (not 3 or 7)",mh tft qb,all,0.535065,1.000000,0.580540,1.000000
+All spreads,mh tft_v1,all,0.450349,1.000000,0.512879,1.000000
+All totals,mh tft_v1,all,0.056310,1.000000,0.241528,0.975151
+Home sides,mh tft_v1,all,0.400677,1.000000,0.472984,1.000000
+Road sides,mh tft_v1,all,0.459386,1.000000,0.519063,1.000000
+Favorites,mh tft_v1,all,0.744418,1.000000,0.760758,1.000000
+Underdogs,mh tft_v1,all,0.235887,1.000000,0.355627,1.000000
+Total overs,mh tft_v1,all,0.181275,1.000000,0.314647,0.999450
+Total unders,mh tft_v1,all,0.135860,1.000000,0.282611,0.998100
+Spread: model 1+ points past the line,mh tft_v1,all,0.217521,1.000000,0.342282,0.999800
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tft_v1,all,0.223251,1.000000,0.346817,0.999800
+Spread: model 2.5+ points past the line,mh tft_v1,all,0.146650,1.000000,0.292334,0.998400
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh tft_v1,all,0.266922,1.000000,0.373596,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh tft_v1,all,0.229728,1.000000,0.351292,0.999900
+Spread: line moved 1+ away from the side,mh tft_v1,all,0.098285,1.000000,0.262373,0.994400
+Total: line moved 1+ away from the side,mh tft_v1,all,0.029866,1.000000,0.224615,0.905205
+Total: model 1.5+ points past the line (simulator rule),mh tft_v1,all,0.052769,1.000000,0.237751,0.970601
+Total: model 3+ points past the line,mh tft_v1,all,0.210329,1.000000,0.340092,0.999800
+"Spread, outlier price: 3%+ better than the other books",mh tft_v1,all,0.030201,1.000000,0.224615,0.914154
+"Spread, three or more other books",mh tft_v1,all,0.031697,1.000000,0.224615,0.930053
+"Spread, off-key numbers (not 3 or 7)",mh tft_v1,all,0.603141,1.000000,0.635244,1.000000
+All spreads,"mh bias2 + market, weighted on earlier seasons",all,0.409475,1.000000,0.478375,1.000000
+All spreads,"mh c1 + market, weighted on earlier seasons",all,0.340177,1.000000,0.427043,1.000000
+All spreads,"mh c2 + market, weighted on earlier seasons",all,0.310474,1.000000,0.401838,1.000000
+All spreads,"mh c3 + market, weighted on earlier seasons",all,0.370924,1.000000,0.449253,1.000000
+All spreads,"mh c6 + market, weighted on earlier seasons",all,0.380661,1.000000,0.455125,1.000000
+All spreads,"mh r_lgbm_tft + market, weighted on earlier seasons",all,0.349994,1.000000,0.432270,1.000000
+All spreads,"mh r_tft + market, weighted on earlier seasons",all,0.406185,1.000000,0.475802,1.000000
+All spreads,"mh tabpfn both + market, weighted on earlier seasons",all,0.383881,1.000000,0.457594,1.000000
+All spreads,"mh tabpfn line + market, weighted on earlier seasons",all,0.535794,1.000000,0.580933,1.000000
+All spreads,"mh tabpfn qb + market, weighted on earlier seasons",all,0.349700,1.000000,0.432270,1.000000
+All spreads,"mh tabpfn_v2 + market, weighted on earlier seasons",all,0.320173,1.000000,0.409290,1.000000
+All spreads,"mh tft both + market, weighted on earlier seasons",all,0.494272,1.000000,0.547156,1.000000
+All spreads,"mh tft line + market, weighted on earlier seasons",all,0.357269,1.000000,0.437061,1.000000
+All spreads,"mh tft qb + market, weighted on earlier seasons",all,0.818005,1.000000,0.823729,1.000000
+All spreads,"mh tft_v1 + market, weighted on earlier seasons",all,0.717754,1.000000,0.735408,1.000000
+All spreads,ats_rating,all,0.297788,1.000000,0.392460,1.000000
+Home sides,ats_rating,all,0.250114,1.000000,0.361251,1.000000
+Road sides,ats_rating,all,0.510980,1.000000,0.562505,1.000000
+Underdogs,ats_rating,all,0.219505,1.000000,0.344719,0.999800
+Spread: model 1+ points past the line,ats_rating,all,0.520790,1.000000,0.569737,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",ats_rating,all,0.772532,1.000000,0.785432,1.000000
+Spread: model 2.5+ points past the line,ats_rating,all,0.672587,1.000000,0.697091,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),ats_rating,all,0.226414,1.000000,0.349254,0.999900
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),ats_rating,all,0.462125,1.000000,0.520672,1.000000
+Spread: line moved 1+ away from the side,ats_rating,all,0.074825,1.000000,0.254823,0.986651
+"Spread, outlier price: 3%+ better than the other books",ats_rating,all,0.148167,1.000000,0.293209,0.998400
+"Spread, three or more other books",ats_rating,all,0.152772,1.000000,0.295439,0.999150
+"Spread, off-key numbers (not 3 or 7)",ats_rating,all,0.538199,1.000000,0.582344,1.000000
+All spreads,average of all models,all,0.063668,1.000000,0.241528,0.978401
+All totals,average of all models,all,0.017210,1.000000,0.224615,0.794960
+Home sides,average of all models,all,0.146099,1.000000,0.292013,0.998400
+Road sides,average of all models,all,0.209853,1.000000,0.339939,0.999800
+Favorites,average of all models,all,0.292091,1.000000,0.390356,1.000000
+Underdogs,average of all models,all,0.103709,1.000000,0.265987,0.994600
+Total overs,average of all models,all,0.164175,1.000000,0.302998,0.999200
+Total unders,average of all models,all,0.064364,1.000000,0.242590,0.979651
+Spread: model 1+ points past the line,average of all models,all,0.159596,1.000000,0.299337,0.999150
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",average of all models,all,0.226702,1.000000,0.349254,0.999850
+Spread: model 2.5+ points past the line,average of all models,all,0.212672,1.000000,0.340597,0.999800
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),average of all models,all,0.397776,1.000000,0.470260,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),average of all models,all,0.296263,1.000000,0.392460,1.000000
+Spread: line moved 1+ away from the side,average of all models,all,0.140516,1.000000,0.285840,0.998200
+Total: line moved 1+ away from the side,average of all models,all,0.011230,1.000000,0.224615,0.714664
+Total: model 1.5+ points past the line (simulator rule),average of all models,all,0.071988,1.000000,0.254367,0.982951
+Total: model 3+ points past the line,average of all models,all,0.641561,1.000000,0.667712,1.000000
+"Spread, outlier price: 3%+ better than the other books",average of all models,all,0.025462,1.000000,0.224615,0.869207
+"Spread, three or more other books",average of all models,all,0.014582,1.000000,0.224615,0.807310
+"Spread, off-key numbers (not 3 or 7)",average of all models,all,0.226462,1.000000,0.349254,0.999850
+All spreads,elo,all,0.020402,1.000000,0.224615,0.841258
+All totals,elo,all,0.254130,1.000000,0.363403,1.000000
+Home sides,elo,all,0.038717,1.000000,0.224615,0.941453
+Road sides,elo,all,0.166804,1.000000,0.303856,0.999250
+Favorites,elo,all,0.213956,1.000000,0.340597,0.999800
+Underdogs,elo,all,0.029121,1.000000,0.224615,0.904705
+Total overs,elo,all,0.539325,1.000000,0.583163,1.000000
+Total unders,elo,all,0.245827,1.000000,0.360004,1.000000
+Spread: model 1+ points past the line,elo,all,0.134926,1.000000,0.282151,0.997900
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",elo,all,0.130346,1.000000,0.279191,0.997300
+Spread: model 2.5+ points past the line,elo,all,0.158491,1.000000,0.298797,0.999150
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),elo,all,0.271989,1.000000,0.376791,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),elo,all,0.289741,1.000000,0.388807,1.000000
+Spread: line moved 1+ away from the side,elo,all,0.089843,1.000000,0.260003,0.992100
+Total: line moved 1+ away from the side,elo,all,0.152548,1.000000,0.295439,0.998700
+Total: model 1.5+ points past the line (simulator rule),elo,all,0.599009,1.000000,0.632576,1.000000
+Total: model 3+ points past the line,elo,all,0.774937,1.000000,0.786867,1.000000
+"Spread, outlier price: 3%+ better than the other books",elo,all,0.008354,1.000000,0.224615,0.659067
+"Total, outlier price: 3%+ better than the other books",elo,all,0.411925,1.000000,0.480175,1.000000
+"Spread, three or more other books",elo,all,0.003428,1.000000,0.224615,0.434778
+"Spread, off-key numbers (not 3 or 7)",elo,all,0.125718,1.000000,0.277487,0.997200
+All spreads,elo_market_start,all,0.020221,1.000000,0.224615,0.843408
+Home sides,elo_market_start,all,0.024697,1.000000,0.224615,0.876956
+Road sides,elo_market_start,all,0.244633,1.000000,0.359567,1.000000
+Favorites,elo_market_start,all,0.182076,1.000000,0.315345,0.999450
+Underdogs,elo_market_start,all,0.048115,1.000000,0.231507,0.960652
+Spread: model 1+ points past the line,elo_market_start,all,0.066185,1.000000,0.245093,0.981001
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",elo_market_start,all,0.029704,1.000000,0.224615,0.901055
+Spread: model 2.5+ points past the line,elo_market_start,all,0.248350,1.000000,0.360769,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),elo_market_start,all,0.148159,1.000000,0.293209,0.998600
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),elo_market_start,all,0.118788,1.000000,0.274975,0.996650
+Spread: line moved 1+ away from the side,elo_market_start,all,0.042107,1.000000,0.224615,0.954202
+"Spread, outlier price: 3%+ better than the other books",elo_market_start,all,0.000929,1.000000,0.224615,0.250037
+"Spread, three or more other books",elo_market_start,all,0.007395,1.000000,0.224615,0.605370
+"Spread, off-key numbers (not 3 or 7)",elo_market_start,all,0.063777,1.000000,0.241528,0.980551
+All spreads,elo_qb_actual_starter,all,0.017820,1.000000,0.224615,0.822109
+All totals,elo_qb_actual_starter,all,0.226915,1.000000,0.349254,0.999850
+Home sides,elo_qb_actual_starter,all,0.035934,1.000000,0.224615,0.934703
+Road sides,elo_qb_actual_starter,all,0.189234,1.000000,0.322757,0.999550
+Favorites,elo_qb_actual_starter,all,0.194083,1.000000,0.325614,0.999650
+Underdogs,elo_qb_actual_starter,all,0.031493,1.000000,0.224615,0.914804
+Total overs,elo_qb_actual_starter,all,0.467404,1.000000,0.525125,1.000000
+Total unders,elo_qb_actual_starter,all,0.264301,1.000000,0.372232,1.000000
+Spread: model 1+ points past the line,elo_qb_actual_starter,all,0.226482,1.000000,0.349254,0.999850
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",elo_qb_actual_starter,all,0.149886,1.000000,0.294073,0.998600
+Spread: model 2.5+ points past the line,elo_qb_actual_starter,all,0.087802,1.000000,0.257389,0.990200
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),elo_qb_actual_starter,all,0.222961,1.000000,0.346817,0.999800
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),elo_qb_actual_starter,all,0.271379,1.000000,0.376791,1.000000
+Spread: line moved 1+ away from the side,elo_qb_actual_starter,all,0.134239,1.000000,0.282151,0.997900
+Total: line moved 1+ away from the side,elo_qb_actual_starter,all,0.102002,1.000000,0.265798,0.994400
+Total: model 1.5+ points past the line (simulator rule),elo_qb_actual_starter,all,0.576624,1.000000,0.614263,1.000000
+Total: model 3+ points past the line,elo_qb_actual_starter,all,0.755089,1.000000,0.770668,1.000000
+"Spread, outlier price: 3%+ better than the other books",elo_qb_actual_starter,all,0.004263,1.000000,0.224615,0.468377
+"Total, outlier price: 3%+ better than the other books",elo_qb_actual_starter,all,0.411925,1.000000,0.480175,1.000000
+"Spread, three or more other books",elo_qb_actual_starter,all,0.007026,1.000000,0.224615,0.586371
+"Spread, off-key numbers (not 3 or 7)",elo_qb_actual_starter,all,0.084608,1.000000,0.256865,0.991250
+All spreads,elo_qb_expected_starter,all,0.035900,1.000000,0.224615,0.932503
+All totals,elo_qb_expected_starter,all,0.227357,1.000000,0.349254,0.999850
+Home sides,elo_qb_expected_starter,all,0.061834,1.000000,0.241528,0.977901
+Road sides,elo_qb_expected_starter,all,0.204285,1.000000,0.335413,0.999800
+Favorites,elo_qb_expected_starter,all,0.233291,1.000000,0.354073,1.000000
+Underdogs,elo_qb_expected_starter,all,0.050063,1.000000,0.234467,0.964702
+Total overs,elo_qb_expected_starter,all,0.465744,1.000000,0.524376,1.000000
+Total unders,elo_qb_expected_starter,all,0.265065,1.000000,0.372645,1.000000
+Spread: model 1+ points past the line,elo_qb_expected_starter,all,0.333441,1.000000,0.420821,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",elo_qb_expected_starter,all,0.217202,1.000000,0.342120,0.999800
+Spread: model 2.5+ points past the line,elo_qb_expected_starter,all,0.456499,1.000000,0.516909,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),elo_qb_expected_starter,all,0.298249,1.000000,0.392460,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),elo_qb_expected_starter,all,0.406370,1.000000,0.475802,1.000000
+Spread: line moved 1+ away from the side,elo_qb_expected_starter,all,0.148970,1.000000,0.294073,0.998600
+Total: line moved 1+ away from the side,elo_qb_expected_starter,all,0.125487,1.000000,0.277487,0.997150
+Total: model 1.5+ points past the line (simulator rule),elo_qb_expected_starter,all,0.602199,1.000000,0.634674,1.000000
+Total: model 3+ points past the line,elo_qb_expected_starter,all,0.774937,1.000000,0.786867,1.000000
+"Spread, outlier price: 3%+ better than the other books",elo_qb_expected_starter,all,0.011553,1.000000,0.224615,0.679866
+"Total, outlier price: 3%+ better than the other books",elo_qb_expected_starter,all,0.372643,1.000000,0.449957,1.000000
+"Spread, three or more other books",elo_qb_expected_starter,all,0.005750,1.000000,0.224615,0.541973
+"Spread, off-key numbers (not 3 or 7)",elo_qb_expected_starter,all,0.164419,1.000000,0.302998,0.999250
+All spreads,kalman,all,0.345929,1.000000,0.430722,1.000000
+Home sides,kalman,all,0.272438,1.000000,0.376791,1.000000
+Road sides,kalman,all,0.438554,1.000000,0.503066,1.000000
+Favorites,kalman,all,0.603926,1.000000,0.635649,1.000000
+Underdogs,kalman,all,0.206058,1.000000,0.336625,0.999800
+Spread: model 1+ points past the line,kalman,all,0.258907,1.000000,0.367397,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",kalman,all,0.237860,1.000000,0.357400,1.000000
+Spread: model 2.5+ points past the line,kalman,all,0.164063,1.000000,0.302998,0.999250
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),kalman,all,0.415541,1.000000,0.482652,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),kalman,all,0.366040,1.000000,0.445040,1.000000
+Spread: line moved 1+ away from the side,kalman,all,0.078675,1.000000,0.254823,0.987451
+"Spread, outlier price: 3%+ better than the other books",kalman,all,0.097320,1.000000,0.262373,0.994400
+"Spread, three or more other books",kalman,all,0.127715,1.000000,0.277487,0.997500
+"Spread, off-key numbers (not 3 or 7)",kalman,all,0.320348,1.000000,0.409290,1.000000
+All spreads,mh bayes_od_v1,all,0.239325,1.000000,0.357680,1.000000
+All totals,mh bayes_od_v1,all,0.310828,1.000000,0.401838,1.000000
+Home sides,mh bayes_od_v1,all,0.384701,1.000000,0.457881,1.000000
+Road sides,mh bayes_od_v1,all,0.349203,1.000000,0.432270,1.000000
+Favorites,mh bayes_od_v1,all,0.777084,1.000000,0.787534,1.000000
+Underdogs,mh bayes_od_v1,all,0.160870,1.000000,0.300792,0.999200
+Total overs,mh bayes_od_v1,all,0.232929,1.000000,0.354073,0.999900
+Total unders,mh bayes_od_v1,all,0.589388,1.000000,0.624917,1.000000
+Spread: model 1+ points past the line,mh bayes_od_v1,all,0.224783,1.000000,0.348114,0.999800
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh bayes_od_v1,all,0.066463,1.000000,0.245093,0.981751
+Spread: model 2.5+ points past the line,mh bayes_od_v1,all,0.304181,1.000000,0.398608,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh bayes_od_v1,all,0.293496,1.000000,0.390624,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh bayes_od_v1,all,0.259494,1.000000,0.367397,1.000000
+Spread: line moved 1+ away from the side,mh bayes_od_v1,all,0.086972,1.000000,0.257389,0.991400
+Total: line moved 1+ away from the side,mh bayes_od_v1,all,0.040262,1.000000,0.224615,0.951702
+Total: model 1.5+ points past the line (simulator rule),mh bayes_od_v1,all,0.244509,1.000000,0.359567,1.000000
+Total: model 3+ points past the line,mh bayes_od_v1,all,0.310961,1.000000,0.401838,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh bayes_od_v1,all,0.354511,1.000000,0.435369,1.000000
+"Spread, off-key numbers (not 3 or 7)",mh bayes_od_v1,all,0.247674,1.000000,0.360688,1.000000
+All spreads,mh blend_oa,all,0.026008,1.000000,0.224615,0.891855
+All totals,mh blend_oa,all,0.097123,1.000000,0.262373,0.993600
+Home sides,mh blend_oa,all,0.030397,1.000000,0.224615,0.919604
+Road sides,mh blend_oa,all,0.173748,1.000000,0.307999,0.999300
+Underdogs,mh blend_oa,all,0.027310,1.000000,0.224615,0.900855
+Total overs,mh blend_oa,all,0.441595,1.000000,0.505455,1.000000
+Total unders,mh blend_oa,all,0.058572,1.000000,0.241528,0.973501
+Spread: model 1+ points past the line,mh blend_oa,all,0.046522,1.000000,0.231386,0.959002
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh blend_oa,all,0.025123,1.000000,0.224615,0.876806
+Spread: model 2.5+ points past the line,mh blend_oa,all,0.063086,1.000000,0.241528,0.979651
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh blend_oa,all,0.281209,1.000000,0.384028,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh blend_oa,all,0.222134,1.000000,0.346754,0.999800
+Spread: line moved 1+ away from the side,mh blend_oa,all,0.077451,1.000000,0.254823,0.988051
+Total: line moved 1+ away from the side,mh blend_oa,all,0.024174,1.000000,0.224615,0.868057
+Total: model 1.5+ points past the line (simulator rule),mh blend_oa,all,0.086889,1.000000,0.257389,0.991250
+Total: model 3+ points past the line,mh blend_oa,all,0.415838,1.000000,0.482652,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh blend_oa,all,0.017805,1.000000,0.224615,0.833258
+"Spread, off-key numbers (not 3 or 7)",mh blend_oa,all,0.075516,1.000000,0.254823,0.987401
+All spreads,mh blend_rx,all,0.022321,1.000000,0.224615,0.868707
+All totals,mh blend_rx,all,0.033976,1.000000,0.224615,0.920654
+Home sides,mh blend_rx,all,0.051710,1.000000,0.236157,0.970151
+Road sides,mh blend_rx,all,0.149916,1.000000,0.294073,0.998600
+Underdogs,mh blend_rx,all,0.048497,1.000000,0.231719,0.965502
+Total overs,mh blend_rx,all,0.188085,1.000000,0.321251,0.999550
+Total unders,mh blend_rx,all,0.039372,1.000000,0.224615,0.941453
+Spread: model 1+ points past the line,mh blend_rx,all,0.083493,1.000000,0.256021,0.990100
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh blend_rx,all,0.141024,1.000000,0.285840,0.998200
+Spread: model 2.5+ points past the line,mh blend_rx,all,0.152593,1.000000,0.295439,0.998700
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh blend_rx,all,0.250612,1.000000,0.361311,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh blend_rx,all,0.209200,1.000000,0.339939,0.999800
+Spread: line moved 1+ away from the side,mh blend_rx,all,0.054506,1.000000,0.240344,0.973001
+Total: line moved 1+ away from the side,mh blend_rx,all,0.012009,1.000000,0.224615,0.716314
+Total: model 1.5+ points past the line (simulator rule),mh blend_rx,all,0.025072,1.000000,0.224615,0.879056
+Total: model 3+ points past the line,mh blend_rx,all,0.386466,1.000000,0.459247,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh blend_rx,all,0.008709,1.000000,0.224615,0.679016
+"Spread, three or more other books",mh blend_rx,all,0.052904,1.000000,0.237751,0.976001
+"Spread, off-key numbers (not 3 or 7)",mh blend_rx,all,0.081258,1.000000,0.255183,0.990100
+All spreads,mh blend_rx2,all,0.037836,1.000000,0.224615,0.941353
+All totals,mh blend_rx2,all,0.060675,1.000000,0.241528,0.976001
+Home sides,mh blend_rx2,all,0.049846,1.000000,0.234234,0.968002
+Road sides,mh blend_rx2,all,0.259837,1.000000,0.367397,1.000000
+Favorites,mh blend_rx2,all,0.146833,1.000000,0.292334,0.998500
+Underdogs,mh blend_rx2,all,0.080863,1.000000,0.254823,0.989751
+Total overs,mh blend_rx2,all,0.297447,1.000000,0.392460,1.000000
+Total unders,mh blend_rx2,all,0.088373,1.000000,0.257633,0.991400
+Spread: model 1+ points past the line,mh blend_rx2,all,0.077158,1.000000,0.254823,0.986951
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh blend_rx2,all,0.051089,1.000000,0.236157,0.964852
+Spread: model 2.5+ points past the line,mh blend_rx2,all,0.178838,1.000000,0.312438,0.999400
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh blend_rx2,all,0.298127,1.000000,0.392460,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh blend_rx2,all,0.214197,1.000000,0.340597,0.999800
+Spread: line moved 1+ away from the side,mh blend_rx2,all,0.073890,1.000000,0.254607,0.986651
+Total: line moved 1+ away from the side,mh blend_rx2,all,0.026018,1.000000,0.224615,0.880056
+Total: model 1.5+ points past the line (simulator rule),mh blend_rx2,all,0.072945,1.000000,0.254607,0.985601
+Total: model 3+ points past the line,mh blend_rx2,all,0.371966,1.000000,0.449483,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh blend_rx2,all,0.007565,1.000000,0.224615,0.648118
+"Spread, three or more other books",mh blend_rx2,all,0.025500,1.000000,0.224615,0.911754
+"Spread, off-key numbers (not 3 or 7)",mh blend_rx2,all,0.117372,1.000000,0.274975,0.996650
+All spreads,mh blend_rx3,all,0.016212,1.000000,0.224615,0.808060
+All totals,mh blend_rx3,all,0.057362,1.000000,0.241528,0.971951
+Home sides,mh blend_rx3,all,0.043631,1.000000,0.226454,0.958002
+Road sides,mh blend_rx3,all,0.165559,1.000000,0.303341,0.999250
+Favorites,mh blend_rx3,all,0.115987,1.000000,0.274740,0.996250
+Underdogs,mh blend_rx3,all,0.056630,1.000000,0.241528,0.974551
+Total overs,mh blend_rx3,all,0.293595,1.000000,0.390624,1.000000
+Total unders,mh blend_rx3,all,0.046799,1.000000,0.231386,0.955702
+Spread: model 1+ points past the line,mh blend_rx3,all,0.029881,1.000000,0.224615,0.905605
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh blend_rx3,all,0.020766,1.000000,0.224615,0.845308
+Spread: model 2.5+ points past the line,mh blend_rx3,all,0.084101,1.000000,0.256021,0.990000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh blend_rx3,all,0.349974,1.000000,0.432270,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh blend_rx3,all,0.155601,1.000000,0.296252,0.999100
+Spread: line moved 1+ away from the side,mh blend_rx3,all,0.075116,1.000000,0.254823,0.987501
+Total: line moved 1+ away from the side,mh blend_rx3,all,0.019226,1.000000,0.224615,0.819659
+Total: model 1.5+ points past the line (simulator rule),mh blend_rx3,all,0.060395,1.000000,0.241528,0.976851
+Total: model 3+ points past the line,mh blend_rx3,all,0.539977,1.000000,0.583470,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh blend_rx3,all,0.008119,1.000000,0.224615,0.666817
+"Spread, three or more other books",mh blend_rx3,all,0.009467,1.000000,0.224615,0.733163
+"Spread, off-key numbers (not 3 or 7)",mh blend_rx3,all,0.089841,1.000000,0.260003,0.992750
+All spreads,mh blend_rxe3,all,0.066311,1.000000,0.245093,0.982051
+All totals,mh blend_rxe3,all,0.042085,1.000000,0.224615,0.950202
+Home sides,mh blend_rxe3,all,0.075651,1.000000,0.254823,0.987351
+Road sides,mh blend_rxe3,all,0.310621,1.000000,0.401838,1.000000
+Favorites,mh blend_rxe3,all,0.272995,1.000000,0.376791,1.000000
+Underdogs,mh blend_rxe3,all,0.094340,1.000000,0.262373,0.993750
+Total overs,mh blend_rxe3,all,0.178736,1.000000,0.312438,0.999450
+Total unders,mh blend_rxe3,all,0.083188,1.000000,0.256021,0.989401
+Spread: model 1+ points past the line,mh blend_rxe3,all,0.085351,1.000000,0.256865,0.990100
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh blend_rxe3,all,0.108406,1.000000,0.272678,0.995200
+Spread: model 2.5+ points past the line,mh blend_rxe3,all,0.078423,1.000000,0.254823,0.987351
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh blend_rxe3,all,0.555492,1.000000,0.595358,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh blend_rxe3,all,0.410016,1.000000,0.478655,1.000000
+Spread: line moved 1+ away from the side,mh blend_rxe3,all,0.188123,1.000000,0.321251,0.999550
+Total: line moved 1+ away from the side,mh blend_rxe3,all,0.014865,1.000000,0.224615,0.780261
+Total: model 1.5+ points past the line (simulator rule),mh blend_rxe3,all,0.149589,1.000000,0.294073,0.998650
+Total: model 3+ points past the line,mh blend_rxe3,all,0.777087,1.000000,0.787534,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh blend_rxe3,all,0.017427,1.000000,0.224615,0.828609
+"Spread, three or more other books",mh blend_rxe3,all,0.018912,1.000000,0.224615,0.863057
+"Spread, off-key numbers (not 3 or 7)",mh blend_rxe3,all,0.240815,1.000000,0.357943,1.000000
+All spreads,mh c1w,all,0.263056,1.000000,0.370809,1.000000
+All totals,mh c1w,all,0.343543,1.000000,0.428549,1.000000
+All spreads,mh c2w,all,0.526430,1.000000,0.573529,1.000000
+All totals,mh c2w,all,0.374794,1.000000,0.451865,1.000000
+All totals,mh c3w,all,0.315641,1.000000,0.404583,1.000000
+All spreads,mh c4,all,0.086820,1.000000,0.257389,0.991400
+All totals,mh c4,all,0.013149,1.000000,0.224615,0.747613
+Home sides,mh c4,all,0.073813,1.000000,0.254607,0.986451
+Road sides,mh c4,all,0.404497,1.000000,0.475802,1.000000
+Underdogs,mh c4,all,0.087520,1.000000,0.257389,0.991800
+Total overs,mh c4,all,0.241814,1.000000,0.358198,1.000000
+Total unders,mh c4,all,0.016716,1.000000,0.224615,0.808360
+Spread: model 1+ points past the line,mh c4,all,0.152752,1.000000,0.295439,0.998750
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c4,all,0.167566,1.000000,0.304543,0.999250
+Spread: model 2.5+ points past the line,mh c4,all,0.119178,1.000000,0.274975,0.996550
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c4,all,0.063385,1.000000,0.241528,0.981701
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c4,all,0.045475,1.000000,0.230727,0.964252
+Spread: line moved 1+ away from the side,mh c4,all,0.110484,1.000000,0.272932,0.996150
+Total: line moved 1+ away from the side,mh c4,all,0.007136,1.000000,0.224615,0.610919
+Total: model 1.5+ points past the line (simulator rule),mh c4,all,0.051085,1.000000,0.236157,0.968002
+Total: model 3+ points past the line,mh c4,all,0.204119,1.000000,0.335413,0.999800
+"Spread, outlier price: 3%+ better than the other books",mh c4,all,0.014695,1.000000,0.224615,0.798860
+"Spread, three or more other books",mh c4,all,0.036842,1.000000,0.224615,0.950752
+"Spread, off-key numbers (not 3 or 7)",mh c4,all,0.152600,1.000000,0.295439,0.998900
+All spreads,mh c5,all,0.026983,1.000000,0.224615,0.900205
+All totals,mh c5,all,0.017397,1.000000,0.224615,0.807310
+Home sides,mh c5,all,0.040232,1.000000,0.224615,0.950302
+Road sides,mh c5,all,0.246981,1.000000,0.360688,1.000000
+Underdogs,mh c5,all,0.062465,1.000000,0.241528,0.979651
+Total overs,mh c5,all,0.234696,1.000000,0.354507,1.000000
+Total unders,mh c5,all,0.021925,1.000000,0.224615,0.859557
+Spread: model 1+ points past the line,mh c5,all,0.066549,1.000000,0.245093,0.981001
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh c5,all,0.097704,1.000000,0.262373,0.994100
+Spread: model 2.5+ points past the line,mh c5,all,0.115858,1.000000,0.274740,0.996250
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh c5,all,0.135113,1.000000,0.282168,0.998150
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh c5,all,0.088364,1.000000,0.257633,0.992200
+Spread: line moved 1+ away from the side,mh c5,all,0.053892,1.000000,0.239982,0.972501
+Total: line moved 1+ away from the side,mh c5,all,0.012297,1.000000,0.224615,0.728614
+Total: model 1.5+ points past the line (simulator rule),mh c5,all,0.024724,1.000000,0.224615,0.884306
+Total: model 3+ points past the line,mh c5,all,0.466471,1.000000,0.524821,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh c5,all,0.007485,1.000000,0.224615,0.643218
+"Spread, three or more other books",mh c5,all,0.010795,1.000000,0.224615,0.771411
+"Spread, off-key numbers (not 3 or 7)",mh c5,all,0.070027,1.000000,0.250233,0.984451
+All spreads,mh c6w,all,0.396255,1.000000,0.469068,1.000000
+All totals,mh c6w,all,0.326597,1.000000,0.414265,1.000000
+All spreads,mh constant_v1,all,0.082672,1.000000,0.256021,0.990100
+All totals,mh constant_v1,all,0.419409,1.000000,0.485680,1.000000
+Home sides,mh constant_v1,all,0.165830,1.000000,0.303341,0.999250
+Road sides,mh constant_v1,all,0.210019,1.000000,0.339939,0.999800
+Underdogs,mh constant_v1,all,0.105034,1.000000,0.268176,0.995050
+Total overs,mh constant_v1,all,0.713639,1.000000,0.733088,1.000000
+Total unders,mh constant_v1,all,0.265742,1.000000,0.372681,1.000000
+Spread: model 1+ points past the line,mh constant_v1,all,0.239648,1.000000,0.357680,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh constant_v1,all,0.220394,1.000000,0.345089,0.999800
+Spread: model 2.5+ points past the line,mh constant_v1,all,0.268374,1.000000,0.374419,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh constant_v1,all,0.220381,1.000000,0.345089,0.999800
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh constant_v1,all,0.281729,1.000000,0.384131,1.000000
+Spread: line moved 1+ away from the side,mh constant_v1,all,0.170896,1.000000,0.306740,0.999300
+Total: line moved 1+ away from the side,mh constant_v1,all,0.371236,1.000000,0.449286,1.000000
+Total: model 1.5+ points past the line (simulator rule),mh constant_v1,all,0.307879,1.000000,0.400470,1.000000
+Total: model 3+ points past the line,mh constant_v1,all,0.231671,1.000000,0.352630,0.999900
+"Spread, outlier price: 3%+ better than the other books",mh constant_v1,all,0.006102,1.000000,0.224615,0.622319
+"Spread, off-key numbers (not 3 or 7)",mh constant_v1,all,0.132928,1.000000,0.280486,0.997900
+All spreads,mh ebm,all,0.146998,1.000000,0.292334,0.998400
+All totals,mh ebm,all,0.042716,1.000000,0.224615,0.954252
+Home sides,mh ebm,all,0.102922,1.000000,0.265798,0.994900
+Road sides,mh ebm,all,0.309529,1.000000,0.401626,1.000000
+Favorites,mh ebm,all,0.427833,1.000000,0.492194,1.000000
+Underdogs,mh ebm,all,0.077181,1.000000,0.254823,0.987451
+Total overs,mh ebm,all,0.261742,1.000000,0.369285,1.000000
+Total unders,mh ebm,all,0.051766,1.000000,0.236157,0.970151
+Spread: model 1+ points past the line,mh ebm,all,0.235087,1.000000,0.354759,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh ebm,all,0.122238,1.000000,0.277487,0.996800
+Spread: model 2.5+ points past the line,mh ebm,all,0.172615,1.000000,0.307520,0.999300
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh ebm,all,0.314049,1.000000,0.403640,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh ebm,all,0.300703,1.000000,0.395360,1.000000
+Spread: line moved 1+ away from the side,mh ebm,all,0.129971,1.000000,0.278990,0.997650
+Total: line moved 1+ away from the side,mh ebm,all,0.028042,1.000000,0.224615,0.903955
+Total: model 1.5+ points past the line (simulator rule),mh ebm,all,0.036947,1.000000,0.224615,0.942503
+Total: model 3+ points past the line,mh ebm,all,0.039669,1.000000,0.224615,0.947503
+"Spread, outlier price: 3%+ better than the other books",mh ebm,all,0.042851,1.000000,0.224615,0.956852
+"Spread, off-key numbers (not 3 or 7)",mh ebm,all,0.364559,1.000000,0.443963,1.000000
+All spreads,mh elo_v1,all,0.020205,1.000000,0.224615,0.848458
+All totals,mh elo_v1,all,0.192461,1.000000,0.324803,0.999550
+Home sides,mh elo_v1,all,0.029181,1.000000,0.224615,0.913304
+Road sides,mh elo_v1,all,0.189413,1.000000,0.322757,0.999550
+Favorites,mh elo_v1,all,0.169007,1.000000,0.305409,0.999300
+Underdogs,mh elo_v1,all,0.037775,1.000000,0.224615,0.941353
+Total overs,mh elo_v1,all,0.454591,1.000000,0.515485,1.000000
+Total unders,mh elo_v1,all,0.214184,1.000000,0.340597,0.999800
+Spread: model 1+ points past the line,mh elo_v1,all,0.083999,1.000000,0.256021,0.989751
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh elo_v1,all,0.042522,1.000000,0.224615,0.948553
+Spread: model 2.5+ points past the line,mh elo_v1,all,0.057560,1.000000,0.241528,0.975051
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh elo_v1,all,0.423529,1.000000,0.489377,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh elo_v1,all,0.325828,1.000000,0.413622,1.000000
+Spread: line moved 1+ away from the side,mh elo_v1,all,0.204426,1.000000,0.335413,0.999800
+Total: line moved 1+ away from the side,mh elo_v1,all,0.115952,1.000000,0.274740,0.996250
+Total: model 1.5+ points past the line (simulator rule),mh elo_v1,all,0.481099,1.000000,0.537080,1.000000
+Total: model 3+ points past the line,mh elo_v1,all,0.634243,1.000000,0.661172,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh elo_v1,all,0.004097,1.000000,0.224615,0.500825
+"Spread, off-key numbers (not 3 or 7)",mh elo_v1,all,0.087423,1.000000,0.257389,0.991900
+All spreads,mh huber both,all,0.040793,1.000000,0.224615,0.949503
+All totals,mh huber both,all,0.002402,1.000000,0.224615,0.368932
+Home sides,mh huber both,all,0.079140,1.000000,0.254823,0.989251
+Road sides,mh huber both,all,0.248944,1.000000,0.361017,1.000000
+Underdogs,mh huber both,all,0.060766,1.000000,0.241528,0.977901
+Total overs,mh huber both,all,0.074258,1.000000,0.254823,0.986151
+Total unders,mh huber both,all,0.018770,1.000000,0.224615,0.835108
+Spread: model 1+ points past the line,mh huber both,all,0.097772,1.000000,0.262373,0.994150
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh huber both,all,0.125648,1.000000,0.277487,0.997200
+Spread: model 2.5+ points past the line,mh huber both,all,0.027714,1.000000,0.224615,0.897655
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh huber both,all,0.110747,1.000000,0.272932,0.996000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh huber both,all,0.108520,1.000000,0.272678,0.995650
+Spread: line moved 1+ away from the side,mh huber both,all,0.096408,1.000000,0.262373,0.993950
+Total: line moved 1+ away from the side,mh huber both,all,0.005707,1.000000,0.224615,0.571521
+Total: model 1.5+ points past the line (simulator rule),mh huber both,all,0.051284,1.000000,0.236157,0.970001
+Total: model 3+ points past the line,mh huber both,all,0.626867,1.000000,0.654140,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh huber both,all,0.009130,1.000000,0.224615,0.684816
+"Spread, off-key numbers (not 3 or 7)",mh huber both,all,0.090582,1.000000,0.260238,0.993050
+All spreads,mh huber line,all,0.025805,1.000000,0.224615,0.891855
+All totals,mh huber line,all,0.012477,1.000000,0.224615,0.754012
+Home sides,mh huber line,all,0.034510,1.000000,0.224615,0.933253
+Road sides,mh huber line,all,0.197294,1.000000,0.328408,0.999700
+Underdogs,mh huber line,all,0.032560,1.000000,0.224615,0.925104
+Total overs,mh huber line,all,0.239389,1.000000,0.357680,1.000000
+Total unders,mh huber line,all,0.032817,1.000000,0.224615,0.925754
+Spread: model 1+ points past the line,mh huber line,all,0.259762,1.000000,0.367397,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh huber line,all,0.196448,1.000000,0.327345,0.999700
+Spread: model 2.5+ points past the line,mh huber line,all,0.074844,1.000000,0.254823,0.985451
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh huber line,all,0.077295,1.000000,0.254823,0.987651
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh huber line,all,0.060420,1.000000,0.241528,0.977901
+Spread: line moved 1+ away from the side,mh huber line,all,0.075634,1.000000,0.254823,0.987051
+Total: line moved 1+ away from the side,mh huber line,all,0.013191,1.000000,0.224615,0.764462
+Total: model 1.5+ points past the line (simulator rule),mh huber line,all,0.183079,1.000000,0.316392,0.999450
+Total: model 3+ points past the line,mh huber line,all,0.342814,1.000000,0.428549,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh huber line,all,0.003392,1.000000,0.224615,0.466427
+"Spread, off-key numbers (not 3 or 7)",mh huber line,all,0.056173,1.000000,0.241528,0.974851
+All spreads,mh huber qb,all,0.216508,1.000000,0.342048,0.999800
+All totals,mh huber qb,all,0.043488,1.000000,0.226454,0.952302
+Home sides,mh huber qb,all,0.158553,1.000000,0.298797,0.999200
+Road sides,mh huber qb,all,0.487899,1.000000,0.542758,1.000000
+Favorites,mh huber qb,all,0.619723,1.000000,0.648964,1.000000
+Underdogs,mh huber qb,all,0.138372,1.000000,0.284796,0.998150
+Total overs,mh huber qb,all,0.293897,1.000000,0.390629,1.000000
+Total unders,mh huber qb,all,0.061275,1.000000,0.241528,0.977701
+Spread: model 1+ points past the line,mh huber qb,all,0.061204,1.000000,0.241528,0.977901
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh huber qb,all,0.128924,1.000000,0.278990,0.997350
+Spread: model 2.5+ points past the line,mh huber qb,all,0.029199,1.000000,0.224615,0.907955
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh huber qb,all,0.252144,1.000000,0.362186,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh huber qb,all,0.191040,1.000000,0.324133,0.999550
+Spread: line moved 1+ away from the side,mh huber qb,all,0.155684,1.000000,0.296252,0.999100
+Total: line moved 1+ away from the side,mh huber qb,all,0.010136,1.000000,0.224615,0.692565
+Total: model 1.5+ points past the line (simulator rule),mh huber qb,all,0.038681,1.000000,0.224615,0.943503
+Total: model 3+ points past the line,mh huber qb,all,0.362336,1.000000,0.442575,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh huber qb,all,0.044417,1.000000,0.227623,0.959052
+"Spread, off-key numbers (not 3 or 7)",mh huber qb,all,0.240092,1.000000,0.357680,1.000000
+All spreads,mh kalman_gs_v1,all,0.239592,1.000000,0.357680,1.000000
+Home sides,mh kalman_gs_v1,all,0.204892,1.000000,0.335413,0.999800
+Road sides,mh kalman_gs_v1,all,0.368502,1.000000,0.447214,1.000000
+Underdogs,mh kalman_gs_v1,all,0.138669,1.000000,0.284796,0.998200
+Spread: model 1+ points past the line,mh kalman_gs_v1,all,0.208263,1.000000,0.339177,0.999800
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh kalman_gs_v1,all,0.143127,1.000000,0.288993,0.998400
+Spread: model 2.5+ points past the line,mh kalman_gs_v1,all,0.163048,1.000000,0.302940,0.999250
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh kalman_gs_v1,all,0.496671,1.000000,0.549427,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh kalman_gs_v1,all,0.485862,1.000000,0.541253,1.000000
+Spread: line moved 1+ away from the side,mh kalman_gs_v1,all,0.091587,1.000000,0.260724,0.992750
+"Spread, outlier price: 3%+ better than the other books",mh kalman_gs_v1,all,0.066176,1.000000,0.245093,0.983751
+"Spread, three or more other books",mh kalman_gs_v1,all,0.163750,1.000000,0.302998,0.999250
+"Spread, off-key numbers (not 3 or 7)",mh kalman_gs_v1,all,0.234297,1.000000,0.354367,1.000000
+All spreads,mh lgbm,all,0.176900,1.000000,0.311494,0.999400
+All totals,mh lgbm,all,0.042446,1.000000,0.224615,0.953402
+Home sides,mh lgbm,all,0.117835,1.000000,0.274975,0.996650
+Road sides,mh lgbm,all,0.618769,1.000000,0.648683,1.000000
+Favorites,mh lgbm,all,0.772520,1.000000,0.785432,1.000000
+Underdogs,mh lgbm,all,0.092819,1.000000,0.261862,0.993050
+Total overs,mh lgbm,all,0.168755,1.000000,0.305409,0.999300
+Total unders,mh lgbm,all,0.077054,1.000000,0.254823,0.987601
+Spread: model 1+ points past the line,mh lgbm,all,0.283503,1.000000,0.384893,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh lgbm,all,0.178421,1.000000,0.312438,0.999400
+Spread: model 2.5+ points past the line,mh lgbm,all,0.072396,1.000000,0.254607,0.985601
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh lgbm,all,0.119170,1.000000,0.274975,0.996700
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh lgbm,all,0.083800,1.000000,0.256021,0.990250
+Spread: line moved 1+ away from the side,mh lgbm,all,0.129129,1.000000,0.278990,0.997500
+Total: line moved 1+ away from the side,mh lgbm,all,0.011040,1.000000,0.224615,0.727114
+Total: model 1.5+ points past the line (simulator rule),mh lgbm,all,0.046708,1.000000,0.231386,0.964402
+Total: model 3+ points past the line,mh lgbm,all,0.233514,1.000000,0.354073,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh lgbm,all,0.031148,1.000000,0.224615,0.924454
+"Spread, off-key numbers (not 3 or 7)",mh lgbm,all,0.292701,1.000000,0.390356,1.000000
+All spreads,mh lgbm both,all,0.164252,1.000000,0.302998,0.999250
+All totals,mh lgbm both,all,0.001118,1.000000,0.224615,0.224939
+Home sides,mh lgbm both,all,0.156545,1.000000,0.297135,0.999150
+Road sides,mh lgbm both,all,0.510385,1.000000,0.562241,1.000000
+Favorites,mh lgbm both,all,0.786489,1.000000,0.795535,1.000000
+Underdogs,mh lgbm both,all,0.069373,1.000000,0.249584,0.983851
+Total overs,mh lgbm both,all,0.057203,1.000000,0.241528,0.975051
+Total unders,mh lgbm both,all,0.010671,1.000000,0.224615,0.721414
+Spread: model 1+ points past the line,mh lgbm both,all,0.250612,1.000000,0.361311,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh lgbm both,all,0.208047,1.000000,0.339175,0.999800
+Spread: model 2.5+ points past the line,mh lgbm both,all,0.017661,1.000000,0.224615,0.819659
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh lgbm both,all,0.171071,1.000000,0.306740,0.999300
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh lgbm both,all,0.132045,1.000000,0.280032,0.997900
+Spread: line moved 1+ away from the side,mh lgbm both,all,0.154502,1.000000,0.296099,0.998950
+Total: line moved 1+ away from the side,mh lgbm both,all,0.001585,1.000000,0.224615,0.304485
+Total: model 1.5+ points past the line (simulator rule),mh lgbm both,all,0.038015,1.000000,0.224615,0.947553
+Total: model 3+ points past the line,mh lgbm both,all,0.394156,1.000000,0.467028,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh lgbm both,all,0.042037,1.000000,0.224615,0.953352
+"Spread, off-key numbers (not 3 or 7)",mh lgbm both,all,0.223202,1.000000,0.346817,0.999800
+All spreads,mh lgbm line,all,0.110177,1.000000,0.272932,0.995850
+All totals,mh lgbm line,all,0.011505,1.000000,0.224615,0.724314
+Home sides,mh lgbm line,all,0.147230,1.000000,0.292427,0.998600
+Road sides,mh lgbm line,all,0.371721,1.000000,0.449483,1.000000
+Underdogs,mh lgbm line,all,0.047944,1.000000,0.231386,0.963602
+Total overs,mh lgbm line,all,0.100933,1.000000,0.265404,0.994400
+Total unders,mh lgbm line,all,0.039219,1.000000,0.224615,0.944703
+Spread: model 1+ points past the line,mh lgbm line,all,0.179302,1.000000,0.312438,0.999450
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh lgbm line,all,0.121408,1.000000,0.276530,0.996800
+Spread: model 2.5+ points past the line,mh lgbm line,all,0.021951,1.000000,0.224615,0.857657
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh lgbm line,all,0.133067,1.000000,0.280486,0.997900
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh lgbm line,all,0.109098,1.000000,0.272932,0.995800
+Spread: line moved 1+ away from the side,mh lgbm line,all,0.099220,1.000000,0.263758,0.994400
+Total: line moved 1+ away from the side,mh lgbm line,all,0.007234,1.000000,0.224615,0.619669
+Total: model 1.5+ points past the line (simulator rule),mh lgbm line,all,0.071948,1.000000,0.254367,0.985651
+Total: model 3+ points past the line,mh lgbm line,all,0.205161,1.000000,0.335505,0.999800
+"Spread, outlier price: 3%+ better than the other books",mh lgbm line,all,0.054121,1.000000,0.239982,0.972701
+"Spread, off-key numbers (not 3 or 7)",mh lgbm line,all,0.214210,1.000000,0.340597,0.999800
+All spreads,mh lgbm qb,all,0.280281,1.000000,0.383811,1.000000
+All totals,mh lgbm qb,all,0.001973,1.000000,0.224615,0.308135
+Home sides,mh lgbm qb,all,0.152852,1.000000,0.295439,0.998850
+Road sides,mh lgbm qb,all,0.544381,1.000000,0.586228,1.000000
+Favorites,mh lgbm qb,all,0.708786,1.000000,0.729524,1.000000
+Underdogs,mh lgbm qb,all,0.099305,1.000000,0.263758,0.994400
+Total overs,mh lgbm qb,all,0.049865,1.000000,0.234234,0.965852
+Total unders,mh lgbm qb,all,0.013562,1.000000,0.224615,0.768212
+Spread: model 1+ points past the line,mh lgbm qb,all,0.155188,1.000000,0.296252,0.998950
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh lgbm qb,all,0.044369,1.000000,0.227623,0.955102
+Spread: model 2.5+ points past the line,mh lgbm qb,all,0.029171,1.000000,0.224615,0.909005
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh lgbm qb,all,0.121036,1.000000,0.276080,0.996800
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh lgbm qb,all,0.129760,1.000000,0.278990,0.997500
+Spread: line moved 1+ away from the side,mh lgbm qb,all,0.094186,1.000000,0.262373,0.993750
+Total: line moved 1+ away from the side,mh lgbm qb,all,0.002478,1.000000,0.224615,0.384431
+Total: model 1.5+ points past the line (simulator rule),mh lgbm qb,all,0.028720,1.000000,0.224615,0.914954
+Total: model 3+ points past the line,mh lgbm qb,all,0.233978,1.000000,0.354367,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh lgbm qb,all,0.069960,1.000000,0.250233,0.983801
+"Spread, off-key numbers (not 3 or 7)",mh lgbm qb,all,0.314620,1.000000,0.403640,1.000000
+All spreads,mh mkt,all,0.032722,1.000000,0.224615,0.920404
+All totals,mh mkt,all,0.253764,1.000000,0.363208,1.000000
+Home sides,mh mkt,all,0.051509,1.000000,0.236157,0.971401
+Road sides,mh mkt,all,0.230348,1.000000,0.351292,0.999900
+Favorites,mh mkt,all,0.292706,1.000000,0.390356,1.000000
+Underdogs,mh mkt,all,0.037422,1.000000,0.224615,0.939803
+Total overs,mh mkt,all,0.347013,1.000000,0.430853,1.000000
+Total unders,mh mkt,all,0.217125,1.000000,0.342120,0.999800
+Spread: model 1+ points past the line,mh mkt,all,0.053017,1.000000,0.237751,0.968652
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh mkt,all,0.046519,1.000000,0.231386,0.955752
+Spread: model 2.5+ points past the line,mh mkt,all,0.272654,1.000000,0.376791,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh mkt,all,0.353652,1.000000,0.434652,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh mkt,all,0.365891,1.000000,0.445040,1.000000
+Spread: line moved 1+ away from the side,mh mkt,all,0.115618,1.000000,0.274740,0.996550
+Total: line moved 1+ away from the side,mh mkt,all,0.063102,1.000000,0.241528,0.978101
+Total: model 1.5+ points past the line (simulator rule),mh mkt,all,0.129894,1.000000,0.278990,0.997450
+Total: model 3+ points past the line,mh mkt,all,0.251357,1.000000,0.362055,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh mkt,all,0.025422,1.000000,0.224615,0.897955
+"Spread, three or more other books",mh mkt,all,0.032240,1.000000,0.224615,0.935353
+"Spread, off-key numbers (not 3 or 7)",mh mkt,all,0.093972,1.000000,0.262373,0.993450
+All spreads,mh ngboost,all,0.139789,1.000000,0.284796,0.998200
+All totals,mh ngboost,all,0.033596,1.000000,0.224615,0.925204
+Home sides,mh ngboost,all,0.154721,1.000000,0.296160,0.999100
+Road sides,mh ngboost,all,0.350076,1.000000,0.432270,1.000000
+Favorites,mh ngboost,all,0.384336,1.000000,0.457791,1.000000
+Underdogs,mh ngboost,all,0.143906,1.000000,0.289457,0.998400
+Total overs,mh ngboost,all,0.201138,1.000000,0.333107,0.999700
+Total unders,mh ngboost,all,0.058845,1.000000,0.241528,0.975951
+Spread: model 1+ points past the line,mh ngboost,all,0.098452,1.000000,0.262373,0.994400
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh ngboost,all,0.118356,1.000000,0.274975,0.996650
+Spread: model 2.5+ points past the line,mh ngboost,all,0.082472,1.000000,0.255985,0.990100
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh ngboost,all,0.186919,1.000000,0.320924,0.999550
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh ngboost,all,0.227240,1.000000,0.349254,0.999900
+Spread: line moved 1+ away from the side,mh ngboost,all,0.117910,1.000000,0.274975,0.996700
+Total: line moved 1+ away from the side,mh ngboost,all,0.013868,1.000000,0.224615,0.768762
+Total: model 1.5+ points past the line (simulator rule),mh ngboost,all,0.059281,1.000000,0.241528,0.976851
+Total: model 3+ points past the line,mh ngboost,all,0.086009,1.000000,0.257389,0.990200
+"Spread, outlier price: 3%+ better than the other books",mh ngboost,all,0.042768,1.000000,0.224615,0.953902
+"Spread, three or more other books",mh ngboost,all,0.020912,1.000000,0.224615,0.891855
+"Spread, off-key numbers (not 3 or 7)",mh ngboost,all,0.284741,1.000000,0.385912,1.000000
+All spreads,mh oa,all,0.017155,1.000000,0.224615,0.821459
+All totals,mh oa,all,0.174437,1.000000,0.308732,0.999300
+Home sides,mh oa,all,0.050643,1.000000,0.236157,0.970151
+Road sides,mh oa,all,0.288003,1.000000,0.388784,1.000000
+Favorites,mh oa,all,0.381523,1.000000,0.455468,1.000000
+Underdogs,mh oa,all,0.033944,1.000000,0.224615,0.929454
+Total overs,mh oa,all,0.268735,1.000000,0.374419,1.000000
+Total unders,mh oa,all,0.222335,1.000000,0.346754,0.999800
+Spread: model 1+ points past the line,mh oa,all,0.033223,1.000000,0.224615,0.925754
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh oa,all,0.017570,1.000000,0.224615,0.817259
+Spread: model 2.5+ points past the line,mh oa,all,0.081407,1.000000,0.255183,0.989901
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh oa,all,0.509520,1.000000,0.561679,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh oa,all,0.396471,1.000000,0.469068,1.000000
+Spread: line moved 1+ away from the side,mh oa,all,0.171217,1.000000,0.306740,0.999300
+Total: line moved 1+ away from the side,mh oa,all,0.103095,1.000000,0.265798,0.994550
+Total: model 1.5+ points past the line (simulator rule),mh oa,all,0.091531,1.000000,0.260724,0.992650
+Total: model 3+ points past the line,mh oa,all,0.473873,1.000000,0.530135,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh oa,all,0.028764,1.000000,0.224615,0.910754
+"Spread, three or more other books",mh oa,all,0.080735,1.000000,0.254823,0.990550
+"Spread, off-key numbers (not 3 or 7)",mh oa,all,0.118019,1.000000,0.274975,0.996700
+All spreads,mh oa_mkt,all,0.006908,1.000000,0.224615,0.612619
+All totals,mh oa_mkt,all,0.117010,1.000000,0.274975,0.996500
+Home sides,mh oa_mkt,all,0.031576,1.000000,0.224615,0.929454
+Road sides,mh oa_mkt,all,0.126784,1.000000,0.277487,0.997200
+Favorites,mh oa_mkt,all,0.102482,1.000000,0.265798,0.994800
+Underdogs,mh oa_mkt,all,0.034547,1.000000,0.224615,0.934553
+Total overs,mh oa_mkt,all,0.249987,1.000000,0.361251,1.000000
+Total unders,mh oa_mkt,all,0.180372,1.000000,0.313424,0.999450
+Spread: model 1+ points past the line,mh oa_mkt,all,0.049567,1.000000,0.234224,0.964752
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh oa_mkt,all,0.038621,1.000000,0.224615,0.937603
+Spread: model 2.5+ points past the line,mh oa_mkt,all,0.128870,1.000000,0.278990,0.997300
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh oa_mkt,all,0.487668,1.000000,0.542758,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh oa_mkt,all,0.444671,1.000000,0.508208,1.000000
+Spread: line moved 1+ away from the side,mh oa_mkt,all,0.048744,1.000000,0.231719,0.966902
+Total: line moved 1+ away from the side,mh oa_mkt,all,0.044432,1.000000,0.227623,0.954252
+Total: model 1.5+ points past the line (simulator rule),mh oa_mkt,all,0.066576,1.000000,0.245093,0.981401
+Total: model 3+ points past the line,mh oa_mkt,all,0.381103,1.000000,0.455310,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh oa_mkt,all,0.020108,1.000000,0.224615,0.859057
+"Spread, off-key numbers (not 3 or 7)",mh oa_mkt,all,0.081595,1.000000,0.255202,0.990200
+All spreads,mh r_lgbm,all,0.025200,1.000000,0.224615,0.888456
+All totals,mh r_lgbm,all,0.092228,1.000000,0.260724,0.992650
+Home sides,mh r_lgbm,all,0.068187,1.000000,0.248136,0.983451
+Road sides,mh r_lgbm,all,0.098050,1.000000,0.262373,0.994200
+Favorites,mh r_lgbm,all,0.243790,1.000000,0.358995,1.000000
+Underdogs,mh r_lgbm,all,0.025660,1.000000,0.224615,0.893205
+Total overs,mh r_lgbm,all,0.303373,1.000000,0.397879,1.000000
+Total unders,mh r_lgbm,all,0.112698,1.000000,0.273890,0.996150
+Spread: model 1+ points past the line,mh r_lgbm,all,0.065469,1.000000,0.245093,0.980451
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh r_lgbm,all,0.053017,1.000000,0.237751,0.967902
+Spread: model 2.5+ points past the line,mh r_lgbm,all,0.080104,1.000000,0.254823,0.988901
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh r_lgbm,all,0.328325,1.000000,0.415790,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh r_lgbm,all,0.188062,1.000000,0.321251,0.999550
+Spread: line moved 1+ away from the side,mh r_lgbm,all,0.152760,1.000000,0.295439,0.998850
+Total: line moved 1+ away from the side,mh r_lgbm,all,0.016984,1.000000,0.224615,0.799910
+Total: model 1.5+ points past the line (simulator rule),mh r_lgbm,all,0.094256,1.000000,0.262373,0.993300
+Total: model 3+ points past the line,mh r_lgbm,all,0.158783,1.000000,0.298821,0.999200
+"Spread, outlier price: 3%+ better than the other books",mh r_lgbm,all,0.014927,1.000000,0.224615,0.816709
+"Spread, three or more other books",mh r_lgbm,all,0.006603,1.000000,0.224615,0.659967
+"Spread, off-key numbers (not 3 or 7)",mh r_lgbm,all,0.092099,1.000000,0.260724,0.993250
+All spreads,mh ridge both,all,0.032289,1.000000,0.224615,0.920804
+All totals,mh ridge both,all,0.039333,1.000000,0.224615,0.950052
+Home sides,mh ridge both,all,0.047725,1.000000,0.231386,0.964602
+Road sides,mh ridge both,all,0.290017,1.000000,0.388807,1.000000
+Favorites,mh ridge both,all,0.295425,1.000000,0.392001,1.000000
+Underdogs,mh ridge both,all,0.058786,1.000000,0.241528,0.976251
+Total overs,mh ridge both,all,0.241891,1.000000,0.358198,1.000000
+Total unders,mh ridge both,all,0.107828,1.000000,0.272236,0.995650
+Spread: model 1+ points past the line,mh ridge both,all,0.114773,1.000000,0.274740,0.996250
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh ridge both,all,0.166034,1.000000,0.303341,0.999250
+Spread: model 2.5+ points past the line,mh ridge both,all,0.302519,1.000000,0.397418,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh ridge both,all,0.728371,1.000000,0.745321,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh ridge both,all,0.497459,1.000000,0.549914,1.000000
+Spread: line moved 1+ away from the side,mh ridge both,all,0.078111,1.000000,0.254823,0.988551
+Total: line moved 1+ away from the side,mh ridge both,all,0.022892,1.000000,0.224615,0.872606
+Total: model 1.5+ points past the line (simulator rule),mh ridge both,all,0.091527,1.000000,0.260724,0.992800
+Total: model 3+ points past the line,mh ridge both,all,0.109123,1.000000,0.272932,0.995650
+"Spread, outlier price: 3%+ better than the other books",mh ridge both,all,0.014853,1.000000,0.224615,0.788661
+"Spread, off-key numbers (not 3 or 7)",mh ridge both,all,0.158943,1.000000,0.298821,0.999200
+All spreads,mh ridge line,all,0.023029,1.000000,0.224615,0.873756
+All totals,mh ridge line,all,0.094809,1.000000,0.262373,0.993750
+Home sides,mh ridge line,all,0.034169,1.000000,0.224615,0.937603
+Road sides,mh ridge line,all,0.248413,1.000000,0.360769,1.000000
+Favorites,mh ridge line,all,0.289118,1.000000,0.388807,1.000000
+Underdogs,mh ridge line,all,0.032225,1.000000,0.224615,0.923204
+Total overs,mh ridge line,all,0.131513,1.000000,0.279819,0.998000
+Total unders,mh ridge line,all,0.171530,1.000000,0.306740,0.999300
+Spread: model 1+ points past the line,mh ridge line,all,0.136503,1.000000,0.282778,0.998100
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh ridge line,all,0.257055,1.000000,0.365933,1.000000
+Spread: model 2.5+ points past the line,mh ridge line,all,0.423367,1.000000,0.489377,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh ridge line,all,0.515770,1.000000,0.566595,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh ridge line,all,0.405267,1.000000,0.475802,1.000000
+Spread: line moved 1+ away from the side,mh ridge line,all,0.132611,1.000000,0.280281,0.997900
+Total: line moved 1+ away from the side,mh ridge line,all,0.027339,1.000000,0.224615,0.900655
+Total: model 1.5+ points past the line (simulator rule),mh ridge line,all,0.109312,1.000000,0.272932,0.995750
+Total: model 3+ points past the line,mh ridge line,all,0.243733,1.000000,0.358995,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh ridge line,all,0.011044,1.000000,0.224615,0.741713
+"Spread, three or more other books",mh ridge line,all,0.025779,1.000000,0.224615,0.912604
+"Spread, off-key numbers (not 3 or 7)",mh ridge line,all,0.149910,1.000000,0.294073,0.998700
+All spreads,mh ridge qb,all,0.139188,1.000000,0.284796,0.998200
+All totals,mh ridge qb,all,0.022453,1.000000,0.224615,0.859607
+Home sides,mh ridge qb,all,0.101098,1.000000,0.265404,0.994750
+Road sides,mh ridge qb,all,0.380370,1.000000,0.455122,1.000000
+Favorites,mh ridge qb,all,0.461582,1.000000,0.520430,1.000000
+Underdogs,mh ridge qb,all,0.083376,1.000000,0.256021,0.990150
+Total overs,mh ridge qb,all,0.162257,1.000000,0.302535,0.999200
+Total unders,mh ridge qb,all,0.038347,1.000000,0.224615,0.937603
+Spread: model 1+ points past the line,mh ridge qb,all,0.062381,1.000000,0.241528,0.978601
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh ridge qb,all,0.096908,1.000000,0.262373,0.993450
+Spread: model 2.5+ points past the line,mh ridge qb,all,0.252363,1.000000,0.362186,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh ridge qb,all,0.392636,1.000000,0.465575,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh ridge qb,all,0.290037,1.000000,0.388807,1.000000
+Spread: line moved 1+ away from the side,mh ridge qb,all,0.067247,1.000000,0.246989,0.982451
+Total: line moved 1+ away from the side,mh ridge qb,all,0.008933,1.000000,0.224615,0.650167
+Total: model 1.5+ points past the line (simulator rule),mh ridge qb,all,0.072295,1.000000,0.254607,0.984801
+Total: model 3+ points past the line,mh ridge qb,all,0.211470,1.000000,0.340597,0.999800
+"Spread, outlier price: 3%+ better than the other books",mh ridge qb,all,0.014693,1.000000,0.224615,0.795110
+"Spread, off-key numbers (not 3 or 7)",mh ridge qb,all,0.273013,1.000000,0.376791,1.000000
+All spreads,mh ridge_v1,all,0.022370,1.000000,0.224615,0.868507
+All totals,mh ridge_v1,all,0.065998,1.000000,0.245093,0.980501
+Home sides,mh ridge_v1,all,0.019237,1.000000,0.224615,0.846008
+Road sides,mh ridge_v1,all,0.178071,1.000000,0.312438,0.999400
+Underdogs,mh ridge_v1,all,0.026434,1.000000,0.224615,0.898105
+Total overs,mh ridge_v1,all,0.126152,1.000000,0.277487,0.997300
+Total unders,mh ridge_v1,all,0.219371,1.000000,0.344719,0.999800
+Spread: model 1+ points past the line,mh ridge_v1,all,0.047610,1.000000,0.231386,0.963102
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh ridge_v1,all,0.041058,1.000000,0.224615,0.952102
+Spread: model 2.5+ points past the line,mh ridge_v1,all,0.039240,1.000000,0.224615,0.948253
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh ridge_v1,all,0.094106,1.000000,0.262373,0.993750
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh ridge_v1,all,0.125532,1.000000,0.277487,0.997200
+Spread: line moved 1+ away from the side,mh ridge_v1,all,0.122584,1.000000,0.277487,0.996850
+Total: line moved 1+ away from the side,mh ridge_v1,all,0.033606,1.000000,0.224615,0.926854
+Total: model 1.5+ points past the line (simulator rule),mh ridge_v1,all,0.106797,1.000000,0.270929,0.995400
+Total: model 3+ points past the line,mh ridge_v1,all,0.521538,1.000000,0.570027,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh ridge_v1,all,0.003309,1.000000,0.224615,0.458827
+"Spread, off-key numbers (not 3 or 7)",mh ridge_v1,all,0.111548,1.000000,0.273767,0.996250
+All spreads,mh ridge_v2,all,0.083904,1.000000,0.256021,0.990250
+All totals,mh ridge_v2,all,0.008385,1.000000,0.224615,0.650017
+Home sides,mh ridge_v2,all,0.101669,1.000000,0.265798,0.995000
+Road sides,mh ridge_v2,all,0.341613,1.000000,0.427912,1.000000
+Favorites,mh ridge_v2,all,0.526384,1.000000,0.573529,1.000000
+Underdogs,mh ridge_v2,all,0.067864,1.000000,0.247718,0.982701
+Total overs,mh ridge_v2,all,0.138961,1.000000,0.284796,0.998200
+Total unders,mh ridge_v2,all,0.029260,1.000000,0.224615,0.907955
+Spread: model 1+ points past the line,mh ridge_v2,all,0.132144,1.000000,0.280032,0.997800
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh ridge_v2,all,0.136413,1.000000,0.282778,0.998050
+Spread: model 2.5+ points past the line,mh ridge_v2,all,0.227467,1.000000,0.349254,0.999850
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh ridge_v2,all,0.547673,1.000000,0.588971,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh ridge_v2,all,0.502337,1.000000,0.554417,1.000000
+Spread: line moved 1+ away from the side,mh ridge_v2,all,0.139419,1.000000,0.284796,0.998200
+Total: line moved 1+ away from the side,mh ridge_v2,all,0.004503,1.000000,0.224615,0.521474
+Total: model 1.5+ points past the line (simulator rule),mh ridge_v2,all,0.060487,1.000000,0.241528,0.977651
+Total: model 3+ points past the line,mh ridge_v2,all,0.391731,1.000000,0.464851,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh ridge_v2,all,0.012607,1.000000,0.224615,0.755762
+"Spread, three or more other books",mh ridge_v2,all,0.047158,1.000000,0.231386,0.967152
+"Spread, off-key numbers (not 3 or 7)",mh ridge_v2,all,0.302929,1.000000,0.397626,1.000000
+All spreads,mh ridge_v3,all,0.038107,1.000000,0.224615,0.941453
+All totals,mh ridge_v3,all,0.097991,1.000000,0.262373,0.994150
+Home sides,mh ridge_v3,all,0.080246,1.000000,0.254823,0.989801
+Road sides,mh ridge_v3,all,0.126296,1.000000,0.277487,0.997150
+Favorites,mh ridge_v3,all,0.341681,1.000000,0.427912,1.000000
+Underdogs,mh ridge_v3,all,0.027673,1.000000,0.224615,0.906605
+Total overs,mh ridge_v3,all,0.268137,1.000000,0.374419,1.000000
+Total unders,mh ridge_v3,all,0.170439,1.000000,0.306740,0.999300
+Spread: model 1+ points past the line,mh ridge_v3,all,0.060960,1.000000,0.241528,0.977701
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh ridge_v3,all,0.018251,1.000000,0.224615,0.825209
+Spread: model 2.5+ points past the line,mh ridge_v3,all,0.062446,1.000000,0.241528,0.978451
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh ridge_v3,all,0.209859,1.000000,0.339939,0.999800
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh ridge_v3,all,0.159895,1.000000,0.299544,0.999200
+Spread: line moved 1+ away from the side,mh ridge_v3,all,0.103938,1.000000,0.265987,0.995350
+Total: line moved 1+ away from the side,mh ridge_v3,all,0.115398,1.000000,0.274740,0.996250
+Total: model 1.5+ points past the line (simulator rule),mh ridge_v3,all,0.057915,1.000000,0.241528,0.973951
+Total: model 3+ points past the line,mh ridge_v3,all,0.325741,1.000000,0.413622,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh ridge_v3,all,0.048522,1.000000,0.231719,0.963252
+"Spread, three or more other books",mh ridge_v3,all,0.058803,1.000000,0.241528,0.977901
+"Spread, off-key numbers (not 3 or 7)",mh ridge_v3,all,0.125807,1.000000,0.277487,0.997300
+All spreads,mh ridge_v3_int,all,0.103632,1.000000,0.265987,0.994950
+All totals,mh ridge_v3_int,all,0.027315,1.000000,0.224615,0.896355
+Home sides,mh ridge_v3_int,all,0.127093,1.000000,0.277487,0.997500
+Road sides,mh ridge_v3_int,all,0.231549,1.000000,0.352630,0.999900
+Favorites,mh ridge_v3_int,all,0.481860,1.000000,0.537551,1.000000
+Underdogs,mh ridge_v3_int,all,0.051646,1.000000,0.236157,0.969902
+Total overs,mh ridge_v3_int,all,0.153083,1.000000,0.295525,0.998900
+Total unders,mh ridge_v3_int,all,0.118985,1.000000,0.274975,0.996550
+Spread: model 1+ points past the line,mh ridge_v3_int,all,0.131304,1.000000,0.279750,0.997550
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh ridge_v3_int,all,0.034432,1.000000,0.224615,0.927904
+Spread: model 2.5+ points past the line,mh ridge_v3_int,all,0.094591,1.000000,0.262373,0.993250
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh ridge_v3_int,all,0.352495,1.000000,0.433904,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh ridge_v3_int,all,0.247089,1.000000,0.360688,1.000000
+Spread: line moved 1+ away from the side,mh ridge_v3_int,all,0.179487,1.000000,0.312438,0.999450
+Total: line moved 1+ away from the side,mh ridge_v3_int,all,0.024881,1.000000,0.224615,0.876556
+Total: model 1.5+ points past the line (simulator rule),mh ridge_v3_int,all,0.215111,1.000000,0.340597,0.999800
+Total: model 3+ points past the line,mh ridge_v3_int,all,0.229979,1.000000,0.351292,0.999900
+"Spread, outlier price: 3%+ better than the other books",mh ridge_v3_int,all,0.022529,1.000000,0.224615,0.876206
+"Spread, three or more other books",mh ridge_v3_int,all,0.123184,1.000000,0.277487,0.997150
+"Spread, off-key numbers (not 3 or 7)",mh ridge_v3_int,all,0.280272,1.000000,0.383811,1.000000
+All spreads,mh stack_v2,all,0.027348,1.000000,0.224615,0.905705
+All totals,mh stack_v2,all,0.002815,1.000000,0.224615,0.401130
+Home sides,mh stack_v2,all,0.025053,1.000000,0.224615,0.907555
+Underdogs,mh stack_v2,all,0.015149,1.000000,0.224615,0.797960
+Total overs,mh stack_v2,all,0.171663,1.000000,0.306740,0.999300
+Total unders,mh stack_v2,all,0.003301,1.000000,0.224615,0.464727
+Spread: model 1+ points past the line,mh stack_v2,all,0.214244,1.000000,0.340597,0.999800
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh stack_v2,all,0.174552,1.000000,0.308732,0.999300
+Total: line moved 1+ away from the side,mh stack_v2,all,0.003996,1.000000,0.224615,0.494275
+Total: model 1.5+ points past the line (simulator rule),mh stack_v2,all,0.061669,1.000000,0.241528,0.982501
+"Spread, off-key numbers (not 3 or 7)",mh stack_v2,all,0.044635,1.000000,0.227925,0.962552
+All spreads,mh tabpfn_v2_wk,all,0.186592,1.000000,0.320712,0.999550
+All totals,mh tabpfn_v2_wk,all,0.271866,1.000000,0.376791,1.000000
+Underdogs,mh tabpfn_v2_wk,all,0.568999,1.000000,0.607777,1.000000
+Total overs,mh tabpfn_v2_wk,all,0.591777,1.000000,0.626192,1.000000
+Spread: model 1+ points past the line,mh tabpfn_v2_wk,all,0.550778,1.000000,0.591397,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh tabpfn_v2_wk,all,0.706711,1.000000,0.727861,1.000000
+Total: model 1.5+ points past the line (simulator rule),mh tabpfn_v2_wk,all,0.335995,1.000000,0.423135,1.000000
+"Spread, off-key numbers (not 3 or 7)",mh tabpfn_v2_wk,all,0.268693,1.000000,0.374419,1.000000
+All spreads,mh w6,all,0.163817,1.000000,0.302998,0.999200
+All totals,mh w6,all,0.017004,1.000000,0.224615,0.811909
+Home sides,mh w6,all,0.151478,1.000000,0.295366,0.998850
+Road sides,mh w6,all,0.306909,1.000000,0.400195,1.000000
+Favorites,mh w6,all,0.402247,1.000000,0.474265,1.000000
+Underdogs,mh w6,all,0.129308,1.000000,0.278990,0.997500
+Total overs,mh w6,all,0.130666,1.000000,0.279191,0.997550
+Total unders,mh w6,all,0.101083,1.000000,0.265404,0.994400
+Spread: model 1+ points past the line,mh w6,all,0.166330,1.000000,0.303341,0.999250
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh w6,all,0.096311,1.000000,0.262373,0.993750
+Spread: model 2.5+ points past the line,mh w6,all,0.241673,1.000000,0.358198,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh w6,all,0.579725,1.000000,0.616430,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh w6,all,0.531603,1.000000,0.577576,1.000000
+Spread: line moved 1+ away from the side,mh w6,all,0.154473,1.000000,0.296099,0.998900
+Total: line moved 1+ away from the side,mh w6,all,0.025218,1.000000,0.224615,0.882256
+Total: model 1.5+ points past the line (simulator rule),mh w6,all,0.063554,1.000000,0.241528,0.979901
+Total: model 3+ points past the line,mh w6,all,0.351657,1.000000,0.433546,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh w6,all,0.080695,1.000000,0.254823,0.989401
+"Spread, off-key numbers (not 3 or 7)",mh w6,all,0.441351,1.000000,0.505455,1.000000
+All spreads,mh win10,all,0.115690,1.000000,0.274740,0.996500
+All totals,mh win10,all,0.037536,1.000000,0.224615,0.938903
+Home sides,mh win10,all,0.113796,1.000000,0.274001,0.996500
+Road sides,mh win10,all,0.352162,1.000000,0.433831,1.000000
+Underdogs,mh win10,all,0.121713,1.000000,0.276826,0.996900
+Total overs,mh win10,all,0.105717,1.000000,0.269051,0.995450
+Total unders,mh win10,all,0.131075,1.000000,0.279639,0.997550
+Spread: model 1+ points past the line,mh win10,all,0.129531,1.000000,0.278990,0.997500
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh win10,all,0.100085,1.000000,0.264218,0.994400
+Spread: model 2.5+ points past the line,mh win10,all,0.194381,1.000000,0.325614,0.999650
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh win10,all,0.525283,1.000000,0.573464,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh win10,all,0.426088,1.000000,0.490688,1.000000
+Spread: line moved 1+ away from the side,mh win10,all,0.134598,1.000000,0.282151,0.998100
+Total: line moved 1+ away from the side,mh win10,all,0.026743,1.000000,0.224615,0.893205
+Total: model 1.5+ points past the line (simulator rule),mh win10,all,0.060234,1.000000,0.241528,0.977501
+Total: model 3+ points past the line,mh win10,all,0.357153,1.000000,0.437061,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh win10,all,0.116059,1.000000,0.274740,0.996500
+"Spread, off-key numbers (not 3 or 7)",mh win10,all,0.213285,1.000000,0.340597,0.999800
+All spreads,mh wins,all,0.064363,1.000000,0.242590,0.980701
+All totals,mh wins,all,0.139153,1.000000,0.284796,0.998200
+Home sides,mh wins,all,0.127788,1.000000,0.277487,0.997550
+Road sides,mh wins,all,0.237911,1.000000,0.357400,1.000000
+Favorites,mh wins,all,0.353230,1.000000,0.434470,1.000000
+Underdogs,mh wins,all,0.082173,1.000000,0.255800,0.990100
+Total overs,mh wins,all,0.265616,1.000000,0.372681,1.000000
+Total unders,mh wins,all,0.238245,1.000000,0.357481,1.000000
+Spread: model 1+ points past the line,mh wins,all,0.067915,1.000000,0.247718,0.982251
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh wins,all,0.043479,1.000000,0.226454,0.951702
+Spread: model 2.5+ points past the line,mh wins,all,0.305297,1.000000,0.399080,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh wins,all,0.546549,1.000000,0.588163,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh wins,all,0.373311,1.000000,0.450420,1.000000
+Spread: line moved 1+ away from the side,mh wins,all,0.154220,1.000000,0.296099,0.999100
+Total: line moved 1+ away from the side,mh wins,all,0.063538,1.000000,0.241528,0.978551
+Total: model 1.5+ points past the line (simulator rule),mh wins,all,0.159542,1.000000,0.299337,0.999150
+Total: model 3+ points past the line,mh wins,all,0.333626,1.000000,0.420821,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh wins,all,0.031337,1.000000,0.224615,0.920754
+"Spread, three or more other books",mh wins,all,0.088714,1.000000,0.258152,0.992750
+"Spread, off-key numbers (not 3 or 7)",mh wins,all,0.214758,1.000000,0.340597,0.999800
+All spreads,mh xgb both,all,0.109479,1.000000,0.272932,0.995850
+All totals,mh xgb both,all,0.005997,1.000000,0.224615,0.581521
+Home sides,mh xgb both,all,0.112535,1.000000,0.273890,0.996250
+Road sides,mh xgb both,all,0.360260,1.000000,0.440380,1.000000
+Favorites,mh xgb both,all,0.551049,1.000000,0.591397,1.000000
+Underdogs,mh xgb both,all,0.066407,1.000000,0.245093,0.982201
+Total overs,mh xgb both,all,0.073830,1.000000,0.254607,0.986651
+Total unders,mh xgb both,all,0.037973,1.000000,0.224615,0.942103
+Spread: model 1+ points past the line,mh xgb both,all,0.103011,1.000000,0.265798,0.994750
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb both,all,0.110863,1.000000,0.272932,0.995800
+Spread: model 2.5+ points past the line,mh xgb both,all,0.026187,1.000000,0.224615,0.886006
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh xgb both,all,0.099824,1.000000,0.264218,0.994750
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh xgb both,all,0.083606,1.000000,0.256021,0.991100
+Spread: line moved 1+ away from the side,mh xgb both,all,0.178312,1.000000,0.312438,0.999450
+Total: line moved 1+ away from the side,mh xgb both,all,0.005016,1.000000,0.224615,0.541973
+Total: model 1.5+ points past the line (simulator rule),mh xgb both,all,0.078339,1.000000,0.254823,0.989201
+Total: model 3+ points past the line,mh xgb both,all,0.407787,1.000000,0.476756,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh xgb both,all,0.040903,1.000000,0.224615,0.950752
+"Spread, off-key numbers (not 3 or 7)",mh xgb both,all,0.220040,1.000000,0.345089,0.999800
+All spreads,mh xgb line,all,0.028797,1.000000,0.224615,0.907955
+All totals,mh xgb line,all,0.053284,1.000000,0.238271,0.970151
+Home sides,mh xgb line,all,0.040677,1.000000,0.224615,0.951652
+Road sides,mh xgb line,all,0.199734,1.000000,0.331773,0.999700
+Underdogs,mh xgb line,all,0.027642,1.000000,0.224615,0.904955
+Total overs,mh xgb line,all,0.257759,1.000000,0.366398,1.000000
+Total unders,mh xgb line,all,0.087784,1.000000,0.257389,0.991400
+Spread: model 1+ points past the line,mh xgb line,all,0.155352,1.000000,0.296252,0.998950
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb line,all,0.211934,1.000000,0.340597,0.999800
+Spread: model 2.5+ points past the line,mh xgb line,all,0.061005,1.000000,0.241528,0.977451
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh xgb line,all,0.062092,1.000000,0.241528,0.979651
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh xgb line,all,0.042427,1.000000,0.224615,0.956852
+Spread: line moved 1+ away from the side,mh xgb line,all,0.076889,1.000000,0.254823,0.987501
+Total: line moved 1+ away from the side,mh xgb line,all,0.021202,1.000000,0.224615,0.859407
+Total: model 1.5+ points past the line (simulator rule),mh xgb line,all,0.155705,1.000000,0.296252,0.999150
+Total: model 3+ points past the line,mh xgb line,all,0.314362,1.000000,0.403640,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh xgb line,all,0.007760,1.000000,0.224615,0.666067
+"Spread, off-key numbers (not 3 or 7)",mh xgb line,all,0.065833,1.000000,0.245093,0.982301
+All spreads,mh xgb qb,all,0.137971,1.000000,0.284757,0.998200
+All totals,mh xgb qb,all,0.005486,1.000000,0.224615,0.551422
+Home sides,mh xgb qb,all,0.123270,1.000000,0.277487,0.997150
+Road sides,mh xgb qb,all,0.428758,1.000000,0.492901,1.000000
+Favorites,mh xgb qb,all,0.425842,1.000000,0.490688,1.000000
+Underdogs,mh xgb qb,all,0.122816,1.000000,0.277487,0.996850
+Total overs,mh xgb qb,all,0.062838,1.000000,0.241528,0.980451
+Total unders,mh xgb qb,all,0.039305,1.000000,0.224615,0.946303
+Spread: model 1+ points past the line,mh xgb qb,all,0.095882,1.000000,0.262373,0.993450
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb qb,all,0.134860,1.000000,0.282151,0.997900
+Spread: model 2.5+ points past the line,mh xgb qb,all,0.033768,1.000000,0.224615,0.926804
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh xgb qb,all,0.078902,1.000000,0.254823,0.988901
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh xgb qb,all,0.102692,1.000000,0.265798,0.994900
+Spread: line moved 1+ away from the side,mh xgb qb,all,0.090402,1.000000,0.260238,0.992800
+Total: line moved 1+ away from the side,mh xgb qb,all,0.005020,1.000000,0.224615,0.534323
+Total: model 1.5+ points past the line (simulator rule),mh xgb qb,all,0.022619,1.000000,0.224615,0.877556
+Total: model 3+ points past the line,mh xgb qb,all,0.331223,1.000000,0.419126,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh xgb qb,all,0.020596,1.000000,0.224615,0.865257
+"Spread, off-key numbers (not 3 or 7)",mh xgb qb,all,0.186192,1.000000,0.320712,0.999550
+All spreads,mh xgb refitted once a season,all,0.096577,1.000000,0.262373,0.993750
+All totals,mh xgb refitted once a season,all,0.015394,1.000000,0.224615,0.794410
+Home sides,mh xgb refitted once a season,all,0.151079,1.000000,0.295257,0.998700
+Road sides,mh xgb refitted once a season,all,0.245337,1.000000,0.360004,1.000000
+Favorites,mh xgb refitted once a season,all,0.376036,1.000000,0.452664,1.000000
+Underdogs,mh xgb refitted once a season,all,0.113893,1.000000,0.274001,0.996250
+Total overs,mh xgb refitted once a season,all,0.149765,1.000000,0.294073,0.998600
+Total unders,mh xgb refitted once a season,all,0.046392,1.000000,0.231386,0.961602
+Spread: model 1+ points past the line,mh xgb refitted once a season,all,0.069214,1.000000,0.249579,0.982151
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb refitted once a season,all,0.082250,1.000000,0.255800,0.989151
+Spread: model 2.5+ points past the line,mh xgb refitted once a season,all,0.126085,1.000000,0.277487,0.997100
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh xgb refitted once a season,all,0.075165,1.000000,0.254823,0.987051
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh xgb refitted once a season,all,0.060384,1.000000,0.241528,0.977351
+Spread: line moved 1+ away from the side,mh xgb refitted once a season,all,0.242389,1.000000,0.358285,1.000000
+Total: line moved 1+ away from the side,mh xgb refitted once a season,all,0.022518,1.000000,0.224615,0.867407
+Total: model 1.5+ points past the line (simulator rule),mh xgb refitted once a season,all,0.125232,1.000000,0.277487,0.997000
+Total: model 3+ points past the line,mh xgb refitted once a season,all,0.209695,1.000000,0.339939,0.999800
+"Spread, outlier price: 3%+ better than the other books",mh xgb refitted once a season,all,0.010387,1.000000,0.224615,0.702515
+"Spread, off-key numbers (not 3 or 7)",mh xgb refitted once a season,all,0.221729,1.000000,0.346492,0.999800
+All spreads,mh xgb_huber_oa,all,0.040345,1.000000,0.224615,0.946453
+All totals,mh xgb_huber_oa,all,0.029862,1.000000,0.224615,0.911004
+Home sides,mh xgb_huber_oa,all,0.070688,1.000000,0.252024,0.984301
+Road sides,mh xgb_huber_oa,all,0.175539,1.000000,0.309883,0.999350
+Underdogs,mh xgb_huber_oa,all,0.032952,1.000000,0.224615,0.924954
+Total overs,mh xgb_huber_oa,all,0.247277,1.000000,0.360688,1.000000
+Total unders,mh xgb_huber_oa,all,0.025448,1.000000,0.224615,0.891605
+Spread: model 1+ points past the line,mh xgb_huber_oa,all,0.104009,1.000000,0.265987,0.994650
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb_huber_oa,all,0.116511,1.000000,0.274975,0.996250
+Spread: model 2.5+ points past the line,mh xgb_huber_oa,all,0.194340,1.000000,0.325614,0.999650
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh xgb_huber_oa,all,0.097689,1.000000,0.262373,0.994400
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh xgb_huber_oa,all,0.062142,1.000000,0.241528,0.979501
+Spread: line moved 1+ away from the side,mh xgb_huber_oa,all,0.079848,1.000000,0.254823,0.989151
+Total: line moved 1+ away from the side,mh xgb_huber_oa,all,0.018157,1.000000,0.224615,0.831858
+Total: model 1.5+ points past the line (simulator rule),mh xgb_huber_oa,all,0.025977,1.000000,0.224615,0.897155
+Total: model 3+ points past the line,mh xgb_huber_oa,all,0.294979,1.000000,0.391738,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh xgb_huber_oa,all,0.007063,1.000000,0.224615,0.642668
+"Spread, off-key numbers (not 3 or 7)",mh xgb_huber_oa,all,0.115226,1.000000,0.274740,0.996350
+All spreads,mh xgb_v1,all,0.055486,1.000000,0.241528,0.971751
+All totals,mh xgb_v1,all,0.060944,1.000000,0.241528,0.977701
+Home sides,mh xgb_v1,all,0.069803,1.000000,0.250233,0.984101
+Road sides,mh xgb_v1,all,0.438980,1.000000,0.503189,1.000000
+Favorites,mh xgb_v1,all,0.237144,1.000000,0.357183,1.000000
+Underdogs,mh xgb_v1,all,0.118966,1.000000,0.274975,0.996650
+Total overs,mh xgb_v1,all,0.305898,1.000000,0.399535,1.000000
+Total unders,mh xgb_v1,all,0.087337,1.000000,0.257389,0.991400
+Spread: model 1+ points past the line,mh xgb_v1,all,0.172213,1.000000,0.307343,0.999300
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb_v1,all,0.157635,1.000000,0.298132,0.999150
+Spread: model 2.5+ points past the line,mh xgb_v1,all,0.140900,1.000000,0.285840,0.998200
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh xgb_v1,all,0.107276,1.000000,0.271708,0.995750
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh xgb_v1,all,0.096964,1.000000,0.262373,0.994200
+Spread: line moved 1+ away from the side,mh xgb_v1,all,0.105598,1.000000,0.269051,0.995300
+Total: line moved 1+ away from the side,mh xgb_v1,all,0.098447,1.000000,0.262373,0.993900
+Total: model 1.5+ points past the line (simulator rule),mh xgb_v1,all,0.204869,1.000000,0.335413,0.999800
+Total: model 3+ points past the line,mh xgb_v1,all,0.242403,1.000000,0.358285,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh xgb_v1,all,0.034864,1.000000,0.224615,0.934553
+"Spread, off-key numbers (not 3 or 7)",mh xgb_v1,all,0.201974,1.000000,0.333624,0.999800
+All spreads,mh xgb_v2,all,0.130066,1.000000,0.278990,0.997500
+All totals,mh xgb_v2,all,0.004141,1.000000,0.224615,0.479676
+Home sides,mh xgb_v2,all,0.113208,1.000000,0.273890,0.996250
+Road sides,mh xgb_v2,all,0.398696,1.000000,0.470997,1.000000
+Favorites,mh xgb_v2,all,0.543524,1.000000,0.586000,1.000000
+Underdogs,mh xgb_v2,all,0.087512,1.000000,0.257389,0.991550
+Total overs,mh xgb_v2,all,0.233290,1.000000,0.354073,1.000000
+Total unders,mh xgb_v2,all,0.011391,1.000000,0.224615,0.739513
+Spread: model 1+ points past the line,mh xgb_v2,all,0.179607,1.000000,0.312438,0.999450
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb_v2,all,0.145070,1.000000,0.290691,0.998400
+Spread: model 2.5+ points past the line,mh xgb_v2,all,0.210952,1.000000,0.340597,0.999800
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh xgb_v2,all,0.127038,1.000000,0.277487,0.997300
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh xgb_v2,all,0.078526,1.000000,0.254823,0.989501
+Spread: line moved 1+ away from the side,mh xgb_v2,all,0.171524,1.000000,0.306740,0.999300
+Total: line moved 1+ away from the side,mh xgb_v2,all,0.016060,1.000000,0.224615,0.807310
+Total: model 1.5+ points past the line (simulator rule),mh xgb_v2,all,0.110439,1.000000,0.272932,0.996250
+Total: model 3+ points past the line,mh xgb_v2,all,0.437500,1.000000,0.502220,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh xgb_v2,all,0.022326,1.000000,0.224615,0.871806
+"Spread, off-key numbers (not 3 or 7)",mh xgb_v2,all,0.283302,1.000000,0.384893,1.000000
+All spreads,mh xgb_v3,all,0.124084,1.000000,0.277487,0.997100
+All totals,mh xgb_v3,all,0.036944,1.000000,0.224615,0.936753
+Home sides,mh xgb_v3,all,0.076223,1.000000,0.254823,0.987501
+Road sides,mh xgb_v3,all,0.378223,1.000000,0.454107,1.000000
+Favorites,mh xgb_v3,all,0.291753,1.000000,0.390356,1.000000
+Underdogs,mh xgb_v3,all,0.112349,1.000000,0.273890,0.996250
+Total overs,mh xgb_v3,all,0.327729,1.000000,0.415369,1.000000
+Total unders,mh xgb_v3,all,0.032894,1.000000,0.224615,0.922404
+Spread: model 1+ points past the line,mh xgb_v3,all,0.192998,1.000000,0.324845,0.999550
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb_v3,all,0.110030,1.000000,0.272932,0.995750
+Spread: model 2.5+ points past the line,mh xgb_v3,all,0.089171,1.000000,0.259006,0.991750
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh xgb_v3,all,0.040163,1.000000,0.224615,0.952102
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh xgb_v3,all,0.027335,1.000000,0.224615,0.909005
+Spread: line moved 1+ away from the side,mh xgb_v3,all,0.079292,1.000000,0.254823,0.988951
+Total: line moved 1+ away from the side,mh xgb_v3,all,0.014556,1.000000,0.224615,0.783411
+Total: model 1.5+ points past the line (simulator rule),mh xgb_v3,all,0.059760,1.000000,0.241528,0.977701
+Total: model 3+ points past the line,mh xgb_v3,all,0.347295,1.000000,0.430853,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh xgb_v3,all,0.010056,1.000000,0.224615,0.728714
+"Spread, off-key numbers (not 3 or 7)",mh xgb_v3,all,0.163310,1.000000,0.302998,0.999200
+All spreads,mh xgb_v3_deep,all,0.228968,1.000000,0.350878,0.999900
+All totals,mh xgb_v3_deep,all,0.017747,1.000000,0.224615,0.836008
+Home sides,mh xgb_v3_deep,all,0.202114,1.000000,0.333624,0.999800
+Road sides,mh xgb_v3_deep,all,0.471427,1.000000,0.528519,1.000000
+Favorites,mh xgb_v3_deep,all,0.599685,1.000000,0.632867,1.000000
+Underdogs,mh xgb_v3_deep,all,0.157203,1.000000,0.297670,0.999150
+Total overs,mh xgb_v3_deep,all,0.186352,1.000000,0.320712,0.999550
+Total unders,mh xgb_v3_deep,all,0.022558,1.000000,0.224615,0.862007
+Spread: model 1+ points past the line,mh xgb_v3_deep,all,0.348756,1.000000,0.432270,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb_v3_deep,all,0.243185,1.000000,0.358771,1.000000
+Spread: model 2.5+ points past the line,mh xgb_v3_deep,all,0.117861,1.000000,0.274975,0.996500
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh xgb_v3_deep,all,0.482415,1.000000,0.537790,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh xgb_v3_deep,all,0.530133,1.000000,0.576770,1.000000
+Spread: line moved 1+ away from the side,mh xgb_v3_deep,all,0.113260,1.000000,0.273890,0.996250
+Total: line moved 1+ away from the side,mh xgb_v3_deep,all,0.001864,1.000000,0.224615,0.291435
+Total: model 1.5+ points past the line (simulator rule),mh xgb_v3_deep,all,0.010556,1.000000,0.224615,0.737013
+Total: model 3+ points past the line,mh xgb_v3_deep,all,0.195527,1.000000,0.326153,0.999700
+"Spread, outlier price: 3%+ better than the other books",mh xgb_v3_deep,all,0.009564,1.000000,0.224615,0.724014
+"Spread, three or more other books",mh xgb_v3_deep,all,0.041733,1.000000,0.224615,0.961102
+"Spread, off-key numbers (not 3 or 7)",mh xgb_v3_deep,all,0.292611,1.000000,0.390356,1.000000
+All spreads,mh xgb_v3_huber,all,0.135578,1.000000,0.282611,0.998100
+All totals,mh xgb_v3_huber,all,0.032162,1.000000,0.224615,0.919304
+Home sides,mh xgb_v3_huber,all,0.215279,1.000000,0.340597,0.999800
+Road sides,mh xgb_v3_huber,all,0.200042,1.000000,0.331936,0.999700
+Underdogs,mh xgb_v3_huber,all,0.120527,1.000000,0.275695,0.996800
+Total overs,mh xgb_v3_huber,all,0.281410,1.000000,0.384028,1.000000
+Total unders,mh xgb_v3_huber,all,0.036560,1.000000,0.224615,0.933153
+Spread: model 1+ points past the line,mh xgb_v3_huber,all,0.239764,1.000000,0.357680,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb_v3_huber,all,0.164722,1.000000,0.303204,0.999200
+Spread: model 2.5+ points past the line,mh xgb_v3_huber,all,0.023684,1.000000,0.224615,0.869307
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh xgb_v3_huber,all,0.073557,1.000000,0.254607,0.985501
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh xgb_v3_huber,all,0.110662,1.000000,0.272932,0.996000
+Spread: line moved 1+ away from the side,mh xgb_v3_huber,all,0.133419,1.000000,0.280853,0.997900
+Total: line moved 1+ away from the side,mh xgb_v3_huber,all,0.023536,1.000000,0.224615,0.870856
+Total: model 1.5+ points past the line (simulator rule),mh xgb_v3_huber,all,0.025497,1.000000,0.224615,0.895705
+Total: model 3+ points past the line,mh xgb_v3_huber,all,0.320982,1.000000,0.409440,1.000000
+"Spread, outlier price: 3%+ better than the other books",mh xgb_v3_huber,all,0.009812,1.000000,0.224615,0.714664
+"Spread, off-key numbers (not 3 or 7)",mh xgb_v3_huber,all,0.192453,1.000000,0.324803,0.999550
+All spreads,mh xgb_v3_shallow,all,0.193101,1.000000,0.324845,0.999550
+All totals,mh xgb_v3_shallow,all,0.020747,1.000000,0.224615,0.855607
+Home sides,mh xgb_v3_shallow,all,0.097652,1.000000,0.262373,0.994400
+Road sides,mh xgb_v3_shallow,all,0.672871,1.000000,0.697091,1.000000
+Favorites,mh xgb_v3_shallow,all,0.663894,1.000000,0.689143,1.000000
+Underdogs,mh xgb_v3_shallow,all,0.124970,1.000000,0.277487,0.997150
+Total overs,mh xgb_v3_shallow,all,0.245632,1.000000,0.360004,1.000000
+Total unders,mh xgb_v3_shallow,all,0.019279,1.000000,0.224615,0.837158
+Spread: model 1+ points past the line,mh xgb_v3_shallow,all,0.272672,1.000000,0.376791,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",mh xgb_v3_shallow,all,0.240391,1.000000,0.357680,1.000000
+Spread: model 2.5+ points past the line,mh xgb_v3_shallow,all,0.405183,1.000000,0.475802,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),mh xgb_v3_shallow,all,0.297896,1.000000,0.392460,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),mh xgb_v3_shallow,all,0.342148,1.000000,0.428159,1.000000
+Spread: line moved 1+ away from the side,mh xgb_v3_shallow,all,0.102591,1.000000,0.265798,0.995050
+Total: line moved 1+ away from the side,mh xgb_v3_shallow,all,0.008320,1.000000,0.224615,0.650017
+Total: model 1.5+ points past the line (simulator rule),mh xgb_v3_shallow,all,0.079139,1.000000,0.254823,0.988801
+Total: model 3+ points past the line,mh xgb_v3_shallow,all,0.179586,1.000000,0.312438,0.999450
+"Spread, outlier price: 3%+ better than the other books",mh xgb_v3_shallow,all,0.028406,1.000000,0.224615,0.912204
+"Spread, off-key numbers (not 3 or 7)",mh xgb_v3_shallow,all,0.282787,1.000000,0.384893,1.000000
+All spreads,ridge_rating,all,0.191895,1.000000,0.324803,0.999550
+Home sides,ridge_rating,all,0.293646,1.000000,0.390624,1.000000
+Road sides,ridge_rating,all,0.288334,1.000000,0.388784,1.000000
+Favorites,ridge_rating,all,0.649429,1.000000,0.675014,1.000000
+Underdogs,ridge_rating,all,0.139785,1.000000,0.284796,0.998200
+Spread: model 1+ points past the line,ridge_rating,all,0.214048,1.000000,0.340597,0.999800
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",ridge_rating,all,0.113328,1.000000,0.273890,0.996150
+Spread: model 2.5+ points past the line,ridge_rating,all,0.347255,1.000000,0.430853,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),ridge_rating,all,0.118796,1.000000,0.274975,0.996650
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),ridge_rating,all,0.120693,1.000000,0.275695,0.996800
+Spread: line moved 1+ away from the side,ridge_rating,all,0.057933,1.000000,0.241528,0.975601
+"Spread, outlier price: 3%+ better than the other books",ridge_rating,all,0.068552,1.000000,0.248895,0.982151
+"Spread, three or more other books",ridge_rating,all,0.024381,1.000000,0.224615,0.900555
+"Spread, off-key numbers (not 3 or 7)",ridge_rating,all,0.187687,1.000000,0.321251,0.999450
+All spreads,ridge_v2 (Sports-model copy),all,0.306227,1.000000,0.399635,1.000000
+All totals,ridge_v2 (Sports-model copy),all,0.162561,1.000000,0.302746,0.999200
+Home sides,ridge_v2 (Sports-model copy),all,0.254775,1.000000,0.363823,1.000000
+Road sides,ridge_v2 (Sports-model copy),all,0.598311,1.000000,0.632261,1.000000
+Underdogs,ridge_v2 (Sports-model copy),all,0.256658,1.000000,0.365746,1.000000
+Total overs,ridge_v2 (Sports-model copy),all,0.549990,1.000000,0.591062,1.000000
+Total unders,ridge_v2 (Sports-model copy),all,0.052433,1.000000,0.237751,0.970151
+Spread: model 1+ points past the line,ridge_v2 (Sports-model copy),all,0.239740,1.000000,0.357680,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",ridge_v2 (Sports-model copy),all,0.339406,1.000000,0.426412,1.000000
+Spread: model 2.5+ points past the line,ridge_v2 (Sports-model copy),all,0.296691,1.000000,0.392460,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),ridge_v2 (Sports-model copy),all,0.476074,1.000000,0.532221,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),ridge_v2 (Sports-model copy),all,0.364594,1.000000,0.443963,1.000000
+Total: line moved 1+ away from the side,ridge_v2 (Sports-model copy),all,0.009108,1.000000,0.224615,0.728714
+Total: model 1.5+ points past the line (simulator rule),ridge_v2 (Sports-model copy),all,0.288234,1.000000,0.388784,1.000000
+Total: model 3+ points past the line,ridge_v2 (Sports-model copy),all,0.444963,1.000000,0.508208,1.000000
+"Spread, outlier price: 3%+ better than the other books",ridge_v2 (Sports-model copy),all,0.036508,1.000000,0.224615,0.927754
+"Spread, off-key numbers (not 3 or 7)",ridge_v2 (Sports-model copy),all,0.376314,1.000000,0.452664,1.000000
+All spreads,score model: negative binomial,all,0.059262,1.000000,0.241528,0.975951
+Home sides,score model: negative binomial,all,0.123794,1.000000,0.277487,0.996850
+Road sides,score model: negative binomial,all,0.337978,1.000000,0.424956,1.000000
+Favorites,score model: negative binomial,all,0.259940,1.000000,0.367397,1.000000
+Underdogs,score model: negative binomial,all,0.185990,1.000000,0.320712,0.999450
+Spread: model 1+ points past the line,score model: negative binomial,all,0.120586,1.000000,0.275695,0.996550
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",score model: negative binomial,all,0.106546,1.000000,0.270725,0.994750
+Spread: model 2.5+ points past the line,score model: negative binomial,all,0.158491,1.000000,0.298797,0.999150
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),score model: negative binomial,all,0.248029,1.000000,0.360769,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),score model: negative binomial,all,0.266713,1.000000,0.373596,1.000000
+Spread: line moved 1+ away from the side,score model: negative binomial,all,0.204696,1.000000,0.335413,0.999800
+"Spread, outlier price: 3%+ better than the other books",score model: negative binomial,all,0.061142,1.000000,0.241528,0.972701
+"Spread, three or more other books",score model: negative binomial,all,0.009682,1.000000,0.224615,0.708165
+"Spread, off-key numbers (not 3 or 7)",score model: negative binomial,all,0.308541,1.000000,0.400673,1.000000
+All spreads,score model: shared touchdowns,all,0.047017,1.000000,0.231386,0.961602
+Home sides,score model: shared touchdowns,all,0.080740,1.000000,0.254823,0.988901
+Road sides,score model: shared touchdowns,all,0.406338,1.000000,0.475802,1.000000
+Favorites,score model: shared touchdowns,all,0.265797,1.000000,0.372681,1.000000
+Underdogs,score model: shared touchdowns,all,0.161282,1.000000,0.301073,0.999200
+Spread: model 1+ points past the line,score model: shared touchdowns,all,0.109997,1.000000,0.272932,0.995500
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",score model: shared touchdowns,all,0.173215,1.000000,0.307743,0.999300
+Spread: model 2.5+ points past the line,score model: shared touchdowns,all,0.195313,1.000000,0.326140,0.999650
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),score model: shared touchdowns,all,0.314555,1.000000,0.403640,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),score model: shared touchdowns,all,0.356806,1.000000,0.437061,1.000000
+Spread: line moved 1+ away from the side,score model: shared touchdowns,all,0.179410,1.000000,0.312438,0.999450
+"Spread, outlier price: 3%+ better than the other books",score model: shared touchdowns,all,0.054085,1.000000,0.239982,0.964702
+"Spread, three or more other books",score model: shared touchdowns,all,0.002914,1.000000,0.224615,0.428629
+"Spread, off-key numbers (not 3 or 7)",score model: shared touchdowns,all,0.199097,1.000000,0.331061,0.999700
+All spreads,score model: touchdowns and field goals,all,0.018281,1.000000,0.224615,0.827959
+Home sides,score model: touchdowns and field goals,all,0.056914,1.000000,0.241528,0.971301
+Road sides,score model: touchdowns and field goals,all,0.319071,1.000000,0.408322,1.000000
+Favorites,score model: touchdowns and field goals,all,0.171681,1.000000,0.306740,0.999300
+Underdogs,score model: touchdowns and field goals,all,0.117601,1.000000,0.274975,0.996250
+Spread: model 1+ points past the line,score model: touchdowns and field goals,all,0.103298,1.000000,0.265887,0.994400
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",score model: touchdowns and field goals,all,0.187425,1.000000,0.321251,0.999450
+Spread: model 2.5+ points past the line,score model: touchdowns and field goals,all,0.195313,1.000000,0.326140,0.999650
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),score model: touchdowns and field goals,all,0.332535,1.000000,0.420113,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),score model: touchdowns and field goals,all,0.378662,1.000000,0.454107,1.000000
+Spread: line moved 1+ away from the side,score model: touchdowns and field goals,all,0.140894,1.000000,0.285840,0.998300
+"Spread, outlier price: 3%+ better than the other books",score model: touchdowns and field goals,all,0.020278,1.000000,0.224615,0.819459
+"Spread, three or more other books",score model: touchdowns and field goals,all,0.002075,1.000000,0.224615,0.353082
+"Spread, off-key numbers (not 3 or 7)",score model: touchdowns and field goals,all,0.142136,1.000000,0.287358,0.998400
+All totals,sim G2,all,0.622356,1.000000,0.650719,1.000000
+All totals,sim G2 + Part A,all,0.725827,1.000000,0.743198,1.000000
+All totals,sim G3,all,0.537236,1.000000,0.581699,1.000000
+All totals,sim G3 + Part A,all,0.700774,1.000000,0.722217,1.000000
+All totals,sim Step C engine,all,0.807778,1.000000,0.814467,1.000000
+All totals,sim Step C engine + Part A,all,0.714101,1.000000,0.733088,1.000000
+All totals,"sim Step C engine + Part A, 2025-centered",all,0.565019,1.000000,0.604341,1.000000
+All totals,"sim Step C engine, 2025-centered",all,0.642651,1.000000,0.668408,1.000000
+All spreads,sim fair inputs,all,0.314369,1.000000,0.403640,1.000000
+Home sides,sim fair inputs,all,0.254883,1.000000,0.363823,1.000000
+Road sides,sim fair inputs,all,0.514600,1.000000,0.566096,1.000000
+Underdogs,sim fair inputs,all,0.286845,1.000000,0.388040,1.000000
+Spread: model 1+ points past the line,sim fair inputs,all,0.253077,1.000000,0.362882,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",sim fair inputs,all,0.355875,1.000000,0.436477,1.000000
+Spread: model 2.5+ points past the line,sim fair inputs,all,0.520729,1.000000,0.569737,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),sim fair inputs,all,0.069145,1.000000,0.249579,0.982301
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),sim fair inputs,all,0.086138,1.000000,0.257389,0.989951
+"Spread, off-key numbers (not 3 or 7)",sim fair inputs,all,0.259508,1.000000,0.367397,1.000000
+All spreads,sim special teams base,all,0.276897,1.000000,0.381154,1.000000
+All totals,sim special teams base,all,0.460094,1.000000,0.519493,1.000000
+Home sides,sim special teams base,all,0.452604,1.000000,0.513969,1.000000
+Road sides,sim special teams base,all,0.280730,1.000000,0.384028,1.000000
+Underdogs,sim special teams base,all,0.237965,1.000000,0.357400,1.000000
+Total overs,sim special teams base,all,0.832475,1.000000,0.836172,1.000000
+Total unders,sim special teams base,all,0.173703,1.000000,0.307999,0.999300
+Spread: model 1+ points past the line,sim special teams base,all,0.403713,1.000000,0.475504,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",sim special teams base,all,0.541297,1.000000,0.584497,1.000000
+Spread: model 2.5+ points past the line,sim special teams base,all,0.670042,1.000000,0.695070,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),sim special teams base,all,0.124929,1.000000,0.277487,0.996800
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),sim special teams base,all,0.127703,1.000000,0.277487,0.997050
+Total: line moved 1+ away from the side,sim special teams base,all,0.203644,1.000000,0.335413,0.999800
+Total: model 1.5+ points past the line (simulator rule),sim special teams base,all,0.307728,1.000000,0.400470,1.000000
+Total: model 3+ points past the line,sim special teams base,all,0.525691,1.000000,0.573515,1.000000
+"Spread, off-key numbers (not 3 or 7)",sim special teams base,all,0.260728,1.000000,0.368183,1.000000
+All spreads,sim special teams bundle,all,0.406083,1.000000,0.475802,1.000000
+All totals,sim special teams bundle,all,0.337720,1.000000,0.424956,1.000000
+Home sides,sim special teams bundle,all,0.458815,1.000000,0.518789,1.000000
+Road sides,sim special teams bundle,all,0.590941,1.000000,0.625725,1.000000
+Underdogs,sim special teams bundle,all,0.297622,1.000000,0.392460,1.000000
+Total overs,sim special teams bundle,all,0.626463,1.000000,0.654140,1.000000
+Total unders,sim special teams bundle,all,0.253724,1.000000,0.363208,1.000000
+Spread: model 1+ points past the line,sim special teams bundle,all,0.543388,1.000000,0.586000,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",sim special teams bundle,all,0.745006,1.000000,0.760868,1.000000
+Spread: model 2.5+ points past the line,sim special teams bundle,all,0.605256,1.000000,0.636624,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),sim special teams bundle,all,0.127022,1.000000,0.277487,0.996800
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),sim special teams bundle,all,0.119670,1.000000,0.275148,0.996250
+Total: line moved 1+ away from the side,sim special teams bundle,all,0.173106,1.000000,0.307743,0.999300
+Total: model 1.5+ points past the line (simulator rule),sim special teams bundle,all,0.619857,1.000000,0.648964,1.000000
+Total: model 3+ points past the line,sim special teams bundle,all,0.681428,1.000000,0.703990,1.000000
+"Spread, off-key numbers (not 3 or 7)",sim special teams bundle,all,0.380371,1.000000,0.455122,1.000000
+All totals,sim special teams fg,all,0.575911,1.000000,0.613917,1.000000
+All totals,sim special teams ko,all,0.620407,1.000000,0.649111,1.000000
+All totals,sim special teams punt,all,0.579826,1.000000,0.616430,1.000000
+All totals,sim special teams step C base,all,0.565019,1.000000,0.604341,1.000000
+All totals,sim special teams step C bundle,all,0.570174,1.000000,0.608621,1.000000
+All totals,sim tempo B0,all,0.820830,1.000000,0.825524,1.000000
+Total: model 1.5+ points past the line (simulator rule),sim tempo B0,all,0.596572,1.000000,0.630844,1.000000
+All spreads,sim tempo B0c,all,0.494064,1.000000,0.547156,1.000000
+All totals,sim tempo B0c,all,0.214041,1.000000,0.340597,0.999800
+Home sides,sim tempo B0c,all,0.790547,1.000000,0.799128,1.000000
+Underdogs,sim tempo B0c,all,0.578911,1.000000,0.616285,1.000000
+Total unders,sim tempo B0c,all,0.136999,1.000000,0.283119,0.998200
+Spread: model 1+ points past the line,sim tempo B0c,all,0.819454,1.000000,0.824664,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",sim tempo B0c,all,0.791715,1.000000,0.799799,1.000000
+Spread: model 2.5+ points past the line,sim tempo B0c,all,0.494188,1.000000,0.547156,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),sim tempo B0c,all,0.479037,1.000000,0.535156,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),sim tempo B0c,all,0.589892,1.000000,0.625033,1.000000
+Total: line moved 1+ away from the side,sim tempo B0c,all,0.182807,1.000000,0.316267,0.999450
+Total: model 1.5+ points past the line (simulator rule),sim tempo B0c,all,0.228542,1.000000,0.350564,0.999900
+Total: model 3+ points past the line,sim tempo B0c,all,0.096446,1.000000,0.262373,0.993350
+"Spread, off-key numbers (not 3 or 7)",sim tempo B0c,all,0.583464,1.000000,0.619882,1.000000
+All spreads,sim tempo O1c,all,0.888817,1.000000,0.890505,1.000000
+All totals,sim tempo O1c,all,0.518943,1.000000,0.569291,1.000000
+Total: model 1.5+ points past the line (simulator rule),sim tempo O1c,all,0.493882,1.000000,0.547156,1.000000
+All totals,sim tempo P1c,all,0.758422,1.000000,0.772576,1.000000
+Total: model 1.5+ points past the line (simulator rule),sim tempo P1c,all,0.849921,1.000000,0.852614,1.000000
+All totals,sim tempo T1,all,0.795181,1.000000,0.802788,1.000000
+Total: model 1.5+ points past the line (simulator rule),sim tempo T1,all,0.896463,1.000000,0.897030,1.000000
+All spreads,sim tempo T1c,all,0.586823,1.000000,0.623032,1.000000
+All totals,sim tempo T1c,all,0.240412,1.000000,0.357680,1.000000
+Home sides,sim tempo T1c,all,0.839075,1.000000,0.842267,1.000000
+Road sides,sim tempo T1c,all,0.101938,1.000000,0.265798,0.994400
+Underdogs,sim tempo T1c,all,0.530561,1.000000,0.576839,1.000000
+Total unders,sim tempo T1c,all,0.072908,1.000000,0.254607,0.985651
+Spread: model 1+ points past the line,sim tempo T1c,all,0.825222,1.000000,0.829414,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",sim tempo T1c,all,0.634442,1.000000,0.661172,1.000000
+Spread: model 2.5+ points past the line,sim tempo T1c,all,0.692954,1.000000,0.715089,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),sim tempo T1c,all,0.442209,1.000000,0.505792,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),sim tempo T1c,all,0.560762,1.000000,0.600599,1.000000
+Total: line moved 1+ away from the side,sim tempo T1c,all,0.160942,1.000000,0.300792,0.999150
+Total: model 1.5+ points past the line (simulator rule),sim tempo T1c,all,0.343204,1.000000,0.428549,1.000000
+Total: model 3+ points past the line,sim tempo T1c,all,0.151508,1.000000,0.295366,0.998650
+"Spread, off-key numbers (not 3 or 7)",sim tempo T1c,all,0.623554,1.000000,0.651542,1.000000
+All spreads,sim tempo T2c,all,0.761332,1.000000,0.775041,1.000000
+All totals,sim tempo T2c,all,0.740093,1.000000,0.756826,1.000000
+Total: model 1.5+ points past the line (simulator rule),sim tempo T2c,all,0.892227,1.000000,0.893355,1.000000
+All spreads,sim tempo V1c,all,0.566922,1.000000,0.605967,1.000000
+All totals,sim tempo V1c,all,0.283079,1.000000,0.384893,1.000000
+Home sides,sim tempo V1c,all,0.780007,1.000000,0.789988,1.000000
+Underdogs,sim tempo V1c,all,0.520442,1.000000,0.569737,1.000000
+Total unders,sim tempo V1c,all,0.113215,1.000000,0.273890,0.996250
+Spread: model 1+ points past the line,sim tempo V1c,all,0.716294,1.000000,0.734863,1.000000
+"Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)",sim tempo V1c,all,0.756538,1.000000,0.771152,1.000000
+Spread: model 2.5+ points past the line,sim tempo V1c,all,0.817063,1.000000,0.823305,1.000000
+Spread: model's side across 3 or 7 (K1's key-number rule at the close),sim tempo V1c,all,0.601787,1.000000,0.634663,1.000000
+Spread: model 1+ points and across 3 or 7 (ATS Bet Now),sim tempo V1c,all,0.693875,1.000000,0.715573,1.000000
+Total: line moved 1+ away from the side,sim tempo V1c,all,0.107755,1.000000,0.272236,0.995000
+Total: model 1.5+ points past the line (simulator rule),sim tempo V1c,all,0.208594,1.000000,0.339368,0.999800
+Total: model 3+ points past the line,sim tempo V1c,all,0.085306,1.000000,0.256865,0.991250
+"Spread, off-key numbers (not 3 or 7)",sim tempo V1c,all,0.605658,1.000000,0.636625,1.000000
+All spreads,xgb_margin,all,0.897361,1.000000,0.897361,1.000000
+"Spread, off-key numbers (not 3 or 7)",xgb_margin,all,0.857800,1.000000,0.859973,1.000000
+All spreads,two thirds of the models,all,0.041578,1.000000,0.224615,0.940703
+All totals,two thirds of the models,all,0.076676,1.000000,0.254823,0.986651
+Home sides,two thirds of the models,all,0.093418,1.000000,0.262373,0.992450
+Road sides,two thirds of the models,all,0.168057,1.000000,0.305084,0.999250
+Underdogs,two thirds of the models,all,0.037110,1.000000,0.224615,0.930053
+Total overs,two thirds of the models,all,0.363473,1.000000,0.443281,1.000000
+Total unders,two thirds of the models,all,0.092233,1.000000,0.260724,0.992650
+Spread: line moved 1+ away from the side,two thirds of the models,all,0.114290,1.000000,0.274539,0.996250
+Total: line moved 1+ away from the side,two thirds of the models,all,0.028595,1.000000,0.224615,0.902255
+"Spread, outlier price: 3%+ better than the other books",two thirds of the models,all,0.025592,1.000000,0.224615,0.860907
+"Spread, three or more other books",two thirds of the models,all,0.013937,1.000000,0.224615,0.795860
+"Spread, off-key numbers (not 3 or 7)",two thirds of the models,all,0.204622,1.000000,0.335413,0.999800
+All spreads,Elo and ridge_v3 both,all,0.005557,1.000000,0.224615,0.537273
+All totals,Elo and ridge_v3 both,all,0.471969,1.000000,0.528752,1.000000
+Home sides,Elo and ridge_v3 both,all,0.032647,1.000000,0.224615,0.924604
+Road sides,Elo and ridge_v3 both,all,0.055887,1.000000,0.241528,0.971551
+Underdogs,Elo and ridge_v3 both,all,0.017883,1.000000,0.224615,0.827009
+Total overs,Elo and ridge_v3 both,all,0.717243,1.000000,0.735360,1.000000
+Total unders,Elo and ridge_v3 both,all,0.343449,1.000000,0.428549,1.000000
+Spread: line moved 1+ away from the side,Elo and ridge_v3 both,all,0.090051,1.000000,0.260128,0.991900
+Total: line moved 1+ away from the side,Elo and ridge_v3 both,all,0.347218,1.000000,0.430853,1.000000
+"Spread, outlier price: 3%+ better than the other books",Elo and ridge_v3 both,all,0.012570,1.000000,0.224615,0.733813
+"Spread, off-key numbers (not 3 or 7)",Elo and ridge_v3 both,all,0.097328,1.000000,0.262373,0.994200
+All spreads,"ats_rating + market, weighted on earlier seasons",all,0.424390,1.000000,0.489657,1.000000
+All spreads,"average of all models + market, weighted on earlier seasons",all,0.521775,1.000000,0.570027,1.000000
+All totals,"average of all models + market, weighted on earlier seasons",all,0.256692,1.000000,0.365746,1.000000
+All spreads,"elo + market, weighted on earlier seasons",all,0.755807,1.000000,0.770904,1.000000
+All totals,"elo + market, weighted on earlier seasons",all,0.286381,1.000000,0.387802,1.000000
+All spreads,"elo_market_start + market, weighted on earlier seasons",all,0.143643,1.000000,0.289297,0.998300
+All spreads,"elo_qb_actual_starter + market, weighted on earlier seasons",all,0.782407,1.000000,0.791912,1.000000
+All totals,"elo_qb_actual_starter + market, weighted on earlier seasons",all,0.310116,1.000000,0.401838,1.000000
+All spreads,"elo_qb_expected_starter + market, weighted on earlier seasons",all,0.798134,1.000000,0.805255,1.000000
+All totals,"elo_qb_expected_starter + market, weighted on earlier seasons",all,0.308453,1.000000,0.400673,1.000000
+All spreads,"kalman + market, weighted on earlier seasons",all,0.368676,1.000000,0.447214,1.000000
+All spreads,"mh bayes_od_v1 + market, weighted on earlier seasons",all,0.675066,1.000000,0.698907,1.000000
+All spreads,"mh blend_oa + market, weighted on earlier seasons",all,0.249803,1.000000,0.361251,1.000000
+All spreads,"mh blend_rx + market, weighted on earlier seasons",all,0.449458,1.000000,0.512234,1.000000
+All spreads,"mh blend_rx2 + market, weighted on earlier seasons",all,0.413476,1.000000,0.481274,1.000000
+All spreads,"mh blend_rx3 + market, weighted on earlier seasons",all,0.283973,1.000000,0.385200,1.000000
+All spreads,"mh blend_rxe3 + market, weighted on earlier seasons",all,0.490465,1.000000,0.545228,1.000000
+All spreads,"mh c4 + market, weighted on earlier seasons",all,0.415879,1.000000,0.482652,1.000000
+All spreads,"mh c5 + market, weighted on earlier seasons",all,0.415879,1.000000,0.482652,1.000000
+All spreads,"mh constant_v1 + market, weighted on earlier seasons",all,0.528472,1.000000,0.575359,1.000000
+All spreads,"mh ebm + market, weighted on earlier seasons",all,0.314651,1.000000,0.403640,1.000000
+All spreads,"mh elo_v1 + market, weighted on earlier seasons",all,0.534602,1.000000,0.580435,1.000000
+All spreads,"mh huber both + market, weighted on earlier seasons",all,0.680310,1.000000,0.703417,1.000000
+All spreads,"mh huber line + market, weighted on earlier seasons",all,0.450723,1.000000,0.512937,1.000000
+All spreads,"mh huber qb + market, weighted on earlier seasons",all,0.775562,1.000000,0.786996,1.000000
+All spreads,"mh kalman_gs_v1 + market, weighted on earlier seasons",all,0.588844,1.000000,0.624759,1.000000
+All spreads,"mh lgbm + market, weighted on earlier seasons",all,0.492556,1.000000,0.546785,1.000000
+All spreads,"mh lgbm both + market, weighted on earlier seasons",all,0.612806,1.000000,0.643284,1.000000
+All spreads,"mh lgbm line + market, weighted on earlier seasons",all,0.712061,1.000000,0.732419,1.000000
+All spreads,"mh lgbm qb + market, weighted on earlier seasons",all,0.681754,1.000000,0.703990,1.000000
+All spreads,"mh mkt + market, weighted on earlier seasons",all,0.271119,1.000000,0.376791,1.000000
+All spreads,"mh ngboost + market, weighted on earlier seasons",all,0.267890,1.000000,0.374419,1.000000
+All spreads,"mh oa + market, weighted on earlier seasons",all,0.170166,1.000000,0.306740,0.999300
+All spreads,"mh oa_mkt + market, weighted on earlier seasons",all,0.186558,1.000000,0.320712,0.999550
+All spreads,"mh r_lgbm + market, weighted on earlier seasons",all,0.272991,1.000000,0.376791,1.000000
+All spreads,"mh ridge both + market, weighted on earlier seasons",all,0.451665,1.000000,0.513639,1.000000
+All spreads,"mh ridge line + market, weighted on earlier seasons",all,0.423892,1.000000,0.489440,1.000000
+All spreads,"mh ridge qb + market, weighted on earlier seasons",all,0.325814,1.000000,0.413622,1.000000
+All spreads,"mh ridge_v1 + market, weighted on earlier seasons",all,0.652798,1.000000,0.678071,1.000000
+All spreads,"mh ridge_v2 + market, weighted on earlier seasons",all,0.422496,1.000000,0.488897,1.000000
+All spreads,"mh ridge_v3 + market, weighted on earlier seasons",all,0.517377,1.000000,0.567967,1.000000
+All totals,"mh ridge_v3 + market, weighted on earlier seasons",all,0.416644,1.000000,0.483185,1.000000
+All spreads,"mh ridge_v3_int + market, weighted on earlier seasons",all,0.407122,1.000000,0.476330,1.000000
+All spreads,"mh w6 + market, weighted on earlier seasons",all,0.492397,1.000000,0.546785,1.000000
+All spreads,"mh win10 + market, weighted on earlier seasons",all,0.452301,1.000000,0.513969,1.000000
+All spreads,"mh wins + market, weighted on earlier seasons",all,0.445947,1.000000,0.508965,1.000000
+All spreads,"mh xgb both + market, weighted on earlier seasons",all,0.713268,1.000000,0.733088,1.000000
+All spreads,"mh xgb line + market, weighted on earlier seasons",all,0.456046,1.000000,0.516765,1.000000
+All spreads,"mh xgb qb + market, weighted on earlier seasons",all,0.454079,1.000000,0.515274,1.000000
+All spreads,"mh xgb refitted once a season + market, weighted on earlier seasons",all,0.324579,1.000000,0.413029,1.000000
+All spreads,"mh xgb_huber_oa + market, weighted on earlier seasons",all,0.418397,1.000000,0.484863,1.000000
+All spreads,"mh xgb_v1 + market, weighted on earlier seasons",all,0.502582,1.000000,0.554417,1.000000
+All spreads,"mh xgb_v2 + market, weighted on earlier seasons",all,0.379087,1.000000,0.454273,1.000000
+All spreads,"mh xgb_v3 + market, weighted on earlier seasons",all,0.385730,1.000000,0.458761,1.000000
+All spreads,"mh xgb_v3_deep + market, weighted on earlier seasons",all,0.320895,1.000000,0.409440,1.000000
+All spreads,"mh xgb_v3_huber + market, weighted on earlier seasons",all,0.607867,1.000000,0.638522,1.000000
+All spreads,"mh xgb_v3_shallow + market, weighted on earlier seasons",all,0.378609,1.000000,0.454107,1.000000
+All spreads,"ridge_rating + market, weighted on earlier seasons",all,0.245840,1.000000,0.360004,1.000000
+All spreads,"ridge_v2 (Sports-model copy) + market, weighted on earlier seasons",all,0.472570,1.000000,0.529051,1.000000
+All spreads,"score model: negative binomial + market, weighted on earlier seasons",all,0.282667,1.000000,0.384893,1.000000
+All spreads,"score model: shared touchdowns + market, weighted on earlier seasons",all,0.312359,1.000000,0.403315,1.000000
+All spreads,"score model: touchdowns and field goals + market, weighted on earlier seasons",all,0.287047,1.000000,0.388040,1.000000
+All spreads,"sim special teams base + market, weighted on earlier seasons",all,0.251966,1.000000,0.362186,1.000000
+All spreads,"sim special teams bundle + market, weighted on earlier seasons",all,0.297658,1.000000,0.392460,1.000000
+All spreads,"two thirds of the models + market, weighted on earlier seasons",all,0.426213,1.000000,0.490688,1.000000
+All totals,"two thirds of the models + market, weighted on earlier seasons",all,0.223059,1.000000,0.346817,0.999900
+All spreads,"Elo and ridge_v3 both + market, weighted on earlier seasons",all,0.554725,1.000000,0.594938,1.000000
+All totals,"Elo and ridge_v3 both + market, weighted on earlier seasons",all,0.324263,1.000000,0.412960,1.000000

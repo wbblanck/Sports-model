@@ -1,0 +1,20 @@
+/* The stadium at the top of Props mix (bowl.js). It is a night game in both themes, so its colors are its own. Loaded after trade.css. */
+.ui #bowl{position:relative;overflow:hidden;height:600px;color:#f3f6fa;background:linear-gradient(#070a10,#121c2a)}
+.ui #bowl canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:pointer}
+.ui #bowl .say{position:relative;padding:14px var(--pad) 0;pointer-events:none}
+.ui #bowl h2{font-size:29px;line-height:1.06;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.ui #bowl .say p{margin-top:8px;min-height:44px;font-size:15px;line-height:22px;color:#b9c4d2}
+.ui #bowl .ctl{position:absolute;left:0;right:0;bottom:10px;padding:0 var(--pad)}
+.ui #bowl .wks{display:flex;margin:0 -8px}.ui #bowl .wks button{flex:1;height:44px;text-align:center;font-weight:700;color:#b9c4d2}.ui #bowl .wks button:first-child{flex:0 0 72px}
+.ui #bowl .wks [aria-pressed=true]{background:#f3f6fa;color:#0b111a}
+.ui #bowl .act{display:flex;align-items:center;gap:18px;margin-top:6px}.ui #bowl .act button{height:44px;font-weight:700}.ui #bowl .goto{background:#ffd23f;color:#0b111a;padding:0 16px}
+.ui #bowl :focus-visible{outline-color:#fff}
+/* the scoreboard face: the one main figure of a page */
+.ui .big,.ui b.big,.ui .big b{font-family:"Field Numerals","Hanken Grotesk",sans-serif;font-weight:400;letter-spacing:0}
+@media(min-width:760px){
+.ui #bowl .say{width:330px;padding:32px 0 0 24px}.ui #bowl h2{font-size:44px}.ui #bowl .say p{margin-top:14px;font-size:17px;line-height:25px;min-height:100px}
+.ui #bowl .ctl{right:auto;width:356px;padding:0 0 0 24px;bottom:24px}.ui #bowl .wks{flex-wrap:wrap;margin:0 0 10px}.ui #bowl .wks button{flex:0 0 32px}
+}
+@media(min-width:1100px){
+.ui #bowl{height:clamp(430px,100vh - 270px,680px);margin:0 8px;border-radius:10px}
+}

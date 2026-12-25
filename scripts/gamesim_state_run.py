@@ -3,7 +3,7 @@
   refs <cache>                              fit Ref-1 (win, cover) on the 2016-2018 states -> data/backtests/gamesim_state_refs.json
   sim <cache> <arm R0|R1|R2> <season> [sims seed tag]   simulate every state of the season -> gamesim_state_sim_<arm>_<season><tag>.parquet
   report <season>                           scoring tables, hypotheses, power numbers, rule behavior -> data/backtests/gamesim_state_report_<season>.json
-Usage: PYTHONPATH=src python scripts/gamesim_state_run.py <command> ...   (needs scripts/gamesim_state_start.patch applied)"""
+Usage: PYTHONPATH=src python scripts/gamesim_state_run.py <command> ..."""
 import json
 import os
 import sys
@@ -80,7 +80,7 @@ def cmd_sim(d, arm, season, sims=SIMS, seed=SEED, tag=""):
     g, pools, pidx, xp = R.prep(games, fac, kicks, xps)
     n = st.height
     pw, pc, mm = np.zeros(n), np.zeros(n), np.zeros(n)
-    cnt = {k: np.full(n, np.nan) for k in ("kneel", "spike", "to", "toA", "toB", "ons")}
+    cnt = {k: np.full(n, np.nan) for k in ("kneel", "spike", "to", "toA", "toB", "toK", "ons")}   # toK: timeouts after kneel-downs, counted since 2026-12-23
     want = arm in ("R1", "R2")
     late = st["mark"].is_in(list(ST.LATE)).to_numpy()
     spread = st["spread_line"].to_numpy().astype(float)

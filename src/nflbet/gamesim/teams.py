@@ -71,6 +71,26 @@ def _lo(p):
 FACT = list(RATES) + list(YARDS) + ["proe"]
 
 
+def with_upcoming(table: pl.DataFrame, upcoming: pl.DataFrame | None) -> pl.DataFrame:
+    """A per team-game table with a zero-count row added for both teams of each upcoming game not yet in it, so the pre-game
+    estimators emit that game's values. The rows are in the latest week, so no other estimate reads them.
+    upcoming: season, week, game_id, home_team, away_team. table: KEYS, team, (opp,) and numbers."""
+    if upcoming is None or not upcoming.height:
+        return table
+    have = set(table["game_id"].to_list())
+    rows = []
+    for g in upcoming.iter_rows(named=True):
+        if g["game_id"] in have:
+            continue
+        home, away = FRANCHISE.get(g["home_team"], g["home_team"]), FRANCHISE.get(g["away_team"], g["away_team"])
+        for team, opp in ((home, away), (away, home)):
+            rows.append({"season": g["season"], "week": g["week"], "game_id": g["game_id"], "team": team, "opp": opp})
+    if not rows:
+        return table
+    cells = [{c: r.get(c, 0) for c in table.columns} for r in rows]
+    return pl.concat([table, pl.DataFrame(cells, schema=table.schema, strict=False)]).sort(KEYS, maintain_order=True)
+
+
 def factors(gs: pl.DataFrame, lg: dict, h: float, k: float, r: float) -> pl.DataFrame:
     """Pre-game offense and defense factors for every team-game in gs (first season = history only, zero prior)."""
     opp = gs.select(*KEYS, pl.col("team").alias("opp"), *[pl.col(c).alias("d_" + c) for c in

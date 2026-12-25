@@ -1,0 +1,182 @@
+{
+ "version": "v1",
+ "locked_utc": "2026-12-23T03:22:57+00:00",
+ "universes": {
+  "old": {
+   "models": 53,
+   "strategies": 48,
+   "rows": 6016,
+   "both_rows": 2544
+  },
+  "2026": {
+   "models": 53,
+   "strategies": 48,
+   "rows": 6016,
+   "both_rows": 2544
+  },
+  "2026_early": {
+   "models": 53,
+   "strategies": 48,
+   "rows": 6016,
+   "both_rows": 2544
+  },
+  "old_wide": {
+   "models": 53,
+   "strategies": 48,
+   "rows": 6016,
+   "both_rows": 2544
+  },
+  "2026_wide": {
+   "models": 53,
+   "strategies": 48,
+   "rows": 6016,
+   "both_rows": 2544
+  },
+  "games": {
+   "models": 94,
+   "strategies": 28,
+   "rows": 6808,
+   "both_rows": 2632
+  },
+  "old+x": {
+   "models": 53,
+   "strategies": 48,
+   "rows": 6016,
+   "both_rows": 2544
+  },
+  "2026+x": {
+   "models": 53,
+   "strategies": 48,
+   "rows": 6016,
+   "both_rows": 2544
+  },
+  "games+x": {
+   "models": 94,
+   "strategies": 28,
+   "rows": 6808,
+   "both_rows": 2632
+  }
+ },
+ "thresholds": {
+  "price_edge_above": 0.0,
+  "model_edge_above": 0.0,
+  "grid": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.02
+   ],
+   [
+    0.0,
+    0.03
+   ],
+   [
+    0.0,
+    0.05
+   ],
+   [
+    0.01,
+    0.0
+   ],
+   [
+    0.01,
+    0.02
+   ],
+   [
+    0.01,
+    0.03
+   ],
+   [
+    0.01,
+    0.05
+   ],
+   [
+    0.02,
+    0.0
+   ],
+   [
+    0.02,
+    0.02
+   ],
+   [
+    0.02,
+    0.03
+   ],
+   [
+    0.02,
+    0.05
+   ],
+   [
+    0.03,
+    0.0
+   ],
+   [
+    0.03,
+    0.02
+   ],
+   [
+    0.03,
+    0.03
+   ],
+   [
+    0.03,
+    0.05
+   ]
+  ],
+  "min_bets": 100,
+  "min_weeks": 10,
+  "judged_seasons": {
+   "old": [
+    2024,
+    2025
+   ],
+   "old_wide": [
+    2024,
+    2025
+   ],
+   "games": [
+    2022,
+    2026
+   ]
+  }
+ },
+ "sha256": {
+  "docs/edge_audit/methodology_v1.md": "9b1fd5b6f70553bdd9055d203ed7f17f90290abe88d75fcc22698621a3417688",
+  "docs/edge_audit/headline_rows.psv": "6dfebab5c7862403ccde4f7b10b0350555a88df070d4d323c63f779ff2ff50b5",
+  "docs/edge_audit/strategy_inventory.psv": "86b5518fba8b5340fdfaa019da8d4e814e17f680f2b083b4cd8fb36e447858d2",
+  "docs/edge_audit/model_inventory.psv": "caec23bea2db6b9a6bdc91bab63f2de645f3dcaa6e6ef4351031c0e3dedfaa80",
+  "src/nflbet/audit/core.py": "b7c52d4a444d4e0a9002e2eadf71be66b055a978183d2bd7f57be22e190165f4",
+  "src/nflbet/audit/shape.py": "47af24e1f0c6d425116d1edf360826b71cb1260096e40af173d613ae5d11cf04",
+  "src/nflbet/quant/line_test.py": "9b80144dc36a42ca7ddd97df7d3992138f8dd662d39e10c05c2837f8d68889eb",
+  "src/nflbet/gamesim/mix_live.py": "f43d4ef87e885078eda52e6cb70c62c5fb429f69fe2259b1f8bb6f271ca7476a",
+  "src/nflbet/ats/batch5.py": "e1a5d1e2bfec4f84b897b03a39d952c8e4a6756034d8999e6f65c9eada71211f",
+  "scripts/edge_run.py": "8bd00a25e1a4fd74c5e3915d702d6bad7f1aabab6b4e5a7989d3b184ddac7bee",
+  "scripts/edge_game_ridge.py": "f5794f811300f58efbd9774f85d5a6242b78d34d9087115a08d3dc6eb87faa48",
+  "scripts/edge_games.py": "859baa74abd9f8941f21adccad40f7882f347f25cfde35724965e2255a3658c9",
+  "scripts/edge_frame.py": "a74fe174a952057270f56b335722d33f9a0e0e51edba3edf6cc3b04fffb76b62",
+  "scripts/edge_quotes.py": "d9f9ec5fda36a38db8fc83e7b5db105466a8d7ee7f35cf403aaf43e5003876c3",
+  "scripts/edge_game_quotes.py": "e6f103e18d84c5ce7efcacd587b9ea6bcb51172bc81678a30bc23bf88749999b",
+  "scripts/edge_game_frame.py": "2e36758839bc0a5c212a18c7282c7405e0618c335a94de1ec77c678fb777f7b9",
+  "scripts/edge_chances.py": "c1955e94ad6608d59e9056f4b135baf42f9d1e80a8faf4d7b3586b04ca131a1f",
+  "scripts/edge_sims.py": "b2f27cdf9d62b0f3e0a7becbeba06693ab5f30b442c317289bb8f952423ec6e4",
+  "scripts/edge_maker.py": "fdb9041da052ae92bb2618308f0cd3dda753df3f292baad76dbbf3939f85db00",
+  "data/cache/edge_audit/chances_2026.parquet": "31880d88b1e7cd35154f5af806d0e7a9b6c43c42c3170ab17081e2e8ca19dd2d",
+  "data/cache/edge_audit/chances_games.parquet": "38bf83b1e5ad66c63bc96f5bdbb4939c732af47c4772ad3e0e6142090d8f95d8",
+  "data/cache/edge_audit/chances_old.parquet": "03c99294b2ddabad787b1dc901fe34e2a6bcffb520881550e0b176b1d4c3d6a9",
+  "data/cache/edge_audit/game_models.parquet": "bc3585bf2793af4b05ae4a2674ee9e69dec45b725968c4c8b5f1712b3ca6dac6",
+  "data/cache/edge_audit/game_quotes.parquet": "94f6ed64c565d2d957a455ee9821ca89ad68f0909259108c3bde826a0370474d",
+  "data/cache/edge_audit/game_ratings.parquet": "5824bda255633d78fab2e0ce5d591107beeb857dcc8c739cb2c3ed7acb2f53e1",
+  "data/cache/edge_audit/offers_2026.parquet": "507c87c9f75f1bc0c7acc610f9e5ccfb7bcbbdcd574a73bf82980e665272bd8b",
+  "data/cache/edge_audit/offers_2026_early.parquet": "b42a9297ae7b5abf20b1fe6b569ed8d8efffe86ca16347e5bdb6b397ef9e475a",
+  "data/cache/edge_audit/offers_2026_wide.parquet": "eeef9ebe7372dee73c356862c0b8dd0639e1dda77468560f672cbcb2524ae2ed",
+  "data/cache/edge_audit/offers_games.parquet": "51b7ea248ef61c37f0527ab3055b06d691c57198ed274ba85c72abfa9f32df73",
+  "data/cache/edge_audit/offers_old.parquet": "01085ef6d97f1cc69192422cb4e3801b210c3208450eb24e0b0b0d2d288e32ef",
+  "data/cache/edge_audit/offers_old_wide.parquet": "66ef028144664d25324af860a83ab85a3418fd908d73060e63ed18e7c6466ff7",
+  "data/cache/edge_audit/quotes.parquet": "e532bbaf0c7e72c6ef09673921415a166a40c49fb21ca781d0c7a757324c74c2",
+  "schedules.parquet": "b955c27d00614c426f785e778e69da355136f82699422f4f1110ba18340ec0d0",
+  "player results, 2023-2026": "764d78a9d5ca70d4c0437b86a9cd6c725490cfb82e6545f1ab8618ee7bfa7010"
+ }
+}

@@ -153,3 +153,34 @@ This replaces the first two sentences of "Operations" above. Since 2026-12-22 th
 is started by hand or by the owner's cron-job.org jobs, one run per game window (docs/scheduler.md). From week 16 the same run
 also saves the TabPFN forecasts the TabPFN side rule reads, on GitHub (docs/props_tracking_rules.md, amendment 2026-12-23).
 The rules, the flags, the sample and the one look are unchanged.
+
+## Amendment 2026-12-23 (Will approved: "Fix the grading only"): results of a player the stats list at another position
+nflverse's stats list Travis Hunter as a cornerback while the snap counts list him at receiver. The table results are graded on dropped his stat
+row and then added him back with zeros, so every prop of his was graded as if he had no catch. Results now come from `player_week.graded`, which takes
+the position from the snap counts in a week he took offensive snaps at QB, RB, WR or TE. The engines' inputs still come from `player_week.build`:
+nothing in a frozen engine or its forecasts changes. In 2026 he is the only player whose stats had been replaced by zeros.
+*A second mistake of the same kind, found by the reviewer of this fix and corrected with it:* the table had no row for a fullback, so a fullback who played was graded
+void, against the rule that only a player without an offensive snap is void. He now counts as a running back in the grading table.
+- **What it changed here.** The ledger is graded afresh at each rebuild, so the first Refresh all after this change reaches `main` corrects it: the same week-11 side
+  (receptions under 0.5) turns from a win into a loss, and the fullbacks' sides get a result instead of void. No flag, cost, closing-line value, sample or comparison changes.
+
+## Amendment 2026-12-24 (written before HOU at PHI; weeks 11-15 shown for the past): rule S1, D1 and D2 are shown beside the five flags
+Will, 2026-12-24: "D1 and D2, player props, prop mix should be added to the agreement". The props mix is already flag M. "Player props" is the dashboard's name for rule S1. Three flags are added, **shown and never judged here**:
+
+| Flag | Source | What counts (each source's own frozen rule, unchanged) | Entry price |
+|---|---|---|---|
+| S1 | rule S1 (docs/s1_live_rules.md) | an official pick in `data/live/s1_record_2026.csv` | its recorded DraftKings price |
+| D1 | rule D1 (docs/dkfd_rules_preregistration.md) | the under at DraftKings' line when it is above FanDuel's and the projection is at least 10% under it: (line - projection) / line | DraftKings' under |
+| D2 | rule D2 (same file) | the under at the higher of the two books' lines when priced below -120 | that book's under |
+
+- **What they need.** S1 needs four signals together: the books disagree, the projection, the simulator, and the price. D1 needs a line gap and a projection. D2 needs only a line gap and a price, no model.
+- **The locked test does not change.** The ledger, its labels, the nine comparisons and their arms are built from M, A, B, T and O only, as registered: "flagged by A only" there still means alone among those five. The added sides are kept in
+  their own file, `data/live/agreement/extra_2026.csv`, which the one look never reads.
+- **D1 and D2** come from the code of their own test (`scripts/dkfd_rules.py`) on the saved DraftKings and FanDuel snapshots: the last one before kickoff that has both books. D1 uses that test's projection once the week's stats are out; before that,
+  the projection the S1 run makes for a coming week, so an open D1 side is provisional, as the engines' pre-game sides are.
+  An open D2 side is too: a later snapshot replaces its line and price. After the game that test has no projection for a player without a stat line, so his D1 side drops out, even if he played and the under won. In weeks 11-15 that
+  left out three sides (one would have won, two were void). Their own one-time verdict after week 18 stays in their own report.
+- **Same join and grading** as the other flags: exact player, stat, line and side; names matched or left out, never guessed; Pinnacle close; results from nflverse.
+- **Weeks 11-15 are shown too.** Their results already existed when this was written, so every combination with these flags is descriptive, in-sample, and proves nothing.
+- **They are not independent.** D1 and D2 often fire on the same line gap, S1 uses that kind of gap as one of its four signals, S1 and the props mix share the simulator, and S1 and D1 share the projection. "Two agree" can be one idea counted twice.
+- They are not in the count of the 47 models (docs/crowd_forward_rules.md): that count needs a chance for every line, and D1 and D2 give none.

@@ -1,0 +1,117 @@
+id|rank|universe|strategy|model
+S01|1|old|Unders only (2024 exploration)|average of every model
+S03|1|old+x|H1: under at the highest line when books differ|average of every model
+S04|1|old+x|R1: H1 with 3+ books|average of every model
+S05|1|old+x|R2: H1 priced below -120|average of every model
+S06|1|old+x|R3: H1, high line at BetRivers or BetMGM|average of every model
+S07|1|old|Projection 10%+ from the line|P1 projection
+S07|2|old|Projection 5%+ from the line|P1 projection
+S07|3|old|Projection 20%+ from the line|P1 projection
+S07|4|old|Projection 30%+ from the line|P1 projection
+S08|1|old+x|P1: DraftKings has the highest line, 10%+ above the projection|P1 projection
+S08|2|old+x|P1: DraftKings has the highest line, 10%+ above the projection|average of the 42 models
+S08|3|old+x|P1 at any venue posting DraftKings' line|P1 projection
+S09|1|old|Player simulator 5+ points from DraftKings|player_sim
+S11|1|old+x|S1 (V1): all four votes|projection and player simulator both
+S11|2|old+x|S1 (V1): all four votes|average of the 42 models
+S11|3|old+x|S1 (V1) at any venue posting DraftKings' line|projection and player simulator both
+S12|1|old+x|S1 V2: three votes, none against|projection and player simulator both
+S12|2|old+x|S1 V2: three votes, none against|average of the 42 models
+S13|1|old+x|S1 V3: books, projection, simulator agree, price neutral|projection and player simulator both
+S13|2|old+x|S1 V3: books, projection, simulator agree, price neutral|average of the 42 models
+S14|1|old+x|S1 V4: projection, simulator, price agree, books level|projection and player simulator both
+S14|2|old+x|S1 V4: projection, simulator, price agree, books level|average of the 42 models
+S15|1|old+x|S1 V5: projection 15%|projection and player simulator both
+S15|2|old+x|S1 V5: projection 15%|average of the 42 models
+S16|1|old+x|S1 V6: simulator 8 points|projection and player simulator both
+S16|2|old+x|S1 V6: simulator 8 points|average of the 42 models
+S17|1|old+x|S1 V7: price below -110|projection and player simulator both
+S17|2|old+x|S1 V7: price below -110|average of the 42 models
+S18|1|old+x|S1 V8: price below -130|projection and player simulator both
+S18|2|old+x|S1 V8: price below -130|average of the 42 models
+S19|1|old+x|S1 V9: DraftKings against FanDuel only|projection and player simulator both
+S19|2|old+x|S1 V9: DraftKings against FanDuel only|average of the 42 models
+S20|1|old+x|S1 V10: unders only|projection and player simulator both
+S20|2|old+x|S1 V10: unders only|average of the 42 models
+S21|1|old+x|S1 V11: V2, unders only|projection and player simulator both
+S21|2|old+x|S1 V11: V2, unders only|average of the 42 models
+S22|1|old+x|S1 V12: price no worse than -120|projection and player simulator both
+S22|2|old+x|S1 V12: price no worse than -120|average of the 42 models
+S23|1|old+x|S1 V13: any price|projection and player simulator both
+S23|2|old+x|S1 V13: any price|average of the 42 models
+S24|1|old+x|D1: DraftKings' line above FanDuel's, 10%+ above the projection|P1 projection
+S24|2|old+x|D1: DraftKings' line above FanDuel's, 10%+ above the projection|average of the 42 models
+S24|3|old+x|D1 at any venue posting DraftKings' line|P1 projection
+S25|1|old+x|D2: under at the higher of DraftKings and FanDuel, below -120|average of every model
+S26|1|2026|E1: Kalshi 3+ points above DraftKings|average of every model
+S27|1|2026|E2: BettorEdge 3+ points above DraftKings|average of every model
+S28|1|2026|ProphetX 3+ points above DraftKings|average of every model
+S29|1|old|Market EV M1: any better price, two or more other books|average of every model
+S30|1|old|Market EV M2: 3%+ better than the other books' fair price|average of every model
+S31|1|old|Model at 55%+ (props mix rule)|props mix
+S31|2|old|Model at 55%+ (props mix rule)|average of the 42 models
+S32|1|old|K: model at 55%+ and the price beats fair|props mix
+S32|2|old|K: model at 55%+ and the price beats fair|average of the 42 models
+S33|1|old|Mo: model at 55%+ and above the price|props mix
+S33|2|old|Mo: model at 55%+ and above the price|average of the 42 models
+S34|1|2026|Engine paper rule at Novig only|A-1.0
+S35|1|2026|Engine paper rule at Novig only|B-1.1 (as run live)
+S36|1|2026|Engine paper rule at Novig only|B-1.2
+S36|2|2026|Engine paper rule at Novig only|T-props-2
+S37|1|2026|Engine paper rule on passing TDs, interceptions and combined yards|A-1.0
+S38|1|old|Engine paper rule on passing TDs, interceptions and combined yards|A-1.0
+S39|1|old|T1: the model sees 3%+|T-props-1
+S40|1|old|O1: outlier price (5%+ over the next book, 3%+ over fair)|average of every model
+S41|1|old|TO: outlier price and the model sees 3%+|T-props-1
+S42|1|2026|Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle|average of every model
+S43|1|2026|O1: outlier price (5%+ over the next book, 3%+ over fair)|A-1.0 and B-1.1 both
+S44|1|old|All props|average of the 42 models + market, weighted on earlier seasons
+S45|1|2026|N1 as a bet: Novig 3+ points above DraftKings|average of every model
+S46|1|2026|Fair-price flags: Novig 3%+ better than two or more books|average of every model
+S51|1|old|Teammate out: overs for the players left|average of every model
+S57|1|old|All props|average of the 42 models
+G01|1|games|Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)|ats_rating
+G02|1|games|Spread: model 1+ points past the line|ats_rating
+G03|1|games|Spread: model's side across 3 or 7 (K1's key-number rule at the close)|ats_rating
+G04|1|games|Underdogs|ats_rating
+G04|2|games|Favorites|ats_rating
+G04|3|games|Spread, outlier price: 3%+ better than the other books|ats_rating
+G05|1|games|Spread: line moved 1.5+ and the model agrees (ATS hybrid)|ats_rating
+G06|1|games|Spread: model 1+ points and across 3 or 7 (ATS Bet Now)|ats_rating
+G08|1|games|Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)|elo
+G09|1|games|Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)|xgb_margin
+G10|1|games|Spread: model 1.5+ points past the line (T2, Elo, XGBoost, simulator rule)|sim G3
+G11|1|games|Total: model 1.5+ points past the line (simulator rule)|sim G3
+G13|1|games|Spread: line moved 1+ toward the side|ats_rating
+G16|1|games|Total unders, wind 8 to 15 knots|average of all models
+G17|1|games|Total unders, wind 15+ mph or rain or snow in the game report (stand-in for C1)|average of all models
+G17|2|games|Total unders, wind 15+ mph (C1's wind half)|average of all models
+G18|1|games|All spreads|mh ridge_v3
+G18|2|games|All totals|mh ridge_v3
+G19|1|games|All spreads|mh blend_rx3
+G19|2|games|All totals|mh blend_rx3
+G20|1|games|All totals|mh tabpfn_v2_wk
+G20|2|games|All spreads|mh tabpfn_v2_wk
+G21|1|games|Total, outlier price: 3%+ better than the other books|mh tabpfn_v2_wk
+G22|1|games|Home sides|average of all models
+G22|2|games|Road sides|average of all models
+G22|3|games|Total overs|average of all models
+G22|4|games|Total unders|average of all models
+G22|5|games|Spread, off-key numbers (not 3 or 7)|average of all models
+G24|1|games|All spreads|mh oa_mkt
+G24|2|games|All totals|mh oa_mkt
+G26|1|games|All spreads|score model: touchdowns and field goals
+G26|2|games|All spreads|score model: negative binomial
+G26|3|games|All spreads|score model: shared touchdowns
+G27|1|games|All spreads|kalman
+G27|2|games|All spreads|ridge_rating
+G27|3|games|All spreads|elo_qb_expected_starter
+G27|4|games|All spreads|elo_market_start
+S59|1|old|Screener: one or more signals, none against|average of every model
+S59|2|old|Screener: two or more signals, none against|average of every model
+S60|1|old|Screener: the 5 strongest each week|average of every model
+S60|2|old|Screener: the 20 strongest each week|average of every model
+S61|1|old|T1: the model sees 3%+|B-1.2
+S61|2|old|T1: the model sees 3%+|T-props-2
+S62|1|2026|S1 (V1): all four votes|average of the 42 models
+S62|2|2026|S1 (V1) at any venue posting DraftKings' line|average of the 42 models

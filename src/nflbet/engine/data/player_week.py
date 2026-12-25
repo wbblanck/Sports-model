@@ -50,3 +50,26 @@ def build(stats: pl.DataFrame, snaps: pl.DataFrame, players: pl.DataFrame) -> tu
     rep = {"stat_rows": st.height, "snap_rows": sn.height, "snap_rows_unmapped": unmapped, "snap_duplicate_keys": dsn,
            "zero_rows_added": only.height, "stat_rows_without_snaps": out.filter(pl.col("stat_row") & pl.col("offense_snaps").is_null()).height}
     return out, rep
+
+
+def as_played(stats: pl.DataFrame, snaps: pl.DataFrame, players: pl.DataFrame) -> pl.DataFrame:
+    """The stats table with a player's position taken from the snap counts in a week he took offensive snaps at one of POSITIONS but the stats
+    list him elsewhere (Travis Hunter: cornerback in the stats, receiver in the snap counts)."""
+    key = ["player_id", "season", "week"]
+    ids = players.filter(pl.col("pfr_id").is_not_null(), pl.col("gsis_id").is_not_null()).select("pfr_id", pl.col("gsis_id").alias("player_id")).unique().unique("pfr_id", keep="none")
+    at = (snaps.filter(pl.col("game_type") == "REG", pl.col("position").is_in(POSITIONS), pl.col("offense_snaps") > 0)
+          .join(ids, left_on="pfr_player_id", right_on="pfr_id")
+          .select("player_id", pl.col("season").cast(stats.schema["season"]), pl.col("week").cast(stats.schema["week"]), pl.col("position").alias("_at"))
+          .unique(key, keep="first", maintain_order=True))
+    st = stats.join(at, on=key, how="left", maintain_order="left")
+    other = ~pl.col("position").is_in(POSITIONS).fill_null(False)
+    return st.with_columns(pl.when(other).then(pl.coalesce("_at", "position")).otherwise(pl.col("position")).alias("position")).drop("_at")
+
+
+def graded(stats: pl.DataFrame, snaps: pl.DataFrame, players: pl.DataFrame) -> tuple[pl.DataFrame, dict]:
+    """The table results are graded on. `build` drops the stat row of a player listed at another position and then adds him back with zeros,
+    because he has offensive snaps, so his catches were graded as none. It also has no row for a fullback, so a fullback who played was graded
+    void; here he counts as a running back. The engines' inputs still come from `build`: they are frozen on it."""
+    back = pl.col("position").replace({"FB": "RB", "HB": "RB"})
+    stats, snaps = stats.with_columns(back), snaps.with_columns(back)
+    return build(as_played(stats, snaps, players), snaps, players)

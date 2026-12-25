@@ -1,0 +1,4572 @@
+{
+ "betting_tests": {
+  "judged": [
+   "ats_rating|judged|TO",
+   "average of all models|judged|TO",
+   "elo|judged|TO",
+   "elo_market_start|judged|TO",
+   "elo_qb_actual_starter|judged|TO",
+   "elo_qb_expected_starter|judged|TO",
+   "kalman|judged|TO",
+   "mh constant_v1|judged|TO",
+   "mh tabpfn_v2_wk|judged|TO",
+   "mh tft line|judged|TO",
+   "mh tft_v1|judged|TO",
+   "mh xgb_v2|judged|TO",
+   "mh xgb_v3_huber|judged|TO",
+   "ridge_rating|judged|TO",
+   "ridge_v2 (Sports-model copy)|judged|TO",
+   "score model: negative binomial|judged|TO",
+   "score model: shared touchdowns|judged|TO",
+   "score model: touchdowns and field goals|judged|TO",
+   "sim G2 + Part A|judged|TO",
+   "sim G3 + Part A|judged|TO",
+   "sim Step C engine + Part A|judged|TO",
+   "sim Step C engine + Part A, 2025-centered|judged|TO",
+   "sim fair inputs|judged|TO",
+   "sim special teams base|judged|TO",
+   "sim special teams bundle|judged|TO",
+   "sim special teams fg|judged|TO",
+   "sim special teams ko|judged|TO",
+   "sim special teams punt|judged|TO",
+   "sim special teams step C base|judged|TO",
+   "sim special teams step C bundle|judged|TO",
+   "sim tempo B0|judged|TO",
+   "sim tempo B0c|judged|TO",
+   "sim tempo O1c|judged|TO",
+   "sim tempo P1c|judged|TO",
+   "sim tempo T1|judged|TO",
+   "sim tempo T1c|judged|TO",
+   "sim tempo T2c|judged|TO",
+   "sim tempo V1c|judged|TO",
+   "xgb_margin|judged|TO"
+  ],
+  "all": [
+   "ats_rating|all|All",
+   "ats_rating|all|T1",
+   "ats_rating|all|TO",
+   "average of all models|all|All",
+   "average of all models|all|T1",
+   "average of all models|all|TO",
+   "elo|all|All",
+   "elo|all|T1",
+   "elo|all|TO",
+   "elo_market_start|all|All",
+   "elo_market_start|all|T1",
+   "elo_market_start|all|TO",
+   "elo_qb_actual_starter|all|All",
+   "elo_qb_actual_starter|all|T1",
+   "elo_qb_actual_starter|all|TO",
+   "elo_qb_expected_starter|all|All",
+   "elo_qb_expected_starter|all|T1",
+   "elo_qb_expected_starter|all|TO",
+   "kalman|all|All",
+   "kalman|all|T1",
+   "kalman|all|TO",
+   "mh bayes_od_v1|all|All",
+   "mh bayes_od_v1|all|T1",
+   "mh bayes_od_v1|all|TO",
+   "mh bias2|all|All",
+   "mh bias2|all|T1",
+   "mh bias2|all|TO",
+   "mh blend_oa|all|All",
+   "mh blend_oa|all|T1",
+   "mh blend_oa|all|TO",
+   "mh blend_rx|all|All",
+   "mh blend_rx|all|T1",
+   "mh blend_rx|all|TO",
+   "mh blend_rx2|all|All",
+   "mh blend_rx2|all|T1",
+   "mh blend_rx2|all|TO",
+   "mh blend_rx3|all|All",
+   "mh blend_rx3|all|T1",
+   "mh blend_rx3|all|TO",
+   "mh blend_rxe3|all|All",
+   "mh blend_rxe3|all|T1",
+   "mh blend_rxe3|all|TO",
+   "mh c1|all|All",
+   "mh c1|all|T1",
+   "mh c1|all|TO",
+   "mh c1w|all|All",
+   "mh c1w|all|TO",
+   "mh c2|all|All",
+   "mh c2|all|T1",
+   "mh c2|all|TO",
+   "mh c2w|all|All",
+   "mh c2w|all|TO",
+   "mh c3|all|All",
+   "mh c3|all|T1",
+   "mh c3|all|TO",
+   "mh c3w|all|All",
+   "mh c3w|all|TO",
+   "mh c4|all|All",
+   "mh c4|all|T1",
+   "mh c4|all|TO",
+   "mh c5|all|All",
+   "mh c5|all|T1",
+   "mh c5|all|TO",
+   "mh c6|all|All",
+   "mh c6|all|T1",
+   "mh c6|all|TO",
+   "mh c6w|all|All",
+   "mh c6w|all|TO",
+   "mh constant_v1|all|All",
+   "mh constant_v1|all|T1",
+   "mh constant_v1|all|TO",
+   "mh ebm|all|All",
+   "mh ebm|all|T1",
+   "mh ebm|all|TO",
+   "mh elo_v1|all|All",
+   "mh elo_v1|all|T1",
+   "mh elo_v1|all|TO",
+   "mh huber both|all|All",
+   "mh huber both|all|T1",
+   "mh huber both|all|TO",
+   "mh huber line|all|All",
+   "mh huber line|all|T1",
+   "mh huber line|all|TO",
+   "mh huber qb|all|All",
+   "mh huber qb|all|T1",
+   "mh huber qb|all|TO",
+   "mh kalman_gs_v1|all|All",
+   "mh kalman_gs_v1|all|T1",
+   "mh kalman_gs_v1|all|TO",
+   "mh lgbm|all|All",
+   "mh lgbm|all|T1",
+   "mh lgbm|all|TO",
+   "mh lgbm both|all|All",
+   "mh lgbm both|all|T1",
+   "mh lgbm both|all|TO",
+   "mh lgbm line|all|All",
+   "mh lgbm line|all|T1",
+   "mh lgbm line|all|TO",
+   "mh lgbm qb|all|All",
+   "mh lgbm qb|all|T1",
+   "mh lgbm qb|all|TO",
+   "mh mkt|all|All",
+   "mh mkt|all|T1",
+   "mh mkt|all|TO",
+   "mh ngboost|all|All",
+   "mh ngboost|all|T1",
+   "mh ngboost|all|TO",
+   "mh oa|all|All",
+   "mh oa|all|T1",
+   "mh oa|all|TO",
+   "mh oa_mkt|all|All",
+   "mh oa_mkt|all|T1",
+   "mh oa_mkt|all|TO",
+   "mh r_lgbm|all|All",
+   "mh r_lgbm|all|T1",
+   "mh r_lgbm|all|TO",
+   "mh r_lgbm_tft|all|All",
+   "mh r_lgbm_tft|all|T1",
+   "mh r_lgbm_tft|all|TO",
+   "mh r_tft|all|All",
+   "mh r_tft|all|T1",
+   "mh r_tft|all|TO",
+   "mh ridge both|all|All",
+   "mh ridge both|all|T1",
+   "mh ridge both|all|TO",
+   "mh ridge line|all|All",
+   "mh ridge line|all|T1",
+   "mh ridge line|all|TO",
+   "mh ridge qb|all|All",
+   "mh ridge qb|all|T1",
+   "mh ridge qb|all|TO",
+   "mh ridge_v1|all|All",
+   "mh ridge_v1|all|T1",
+   "mh ridge_v1|all|TO",
+   "mh ridge_v2|all|All",
+   "mh ridge_v2|all|T1",
+   "mh ridge_v2|all|TO",
+   "mh ridge_v3|all|All",
+   "mh ridge_v3|all|T1",
+   "mh ridge_v3|all|TO",
+   "mh ridge_v3_int|all|All",
+   "mh ridge_v3_int|all|T1",
+   "mh ridge_v3_int|all|TO",
+   "mh stack_v2|all|All",
+   "mh stack_v2|all|T1",
+   "mh stack_v2|all|TO",
+   "mh tabpfn both|all|All",
+   "mh tabpfn both|all|T1",
+   "mh tabpfn both|all|TO",
+   "mh tabpfn line|all|All",
+   "mh tabpfn line|all|T1",
+   "mh tabpfn line|all|TO",
+   "mh tabpfn qb|all|All",
+   "mh tabpfn qb|all|T1",
+   "mh tabpfn qb|all|TO",
+   "mh tabpfn_v2|all|All",
+   "mh tabpfn_v2|all|T1",
+   "mh tabpfn_v2|all|TO",
+   "mh tabpfn_v2_wk|all|All",
+   "mh tabpfn_v2_wk|all|TO",
+   "mh tft both|all|All",
+   "mh tft both|all|T1",
+   "mh tft both|all|TO",
+   "mh tft line|all|All",
+   "mh tft line|all|T1",
+   "mh tft line|all|TO",
+   "mh tft qb|all|All",
+   "mh tft qb|all|T1",
+   "mh tft qb|all|TO",
+   "mh tft_v1|all|All",
+   "mh tft_v1|all|T1",
+   "mh tft_v1|all|TO",
+   "mh w6|all|All",
+   "mh w6|all|T1",
+   "mh w6|all|TO",
+   "mh win10|all|All",
+   "mh win10|all|T1",
+   "mh win10|all|TO",
+   "mh wins|all|All",
+   "mh wins|all|T1",
+   "mh wins|all|TO",
+   "mh xgb both|all|All",
+   "mh xgb both|all|T1",
+   "mh xgb both|all|TO",
+   "mh xgb line|all|All",
+   "mh xgb line|all|T1",
+   "mh xgb line|all|TO",
+   "mh xgb qb|all|All",
+   "mh xgb qb|all|T1",
+   "mh xgb qb|all|TO",
+   "mh xgb refitted once a season|all|All",
+   "mh xgb refitted once a season|all|T1",
+   "mh xgb refitted once a season|all|TO",
+   "mh xgb_huber_oa|all|All",
+   "mh xgb_huber_oa|all|T1",
+   "mh xgb_huber_oa|all|TO",
+   "mh xgb_v1|all|All",
+   "mh xgb_v1|all|T1",
+   "mh xgb_v1|all|TO",
+   "mh xgb_v2|all|All",
+   "mh xgb_v2|all|T1",
+   "mh xgb_v2|all|TO",
+   "mh xgb_v3|all|All",
+   "mh xgb_v3|all|T1",
+   "mh xgb_v3|all|TO",
+   "mh xgb_v3_deep|all|All",
+   "mh xgb_v3_deep|all|T1",
+   "mh xgb_v3_deep|all|TO",
+   "mh xgb_v3_huber|all|All",
+   "mh xgb_v3_huber|all|T1",
+   "mh xgb_v3_huber|all|TO",
+   "mh xgb_v3_shallow|all|All",
+   "mh xgb_v3_shallow|all|T1",
+   "mh xgb_v3_shallow|all|TO",
+   "ridge_rating|all|All",
+   "ridge_rating|all|T1",
+   "ridge_rating|all|TO",
+   "ridge_v2 (Sports-model copy)|all|All",
+   "ridge_v2 (Sports-model copy)|all|T1",
+   "ridge_v2 (Sports-model copy)|all|TO",
+   "score model: negative binomial|all|All",
+   "score model: negative binomial|all|T1",
+   "score model: negative binomial|all|TO",
+   "score model: shared touchdowns|all|All",
+   "score model: shared touchdowns|all|T1",
+   "score model: shared touchdowns|all|TO",
+   "score model: touchdowns and field goals|all|All",
+   "score model: touchdowns and field goals|all|T1",
+   "score model: touchdowns and field goals|all|TO",
+   "sim G2 + Part A|all|TO",
+   "sim G3 + Part A|all|TO",
+   "sim Step C engine + Part A|all|TO",
+   "sim Step C engine + Part A, 2025-centered|all|TO",
+   "sim fair inputs|all|All",
+   "sim fair inputs|all|T1",
+   "sim fair inputs|all|TO",
+   "sim special teams base|all|All",
+   "sim special teams base|all|T1",
+   "sim special teams base|all|TO",
+   "sim special teams bundle|all|All",
+   "sim special teams bundle|all|T1",
+   "sim special teams bundle|all|TO",
+   "sim special teams fg|all|TO",
+   "sim special teams ko|all|TO",
+   "sim special teams punt|all|TO",
+   "sim special teams step C base|all|TO",
+   "sim special teams step C bundle|all|TO",
+   "sim tempo B0|all|TO",
+   "sim tempo B0c|all|All",
+   "sim tempo B0c|all|T1",
+   "sim tempo B0c|all|TO",
+   "sim tempo O1c|all|TO",
+   "sim tempo P1c|all|TO",
+   "sim tempo T1|all|TO",
+   "sim tempo T1c|all|All",
+   "sim tempo T1c|all|T1",
+   "sim tempo T1c|all|TO",
+   "sim tempo T2c|all|TO",
+   "sim tempo V1c|all|All",
+   "sim tempo V1c|all|T1",
+   "sim tempo V1c|all|TO",
+   "xgb_margin|all|TO"
+  ]
+ },
+ "accuracy_tests": {
+  "judged": [
+   "ats_rating|judged",
+   "average of all models|judged",
+   "elo|judged",
+   "elo_market_start|judged",
+   "elo_qb_actual_starter|judged",
+   "elo_qb_expected_starter|judged",
+   "kalman|judged",
+   "mh bayes_od_v1|judged",
+   "mh bias2|judged",
+   "mh blend_oa|judged",
+   "mh blend_rx|judged",
+   "mh blend_rx2|judged",
+   "mh blend_rx3|judged",
+   "mh blend_rxe3|judged",
+   "mh c1|judged",
+   "mh c1w|judged",
+   "mh c2|judged",
+   "mh c2w|judged",
+   "mh c3|judged",
+   "mh c3w|judged",
+   "mh c4|judged",
+   "mh c5|judged",
+   "mh c6|judged",
+   "mh c6w|judged",
+   "mh constant_v1|judged",
+   "mh ebm|judged",
+   "mh elo_v1|judged",
+   "mh huber both|judged",
+   "mh huber line|judged",
+   "mh huber qb|judged",
+   "mh kalman_gs_v1|judged",
+   "mh lgbm|judged",
+   "mh lgbm both|judged",
+   "mh lgbm line|judged",
+   "mh lgbm qb|judged",
+   "mh mkt|judged",
+   "mh ngboost|judged",
+   "mh oa|judged",
+   "mh oa_mkt|judged",
+   "mh r_lgbm|judged",
+   "mh r_lgbm_tft|judged",
+   "mh r_tft|judged",
+   "mh ridge both|judged",
+   "mh ridge line|judged",
+   "mh ridge qb|judged",
+   "mh ridge_v1|judged",
+   "mh ridge_v2|judged",
+   "mh ridge_v3|judged",
+   "mh ridge_v3_int|judged",
+   "mh stack_v2|judged",
+   "mh tabpfn both|judged",
+   "mh tabpfn line|judged",
+   "mh tabpfn qb|judged",
+   "mh tabpfn_v2|judged",
+   "mh tabpfn_v2_wk|judged",
+   "mh tft both|judged",
+   "mh tft line|judged",
+   "mh tft qb|judged",
+   "mh tft_v1|judged",
+   "mh w6|judged",
+   "mh win10|judged",
+   "mh wins|judged",
+   "mh xgb both|judged",
+   "mh xgb line|judged",
+   "mh xgb qb|judged",
+   "mh xgb refitted once a season|judged",
+   "mh xgb_huber_oa|judged",
+   "mh xgb_v1|judged",
+   "mh xgb_v2|judged",
+   "mh xgb_v3|judged",
+   "mh xgb_v3_deep|judged",
+   "mh xgb_v3_huber|judged",
+   "mh xgb_v3_shallow|judged",
+   "ridge_rating|judged",
+   "ridge_v2 (Sports-model copy)|judged",
+   "score model: negative binomial|judged",
+   "score model: shared touchdowns|judged",
+   "score model: touchdowns and field goals|judged",
+   "sim G2|judged",
+   "sim G2 + Part A|judged",
+   "sim G3|judged",
+   "sim G3 + Part A|judged",
+   "sim Step C engine|judged",
+   "sim Step C engine + Part A|judged",
+   "sim Step C engine + Part A, 2025-centered|judged",
+   "sim Step C engine, 2025-centered|judged",
+   "sim fair inputs|judged",
+   "sim special teams base|judged",
+   "sim special teams bundle|judged",
+   "sim special teams fg|judged",
+   "sim special teams ko|judged",
+   "sim special teams punt|judged",
+   "sim special teams step C base|judged",
+   "sim special teams step C bundle|judged",
+   "sim tempo B0|judged",
+   "sim tempo B0c|judged",
+   "sim tempo O1c|judged",
+   "sim tempo P1c|judged",
+   "sim tempo T1|judged",
+   "sim tempo T1c|judged",
+   "sim tempo T2c|judged",
+   "sim tempo V1c|judged",
+   "sim win totals A|judged",
+   "sim win totals B|judged",
+   "xgb_margin|judged"
+  ],
+  "all": [
+   "ats_rating|all",
+   "average of all models|all",
+   "elo|all",
+   "elo_market_start|all",
+   "elo_qb_actual_starter|all",
+   "elo_qb_expected_starter|all",
+   "kalman|all",
+   "mh bayes_od_v1|all",
+   "mh bias2|all",
+   "mh blend_oa|all",
+   "mh blend_rx|all",
+   "mh blend_rx2|all",
+   "mh blend_rx3|all",
+   "mh blend_rxe3|all",
+   "mh c1|all",
+   "mh c1w|all",
+   "mh c2|all",
+   "mh c2w|all",
+   "mh c3|all",
+   "mh c3w|all",
+   "mh c4|all",
+   "mh c5|all",
+   "mh c6|all",
+   "mh c6w|all",
+   "mh constant_v1|all",
+   "mh ebm|all",
+   "mh elo_v1|all",
+   "mh huber both|all",
+   "mh huber line|all",
+   "mh huber qb|all",
+   "mh kalman_gs_v1|all",
+   "mh lgbm|all",
+   "mh lgbm both|all",
+   "mh lgbm line|all",
+   "mh lgbm qb|all",
+   "mh mkt|all",
+   "mh ngboost|all",
+   "mh oa|all",
+   "mh oa_mkt|all",
+   "mh r_lgbm|all",
+   "mh r_lgbm_tft|all",
+   "mh r_tft|all",
+   "mh ridge both|all",
+   "mh ridge line|all",
+   "mh ridge qb|all",
+   "mh ridge_v1|all",
+   "mh ridge_v2|all",
+   "mh ridge_v3|all",
+   "mh ridge_v3_int|all",
+   "mh stack_v2|all",
+   "mh tabpfn both|all",
+   "mh tabpfn line|all",
+   "mh tabpfn qb|all",
+   "mh tabpfn_v2|all",
+   "mh tabpfn_v2_wk|all",
+   "mh tft both|all",
+   "mh tft line|all",
+   "mh tft qb|all",
+   "mh tft_v1|all",
+   "mh w6|all",
+   "mh win10|all",
+   "mh wins|all",
+   "mh xgb both|all",
+   "mh xgb line|all",
+   "mh xgb qb|all",
+   "mh xgb refitted once a season|all",
+   "mh xgb_huber_oa|all",
+   "mh xgb_v1|all",
+   "mh xgb_v2|all",
+   "mh xgb_v3|all",
+   "mh xgb_v3_deep|all",
+   "mh xgb_v3_huber|all",
+   "mh xgb_v3_shallow|all",
+   "ridge_rating|all",
+   "ridge_v2 (Sports-model copy)|all",
+   "score model: negative binomial|all",
+   "score model: shared touchdowns|all",
+   "score model: touchdowns and field goals|all",
+   "sim G2|all",
+   "sim G2 + Part A|all",
+   "sim G3|all",
+   "sim G3 + Part A|all",
+   "sim Step C engine|all",
+   "sim Step C engine + Part A|all",
+   "sim Step C engine + Part A, 2025-centered|all",
+   "sim Step C engine, 2025-centered|all",
+   "sim fair inputs|all",
+   "sim special teams base|all",
+   "sim special teams bundle|all",
+   "sim special teams fg|all",
+   "sim special teams ko|all",
+   "sim special teams punt|all",
+   "sim special teams step C base|all",
+   "sim special teams step C bundle|all",
+   "sim tempo B0|all",
+   "sim tempo B0c|all",
+   "sim tempo O1c|all",
+   "sim tempo P1c|all",
+   "sim tempo T1|all",
+   "sim tempo T1c|all",
+   "sim tempo T2c|all",
+   "sim tempo V1c|all",
+   "sim win totals A|all",
+   "sim win totals B|all",
+   "xgb_margin|all"
+  ]
+ },
+ "counts": {
+  "ats_rating|judged": {
+   "games": 870,
+   "weeks": 60,
+   "All": {
+    "bets": 86,
+    "weeks": 43,
+    "smallest_detectable_return": 0.553
+   },
+   "T1": {
+    "bets": 79,
+    "weeks": 42,
+    "smallest_detectable_return": 0.582
+   },
+   "TO": {
+    "bets": 120,
+    "weeks": 47,
+    "smallest_detectable_return": 0.664
+   }
+  },
+  "ats_rating|all": {
+   "games": 2763,
+   "weeks": 197,
+   "All": {
+    "bets": 378,
+    "weeks": 160,
+    "smallest_detectable_return": 0.312
+   },
+   "T1": {
+    "bets": 354,
+    "weeks": 158,
+    "smallest_detectable_return": 0.327
+   },
+   "TO": {
+    "bets": 322,
+    "weeks": 148,
+    "smallest_detectable_return": 0.485
+   }
+  },
+  "average of all models|judged": {
+   "games": 848,
+   "weeks": 58,
+   "All": {
+    "bets": 90,
+    "weeks": 42,
+    "smallest_detectable_return": 0.527
+   },
+   "T1": {
+    "bets": 79,
+    "weeks": 40,
+    "smallest_detectable_return": 0.583
+   },
+   "TO": {
+    "bets": 117,
+    "weeks": 47,
+    "smallest_detectable_return": 0.663
+   }
+  },
+  "average of all models|all": {
+   "games": 2893,
+   "weeks": 194,
+   "All": {
+    "bets": 389,
+    "weeks": 160,
+    "smallest_detectable_return": 0.308
+   },
+   "T1": {
+    "bets": 347,
+    "weeks": 153,
+    "smallest_detectable_return": 0.335
+   },
+   "TO": {
+    "bets": 320,
+    "weeks": 149,
+    "smallest_detectable_return": 0.491
+   }
+  },
+  "elo|judged": {
+   "games": 870,
+   "weeks": 60,
+   "All": {
+    "bets": 91,
+    "weeks": 41,
+    "smallest_detectable_return": 0.523
+   },
+   "T1": {
+    "bets": 82,
+    "weeks": 40,
+    "smallest_detectable_return": 0.563
+   },
+   "TO": {
+    "bets": 117,
+    "weeks": 48,
+    "smallest_detectable_return": 0.661
+   }
+  },
+  "elo|all": {
+   "games": 2931,
+   "weeks": 197,
+   "All": {
+    "bets": 403,
+    "weeks": 159,
+    "smallest_detectable_return": 0.3
+   },
+   "T1": {
+    "bets": 363,
+    "weeks": 155,
+    "smallest_detectable_return": 0.322
+   },
+   "TO": {
+    "bets": 305,
+    "weeks": 146,
+    "smallest_detectable_return": 0.507
+   }
+  },
+  "elo_market_start|judged": {
+   "games": 822,
+   "weeks": 57,
+   "All": {
+    "bets": 81,
+    "weeks": 37,
+    "smallest_detectable_return": 0.543
+   },
+   "T1": {
+    "bets": 69,
+    "weeks": 35,
+    "smallest_detectable_return": 0.603
+   },
+   "TO": {
+    "bets": 104,
+    "weeks": 46,
+    "smallest_detectable_return": 0.713
+   }
+  },
+  "elo_market_start|all": {
+   "games": 2756,
+   "weeks": 186,
+   "All": {
+    "bets": 357,
+    "weeks": 147,
+    "smallest_detectable_return": 0.319
+   },
+   "T1": {
+    "bets": 316,
+    "weeks": 142,
+    "smallest_detectable_return": 0.347
+   },
+   "TO": {
+    "bets": 275,
+    "weeks": 135,
+    "smallest_detectable_return": 0.539
+   }
+  },
+  "elo_qb_actual_starter|judged": {
+   "games": 870,
+   "weeks": 60,
+   "All": {
+    "bets": 91,
+    "weeks": 41,
+    "smallest_detectable_return": 0.526
+   },
+   "T1": {
+    "bets": 80,
+    "weeks": 37,
+    "smallest_detectable_return": 0.574
+   },
+   "TO": {
+    "bets": 113,
+    "weeks": 47,
+    "smallest_detectable_return": 0.677
+   }
+  },
+  "elo_qb_actual_starter|all": {
+   "games": 2931,
+   "weeks": 197,
+   "All": {
+    "bets": 398,
+    "weeks": 159,
+    "smallest_detectable_return": 0.3
+   },
+   "T1": {
+    "bets": 366,
+    "weeks": 152,
+    "smallest_detectable_return": 0.319
+   },
+   "TO": {
+    "bets": 299,
+    "weeks": 145,
+    "smallest_detectable_return": 0.507
+   }
+  },
+  "elo_qb_expected_starter|judged": {
+   "games": 870,
+   "weeks": 60,
+   "All": {
+    "bets": 92,
+    "weeks": 40,
+    "smallest_detectable_return": 0.52
+   },
+   "T1": {
+    "bets": 82,
+    "weeks": 38,
+    "smallest_detectable_return": 0.562
+   },
+   "TO": {
+    "bets": 112,
+    "weeks": 47,
+    "smallest_detectable_return": 0.677
+   }
+  },
+  "elo_qb_expected_starter|all": {
+   "games": 2931,
+   "weeks": 197,
+   "All": {
+    "bets": 401,
+    "weeks": 158,
+    "smallest_detectable_return": 0.3
+   },
+   "T1": {
+    "bets": 370,
+    "weeks": 156,
+    "smallest_detectable_return": 0.317
+   },
+   "TO": {
+    "bets": 297,
+    "weeks": 144,
+    "smallest_detectable_return": 0.509
+   }
+  },
+  "kalman|judged": {
+   "games": 870,
+   "weeks": 60,
+   "All": {
+    "bets": 88,
+    "weeks": 43,
+    "smallest_detectable_return": 0.524
+   },
+   "T1": {
+    "bets": 75,
+    "weeks": 42,
+    "smallest_detectable_return": 0.587
+   },
+   "TO": {
+    "bets": 108,
+    "weeks": 46,
+    "smallest_detectable_return": 0.692
+   }
+  },
+  "kalman|all": {
+   "games": 2931,
+   "weeks": 197,
+   "All": {
+    "bets": 393,
+    "weeks": 159,
+    "smallest_detectable_return": 0.301
+   },
+   "T1": {
+    "bets": 348,
+    "weeks": 156,
+    "smallest_detectable_return": 0.329
+   },
+   "TO": {
+    "bets": 301,
+    "weeks": 147,
+    "smallest_detectable_return": 0.501
+   }
+  },
+  "mh bayes_od_v1|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 79,
+    "weeks": 39,
+    "smallest_detectable_return": 0.544
+   },
+   "T1": {
+    "bets": 71,
+    "weeks": 39,
+    "smallest_detectable_return": 0.581
+   },
+   "TO": {
+    "bets": 88,
+    "weeks": 42,
+    "smallest_detectable_return": 0.741
+   }
+  },
+  "mh bayes_od_v1|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 328,
+    "weeks": 139,
+    "smallest_detectable_return": 0.329
+   },
+   "T1": {
+    "bets": 302,
+    "weeks": 137,
+    "smallest_detectable_return": 0.348
+   },
+   "TO": {
+    "bets": 261,
+    "weeks": 130,
+    "smallest_detectable_return": 0.533
+   }
+  },
+  "mh bias2|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 75,
+    "weeks": 37,
+    "smallest_detectable_return": 0.564
+   },
+   "T1": {
+    "bets": 64,
+    "weeks": 34,
+    "smallest_detectable_return": 0.629
+   },
+   "TO": {
+    "bets": 85,
+    "weeks": 44,
+    "smallest_detectable_return": 0.739
+   }
+  },
+  "mh bias2|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 314,
+    "weeks": 136,
+    "smallest_detectable_return": 0.341
+   },
+   "T1": {
+    "bets": 282,
+    "weeks": 129,
+    "smallest_detectable_return": 0.368
+   },
+   "TO": {
+    "bets": 257,
+    "weeks": 130,
+    "smallest_detectable_return": 0.543
+   }
+  },
+  "mh blend_oa|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 86,
+    "weeks": 39,
+    "smallest_detectable_return": 0.523
+   },
+   "T1": {
+    "bets": 74,
+    "weeks": 37,
+    "smallest_detectable_return": 0.581
+   },
+   "TO": {
+    "bets": 90,
+    "weeks": 43,
+    "smallest_detectable_return": 0.738
+   }
+  },
+  "mh blend_oa|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 333,
+    "weeks": 139,
+    "smallest_detectable_return": 0.329
+   },
+   "T1": {
+    "bets": 303,
+    "weeks": 136,
+    "smallest_detectable_return": 0.352
+   },
+   "TO": {
+    "bets": 269,
+    "weeks": 132,
+    "smallest_detectable_return": 0.53
+   }
+  },
+  "mh blend_rx|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 84,
+    "weeks": 37,
+    "smallest_detectable_return": 0.533
+   },
+   "T1": {
+    "bets": 77,
+    "weeks": 37,
+    "smallest_detectable_return": 0.567
+   },
+   "TO": {
+    "bets": 98,
+    "weeks": 45,
+    "smallest_detectable_return": 0.704
+   }
+  },
+  "mh blend_rx|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 336,
+    "weeks": 136,
+    "smallest_detectable_return": 0.328
+   },
+   "T1": {
+    "bets": 310,
+    "weeks": 136,
+    "smallest_detectable_return": 0.349
+   },
+   "TO": {
+    "bets": 283,
+    "weeks": 134,
+    "smallest_detectable_return": 0.513
+   }
+  },
+  "mh blend_rx2|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 87,
+    "weeks": 38,
+    "smallest_detectable_return": 0.508
+   },
+   "T1": {
+    "bets": 75,
+    "weeks": 37,
+    "smallest_detectable_return": 0.563
+   },
+   "TO": {
+    "bets": 90,
+    "weeks": 44,
+    "smallest_detectable_return": 0.734
+   }
+  },
+  "mh blend_rx2|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 337,
+    "weeks": 138,
+    "smallest_detectable_return": 0.322
+   },
+   "T1": {
+    "bets": 302,
+    "weeks": 135,
+    "smallest_detectable_return": 0.347
+   },
+   "TO": {
+    "bets": 264,
+    "weeks": 132,
+    "smallest_detectable_return": 0.533
+   }
+  },
+  "mh blend_rx3|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 86,
+    "weeks": 39,
+    "smallest_detectable_return": 0.513
+   },
+   "T1": {
+    "bets": 75,
+    "weeks": 37,
+    "smallest_detectable_return": 0.564
+   },
+   "TO": {
+    "bets": 89,
+    "weeks": 44,
+    "smallest_detectable_return": 0.737
+   }
+  },
+  "mh blend_rx3|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 334,
+    "weeks": 139,
+    "smallest_detectable_return": 0.325
+   },
+   "T1": {
+    "bets": 303,
+    "weeks": 136,
+    "smallest_detectable_return": 0.349
+   },
+   "TO": {
+    "bets": 264,
+    "weeks": 133,
+    "smallest_detectable_return": 0.533
+   }
+  },
+  "mh blend_rxe3|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 85,
+    "weeks": 37,
+    "smallest_detectable_return": 0.527
+   },
+   "T1": {
+    "bets": 71,
+    "weeks": 37,
+    "smallest_detectable_return": 0.596
+   },
+   "TO": {
+    "bets": 91,
+    "weeks": 43,
+    "smallest_detectable_return": 0.737
+   }
+  },
+  "mh blend_rxe3|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 333,
+    "weeks": 137,
+    "smallest_detectable_return": 0.329
+   },
+   "T1": {
+    "bets": 294,
+    "weeks": 134,
+    "smallest_detectable_return": 0.359
+   },
+   "TO": {
+    "bets": 269,
+    "weeks": 130,
+    "smallest_detectable_return": 0.531
+   }
+  },
+  "mh c1|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 86,
+    "weeks": 38,
+    "smallest_detectable_return": 0.521
+   },
+   "T1": {
+    "bets": 72,
+    "weeks": 37,
+    "smallest_detectable_return": 0.59
+   },
+   "TO": {
+    "bets": 90,
+    "weeks": 43,
+    "smallest_detectable_return": 0.735
+   }
+  },
+  "mh c1|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 334,
+    "weeks": 138,
+    "smallest_detectable_return": 0.326
+   },
+   "T1": {
+    "bets": 302,
+    "weeks": 135,
+    "smallest_detectable_return": 0.349
+   },
+   "TO": {
+    "bets": 267,
+    "weeks": 132,
+    "smallest_detectable_return": 0.531
+   }
+  },
+  "mh c1w|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 85,
+    "weeks": 38,
+    "smallest_detectable_return": 0.527
+   },
+   "T1": {
+    "bets": 70,
+    "weeks": 36,
+    "smallest_detectable_return": 0.607
+   },
+   "TO": {
+    "bets": 90,
+    "weeks": 43,
+    "smallest_detectable_return": 0.74
+   }
+  },
+  "mh c1w|all": {
+   "games": 1086,
+   "weeks": 72,
+   "All": {
+    "bets": 106,
+    "weeks": 50,
+    "smallest_detectable_return": 0.54
+   },
+   "T1": {
+    "bets": 90,
+    "weeks": 47,
+    "smallest_detectable_return": 0.608
+   },
+   "TO": {
+    "bets": 121,
+    "weeks": 58,
+    "smallest_detectable_return": 0.758
+   }
+  },
+  "mh c2|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 87,
+    "weeks": 38,
+    "smallest_detectable_return": 0.513
+   },
+   "T1": {
+    "bets": 75,
+    "weeks": 37,
+    "smallest_detectable_return": 0.572
+   },
+   "TO": {
+    "bets": 95,
+    "weeks": 43,
+    "smallest_detectable_return": 0.722
+   }
+  },
+  "mh c2|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 338,
+    "weeks": 138,
+    "smallest_detectable_return": 0.322
+   },
+   "T1": {
+    "bets": 301,
+    "weeks": 134,
+    "smallest_detectable_return": 0.349
+   },
+   "TO": {
+    "bets": 272,
+    "weeks": 132,
+    "smallest_detectable_return": 0.527
+   }
+  },
+  "mh c2w|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 82,
+    "weeks": 37,
+    "smallest_detectable_return": 0.54
+   },
+   "T1": {
+    "bets": 73,
+    "weeks": 37,
+    "smallest_detectable_return": 0.586
+   },
+   "TO": {
+    "bets": 94,
+    "weeks": 43,
+    "smallest_detectable_return": 0.732
+   }
+  },
+  "mh c2w|all": {
+   "games": 1086,
+   "weeks": 72,
+   "All": {
+    "bets": 104,
+    "weeks": 49,
+    "smallest_detectable_return": 0.548
+   },
+   "T1": {
+    "bets": 93,
+    "weeks": 48,
+    "smallest_detectable_return": 0.591
+   },
+   "TO": {
+    "bets": 125,
+    "weeks": 58,
+    "smallest_detectable_return": 0.75
+   }
+  },
+  "mh c3|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 83,
+    "weeks": 38,
+    "smallest_detectable_return": 0.525
+   },
+   "T1": {
+    "bets": 72,
+    "weeks": 37,
+    "smallest_detectable_return": 0.58
+   },
+   "TO": {
+    "bets": 88,
+    "weeks": 43,
+    "smallest_detectable_return": 0.738
+   }
+  },
+  "mh c3|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 329,
+    "weeks": 139,
+    "smallest_detectable_return": 0.327
+   },
+   "T1": {
+    "bets": 294,
+    "weeks": 133,
+    "smallest_detectable_return": 0.355
+   },
+   "TO": {
+    "bets": 257,
+    "weeks": 126,
+    "smallest_detectable_return": 0.541
+   }
+  },
+  "mh c3w|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 81,
+    "weeks": 38,
+    "smallest_detectable_return": 0.536
+   },
+   "T1": {
+    "bets": 70,
+    "weeks": 37,
+    "smallest_detectable_return": 0.594
+   },
+   "TO": {
+    "bets": 88,
+    "weeks": 43,
+    "smallest_detectable_return": 0.73
+   }
+  },
+  "mh c3w|all": {
+   "games": 1086,
+   "weeks": 72,
+   "All": {
+    "bets": 104,
+    "weeks": 50,
+    "smallest_detectable_return": 0.542
+   },
+   "T1": {
+    "bets": 90,
+    "weeks": 48,
+    "smallest_detectable_return": 0.599
+   },
+   "TO": {
+    "bets": 118,
+    "weeks": 58,
+    "smallest_detectable_return": 0.758
+   }
+  },
+  "mh c4|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 91,
+    "weeks": 39,
+    "smallest_detectable_return": 0.505
+   },
+   "T1": {
+    "bets": 79,
+    "weeks": 37,
+    "smallest_detectable_return": 0.556
+   },
+   "TO": {
+    "bets": 97,
+    "weeks": 43,
+    "smallest_detectable_return": 0.716
+   }
+  },
+  "mh c4|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 346,
+    "weeks": 140,
+    "smallest_detectable_return": 0.319
+   },
+   "T1": {
+    "bets": 308,
+    "weeks": 138,
+    "smallest_detectable_return": 0.348
+   },
+   "TO": {
+    "bets": 281,
+    "weeks": 135,
+    "smallest_detectable_return": 0.52
+   }
+  },
+  "mh c5|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 89,
+    "weeks": 39,
+    "smallest_detectable_return": 0.514
+   },
+   "T1": {
+    "bets": 75,
+    "weeks": 37,
+    "smallest_detectable_return": 0.575
+   },
+   "TO": {
+    "bets": 93,
+    "weeks": 43,
+    "smallest_detectable_return": 0.734
+   }
+  },
+  "mh c5|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 340,
+    "weeks": 140,
+    "smallest_detectable_return": 0.323
+   },
+   "T1": {
+    "bets": 304,
+    "weeks": 137,
+    "smallest_detectable_return": 0.351
+   },
+   "TO": {
+    "bets": 272,
+    "weeks": 132,
+    "smallest_detectable_return": 0.527
+   }
+  },
+  "mh c6|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 85,
+    "weeks": 38,
+    "smallest_detectable_return": 0.527
+   },
+   "T1": {
+    "bets": 74,
+    "weeks": 36,
+    "smallest_detectable_return": 0.581
+   },
+   "TO": {
+    "bets": 95,
+    "weeks": 44,
+    "smallest_detectable_return": 0.723
+   }
+  },
+  "mh c6|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 335,
+    "weeks": 140,
+    "smallest_detectable_return": 0.326
+   },
+   "T1": {
+    "bets": 301,
+    "weeks": 136,
+    "smallest_detectable_return": 0.352
+   },
+   "TO": {
+    "bets": 274,
+    "weeks": 133,
+    "smallest_detectable_return": 0.524
+   }
+  },
+  "mh c6w|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 85,
+    "weeks": 38,
+    "smallest_detectable_return": 0.527
+   },
+   "T1": {
+    "bets": 71,
+    "weeks": 36,
+    "smallest_detectable_return": 0.6
+   },
+   "TO": {
+    "bets": 93,
+    "weeks": 43,
+    "smallest_detectable_return": 0.736
+   }
+  },
+  "mh c6w|all": {
+   "games": 1086,
+   "weeks": 72,
+   "All": {
+    "bets": 107,
+    "weeks": 50,
+    "smallest_detectable_return": 0.538
+   },
+   "T1": {
+    "bets": 92,
+    "weeks": 48,
+    "smallest_detectable_return": 0.598
+   },
+   "TO": {
+    "bets": 124,
+    "weeks": 58,
+    "smallest_detectable_return": 0.754
+   }
+  },
+  "mh constant_v1|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 71,
+    "weeks": 35,
+    "smallest_detectable_return": 0.622
+   },
+   "T1": {
+    "bets": 70,
+    "weeks": 34,
+    "smallest_detectable_return": 0.629
+   },
+   "TO": {
+    "bets": 113,
+    "weeks": 42,
+    "smallest_detectable_return": 0.656
+   }
+  },
+  "mh constant_v1|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 340,
+    "weeks": 139,
+    "smallest_detectable_return": 0.336
+   },
+   "T1": {
+    "bets": 326,
+    "weeks": 137,
+    "smallest_detectable_return": 0.347
+   },
+   "TO": {
+    "bets": 314,
+    "weeks": 136,
+    "smallest_detectable_return": 0.486
+   }
+  },
+  "mh ebm|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 87,
+    "weeks": 40,
+    "smallest_detectable_return": 0.503
+   },
+   "T1": {
+    "bets": 80,
+    "weeks": 39,
+    "smallest_detectable_return": 0.528
+   },
+   "TO": {
+    "bets": 90,
+    "weeks": 42,
+    "smallest_detectable_return": 0.732
+   }
+  },
+  "mh ebm|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 330,
+    "weeks": 139,
+    "smallest_detectable_return": 0.324
+   },
+   "T1": {
+    "bets": 294,
+    "weeks": 133,
+    "smallest_detectable_return": 0.35
+   },
+   "TO": {
+    "bets": 252,
+    "weeks": 127,
+    "smallest_detectable_return": 0.551
+   }
+  },
+  "mh elo_v1|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 80,
+    "weeks": 36,
+    "smallest_detectable_return": 0.549
+   },
+   "T1": {
+    "bets": 74,
+    "weeks": 35,
+    "smallest_detectable_return": 0.579
+   },
+   "TO": {
+    "bets": 99,
+    "weeks": 42,
+    "smallest_detectable_return": 0.693
+   }
+  },
+  "mh elo_v1|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 333,
+    "weeks": 137,
+    "smallest_detectable_return": 0.329
+   },
+   "T1": {
+    "bets": 307,
+    "weeks": 133,
+    "smallest_detectable_return": 0.35
+   },
+   "TO": {
+    "bets": 264,
+    "weeks": 127,
+    "smallest_detectable_return": 0.536
+   }
+  },
+  "mh huber both|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 84,
+    "weeks": 38,
+    "smallest_detectable_return": 0.53
+   },
+   "T1": {
+    "bets": 76,
+    "weeks": 37,
+    "smallest_detectable_return": 0.566
+   },
+   "TO": {
+    "bets": 95,
+    "weeks": 43,
+    "smallest_detectable_return": 0.718
+   }
+  },
+  "mh huber both|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 335,
+    "weeks": 142,
+    "smallest_detectable_return": 0.326
+   },
+   "T1": {
+    "bets": 301,
+    "weeks": 135,
+    "smallest_detectable_return": 0.353
+   },
+   "TO": {
+    "bets": 274,
+    "weeks": 134,
+    "smallest_detectable_return": 0.529
+   }
+  },
+  "mh huber line|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 87,
+    "weeks": 38,
+    "smallest_detectable_return": 0.516
+   },
+   "T1": {
+    "bets": 77,
+    "weeks": 36,
+    "smallest_detectable_return": 0.565
+   },
+   "TO": {
+    "bets": 98,
+    "weeks": 45,
+    "smallest_detectable_return": 0.705
+   }
+  },
+  "mh huber line|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 336,
+    "weeks": 140,
+    "smallest_detectable_return": 0.325
+   },
+   "T1": {
+    "bets": 297,
+    "weeks": 132,
+    "smallest_detectable_return": 0.358
+   },
+   "TO": {
+    "bets": 280,
+    "weeks": 137,
+    "smallest_detectable_return": 0.522
+   }
+  },
+  "mh huber qb|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 86,
+    "weeks": 37,
+    "smallest_detectable_return": 0.52
+   },
+   "T1": {
+    "bets": 75,
+    "weeks": 36,
+    "smallest_detectable_return": 0.573
+   },
+   "TO": {
+    "bets": 98,
+    "weeks": 44,
+    "smallest_detectable_return": 0.705
+   }
+  },
+  "mh huber qb|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 331,
+    "weeks": 139,
+    "smallest_detectable_return": 0.33
+   },
+   "T1": {
+    "bets": 297,
+    "weeks": 135,
+    "smallest_detectable_return": 0.357
+   },
+   "TO": {
+    "bets": 273,
+    "weeks": 133,
+    "smallest_detectable_return": 0.528
+   }
+  },
+  "mh kalman_gs_v1|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 77,
+    "weeks": 38,
+    "smallest_detectable_return": 0.551
+   },
+   "T1": {
+    "bets": 69,
+    "weeks": 37,
+    "smallest_detectable_return": 0.595
+   },
+   "TO": {
+    "bets": 89,
+    "weeks": 40,
+    "smallest_detectable_return": 0.732
+   }
+  },
+  "mh kalman_gs_v1|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 325,
+    "weeks": 138,
+    "smallest_detectable_return": 0.332
+   },
+   "T1": {
+    "bets": 291,
+    "weeks": 134,
+    "smallest_detectable_return": 0.359
+   },
+   "TO": {
+    "bets": 264,
+    "weeks": 128,
+    "smallest_detectable_return": 0.53
+   }
+  },
+  "mh lgbm|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 89,
+    "weeks": 39,
+    "smallest_detectable_return": 0.508
+   },
+   "T1": {
+    "bets": 79,
+    "weeks": 37,
+    "smallest_detectable_return": 0.555
+   },
+   "TO": {
+    "bets": 98,
+    "weeks": 43,
+    "smallest_detectable_return": 0.707
+   }
+  },
+  "mh lgbm|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 334,
+    "weeks": 141,
+    "smallest_detectable_return": 0.323
+   },
+   "T1": {
+    "bets": 298,
+    "weeks": 135,
+    "smallest_detectable_return": 0.351
+   },
+   "TO": {
+    "bets": 273,
+    "weeks": 131,
+    "smallest_detectable_return": 0.529
+   }
+  },
+  "mh lgbm both|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 86,
+    "weeks": 38,
+    "smallest_detectable_return": 0.521
+   },
+   "T1": {
+    "bets": 76,
+    "weeks": 37,
+    "smallest_detectable_return": 0.572
+   },
+   "TO": {
+    "bets": 99,
+    "weeks": 43,
+    "smallest_detectable_return": 0.708
+   }
+  },
+  "mh lgbm both|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 337,
+    "weeks": 140,
+    "smallest_detectable_return": 0.324
+   },
+   "T1": {
+    "bets": 300,
+    "weeks": 136,
+    "smallest_detectable_return": 0.354
+   },
+   "TO": {
+    "bets": 281,
+    "weeks": 132,
+    "smallest_detectable_return": 0.522
+   }
+  },
+  "mh lgbm line|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 89,
+    "weeks": 39,
+    "smallest_detectable_return": 0.509
+   },
+   "T1": {
+    "bets": 79,
+    "weeks": 38,
+    "smallest_detectable_return": 0.554
+   },
+   "TO": {
+    "bets": 98,
+    "weeks": 44,
+    "smallest_detectable_return": 0.709
+   }
+  },
+  "mh lgbm line|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 340,
+    "weeks": 141,
+    "smallest_detectable_return": 0.321
+   },
+   "T1": {
+    "bets": 297,
+    "weeks": 134,
+    "smallest_detectable_return": 0.355
+   },
+   "TO": {
+    "bets": 277,
+    "weeks": 133,
+    "smallest_detectable_return": 0.527
+   }
+  },
+  "mh lgbm qb|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 85,
+    "weeks": 38,
+    "smallest_detectable_return": 0.521
+   },
+   "T1": {
+    "bets": 77,
+    "weeks": 36,
+    "smallest_detectable_return": 0.561
+   },
+   "TO": {
+    "bets": 95,
+    "weeks": 43,
+    "smallest_detectable_return": 0.722
+   }
+  },
+  "mh lgbm qb|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 331,
+    "weeks": 140,
+    "smallest_detectable_return": 0.327
+   },
+   "T1": {
+    "bets": 296,
+    "weeks": 135,
+    "smallest_detectable_return": 0.354
+   },
+   "TO": {
+    "bets": 272,
+    "weeks": 131,
+    "smallest_detectable_return": 0.533
+   }
+  },
+  "mh mkt|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 83,
+    "weeks": 38,
+    "smallest_detectable_return": 0.516
+   },
+   "T1": {
+    "bets": 70,
+    "weeks": 36,
+    "smallest_detectable_return": 0.583
+   },
+   "TO": {
+    "bets": 86,
+    "weeks": 44,
+    "smallest_detectable_return": 0.737
+   }
+  },
+  "mh mkt|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 325,
+    "weeks": 141,
+    "smallest_detectable_return": 0.329
+   },
+   "T1": {
+    "bets": 289,
+    "weeks": 137,
+    "smallest_detectable_return": 0.358
+   },
+   "TO": {
+    "bets": 266,
+    "weeks": 134,
+    "smallest_detectable_return": 0.532
+   }
+  },
+  "mh ngboost|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 88,
+    "weeks": 38,
+    "smallest_detectable_return": 0.511
+   },
+   "T1": {
+    "bets": 77,
+    "weeks": 37,
+    "smallest_detectable_return": 0.56
+   },
+   "TO": {
+    "bets": 92,
+    "weeks": 42,
+    "smallest_detectable_return": 0.736
+   }
+  },
+  "mh ngboost|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 330,
+    "weeks": 136,
+    "smallest_detectable_return": 0.327
+   },
+   "T1": {
+    "bets": 295,
+    "weeks": 133,
+    "smallest_detectable_return": 0.353
+   },
+   "TO": {
+    "bets": 261,
+    "weeks": 132,
+    "smallest_detectable_return": 0.544
+   }
+  },
+  "mh oa|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 82,
+    "weeks": 39,
+    "smallest_detectable_return": 0.523
+   },
+   "T1": {
+    "bets": 70,
+    "weeks": 37,
+    "smallest_detectable_return": 0.585
+   },
+   "TO": {
+    "bets": 86,
+    "weeks": 43,
+    "smallest_detectable_return": 0.738
+   }
+  },
+  "mh oa|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 322,
+    "weeks": 140,
+    "smallest_detectable_return": 0.332
+   },
+   "T1": {
+    "bets": 288,
+    "weeks": 135,
+    "smallest_detectable_return": 0.36
+   },
+   "TO": {
+    "bets": 260,
+    "weeks": 127,
+    "smallest_detectable_return": 0.538
+   }
+  },
+  "mh oa_mkt|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 85,
+    "weeks": 39,
+    "smallest_detectable_return": 0.509
+   },
+   "T1": {
+    "bets": 69,
+    "weeks": 36,
+    "smallest_detectable_return": 0.581
+   },
+   "TO": {
+    "bets": 85,
+    "weeks": 41,
+    "smallest_detectable_return": 0.742
+   }
+  },
+  "mh oa_mkt|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 327,
+    "weeks": 142,
+    "smallest_detectable_return": 0.328
+   },
+   "T1": {
+    "bets": 291,
+    "weeks": 134,
+    "smallest_detectable_return": 0.357
+   },
+   "TO": {
+    "bets": 261,
+    "weeks": 128,
+    "smallest_detectable_return": 0.537
+   }
+  },
+  "mh r_lgbm|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 88,
+    "weeks": 38,
+    "smallest_detectable_return": 0.509
+   },
+   "T1": {
+    "bets": 74,
+    "weeks": 37,
+    "smallest_detectable_return": 0.576
+   },
+   "TO": {
+    "bets": 94,
+    "weeks": 43,
+    "smallest_detectable_return": 0.72
+   }
+  },
+  "mh r_lgbm|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 332,
+    "weeks": 141,
+    "smallest_detectable_return": 0.325
+   },
+   "T1": {
+    "bets": 295,
+    "weeks": 136,
+    "smallest_detectable_return": 0.354
+   },
+   "TO": {
+    "bets": 269,
+    "weeks": 133,
+    "smallest_detectable_return": 0.532
+   }
+  },
+  "mh r_lgbm_tft|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 88,
+    "weeks": 40,
+    "smallest_detectable_return": 0.506
+   },
+   "T1": {
+    "bets": 76,
+    "weeks": 37,
+    "smallest_detectable_return": 0.567
+   },
+   "TO": {
+    "bets": 96,
+    "weeks": 44,
+    "smallest_detectable_return": 0.718
+   }
+  },
+  "mh r_lgbm_tft|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 332,
+    "weeks": 143,
+    "smallest_detectable_return": 0.326
+   },
+   "T1": {
+    "bets": 302,
+    "weeks": 138,
+    "smallest_detectable_return": 0.35
+   },
+   "TO": {
+    "bets": 277,
+    "weeks": 136,
+    "smallest_detectable_return": 0.526
+   }
+  },
+  "mh r_tft|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 91,
+    "weeks": 40,
+    "smallest_detectable_return": 0.494
+   },
+   "T1": {
+    "bets": 76,
+    "weeks": 39,
+    "smallest_detectable_return": 0.565
+   },
+   "TO": {
+    "bets": 97,
+    "weeks": 44,
+    "smallest_detectable_return": 0.711
+   }
+  },
+  "mh r_tft|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 334,
+    "weeks": 142,
+    "smallest_detectable_return": 0.324
+   },
+   "T1": {
+    "bets": 297,
+    "weeks": 137,
+    "smallest_detectable_return": 0.354
+   },
+   "TO": {
+    "bets": 274,
+    "weeks": 136,
+    "smallest_detectable_return": 0.531
+   }
+  },
+  "mh ridge both|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 85,
+    "weeks": 36,
+    "smallest_detectable_return": 0.508
+   },
+   "T1": {
+    "bets": 73,
+    "weeks": 35,
+    "smallest_detectable_return": 0.562
+   },
+   "TO": {
+    "bets": 88,
+    "weeks": 42,
+    "smallest_detectable_return": 0.745
+   }
+  },
+  "mh ridge both|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 337,
+    "weeks": 138,
+    "smallest_detectable_return": 0.324
+   },
+   "T1": {
+    "bets": 299,
+    "weeks": 133,
+    "smallest_detectable_return": 0.354
+   },
+   "TO": {
+    "bets": 265,
+    "weeks": 129,
+    "smallest_detectable_return": 0.534
+   }
+  },
+  "mh ridge line|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 88,
+    "weeks": 39,
+    "smallest_detectable_return": 0.501
+   },
+   "T1": {
+    "bets": 75,
+    "weeks": 37,
+    "smallest_detectable_return": 0.559
+   },
+   "TO": {
+    "bets": 91,
+    "weeks": 44,
+    "smallest_detectable_return": 0.707
+   }
+  },
+  "mh ridge line|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 334,
+    "weeks": 137,
+    "smallest_detectable_return": 0.328
+   },
+   "T1": {
+    "bets": 300,
+    "weeks": 134,
+    "smallest_detectable_return": 0.353
+   },
+   "TO": {
+    "bets": 265,
+    "weeks": 130,
+    "smallest_detectable_return": 0.527
+   }
+  },
+  "mh ridge qb|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 82,
+    "weeks": 35,
+    "smallest_detectable_return": 0.51
+   },
+   "T1": {
+    "bets": 72,
+    "weeks": 33,
+    "smallest_detectable_return": 0.561
+   },
+   "TO": {
+    "bets": 74,
+    "weeks": 40,
+    "smallest_detectable_return": 0.787
+   }
+  },
+  "mh ridge qb|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 327,
+    "weeks": 138,
+    "smallest_detectable_return": 0.327
+   },
+   "T1": {
+    "bets": 291,
+    "weeks": 132,
+    "smallest_detectable_return": 0.356
+   },
+   "TO": {
+    "bets": 248,
+    "weeks": 127,
+    "smallest_detectable_return": 0.542
+   }
+  },
+  "mh ridge_v1|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 89,
+    "weeks": 40,
+    "smallest_detectable_return": 0.499
+   },
+   "T1": {
+    "bets": 79,
+    "weeks": 37,
+    "smallest_detectable_return": 0.538
+   },
+   "TO": {
+    "bets": 90,
+    "weeks": 43,
+    "smallest_detectable_return": 0.727
+   }
+  },
+  "mh ridge_v1|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 336,
+    "weeks": 141,
+    "smallest_detectable_return": 0.326
+   },
+   "T1": {
+    "bets": 300,
+    "weeks": 133,
+    "smallest_detectable_return": 0.353
+   },
+   "TO": {
+    "bets": 260,
+    "weeks": 132,
+    "smallest_detectable_return": 0.537
+   }
+  },
+  "mh ridge_v2|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 87,
+    "weeks": 38,
+    "smallest_detectable_return": 0.503
+   },
+   "T1": {
+    "bets": 72,
+    "weeks": 34,
+    "smallest_detectable_return": 0.571
+   },
+   "TO": {
+    "bets": 86,
+    "weeks": 44,
+    "smallest_detectable_return": 0.728
+   }
+  },
+  "mh ridge_v2|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 327,
+    "weeks": 137,
+    "smallest_detectable_return": 0.328
+   },
+   "T1": {
+    "bets": 293,
+    "weeks": 129,
+    "smallest_detectable_return": 0.356
+   },
+   "TO": {
+    "bets": 254,
+    "weeks": 127,
+    "smallest_detectable_return": 0.539
+   }
+  },
+  "mh ridge_v3|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 83,
+    "weeks": 39,
+    "smallest_detectable_return": 0.525
+   },
+   "T1": {
+    "bets": 72,
+    "weeks": 35,
+    "smallest_detectable_return": 0.578
+   },
+   "TO": {
+    "bets": 88,
+    "weeks": 44,
+    "smallest_detectable_return": 0.724
+   }
+  },
+  "mh ridge_v3|all": {
+   "games": 2875,
+   "weeks": 191,
+   "All": {
+    "bets": 383,
+    "weeks": 156,
+    "smallest_detectable_return": 0.307
+   },
+   "T1": {
+    "bets": 344,
+    "weeks": 150,
+    "smallest_detectable_return": 0.332
+   },
+   "TO": {
+    "bets": 291,
+    "weeks": 145,
+    "smallest_detectable_return": 0.504
+   }
+  },
+  "mh ridge_v3_int|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 85,
+    "weeks": 39,
+    "smallest_detectable_return": 0.512
+   },
+   "T1": {
+    "bets": 71,
+    "weeks": 35,
+    "smallest_detectable_return": 0.582
+   },
+   "TO": {
+    "bets": 86,
+    "weeks": 44,
+    "smallest_detectable_return": 0.732
+   }
+  },
+  "mh ridge_v3_int|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 326,
+    "weeks": 139,
+    "smallest_detectable_return": 0.329
+   },
+   "T1": {
+    "bets": 292,
+    "weeks": 132,
+    "smallest_detectable_return": 0.357
+   },
+   "TO": {
+    "bets": 260,
+    "weeks": 128,
+    "smallest_detectable_return": 0.534
+   }
+  },
+  "mh stack_v2|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 83,
+    "weeks": 38,
+    "smallest_detectable_return": 0.527
+   },
+   "T1": {
+    "bets": 72,
+    "weeks": 37,
+    "smallest_detectable_return": 0.582
+   },
+   "TO": {
+    "bets": 90,
+    "weeks": 42,
+    "smallest_detectable_return": 0.735
+   }
+  },
+  "mh stack_v2|all": {
+   "games": 1852,
+   "weeks": 123,
+   "All": {
+    "bets": 212,
+    "weeks": 95,
+    "smallest_detectable_return": 0.42
+   },
+   "T1": {
+    "bets": 189,
+    "weeks": 91,
+    "smallest_detectable_return": 0.458
+   },
+   "TO": {
+    "bets": 219,
+    "weeks": 99,
+    "smallest_detectable_return": 0.583
+   }
+  },
+  "mh tabpfn both|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 83,
+    "weeks": 36,
+    "smallest_detectable_return": 0.526
+   },
+   "T1": {
+    "bets": 75,
+    "weeks": 35,
+    "smallest_detectable_return": 0.561
+   },
+   "TO": {
+    "bets": 96,
+    "weeks": 41,
+    "smallest_detectable_return": 0.722
+   }
+  },
+  "mh tabpfn both|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 332,
+    "weeks": 137,
+    "smallest_detectable_return": 0.326
+   },
+   "T1": {
+    "bets": 297,
+    "weeks": 134,
+    "smallest_detectable_return": 0.353
+   },
+   "TO": {
+    "bets": 271,
+    "weeks": 132,
+    "smallest_detectable_return": 0.531
+   }
+  },
+  "mh tabpfn line|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 84,
+    "weeks": 38,
+    "smallest_detectable_return": 0.523
+   },
+   "T1": {
+    "bets": 76,
+    "weeks": 37,
+    "smallest_detectable_return": 0.561
+   },
+   "TO": {
+    "bets": 90,
+    "weeks": 44,
+    "smallest_detectable_return": 0.732
+   }
+  },
+  "mh tabpfn line|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 326,
+    "weeks": 137,
+    "smallest_detectable_return": 0.328
+   },
+   "T1": {
+    "bets": 298,
+    "weeks": 133,
+    "smallest_detectable_return": 0.351
+   },
+   "TO": {
+    "bets": 257,
+    "weeks": 131,
+    "smallest_detectable_return": 0.545
+   }
+  },
+  "mh tabpfn qb|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 83,
+    "weeks": 36,
+    "smallest_detectable_return": 0.523
+   },
+   "T1": {
+    "bets": 75,
+    "weeks": 35,
+    "smallest_detectable_return": 0.564
+   },
+   "TO": {
+    "bets": 93,
+    "weeks": 41,
+    "smallest_detectable_return": 0.738
+   }
+  },
+  "mh tabpfn qb|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 325,
+    "weeks": 136,
+    "smallest_detectable_return": 0.328
+   },
+   "T1": {
+    "bets": 301,
+    "weeks": 134,
+    "smallest_detectable_return": 0.347
+   },
+   "TO": {
+    "bets": 261,
+    "weeks": 130,
+    "smallest_detectable_return": 0.536
+   }
+  },
+  "mh tabpfn_v2|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 81,
+    "weeks": 37,
+    "smallest_detectable_return": 0.54
+   },
+   "T1": {
+    "bets": 75,
+    "weeks": 37,
+    "smallest_detectable_return": 0.571
+   },
+   "TO": {
+    "bets": 94,
+    "weeks": 43,
+    "smallest_detectable_return": 0.718
+   }
+  },
+  "mh tabpfn_v2|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 332,
+    "weeks": 137,
+    "smallest_detectable_return": 0.327
+   },
+   "T1": {
+    "bets": 303,
+    "weeks": 134,
+    "smallest_detectable_return": 0.346
+   },
+   "TO": {
+    "bets": 266,
+    "weeks": 132,
+    "smallest_detectable_return": 0.53
+   }
+  },
+  "mh tabpfn_v2_wk|judged": {
+   "games": 846,
+   "weeks": 57,
+   "All": {
+    "bets": 85,
+    "weeks": 40,
+    "smallest_detectable_return": 0.541
+   },
+   "T1": {
+    "bets": 77,
+    "weeks": 40,
+    "smallest_detectable_return": 0.585
+   },
+   "TO": {
+    "bets": 108,
+    "weeks": 46,
+    "smallest_detectable_return": 0.687
+   }
+  },
+  "mh tabpfn_v2_wk|all": {
+   "games": 1118,
+   "weeks": 75,
+   "All": {
+    "bets": 107,
+    "weeks": 51,
+    "smallest_detectable_return": 0.549
+   },
+   "T1": {
+    "bets": 97,
+    "weeks": 51,
+    "smallest_detectable_return": 0.592
+   },
+   "TO": {
+    "bets": 139,
+    "weeks": 62,
+    "smallest_detectable_return": 0.713
+   }
+  },
+  "mh tft both|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 81,
+    "weeks": 36,
+    "smallest_detectable_return": 0.535
+   },
+   "T1": {
+    "bets": 76,
+    "weeks": 35,
+    "smallest_detectable_return": 0.557
+   },
+   "TO": {
+    "bets": 94,
+    "weeks": 43,
+    "smallest_detectable_return": 0.73
+   }
+  },
+  "mh tft both|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 323,
+    "weeks": 137,
+    "smallest_detectable_return": 0.333
+   },
+   "T1": {
+    "bets": 295,
+    "weeks": 134,
+    "smallest_detectable_return": 0.354
+   },
+   "TO": {
+    "bets": 279,
+    "weeks": 136,
+    "smallest_detectable_return": 0.524
+   }
+  },
+  "mh tft line|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 86,
+    "weeks": 38,
+    "smallest_detectable_return": 0.516
+   },
+   "T1": {
+    "bets": 76,
+    "weeks": 38,
+    "smallest_detectable_return": 0.565
+   },
+   "TO": {
+    "bets": 101,
+    "weeks": 44,
+    "smallest_detectable_return": 0.7
+   }
+  },
+  "mh tft line|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 322,
+    "weeks": 134,
+    "smallest_detectable_return": 0.334
+   },
+   "T1": {
+    "bets": 287,
+    "weeks": 132,
+    "smallest_detectable_return": 0.364
+   },
+   "TO": {
+    "bets": 283,
+    "weeks": 134,
+    "smallest_detectable_return": 0.52
+   }
+  },
+  "mh tft qb|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 80,
+    "weeks": 38,
+    "smallest_detectable_return": 0.54
+   },
+   "T1": {
+    "bets": 67,
+    "weeks": 35,
+    "smallest_detectable_return": 0.608
+   },
+   "TO": {
+    "bets": 94,
+    "weeks": 43,
+    "smallest_detectable_return": 0.734
+   }
+  },
+  "mh tft qb|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 332,
+    "weeks": 141,
+    "smallest_detectable_return": 0.327
+   },
+   "T1": {
+    "bets": 292,
+    "weeks": 133,
+    "smallest_detectable_return": 0.358
+   },
+   "TO": {
+    "bets": 283,
+    "weeks": 137,
+    "smallest_detectable_return": 0.519
+   }
+  },
+  "mh tft_v1|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 91,
+    "weeks": 41,
+    "smallest_detectable_return": 0.497
+   },
+   "T1": {
+    "bets": 82,
+    "weeks": 40,
+    "smallest_detectable_return": 0.534
+   },
+   "TO": {
+    "bets": 100,
+    "weeks": 44,
+    "smallest_detectable_return": 0.706
+   }
+  },
+  "mh tft_v1|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 329,
+    "weeks": 140,
+    "smallest_detectable_return": 0.33
+   },
+   "T1": {
+    "bets": 300,
+    "weeks": 136,
+    "smallest_detectable_return": 0.352
+   },
+   "TO": {
+    "bets": 274,
+    "weeks": 134,
+    "smallest_detectable_return": 0.535
+   }
+  },
+  "mh w6|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 86,
+    "weeks": 39,
+    "smallest_detectable_return": 0.506
+   },
+   "T1": {
+    "bets": 75,
+    "weeks": 38,
+    "smallest_detectable_return": 0.56
+   },
+   "TO": {
+    "bets": 87,
+    "weeks": 44,
+    "smallest_detectable_return": 0.732
+   }
+  },
+  "mh w6|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 324,
+    "weeks": 136,
+    "smallest_detectable_return": 0.33
+   },
+   "T1": {
+    "bets": 293,
+    "weeks": 134,
+    "smallest_detectable_return": 0.356
+   },
+   "TO": {
+    "bets": 256,
+    "weeks": 128,
+    "smallest_detectable_return": 0.542
+   }
+  },
+  "mh win10|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 84,
+    "weeks": 39,
+    "smallest_detectable_return": 0.526
+   },
+   "T1": {
+    "bets": 80,
+    "weeks": 38,
+    "smallest_detectable_return": 0.545
+   },
+   "TO": {
+    "bets": 89,
+    "weeks": 44,
+    "smallest_detectable_return": 0.728
+   }
+  },
+  "mh win10|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 330,
+    "weeks": 138,
+    "smallest_detectable_return": 0.331
+   },
+   "T1": {
+    "bets": 305,
+    "weeks": 134,
+    "smallest_detectable_return": 0.35
+   },
+   "TO": {
+    "bets": 267,
+    "weeks": 131,
+    "smallest_detectable_return": 0.53
+   }
+  },
+  "mh wins|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 86,
+    "weeks": 39,
+    "smallest_detectable_return": 0.507
+   },
+   "T1": {
+    "bets": 73,
+    "weeks": 36,
+    "smallest_detectable_return": 0.567
+   },
+   "TO": {
+    "bets": 87,
+    "weeks": 44,
+    "smallest_detectable_return": 0.724
+   }
+  },
+  "mh wins|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 328,
+    "weeks": 139,
+    "smallest_detectable_return": 0.329
+   },
+   "T1": {
+    "bets": 290,
+    "weeks": 132,
+    "smallest_detectable_return": 0.358
+   },
+   "TO": {
+    "bets": 262,
+    "weeks": 130,
+    "smallest_detectable_return": 0.53
+   }
+  },
+  "mh xgb both|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 87,
+    "weeks": 38,
+    "smallest_detectable_return": 0.516
+   },
+   "T1": {
+    "bets": 76,
+    "weeks": 36,
+    "smallest_detectable_return": 0.567
+   },
+   "TO": {
+    "bets": 96,
+    "weeks": 43,
+    "smallest_detectable_return": 0.716
+   }
+  },
+  "mh xgb both|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 334,
+    "weeks": 141,
+    "smallest_detectable_return": 0.325
+   },
+   "T1": {
+    "bets": 300,
+    "weeks": 134,
+    "smallest_detectable_return": 0.354
+   },
+   "TO": {
+    "bets": 277,
+    "weeks": 134,
+    "smallest_detectable_return": 0.526
+   }
+  },
+  "mh xgb line|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 85,
+    "weeks": 38,
+    "smallest_detectable_return": 0.524
+   },
+   "T1": {
+    "bets": 80,
+    "weeks": 37,
+    "smallest_detectable_return": 0.548
+   },
+   "TO": {
+    "bets": 96,
+    "weeks": 44,
+    "smallest_detectable_return": 0.714
+   }
+  },
+  "mh xgb line|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 335,
+    "weeks": 140,
+    "smallest_detectable_return": 0.325
+   },
+   "T1": {
+    "bets": 304,
+    "weeks": 136,
+    "smallest_detectable_return": 0.351
+   },
+   "TO": {
+    "bets": 277,
+    "weeks": 136,
+    "smallest_detectable_return": 0.526
+   }
+  },
+  "mh xgb qb|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 86,
+    "weeks": 37,
+    "smallest_detectable_return": 0.517
+   },
+   "T1": {
+    "bets": 76,
+    "weeks": 36,
+    "smallest_detectable_return": 0.559
+   },
+   "TO": {
+    "bets": 89,
+    "weeks": 43,
+    "smallest_detectable_return": 0.752
+   }
+  },
+  "mh xgb qb|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 336,
+    "weeks": 140,
+    "smallest_detectable_return": 0.323
+   },
+   "T1": {
+    "bets": 297,
+    "weeks": 135,
+    "smallest_detectable_return": 0.351
+   },
+   "TO": {
+    "bets": 264,
+    "weeks": 131,
+    "smallest_detectable_return": 0.542
+   }
+  },
+  "mh xgb refitted once a season|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 86,
+    "weeks": 38,
+    "smallest_detectable_return": 0.521
+   },
+   "T1": {
+    "bets": 82,
+    "weeks": 38,
+    "smallest_detectable_return": 0.537
+   },
+   "TO": {
+    "bets": 99,
+    "weeks": 45,
+    "smallest_detectable_return": 0.696
+   }
+  },
+  "mh xgb refitted once a season|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 327,
+    "weeks": 137,
+    "smallest_detectable_return": 0.329
+   },
+   "T1": {
+    "bets": 303,
+    "weeks": 133,
+    "smallest_detectable_return": 0.347
+   },
+   "TO": {
+    "bets": 273,
+    "weeks": 135,
+    "smallest_detectable_return": 0.526
+   }
+  },
+  "mh xgb_huber_oa|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 85,
+    "weeks": 39,
+    "smallest_detectable_return": 0.53
+   },
+   "T1": {
+    "bets": 74,
+    "weeks": 36,
+    "smallest_detectable_return": 0.584
+   },
+   "TO": {
+    "bets": 97,
+    "weeks": 43,
+    "smallest_detectable_return": 0.71
+   }
+  },
+  "mh xgb_huber_oa|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 336,
+    "weeks": 138,
+    "smallest_detectable_return": 0.327
+   },
+   "T1": {
+    "bets": 304,
+    "weeks": 133,
+    "smallest_detectable_return": 0.352
+   },
+   "TO": {
+    "bets": 278,
+    "weeks": 134,
+    "smallest_detectable_return": 0.522
+   }
+  },
+  "mh xgb_v1|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 90,
+    "weeks": 39,
+    "smallest_detectable_return": 0.506
+   },
+   "T1": {
+    "bets": 84,
+    "weeks": 38,
+    "smallest_detectable_return": 0.531
+   },
+   "TO": {
+    "bets": 98,
+    "weeks": 44,
+    "smallest_detectable_return": 0.699
+   }
+  },
+  "mh xgb_v1|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 337,
+    "weeks": 139,
+    "smallest_detectable_return": 0.323
+   },
+   "T1": {
+    "bets": 305,
+    "weeks": 135,
+    "smallest_detectable_return": 0.348
+   },
+   "TO": {
+    "bets": 276,
+    "weeks": 132,
+    "smallest_detectable_return": 0.522
+   }
+  },
+  "mh xgb_v2|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 91,
+    "weeks": 38,
+    "smallest_detectable_return": 0.501
+   },
+   "T1": {
+    "bets": 81,
+    "weeks": 37,
+    "smallest_detectable_return": 0.547
+   },
+   "TO": {
+    "bets": 100,
+    "weeks": 45,
+    "smallest_detectable_return": 0.697
+   }
+  },
+  "mh xgb_v2|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 344,
+    "weeks": 140,
+    "smallest_detectable_return": 0.318
+   },
+   "T1": {
+    "bets": 299,
+    "weeks": 134,
+    "smallest_detectable_return": 0.352
+   },
+   "TO": {
+    "bets": 276,
+    "weeks": 134,
+    "smallest_detectable_return": 0.523
+   }
+  },
+  "mh xgb_v3|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 89,
+    "weeks": 39,
+    "smallest_detectable_return": 0.512
+   },
+   "T1": {
+    "bets": 80,
+    "weeks": 37,
+    "smallest_detectable_return": 0.551
+   },
+   "TO": {
+    "bets": 95,
+    "weeks": 43,
+    "smallest_detectable_return": 0.725
+   }
+  },
+  "mh xgb_v3|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 341,
+    "weeks": 141,
+    "smallest_detectable_return": 0.321
+   },
+   "T1": {
+    "bets": 302,
+    "weeks": 133,
+    "smallest_detectable_return": 0.35
+   },
+   "TO": {
+    "bets": 274,
+    "weeks": 133,
+    "smallest_detectable_return": 0.527
+   }
+  },
+  "mh xgb_v3_deep|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 86,
+    "weeks": 39,
+    "smallest_detectable_return": 0.523
+   },
+   "T1": {
+    "bets": 78,
+    "weeks": 37,
+    "smallest_detectable_return": 0.562
+   },
+   "TO": {
+    "bets": 89,
+    "weeks": 43,
+    "smallest_detectable_return": 0.747
+   }
+  },
+  "mh xgb_v3_deep|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 335,
+    "weeks": 138,
+    "smallest_detectable_return": 0.324
+   },
+   "T1": {
+    "bets": 303,
+    "weeks": 133,
+    "smallest_detectable_return": 0.349
+   },
+   "TO": {
+    "bets": 255,
+    "weeks": 129,
+    "smallest_detectable_return": 0.545
+   }
+  },
+  "mh xgb_v3_huber|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 86,
+    "weeks": 39,
+    "smallest_detectable_return": 0.527
+   },
+   "T1": {
+    "bets": 78,
+    "weeks": 36,
+    "smallest_detectable_return": 0.569
+   },
+   "TO": {
+    "bets": 107,
+    "weeks": 45,
+    "smallest_detectable_return": 0.674
+   }
+  },
+  "mh xgb_v3_huber|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 343,
+    "weeks": 141,
+    "smallest_detectable_return": 0.325
+   },
+   "T1": {
+    "bets": 307,
+    "weeks": 135,
+    "smallest_detectable_return": 0.354
+   },
+   "TO": {
+    "bets": 293,
+    "weeks": 137,
+    "smallest_detectable_return": 0.507
+   }
+  },
+  "mh xgb_v3_shallow|judged": {
+   "games": 814,
+   "weeks": 54,
+   "All": {
+    "bets": 90,
+    "weeks": 39,
+    "smallest_detectable_return": 0.506
+   },
+   "T1": {
+    "bets": 77,
+    "weeks": 37,
+    "smallest_detectable_return": 0.561
+   },
+   "TO": {
+    "bets": 93,
+    "weeks": 43,
+    "smallest_detectable_return": 0.732
+   }
+  },
+  "mh xgb_v3_shallow|all": {
+   "games": 2619,
+   "weeks": 174,
+   "All": {
+    "bets": 339,
+    "weeks": 140,
+    "smallest_detectable_return": 0.32
+   },
+   "T1": {
+    "bets": 303,
+    "weeks": 134,
+    "smallest_detectable_return": 0.347
+   },
+   "TO": {
+    "bets": 260,
+    "weeks": 129,
+    "smallest_detectable_return": 0.542
+   }
+  },
+  "ridge_rating|judged": {
+   "games": 870,
+   "weeks": 60,
+   "All": {
+    "bets": 93,
+    "weeks": 44,
+    "smallest_detectable_return": 0.525
+   },
+   "T1": {
+    "bets": 82,
+    "weeks": 44,
+    "smallest_detectable_return": 0.573
+   },
+   "TO": {
+    "bets": 124,
+    "weeks": 47,
+    "smallest_detectable_return": 0.645
+   }
+  },
+  "ridge_rating|all": {
+   "games": 2931,
+   "weeks": 197,
+   "All": {
+    "bets": 402,
+    "weeks": 161,
+    "smallest_detectable_return": 0.302
+   },
+   "T1": {
+    "bets": 365,
+    "weeks": 160,
+    "smallest_detectable_return": 0.323
+   },
+   "TO": {
+    "bets": 332,
+    "weeks": 151,
+    "smallest_detectable_return": 0.48
+   }
+  },
+  "ridge_v2 (Sports-model copy)|judged": {
+   "games": 870,
+   "weeks": 60,
+   "All": {
+    "bets": 96,
+    "weeks": 43,
+    "smallest_detectable_return": 0.491
+   },
+   "T1": {
+    "bets": 81,
+    "weeks": 39,
+    "smallest_detectable_return": 0.552
+   },
+   "TO": {
+    "bets": 109,
+    "weeks": 50,
+    "smallest_detectable_return": 0.668
+   }
+  },
+  "ridge_v2 (Sports-model copy)|all": {
+   "games": 1908,
+   "weeks": 129,
+   "All": {
+    "bets": 220,
+    "weeks": 96,
+    "smallest_detectable_return": 0.412
+   },
+   "T1": {
+    "bets": 199,
+    "weeks": 90,
+    "smallest_detectable_return": 0.444
+   },
+   "TO": {
+    "bets": 231,
+    "weeks": 105,
+    "smallest_detectable_return": 0.566
+   }
+  },
+  "score model: negative binomial|judged": {
+   "games": 870,
+   "weeks": 60,
+   "All": {
+    "bets": 92,
+    "weeks": 41,
+    "smallest_detectable_return": 0.522
+   },
+   "T1": {
+    "bets": 82,
+    "weeks": 40,
+    "smallest_detectable_return": 0.563
+   },
+   "TO": {
+    "bets": 120,
+    "weeks": 48,
+    "smallest_detectable_return": 0.652
+   }
+  },
+  "score model: negative binomial|all": {
+   "games": 2931,
+   "weeks": 197,
+   "All": {
+    "bets": 404,
+    "weeks": 160,
+    "smallest_detectable_return": 0.301
+   },
+   "T1": {
+    "bets": 370,
+    "weeks": 157,
+    "smallest_detectable_return": 0.32
+   },
+   "TO": {
+    "bets": 319,
+    "weeks": 150,
+    "smallest_detectable_return": 0.493
+   }
+  },
+  "score model: shared touchdowns|judged": {
+   "games": 870,
+   "weeks": 60,
+   "All": {
+    "bets": 92,
+    "weeks": 41,
+    "smallest_detectable_return": 0.522
+   },
+   "T1": {
+    "bets": 82,
+    "weeks": 40,
+    "smallest_detectable_return": 0.563
+   },
+   "TO": {
+    "bets": 120,
+    "weeks": 48,
+    "smallest_detectable_return": 0.652
+   }
+  },
+  "score model: shared touchdowns|all": {
+   "games": 2931,
+   "weeks": 197,
+   "All": {
+    "bets": 405,
+    "weeks": 160,
+    "smallest_detectable_return": 0.3
+   },
+   "T1": {
+    "bets": 367,
+    "weeks": 156,
+    "smallest_detectable_return": 0.321
+   },
+   "TO": {
+    "bets": 315,
+    "weeks": 148,
+    "smallest_detectable_return": 0.497
+   }
+  },
+  "score model: touchdowns and field goals|judged": {
+   "games": 870,
+   "weeks": 60,
+   "All": {
+    "bets": 89,
+    "weeks": 41,
+    "smallest_detectable_return": 0.538
+   },
+   "T1": {
+    "bets": 82,
+    "weeks": 41,
+    "smallest_detectable_return": 0.571
+   },
+   "TO": {
+    "bets": 128,
+    "weeks": 49,
+    "smallest_detectable_return": 0.632
+   }
+  },
+  "score model: touchdowns and field goals|all": {
+   "games": 2931,
+   "weeks": 197,
+   "All": {
+    "bets": 406,
+    "weeks": 160,
+    "smallest_detectable_return": 0.302
+   },
+   "T1": {
+    "bets": 380,
+    "weeks": 159,
+    "smallest_detectable_return": 0.317
+   },
+   "TO": {
+    "bets": 336,
+    "weeks": 151,
+    "smallest_detectable_return": 0.477
+   }
+  },
+  "sim G2|judged": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 71,
+    "weeks": 35,
+    "smallest_detectable_return": 0.579
+   },
+   "T1": {
+    "bets": 59,
+    "weeks": 32,
+    "smallest_detectable_return": 0.654
+   },
+   "TO": {
+    "bets": 92,
+    "weeks": 39,
+    "smallest_detectable_return": 0.752
+   }
+  },
+  "sim G2|all": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 71,
+    "weeks": 35,
+    "smallest_detectable_return": 0.66
+   },
+   "T1": {
+    "bets": 59,
+    "weeks": 32,
+    "smallest_detectable_return": 0.745
+   },
+   "TO": {
+    "bets": 92,
+    "weeks": 39,
+    "smallest_detectable_return": 0.856
+   }
+  },
+  "sim G2 + Part A|judged": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 71,
+    "weeks": 36,
+    "smallest_detectable_return": 0.59
+   },
+   "T1": {
+    "bets": 65,
+    "weeks": 34,
+    "smallest_detectable_return": 0.628
+   },
+   "TO": {
+    "bets": 103,
+    "weeks": 41,
+    "smallest_detectable_return": 0.698
+   }
+  },
+  "sim G2 + Part A|all": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 71,
+    "weeks": 36,
+    "smallest_detectable_return": 0.672
+   },
+   "T1": {
+    "bets": 65,
+    "weeks": 34,
+    "smallest_detectable_return": 0.715
+   },
+   "TO": {
+    "bets": 103,
+    "weeks": 41,
+    "smallest_detectable_return": 0.795
+   }
+  },
+  "sim G3|judged": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 66,
+    "weeks": 33,
+    "smallest_detectable_return": 0.611
+   },
+   "T1": {
+    "bets": 59,
+    "weeks": 32,
+    "smallest_detectable_return": 0.66
+   },
+   "TO": {
+    "bets": 92,
+    "weeks": 39,
+    "smallest_detectable_return": 0.753
+   }
+  },
+  "sim G3|all": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 66,
+    "weeks": 33,
+    "smallest_detectable_return": 0.696
+   },
+   "T1": {
+    "bets": 59,
+    "weeks": 32,
+    "smallest_detectable_return": 0.751
+   },
+   "TO": {
+    "bets": 92,
+    "weeks": 39,
+    "smallest_detectable_return": 0.858
+   }
+  },
+  "sim G3 + Part A|judged": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 68,
+    "weeks": 35,
+    "smallest_detectable_return": 0.608
+   },
+   "T1": {
+    "bets": 65,
+    "weeks": 35,
+    "smallest_detectable_return": 0.63
+   },
+   "TO": {
+    "bets": 103,
+    "weeks": 41,
+    "smallest_detectable_return": 0.698
+   }
+  },
+  "sim G3 + Part A|all": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 68,
+    "weeks": 35,
+    "smallest_detectable_return": 0.693
+   },
+   "T1": {
+    "bets": 65,
+    "weeks": 35,
+    "smallest_detectable_return": 0.718
+   },
+   "TO": {
+    "bets": 103,
+    "weeks": 41,
+    "smallest_detectable_return": 0.795
+   }
+  },
+  "sim Step C engine|judged": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 68,
+    "weeks": 34,
+    "smallest_detectable_return": 0.605
+   },
+   "T1": {
+    "bets": 59,
+    "weeks": 32,
+    "smallest_detectable_return": 0.664
+   },
+   "TO": {
+    "bets": 95,
+    "weeks": 39,
+    "smallest_detectable_return": 0.738
+   }
+  },
+  "sim Step C engine|all": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 68,
+    "weeks": 34,
+    "smallest_detectable_return": 0.689
+   },
+   "T1": {
+    "bets": 59,
+    "weeks": 32,
+    "smallest_detectable_return": 0.757
+   },
+   "TO": {
+    "bets": 95,
+    "weeks": 39,
+    "smallest_detectable_return": 0.841
+   }
+  },
+  "sim Step C engine + Part A|judged": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 70,
+    "weeks": 36,
+    "smallest_detectable_return": 0.601
+   },
+   "T1": {
+    "bets": 63,
+    "weeks": 34,
+    "smallest_detectable_return": 0.648
+   },
+   "TO": {
+    "bets": 107,
+    "weeks": 43,
+    "smallest_detectable_return": 0.68
+   }
+  },
+  "sim Step C engine + Part A|all": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 70,
+    "weeks": 36,
+    "smallest_detectable_return": 0.684
+   },
+   "T1": {
+    "bets": 63,
+    "weeks": 34,
+    "smallest_detectable_return": 0.738
+   },
+   "TO": {
+    "bets": 107,
+    "weeks": 43,
+    "smallest_detectable_return": 0.774
+   }
+  },
+  "sim Step C engine + Part A, 2025-centered|judged": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 69,
+    "weeks": 37,
+    "smallest_detectable_return": 0.605
+   },
+   "T1": {
+    "bets": 61,
+    "weeks": 34,
+    "smallest_detectable_return": 0.662
+   },
+   "TO": {
+    "bets": 104,
+    "weeks": 43,
+    "smallest_detectable_return": 0.695
+   }
+  },
+  "sim Step C engine + Part A, 2025-centered|all": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 69,
+    "weeks": 37,
+    "smallest_detectable_return": 0.689
+   },
+   "T1": {
+    "bets": 61,
+    "weeks": 34,
+    "smallest_detectable_return": 0.754
+   },
+   "TO": {
+    "bets": 104,
+    "weeks": 43,
+    "smallest_detectable_return": 0.792
+   }
+  },
+  "sim Step C engine, 2025-centered|judged": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 65,
+    "weeks": 34,
+    "smallest_detectable_return": 0.626
+   },
+   "T1": {
+    "bets": 59,
+    "weeks": 33,
+    "smallest_detectable_return": 0.663
+   },
+   "TO": {
+    "bets": 91,
+    "weeks": 41,
+    "smallest_detectable_return": 0.761
+   }
+  },
+  "sim Step C engine, 2025-centered|all": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 65,
+    "weeks": 34,
+    "smallest_detectable_return": 0.713
+   },
+   "T1": {
+    "bets": 59,
+    "weeks": 33,
+    "smallest_detectable_return": 0.755
+   },
+   "TO": {
+    "bets": 91,
+    "weeks": 41,
+    "smallest_detectable_return": 0.867
+   }
+  },
+  "sim fair inputs|judged": {
+   "games": 786,
+   "weeks": 54,
+   "All": {
+    "bets": 79,
+    "weeks": 38,
+    "smallest_detectable_return": 0.558
+   },
+   "T1": {
+    "bets": 66,
+    "weeks": 35,
+    "smallest_detectable_return": 0.636
+   },
+   "TO": {
+    "bets": 106,
+    "weeks": 42,
+    "smallest_detectable_return": 0.705
+   }
+  },
+  "sim fair inputs|all": {
+   "games": 2000,
+   "weeks": 135,
+   "All": {
+    "bets": 215,
+    "weeks": 99,
+    "smallest_detectable_return": 0.432
+   },
+   "T1": {
+    "bets": 195,
+    "weeks": 96,
+    "smallest_detectable_return": 0.466
+   },
+   "TO": {
+    "bets": 252,
+    "weeks": 107,
+    "smallest_detectable_return": 0.559
+   }
+  },
+  "sim special teams base|judged": {
+   "games": 786,
+   "weeks": 54,
+   "All": {
+    "bets": 76,
+    "weeks": 38,
+    "smallest_detectable_return": 0.578
+   },
+   "T1": {
+    "bets": 69,
+    "weeks": 36,
+    "smallest_detectable_return": 0.622
+   },
+   "TO": {
+    "bets": 114,
+    "weeks": 43,
+    "smallest_detectable_return": 0.673
+   }
+  },
+  "sim special teams base|all": {
+   "games": 2000,
+   "weeks": 135,
+   "All": {
+    "bets": 214,
+    "weeks": 101,
+    "smallest_detectable_return": 0.44
+   },
+   "T1": {
+    "bets": 203,
+    "weeks": 97,
+    "smallest_detectable_return": 0.459
+   },
+   "TO": {
+    "bets": 265,
+    "weeks": 109,
+    "smallest_detectable_return": 0.542
+   }
+  },
+  "sim special teams bundle|judged": {
+   "games": 786,
+   "weeks": 54,
+   "All": {
+    "bets": 77,
+    "weeks": 38,
+    "smallest_detectable_return": 0.577
+   },
+   "T1": {
+    "bets": 68,
+    "weeks": 35,
+    "smallest_detectable_return": 0.629
+   },
+   "TO": {
+    "bets": 115,
+    "weeks": 44,
+    "smallest_detectable_return": 0.668
+   }
+  },
+  "sim special teams bundle|all": {
+   "games": 2000,
+   "weeks": 135,
+   "All": {
+    "bets": 218,
+    "weeks": 101,
+    "smallest_detectable_return": 0.435
+   },
+   "T1": {
+    "bets": 204,
+    "weeks": 97,
+    "smallest_detectable_return": 0.457
+   },
+   "TO": {
+    "bets": 268,
+    "weeks": 110,
+    "smallest_detectable_return": 0.537
+   }
+  },
+  "sim special teams fg|judged": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 72,
+    "weeks": 37,
+    "smallest_detectable_return": 0.584
+   },
+   "T1": {
+    "bets": 66,
+    "weeks": 36,
+    "smallest_detectable_return": 0.622
+   },
+   "TO": {
+    "bets": 103,
+    "weeks": 42,
+    "smallest_detectable_return": 0.699
+   }
+  },
+  "sim special teams fg|all": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 72,
+    "weeks": 37,
+    "smallest_detectable_return": 0.665
+   },
+   "T1": {
+    "bets": 66,
+    "weeks": 36,
+    "smallest_detectable_return": 0.709
+   },
+   "TO": {
+    "bets": 103,
+    "weeks": 42,
+    "smallest_detectable_return": 0.797
+   }
+  },
+  "sim special teams ko|judged": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 73,
+    "weeks": 36,
+    "smallest_detectable_return": 0.58
+   },
+   "T1": {
+    "bets": 65,
+    "weeks": 33,
+    "smallest_detectable_return": 0.63
+   },
+   "TO": {
+    "bets": 102,
+    "weeks": 42,
+    "smallest_detectable_return": 0.703
+   }
+  },
+  "sim special teams ko|all": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 73,
+    "weeks": 36,
+    "smallest_detectable_return": 0.66
+   },
+   "T1": {
+    "bets": 65,
+    "weeks": 33,
+    "smallest_detectable_return": 0.718
+   },
+   "TO": {
+    "bets": 102,
+    "weeks": 42,
+    "smallest_detectable_return": 0.801
+   }
+  },
+  "sim special teams punt|judged": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 71,
+    "weeks": 36,
+    "smallest_detectable_return": 0.591
+   },
+   "T1": {
+    "bets": 66,
+    "weeks": 35,
+    "smallest_detectable_return": 0.619
+   },
+   "TO": {
+    "bets": 105,
+    "weeks": 42,
+    "smallest_detectable_return": 0.687
+   }
+  },
+  "sim special teams punt|all": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 71,
+    "weeks": 36,
+    "smallest_detectable_return": 0.674
+   },
+   "T1": {
+    "bets": 66,
+    "weeks": 35,
+    "smallest_detectable_return": 0.705
+   },
+   "TO": {
+    "bets": 105,
+    "weeks": 42,
+    "smallest_detectable_return": 0.783
+   }
+  },
+  "sim special teams step C base|judged": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 69,
+    "weeks": 37,
+    "smallest_detectable_return": 0.605
+   },
+   "T1": {
+    "bets": 61,
+    "weeks": 34,
+    "smallest_detectable_return": 0.662
+   },
+   "TO": {
+    "bets": 104,
+    "weeks": 43,
+    "smallest_detectable_return": 0.695
+   }
+  },
+  "sim special teams step C base|all": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 69,
+    "weeks": 37,
+    "smallest_detectable_return": 0.689
+   },
+   "T1": {
+    "bets": 61,
+    "weeks": 34,
+    "smallest_detectable_return": 0.754
+   },
+   "TO": {
+    "bets": 104,
+    "weeks": 43,
+    "smallest_detectable_return": 0.792
+   }
+  },
+  "sim special teams step C bundle|judged": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 66,
+    "weeks": 34,
+    "smallest_detectable_return": 0.626
+   },
+   "T1": {
+    "bets": 64,
+    "weeks": 34,
+    "smallest_detectable_return": 0.638
+   },
+   "TO": {
+    "bets": 106,
+    "weeks": 43,
+    "smallest_detectable_return": 0.685
+   }
+  },
+  "sim special teams step C bundle|all": {
+   "games": 768,
+   "weeks": 52,
+   "All": {
+    "bets": 66,
+    "weeks": 34,
+    "smallest_detectable_return": 0.713
+   },
+   "T1": {
+    "bets": 64,
+    "weeks": 34,
+    "smallest_detectable_return": 0.727
+   },
+   "TO": {
+    "bets": 106,
+    "weeks": 43,
+    "smallest_detectable_return": 0.78
+   }
+  },
+  "sim tempo B0|judged": {
+   "games": 786,
+   "weeks": 54,
+   "All": {
+    "bets": 77,
+    "weeks": 37,
+    "smallest_detectable_return": 0.562
+   },
+   "T1": {
+    "bets": 64,
+    "weeks": 34,
+    "smallest_detectable_return": 0.637
+   },
+   "TO": {
+    "bets": 103,
+    "weeks": 41,
+    "smallest_detectable_return": 0.718
+   }
+  },
+  "sim tempo B0|all": {
+   "games": 786,
+   "weeks": 54,
+   "All": {
+    "bets": 77,
+    "weeks": 37,
+    "smallest_detectable_return": 0.641
+   },
+   "T1": {
+    "bets": 64,
+    "weeks": 34,
+    "smallest_detectable_return": 0.726
+   },
+   "TO": {
+    "bets": 103,
+    "weeks": 41,
+    "smallest_detectable_return": 0.818
+   }
+  },
+  "sim tempo B0c|judged": {
+   "games": 786,
+   "weeks": 54,
+   "All": {
+    "bets": 71,
+    "weeks": 37,
+    "smallest_detectable_return": 0.606
+   },
+   "T1": {
+    "bets": 64,
+    "weeks": 35,
+    "smallest_detectable_return": 0.655
+   },
+   "TO": {
+    "bets": 108,
+    "weeks": 42,
+    "smallest_detectable_return": 0.698
+   }
+  },
+  "sim tempo B0c|all": {
+   "games": 1266,
+   "weeks": 86,
+   "All": {
+    "bets": 152,
+    "weeks": 68,
+    "smallest_detectable_return": 0.477
+   },
+   "T1": {
+    "bets": 136,
+    "weeks": 65,
+    "smallest_detectable_return": 0.517
+   },
+   "TO": {
+    "bets": 138,
+    "weeks": 64,
+    "smallest_detectable_return": 0.715
+   }
+  },
+  "sim tempo O1c|judged": {
+   "games": 786,
+   "weeks": 54,
+   "All": {
+    "bets": 71,
+    "weeks": 36,
+    "smallest_detectable_return": 0.596
+   },
+   "T1": {
+    "bets": 65,
+    "weeks": 34,
+    "smallest_detectable_return": 0.639
+   },
+   "TO": {
+    "bets": 102,
+    "weeks": 41,
+    "smallest_detectable_return": 0.724
+   }
+  },
+  "sim tempo O1c|all": {
+   "games": 786,
+   "weeks": 54,
+   "All": {
+    "bets": 71,
+    "weeks": 36,
+    "smallest_detectable_return": 0.678
+   },
+   "T1": {
+    "bets": 65,
+    "weeks": 34,
+    "smallest_detectable_return": 0.728
+   },
+   "TO": {
+    "bets": 102,
+    "weeks": 41,
+    "smallest_detectable_return": 0.825
+   }
+  },
+  "sim tempo P1c|judged": {
+   "games": 786,
+   "weeks": 54,
+   "All": {
+    "bets": 73,
+    "weeks": 36,
+    "smallest_detectable_return": 0.588
+   },
+   "T1": {
+    "bets": 68,
+    "weeks": 36,
+    "smallest_detectable_return": 0.617
+   },
+   "TO": {
+    "bets": 105,
+    "weeks": 42,
+    "smallest_detectable_return": 0.709
+   }
+  },
+  "sim tempo P1c|all": {
+   "games": 786,
+   "weeks": 54,
+   "All": {
+    "bets": 73,
+    "weeks": 36,
+    "smallest_detectable_return": 0.669
+   },
+   "T1": {
+    "bets": 68,
+    "weeks": 36,
+    "smallest_detectable_return": 0.703
+   },
+   "TO": {
+    "bets": 105,
+    "weeks": 42,
+    "smallest_detectable_return": 0.807
+   }
+  },
+  "sim tempo T1|judged": {
+   "games": 786,
+   "weeks": 54,
+   "All": {
+    "bets": 74,
+    "weeks": 37,
+    "smallest_detectable_return": 0.575
+   },
+   "T1": {
+    "bets": 66,
+    "weeks": 36,
+    "smallest_detectable_return": 0.625
+   },
+   "TO": {
+    "bets": 101,
+    "weeks": 42,
+    "smallest_detectable_return": 0.73
+   }
+  },
+  "sim tempo T1|all": {
+   "games": 786,
+   "weeks": 54,
+   "All": {
+    "bets": 74,
+    "weeks": 37,
+    "smallest_detectable_return": 0.655
+   },
+   "T1": {
+    "bets": 66,
+    "weeks": 36,
+    "smallest_detectable_return": 0.712
+   },
+   "TO": {
+    "bets": 101,
+    "weeks": 42,
+    "smallest_detectable_return": 0.831
+   }
+  },
+  "sim tempo T1c|judged": {
+   "games": 786,
+   "weeks": 54,
+   "All": {
+    "bets": 74,
+    "weeks": 38,
+    "smallest_detectable_return": 0.591
+   },
+   "T1": {
+    "bets": 67,
+    "weeks": 35,
+    "smallest_detectable_return": 0.632
+   },
+   "TO": {
+    "bets": 109,
+    "weeks": 43,
+    "smallest_detectable_return": 0.692
+   }
+  },
+  "sim tempo T1c|all": {
+   "games": 1266,
+   "weeks": 86,
+   "All": {
+    "bets": 157,
+    "weeks": 69,
+    "smallest_detectable_return": 0.468
+   },
+   "T1": {
+    "bets": 138,
+    "weeks": 65,
+    "smallest_detectable_return": 0.511
+   },
+   "TO": {
+    "bets": 139,
+    "weeks": 65,
+    "smallest_detectable_return": 0.71
+   }
+  },
+  "sim tempo T2c|judged": {
+   "games": 786,
+   "weeks": 54,
+   "All": {
+    "bets": 70,
+    "weeks": 36,
+    "smallest_detectable_return": 0.605
+   },
+   "T1": {
+    "bets": 65,
+    "weeks": 35,
+    "smallest_detectable_return": 0.637
+   },
+   "TO": {
+    "bets": 102,
+    "weeks": 41,
+    "smallest_detectable_return": 0.724
+   }
+  },
+  "sim tempo T2c|all": {
+   "games": 786,
+   "weeks": 54,
+   "All": {
+    "bets": 70,
+    "weeks": 36,
+    "smallest_detectable_return": 0.689
+   },
+   "T1": {
+    "bets": 65,
+    "weeks": 35,
+    "smallest_detectable_return": 0.726
+   },
+   "TO": {
+    "bets": 102,
+    "weeks": 41,
+    "smallest_detectable_return": 0.825
+   }
+  },
+  "sim tempo V1c|judged": {
+   "games": 786,
+   "weeks": 54,
+   "All": {
+    "bets": 71,
+    "weeks": 37,
+    "smallest_detectable_return": 0.604
+   },
+   "T1": {
+    "bets": 67,
+    "weeks": 35,
+    "smallest_detectable_return": 0.633
+   },
+   "TO": {
+    "bets": 109,
+    "weeks": 43,
+    "smallest_detectable_return": 0.691
+   }
+  },
+  "sim tempo V1c|all": {
+   "games": 1266,
+   "weeks": 86,
+   "All": {
+    "bets": 152,
+    "weeks": 68,
+    "smallest_detectable_return": 0.476
+   },
+   "T1": {
+    "bets": 137,
+    "weeks": 64,
+    "smallest_detectable_return": 0.514
+   },
+   "TO": {
+    "bets": 139,
+    "weeks": 65,
+    "smallest_detectable_return": 0.709
+   }
+  },
+  "sim week 1|judged": {
+   "games": 48,
+   "weeks": 3,
+   "All": {
+    "bets": 14,
+    "weeks": 3,
+    "smallest_detectable_return": 1.272
+   },
+   "T1": {
+    "bets": 13,
+    "weeks": 3,
+    "smallest_detectable_return": 1.331
+   },
+   "TO": {
+    "bets": 10,
+    "weeks": 2,
+    "smallest_detectable_return": 1.633
+   }
+  },
+  "sim week 1|all": {
+   "games": 127,
+   "weeks": 8,
+   "All": {
+    "bets": 30,
+    "weeks": 8,
+    "smallest_detectable_return": 0.975
+   },
+   "T1": {
+    "bets": 29,
+    "weeks": 8,
+    "smallest_detectable_return": 0.995
+   },
+   "TO": {
+    "bets": 27,
+    "weeks": 7,
+    "smallest_detectable_return": 1.275
+   }
+  },
+  "sim win totals A|judged": {
+   "games": 278,
+   "weeks": 18,
+   "All": {
+    "bets": 36,
+    "weeks": 14,
+    "smallest_detectable_return": 0.756
+   },
+   "T1": {
+    "bets": 34,
+    "weeks": 14,
+    "smallest_detectable_return": 0.785
+   },
+   "TO": {
+    "bets": 34,
+    "weeks": 15,
+    "smallest_detectable_return": 1.02
+   }
+  },
+  "sim win totals A|all": {
+   "games": 278,
+   "weeks": 18,
+   "All": {
+    "bets": 36,
+    "weeks": 14,
+    "smallest_detectable_return": 0.861
+   },
+   "T1": {
+    "bets": 34,
+    "weeks": 14,
+    "smallest_detectable_return": 0.894
+   },
+   "TO": {
+    "bets": 34,
+    "weeks": 15,
+    "smallest_detectable_return": 1.162
+   }
+  },
+  "sim win totals B|judged": {
+   "games": 278,
+   "weeks": 18,
+   "All": {
+    "bets": 40,
+    "weeks": 15,
+    "smallest_detectable_return": 0.709
+   },
+   "T1": {
+    "bets": 33,
+    "weeks": 14,
+    "smallest_detectable_return": 0.806
+   },
+   "TO": {
+    "bets": 34,
+    "weeks": 15,
+    "smallest_detectable_return": 1.008
+   }
+  },
+  "sim win totals B|all": {
+   "games": 278,
+   "weeks": 18,
+   "All": {
+    "bets": 40,
+    "weeks": 15,
+    "smallest_detectable_return": 0.808
+   },
+   "T1": {
+    "bets": 33,
+    "weeks": 14,
+    "smallest_detectable_return": 0.918
+   },
+   "TO": {
+    "bets": 34,
+    "weeks": 15,
+    "smallest_detectable_return": 1.149
+   }
+  },
+  "xgb_margin|judged": {
+   "games": 822,
+   "weeks": 57,
+   "All": {
+    "bets": 79,
+    "weeks": 40,
+    "smallest_detectable_return": 0.563
+   },
+   "T1": {
+    "bets": 69,
+    "weeks": 38,
+    "smallest_detectable_return": 0.622
+   },
+   "TO": {
+    "bets": 106,
+    "weeks": 45,
+    "smallest_detectable_return": 0.718
+   }
+  },
+  "xgb_margin|all": {
+   "games": 822,
+   "weeks": 57,
+   "All": {
+    "bets": 79,
+    "weeks": 40,
+    "smallest_detectable_return": 0.641
+   },
+   "T1": {
+    "bets": 69,
+    "weeks": 38,
+    "smallest_detectable_return": 0.709
+   },
+   "TO": {
+    "bets": 106,
+    "weeks": 45,
+    "smallest_detectable_return": 0.818
+   }
+  }
+ },
+ "sha256": {
+  "docs/edge_audit/moneyline.md": "29fcc3b4947e46de8f46ffa25a71bcd6cb6c118e17dbd05adafe137ed2baa572",
+  "scripts/edge_ml.py": "9be4a45f1224143119f232e0e0b08fb4ebb57aca4a56159537c374903c93aada",
+  "scripts/edge_game_frame.py": "2e36758839bc0a5c212a18c7282c7405e0618c335a94de1ec77c678fb777f7b9",
+  "scripts/edge_games.py": "859baa74abd9f8941f21adccad40f7882f347f25cfde35724965e2255a3658c9",
+  "scripts/edge_run.py": "41feefbc3c08eb6b9502faade1a26c698da58468ca9658393906b878477d3f11",
+  "scripts/edge_td_test.py": "100e5388a0f9363db858648aaa9af20c12392d0b15ab968289c24ea479426683",
+  "src/nflbet/quant/line_test.py": "9b80144dc36a42ca7ddd97df7d3992138f8dd662d39e10c05c2837f8d68889eb",
+  "src/nflbet/audit/core.py": "9eb103ea82d2b758bd34fc717d970562e3fda2cee1added782eaee4410e8c52b",
+  "data/cache/edge_audit/game_models.parquet": "bc3585bf2793af4b05ae4a2674ee9e69dec45b725968c4c8b5f1712b3ca6dac6",
+  "data/cache/edge_audit/game_models_part2.parquet": "af346c9800f46723c97fd934dcb39ff31c04fa986c909c5c659f9f3591f49296",
+  "data/cache/edge_ml/quotes.parquet": "762194aaa9da1396360f95efe3f532668995cebc71cd30cf1a6c7e05970a5dde",
+  "data/cache/edge_ml/offers.parquet": "23e803b7e533ed2de3bc41741b5bf06264512f0baf1b9aca39ba9a33953e359d",
+  "data/cache/edge_ml/offers_with.parquet": "6db99fa84f866212f6e499bcf8300ce93c10f84782983ef6fced5c01d6c31a34",
+  "data/cache/edge_ml/chances.parquet": "1a8629a1545f387f905836fe038d123aad44a660f88cdc729bb8f3118326ae25",
+  "schedules.parquet": "b955c27d00614c426f785e778e69da355136f82699422f4f1110ba18340ec0d0"
+ }
+}

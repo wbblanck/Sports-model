@@ -143,7 +143,7 @@ def first_built_lines(weeks, players) -> list[str]:
 def compute(weeks, players, first_built: bool = False) -> tuple[dict, pl.DataFrame]:
     """The Test M statistic on the given weeks (verdicts only if all sample weeks are in)."""
     import nflreadpy as nr
-    pw, _ = PW.build(nr.load_player_stats([SEASON]), nr.load_snap_counts([SEASON]), players)
+    pw, _ = PW.graded(nr.load_player_stats([SEASON]), nr.load_snap_counts([SEASON]), players)
     frames, drops = [], Counter()
     for w in weeks:
         props, man, fc = week_rows(w, players, pw, first_built)

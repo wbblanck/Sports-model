@@ -1,0 +1,22 @@
+{
+ "version": "v3p2",
+ "universe": "2026+x",
+ "lock_sha256": "34a02f4f63031c65d08b6ccd61b49cb4e4a6f8a491af4383bf66ba6f113ac586",
+ "rows": 606,
+ "rows_before_blends": 598,
+ "judged_seasons": [
+  2026
+ ],
+ "tested_both_rows": 54,
+ "promising": 2,
+ "promising_by_luck_mean": 6.235,
+ "promising_by_luck_95": 28.0,
+ "share_of_lucky_runs_with_as_many": 0.555,
+ "all_seasons_tested_both_rows": 54,
+ "all_seasons_promising": 2,
+ "all_seasons_promising_by_luck_mean": 6.235,
+ "all_seasons_promising_by_luck_95": 28.0,
+ "all_seasons_share_of_lucky_runs_with_as_many": 0.555,
+ "runs": 200,
+ "finished": "2026-12-23T07:09:38+00:00"
+}

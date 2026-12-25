@@ -1,7 +1,7 @@
 """Simulator by game state (docs/gamesim_state_preregistration.md, with Amendment 1).
 
 State extraction from play-by-play, the scoring rules, the reference models and the paired-bootstrap helpers. The
-engine side is `engine.simulate(..., start=...)` (scripts/gamesim_state_start.patch).
+engine side is `engine.simulate(..., start=...)` (in the engine since 2026-12-23).
 """
 from __future__ import annotations
 

@@ -1,0 +1,1607 @@
+strategy,model,group,bets,weeks,all_bets,all_weeks,price_edge,break_even
+All props,-,PRICE ONLY,1705,11,1705,11,0.01232,0.47331
+All props,-,NEITHER,6159,11,6159,11,-0.01742,0.51867
+Unders only (2024 exploration),-,PRICE ONLY,946,11,946,11,0.00815,0.49236
+Unders only (2024 exploration),-,NEITHER,3062,11,3062,11,-0.01740,0.51022
+Overs only,-,PRICE ONLY,1018,11,1018,11,0.01438,0.45616
+Overs only,-,NEITHER,3097,11,3097,11,-0.01743,0.52702
+H1: under at the highest line when books differ,-,PRICE ONLY,139,11,139,11,0.00694,0.52853
+H1: under at the highest line when books differ,-,NEITHER,629,11,629,11,-0.01564,0.53077
+R1: H1 with 3+ books,-,PRICE ONLY,6,3,6,3,0.00577,0.53304
+R1: H1 with 3+ books,-,NEITHER,72,4,72,4,-0.01940,0.53260
+R2: H1 priced below -120,-,PRICE ONLY,2,2,2,2,0.00410,0.56133
+R2: H1 priced below -120,-,NEITHER,46,11,46,11,-0.03307,0.59192
+"R3: H1, high line at BetRivers or BetMGM",-,PRICE ONLY,3,2,3,2,0.00684,0.54054
+"R3: H1, high line at BetRivers or BetMGM",-,NEITHER,27,4,27,4,-0.02468,0.54128
+"D2: under at the higher of DraftKings and FanDuel, below -120",-,PRICE ONLY,1,1,1,1,0.00156,0.56710
+"D2: under at the higher of DraftKings and FanDuel, below -120",-,NEITHER,36,11,36,11,-0.03430,0.60008
+"P1: DraftKings has the highest line, 10%+ above the projection",-,PRICE ONLY,39,10,39,10,0.00660,0.53025
+"P1: DraftKings has the highest line, 10%+ above the projection",-,NEITHER,94,11,94,11,-0.01220,0.53653
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",-,PRICE ONLY,39,10,39,10,0.00660,0.53025
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",-,NEITHER,92,11,92,11,-0.01202,0.53668
+Projection 5%+ from the line,-,PRICE ONLY,668,11,668,11,0.01430,0.49564
+Projection 5%+ from the line,-,NEITHER,3229,11,3229,11,-0.02166,0.56289
+Projection 10%+ from the line,-,PRICE ONLY,527,11,527,11,0.01559,0.49802
+Projection 10%+ from the line,-,NEITHER,2698,11,2698,11,-0.02219,0.56749
+Projection 20%+ from the line,-,PRICE ONLY,367,11,367,11,0.01877,0.50059
+Projection 20%+ from the line,-,NEITHER,1885,11,1885,11,-0.02279,0.57074
+Projection 30%+ from the line,-,PRICE ONLY,257,11,257,11,0.02298,0.50154
+Projection 30%+ from the line,-,NEITHER,1312,11,1312,11,-0.02263,0.57171
+Player simulator 5+ points from DraftKings,-,PRICE ONLY,324,11,324,11,0.01056,0.50307
+Player simulator 5+ points from DraftKings,-,NEITHER,1517,11,1517,11,-0.01600,0.52118
+S1 (V1): all four votes,-,PRICE ONLY,1,1,1,1,0.00444,0.61089
+S1 (V1): all four votes,-,NEITHER,17,9,17,9,-0.02707,0.60844
+"S1 V2: three votes, none against",-,PRICE ONLY,51,11,51,11,0.01100,0.54119
+"S1 V2: three votes, none against",-,NEITHER,306,11,306,11,-0.02429,0.56966
+"S1 V3: books, projection, simulator agree, price neutral",-,PRICE ONLY,39,11,39,11,0.01251,0.52930
+"S1 V3: books, projection, simulator agree, price neutral",-,NEITHER,123,11,123,11,-0.01431,0.53084
+"S1 V4: projection, simulator, price agree, books level",-,PRICE ONLY,10,6,10,6,0.00668,0.57799
+"S1 V4: projection, simulator, price agree, books level",-,NEITHER,153,11,153,11,-0.03185,0.59292
+S1 V5: projection 15%,-,PRICE ONLY,0,0,0,0,,
+S1 V5: projection 15%,-,NEITHER,14,9,14,9,-0.03056,0.61179
+S1 V6: simulator 8 points,-,PRICE ONLY,1,1,1,1,0.00444,0.61089
+S1 V6: simulator 8 points,-,NEITHER,16,9,16,9,-0.02613,0.60746
+S1 V7: price below -110,-,PRICE ONLY,34,11,34,11,0.01249,0.53327
+S1 V7: price below -110,-,NEITHER,129,11,129,11,-0.01698,0.54190
+S1 V8: price below -130,-,PRICE ONLY,1,1,1,1,0.00444,0.61089
+S1 V8: price below -130,-,NEITHER,15,8,15,8,-0.02736,0.61549
+S1 V9: DraftKings against FanDuel only,-,PRICE ONLY,1,1,1,1,0.00444,0.61089
+S1 V9: DraftKings against FanDuel only,-,NEITHER,15,7,15,7,-0.02680,0.61339
+S1 V10: unders only,-,PRICE ONLY,1,1,1,1,0.00444,0.61089
+S1 V10: unders only,-,NEITHER,11,7,11,7,-0.02251,0.60832
+"S1 V11: V2, unders only",-,PRICE ONLY,46,11,46,11,0.00660,0.54227
+"S1 V11: V2, unders only",-,NEITHER,209,11,209,11,-0.02077,0.57116
+S1 V12: price no worse than -120,-,PRICE ONLY,39,11,39,11,0.01251,0.52930
+S1 V12: price no worse than -120,-,NEITHER,123,11,123,11,-0.01431,0.53084
+S1 V13: any price,-,PRICE ONLY,40,11,40,11,0.01231,0.53134
+S1 V13: any price,-,NEITHER,140,11,140,11,-0.01586,0.54027
+P1 at any venue posting DraftKings' line,-,PRICE ONLY,44,10,44,10,0.00666,0.52739
+P1 at any venue posting DraftKings' line,-,NEITHER,94,11,94,11,-0.00995,0.53449
+D1 at any venue posting DraftKings' line,-,PRICE ONLY,44,10,44,10,0.00666,0.52739
+D1 at any venue posting DraftKings' line,-,NEITHER,92,11,92,11,-0.01005,0.53491
+S1 (V1) at any venue posting DraftKings' line,-,PRICE ONLY,1,1,1,1,0.00444,0.61089
+S1 (V1) at any venue posting DraftKings' line,-,NEITHER,17,9,17,9,-0.01805,0.60030
+E1: Kalshi 3+ points above DraftKings,-,PRICE ONLY,104,11,104,11,0.00736,0.50694
+E1: Kalshi 3+ points above DraftKings,-,NEITHER,87,11,87,11,0.00175,0.52820
+E2: BettorEdge 3+ points above DraftKings,-,PRICE ONLY,86,11,86,11,0.00747,0.50454
+E2: BettorEdge 3+ points above DraftKings,-,NEITHER,70,11,70,11,0.00201,0.51926
+ProphetX 3+ points above DraftKings,-,PRICE ONLY,84,11,84,11,0.00904,0.50728
+ProphetX 3+ points above DraftKings,-,NEITHER,86,11,86,11,-0.00172,0.52218
+N1 as a bet: Novig 3+ points above DraftKings,-,PRICE ONLY,26,4,26,4,0.01020,0.52956
+N1 as a bet: Novig 3+ points above DraftKings,-,NEITHER,27,4,27,4,-0.00868,0.53695
+Market EV M2: 3%+ better than the other books' fair price,-,PRICE ONLY,79,11,79,11,0.02108,0.47266
+Market EV M2: 3%+ better than the other books' fair price,-,NEITHER,46,11,46,11,0.02002,0.47354
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",-,PRICE ONLY,70,11,70,11,0.02108,0.47704
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",-,NEITHER,39,11,39,11,0.02045,0.48083
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",-,PRICE ONLY,10,5,10,5,0.01935,0.46841
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",-,NEITHER,4,4,4,4,0.02053,0.44275
+"Market EV M1: any better price, two or more other books",-,PRICE ONLY,912,11,912,11,0.00743,0.46786
+"Market EV M1: any better price, two or more other books",-,NEITHER,5125,11,5125,11,-0.01636,0.51761
+"Screener: one or more signals, none against",-,PRICE ONLY,159,11,159,11,0.01094,0.53631
+"Screener: one or more signals, none against",-,NEITHER,1392,11,1392,11,-0.02590,0.55159
+"Screener: two or more signals, none against",-,PRICE ONLY,119,11,119,11,0.01169,0.53787
+"Screener: two or more signals, none against",-,NEITHER,890,11,890,11,-0.02530,0.55444
+Screener: the 3 strongest each week,-,PRICE ONLY,2,2,2,2,0.00280,0.57289
+Screener: the 3 strongest each week,-,NEITHER,14,11,14,11,-0.02476,0.59809
+Screener: the 5 strongest each week,-,PRICE ONLY,2,2,2,2,0.00280,0.57289
+Screener: the 5 strongest each week,-,NEITHER,27,11,27,11,-0.02399,0.58696
+Screener: the 10 strongest each week,-,PRICE ONLY,8,6,8,6,0.01015,0.54145
+Screener: the 10 strongest each week,-,NEITHER,55,11,55,11,-0.02229,0.56643
+Screener: the 20 strongest each week,-,PRICE ONLY,23,11,23,11,0.00892,0.53951
+Screener: the 20 strongest each week,-,NEITHER,107,11,107,11,-0.02070,0.55996
+Fair-price flags: Novig 3%+ better than two or more books,-,PRICE ONLY,20,4,20,4,0.01977,0.45234
+Fair-price flags: Novig 3%+ better than two or more books,-,NEITHER,12,4,12,4,0.01958,0.44751
+Teammate out: overs for the players left,-,PRICE ONLY,108,10,108,10,0.00877,0.45515
+Teammate out: overs for the players left,-,NEITHER,395,11,395,11,-0.01745,0.52358
+All props,T-props-1,BOTH,659,11,659,11,0.00870,0.48189
+All props,T-props-1,MODEL ONLY,3982,11,3982,11,-0.01269,0.50980
+Unders only (2024 exploration),T-props-1,BOTH,484,11,484,11,0.00820,0.49224
+Unders only (2024 exploration),T-props-1,MODEL ONLY,2679,11,2679,11,-0.01244,0.51311
+Overs only,T-props-1,BOTH,176,11,176,11,0.01007,0.45317
+Overs only,T-props-1,MODEL ONLY,1349,11,1349,11,-0.01332,0.50591
+H1: under at the highest line when books differ,T-props-1,BOTH,80,11,80,11,0.00704,0.52942
+H1: under at the highest line when books differ,T-props-1,MODEL ONLY,631,11,631,11,-0.01500,0.53058
+R1: H1 with 3+ books,T-props-1,BOTH,3,3,3,3,0.00313,0.53051
+R1: H1 with 3+ books,T-props-1,MODEL ONLY,69,4,69,4,-0.01630,0.53525
+R2: H1 priced below -120,T-props-1,BOTH,2,2,2,2,0.00410,0.56133
+R2: H1 priced below -120,T-props-1,MODEL ONLY,65,11,65,11,-0.02719,0.59958
+"R3: H1, high line at BetRivers or BetMGM",T-props-1,BOTH,0,0,0,0,,
+"R3: H1, high line at BetRivers or BetMGM",T-props-1,MODEL ONLY,21,4,21,4,-0.02503,0.55106
+"D2: under at the higher of DraftKings and FanDuel, below -120",T-props-1,BOTH,1,1,1,1,0.00156,0.56710
+"D2: under at the higher of DraftKings and FanDuel, below -120",T-props-1,MODEL ONLY,49,11,49,11,-0.02655,0.60626
+"P1: DraftKings has the highest line, 10%+ above the projection",T-props-1,BOTH,27,10,27,10,0.00609,0.53132
+"P1: DraftKings has the highest line, 10%+ above the projection",T-props-1,MODEL ONLY,110,11,110,11,-0.01246,0.53876
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",T-props-1,BOTH,27,10,27,10,0.00609,0.53132
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",T-props-1,MODEL ONLY,105,11,105,11,-0.01187,0.53840
+Projection 5%+ from the line,T-props-1,BOTH,284,11,284,11,0.00850,0.49683
+Projection 5%+ from the line,T-props-1,MODEL ONLY,2487,11,2487,11,-0.01766,0.54751
+Projection 10%+ from the line,T-props-1,BOTH,211,11,211,11,0.00879,0.49686
+Projection 10%+ from the line,T-props-1,MODEL ONLY,2035,11,2035,11,-0.01888,0.55504
+Projection 20%+ from the line,T-props-1,BOTH,135,10,135,10,0.00974,0.49309
+Projection 20%+ from the line,T-props-1,MODEL ONLY,1302,11,1302,11,-0.01878,0.55713
+Projection 30%+ from the line,T-props-1,BOTH,81,10,81,10,0.01177,0.48605
+Projection 30%+ from the line,T-props-1,MODEL ONLY,846,11,846,11,-0.01883,0.55890
+Player simulator 5+ points from DraftKings,T-props-1,BOTH,172,11,172,11,0.00866,0.50331
+Player simulator 5+ points from DraftKings,T-props-1,MODEL ONLY,1469,11,1469,11,-0.01521,0.52211
+S1 (V1): all four votes,T-props-1,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1): all four votes,T-props-1,MODEL ONLY,25,9,25,9,-0.02745,0.60991
+"S1 V2: three votes, none against",T-props-1,BOTH,33,11,33,11,0.01200,0.53891
+"S1 V2: three votes, none against",T-props-1,MODEL ONLY,295,11,295,11,-0.02164,0.56409
+"S1 V3: books, projection, simulator agree, price neutral",T-props-1,BOTH,26,11,26,11,0.01407,0.53060
+"S1 V3: books, projection, simulator agree, price neutral",T-props-1,MODEL ONLY,123,11,123,11,-0.01117,0.53025
+"S1 V4: projection, simulator, price agree, books level",T-props-1,BOTH,5,3,5,3,0.00483,0.56206
+"S1 V4: projection, simulator, price agree, books level",T-props-1,MODEL ONLY,135,11,135,11,-0.03021,0.58354
+S1 V5: projection 15%,T-props-1,BOTH,0,0,0,0,,
+S1 V5: projection 15%,T-props-1,MODEL ONLY,18,9,18,9,-0.03067,0.61649
+S1 V6: simulator 8 points,T-props-1,BOTH,1,1,1,1,0.00444,0.61089
+S1 V6: simulator 8 points,T-props-1,MODEL ONLY,22,9,22,9,-0.02543,0.60761
+S1 V7: price below -110,T-props-1,BOTH,25,11,25,11,0.01436,0.53454
+S1 V7: price below -110,T-props-1,MODEL ONLY,138,11,138,11,-0.01435,0.54540
+S1 V8: price below -130,T-props-1,BOTH,1,1,1,1,0.00444,0.61089
+S1 V8: price below -130,T-props-1,MODEL ONLY,23,9,23,9,-0.02862,0.61447
+S1 V9: DraftKings against FanDuel only,T-props-1,BOTH,1,1,1,1,0.00444,0.61089
+S1 V9: DraftKings against FanDuel only,T-props-1,MODEL ONLY,23,9,23,9,-0.02740,0.61089
+S1 V10: unders only,T-props-1,BOTH,1,1,1,1,0.00444,0.61089
+S1 V10: unders only,T-props-1,MODEL ONLY,20,9,20,9,-0.02409,0.60674
+"S1 V11: V2, unders only",T-props-1,BOTH,30,11,30,11,0.00582,0.53933
+"S1 V11: V2, unders only",T-props-1,MODEL ONLY,222,11,222,11,-0.02021,0.56347
+S1 V12: price no worse than -120,T-props-1,BOTH,26,11,26,11,0.01407,0.53060
+S1 V12: price no worse than -120,T-props-1,MODEL ONLY,123,11,123,11,-0.01117,0.53025
+S1 V13: any price,T-props-1,BOTH,27,11,27,11,0.01371,0.53358
+S1 V13: any price,T-props-1,MODEL ONLY,148,11,148,11,-0.01392,0.54371
+P1 at any venue posting DraftKings' line,T-props-1,BOTH,31,10,31,10,0.00637,0.52747
+P1 at any venue posting DraftKings' line,T-props-1,MODEL ONLY,110,11,110,11,-0.00928,0.53590
+D1 at any venue posting DraftKings' line,T-props-1,BOTH,31,10,31,10,0.00637,0.52747
+D1 at any venue posting DraftKings' line,T-props-1,MODEL ONLY,105,11,105,11,-0.00918,0.53602
+S1 (V1) at any venue posting DraftKings' line,T-props-1,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1) at any venue posting DraftKings' line,T-props-1,MODEL ONLY,25,9,25,9,-0.01809,0.60145
+E1: Kalshi 3+ points above DraftKings,T-props-1,BOTH,50,10,50,10,0.00678,0.51642
+E1: Kalshi 3+ points above DraftKings,T-props-1,MODEL ONLY,78,11,78,11,0.00178,0.52624
+E2: BettorEdge 3+ points above DraftKings,T-props-1,BOTH,39,10,39,10,0.00688,0.51704
+E2: BettorEdge 3+ points above DraftKings,T-props-1,MODEL ONLY,62,11,62,11,0.00220,0.52996
+ProphetX 3+ points above DraftKings,T-props-1,BOTH,32,9,32,9,0.00750,0.51319
+ProphetX 3+ points above DraftKings,T-props-1,MODEL ONLY,61,10,61,10,0.00080,0.52758
+N1 as a bet: Novig 3+ points above DraftKings,T-props-1,BOTH,14,3,14,3,0.00896,0.54076
+N1 as a bet: Novig 3+ points above DraftKings,T-props-1,MODEL ONLY,22,4,22,4,0.00338,0.54382
+Market EV M2: 3%+ better than the other books' fair price,T-props-1,BOTH,29,10,29,10,0.02103,0.48295
+Market EV M2: 3%+ better than the other books' fair price,T-props-1,MODEL ONLY,30,10,30,10,0.02031,0.48274
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",T-props-1,BOTH,28,10,28,10,0.02129,0.48110
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",T-props-1,MODEL ONLY,28,10,28,10,0.02129,0.48110
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",T-props-1,BOTH,3,3,3,3,0.01684,0.43889
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",T-props-1,MODEL ONLY,3,3,3,3,0.01684,0.43889
+T1: the model sees 3%+,T-props-1,BOTH,603,11,603,11,0.00874,0.48145
+T1: the model sees 3%+,T-props-1,PRICE ONLY,603,11,603,11,0.00874,0.48145
+T1: the model sees 3%+,T-props-1,MODEL ONLY,3610,11,3610,11,-0.01264,0.50867
+T1: the model sees 3%+,T-props-1,NEITHER,1838,11,1838,11,-0.01583,0.51128
+TO: outlier price and the model sees 3%+,T-props-1,BOTH,26,10,26,10,0.02165,0.48018
+TO: outlier price and the model sees 3%+,T-props-1,PRICE ONLY,26,10,26,10,0.02165,0.48018
+TO: outlier price and the model sees 3%+,T-props-1,MODEL ONLY,26,10,26,10,0.02165,0.48018
+TO: outlier price and the model sees 3%+,T-props-1,NEITHER,14,9,14,9,0.02105,0.49018
+Engine paper rule: model 3+ points above the cost,T-props-1,BOTH,564,11,564,11,0.00885,0.48182
+Engine paper rule: model 3+ points above the cost,T-props-1,PRICE ONLY,564,11,564,11,0.00885,0.48182
+Engine paper rule: model 3+ points above the cost,T-props-1,MODEL ONLY,3315,11,3315,11,-0.01262,0.50895
+Engine paper rule: model 3+ points above the cost,T-props-1,NEITHER,1692,11,1692,11,-0.01570,0.51247
+Engine paper rule at Novig only,T-props-1,BOTH,105,4,105,4,0.01151,0.46702
+Engine paper rule at Novig only,T-props-1,PRICE ONLY,105,4,105,4,0.01151,0.46702
+Engine paper rule at Novig only,T-props-1,MODEL ONLY,417,4,417,4,-0.00900,0.50285
+Engine paper rule at Novig only,T-props-1,NEITHER,217,4,217,4,-0.01356,0.50366
+"Engine paper rule on passing TDs, interceptions and combined yards",T-props-1,BOTH,15,4,15,4,0.00989,0.48409
+"Engine paper rule on passing TDs, interceptions and combined yards",T-props-1,PRICE ONLY,15,4,15,4,0.00989,0.48409
+"Engine paper rule on passing TDs, interceptions and combined yards",T-props-1,MODEL ONLY,107,10,107,10,-0.01598,0.51695
+"Engine paper rule on passing TDs, interceptions and combined yards",T-props-1,NEITHER,58,10,58,10,-0.01800,0.52217
+Model at 55%+ (props mix rule),T-props-1,BOTH,452,11,452,11,0.00874,0.49759
+Model at 55%+ (props mix rule),T-props-1,PRICE ONLY,457,11,457,11,0.00869,0.49854
+Model at 55%+ (props mix rule),T-props-1,MODEL ONLY,3458,11,3458,11,-0.01480,0.52951
+Model at 55%+ (props mix rule),T-props-1,NEITHER,2271,11,2271,11,-0.02144,0.56049
+K: model at 55%+ and the price beats fair,T-props-1,BOTH,216,11,216,11,0.00817,0.50426
+K: model at 55%+ and the price beats fair,T-props-1,PRICE ONLY,220,11,220,11,0.00811,0.50585
+K: model at 55%+ and the price beats fair,T-props-1,MODEL ONLY,315,11,315,11,0.00346,0.51385
+K: model at 55%+ and the price beats fair,T-props-1,NEITHER,176,11,176,11,0.00280,0.51733
+Mo: model at 55%+ and above the price,T-props-1,BOTH,452,11,452,11,0.00874,0.49759
+Mo: model at 55%+ and above the price,T-props-1,PRICE ONLY,452,11,452,11,0.00874,0.49759
+Mo: model at 55%+ and above the price,T-props-1,MODEL ONLY,3458,11,3458,11,-0.01480,0.52951
+Mo: model at 55%+ and above the price,T-props-1,NEITHER,1787,11,1787,11,-0.01836,0.53914
+"Market EV M1: any better price, two or more other books",T-props-1,BOTH,329,11,329,11,0.00663,0.47250
+"Market EV M1: any better price, two or more other books",T-props-1,MODEL ONLY,3331,11,3331,11,-0.01471,0.51132
+"Screener: one or more signals, none against",T-props-1,BOTH,90,11,90,11,0.00955,0.53432
+"Screener: one or more signals, none against",T-props-1,MODEL ONLY,1213,11,1213,11,-0.02306,0.54728
+"Screener: two or more signals, none against",T-props-1,BOTH,74,11,74,11,0.01041,0.53525
+"Screener: two or more signals, none against",T-props-1,MODEL ONLY,858,11,858,11,-0.02210,0.55028
+Screener: the 3 strongest each week,T-props-1,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,T-props-1,MODEL ONLY,29,11,29,11,-0.02511,0.59280
+Screener: the 5 strongest each week,T-props-1,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,T-props-1,MODEL ONLY,47,11,47,11,-0.02347,0.58279
+Screener: the 10 strongest each week,T-props-1,BOTH,9,8,9,8,0.01080,0.54220
+Screener: the 10 strongest each week,T-props-1,MODEL ONLY,91,11,91,11,-0.02202,0.56766
+Screener: the 20 strongest each week,T-props-1,BOTH,20,11,20,11,0.00815,0.53897
+Screener: the 20 strongest each week,T-props-1,MODEL ONLY,181,11,181,11,-0.02125,0.56058
+Fair-price flags: Novig 3%+ better than two or more books,T-props-1,BOTH,4,2,4,2,0.01938,0.46561
+Fair-price flags: Novig 3%+ better than two or more books,T-props-1,MODEL ONLY,4,2,4,2,0.01938,0.46561
+Teammate out: overs for the players left,T-props-1,BOTH,15,7,15,7,0.00865,0.47219
+Teammate out: overs for the players left,T-props-1,MODEL ONLY,102,11,102,11,-0.01361,0.51748
+All props,T-props-2,BOTH,657,11,657,11,0.00886,0.47959
+All props,T-props-2,MODEL ONLY,3946,11,3946,11,-0.01240,0.50984
+Unders only (2024 exploration),T-props-2,BOTH,464,11,464,11,0.00815,0.49100
+Unders only (2024 exploration),T-props-2,MODEL ONLY,2590,11,2590,11,-0.01214,0.51478
+Overs only,T-props-2,BOTH,197,11,197,11,0.01049,0.45252
+Overs only,T-props-2,MODEL ONLY,1408,11,1408,11,-0.01296,0.50280
+H1: under at the highest line when books differ,T-props-2,BOTH,73,11,73,11,0.00717,0.52917
+H1: under at the highest line when books differ,T-props-2,MODEL ONLY,581,11,581,11,-0.01468,0.53054
+R1: H1 with 3+ books,T-props-2,BOTH,2,2,2,2,0.00446,0.53051
+R1: H1 with 3+ books,T-props-2,MODEL ONLY,61,4,61,4,-0.01643,0.53624
+R2: H1 priced below -120,T-props-2,BOTH,2,2,2,2,0.00410,0.56133
+R2: H1 priced below -120,T-props-2,MODEL ONLY,63,11,63,11,-0.02700,0.60101
+"R3: H1, high line at BetRivers or BetMGM",T-props-2,BOTH,0,0,0,0,,
+"R3: H1, high line at BetRivers or BetMGM",T-props-2,MODEL ONLY,20,4,20,4,-0.02455,0.55187
+"D2: under at the higher of DraftKings and FanDuel, below -120",T-props-2,BOTH,1,1,1,1,0.00156,0.56710
+"D2: under at the higher of DraftKings and FanDuel, below -120",T-props-2,MODEL ONLY,49,11,49,11,-0.02655,0.60626
+"P1: DraftKings has the highest line, 10%+ above the projection",T-props-2,BOTH,26,10,26,10,0.00618,0.53135
+"P1: DraftKings has the highest line, 10%+ above the projection",T-props-2,MODEL ONLY,109,11,109,11,-0.01281,0.53883
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",T-props-2,BOTH,26,10,26,10,0.00618,0.53135
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",T-props-2,MODEL ONLY,104,11,104,11,-0.01223,0.53848
+Projection 5%+ from the line,T-props-2,BOTH,287,11,287,11,0.00876,0.49508
+Projection 5%+ from the line,T-props-2,MODEL ONLY,2493,11,2493,11,-0.01729,0.54586
+Projection 10%+ from the line,T-props-2,BOTH,214,11,214,11,0.00910,0.49487
+Projection 10%+ from the line,T-props-2,MODEL ONLY,2046,11,2046,11,-0.01851,0.55280
+Projection 20%+ from the line,T-props-2,BOTH,139,10,139,10,0.01020,0.48969
+Projection 20%+ from the line,T-props-2,MODEL ONLY,1335,11,1335,11,-0.01861,0.55532
+Projection 30%+ from the line,T-props-2,BOTH,89,10,89,10,0.01219,0.48515
+Projection 30%+ from the line,T-props-2,MODEL ONLY,874,11,874,11,-0.01852,0.55680
+Player simulator 5+ points from DraftKings,T-props-2,BOTH,171,11,171,11,0.00879,0.50213
+Player simulator 5+ points from DraftKings,T-props-2,MODEL ONLY,1462,11,1462,11,-0.01517,0.52198
+S1 (V1): all four votes,T-props-2,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1): all four votes,T-props-2,MODEL ONLY,25,9,25,9,-0.02745,0.60991
+"S1 V2: three votes, none against",T-props-2,BOTH,32,11,32,11,0.01225,0.53917
+"S1 V2: three votes, none against",T-props-2,MODEL ONLY,297,11,297,11,-0.02216,0.56402
+"S1 V3: books, projection, simulator agree, price neutral",T-props-2,BOTH,25,11,25,11,0.01448,0.53061
+"S1 V3: books, projection, simulator agree, price neutral",T-props-2,MODEL ONLY,124,11,124,11,-0.01155,0.53022
+"S1 V4: projection, simulator, price agree, books level",T-props-2,BOTH,5,3,5,3,0.00483,0.56206
+"S1 V4: projection, simulator, price agree, books level",T-props-2,MODEL ONLY,136,11,136,11,-0.03101,0.58354
+S1 V5: projection 15%,T-props-2,BOTH,0,0,0,0,,
+S1 V5: projection 15%,T-props-2,MODEL ONLY,18,9,18,9,-0.03067,0.61649
+S1 V6: simulator 8 points,T-props-2,BOTH,1,1,1,1,0.00444,0.61089
+S1 V6: simulator 8 points,T-props-2,MODEL ONLY,22,9,22,9,-0.02543,0.60761
+S1 V7: price below -110,T-props-2,BOTH,24,11,24,11,0.01480,0.53471
+S1 V7: price below -110,T-props-2,MODEL ONLY,139,11,139,11,-0.01466,0.54526
+S1 V8: price below -130,T-props-2,BOTH,1,1,1,1,0.00444,0.61089
+S1 V8: price below -130,T-props-2,MODEL ONLY,23,9,23,9,-0.02862,0.61447
+S1 V9: DraftKings against FanDuel only,T-props-2,BOTH,1,1,1,1,0.00444,0.61089
+S1 V9: DraftKings against FanDuel only,T-props-2,MODEL ONLY,23,9,23,9,-0.02740,0.61089
+S1 V10: unders only,T-props-2,BOTH,1,1,1,1,0.00444,0.61089
+S1 V10: unders only,T-props-2,MODEL ONLY,20,9,20,9,-0.02409,0.60674
+"S1 V11: V2, unders only",T-props-2,BOTH,29,11,29,11,0.00589,0.53963
+"S1 V11: V2, unders only",T-props-2,MODEL ONLY,221,11,221,11,-0.02060,0.56358
+S1 V12: price no worse than -120,T-props-2,BOTH,25,11,25,11,0.01448,0.53061
+S1 V12: price no worse than -120,T-props-2,MODEL ONLY,124,11,124,11,-0.01155,0.53022
+S1 V13: any price,T-props-2,BOTH,26,11,26,11,0.01409,0.53369
+S1 V13: any price,T-props-2,MODEL ONLY,149,11,149,11,-0.01422,0.54359
+P1 at any venue posting DraftKings' line,T-props-2,BOTH,30,10,30,10,0.00646,0.52737
+P1 at any venue posting DraftKings' line,T-props-2,MODEL ONLY,109,11,109,11,-0.00961,0.53595
+D1 at any venue posting DraftKings' line,T-props-2,BOTH,30,10,30,10,0.00646,0.52737
+D1 at any venue posting DraftKings' line,T-props-2,MODEL ONLY,104,11,104,11,-0.00952,0.53607
+S1 (V1) at any venue posting DraftKings' line,T-props-2,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1) at any venue posting DraftKings' line,T-props-2,MODEL ONLY,25,9,25,9,-0.01809,0.60145
+E1: Kalshi 3+ points above DraftKings,T-props-2,BOTH,48,10,48,10,0.00677,0.51574
+E1: Kalshi 3+ points above DraftKings,T-props-2,MODEL ONLY,75,11,75,11,0.00184,0.52587
+E2: BettorEdge 3+ points above DraftKings,T-props-2,BOTH,37,10,37,10,0.00688,0.51619
+E2: BettorEdge 3+ points above DraftKings,T-props-2,MODEL ONLY,60,11,60,11,0.00199,0.53109
+ProphetX 3+ points above DraftKings,T-props-2,BOTH,30,9,30,9,0.00758,0.51378
+ProphetX 3+ points above DraftKings,T-props-2,MODEL ONLY,60,10,60,10,0.00050,0.52829
+N1 as a bet: Novig 3+ points above DraftKings,T-props-2,BOTH,12,3,12,3,0.00941,0.54228
+N1 as a bet: Novig 3+ points above DraftKings,T-props-2,MODEL ONLY,20,4,20,4,0.00310,0.54505
+Market EV M2: 3%+ better than the other books' fair price,T-props-2,BOTH,29,10,29,10,0.02185,0.47925
+Market EV M2: 3%+ better than the other books' fair price,T-props-2,MODEL ONLY,30,10,30,10,0.02111,0.47916
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",T-props-2,BOTH,27,10,27,10,0.02138,0.47838
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",T-props-2,MODEL ONLY,27,10,27,10,0.02138,0.47838
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",T-props-2,BOTH,3,3,3,3,0.01684,0.43889
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",T-props-2,MODEL ONLY,3,3,3,3,0.01684,0.43889
+T1: the model sees 3%+,T-props-2,BOTH,603,11,603,11,0.00883,0.47916
+T1: the model sees 3%+,T-props-2,PRICE ONLY,603,11,603,11,0.00883,0.47916
+T1: the model sees 3%+,T-props-2,MODEL ONLY,3564,11,3564,11,-0.01232,0.50855
+T1: the model sees 3%+,T-props-2,NEITHER,1819,11,1819,11,-0.01576,0.51013
+TO: outlier price and the model sees 3%+,T-props-2,BOTH,24,9,24,9,0.02143,0.47723
+TO: outlier price and the model sees 3%+,T-props-2,PRICE ONLY,24,9,24,9,0.02143,0.47723
+TO: outlier price and the model sees 3%+,T-props-2,MODEL ONLY,24,9,24,9,0.02143,0.47723
+TO: outlier price and the model sees 3%+,T-props-2,NEITHER,14,9,14,9,0.02105,0.49018
+Engine paper rule: model 3+ points above the cost,T-props-2,BOTH,546,11,546,11,0.00909,0.47908
+Engine paper rule: model 3+ points above the cost,T-props-2,PRICE ONLY,546,11,546,11,0.00909,0.47908
+Engine paper rule: model 3+ points above the cost,T-props-2,MODEL ONLY,3199,11,3199,11,-0.01229,0.50945
+Engine paper rule: model 3+ points above the cost,T-props-2,NEITHER,1638,11,1638,11,-0.01576,0.51274
+Engine paper rule at Novig only,T-props-2,BOTH,104,4,104,4,0.01160,0.46718
+Engine paper rule at Novig only,T-props-2,PRICE ONLY,104,4,104,4,0.01160,0.46718
+Engine paper rule at Novig only,T-props-2,MODEL ONLY,416,4,416,4,-0.00877,0.50416
+Engine paper rule at Novig only,T-props-2,NEITHER,214,4,214,4,-0.01310,0.50321
+"Engine paper rule on passing TDs, interceptions and combined yards",T-props-2,BOTH,15,4,15,4,0.00989,0.48409
+"Engine paper rule on passing TDs, interceptions and combined yards",T-props-2,PRICE ONLY,15,4,15,4,0.00989,0.48409
+"Engine paper rule on passing TDs, interceptions and combined yards",T-props-2,MODEL ONLY,107,10,107,10,-0.01598,0.51695
+"Engine paper rule on passing TDs, interceptions and combined yards",T-props-2,NEITHER,58,10,58,10,-0.01800,0.52217
+Model at 55%+ (props mix rule),T-props-2,BOTH,426,11,426,11,0.00897,0.49644
+Model at 55%+ (props mix rule),T-props-2,PRICE ONLY,432,11,432,11,0.00892,0.49782
+Model at 55%+ (props mix rule),T-props-2,MODEL ONLY,3353,11,3353,11,-0.01462,0.53264
+Model at 55%+ (props mix rule),T-props-2,NEITHER,2264,11,2264,11,-0.02173,0.56449
+K: model at 55%+ and the price beats fair,T-props-2,BOTH,201,11,201,11,0.00836,0.50451
+K: model at 55%+ and the price beats fair,T-props-2,PRICE ONLY,205,11,205,11,0.00828,0.50621
+K: model at 55%+ and the price beats fair,T-props-2,MODEL ONLY,299,11,299,11,0.00342,0.51532
+K: model at 55%+ and the price beats fair,T-props-2,NEITHER,168,11,168,11,0.00305,0.51806
+Mo: model at 55%+ and above the price,T-props-2,BOTH,426,11,426,11,0.00897,0.49644
+Mo: model at 55%+ and above the price,T-props-2,PRICE ONLY,426,11,426,11,0.00897,0.49644
+Mo: model at 55%+ and above the price,T-props-2,MODEL ONLY,3353,11,3353,11,-0.01462,0.53264
+Mo: model at 55%+ and above the price,T-props-2,NEITHER,1722,11,1722,11,-0.01836,0.54146
+"Market EV M1: any better price, two or more other books",T-props-2,BOTH,331,11,331,11,0.00678,0.47135
+"Market EV M1: any better price, two or more other books",T-props-2,MODEL ONLY,3298,11,3298,11,-0.01459,0.51064
+"Screener: one or more signals, none against",T-props-2,BOTH,86,11,86,11,0.00965,0.53455
+"Screener: one or more signals, none against",T-props-2,MODEL ONLY,1207,11,1207,11,-0.02334,0.54738
+"Screener: two or more signals, none against",T-props-2,BOTH,70,11,70,11,0.01050,0.53555
+"Screener: two or more signals, none against",T-props-2,MODEL ONLY,858,11,858,11,-0.02249,0.55034
+Screener: the 3 strongest each week,T-props-2,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,T-props-2,MODEL ONLY,28,11,28,11,-0.02482,0.59464
+Screener: the 5 strongest each week,T-props-2,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,T-props-2,MODEL ONLY,46,11,46,11,-0.02386,0.58432
+Screener: the 10 strongest each week,T-props-2,BOTH,9,8,9,8,0.01080,0.54220
+Screener: the 10 strongest each week,T-props-2,MODEL ONLY,96,11,96,11,-0.02311,0.56721
+Screener: the 20 strongest each week,T-props-2,BOTH,20,11,20,11,0.00815,0.53897
+Screener: the 20 strongest each week,T-props-2,MODEL ONLY,183,11,183,11,-0.02193,0.56067
+Fair-price flags: Novig 3%+ better than two or more books,T-props-2,BOTH,4,2,4,2,0.01938,0.46561
+Fair-price flags: Novig 3%+ better than two or more books,T-props-2,MODEL ONLY,4,2,4,2,0.01938,0.46561
+Teammate out: overs for the players left,T-props-2,BOTH,14,7,14,7,0.00848,0.47478
+Teammate out: overs for the players left,T-props-2,MODEL ONLY,98,11,98,11,-0.01348,0.51570
+All props,TabICLv2,BOTH,670,11,670,11,0.00900,0.47791
+All props,TabICLv2,MODEL ONLY,3909,11,3909,11,-0.01109,0.48712
+Unders only (2024 exploration),TabICLv2,BOTH,472,11,472,11,0.00824,0.48972
+Unders only (2024 exploration),TabICLv2,MODEL ONLY,2578,11,2578,11,-0.01097,0.49233
+Overs only,TabICLv2,BOTH,202,11,202,11,0.01072,0.45009
+Overs only,TabICLv2,MODEL ONLY,1351,11,1351,11,-0.01115,0.47625
+H1: under at the highest line when books differ,TabICLv2,BOTH,75,10,75,10,0.00700,0.52878
+H1: under at the highest line when books differ,TabICLv2,MODEL ONLY,606,11,606,11,-0.01492,0.53049
+R1: H1 with 3+ books,TabICLv2,BOTH,4,3,4,3,0.00486,0.53160
+R1: H1 with 3+ books,TabICLv2,MODEL ONLY,63,4,63,4,-0.01429,0.53343
+R2: H1 priced below -120,TabICLv2,BOTH,1,1,1,1,0.00156,0.56710
+R2: H1 priced below -120,TabICLv2,MODEL ONLY,48,10,48,10,-0.02550,0.59701
+"R3: H1, high line at BetRivers or BetMGM",TabICLv2,BOTH,1,1,1,1,0.01006,0.53488
+"R3: H1, high line at BetRivers or BetMGM",TabICLv2,MODEL ONLY,20,4,20,4,-0.01918,0.54426
+"D2: under at the higher of DraftKings and FanDuel, below -120",TabICLv2,BOTH,1,1,1,1,0.00156,0.56710
+"D2: under at the higher of DraftKings and FanDuel, below -120",TabICLv2,MODEL ONLY,36,10,36,10,-0.02382,0.60225
+"P1: DraftKings has the highest line, 10%+ above the projection",TabICLv2,BOTH,25,9,25,9,0.00642,0.53139
+"P1: DraftKings has the highest line, 10%+ above the projection",TabICLv2,MODEL ONLY,105,11,105,11,-0.01242,0.53763
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",TabICLv2,BOTH,25,9,25,9,0.00642,0.53139
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",TabICLv2,MODEL ONLY,100,11,100,11,-0.01180,0.53721
+Projection 5%+ from the line,TabICLv2,BOTH,264,11,264,11,0.00883,0.49259
+Projection 5%+ from the line,TabICLv2,MODEL ONLY,2275,11,2275,11,-0.01701,0.53852
+Projection 10%+ from the line,TabICLv2,BOTH,192,11,192,11,0.00934,0.49252
+Projection 10%+ from the line,TabICLv2,MODEL ONLY,1845,11,1845,11,-0.01824,0.54622
+Projection 20%+ from the line,TabICLv2,BOTH,119,10,119,10,0.01076,0.48690
+Projection 20%+ from the line,TabICLv2,MODEL ONLY,1168,11,1168,11,-0.01858,0.54924
+Projection 30%+ from the line,TabICLv2,BOTH,79,10,79,10,0.01273,0.48437
+Projection 30%+ from the line,TabICLv2,MODEL ONLY,746,11,746,11,-0.01780,0.54914
+Player simulator 5+ points from DraftKings,TabICLv2,BOTH,175,11,175,11,0.00861,0.50119
+Player simulator 5+ points from DraftKings,TabICLv2,MODEL ONLY,1391,11,1391,11,-0.01460,0.52031
+S1 (V1): all four votes,TabICLv2,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1): all four votes,TabICLv2,MODEL ONLY,21,9,21,9,-0.02546,0.60770
+"S1 V2: three votes, none against",TabICLv2,BOTH,31,10,31,10,0.01253,0.53945
+"S1 V2: three votes, none against",TabICLv2,MODEL ONLY,270,11,270,11,-0.02090,0.56357
+"S1 V3: books, projection, simulator agree, price neutral",TabICLv2,BOTH,24,9,24,9,0.01492,0.53061
+"S1 V3: books, projection, simulator agree, price neutral",TabICLv2,MODEL ONLY,115,11,115,11,-0.01121,0.53020
+"S1 V4: projection, simulator, price agree, books level",TabICLv2,BOTH,5,3,5,3,0.00483,0.56206
+"S1 V4: projection, simulator, price agree, books level",TabICLv2,MODEL ONLY,122,11,122,11,-0.02929,0.58453
+S1 V5: projection 15%,TabICLv2,BOTH,0,0,0,0,,
+S1 V5: projection 15%,TabICLv2,MODEL ONLY,15,9,15,9,-0.03026,0.61603
+S1 V6: simulator 8 points,TabICLv2,BOTH,1,1,1,1,0.00444,0.61089
+S1 V6: simulator 8 points,TabICLv2,MODEL ONLY,19,9,19,9,-0.02570,0.60498
+S1 V7: price below -110,TabICLv2,BOTH,23,9,23,9,0.01528,0.53489
+S1 V7: price below -110,TabICLv2,MODEL ONLY,128,11,128,11,-0.01388,0.54355
+S1 V8: price below -130,TabICLv2,BOTH,1,1,1,1,0.00444,0.61089
+S1 V8: price below -130,TabICLv2,MODEL ONLY,19,9,19,9,-0.02667,0.61299
+S1 V9: DraftKings against FanDuel only,TabICLv2,BOTH,1,1,1,1,0.00444,0.61089
+S1 V9: DraftKings against FanDuel only,TabICLv2,MODEL ONLY,19,9,19,9,-0.02519,0.60865
+S1 V10: unders only,TabICLv2,BOTH,1,1,1,1,0.00444,0.61089
+S1 V10: unders only,TabICLv2,MODEL ONLY,18,9,18,9,-0.02277,0.60607
+"S1 V11: V2, unders only",TabICLv2,BOTH,29,10,29,10,0.00601,0.53978
+"S1 V11: V2, unders only",TabICLv2,MODEL ONLY,213,11,213,11,-0.01981,0.56370
+S1 V12: price no worse than -120,TabICLv2,BOTH,24,9,24,9,0.01492,0.53061
+S1 V12: price no worse than -120,TabICLv2,MODEL ONLY,115,11,115,11,-0.01121,0.53020
+S1 V13: any price,TabICLv2,BOTH,25,9,25,9,0.01450,0.53382
+S1 V13: any price,TabICLv2,MODEL ONLY,136,11,136,11,-0.01341,0.54217
+P1 at any venue posting DraftKings' line,TabICLv2,BOTH,29,10,29,10,0.00667,0.52726
+P1 at any venue posting DraftKings' line,TabICLv2,MODEL ONLY,107,11,107,11,-0.00949,0.53539
+D1 at any venue posting DraftKings' line,TabICLv2,BOTH,29,10,29,10,0.00667,0.52726
+D1 at any venue posting DraftKings' line,TabICLv2,MODEL ONLY,102,11,102,11,-0.00939,0.53550
+S1 (V1) at any venue posting DraftKings' line,TabICLv2,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1) at any venue posting DraftKings' line,TabICLv2,MODEL ONLY,24,9,24,9,-0.01801,0.60169
+E1: Kalshi 3+ points above DraftKings,TabICLv2,BOTH,49,10,49,10,0.00729,0.50998
+E1: Kalshi 3+ points above DraftKings,TabICLv2,MODEL ONLY,75,11,75,11,0.00214,0.52289
+E2: BettorEdge 3+ points above DraftKings,TabICLv2,BOTH,41,10,41,10,0.00763,0.50836
+E2: BettorEdge 3+ points above DraftKings,TabICLv2,MODEL ONLY,63,10,63,10,0.00267,0.52581
+ProphetX 3+ points above DraftKings,TabICLv2,BOTH,35,10,35,10,0.00810,0.50876
+ProphetX 3+ points above DraftKings,TabICLv2,MODEL ONLY,61,11,61,11,0.00173,0.52284
+N1 as a bet: Novig 3+ points above DraftKings,TabICLv2,BOTH,16,3,16,3,0.00971,0.53730
+N1 as a bet: Novig 3+ points above DraftKings,TabICLv2,MODEL ONLY,25,4,25,4,0.00239,0.53802
+Market EV M2: 3%+ better than the other books' fair price,TabICLv2,BOTH,31,10,31,10,0.02121,0.48308
+Market EV M2: 3%+ better than the other books' fair price,TabICLv2,MODEL ONLY,32,10,32,10,0.02053,0.48288
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",TabICLv2,BOTH,29,10,29,10,0.02072,0.48253
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",TabICLv2,MODEL ONLY,29,10,29,10,0.02072,0.48253
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",TabICLv2,BOTH,3,3,3,3,0.01684,0.43889
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",TabICLv2,MODEL ONLY,3,3,3,3,0.01684,0.43889
+T1: the model sees 3%+,TabICLv2,BOTH,625,11,625,11,0.00907,0.47804
+T1: the model sees 3%+,TabICLv2,PRICE ONLY,625,11,625,11,0.00907,0.47804
+T1: the model sees 3%+,TabICLv2,MODEL ONLY,3545,11,3545,11,-0.01089,0.48543
+T1: the model sees 3%+,TabICLv2,NEITHER,1797,11,1797,11,-0.01535,0.50301
+TO: outlier price and the model sees 3%+,TabICLv2,BOTH,28,10,28,10,0.02091,0.48088
+TO: outlier price and the model sees 3%+,TabICLv2,PRICE ONLY,28,10,28,10,0.02091,0.48088
+TO: outlier price and the model sees 3%+,TabICLv2,MODEL ONLY,28,10,28,10,0.02091,0.48088
+TO: outlier price and the model sees 3%+,TabICLv2,NEITHER,16,9,16,9,0.02145,0.49049
+Engine paper rule: model 3+ points above the cost,TabICLv2,BOTH,552,11,552,11,0.00934,0.47901
+Engine paper rule: model 3+ points above the cost,TabICLv2,PRICE ONLY,552,11,552,11,0.00934,0.47901
+Engine paper rule: model 3+ points above the cost,TabICLv2,MODEL ONLY,3147,11,3147,11,-0.01091,0.48590
+Engine paper rule: model 3+ points above the cost,TabICLv2,NEITHER,1591,11,1591,11,-0.01533,0.50383
+Engine paper rule at Novig only,TabICLv2,BOTH,96,4,96,4,0.01188,0.46882
+Engine paper rule at Novig only,TabICLv2,PRICE ONLY,96,4,96,4,0.01188,0.46882
+Engine paper rule at Novig only,TabICLv2,MODEL ONLY,395,4,395,4,-0.00790,0.48513
+Engine paper rule at Novig only,TabICLv2,NEITHER,208,4,208,4,-0.01249,0.49326
+"Engine paper rule on passing TDs, interceptions and combined yards",TabICLv2,BOTH,9,5,9,5,0.01020,0.44017
+"Engine paper rule on passing TDs, interceptions and combined yards",TabICLv2,PRICE ONLY,9,5,9,5,0.01020,0.44017
+"Engine paper rule on passing TDs, interceptions and combined yards",TabICLv2,MODEL ONLY,76,9,76,9,-0.01677,0.49610
+"Engine paper rule on passing TDs, interceptions and combined yards",TabICLv2,NEITHER,42,8,42,8,-0.01765,0.49301
+Model at 55%+ (props mix rule),TabICLv2,BOTH,439,11,439,11,0.00922,0.49601
+Model at 55%+ (props mix rule),TabICLv2,PRICE ONLY,444,11,444,11,0.00920,0.49734
+Model at 55%+ (props mix rule),TabICLv2,MODEL ONLY,3250,11,3250,11,-0.01372,0.52120
+Model at 55%+ (props mix rule),TabICLv2,NEITHER,2165,11,2165,11,-0.02144,0.55972
+K: model at 55%+ and the price beats fair,TabICLv2,BOTH,215,11,215,11,0.00855,0.50493
+K: model at 55%+ and the price beats fair,TabICLv2,PRICE ONLY,218,11,218,11,0.00854,0.50637
+K: model at 55%+ and the price beats fair,TabICLv2,MODEL ONLY,307,11,307,11,0.00371,0.51431
+K: model at 55%+ and the price beats fair,TabICLv2,NEITHER,169,11,169,11,0.00318,0.51690
+Mo: model at 55%+ and above the price,TabICLv2,BOTH,439,11,439,11,0.00922,0.49601
+Mo: model at 55%+ and above the price,TabICLv2,PRICE ONLY,439,11,439,11,0.00922,0.49601
+Mo: model at 55%+ and above the price,TabICLv2,MODEL ONLY,3250,11,3250,11,-0.01372,0.52120
+Mo: model at 55%+ and above the price,TabICLv2,NEITHER,1648,11,1648,11,-0.01815,0.53530
+"Market EV M1: any better price, two or more other books",TabICLv2,BOTH,349,11,349,11,0.00694,0.47018
+"Market EV M1: any better price, two or more other books",TabICLv2,MODEL ONLY,3276,11,3276,11,-0.01361,0.49312
+"Screener: one or more signals, none against",TabICLv2,BOTH,83,11,83,11,0.01007,0.53443
+"Screener: one or more signals, none against",TabICLv2,MODEL ONLY,1096,11,1096,11,-0.02270,0.54604
+"Screener: two or more signals, none against",TabICLv2,BOTH,67,11,67,11,0.01072,0.53582
+"Screener: two or more signals, none against",TabICLv2,MODEL ONLY,768,11,768,11,-0.02167,0.54928
+Screener: the 3 strongest each week,TabICLv2,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,TabICLv2,MODEL ONLY,27,11,27,11,-0.02286,0.58828
+Screener: the 5 strongest each week,TabICLv2,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,TabICLv2,MODEL ONLY,42,11,42,11,-0.02059,0.57802
+Screener: the 10 strongest each week,TabICLv2,BOTH,8,7,8,7,0.01124,0.54312
+Screener: the 10 strongest each week,TabICLv2,MODEL ONLY,87,11,87,11,-0.02162,0.56467
+Screener: the 20 strongest each week,TabICLv2,BOTH,18,10,18,10,0.00863,0.53991
+Screener: the 20 strongest each week,TabICLv2,MODEL ONLY,166,11,166,11,-0.02051,0.55947
+Fair-price flags: Novig 3%+ better than two or more books,TabICLv2,BOTH,4,2,4,2,0.01868,0.47311
+Fair-price flags: Novig 3%+ better than two or more books,TabICLv2,MODEL ONLY,4,2,4,2,0.01868,0.47311
+Teammate out: overs for the players left,TabICLv2,BOTH,18,9,18,9,0.00886,0.46251
+Teammate out: overs for the players left,TabICLv2,MODEL ONLY,102,11,102,11,-0.01065,0.47317
+All props,c1,BOTH,680,11,680,11,0.00877,0.47699
+All props,c1,MODEL ONLY,3870,11,3870,11,-0.01112,0.49377
+Unders only (2024 exploration),c1,BOTH,483,11,483,11,0.00826,0.48955
+Unders only (2024 exploration),c1,MODEL ONLY,2672,11,2672,11,-0.01113,0.49890
+Overs only,c1,BOTH,204,11,204,11,0.00991,0.44577
+Overs only,c1,MODEL ONLY,1228,11,1228,11,-0.01082,0.48112
+H1: under at the highest line when books differ,c1,BOTH,74,10,74,10,0.00722,0.52907
+H1: under at the highest line when books differ,c1,MODEL ONLY,563,11,563,11,-0.01475,0.53044
+R1: H1 with 3+ books,c1,BOTH,2,2,2,2,0.00446,0.53051
+R1: H1 with 3+ books,c1,MODEL ONLY,55,4,55,4,-0.01621,0.53482
+R2: H1 priced below -120,c1,BOTH,2,2,2,2,0.00410,0.56133
+R2: H1 priced below -120,c1,MODEL ONLY,51,11,51,11,-0.02519,0.59584
+"R3: H1, high line at BetRivers or BetMGM",c1,BOTH,0,0,0,0,,
+"R3: H1, high line at BetRivers or BetMGM",c1,MODEL ONLY,19,3,19,3,-0.02341,0.55097
+"D2: under at the higher of DraftKings and FanDuel, below -120",c1,BOTH,1,1,1,1,0.00156,0.56710
+"D2: under at the higher of DraftKings and FanDuel, below -120",c1,MODEL ONLY,39,11,39,11,-0.02425,0.60079
+"P1: DraftKings has the highest line, 10%+ above the projection",c1,BOTH,24,9,24,9,0.00665,0.53161
+"P1: DraftKings has the highest line, 10%+ above the projection",c1,MODEL ONLY,109,11,109,11,-0.01287,0.53805
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",c1,BOTH,24,9,24,9,0.00665,0.53161
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",c1,MODEL ONLY,104,11,104,11,-0.01229,0.53766
+Projection 5%+ from the line,c1,BOTH,314,11,314,11,0.00820,0.48992
+Projection 5%+ from the line,c1,MODEL ONLY,2432,11,2432,11,-0.01597,0.53552
+Projection 10%+ from the line,c1,BOTH,232,11,232,11,0.00842,0.48952
+Projection 10%+ from the line,c1,MODEL ONLY,2025,11,2025,11,-0.01730,0.54290
+Projection 20%+ from the line,c1,BOTH,150,10,150,10,0.00899,0.48658
+Projection 20%+ from the line,c1,MODEL ONLY,1353,11,1353,11,-0.01753,0.54563
+Projection 30%+ from the line,c1,BOTH,95,10,95,10,0.01008,0.48349
+Projection 30%+ from the line,c1,MODEL ONLY,906,11,906,11,-0.01774,0.54717
+Player simulator 5+ points from DraftKings,c1,BOTH,182,11,182,11,0.00772,0.50008
+Player simulator 5+ points from DraftKings,c1,MODEL ONLY,1515,11,1515,11,-0.01507,0.51971
+S1 (V1): all four votes,c1,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1): all four votes,c1,MODEL ONLY,22,9,22,9,-0.02454,0.60974
+"S1 V2: three votes, none against",c1,BOTH,29,11,29,11,0.00741,0.53916
+"S1 V2: three votes, none against",c1,MODEL ONLY,305,11,305,11,-0.02239,0.56278
+"S1 V3: books, projection, simulator agree, price neutral",c1,BOTH,22,10,22,10,0.00840,0.52943
+"S1 V3: books, projection, simulator agree, price neutral",c1,MODEL ONLY,129,11,129,11,-0.01387,0.53006
+"S1 V4: projection, simulator, price agree, books level",c1,BOTH,5,3,5,3,0.00483,0.56206
+"S1 V4: projection, simulator, price agree, books level",c1,MODEL ONLY,142,11,142,11,-0.02996,0.58239
+S1 V5: projection 15%,c1,BOTH,0,0,0,0,,
+S1 V5: projection 15%,c1,MODEL ONLY,16,8,16,8,-0.02869,0.61831
+S1 V6: simulator 8 points,c1,BOTH,1,1,1,1,0.00444,0.61089
+S1 V6: simulator 8 points,c1,MODEL ONLY,21,9,21,9,-0.02422,0.60893
+S1 V7: price below -110,c1,BOTH,20,9,20,9,0.00874,0.53480
+S1 V7: price below -110,c1,MODEL ONLY,139,11,139,11,-0.01607,0.54350
+S1 V8: price below -130,c1,BOTH,1,1,1,1,0.00444,0.61089
+S1 V8: price below -130,c1,MODEL ONLY,20,9,20,9,-0.02560,0.61497
+S1 V9: DraftKings against FanDuel only,c1,BOTH,1,1,1,1,0.00444,0.61089
+S1 V9: DraftKings against FanDuel only,c1,MODEL ONLY,20,9,20,9,-0.02419,0.61084
+S1 V10: unders only,c1,BOTH,1,1,1,1,0.00444,0.61089
+S1 V10: unders only,c1,MODEL ONLY,19,9,19,9,-0.02314,0.60582
+"S1 V11: V2, unders only",c1,BOTH,27,10,27,10,0.00630,0.54047
+"S1 V11: V2, unders only",c1,MODEL ONLY,226,11,226,11,-0.02046,0.56369
+S1 V12: price no worse than -120,c1,BOTH,22,10,22,10,0.00840,0.52943
+S1 V12: price no worse than -120,c1,MODEL ONLY,129,11,129,11,-0.01387,0.53006
+S1 V13: any price,c1,BOTH,23,10,23,10,0.00823,0.53297
+S1 V13: any price,c1,MODEL ONLY,151,11,151,11,-0.01542,0.54167
+P1 at any venue posting DraftKings' line,c1,BOTH,28,10,28,10,0.00688,0.52730
+P1 at any venue posting DraftKings' line,c1,MODEL ONLY,109,11,109,11,-0.00970,0.53522
+D1 at any venue posting DraftKings' line,c1,BOTH,28,10,28,10,0.00688,0.52730
+D1 at any venue posting DraftKings' line,c1,MODEL ONLY,104,11,104,11,-0.00961,0.53531
+S1 (V1) at any venue posting DraftKings' line,c1,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1) at any venue posting DraftKings' line,c1,MODEL ONLY,24,9,24,9,-0.01737,0.60081
+E1: Kalshi 3+ points above DraftKings,c1,BOTH,53,10,53,10,0.00681,0.51192
+E1: Kalshi 3+ points above DraftKings,c1,MODEL ONLY,83,11,83,11,0.00201,0.52502
+E2: BettorEdge 3+ points above DraftKings,c1,BOTH,42,10,42,10,0.00691,0.51132
+E2: BettorEdge 3+ points above DraftKings,c1,MODEL ONLY,68,10,68,10,0.00187,0.53028
+ProphetX 3+ points above DraftKings,c1,BOTH,30,9,30,9,0.00826,0.51442
+ProphetX 3+ points above DraftKings,c1,MODEL ONLY,57,10,57,10,0.00146,0.52783
+N1 as a bet: Novig 3+ points above DraftKings,c1,BOTH,13,3,13,3,0.00987,0.54154
+N1 as a bet: Novig 3+ points above DraftKings,c1,MODEL ONLY,21,4,21,4,0.00368,0.54446
+Market EV M2: 3%+ better than the other books' fair price,c1,BOTH,31,10,31,10,0.02171,0.47036
+Market EV M2: 3%+ better than the other books' fair price,c1,MODEL ONLY,32,10,32,10,0.02102,0.47056
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",c1,BOTH,27,10,27,10,0.02135,0.47330
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",c1,MODEL ONLY,27,10,27,10,0.02135,0.47330
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",c1,BOTH,3,3,3,3,0.01684,0.43889
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",c1,MODEL ONLY,3,3,3,3,0.01684,0.43889
+T1: the model sees 3%+,c1,BOTH,623,11,623,11,0.00891,0.47636
+T1: the model sees 3%+,c1,PRICE ONLY,623,11,623,11,0.00891,0.47636
+T1: the model sees 3%+,c1,MODEL ONLY,3405,11,3405,11,-0.01081,0.49102
+T1: the model sees 3%+,c1,NEITHER,1709,11,1709,11,-0.01496,0.50344
+TO: outlier price and the model sees 3%+,c1,BOTH,26,10,26,10,0.02148,0.47488
+TO: outlier price and the model sees 3%+,c1,PRICE ONLY,26,10,26,10,0.02148,0.47488
+TO: outlier price and the model sees 3%+,c1,MODEL ONLY,26,10,26,10,0.02148,0.47488
+TO: outlier price and the model sees 3%+,c1,NEITHER,15,9,15,9,0.02167,0.48720
+Engine paper rule: model 3+ points above the cost,c1,BOTH,545,11,545,11,0.00917,0.47496
+Engine paper rule: model 3+ points above the cost,c1,PRICE ONLY,545,11,545,11,0.00917,0.47496
+Engine paper rule: model 3+ points above the cost,c1,MODEL ONLY,2941,11,2941,11,-0.01064,0.49115
+Engine paper rule: model 3+ points above the cost,c1,NEITHER,1467,11,1467,11,-0.01483,0.50402
+Engine paper rule at Novig only,c1,BOTH,105,4,105,4,0.01053,0.46135
+Engine paper rule at Novig only,c1,PRICE ONLY,105,4,105,4,0.01053,0.46135
+Engine paper rule at Novig only,c1,MODEL ONLY,380,4,380,4,-0.00787,0.48948
+Engine paper rule at Novig only,c1,NEITHER,189,4,189,4,-0.01187,0.49409
+"Engine paper rule on passing TDs, interceptions and combined yards",c1,BOTH,17,4,17,4,0.00933,0.46146
+"Engine paper rule on passing TDs, interceptions and combined yards",c1,PRICE ONLY,17,4,17,4,0.00933,0.46146
+"Engine paper rule on passing TDs, interceptions and combined yards",c1,MODEL ONLY,85,9,85,9,-0.01486,0.50045
+"Engine paper rule on passing TDs, interceptions and combined yards",c1,NEITHER,45,9,45,9,-0.01666,0.50369
+Model at 55%+ (props mix rule),c1,BOTH,391,11,391,11,0.00893,0.49952
+Model at 55%+ (props mix rule),c1,PRICE ONLY,396,11,396,11,0.00893,0.50093
+Model at 55%+ (props mix rule),c1,MODEL ONLY,3102,11,3102,11,-0.01444,0.52991
+Model at 55%+ (props mix rule),c1,NEITHER,2180,11,2180,11,-0.02233,0.56859
+K: model at 55%+ and the price beats fair,c1,BOTH,184,11,184,11,0.00889,0.51029
+K: model at 55%+ and the price beats fair,c1,PRICE ONLY,188,11,188,11,0.00891,0.51209
+K: model at 55%+ and the price beats fair,c1,MODEL ONLY,274,11,274,11,0.00365,0.51965
+K: model at 55%+ and the price beats fair,c1,NEITHER,149,11,149,11,0.00322,0.52381
+Mo: model at 55%+ and above the price,c1,BOTH,391,11,391,11,0.00893,0.49952
+Mo: model at 55%+ and above the price,c1,PRICE ONLY,391,11,391,11,0.00893,0.49952
+Mo: model at 55%+ and above the price,c1,MODEL ONLY,3102,11,3102,11,-0.01444,0.52991
+Mo: model at 55%+ and above the price,c1,NEITHER,1574,11,1574,11,-0.01861,0.54210
+"Market EV M1: any better price, two or more other books",c1,BOTH,348,11,348,11,0.00690,0.46966
+"Market EV M1: any better price, two or more other books",c1,MODEL ONLY,3215,11,3215,11,-0.01378,0.50015
+"Screener: one or more signals, none against",c1,BOTH,84,11,84,11,0.00802,0.53457
+"Screener: one or more signals, none against",c1,MODEL ONLY,1197,11,1197,11,-0.02322,0.54587
+"Screener: two or more signals, none against",c1,BOTH,67,11,67,11,0.00827,0.53557
+"Screener: two or more signals, none against",c1,MODEL ONLY,844,11,844,11,-0.02243,0.54945
+Screener: the 3 strongest each week,c1,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,c1,MODEL ONLY,30,11,30,11,-0.02321,0.58818
+Screener: the 5 strongest each week,c1,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,c1,MODEL ONLY,46,11,46,11,-0.02153,0.58001
+Screener: the 10 strongest each week,c1,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,c1,MODEL ONLY,97,11,97,11,-0.02213,0.56462
+Screener: the 20 strongest each week,c1,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,c1,MODEL ONLY,186,11,186,11,-0.02198,0.55986
+Fair-price flags: Novig 3%+ better than two or more books,c1,BOTH,6,3,6,3,0.01960,0.44707
+Fair-price flags: Novig 3%+ better than two or more books,c1,MODEL ONLY,6,3,6,3,0.01960,0.44707
+Teammate out: overs for the players left,c1,BOTH,12,7,12,7,0.00914,0.46936
+Teammate out: overs for the players left,c1,MODEL ONLY,67,11,67,11,-0.01165,0.47773
+All props,c2,BOTH,677,11,677,11,0.00903,0.47673
+All props,c2,MODEL ONLY,3894,11,3894,11,-0.01121,0.49063
+Unders only (2024 exploration),c2,BOTH,482,11,482,11,0.00826,0.48922
+Unders only (2024 exploration),c2,MODEL ONLY,2675,11,2675,11,-0.01117,0.49518
+Overs only,c2,BOTH,199,11,199,11,0.01085,0.44624
+Overs only,c2,MODEL ONLY,1241,11,1241,11,-0.01110,0.47971
+H1: under at the highest line when books differ,c2,BOTH,74,10,74,10,0.00728,0.52904
+H1: under at the highest line when books differ,c2,MODEL ONLY,558,11,558,11,-0.01479,0.53053
+R1: H1 with 3+ books,c2,BOTH,2,2,2,2,0.00446,0.53051
+R1: H1 with 3+ books,c2,MODEL ONLY,52,4,52,4,-0.01624,0.53507
+R2: H1 priced below -120,c2,BOTH,2,2,2,2,0.00410,0.56133
+R2: H1 priced below -120,c2,MODEL ONLY,56,11,56,11,-0.02505,0.59656
+"R3: H1, high line at BetRivers or BetMGM",c2,BOTH,0,0,0,0,,
+"R3: H1, high line at BetRivers or BetMGM",c2,MODEL ONLY,18,3,18,3,-0.02464,0.55186
+"D2: under at the higher of DraftKings and FanDuel, below -120",c2,BOTH,1,1,1,1,0.00156,0.56710
+"D2: under at the higher of DraftKings and FanDuel, below -120",c2,MODEL ONLY,43,11,43,11,-0.02458,0.60234
+"P1: DraftKings has the highest line, 10%+ above the projection",c2,BOTH,25,9,25,9,0.00641,0.53156
+"P1: DraftKings has the highest line, 10%+ above the projection",c2,MODEL ONLY,112,11,112,11,-0.01300,0.53869
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",c2,BOTH,25,9,25,9,0.00641,0.53156
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",c2,MODEL ONLY,107,11,107,11,-0.01245,0.53834
+Projection 5%+ from the line,c2,BOTH,312,11,312,11,0.00889,0.49051
+Projection 5%+ from the line,c2,MODEL ONLY,2456,11,2456,11,-0.01612,0.53497
+Projection 10%+ from the line,c2,BOTH,232,11,232,11,0.00920,0.48933
+Projection 10%+ from the line,c2,MODEL ONLY,2035,11,2035,11,-0.01742,0.54260
+Projection 20%+ from the line,c2,BOTH,153,10,153,10,0.01028,0.48700
+Projection 20%+ from the line,c2,MODEL ONLY,1352,11,1352,11,-0.01734,0.54436
+Projection 30%+ from the line,c2,BOTH,95,10,95,10,0.01193,0.48515
+Projection 30%+ from the line,c2,MODEL ONLY,910,11,910,11,-0.01758,0.54649
+Player simulator 5+ points from DraftKings,c2,BOTH,180,11,180,11,0.00881,0.50115
+Player simulator 5+ points from DraftKings,c2,MODEL ONLY,1513,11,1513,11,-0.01500,0.51980
+S1 (V1): all four votes,c2,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1): all four votes,c2,MODEL ONLY,23,9,23,9,-0.02530,0.61037
+"S1 V2: three votes, none against",c2,BOTH,31,11,31,11,0.01251,0.53909
+"S1 V2: three votes, none against",c2,MODEL ONLY,304,11,304,11,-0.02190,0.56240
+"S1 V3: books, projection, simulator agree, price neutral",c2,BOTH,24,10,24,10,0.01490,0.53014
+"S1 V3: books, projection, simulator agree, price neutral",c2,MODEL ONLY,132,11,132,11,-0.01234,0.53018
+"S1 V4: projection, simulator, price agree, books level",c2,BOTH,5,3,5,3,0.00483,0.56206
+"S1 V4: projection, simulator, price agree, books level",c2,MODEL ONLY,137,11,137,11,-0.03066,0.58240
+S1 V5: projection 15%,c2,BOTH,0,0,0,0,,
+S1 V5: projection 15%,c2,MODEL ONLY,17,8,17,8,-0.02949,0.61865
+S1 V6: simulator 8 points,c2,BOTH,1,1,1,1,0.00444,0.61089
+S1 V6: simulator 8 points,c2,MODEL ONLY,21,9,21,9,-0.02422,0.60893
+S1 V7: price below -110,c2,BOTH,22,9,22,9,0.01580,0.53509
+S1 V7: price below -110,c2,MODEL ONLY,143,11,143,11,-0.01480,0.54390
+S1 V8: price below -130,c2,BOTH,1,1,1,1,0.00444,0.61089
+S1 V8: price below -130,c2,MODEL ONLY,21,9,21,9,-0.02638,0.61540
+S1 V9: DraftKings against FanDuel only,c2,BOTH,1,1,1,1,0.00444,0.61089
+S1 V9: DraftKings against FanDuel only,c2,MODEL ONLY,21,9,21,9,-0.02504,0.61147
+S1 V10: unders only,c2,BOTH,1,1,1,1,0.00444,0.61089
+S1 V10: unders only,c2,MODEL ONLY,20,9,20,9,-0.02409,0.60674
+"S1 V11: V2, unders only",c2,BOTH,28,10,28,10,0.00609,0.54012
+"S1 V11: V2, unders only",c2,MODEL ONLY,225,11,225,11,-0.02056,0.56311
+S1 V12: price no worse than -120,c2,BOTH,24,10,24,10,0.01490,0.53014
+S1 V12: price no worse than -120,c2,MODEL ONLY,132,11,132,11,-0.01234,0.53018
+S1 V13: any price,c2,BOTH,25,10,25,10,0.01448,0.53337
+S1 V13: any price,c2,MODEL ONLY,155,11,155,11,-0.01426,0.54208
+P1 at any venue posting DraftKings' line,c2,BOTH,29,10,29,10,0.00667,0.52741
+P1 at any venue posting DraftKings' line,c2,MODEL ONLY,112,11,112,11,-0.00986,0.53586
+D1 at any venue posting DraftKings' line,c2,BOTH,29,10,29,10,0.00667,0.52741
+D1 at any venue posting DraftKings' line,c2,MODEL ONLY,107,11,107,11,-0.00978,0.53598
+S1 (V1) at any venue posting DraftKings' line,c2,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1) at any venue posting DraftKings' line,c2,MODEL ONLY,25,9,25,9,-0.01809,0.60145
+E1: Kalshi 3+ points above DraftKings,c2,BOTH,53,10,53,10,0.00681,0.51192
+E1: Kalshi 3+ points above DraftKings,c2,MODEL ONLY,80,11,80,11,0.00221,0.52239
+E2: BettorEdge 3+ points above DraftKings,c2,BOTH,42,10,42,10,0.00691,0.51132
+E2: BettorEdge 3+ points above DraftKings,c2,MODEL ONLY,65,10,65,10,0.00211,0.52729
+ProphetX 3+ points above DraftKings,c2,BOTH,30,9,30,9,0.00826,0.51442
+ProphetX 3+ points above DraftKings,c2,MODEL ONLY,57,10,57,10,0.00121,0.52750
+N1 as a bet: Novig 3+ points above DraftKings,c2,BOTH,13,3,13,3,0.00987,0.54154
+N1 as a bet: Novig 3+ points above DraftKings,c2,MODEL ONLY,21,4,21,4,0.00368,0.54446
+Market EV M2: 3%+ better than the other books' fair price,c2,BOTH,33,10,33,10,0.02157,0.47324
+Market EV M2: 3%+ better than the other books' fair price,c2,MODEL ONLY,34,10,34,10,0.02092,0.47334
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",c2,BOTH,29,10,29,10,0.02122,0.47637
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",c2,MODEL ONLY,29,10,29,10,0.02122,0.47637
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",c2,BOTH,3,3,3,3,0.01684,0.43889
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",c2,MODEL ONLY,3,3,3,3,0.01684,0.43889
+T1: the model sees 3%+,c2,BOTH,615,11,615,11,0.00927,0.47593
+T1: the model sees 3%+,c2,PRICE ONLY,615,11,615,11,0.00927,0.47593
+T1: the model sees 3%+,c2,MODEL ONLY,3432,11,3432,11,-0.01089,0.48866
+T1: the model sees 3%+,c2,NEITHER,1708,11,1708,11,-0.01491,0.50253
+TO: outlier price and the model sees 3%+,c2,BOTH,27,10,27,10,0.02186,0.47602
+TO: outlier price and the model sees 3%+,c2,PRICE ONLY,27,10,27,10,0.02186,0.47602
+TO: outlier price and the model sees 3%+,c2,MODEL ONLY,27,10,27,10,0.02186,0.47602
+TO: outlier price and the model sees 3%+,c2,NEITHER,16,9,16,9,0.02144,0.48376
+Engine paper rule: model 3+ points above the cost,c2,BOTH,558,11,558,11,0.00926,0.47563
+Engine paper rule: model 3+ points above the cost,c2,PRICE ONLY,558,11,558,11,0.00926,0.47563
+Engine paper rule: model 3+ points above the cost,c2,MODEL ONLY,3007,11,3007,11,-0.01068,0.48913
+Engine paper rule: model 3+ points above the cost,c2,NEITHER,1504,11,1504,11,-0.01478,0.50353
+Engine paper rule at Novig only,c2,BOTH,109,4,109,4,0.01119,0.46111
+Engine paper rule at Novig only,c2,PRICE ONLY,109,4,109,4,0.01119,0.46111
+Engine paper rule at Novig only,c2,MODEL ONLY,376,4,376,4,-0.00742,0.48650
+Engine paper rule at Novig only,c2,NEITHER,186,4,186,4,-0.01195,0.49406
+"Engine paper rule on passing TDs, interceptions and combined yards",c2,BOTH,17,3,17,3,0.00977,0.47934
+"Engine paper rule on passing TDs, interceptions and combined yards",c2,PRICE ONLY,17,3,17,3,0.00977,0.47934
+"Engine paper rule on passing TDs, interceptions and combined yards",c2,MODEL ONLY,94,9,94,9,-0.01569,0.50852
+"Engine paper rule on passing TDs, interceptions and combined yards",c2,NEITHER,49,9,49,9,-0.01764,0.51225
+Model at 55%+ (props mix rule),c2,BOTH,398,11,398,11,0.00926,0.49907
+Model at 55%+ (props mix rule),c2,PRICE ONLY,403,11,403,11,0.00919,0.50037
+Model at 55%+ (props mix rule),c2,MODEL ONLY,3108,11,3108,11,-0.01419,0.52823
+Model at 55%+ (props mix rule),c2,NEITHER,2171,11,2171,11,-0.02210,0.56793
+K: model at 55%+ and the price beats fair,c2,BOTH,189,11,189,11,0.00879,0.50939
+K: model at 55%+ and the price beats fair,c2,PRICE ONLY,193,11,193,11,0.00870,0.51097
+K: model at 55%+ and the price beats fair,c2,MODEL ONLY,277,11,277,11,0.00375,0.51751
+K: model at 55%+ and the price beats fair,c2,NEITHER,149,11,149,11,0.00319,0.52229
+Mo: model at 55%+ and above the price,c2,BOTH,398,11,398,11,0.00926,0.49907
+Mo: model at 55%+ and above the price,c2,PRICE ONLY,398,11,398,11,0.00926,0.49907
+Mo: model at 55%+ and above the price,c2,MODEL ONLY,3108,11,3108,11,-0.01419,0.52823
+Mo: model at 55%+ and above the price,c2,NEITHER,1562,11,1562,11,-0.01838,0.54093
+"Market EV M1: any better price, two or more other books",c2,BOTH,355,11,355,11,0.00688,0.46881
+"Market EV M1: any better price, two or more other books",c2,MODEL ONLY,3237,11,3237,11,-0.01371,0.49747
+"Screener: one or more signals, none against",c2,BOTH,87,11,87,11,0.00999,0.53455
+"Screener: one or more signals, none against",c2,MODEL ONLY,1204,11,1204,11,-0.02307,0.54579
+"Screener: two or more signals, none against",c2,BOTH,71,11,71,11,0.01071,0.53541
+"Screener: two or more signals, none against",c2,MODEL ONLY,857,11,857,11,-0.02212,0.54898
+Screener: the 3 strongest each week,c2,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,c2,MODEL ONLY,30,11,30,11,-0.02321,0.58818
+Screener: the 5 strongest each week,c2,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,c2,MODEL ONLY,47,11,47,11,-0.02196,0.58095
+Screener: the 10 strongest each week,c2,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,c2,MODEL ONLY,97,11,97,11,-0.02247,0.56486
+Screener: the 20 strongest each week,c2,BOTH,19,11,19,11,0.00835,0.53883
+Screener: the 20 strongest each week,c2,MODEL ONLY,188,11,188,11,-0.02182,0.55951
+Fair-price flags: Novig 3%+ better than two or more books,c2,BOTH,6,3,6,3,0.01960,0.44707
+Fair-price flags: Novig 3%+ better than two or more books,c2,MODEL ONLY,6,3,6,3,0.01960,0.44707
+Teammate out: overs for the players left,c2,BOTH,10,7,10,7,0.00955,0.47250
+Teammate out: overs for the players left,c2,MODEL ONLY,69,11,69,11,-0.01310,0.48593
+All props,c3,BOTH,670,11,670,11,0.00884,0.47667
+All props,c3,MODEL ONLY,3877,11,3877,11,-0.01131,0.49383
+Unders only (2024 exploration),c3,BOTH,469,11,469,11,0.00835,0.48932
+Unders only (2024 exploration),c3,MODEL ONLY,2658,11,2658,11,-0.01130,0.49920
+Overs only,c3,BOTH,202,11,202,11,0.00996,0.44705
+Overs only,c3,MODEL ONLY,1243,11,1243,11,-0.01112,0.48104
+H1: under at the highest line when books differ,c3,BOTH,72,10,72,10,0.00728,0.52906
+H1: under at the highest line when books differ,c3,MODEL ONLY,560,11,560,11,-0.01489,0.53053
+R1: H1 with 3+ books,c3,BOTH,2,2,2,2,0.00446,0.53051
+R1: H1 with 3+ books,c3,MODEL ONLY,55,4,55,4,-0.01632,0.53538
+R2: H1 priced below -120,c3,BOTH,2,2,2,2,0.00410,0.56133
+R2: H1 priced below -120,c3,MODEL ONLY,49,11,49,11,-0.02482,0.59464
+"R3: H1, high line at BetRivers or BetMGM",c3,BOTH,0,0,0,0,,
+"R3: H1, high line at BetRivers or BetMGM",c3,MODEL ONLY,21,4,21,4,-0.02300,0.54994
+"D2: under at the higher of DraftKings and FanDuel, below -120",c3,BOTH,1,1,1,1,0.00156,0.56710
+"D2: under at the higher of DraftKings and FanDuel, below -120",c3,MODEL ONLY,37,10,37,10,-0.02371,0.59945
+"P1: DraftKings has the highest line, 10%+ above the projection",c3,BOTH,24,9,24,9,0.00665,0.53161
+"P1: DraftKings has the highest line, 10%+ above the projection",c3,MODEL ONLY,108,11,108,11,-0.01241,0.53816
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",c3,BOTH,24,9,24,9,0.00665,0.53161
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",c3,MODEL ONLY,103,11,103,11,-0.01181,0.53778
+Projection 5%+ from the line,c3,BOTH,302,11,302,11,0.00812,0.48956
+Projection 5%+ from the line,c3,MODEL ONLY,2403,11,2403,11,-0.01624,0.53616
+Projection 10%+ from the line,c3,BOTH,223,10,223,10,0.00833,0.48958
+Projection 10%+ from the line,c3,MODEL ONLY,1998,11,1998,11,-0.01754,0.54343
+Projection 20%+ from the line,c3,BOTH,145,10,145,10,0.00894,0.48599
+Projection 20%+ from the line,c3,MODEL ONLY,1343,11,1343,11,-0.01780,0.54644
+Projection 30%+ from the line,c3,BOTH,92,10,92,10,0.01005,0.48265
+Projection 30%+ from the line,c3,MODEL ONLY,904,11,904,11,-0.01812,0.54736
+Player simulator 5+ points from DraftKings,c3,BOTH,176,11,176,11,0.00781,0.49920
+Player simulator 5+ points from DraftKings,c3,MODEL ONLY,1488,11,1488,11,-0.01515,0.52017
+S1 (V1): all four votes,c3,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1): all four votes,c3,MODEL ONLY,22,9,22,9,-0.02467,0.61115
+"S1 V2: three votes, none against",c3,BOTH,28,10,28,10,0.00766,0.53823
+"S1 V2: three votes, none against",c3,MODEL ONLY,305,11,305,11,-0.02234,0.56310
+"S1 V3: books, projection, simulator agree, price neutral",c3,BOTH,22,10,22,10,0.00840,0.52943
+"S1 V3: books, projection, simulator agree, price neutral",c3,MODEL ONLY,131,11,131,11,-0.01393,0.53008
+"S1 V4: projection, simulator, price agree, books level",c3,BOTH,4,2,4,2,0.00591,0.56127
+"S1 V4: projection, simulator, price agree, books level",c3,MODEL ONLY,140,11,140,11,-0.02999,0.58358
+S1 V5: projection 15%,c3,BOTH,0,0,0,0,,
+S1 V5: projection 15%,c3,MODEL ONLY,16,8,16,8,-0.02888,0.62024
+S1 V6: simulator 8 points,c3,BOTH,1,1,1,1,0.00444,0.61089
+S1 V6: simulator 8 points,c3,MODEL ONLY,20,9,20,9,-0.02482,0.60891
+S1 V7: price below -110,c3,BOTH,20,9,20,9,0.00874,0.53480
+S1 V7: price below -110,c3,MODEL ONLY,141,11,141,11,-0.01614,0.54355
+S1 V8: price below -130,c3,BOTH,1,1,1,1,0.00444,0.61089
+S1 V8: price below -130,c3,MODEL ONLY,20,9,20,9,-0.02575,0.61651
+S1 V9: DraftKings against FanDuel only,c3,BOTH,1,1,1,1,0.00444,0.61089
+S1 V9: DraftKings against FanDuel only,c3,MODEL ONLY,20,9,20,9,-0.02434,0.61239
+S1 V10: unders only,c3,BOTH,1,1,1,1,0.00444,0.61089
+S1 V10: unders only,c3,MODEL ONLY,19,9,19,9,-0.02330,0.60745
+"S1 V11: V2, unders only",c3,BOTH,26,9,26,9,0.00652,0.53952
+"S1 V11: V2, unders only",c3,MODEL ONLY,225,11,225,11,-0.02053,0.56418
+S1 V12: price no worse than -120,c3,BOTH,22,10,22,10,0.00840,0.52943
+S1 V12: price no worse than -120,c3,MODEL ONLY,131,11,131,11,-0.01393,0.53008
+S1 V13: any price,c3,BOTH,23,10,23,10,0.00823,0.53297
+S1 V13: any price,c3,MODEL ONLY,153,11,153,11,-0.01548,0.54174
+P1 at any venue posting DraftKings' line,c3,BOTH,28,10,28,10,0.00688,0.52730
+P1 at any venue posting DraftKings' line,c3,MODEL ONLY,108,11,108,11,-0.00923,0.53530
+D1 at any venue posting DraftKings' line,c3,BOTH,28,10,28,10,0.00688,0.52730
+D1 at any venue posting DraftKings' line,c3,MODEL ONLY,103,11,103,11,-0.00912,0.53540
+S1 (V1) at any venue posting DraftKings' line,c3,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1) at any venue posting DraftKings' line,c3,MODEL ONLY,24,9,24,9,-0.01750,0.60210
+E1: Kalshi 3+ points above DraftKings,c3,BOTH,52,10,52,10,0.00690,0.51211
+E1: Kalshi 3+ points above DraftKings,c3,MODEL ONLY,80,11,80,11,0.00210,0.52456
+E2: BettorEdge 3+ points above DraftKings,c3,BOTH,42,10,42,10,0.00691,0.51132
+E2: BettorEdge 3+ points above DraftKings,c3,MODEL ONLY,67,10,67,10,0.00191,0.52972
+ProphetX 3+ points above DraftKings,c3,BOTH,30,9,30,9,0.00826,0.51442
+ProphetX 3+ points above DraftKings,c3,MODEL ONLY,58,10,58,10,0.00119,0.52845
+N1 as a bet: Novig 3+ points above DraftKings,c3,BOTH,13,3,13,3,0.00987,0.54154
+N1 as a bet: Novig 3+ points above DraftKings,c3,MODEL ONLY,20,4,20,4,0.00404,0.54572
+Market EV M2: 3%+ better than the other books' fair price,c3,BOTH,33,10,33,10,0.02142,0.47424
+Market EV M2: 3%+ better than the other books' fair price,c3,MODEL ONLY,34,10,34,10,0.02077,0.47431
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",c3,BOTH,29,10,29,10,0.02104,0.47751
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",c3,MODEL ONLY,29,10,29,10,0.02104,0.47751
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",c3,BOTH,3,3,3,3,0.01684,0.43889
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",c3,MODEL ONLY,3,3,3,3,0.01684,0.43889
+T1: the model sees 3%+,c3,BOTH,614,11,614,11,0.00879,0.47617
+T1: the model sees 3%+,c3,PRICE ONLY,614,11,614,11,0.00879,0.47617
+T1: the model sees 3%+,c3,MODEL ONLY,3407,11,3407,11,-0.01100,0.49155
+T1: the model sees 3%+,c3,NEITHER,1707,11,1707,11,-0.01531,0.50452
+TO: outlier price and the model sees 3%+,c3,BOTH,28,10,28,10,0.02124,0.47568
+TO: outlier price and the model sees 3%+,c3,PRICE ONLY,28,10,28,10,0.02124,0.47568
+TO: outlier price and the model sees 3%+,c3,MODEL ONLY,28,10,28,10,0.02124,0.47568
+TO: outlier price and the model sees 3%+,c3,NEITHER,17,9,17,9,0.02125,0.48706
+Engine paper rule: model 3+ points above the cost,c3,BOTH,536,11,536,11,0.00900,0.47520
+Engine paper rule: model 3+ points above the cost,c3,PRICE ONLY,536,11,536,11,0.00900,0.47520
+Engine paper rule: model 3+ points above the cost,c3,MODEL ONLY,2965,11,2965,11,-0.01090,0.49117
+Engine paper rule: model 3+ points above the cost,c3,NEITHER,1482,11,1482,11,-0.01508,0.50514
+Engine paper rule at Novig only,c3,BOTH,101,4,101,4,0.01029,0.46207
+Engine paper rule at Novig only,c3,PRICE ONLY,101,4,101,4,0.01029,0.46207
+Engine paper rule at Novig only,c3,MODEL ONLY,376,4,376,4,-0.00807,0.48812
+Engine paper rule at Novig only,c3,NEITHER,188,4,188,4,-0.01263,0.49699
+"Engine paper rule on passing TDs, interceptions and combined yards",c3,BOTH,15,3,15,3,0.01055,0.46359
+"Engine paper rule on passing TDs, interceptions and combined yards",c3,PRICE ONLY,15,3,15,3,0.01055,0.46359
+"Engine paper rule on passing TDs, interceptions and combined yards",c3,MODEL ONLY,84,9,84,9,-0.01533,0.50252
+"Engine paper rule on passing TDs, interceptions and combined yards",c3,NEITHER,41,9,41,9,-0.01717,0.50428
+Model at 55%+ (props mix rule),c3,BOTH,393,11,393,11,0.00881,0.49932
+Model at 55%+ (props mix rule),c3,PRICE ONLY,401,11,401,11,0.00875,0.50132
+Model at 55%+ (props mix rule),c3,MODEL ONLY,3101,11,3101,11,-0.01455,0.52962
+Model at 55%+ (props mix rule),c3,NEITHER,2166,11,2166,11,-0.02219,0.56854
+K: model at 55%+ and the price beats fair,c3,BOTH,195,11,195,11,0.00885,0.50708
+K: model at 55%+ and the price beats fair,c3,PRICE ONLY,201,11,201,11,0.00880,0.50968
+K: model at 55%+ and the price beats fair,c3,MODEL ONLY,286,11,286,11,0.00370,0.51726
+K: model at 55%+ and the price beats fair,c3,NEITHER,156,11,156,11,0.00314,0.52134
+Mo: model at 55%+ and above the price,c3,BOTH,393,11,393,11,0.00881,0.49932
+Mo: model at 55%+ and above the price,c3,PRICE ONLY,393,11,393,11,0.00881,0.49932
+Mo: model at 55%+ and above the price,c3,MODEL ONLY,3101,11,3101,11,-0.01455,0.52962
+Mo: model at 55%+ and above the price,c3,NEITHER,1565,11,1565,11,-0.01860,0.54212
+"Market EV M1: any better price, two or more other books",c3,BOTH,344,11,344,11,0.00707,0.46916
+"Market EV M1: any better price, two or more other books",c3,MODEL ONLY,3222,11,3222,11,-0.01386,0.49910
+"Screener: one or more signals, none against",c3,BOTH,80,11,80,11,0.00818,0.53418
+"Screener: one or more signals, none against",c3,MODEL ONLY,1177,11,1177,11,-0.02331,0.54629
+"Screener: two or more signals, none against",c3,BOTH,64,11,64,11,0.00853,0.53504
+"Screener: two or more signals, none against",c3,MODEL ONLY,840,11,840,11,-0.02258,0.54999
+Screener: the 3 strongest each week,c3,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,c3,MODEL ONLY,30,11,30,11,-0.02331,0.58921
+Screener: the 5 strongest each week,c3,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,c3,MODEL ONLY,46,11,46,11,-0.02159,0.58068
+Screener: the 10 strongest each week,c3,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,c3,MODEL ONLY,97,11,97,11,-0.02198,0.56496
+Screener: the 20 strongest each week,c3,BOTH,17,10,17,10,0.00927,0.53776
+Screener: the 20 strongest each week,c3,MODEL ONLY,184,11,184,11,-0.02154,0.56000
+Fair-price flags: Novig 3%+ better than two or more books,c3,BOTH,6,3,6,3,0.01960,0.44707
+Fair-price flags: Novig 3%+ better than two or more books,c3,MODEL ONLY,6,3,6,3,0.01960,0.44707
+Teammate out: overs for the players left,c3,BOTH,12,7,12,7,0.00914,0.46936
+Teammate out: overs for the players left,c3,MODEL ONLY,72,11,72,11,-0.01281,0.48533
+All props,c6,BOTH,669,11,669,11,0.00908,0.47634
+All props,c6,MODEL ONLY,3848,11,3848,11,-0.01098,0.49186
+Unders only (2024 exploration),c6,BOTH,473,11,473,11,0.00833,0.48881
+Unders only (2024 exploration),c6,MODEL ONLY,2623,11,2623,11,-0.01090,0.49736
+Overs only,c6,BOTH,200,11,200,11,0.01081,0.44628
+Overs only,c6,MODEL ONLY,1243,11,1243,11,-0.01092,0.47976
+H1: under at the highest line when books differ,c6,BOTH,69,10,69,10,0.00729,0.52900
+H1: under at the highest line when books differ,c6,MODEL ONLY,541,11,541,11,-0.01499,0.53053
+R1: H1 with 3+ books,c6,BOTH,2,2,2,2,0.00446,0.53051
+R1: H1 with 3+ books,c6,MODEL ONLY,48,4,48,4,-0.01563,0.53353
+R2: H1 priced below -120,c6,BOTH,2,2,2,2,0.00410,0.56133
+R2: H1 priced below -120,c6,MODEL ONLY,54,11,54,11,-0.02429,0.59532
+"R3: H1, high line at BetRivers or BetMGM",c6,BOTH,0,0,0,0,,
+"R3: H1, high line at BetRivers or BetMGM",c6,MODEL ONLY,17,3,17,3,-0.02270,0.54689
+"D2: under at the higher of DraftKings and FanDuel, below -120",c6,BOTH,1,1,1,1,0.00156,0.56710
+"D2: under at the higher of DraftKings and FanDuel, below -120",c6,MODEL ONLY,42,11,42,11,-0.02416,0.60182
+"P1: DraftKings has the highest line, 10%+ above the projection",c6,BOTH,24,9,24,9,0.00665,0.53161
+"P1: DraftKings has the highest line, 10%+ above the projection",c6,MODEL ONLY,107,11,107,11,-0.01281,0.53824
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",c6,BOTH,24,9,24,9,0.00665,0.53161
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",c6,MODEL ONLY,102,11,102,11,-0.01222,0.53785
+Projection 5%+ from the line,c6,BOTH,310,11,310,11,0.00868,0.49009
+Projection 5%+ from the line,c6,MODEL ONLY,2448,11,2448,11,-0.01602,0.53519
+Projection 10%+ from the line,c6,BOTH,233,11,233,11,0.00906,0.49008
+Projection 10%+ from the line,c6,MODEL ONLY,2033,11,2033,11,-0.01728,0.54229
+Projection 20%+ from the line,c6,BOTH,153,10,153,10,0.01004,0.48764
+Projection 20%+ from the line,c6,MODEL ONLY,1351,11,1351,11,-0.01731,0.54344
+Projection 30%+ from the line,c6,BOTH,98,10,98,10,0.01169,0.48524
+Projection 30%+ from the line,c6,MODEL ONLY,908,11,908,11,-0.01731,0.54407
+Player simulator 5+ points from DraftKings,c6,BOTH,178,11,178,11,0.00878,0.49990
+Player simulator 5+ points from DraftKings,c6,MODEL ONLY,1516,11,1516,11,-0.01500,0.51971
+S1 (V1): all four votes,c6,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1): all four votes,c6,MODEL ONLY,22,9,22,9,-0.02454,0.60974
+"S1 V2: three votes, none against",c6,BOTH,30,11,30,11,0.01291,0.53937
+"S1 V2: three votes, none against",c6,MODEL ONLY,306,11,306,11,-0.02189,0.56266
+"S1 V3: books, projection, simulator agree, price neutral",c6,BOTH,23,10,23,10,0.01552,0.53013
+"S1 V3: books, projection, simulator agree, price neutral",c6,MODEL ONLY,131,11,131,11,-0.01250,0.53007
+"S1 V4: projection, simulator, price agree, books level",c6,BOTH,5,3,5,3,0.00483,0.56206
+"S1 V4: projection, simulator, price agree, books level",c6,MODEL ONLY,141,11,141,11,-0.03032,0.58270
+S1 V5: projection 15%,c6,BOTH,0,0,0,0,,
+S1 V5: projection 15%,c6,MODEL ONLY,16,8,16,8,-0.02869,0.61831
+S1 V6: simulator 8 points,c6,BOTH,1,1,1,1,0.00444,0.61089
+S1 V6: simulator 8 points,c6,MODEL ONLY,21,9,21,9,-0.02422,0.60893
+S1 V7: price below -110,c6,BOTH,21,9,21,9,0.01652,0.53531
+S1 V7: price below -110,c6,MODEL ONLY,140,11,140,11,-0.01478,0.54349
+S1 V8: price below -130,c6,BOTH,1,1,1,1,0.00444,0.61089
+S1 V8: price below -130,c6,MODEL ONLY,20,9,20,9,-0.02560,0.61497
+S1 V9: DraftKings against FanDuel only,c6,BOTH,1,1,1,1,0.00444,0.61089
+S1 V9: DraftKings against FanDuel only,c6,MODEL ONLY,20,9,20,9,-0.02419,0.61084
+S1 V10: unders only,c6,BOTH,1,1,1,1,0.00444,0.61089
+S1 V10: unders only,c6,MODEL ONLY,19,9,19,9,-0.02314,0.60582
+"S1 V11: V2, unders only",c6,BOTH,27,10,27,10,0.00630,0.54047
+"S1 V11: V2, unders only",c6,MODEL ONLY,224,11,224,11,-0.02048,0.56369
+S1 V12: price no worse than -120,c6,BOTH,23,10,23,10,0.01552,0.53013
+S1 V12: price no worse than -120,c6,MODEL ONLY,131,11,131,11,-0.01250,0.53007
+S1 V13: any price,c6,BOTH,24,10,24,10,0.01506,0.53349
+S1 V13: any price,c6,MODEL ONLY,153,11,153,11,-0.01423,0.54153
+P1 at any venue posting DraftKings' line,c6,BOTH,28,10,28,10,0.00688,0.52730
+P1 at any venue posting DraftKings' line,c6,MODEL ONLY,107,11,107,11,-0.00958,0.53535
+D1 at any venue posting DraftKings' line,c6,BOTH,28,10,28,10,0.00688,0.52730
+D1 at any venue posting DraftKings' line,c6,MODEL ONLY,102,11,102,11,-0.00949,0.53545
+S1 (V1) at any venue posting DraftKings' line,c6,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1) at any venue posting DraftKings' line,c6,MODEL ONLY,24,9,24,9,-0.01737,0.60081
+E1: Kalshi 3+ points above DraftKings,c6,BOTH,52,10,52,10,0.00679,0.51287
+E1: Kalshi 3+ points above DraftKings,c6,MODEL ONLY,80,11,80,11,0.00210,0.52456
+E2: BettorEdge 3+ points above DraftKings,c6,BOTH,41,10,41,10,0.00689,0.51250
+E2: BettorEdge 3+ points above DraftKings,c6,MODEL ONLY,65,10,65,10,0.00197,0.52996
+ProphetX 3+ points above DraftKings,c6,BOTH,29,9,29,9,0.00828,0.51620
+ProphetX 3+ points above DraftKings,c6,MODEL ONLY,56,10,56,10,0.00115,0.52883
+N1 as a bet: Novig 3+ points above DraftKings,c6,BOTH,13,3,13,3,0.00987,0.54154
+N1 as a bet: Novig 3+ points above DraftKings,c6,MODEL ONLY,21,4,21,4,0.00368,0.54446
+Market EV M2: 3%+ better than the other books' fair price,c6,BOTH,30,10,30,10,0.02183,0.47163
+Market EV M2: 3%+ better than the other books' fair price,c6,MODEL ONLY,31,10,31,10,0.02111,0.47179
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",c6,BOTH,26,10,26,10,0.02148,0.47488
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",c6,MODEL ONLY,26,10,26,10,0.02148,0.47488
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",c6,BOTH,3,3,3,3,0.01684,0.43889
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",c6,MODEL ONLY,3,3,3,3,0.01684,0.43889
+T1: the model sees 3%+,c6,BOTH,613,11,613,11,0.00922,0.47611
+T1: the model sees 3%+,c6,PRICE ONLY,613,11,613,11,0.00922,0.47611
+T1: the model sees 3%+,c6,MODEL ONLY,3402,11,3402,11,-0.01069,0.48979
+T1: the model sees 3%+,c6,NEITHER,1698,11,1698,11,-0.01482,0.50253
+TO: outlier price and the model sees 3%+,c6,BOTH,25,10,25,10,0.02213,0.47463
+TO: outlier price and the model sees 3%+,c6,PRICE ONLY,25,10,25,10,0.02213,0.47463
+TO: outlier price and the model sees 3%+,c6,MODEL ONLY,25,10,25,10,0.02213,0.47463
+TO: outlier price and the model sees 3%+,c6,NEITHER,15,9,15,9,0.02167,0.48720
+Engine paper rule: model 3+ points above the cost,c6,BOTH,551,11,551,11,0.00931,0.47486
+Engine paper rule: model 3+ points above the cost,c6,PRICE ONLY,551,11,551,11,0.00931,0.47486
+Engine paper rule: model 3+ points above the cost,c6,MODEL ONLY,2946,11,2946,11,-0.01050,0.48973
+Engine paper rule: model 3+ points above the cost,c6,NEITHER,1481,11,1481,11,-0.01443,0.50211
+Engine paper rule at Novig only,c6,BOTH,106,4,106,4,0.01152,0.46037
+Engine paper rule at Novig only,c6,PRICE ONLY,106,4,106,4,0.01152,0.46037
+Engine paper rule at Novig only,c6,MODEL ONLY,381,4,381,4,-0.00750,0.48468
+Engine paper rule at Novig only,c6,NEITHER,184,4,184,4,-0.01179,0.48849
+"Engine paper rule on passing TDs, interceptions and combined yards",c6,BOTH,15,4,15,4,0.00936,0.47164
+"Engine paper rule on passing TDs, interceptions and combined yards",c6,PRICE ONLY,15,4,15,4,0.00936,0.47164
+"Engine paper rule on passing TDs, interceptions and combined yards",c6,MODEL ONLY,84,9,84,9,-0.01585,0.50347
+"Engine paper rule on passing TDs, interceptions and combined yards",c6,NEITHER,43,9,43,9,-0.01621,0.50355
+Model at 55%+ (props mix rule),c6,BOTH,403,11,403,11,0.00918,0.49842
+Model at 55%+ (props mix rule),c6,PRICE ONLY,408,11,408,11,0.00916,0.49961
+Model at 55%+ (props mix rule),c6,MODEL ONLY,3067,11,3067,11,-0.01403,0.52824
+Model at 55%+ (props mix rule),c6,NEITHER,2170,11,2170,11,-0.02210,0.56871
+K: model at 55%+ and the price beats fair,c6,BOTH,194,11,194,11,0.00849,0.51002
+K: model at 55%+ and the price beats fair,c6,PRICE ONLY,198,11,198,11,0.00850,0.51136
+K: model at 55%+ and the price beats fair,c6,MODEL ONLY,281,11,281,11,0.00373,0.51874
+K: model at 55%+ and the price beats fair,c6,NEITHER,155,11,155,11,0.00331,0.52263
+Mo: model at 55%+ and above the price,c6,BOTH,403,11,403,11,0.00918,0.49842
+Mo: model at 55%+ and above the price,c6,PRICE ONLY,403,11,403,11,0.00918,0.49842
+Mo: model at 55%+ and above the price,c6,MODEL ONLY,3067,11,3067,11,-0.01403,0.52824
+Mo: model at 55%+ and above the price,c6,NEITHER,1550,11,1550,11,-0.01815,0.54105
+"Market EV M1: any better price, two or more other books",c6,BOTH,345,11,345,11,0.00692,0.46823
+"Market EV M1: any better price, two or more other books",c6,MODEL ONLY,3196,11,3196,11,-0.01364,0.49810
+"Screener: one or more signals, none against",c6,BOTH,83,11,83,11,0.01002,0.53491
+"Screener: one or more signals, none against",c6,MODEL ONLY,1207,11,1207,11,-0.02323,0.54584
+"Screener: two or more signals, none against",c6,BOTH,67,11,67,11,0.01076,0.53580
+"Screener: two or more signals, none against",c6,MODEL ONLY,853,11,853,11,-0.02230,0.54924
+Screener: the 3 strongest each week,c6,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,c6,MODEL ONLY,30,11,30,11,-0.02321,0.58818
+Screener: the 5 strongest each week,c6,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,c6,MODEL ONLY,46,11,46,11,-0.02153,0.58001
+Screener: the 10 strongest each week,c6,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,c6,MODEL ONLY,97,11,97,11,-0.02213,0.56462
+Screener: the 20 strongest each week,c6,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,c6,MODEL ONLY,186,11,186,11,-0.02181,0.55965
+Fair-price flags: Novig 3%+ better than two or more books,c6,BOTH,6,3,6,3,0.01960,0.44707
+Fair-price flags: Novig 3%+ better than two or more books,c6,MODEL ONLY,6,3,6,3,0.01960,0.44707
+Teammate out: overs for the players left,c6,BOTH,10,7,10,7,0.00980,0.46497
+Teammate out: overs for the players left,c6,MODEL ONLY,66,11,66,11,-0.01328,0.48750
+All props,r_lgbm_tft,BOTH,669,11,669,11,0.00902,0.47563
+All props,r_lgbm_tft,MODEL ONLY,3833,11,3833,11,-0.01105,0.49199
+Unders only (2024 exploration),r_lgbm_tft,BOTH,460,11,460,11,0.00841,0.48942
+Unders only (2024 exploration),r_lgbm_tft,MODEL ONLY,2563,11,2563,11,-0.01101,0.49833
+Overs only,r_lgbm_tft,BOTH,216,11,216,11,0.01017,0.44623
+Overs only,r_lgbm_tft,MODEL ONLY,1295,11,1295,11,-0.01089,0.47913
+H1: under at the highest line when books differ,r_lgbm_tft,BOTH,65,10,65,10,0.00743,0.52873
+H1: under at the highest line when books differ,r_lgbm_tft,MODEL ONLY,526,11,526,11,-0.01498,0.53060
+R1: H1 with 3+ books,r_lgbm_tft,BOTH,2,2,2,2,0.00446,0.53051
+R1: H1 with 3+ books,r_lgbm_tft,MODEL ONLY,51,4,51,4,-0.01501,0.53135
+R2: H1 priced below -120,r_lgbm_tft,BOTH,2,2,2,2,0.00410,0.56133
+R2: H1 priced below -120,r_lgbm_tft,MODEL ONLY,49,11,49,11,-0.02367,0.59311
+"R3: H1, high line at BetRivers or BetMGM",r_lgbm_tft,BOTH,0,0,0,0,,
+"R3: H1, high line at BetRivers or BetMGM",r_lgbm_tft,MODEL ONLY,17,3,17,3,-0.02322,0.54689
+"D2: under at the higher of DraftKings and FanDuel, below -120",r_lgbm_tft,BOTH,1,1,1,1,0.00156,0.56710
+"D2: under at the higher of DraftKings and FanDuel, below -120",r_lgbm_tft,MODEL ONLY,38,10,38,10,-0.02347,0.59987
+"P1: DraftKings has the highest line, 10%+ above the projection",r_lgbm_tft,BOTH,23,9,23,9,0.00679,0.53146
+"P1: DraftKings has the highest line, 10%+ above the projection",r_lgbm_tft,MODEL ONLY,105,11,105,11,-0.01292,0.53826
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",r_lgbm_tft,BOTH,23,9,23,9,0.00679,0.53146
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",r_lgbm_tft,MODEL ONLY,100,11,100,11,-0.01232,0.53786
+Projection 5%+ from the line,r_lgbm_tft,BOTH,315,11,315,11,0.00841,0.48904
+Projection 5%+ from the line,r_lgbm_tft,MODEL ONLY,2434,11,2434,11,-0.01587,0.53464
+Projection 10%+ from the line,r_lgbm_tft,BOTH,234,11,234,11,0.00875,0.48991
+Projection 10%+ from the line,r_lgbm_tft,MODEL ONLY,2009,11,2009,11,-0.01716,0.54139
+Projection 20%+ from the line,r_lgbm_tft,BOTH,151,10,151,10,0.00979,0.48762
+Projection 20%+ from the line,r_lgbm_tft,MODEL ONLY,1339,11,1339,11,-0.01744,0.54534
+Projection 30%+ from the line,r_lgbm_tft,BOTH,94,10,94,10,0.01114,0.48394
+Projection 30%+ from the line,r_lgbm_tft,MODEL ONLY,900,11,900,11,-0.01780,0.54825
+Player simulator 5+ points from DraftKings,r_lgbm_tft,BOTH,178,11,178,11,0.00791,0.49926
+Player simulator 5+ points from DraftKings,r_lgbm_tft,MODEL ONLY,1490,11,1490,11,-0.01504,0.52025
+S1 (V1): all four votes,r_lgbm_tft,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1): all four votes,r_lgbm_tft,MODEL ONLY,22,9,22,9,-0.02454,0.60974
+"S1 V2: three votes, none against",r_lgbm_tft,BOTH,29,11,29,11,0.00741,0.53916
+"S1 V2: three votes, none against",r_lgbm_tft,MODEL ONLY,305,11,305,11,-0.02260,0.56296
+"S1 V3: books, projection, simulator agree, price neutral",r_lgbm_tft,BOTH,22,10,22,10,0.00840,0.52943
+"S1 V3: books, projection, simulator agree, price neutral",r_lgbm_tft,MODEL ONLY,128,11,128,11,-0.01380,0.52977
+"S1 V4: projection, simulator, price agree, books level",r_lgbm_tft,BOTH,5,3,5,3,0.00483,0.56206
+"S1 V4: projection, simulator, price agree, books level",r_lgbm_tft,MODEL ONLY,143,11,143,11,-0.03036,0.58267
+S1 V5: projection 15%,r_lgbm_tft,BOTH,0,0,0,0,,
+S1 V5: projection 15%,r_lgbm_tft,MODEL ONLY,16,8,16,8,-0.02869,0.61831
+S1 V6: simulator 8 points,r_lgbm_tft,BOTH,1,1,1,1,0.00444,0.61089
+S1 V6: simulator 8 points,r_lgbm_tft,MODEL ONLY,21,9,21,9,-0.02422,0.60893
+S1 V7: price below -110,r_lgbm_tft,BOTH,20,9,20,9,0.00874,0.53480
+S1 V7: price below -110,r_lgbm_tft,MODEL ONLY,137,11,137,11,-0.01598,0.54342
+S1 V8: price below -130,r_lgbm_tft,BOTH,1,1,1,1,0.00444,0.61089
+S1 V8: price below -130,r_lgbm_tft,MODEL ONLY,20,9,20,9,-0.02560,0.61497
+S1 V9: DraftKings against FanDuel only,r_lgbm_tft,BOTH,1,1,1,1,0.00444,0.61089
+S1 V9: DraftKings against FanDuel only,r_lgbm_tft,MODEL ONLY,20,9,20,9,-0.02419,0.61084
+S1 V10: unders only,r_lgbm_tft,BOTH,1,1,1,1,0.00444,0.61089
+S1 V10: unders only,r_lgbm_tft,MODEL ONLY,19,9,19,9,-0.02314,0.60582
+"S1 V11: V2, unders only",r_lgbm_tft,BOTH,27,10,27,10,0.00630,0.54047
+"S1 V11: V2, unders only",r_lgbm_tft,MODEL ONLY,224,11,224,11,-0.02052,0.56389
+S1 V12: price no worse than -120,r_lgbm_tft,BOTH,22,10,22,10,0.00840,0.52943
+S1 V12: price no worse than -120,r_lgbm_tft,MODEL ONLY,128,11,128,11,-0.01380,0.52977
+S1 V13: any price,r_lgbm_tft,BOTH,23,10,23,10,0.00823,0.53297
+S1 V13: any price,r_lgbm_tft,MODEL ONLY,150,11,150,11,-0.01537,0.54150
+P1 at any venue posting DraftKings' line,r_lgbm_tft,BOTH,27,10,27,10,0.00700,0.52702
+P1 at any venue posting DraftKings' line,r_lgbm_tft,MODEL ONLY,105,11,105,11,-0.00966,0.53533
+D1 at any venue posting DraftKings' line,r_lgbm_tft,BOTH,27,10,27,10,0.00700,0.52702
+D1 at any venue posting DraftKings' line,r_lgbm_tft,MODEL ONLY,100,11,100,11,-0.00957,0.53543
+S1 (V1) at any venue posting DraftKings' line,r_lgbm_tft,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1) at any venue posting DraftKings' line,r_lgbm_tft,MODEL ONLY,24,9,24,9,-0.01737,0.60081
+E1: Kalshi 3+ points above DraftKings,r_lgbm_tft,BOTH,53,10,53,10,0.00680,0.51113
+E1: Kalshi 3+ points above DraftKings,r_lgbm_tft,MODEL ONLY,81,11,81,11,0.00213,0.52421
+E2: BettorEdge 3+ points above DraftKings,r_lgbm_tft,BOTH,42,10,42,10,0.00690,0.51031
+E2: BettorEdge 3+ points above DraftKings,r_lgbm_tft,MODEL ONLY,67,10,67,10,0.00185,0.52981
+ProphetX 3+ points above DraftKings,r_lgbm_tft,BOTH,29,9,29,9,0.00835,0.51321
+ProphetX 3+ points above DraftKings,r_lgbm_tft,MODEL ONLY,57,10,57,10,0.00112,0.52738
+N1 as a bet: Novig 3+ points above DraftKings,r_lgbm_tft,BOTH,13,3,13,3,0.00987,0.54154
+N1 as a bet: Novig 3+ points above DraftKings,r_lgbm_tft,MODEL ONLY,23,4,23,4,0.00229,0.54565
+Market EV M2: 3%+ better than the other books' fair price,r_lgbm_tft,BOTH,33,10,33,10,0.02149,0.47741
+Market EV M2: 3%+ better than the other books' fair price,r_lgbm_tft,MODEL ONLY,34,10,34,10,0.02084,0.47739
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",r_lgbm_tft,BOTH,29,10,29,10,0.02112,0.48112
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",r_lgbm_tft,MODEL ONLY,29,10,29,10,0.02112,0.48112
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",r_lgbm_tft,BOTH,3,3,3,3,0.01684,0.43889
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",r_lgbm_tft,MODEL ONLY,3,3,3,3,0.01684,0.43889
+T1: the model sees 3%+,r_lgbm_tft,BOTH,597,11,597,11,0.00886,0.47460
+T1: the model sees 3%+,r_lgbm_tft,PRICE ONLY,597,11,597,11,0.00886,0.47460
+T1: the model sees 3%+,r_lgbm_tft,MODEL ONLY,3363,11,3363,11,-0.01083,0.49054
+T1: the model sees 3%+,r_lgbm_tft,NEITHER,1681,11,1681,11,-0.01504,0.50450
+TO: outlier price and the model sees 3%+,r_lgbm_tft,BOTH,25,10,25,10,0.02136,0.47871
+TO: outlier price and the model sees 3%+,r_lgbm_tft,PRICE ONLY,25,10,25,10,0.02136,0.47871
+TO: outlier price and the model sees 3%+,r_lgbm_tft,MODEL ONLY,25,10,25,10,0.02136,0.47871
+TO: outlier price and the model sees 3%+,r_lgbm_tft,NEITHER,16,9,16,9,0.02062,0.49228
+Engine paper rule: model 3+ points above the cost,r_lgbm_tft,BOTH,521,11,521,11,0.00910,0.47494
+Engine paper rule: model 3+ points above the cost,r_lgbm_tft,PRICE ONLY,521,11,521,11,0.00910,0.47494
+Engine paper rule: model 3+ points above the cost,r_lgbm_tft,MODEL ONLY,2864,11,2864,11,-0.01066,0.49072
+Engine paper rule: model 3+ points above the cost,r_lgbm_tft,NEITHER,1442,11,1442,11,-0.01487,0.50502
+Engine paper rule at Novig only,r_lgbm_tft,BOTH,93,4,93,4,0.01077,0.46220
+Engine paper rule at Novig only,r_lgbm_tft,PRICE ONLY,93,4,93,4,0.01077,0.46220
+Engine paper rule at Novig only,r_lgbm_tft,MODEL ONLY,359,4,359,4,-0.00837,0.48762
+Engine paper rule at Novig only,r_lgbm_tft,NEITHER,180,4,180,4,-0.01283,0.49376
+"Engine paper rule on passing TDs, interceptions and combined yards",r_lgbm_tft,BOTH,11,4,11,4,0.01000,0.46633
+"Engine paper rule on passing TDs, interceptions and combined yards",r_lgbm_tft,PRICE ONLY,11,4,11,4,0.01000,0.46633
+"Engine paper rule on passing TDs, interceptions and combined yards",r_lgbm_tft,MODEL ONLY,80,9,80,9,-0.01590,0.50163
+"Engine paper rule on passing TDs, interceptions and combined yards",r_lgbm_tft,NEITHER,42,9,42,9,-0.01850,0.50179
+Model at 55%+ (props mix rule),r_lgbm_tft,BOTH,365,11,365,11,0.00878,0.50134
+Model at 55%+ (props mix rule),r_lgbm_tft,PRICE ONLY,369,11,369,11,0.00873,0.50264
+Model at 55%+ (props mix rule),r_lgbm_tft,MODEL ONLY,3022,11,3022,11,-0.01458,0.53185
+Model at 55%+ (props mix rule),r_lgbm_tft,NEITHER,2172,11,2172,11,-0.02238,0.57108
+K: model at 55%+ and the price beats fair,r_lgbm_tft,BOTH,181,11,181,11,0.00848,0.51115
+K: model at 55%+ and the price beats fair,r_lgbm_tft,PRICE ONLY,184,11,184,11,0.00842,0.51266
+K: model at 55%+ and the price beats fair,r_lgbm_tft,MODEL ONLY,272,11,272,11,0.00320,0.51970
+K: model at 55%+ and the price beats fair,r_lgbm_tft,NEITHER,153,11,153,11,0.00258,0.52340
+Mo: model at 55%+ and above the price,r_lgbm_tft,BOTH,365,11,365,11,0.00878,0.50134
+Mo: model at 55%+ and above the price,r_lgbm_tft,PRICE ONLY,365,11,365,11,0.00878,0.50134
+Mo: model at 55%+ and above the price,r_lgbm_tft,MODEL ONLY,3022,11,3022,11,-0.01458,0.53185
+Mo: model at 55%+ and above the price,r_lgbm_tft,NEITHER,1535,11,1535,11,-0.01853,0.54339
+"Market EV M1: any better price, two or more other books",r_lgbm_tft,BOTH,348,11,348,11,0.00707,0.46848
+"Market EV M1: any better price, two or more other books",r_lgbm_tft,MODEL ONLY,3161,11,3161,11,-0.01360,0.49730
+"Screener: one or more signals, none against",r_lgbm_tft,BOTH,79,11,79,11,0.00786,0.53436
+"Screener: one or more signals, none against",r_lgbm_tft,MODEL ONLY,1173,11,1173,11,-0.02345,0.54589
+"Screener: two or more signals, none against",r_lgbm_tft,BOTH,64,11,64,11,0.00801,0.53499
+"Screener: two or more signals, none against",r_lgbm_tft,MODEL ONLY,845,11,845,11,-0.02272,0.54896
+Screener: the 3 strongest each week,r_lgbm_tft,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,r_lgbm_tft,MODEL ONLY,29,11,29,11,-0.02287,0.58980
+Screener: the 5 strongest each week,r_lgbm_tft,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,r_lgbm_tft,MODEL ONLY,45,11,45,11,-0.02127,0.58087
+Screener: the 10 strongest each week,r_lgbm_tft,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,r_lgbm_tft,MODEL ONLY,96,11,96,11,-0.02202,0.56487
+Screener: the 20 strongest each week,r_lgbm_tft,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,r_lgbm_tft,MODEL ONLY,186,11,186,11,-0.02179,0.55969
+Fair-price flags: Novig 3%+ better than two or more books,r_lgbm_tft,BOTH,6,3,6,3,0.01914,0.45207
+Fair-price flags: Novig 3%+ better than two or more books,r_lgbm_tft,MODEL ONLY,6,3,6,3,0.01914,0.45207
+Teammate out: overs for the players left,r_lgbm_tft,BOTH,12,7,12,7,0.00986,0.46548
+Teammate out: overs for the players left,r_lgbm_tft,MODEL ONLY,71,11,71,11,-0.01157,0.48250
+All props,r_tft,BOTH,655,11,655,11,0.00888,0.47520
+All props,r_tft,MODEL ONLY,3859,11,3859,11,-0.01131,0.49463
+Unders only (2024 exploration),r_tft,BOTH,447,11,447,11,0.00846,0.48986
+Unders only (2024 exploration),r_tft,MODEL ONLY,2494,11,2494,11,-0.01113,0.50131
+Overs only,r_tft,BOTH,217,11,217,11,0.00956,0.44487
+Overs only,r_tft,MODEL ONLY,1387,11,1387,11,-0.01137,0.48230
+H1: under at the highest line when books differ,r_tft,BOTH,65,10,65,10,0.00732,0.52867
+H1: under at the highest line when books differ,r_tft,MODEL ONLY,511,11,511,11,-0.01466,0.53065
+R1: H1 with 3+ books,r_tft,BOTH,2,2,2,2,0.00446,0.53051
+R1: H1 with 3+ books,r_tft,MODEL ONLY,51,4,51,4,-0.01506,0.53156
+R2: H1 priced below -120,r_tft,BOTH,2,2,2,2,0.00410,0.56133
+R2: H1 priced below -120,r_tft,MODEL ONLY,47,11,47,11,-0.02422,0.59357
+"R3: H1, high line at BetRivers or BetMGM",r_tft,BOTH,0,0,0,0,,
+"R3: H1, high line at BetRivers or BetMGM",r_tft,MODEL ONLY,18,3,18,3,-0.02132,0.54658
+"D2: under at the higher of DraftKings and FanDuel, below -120",r_tft,BOTH,1,1,1,1,0.00156,0.56710
+"D2: under at the higher of DraftKings and FanDuel, below -120",r_tft,MODEL ONLY,37,10,37,10,-0.02371,0.59945
+"P1: DraftKings has the highest line, 10%+ above the projection",r_tft,BOTH,24,9,24,9,0.00666,0.53142
+"P1: DraftKings has the highest line, 10%+ above the projection",r_tft,MODEL ONLY,105,11,105,11,-0.01265,0.53826
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",r_tft,BOTH,24,9,24,9,0.00666,0.53142
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",r_tft,MODEL ONLY,100,11,100,11,-0.01204,0.53786
+Projection 5%+ from the line,r_tft,BOTH,303,11,303,11,0.00803,0.48973
+Projection 5%+ from the line,r_tft,MODEL ONLY,2437,11,2437,11,-0.01601,0.53599
+Projection 10%+ from the line,r_tft,BOTH,225,11,225,11,0.00818,0.49093
+Projection 10%+ from the line,r_tft,MODEL ONLY,2023,11,2023,11,-0.01733,0.54323
+Projection 20%+ from the line,r_tft,BOTH,149,10,149,10,0.00889,0.48852
+Projection 20%+ from the line,r_tft,MODEL ONLY,1357,11,1357,11,-0.01773,0.54792
+Projection 30%+ from the line,r_tft,BOTH,91,10,91,10,0.00975,0.48257
+Projection 30%+ from the line,r_tft,MODEL ONLY,916,11,916,11,-0.01824,0.55085
+Player simulator 5+ points from DraftKings,r_tft,BOTH,176,11,176,11,0.00780,0.49905
+Player simulator 5+ points from DraftKings,r_tft,MODEL ONLY,1462,11,1462,11,-0.01491,0.52055
+S1 (V1): all four votes,r_tft,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1): all four votes,r_tft,MODEL ONLY,22,9,22,9,-0.02629,0.60840
+"S1 V2: three votes, none against",r_tft,BOTH,30,11,30,11,0.00729,0.53888
+"S1 V2: three votes, none against",r_tft,MODEL ONLY,314,11,314,11,-0.02293,0.56303
+"S1 V3: books, projection, simulator agree, price neutral",r_tft,BOTH,23,10,23,10,0.00820,0.52948
+"S1 V3: books, projection, simulator agree, price neutral",r_tft,MODEL ONLY,131,11,131,11,-0.01390,0.52985
+"S1 V4: projection, simulator, price agree, books level",r_tft,BOTH,5,3,5,3,0.00483,0.56206
+"S1 V4: projection, simulator, price agree, books level",r_tft,MODEL ONLY,149,11,149,11,-0.03056,0.58281
+S1 V5: projection 15%,r_tft,BOTH,0,0,0,0,,
+S1 V5: projection 15%,r_tft,MODEL ONLY,16,9,16,9,-0.03111,0.61647
+S1 V6: simulator 8 points,r_tft,BOTH,1,1,1,1,0.00444,0.61089
+S1 V6: simulator 8 points,r_tft,MODEL ONLY,21,9,21,9,-0.02606,0.60752
+S1 V7: price below -110,r_tft,BOTH,21,9,21,9,0.00850,0.53460
+S1 V7: price below -110,r_tft,MODEL ONLY,140,11,140,11,-0.01630,0.54300
+S1 V8: price below -130,r_tft,BOTH,1,1,1,1,0.00444,0.61089
+S1 V8: price below -130,r_tft,MODEL ONLY,20,9,20,9,-0.02753,0.61349
+S1 V9: DraftKings against FanDuel only,r_tft,BOTH,1,1,1,1,0.00444,0.61089
+S1 V9: DraftKings against FanDuel only,r_tft,MODEL ONLY,20,9,20,9,-0.02612,0.60937
+S1 V10: unders only,r_tft,BOTH,1,1,1,1,0.00444,0.61089
+S1 V10: unders only,r_tft,MODEL ONLY,18,9,18,9,-0.02375,0.60563
+"S1 V11: V2, unders only",r_tft,BOTH,28,10,28,10,0.00621,0.54012
+"S1 V11: V2, unders only",r_tft,MODEL ONLY,226,11,226,11,-0.02078,0.56402
+S1 V12: price no worse than -120,r_tft,BOTH,23,10,23,10,0.00820,0.52948
+S1 V12: price no worse than -120,r_tft,MODEL ONLY,131,11,131,11,-0.01390,0.52985
+S1 V13: any price,r_tft,BOTH,24,10,24,10,0.00804,0.53287
+S1 V13: any price,r_tft,MODEL ONLY,153,11,153,11,-0.01568,0.54115
+P1 at any venue posting DraftKings' line,r_tft,BOTH,28,10,28,10,0.00689,0.52715
+P1 at any venue posting DraftKings' line,r_tft,MODEL ONLY,105,11,105,11,-0.00939,0.53533
+D1 at any venue posting DraftKings' line,r_tft,BOTH,28,10,28,10,0.00689,0.52715
+D1 at any venue posting DraftKings' line,r_tft,MODEL ONLY,100,11,100,11,-0.00929,0.53543
+S1 (V1) at any venue posting DraftKings' line,r_tft,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1) at any venue posting DraftKings' line,r_tft,MODEL ONLY,23,9,23,9,-0.01759,0.60044
+E1: Kalshi 3+ points above DraftKings,r_tft,BOTH,52,11,52,11,0.00696,0.50932
+E1: Kalshi 3+ points above DraftKings,r_tft,MODEL ONLY,83,11,83,11,0.00184,0.52570
+E2: BettorEdge 3+ points above DraftKings,r_tft,BOTH,43,11,43,11,0.00689,0.50769
+E2: BettorEdge 3+ points above DraftKings,r_tft,MODEL ONLY,69,11,69,11,0.00175,0.53013
+ProphetX 3+ points above DraftKings,r_tft,BOTH,30,10,30,10,0.00845,0.51004
+ProphetX 3+ points above DraftKings,r_tft,MODEL ONLY,56,11,56,11,0.00159,0.52585
+N1 as a bet: Novig 3+ points above DraftKings,r_tft,BOTH,14,3,14,3,0.00945,0.54230
+N1 as a bet: Novig 3+ points above DraftKings,r_tft,MODEL ONLY,24,4,24,4,0.00236,0.54592
+Market EV M2: 3%+ better than the other books' fair price,r_tft,BOTH,34,10,34,10,0.02101,0.47401
+Market EV M2: 3%+ better than the other books' fair price,r_tft,MODEL ONLY,35,10,35,10,0.02039,0.47409
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",r_tft,BOTH,30,10,30,10,0.02059,0.47715
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",r_tft,MODEL ONLY,30,10,30,10,0.02059,0.47715
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",r_tft,BOTH,3,3,3,3,0.01684,0.43889
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",r_tft,MODEL ONLY,3,3,3,3,0.01684,0.43889
+T1: the model sees 3%+,r_tft,BOTH,593,11,593,11,0.00896,0.47385
+T1: the model sees 3%+,r_tft,PRICE ONLY,593,11,593,11,0.00896,0.47385
+T1: the model sees 3%+,r_tft,MODEL ONLY,3376,11,3376,11,-0.01095,0.49245
+T1: the model sees 3%+,r_tft,NEITHER,1695,11,1695,11,-0.01523,0.50607
+TO: outlier price and the model sees 3%+,r_tft,BOTH,26,10,26,10,0.02182,0.47770
+TO: outlier price and the model sees 3%+,r_tft,PRICE ONLY,26,10,26,10,0.02182,0.47770
+TO: outlier price and the model sees 3%+,r_tft,MODEL ONLY,26,10,26,10,0.02182,0.47770
+TO: outlier price and the model sees 3%+,r_tft,NEITHER,17,9,17,9,0.02136,0.48994
+Engine paper rule: model 3+ points above the cost,r_tft,BOTH,514,11,514,11,0.00921,0.47446
+Engine paper rule: model 3+ points above the cost,r_tft,PRICE ONLY,514,11,514,11,0.00921,0.47446
+Engine paper rule: model 3+ points above the cost,r_tft,MODEL ONLY,2897,11,2897,11,-0.01085,0.49289
+Engine paper rule: model 3+ points above the cost,r_tft,NEITHER,1462,11,1462,11,-0.01515,0.50605
+Engine paper rule at Novig only,r_tft,BOTH,95,4,95,4,0.01082,0.46410
+Engine paper rule at Novig only,r_tft,PRICE ONLY,95,4,95,4,0.01082,0.46410
+Engine paper rule at Novig only,r_tft,MODEL ONLY,368,4,368,4,-0.00845,0.49007
+Engine paper rule at Novig only,r_tft,NEITHER,182,4,182,4,-0.01324,0.49485
+"Engine paper rule on passing TDs, interceptions and combined yards",r_tft,BOTH,11,4,11,4,0.00776,0.47865
+"Engine paper rule on passing TDs, interceptions and combined yards",r_tft,PRICE ONLY,11,4,11,4,0.00776,0.47865
+"Engine paper rule on passing TDs, interceptions and combined yards",r_tft,MODEL ONLY,81,8,81,8,-0.01630,0.50298
+"Engine paper rule on passing TDs, interceptions and combined yards",r_tft,NEITHER,42,8,42,8,-0.01927,0.50438
+Model at 55%+ (props mix rule),r_tft,BOTH,355,11,355,11,0.00913,0.50077
+Model at 55%+ (props mix rule),r_tft,PRICE ONLY,359,11,359,11,0.00911,0.50204
+Model at 55%+ (props mix rule),r_tft,MODEL ONLY,3043,11,3043,11,-0.01481,0.53386
+Model at 55%+ (props mix rule),r_tft,NEITHER,2160,11,2160,11,-0.02279,0.57281
+K: model at 55%+ and the price beats fair,r_tft,BOTH,183,11,183,11,0.00876,0.51034
+K: model at 55%+ and the price beats fair,r_tft,PRICE ONLY,187,11,187,11,0.00872,0.51198
+K: model at 55%+ and the price beats fair,r_tft,MODEL ONLY,274,11,274,11,0.00302,0.51985
+K: model at 55%+ and the price beats fair,r_tft,NEITHER,154,11,154,11,0.00268,0.52352
+Mo: model at 55%+ and above the price,r_tft,BOTH,355,11,355,11,0.00913,0.50077
+Mo: model at 55%+ and above the price,r_tft,PRICE ONLY,355,11,355,11,0.00913,0.50077
+Mo: model at 55%+ and above the price,r_tft,MODEL ONLY,3043,11,3043,11,-0.01481,0.53386
+Mo: model at 55%+ and above the price,r_tft,NEITHER,1547,11,1547,11,-0.01902,0.54669
+"Market EV M1: any better price, two or more other books",r_tft,BOTH,339,11,339,11,0.00719,0.46735
+"Market EV M1: any better price, two or more other books",r_tft,MODEL ONLY,3192,11,3192,11,-0.01371,0.49906
+"Screener: one or more signals, none against",r_tft,BOTH,77,11,77,11,0.00777,0.53474
+"Screener: one or more signals, none against",r_tft,MODEL ONLY,1161,11,1161,11,-0.02353,0.54634
+"Screener: two or more signals, none against",r_tft,BOTH,62,11,62,11,0.00791,0.53549
+"Screener: two or more signals, none against",r_tft,MODEL ONLY,841,11,841,11,-0.02295,0.54963
+Screener: the 3 strongest each week,r_tft,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,r_tft,MODEL ONLY,27,11,27,11,-0.02406,0.59143
+Screener: the 5 strongest each week,r_tft,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,r_tft,MODEL ONLY,44,11,44,11,-0.02260,0.58144
+Screener: the 10 strongest each week,r_tft,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,r_tft,MODEL ONLY,96,11,96,11,-0.02284,0.56528
+Screener: the 20 strongest each week,r_tft,BOTH,18,11,18,11,0.00878,0.53929
+Screener: the 20 strongest each week,r_tft,MODEL ONLY,185,11,185,11,-0.02215,0.56037
+Fair-price flags: Novig 3%+ better than two or more books,r_tft,BOTH,6,3,6,3,0.01914,0.45207
+Fair-price flags: Novig 3%+ better than two or more books,r_tft,MODEL ONLY,6,3,6,3,0.01914,0.45207
+Teammate out: overs for the players left,r_tft,BOTH,13,7,13,7,0.00942,0.46617
+Teammate out: overs for the players left,r_tft,MODEL ONLY,79,11,79,11,-0.01214,0.48722
+All props,tabpfn_v2,BOTH,680,11,680,11,0.00898,0.47732
+All props,tabpfn_v2,MODEL ONLY,3931,11,3931,11,-0.01136,0.49197
+Unders only (2024 exploration),tabpfn_v2,BOTH,486,11,486,11,0.00822,0.48922
+Unders only (2024 exploration),tabpfn_v2,MODEL ONLY,2680,11,2680,11,-0.01141,0.49704
+Overs only,tabpfn_v2,BOTH,198,11,198,11,0.01080,0.44697
+Overs only,tabpfn_v2,MODEL ONLY,1268,11,1268,11,-0.01115,0.48067
+H1: under at the highest line when books differ,tabpfn_v2,BOTH,75,10,75,10,0.00714,0.52897
+H1: under at the highest line when books differ,tabpfn_v2,MODEL ONLY,567,11,567,11,-0.01478,0.53044
+R1: H1 with 3+ books,tabpfn_v2,BOTH,2,2,2,2,0.00446,0.53051
+R1: H1 with 3+ books,tabpfn_v2,MODEL ONLY,51,4,51,4,-0.01586,0.53547
+R2: H1 priced below -120,tabpfn_v2,BOTH,2,2,2,2,0.00410,0.56133
+R2: H1 priced below -120,tabpfn_v2,MODEL ONLY,49,11,49,11,-0.02527,0.59487
+"R3: H1, high line at BetRivers or BetMGM",tabpfn_v2,BOTH,0,0,0,0,,
+"R3: H1, high line at BetRivers or BetMGM",tabpfn_v2,MODEL ONLY,20,4,20,4,-0.02279,0.55016
+"D2: under at the higher of DraftKings and FanDuel, below -120",tabpfn_v2,BOTH,1,1,1,1,0.00156,0.56710
+"D2: under at the higher of DraftKings and FanDuel, below -120",tabpfn_v2,MODEL ONLY,37,11,37,11,-0.02430,0.59976
+"P1: DraftKings has the highest line, 10%+ above the projection",tabpfn_v2,BOTH,26,9,26,9,0.00631,0.53152
+"P1: DraftKings has the highest line, 10%+ above the projection",tabpfn_v2,MODEL ONLY,107,11,107,11,-0.01258,0.53748
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",tabpfn_v2,BOTH,26,9,26,9,0.00631,0.53152
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",tabpfn_v2,MODEL ONLY,102,11,102,11,-0.01198,0.53706
+Projection 5%+ from the line,tabpfn_v2,BOTH,304,11,304,11,0.00878,0.49044
+Projection 5%+ from the line,tabpfn_v2,MODEL ONLY,2448,11,2448,11,-0.01613,0.53537
+Projection 10%+ from the line,tabpfn_v2,BOTH,227,10,227,10,0.00922,0.48957
+Projection 10%+ from the line,tabpfn_v2,MODEL ONLY,2035,11,2035,11,-0.01743,0.54228
+Projection 20%+ from the line,tabpfn_v2,BOTH,149,10,149,10,0.01036,0.48769
+Projection 20%+ from the line,tabpfn_v2,MODEL ONLY,1358,11,1358,11,-0.01755,0.54527
+Projection 30%+ from the line,tabpfn_v2,BOTH,92,10,92,10,0.01218,0.48461
+Projection 30%+ from the line,tabpfn_v2,MODEL ONLY,915,11,915,11,-0.01775,0.54675
+Player simulator 5+ points from DraftKings,tabpfn_v2,BOTH,178,11,178,11,0.00867,0.50046
+Player simulator 5+ points from DraftKings,tabpfn_v2,MODEL ONLY,1489,11,1489,11,-0.01507,0.52031
+S1 (V1): all four votes,tabpfn_v2,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1): all four votes,tabpfn_v2,MODEL ONLY,24,9,24,9,-0.02705,0.61036
+"S1 V2: three votes, none against",tabpfn_v2,BOTH,31,10,31,10,0.01262,0.53797
+"S1 V2: three votes, none against",tabpfn_v2,MODEL ONLY,308,11,308,11,-0.02217,0.56344
+"S1 V3: books, projection, simulator agree, price neutral",tabpfn_v2,BOTH,25,10,25,10,0.01446,0.53016
+"S1 V3: books, projection, simulator agree, price neutral",tabpfn_v2,MODEL ONLY,131,11,131,11,-0.01222,0.53018
+"S1 V4: projection, simulator, price agree, books level",tabpfn_v2,BOTH,4,2,4,2,0.00591,0.56127
+"S1 V4: projection, simulator, price agree, books level",tabpfn_v2,MODEL ONLY,141,11,141,11,-0.03074,0.58355
+S1 V5: projection 15%,tabpfn_v2,BOTH,0,0,0,0,,
+S1 V5: projection 15%,tabpfn_v2,MODEL ONLY,17,8,17,8,-0.03030,0.61751
+S1 V6: simulator 8 points,tabpfn_v2,BOTH,1,1,1,1,0.00444,0.61089
+S1 V6: simulator 8 points,tabpfn_v2,MODEL ONLY,21,9,21,9,-0.02616,0.60723
+S1 V7: price below -110,tabpfn_v2,BOTH,23,9,23,9,0.01528,0.53489
+S1 V7: price below -110,tabpfn_v2,MODEL ONLY,143,11,143,11,-0.01509,0.54446
+S1 V8: price below -130,tabpfn_v2,BOTH,1,1,1,1,0.00444,0.61089
+S1 V8: price below -130,tabpfn_v2,MODEL ONLY,22,8,22,8,-0.02824,0.61517
+S1 V9: DraftKings against FanDuel only,tabpfn_v2,BOTH,1,1,1,1,0.00444,0.61089
+S1 V9: DraftKings against FanDuel only,tabpfn_v2,MODEL ONLY,22,9,22,9,-0.02696,0.61142
+S1 V10: unders only,tabpfn_v2,BOTH,1,1,1,1,0.00444,0.61089
+S1 V10: unders only,tabpfn_v2,MODEL ONLY,19,9,19,9,-0.02341,0.60713
+"S1 V11: V2, unders only",tabpfn_v2,BOTH,28,9,28,9,0.00621,0.53888
+"S1 V11: V2, unders only",tabpfn_v2,MODEL ONLY,222,11,222,11,-0.02066,0.56404
+S1 V12: price no worse than -120,tabpfn_v2,BOTH,25,10,25,10,0.01446,0.53016
+S1 V12: price no worse than -120,tabpfn_v2,MODEL ONLY,131,11,131,11,-0.01222,0.53018
+S1 V13: any price,tabpfn_v2,BOTH,26,10,26,10,0.01407,0.53326
+S1 V13: any price,tabpfn_v2,MODEL ONLY,155,11,155,11,-0.01451,0.54259
+P1 at any venue posting DraftKings' line,tabpfn_v2,BOTH,30,10,30,10,0.00657,0.52752
+P1 at any venue posting DraftKings' line,tabpfn_v2,MODEL ONLY,108,11,108,11,-0.00961,0.53536
+D1 at any venue posting DraftKings' line,tabpfn_v2,BOTH,30,10,30,10,0.00657,0.52752
+D1 at any venue posting DraftKings' line,tabpfn_v2,MODEL ONLY,103,11,103,11,-0.00951,0.53545
+S1 (V1) at any venue posting DraftKings' line,tabpfn_v2,BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1) at any venue posting DraftKings' line,tabpfn_v2,MODEL ONLY,25,9,25,9,-0.01829,0.60245
+E1: Kalshi 3+ points above DraftKings,tabpfn_v2,BOTH,53,10,53,10,0.00681,0.51192
+E1: Kalshi 3+ points above DraftKings,tabpfn_v2,MODEL ONLY,80,11,80,11,0.00221,0.52239
+E2: BettorEdge 3+ points above DraftKings,tabpfn_v2,BOTH,42,10,42,10,0.00691,0.51132
+E2: BettorEdge 3+ points above DraftKings,tabpfn_v2,MODEL ONLY,65,10,65,10,0.00211,0.52729
+ProphetX 3+ points above DraftKings,tabpfn_v2,BOTH,30,9,30,9,0.00826,0.51442
+ProphetX 3+ points above DraftKings,tabpfn_v2,MODEL ONLY,58,10,58,10,0.00092,0.52755
+N1 as a bet: Novig 3+ points above DraftKings,tabpfn_v2,BOTH,14,3,14,3,0.00943,0.54076
+N1 as a bet: Novig 3+ points above DraftKings,tabpfn_v2,MODEL ONLY,22,4,22,4,0.00330,0.54778
+Market EV M2: 3%+ better than the other books' fair price,tabpfn_v2,BOTH,33,10,33,10,0.02144,0.47468
+Market EV M2: 3%+ better than the other books' fair price,tabpfn_v2,MODEL ONLY,34,10,34,10,0.02079,0.47474
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",tabpfn_v2,BOTH,29,10,29,10,0.02106,0.47801
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",tabpfn_v2,MODEL ONLY,29,10,29,10,0.02106,0.47801
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",tabpfn_v2,BOTH,3,3,3,3,0.01684,0.43889
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",tabpfn_v2,MODEL ONLY,3,3,3,3,0.01684,0.43889
+T1: the model sees 3%+,tabpfn_v2,BOTH,620,11,620,11,0.00917,0.47623
+T1: the model sees 3%+,tabpfn_v2,PRICE ONLY,620,11,620,11,0.00917,0.47623
+T1: the model sees 3%+,tabpfn_v2,MODEL ONLY,3508,11,3508,11,-0.01107,0.48977
+T1: the model sees 3%+,tabpfn_v2,NEITHER,1750,11,1750,11,-0.01495,0.50407
+TO: outlier price and the model sees 3%+,tabpfn_v2,BOTH,28,10,28,10,0.02164,0.47790
+TO: outlier price and the model sees 3%+,tabpfn_v2,PRICE ONLY,28,10,28,10,0.02164,0.47790
+TO: outlier price and the model sees 3%+,tabpfn_v2,MODEL ONLY,28,10,28,10,0.02164,0.47790
+TO: outlier price and the model sees 3%+,tabpfn_v2,NEITHER,16,9,16,9,0.02144,0.48376
+Engine paper rule: model 3+ points above the cost,tabpfn_v2,BOTH,564,11,564,11,0.00920,0.47620
+Engine paper rule: model 3+ points above the cost,tabpfn_v2,PRICE ONLY,564,11,564,11,0.00920,0.47620
+Engine paper rule: model 3+ points above the cost,tabpfn_v2,MODEL ONLY,3081,11,3081,11,-0.01085,0.48945
+Engine paper rule: model 3+ points above the cost,tabpfn_v2,NEITHER,1543,11,1543,11,-0.01477,0.50404
+Engine paper rule at Novig only,tabpfn_v2,BOTH,109,4,109,4,0.01127,0.46205
+Engine paper rule at Novig only,tabpfn_v2,PRICE ONLY,109,4,109,4,0.01127,0.46205
+Engine paper rule at Novig only,tabpfn_v2,MODEL ONLY,388,4,388,4,-0.00712,0.48330
+Engine paper rule at Novig only,tabpfn_v2,NEITHER,194,4,194,4,-0.01217,0.49497
+"Engine paper rule on passing TDs, interceptions and combined yards",tabpfn_v2,BOTH,16,4,16,4,0.00999,0.47008
+"Engine paper rule on passing TDs, interceptions and combined yards",tabpfn_v2,PRICE ONLY,16,4,16,4,0.00999,0.47008
+"Engine paper rule on passing TDs, interceptions and combined yards",tabpfn_v2,MODEL ONLY,100,10,100,10,-0.01596,0.51331
+"Engine paper rule on passing TDs, interceptions and combined yards",tabpfn_v2,NEITHER,52,10,52,10,-0.01829,0.52196
+Model at 55%+ (props mix rule),tabpfn_v2,BOTH,412,11,412,11,0.00915,0.49914
+Model at 55%+ (props mix rule),tabpfn_v2,PRICE ONLY,418,11,418,11,0.00910,0.50073
+Model at 55%+ (props mix rule),tabpfn_v2,MODEL ONLY,3172,11,3172,11,-0.01432,0.52734
+Model at 55%+ (props mix rule),tabpfn_v2,NEITHER,2159,11,2159,11,-0.02226,0.56655
+K: model at 55%+ and the price beats fair,tabpfn_v2,BOTH,200,11,200,11,0.00869,0.50658
+K: model at 55%+ and the price beats fair,tabpfn_v2,PRICE ONLY,204,11,204,11,0.00859,0.50847
+K: model at 55%+ and the price beats fair,tabpfn_v2,MODEL ONLY,285,11,285,11,0.00401,0.51549
+K: model at 55%+ and the price beats fair,tabpfn_v2,NEITHER,153,11,153,11,0.00267,0.52155
+Mo: model at 55%+ and above the price,tabpfn_v2,BOTH,412,11,412,11,0.00915,0.49914
+Mo: model at 55%+ and above the price,tabpfn_v2,PRICE ONLY,412,11,412,11,0.00915,0.49914
+Mo: model at 55%+ and above the price,tabpfn_v2,MODEL ONLY,3172,11,3172,11,-0.01432,0.52734
+Mo: model at 55%+ and above the price,tabpfn_v2,NEITHER,1593,11,1593,11,-0.01857,0.54062
+"Market EV M1: any better price, two or more other books",tabpfn_v2,BOTH,356,11,356,11,0.00690,0.46970
+"Market EV M1: any better price, two or more other books",tabpfn_v2,MODEL ONLY,3281,11,3281,11,-0.01382,0.49895
+"Screener: one or more signals, none against",tabpfn_v2,BOTH,84,11,84,11,0.00984,0.53390
+"Screener: one or more signals, none against",tabpfn_v2,MODEL ONLY,1203,11,1203,11,-0.02324,0.54615
+"Screener: two or more signals, none against",tabpfn_v2,BOTH,68,11,68,11,0.01056,0.53464
+"Screener: two or more signals, none against",tabpfn_v2,MODEL ONLY,858,11,858,11,-0.02248,0.54983
+Screener: the 3 strongest each week,tabpfn_v2,BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,tabpfn_v2,MODEL ONLY,29,10,29,10,-0.02572,0.59373
+Screener: the 5 strongest each week,tabpfn_v2,BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,tabpfn_v2,MODEL ONLY,46,11,46,11,-0.02371,0.58333
+Screener: the 10 strongest each week,tabpfn_v2,BOTH,9,8,9,8,0.01036,0.54046
+Screener: the 10 strongest each week,tabpfn_v2,MODEL ONLY,95,11,95,11,-0.02329,0.56622
+Screener: the 20 strongest each week,tabpfn_v2,BOTH,18,10,18,10,0.00879,0.53736
+Screener: the 20 strongest each week,tabpfn_v2,MODEL ONLY,187,11,187,11,-0.02203,0.55987
+Fair-price flags: Novig 3%+ better than two or more books,tabpfn_v2,BOTH,6,3,6,3,0.01960,0.44707
+Fair-price flags: Novig 3%+ better than two or more books,tabpfn_v2,MODEL ONLY,6,3,6,3,0.01960,0.44707
+Teammate out: overs for the players left,tabpfn_v2,BOTH,12,7,12,7,0.00833,0.47405
+Teammate out: overs for the players left,tabpfn_v2,MODEL ONLY,74,11,74,11,-0.01226,0.48596
+All props,tft_v1,BOTH,650,11,650,11,0.00925,0.47423
+All props,tft_v1,MODEL ONLY,3845,11,3845,11,-0.01130,0.49261
+Unders only (2024 exploration),tft_v1,BOTH,438,11,438,11,0.00862,0.48903
+Unders only (2024 exploration),tft_v1,MODEL ONLY,2443,11,2443,11,-0.01126,0.49943
+Overs only,tft_v1,BOTH,220,11,220,11,0.01029,0.44403
+Overs only,tft_v1,MODEL ONLY,1426,11,1426,11,-0.01123,0.48028
+H1: under at the highest line when books differ,tft_v1,BOTH,63,10,63,10,0.00771,0.52872
+H1: under at the highest line when books differ,tft_v1,MODEL ONLY,486,11,486,11,-0.01487,0.53068
+R1: H1 with 3+ books,tft_v1,BOTH,1,1,1,1,0.00425,0.52830
+R1: H1 with 3+ books,tft_v1,MODEL ONLY,44,4,44,4,-0.01597,0.53280
+R2: H1 priced below -120,tft_v1,BOTH,2,2,2,2,0.00410,0.56133
+R2: H1 priced below -120,tft_v1,MODEL ONLY,45,11,45,11,-0.02357,0.59283
+"R3: H1, high line at BetRivers or BetMGM",tft_v1,BOTH,0,0,0,0,,
+"R3: H1, high line at BetRivers or BetMGM",tft_v1,MODEL ONLY,17,3,17,3,-0.02268,0.54816
+"D2: under at the higher of DraftKings and FanDuel, below -120",tft_v1,BOTH,1,1,1,1,0.00156,0.56710
+"D2: under at the higher of DraftKings and FanDuel, below -120",tft_v1,MODEL ONLY,34,10,34,10,-0.02280,0.59996
+"P1: DraftKings has the highest line, 10%+ above the projection",tft_v1,BOTH,24,9,24,9,0.00666,0.53142
+"P1: DraftKings has the highest line, 10%+ above the projection",tft_v1,MODEL ONLY,95,11,95,11,-0.01208,0.53840
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",tft_v1,BOTH,24,9,24,9,0.00666,0.53142
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",tft_v1,MODEL ONLY,91,11,91,11,-0.01154,0.53794
+Projection 5%+ from the line,tft_v1,BOTH,292,11,292,11,0.00877,0.48883
+Projection 5%+ from the line,tft_v1,MODEL ONLY,2411,11,2411,11,-0.01600,0.53528
+Projection 10%+ from the line,tft_v1,BOTH,216,11,216,11,0.00920,0.48952
+Projection 10%+ from the line,tft_v1,MODEL ONLY,1986,11,1986,11,-0.01717,0.54216
+Projection 20%+ from the line,tft_v1,BOTH,139,10,139,10,0.01031,0.48799
+Projection 20%+ from the line,tft_v1,MODEL ONLY,1347,11,1347,11,-0.01784,0.54845
+Projection 30%+ from the line,tft_v1,BOTH,81,10,81,10,0.01201,0.48353
+Projection 30%+ from the line,tft_v1,MODEL ONLY,897,11,897,11,-0.01823,0.55325
+Player simulator 5+ points from DraftKings,tft_v1,BOTH,169,11,169,11,0.00869,0.49920
+Player simulator 5+ points from DraftKings,tft_v1,MODEL ONLY,1377,11,1377,11,-0.01473,0.52008
+S1 (V1): all four votes,tft_v1,BOTH,0,0,0,0,,
+S1 (V1): all four votes,tft_v1,MODEL ONLY,20,9,20,9,-0.02670,0.60853
+"S1 V2: three votes, none against",tft_v1,BOTH,29,10,29,10,0.01321,0.53730
+"S1 V2: three votes, none against",tft_v1,MODEL ONLY,291,11,291,11,-0.02188,0.56312
+"S1 V3: books, projection, simulator agree, price neutral",tft_v1,BOTH,23,9,23,9,0.01554,0.53062
+"S1 V3: books, projection, simulator agree, price neutral",tft_v1,MODEL ONLY,120,11,120,11,-0.01228,0.52984
+"S1 V4: projection, simulator, price agree, books level",tft_v1,BOTH,5,3,5,3,0.00483,0.56206
+"S1 V4: projection, simulator, price agree, books level",tft_v1,MODEL ONLY,138,11,138,11,-0.02961,0.58250
+S1 V5: projection 15%,tft_v1,BOTH,0,0,0,0,,
+S1 V5: projection 15%,tft_v1,MODEL ONLY,16,9,16,9,-0.03023,0.61511
+S1 V6: simulator 8 points,tft_v1,BOTH,0,0,0,0,,
+S1 V6: simulator 8 points,tft_v1,MODEL ONLY,19,9,19,9,-0.02647,0.60757
+S1 V7: price below -110,tft_v1,BOTH,21,9,21,9,0.01649,0.53148
+S1 V7: price below -110,tft_v1,MODEL ONLY,128,11,128,11,-0.01467,0.54301
+S1 V8: price below -130,tft_v1,BOTH,0,0,0,0,,
+S1 V8: price below -130,tft_v1,MODEL ONLY,18,9,18,9,-0.02812,0.61421
+S1 V9: DraftKings against FanDuel only,tft_v1,BOTH,0,0,0,0,,
+S1 V9: DraftKings against FanDuel only,tft_v1,MODEL ONLY,18,9,18,9,-0.02656,0.60962
+S1 V10: unders only,tft_v1,BOTH,0,0,0,0,,
+S1 V10: unders only,tft_v1,MODEL ONLY,17,9,17,9,-0.02408,0.60695
+"S1 V11: V2, unders only",tft_v1,BOTH,27,10,27,10,0.00627,0.53749
+"S1 V11: V2, unders only",tft_v1,MODEL ONLY,208,11,208,11,-0.02044,0.56444
+S1 V12: price no worse than -120,tft_v1,BOTH,23,9,23,9,0.01554,0.53062
+S1 V12: price no worse than -120,tft_v1,MODEL ONLY,120,11,120,11,-0.01228,0.52984
+S1 V13: any price,tft_v1,BOTH,23,9,23,9,0.01554,0.53062
+S1 V13: any price,tft_v1,MODEL ONLY,140,11,140,11,-0.01434,0.54108
+P1 at any venue posting DraftKings' line,tft_v1,BOTH,28,10,28,10,0.00689,0.52715
+P1 at any venue posting DraftKings' line,tft_v1,MODEL ONLY,98,11,98,11,-0.00892,0.53557
+D1 at any venue posting DraftKings' line,tft_v1,BOTH,28,10,28,10,0.00689,0.52715
+D1 at any venue posting DraftKings' line,tft_v1,MODEL ONLY,94,11,94,11,-0.00892,0.53563
+S1 (V1) at any venue posting DraftKings' line,tft_v1,BOTH,0,0,0,0,,
+S1 (V1) at any venue posting DraftKings' line,tft_v1,MODEL ONLY,21,9,21,9,-0.01834,0.59928
+E1: Kalshi 3+ points above DraftKings,tft_v1,BOTH,52,11,52,11,0.00645,0.50702
+E1: Kalshi 3+ points above DraftKings,tft_v1,MODEL ONLY,82,11,82,11,0.00152,0.52524
+E2: BettorEdge 3+ points above DraftKings,tft_v1,BOTH,42,11,42,11,0.00637,0.50496
+E2: BettorEdge 3+ points above DraftKings,tft_v1,MODEL ONLY,68,11,68,11,0.00128,0.52992
+ProphetX 3+ points above DraftKings,tft_v1,BOTH,33,10,33,10,0.00837,0.50972
+ProphetX 3+ points above DraftKings,tft_v1,MODEL ONLY,56,11,56,11,0.00274,0.52472
+N1 as a bet: Novig 3+ points above DraftKings,tft_v1,BOTH,13,3,13,3,0.00957,0.54304
+N1 as a bet: Novig 3+ points above DraftKings,tft_v1,MODEL ONLY,23,4,23,4,0.00247,0.54719
+Market EV M2: 3%+ better than the other books' fair price,tft_v1,BOTH,32,10,32,10,0.01971,0.47995
+Market EV M2: 3%+ better than the other books' fair price,tft_v1,MODEL ONLY,33,10,33,10,0.01910,0.47985
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",tft_v1,BOTH,30,10,30,10,0.01996,0.48228
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",tft_v1,MODEL ONLY,30,10,30,10,0.01996,0.48228
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",tft_v1,BOTH,2,2,2,2,0.02010,0.43611
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle",tft_v1,MODEL ONLY,2,2,2,2,0.02010,0.43611
+T1: the model sees 3%+,tft_v1,BOTH,590,11,590,11,0.00927,0.47307
+T1: the model sees 3%+,tft_v1,PRICE ONLY,590,11,590,11,0.00927,0.47307
+T1: the model sees 3%+,tft_v1,MODEL ONLY,3404,11,3404,11,-0.01101,0.49093
+T1: the model sees 3%+,tft_v1,NEITHER,1712,11,1712,11,-0.01517,0.50596
+TO: outlier price and the model sees 3%+,tft_v1,BOTH,28,10,28,10,0.02060,0.48214
+TO: outlier price and the model sees 3%+,tft_v1,PRICE ONLY,28,10,28,10,0.02060,0.48214
+TO: outlier price and the model sees 3%+,tft_v1,MODEL ONLY,28,10,28,10,0.02060,0.48214
+TO: outlier price and the model sees 3%+,tft_v1,NEITHER,16,9,16,9,0.02040,0.49986
+Engine paper rule: model 3+ points above the cost,tft_v1,BOTH,523,11,523,11,0.00951,0.47465
+Engine paper rule: model 3+ points above the cost,tft_v1,PRICE ONLY,523,11,523,11,0.00951,0.47465
+Engine paper rule: model 3+ points above the cost,tft_v1,MODEL ONLY,2939,11,2939,11,-0.01077,0.49179
+Engine paper rule: model 3+ points above the cost,tft_v1,NEITHER,1474,11,1474,11,-0.01489,0.50775
+Engine paper rule at Novig only,tft_v1,BOTH,97,4,97,4,0.01220,0.46288
+Engine paper rule at Novig only,tft_v1,PRICE ONLY,97,4,97,4,0.01220,0.46288
+Engine paper rule at Novig only,tft_v1,MODEL ONLY,372,4,372,4,-0.00810,0.49116
+Engine paper rule at Novig only,tft_v1,NEITHER,179,4,179,4,-0.01419,0.50181
+"Engine paper rule on passing TDs, interceptions and combined yards",tft_v1,BOTH,9,4,9,4,0.00762,0.48175
+"Engine paper rule on passing TDs, interceptions and combined yards",tft_v1,PRICE ONLY,9,4,9,4,0.00762,0.48175
+"Engine paper rule on passing TDs, interceptions and combined yards",tft_v1,MODEL ONLY,84,10,84,10,-0.01733,0.50515
+"Engine paper rule on passing TDs, interceptions and combined yards",tft_v1,NEITHER,41,9,41,9,-0.01915,0.50433
+Model at 55%+ (props mix rule),tft_v1,BOTH,354,11,354,11,0.00942,0.50139
+Model at 55%+ (props mix rule),tft_v1,PRICE ONLY,361,11,361,11,0.00933,0.50328
+Model at 55%+ (props mix rule),tft_v1,MODEL ONLY,3049,11,3049,11,-0.01462,0.53202
+Model at 55%+ (props mix rule),tft_v1,NEITHER,2165,11,2165,11,-0.02246,0.57206
+K: model at 55%+ and the price beats fair,tft_v1,BOTH,183,11,183,11,0.00861,0.51100
+K: model at 55%+ and the price beats fair,tft_v1,PRICE ONLY,189,11,189,11,0.00849,0.51306
+K: model at 55%+ and the price beats fair,tft_v1,MODEL ONLY,270,11,270,11,0.00323,0.52002
+K: model at 55%+ and the price beats fair,tft_v1,NEITHER,153,11,153,11,0.00255,0.52388
+Mo: model at 55%+ and above the price,tft_v1,BOTH,354,11,354,11,0.00942,0.50139
+Mo: model at 55%+ and above the price,tft_v1,PRICE ONLY,354,11,354,11,0.00942,0.50139
+Mo: model at 55%+ and above the price,tft_v1,MODEL ONLY,3049,11,3049,11,-0.01462,0.53202
+Mo: model at 55%+ and above the price,tft_v1,NEITHER,1540,11,1540,11,-0.01866,0.54511
+"Market EV M1: any better price, two or more other books",tft_v1,BOTH,341,11,341,11,0.00697,0.46853
+"Market EV M1: any better price, two or more other books",tft_v1,MODEL ONLY,3208,11,3208,11,-0.01378,0.49856
+"Screener: one or more signals, none against",tft_v1,BOTH,76,11,76,11,0.01018,0.53429
+"Screener: one or more signals, none against",tft_v1,MODEL ONLY,1114,11,1114,11,-0.02329,0.54660
+"Screener: two or more signals, none against",tft_v1,BOTH,61,11,61,11,0.01088,0.53494
+"Screener: two or more signals, none against",tft_v1,MODEL ONLY,793,11,793,11,-0.02249,0.55015
+Screener: the 3 strongest each week,tft_v1,BOTH,0,0,0,0,,
+Screener: the 3 strongest each week,tft_v1,MODEL ONLY,25,10,25,10,-0.02495,0.59320
+Screener: the 5 strongest each week,tft_v1,BOTH,2,2,2,2,0.02278,0.53042
+Screener: the 5 strongest each week,tft_v1,MODEL ONLY,41,11,41,11,-0.02298,0.58083
+Screener: the 10 strongest each week,tft_v1,BOTH,7,7,7,7,0.01221,0.53343
+Screener: the 10 strongest each week,tft_v1,MODEL ONLY,88,11,88,11,-0.02286,0.56508
+Screener: the 20 strongest each week,tft_v1,BOTH,16,10,16,10,0.00940,0.53606
+Screener: the 20 strongest each week,tft_v1,MODEL ONLY,174,11,174,11,-0.02131,0.55967
+Fair-price flags: Novig 3%+ better than two or more books,tft_v1,BOTH,6,4,6,4,0.01665,0.45181
+Fair-price flags: Novig 3%+ better than two or more books,tft_v1,MODEL ONLY,6,4,6,4,0.01665,0.45181
+Teammate out: overs for the players left,tft_v1,BOTH,15,8,15,8,0.00993,0.46451
+Teammate out: overs for the players left,tft_v1,MODEL ONLY,92,11,92,11,-0.01117,0.48531
+All props,"A-1.0, B-1.1 and T-props-2 all",BOTH,402,11,402,11,0.00932,0.47638
+All props,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,2228,11,2228,11,-0.01071,0.48817
+Unders only (2024 exploration),"A-1.0, B-1.1 and T-props-2 all",BOTH,302,11,302,11,0.00863,0.48745
+Unders only (2024 exploration),"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,1567,11,1567,11,-0.01032,0.49475
+Overs only,"A-1.0, B-1.1 and T-props-2 all",BOTH,100,11,100,11,0.01139,0.44294
+Overs only,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,661,11,661,11,-0.01161,0.47257
+H1: under at the highest line when books differ,"A-1.0, B-1.1 and T-props-2 all",BOTH,47,10,47,10,0.00720,0.52897
+H1: under at the highest line when books differ,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,375,11,375,11,-0.01491,0.53027
+R1: H1 with 3+ books,"A-1.0, B-1.1 and T-props-2 all",BOTH,2,2,2,2,0.00446,0.53051
+R1: H1 with 3+ books,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,38,4,38,4,-0.01517,0.53529
+R2: H1 priced below -120,"A-1.0, B-1.1 and T-props-2 all",BOTH,1,1,1,1,0.00156,0.56710
+R2: H1 priced below -120,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,36,11,36,11,-0.02647,0.60226
+"R3: H1, high line at BetRivers or BetMGM","A-1.0, B-1.1 and T-props-2 all",BOTH,0,0,0,0,,
+"R3: H1, high line at BetRivers or BetMGM","A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,8,2,8,2,-0.01793,0.54432
+"D2: under at the higher of DraftKings and FanDuel, below -120","A-1.0, B-1.1 and T-props-2 all",BOTH,1,1,1,1,0.00156,0.56710
+"D2: under at the higher of DraftKings and FanDuel, below -120","A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,32,11,32,11,-0.02659,0.60562
+"P1: DraftKings has the highest line, 10%+ above the projection","A-1.0, B-1.1 and T-props-2 all",BOTH,18,7,18,7,0.00661,0.53211
+"P1: DraftKings has the highest line, 10%+ above the projection","A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,82,11,82,11,-0.01335,0.53852
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection","A-1.0, B-1.1 and T-props-2 all",BOTH,18,7,18,7,0.00661,0.53211
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection","A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,78,11,78,11,-0.01294,0.53899
+Projection 5%+ from the line,"A-1.0, B-1.1 and T-props-2 all",BOTH,186,11,186,11,0.00949,0.48635
+Projection 5%+ from the line,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,1454,11,1454,11,-0.01553,0.53026
+Projection 10%+ from the line,"A-1.0, B-1.1 and T-props-2 all",BOTH,140,10,140,10,0.01015,0.48276
+Projection 10%+ from the line,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,1185,11,1185,11,-0.01662,0.53624
+Projection 20%+ from the line,"A-1.0, B-1.1 and T-props-2 all",BOTH,94,10,94,10,0.01139,0.47240
+Projection 20%+ from the line,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,781,11,781,11,-0.01666,0.53611
+Projection 30%+ from the line,"A-1.0, B-1.1 and T-props-2 all",BOTH,64,10,64,10,0.01298,0.46628
+Projection 30%+ from the line,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,520,11,520,11,-0.01604,0.53412
+Player simulator 5+ points from DraftKings,"A-1.0, B-1.1 and T-props-2 all",BOTH,116,11,116,11,0.00940,0.49984
+Player simulator 5+ points from DraftKings,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,967,11,967,11,-0.01457,0.52030
+S1 (V1): all four votes,"A-1.0, B-1.1 and T-props-2 all",BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1): all four votes,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,17,7,17,7,-0.02499,0.60327
+"S1 V2: three votes, none against","A-1.0, B-1.1 and T-props-2 all",BOTH,22,8,22,8,0.01536,0.54080
+"S1 V2: three votes, none against","A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,208,11,208,11,-0.02059,0.56101
+"S1 V3: books, projection, simulator agree, price neutral","A-1.0, B-1.1 and T-props-2 all",BOTH,17,8,17,8,0.01862,0.53106
+"S1 V3: books, projection, simulator agree, price neutral","A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,93,11,93,11,-0.01111,0.52997
+"S1 V4: projection, simulator, price agree, books level","A-1.0, B-1.1 and T-props-2 all",BOTH,3,1,3,1,0.00514,0.56383
+"S1 V4: projection, simulator, price agree, books level","A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,90,11,90,11,-0.02990,0.58292
+S1 V5: projection 15%,"A-1.0, B-1.1 and T-props-2 all",BOTH,0,0,0,0,,
+S1 V5: projection 15%,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,13,7,13,7,-0.02927,0.60892
+S1 V6: simulator 8 points,"A-1.0, B-1.1 and T-props-2 all",BOTH,1,1,1,1,0.00444,0.61089
+S1 V6: simulator 8 points,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,15,7,15,7,-0.02343,0.60032
+S1 V7: price below -110,"A-1.0, B-1.1 and T-props-2 all",BOTH,17,8,17,8,0.01853,0.53632
+S1 V7: price below -110,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,102,11,102,11,-0.01364,0.54296
+S1 V8: price below -130,"A-1.0, B-1.1 and T-props-2 all",BOTH,1,1,1,1,0.00444,0.61089
+S1 V8: price below -130,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,15,7,15,7,-0.02646,0.60938
+S1 V9: DraftKings against FanDuel only,"A-1.0, B-1.1 and T-props-2 all",BOTH,1,1,1,1,0.00444,0.61089
+S1 V9: DraftKings against FanDuel only,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,15,7,15,7,-0.02458,0.60388
+S1 V10: unders only,"A-1.0, B-1.1 and T-props-2 all",BOTH,1,1,1,1,0.00444,0.61089
+S1 V10: unders only,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,15,7,15,7,-0.02382,0.60246
+"S1 V11: V2, unders only","A-1.0, B-1.1 and T-props-2 all",BOTH,20,7,20,7,0.00620,0.54142
+"S1 V11: V2, unders only","A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,162,11,162,11,-0.01998,0.56112
+S1 V12: price no worse than -120,"A-1.0, B-1.1 and T-props-2 all",BOTH,17,8,17,8,0.01862,0.53106
+S1 V12: price no worse than -120,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,93,11,93,11,-0.01111,0.52997
+S1 V13: any price,"A-1.0, B-1.1 and T-props-2 all",BOTH,18,8,18,8,0.01783,0.53550
+S1 V13: any price,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,110,11,110,11,-0.01325,0.54130
+P1 at any venue posting DraftKings' line,"A-1.0, B-1.1 and T-props-2 all",BOTH,20,9,20,9,0.00669,0.52844
+P1 at any venue posting DraftKings' line,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,83,11,83,11,-0.01062,0.53640
+D1 at any venue posting DraftKings' line,"A-1.0, B-1.1 and T-props-2 all",BOTH,20,9,20,9,0.00669,0.52844
+D1 at any venue posting DraftKings' line,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,79,11,79,11,-0.01072,0.53738
+S1 (V1) at any venue posting DraftKings' line,"A-1.0, B-1.1 and T-props-2 all",BOTH,1,1,1,1,0.00444,0.61089
+S1 (V1) at any venue posting DraftKings' line,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,19,8,19,8,-0.01791,0.59534
+E1: Kalshi 3+ points above DraftKings,"A-1.0, B-1.1 and T-props-2 all",BOTH,29,9,29,9,0.00680,0.51898
+E1: Kalshi 3+ points above DraftKings,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,46,10,46,10,0.00183,0.52484
+E2: BettorEdge 3+ points above DraftKings,"A-1.0, B-1.1 and T-props-2 all",BOTH,22,8,22,8,0.00705,0.51837
+E2: BettorEdge 3+ points above DraftKings,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,33,8,33,8,0.00290,0.52907
+ProphetX 3+ points above DraftKings,"A-1.0, B-1.1 and T-props-2 all",BOTH,21,8,21,8,0.00875,0.51519
+ProphetX 3+ points above DraftKings,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,41,10,41,10,0.00144,0.53175
+N1 as a bet: Novig 3+ points above DraftKings,"A-1.0, B-1.1 and T-props-2 all",BOTH,9,3,9,3,0.01054,0.54013
+N1 as a bet: Novig 3+ points above DraftKings,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,14,4,14,4,0.00458,0.53662
+Market EV M2: 3%+ better than the other books' fair price,"A-1.0, B-1.1 and T-props-2 all",BOTH,20,9,20,9,0.02335,0.48183
+Market EV M2: 3%+ better than the other books' fair price,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,21,9,21,9,0.02222,0.48158
+"O1: outlier price (5%+ over the next book, 3%+ over fair)","A-1.0, B-1.1 and T-props-2 all",BOTH,18,9,18,9,0.02281,0.48081
+"O1: outlier price (5%+ over the next book, 3%+ over fair)","A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,18,9,18,9,0.02281,0.48081
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle","A-1.0, B-1.1 and T-props-2 all",BOTH,1,1,1,1,0.01813,0.46000
+"Outliers tracker: 5%+ over the next book, 3%+ over Pinnacle","A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,1,1,1,1,0.01813,0.46000
+T1: the model sees 3%+,"A-1.0, B-1.1 and T-props-2 all",BOTH,345,11,345,11,0.00965,0.47619
+T1: the model sees 3%+,"A-1.0, B-1.1 and T-props-2 all",PRICE ONLY,345,11,345,11,0.00965,0.47619
+T1: the model sees 3%+,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,1864,11,1864,11,-0.01046,0.48623
+T1: the model sees 3%+,"A-1.0, B-1.1 and T-props-2 all",NEITHER,934,11,934,11,-0.01479,0.49921
+TO: outlier price and the model sees 3%+,"A-1.0, B-1.1 and T-props-2 all",BOTH,15,8,15,8,0.02266,0.48026
+TO: outlier price and the model sees 3%+,"A-1.0, B-1.1 and T-props-2 all",PRICE ONLY,15,8,15,8,0.02266,0.48026
+TO: outlier price and the model sees 3%+,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,15,8,15,8,0.02266,0.48026
+TO: outlier price and the model sees 3%+,"A-1.0, B-1.1 and T-props-2 all",NEITHER,9,6,9,6,0.02190,0.49406
+Engine paper rule: model 3+ points above the cost,"A-1.0, B-1.1 and T-props-2 all",BOTH,294,11,294,11,0.00988,0.47580
+Engine paper rule: model 3+ points above the cost,"A-1.0, B-1.1 and T-props-2 all",PRICE ONLY,294,11,294,11,0.00988,0.47580
+Engine paper rule: model 3+ points above the cost,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,1515,11,1515,11,-0.01020,0.48641
+Engine paper rule: model 3+ points above the cost,"A-1.0, B-1.1 and T-props-2 all",NEITHER,770,11,770,11,-0.01425,0.49920
+Engine paper rule at Novig only,"A-1.0, B-1.1 and T-props-2 all",BOTH,54,4,54,4,0.01315,0.45865
+Engine paper rule at Novig only,"A-1.0, B-1.1 and T-props-2 all",PRICE ONLY,54,4,54,4,0.01315,0.45865
+Engine paper rule at Novig only,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,196,4,196,4,-0.00620,0.48415
+Engine paper rule at Novig only,"A-1.0, B-1.1 and T-props-2 all",NEITHER,105,4,105,4,-0.01067,0.48916
+"Engine paper rule on passing TDs, interceptions and combined yards","A-1.0, B-1.1 and T-props-2 all",BOTH,2,2,2,2,0.01637,0.48624
+"Engine paper rule on passing TDs, interceptions and combined yards","A-1.0, B-1.1 and T-props-2 all",PRICE ONLY,2,2,2,2,0.01637,0.48624
+"Engine paper rule on passing TDs, interceptions and combined yards","A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,21,7,21,7,-0.02010,0.52187
+"Engine paper rule on passing TDs, interceptions and combined yards","A-1.0, B-1.1 and T-props-2 all",NEITHER,11,6,11,6,-0.02017,0.52070
+Model at 55%+ (props mix rule),"A-1.0, B-1.1 and T-props-2 all",BOTH,208,11,208,11,0.01019,0.50094
+Model at 55%+ (props mix rule),"A-1.0, B-1.1 and T-props-2 all",PRICE ONLY,216,11,216,11,0.00998,0.50476
+Model at 55%+ (props mix rule),"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,1619,11,1619,11,-0.01407,0.53417
+Model at 55%+ (props mix rule),"A-1.0, B-1.1 and T-props-2 all",NEITHER,1388,11,1388,11,-0.02412,0.58478
+K: model at 55%+ and the price beats fair,"A-1.0, B-1.1 and T-props-2 all",BOTH,89,11,89,11,0.00978,0.50859
+K: model at 55%+ and the price beats fair,"A-1.0, B-1.1 and T-props-2 all",PRICE ONLY,95,11,95,11,0.00946,0.51295
+K: model at 55%+ and the price beats fair,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,135,11,135,11,0.00422,0.52061
+K: model at 55%+ and the price beats fair,"A-1.0, B-1.1 and T-props-2 all",NEITHER,81,11,81,11,0.00257,0.53273
+Mo: model at 55%+ and above the price,"A-1.0, B-1.1 and T-props-2 all",BOTH,208,11,208,11,0.01019,0.50094
+Mo: model at 55%+ and above the price,"A-1.0, B-1.1 and T-props-2 all",PRICE ONLY,208,11,208,11,0.01019,0.50094
+Mo: model at 55%+ and above the price,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,1619,11,1619,11,-0.01407,0.53417
+Mo: model at 55%+ and above the price,"A-1.0, B-1.1 and T-props-2 all",NEITHER,829,11,829,11,-0.01870,0.54736
+"Market EV M1: any better price, two or more other books","A-1.0, B-1.1 and T-props-2 all",BOTH,193,11,193,11,0.00763,0.46639
+"Market EV M1: any better price, two or more other books","A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,1813,11,1813,11,-0.01332,0.49292
+"Screener: one or more signals, none against","A-1.0, B-1.1 and T-props-2 all",BOTH,55,11,55,11,0.01119,0.53468
+"Screener: one or more signals, none against","A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,739,11,739,11,-0.02191,0.54483
+"Screener: two or more signals, none against","A-1.0, B-1.1 and T-props-2 all",BOTH,46,11,46,11,0.01174,0.53594
+"Screener: two or more signals, none against","A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,546,11,546,11,-0.02121,0.54720
+Screener: the 3 strongest each week,"A-1.0, B-1.1 and T-props-2 all",BOTH,1,1,1,1,0.00444,0.61089
+Screener: the 3 strongest each week,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,21,10,21,10,-0.02106,0.58255
+Screener: the 5 strongest each week,"A-1.0, B-1.1 and T-props-2 all",BOTH,3,3,3,3,0.01667,0.55725
+Screener: the 5 strongest each week,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,33,10,33,10,-0.02012,0.57718
+Screener: the 10 strongest each week,"A-1.0, B-1.1 and T-props-2 all",BOTH,7,6,7,6,0.01164,0.54227
+Screener: the 10 strongest each week,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,69,11,69,11,-0.02159,0.56180
+Screener: the 20 strongest each week,"A-1.0, B-1.1 and T-props-2 all",BOTH,13,9,13,9,0.00923,0.53841
+Screener: the 20 strongest each week,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,135,11,135,11,-0.02059,0.55714
+Fair-price flags: Novig 3%+ better than two or more books,"A-1.0, B-1.1 and T-props-2 all",BOTH,2,2,2,2,0.01729,0.47374
+Fair-price flags: Novig 3%+ better than two or more books,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,2,2,2,2,0.01729,0.47374
+Teammate out: overs for the players left,"A-1.0, B-1.1 and T-props-2 all",BOTH,10,6,10,6,0.00744,0.46797
+Teammate out: overs for the players left,"A-1.0, B-1.1 and T-props-2 all",MODEL ONLY,55,11,55,11,-0.01340,0.49719

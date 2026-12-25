@@ -31,7 +31,7 @@ It changes no tracker rule and no saved record: each feed is the same script, ru
 | 4 pages | Rebuild and deploy | all tabs | live exchange prices (free), no secrets |
 | beside 2-4 (tabpfn) | TabPFN forecasts (ESPN injury snapshot first) | Prop types, TabPFN | games starting within 6 hours, weeks 16-18, each saved once. About 13 minutes; no quota |
 | beside 3-4 (late) | B-1.2 and T-props-2 pre-game view | Engine | saved books and nflverse; runs only with the engine stage |
-| then (late) | After-week jobs, in the first run after a week ends: engine Test M, engine paper fills, recap, D1/D2 and E1/E2 interim reports, B-1.2 and T-props-2 fills | Engine, Prop types, `docs/` | nflverse (free); no quota. 26 minutes for week 15 in a test |
+| then (late) | After-week jobs, in the first run after a week ends: engine Test M, engine paper fills, recap, D1/D2 and E1/E2 interim reports, B-1.2 and T-props-2 fills, and from week 16 the paper record of the audit's prop rules F1, F2 and F4 (docs/edge_forward_rules.md) and of the anytime touchdown "yes" rule (docs/td_forward_rules.md); both read forecasts saved by hand once a week | Engine, Prop types, `docs/` | nflverse (free); no quota. 26 minutes for week 15 in a test |
 | last (finish) | Agreement ledger again, then rebuild and deploy again | all tabs | |
 
 Not in it: the one-time final grades after week 18 (started once by hand), and all probe/test workflows.

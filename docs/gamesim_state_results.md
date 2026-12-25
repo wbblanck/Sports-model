@@ -43,6 +43,8 @@ Family B, Holm over four tests (simulated minus real, mean per state; mismatch r
 | spikes | 0.143 | 0.096 | -0.046 | -0.072 to -0.022 | 0.00025 | 0.001 | no (rejected, but |difference| < 0.05) |
 | timeouts called | 1.847 | 1.534 | -0.312 | -0.400 to -0.227 | 0.00025 | 0.001 | **yes** |
 | onside attempts | 0.137 | 0.125 | -0.012 | -0.031 to +0.007 | 0.22 | 0.22 | no |
+**Correction, 2026-12-23: the timeouts row is a counting gap, not a mismatch.** The engine also uses timeouts after kneel-downs, and its counter left those out, while the real count includes them. The same simulation, same seed, with them counted: **1.844 simulated against 1.847 real, difference -0.003 (-0.091 to +0.085, p 0.95).** The registered row above is left as printed; it should not be cited as a defect of the simulator. Win and cover results are unaffected, because the timeouts were always used in the simulation. Numbers in `data/backtests/gamesim_timeout_repair.json`.
+
 Sensitivity file: same decisions (kneels +0.086, spikes -0.047, timeouts -0.310, onside -0.011). The 2022 explore look had the timeout difference at -0.393 and none of the other three rejected.
 
 ## Notes and limits (no interpretation of cause is offered)

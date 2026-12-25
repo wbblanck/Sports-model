@@ -1,0 +1,1031 @@
+strategy,model,seasons,p,p_holm,p_fdr,p_romano_wolf
+All props,T-props-1,judged,0.073122,1.000000,0.176302,0.577321
+Unders only (2024 exploration),T-props-1,judged,0.064568,1.000000,0.176302,0.559622
+T1: the model sees 3%+,T-props-1,judged,0.046555,1.000000,0.167279,0.524324
+Engine paper rule: model 3+ points above the cost,T-props-1,judged,0.037908,1.000000,0.167057,0.480476
+Model at 55%+ (props mix rule),T-props-1,judged,0.013586,1.000000,0.167057,0.290885
+K: model at 55%+ and the price beats fair,T-props-1,judged,0.013586,1.000000,0.167057,0.290885
+Mo: model at 55%+ and above the price,T-props-1,judged,0.013586,1.000000,0.167057,0.290885
+All props,T-props-2,judged,0.069682,1.000000,0.176302,0.577321
+Unders only (2024 exploration),T-props-2,judged,0.069074,1.000000,0.176302,0.577321
+T1: the model sees 3%+,T-props-2,judged,0.065890,1.000000,0.176302,0.577321
+Engine paper rule: model 3+ points above the cost,T-props-2,judged,0.037412,1.000000,0.167057,0.480476
+Model at 55%+ (props mix rule),T-props-2,judged,0.008942,1.000000,0.167057,0.192240
+K: model at 55%+ and the price beats fair,T-props-2,judged,0.008942,1.000000,0.167057,0.192240
+Mo: model at 55%+ and above the price,T-props-2,judged,0.008942,1.000000,0.167057,0.192240
+All props,TabICLv2,judged,0.190979,1.000000,0.231664,0.776761
+Unders only (2024 exploration),TabICLv2,judged,0.121912,1.000000,0.187315,0.678566
+T1: the model sees 3%+,TabICLv2,judged,0.142988,1.000000,0.201398,0.707865
+Engine paper rule: model 3+ points above the cost,TabICLv2,judged,0.150811,1.000000,0.203100,0.724014
+Model at 55%+ (props mix rule),TabICLv2,judged,0.112591,1.000000,0.182916,0.641818
+K: model at 55%+ and the price beats fair,TabICLv2,judged,0.112591,1.000000,0.182916,0.641818
+Mo: model at 55%+ and above the price,TabICLv2,judged,0.112591,1.000000,0.182916,0.641818
+All props,c1,judged,0.128188,1.000000,0.191352,0.687816
+Unders only (2024 exploration),c1,judged,0.151702,1.000000,0.203100,0.720314
+T1: the model sees 3%+,c1,judged,0.082794,1.000000,0.180942,0.588221
+Engine paper rule: model 3+ points above the cost,c1,judged,0.115367,1.000000,0.183197,0.669217
+Model at 55%+ (props mix rule),c1,judged,0.100978,1.000000,0.180942,0.631968
+K: model at 55%+ and the price beats fair,c1,judged,0.100978,1.000000,0.180942,0.631968
+Mo: model at 55%+ and above the price,c1,judged,0.100978,1.000000,0.180942,0.631968
+All props,c2,judged,0.144975,1.000000,0.201398,0.707865
+Unders only (2024 exploration),c2,judged,0.134947,1.000000,0.194672,0.689466
+T1: the model sees 3%+,c2,judged,0.109362,1.000000,0.182916,0.658667
+Engine paper rule: model 3+ points above the cost,c2,judged,0.146258,1.000000,0.201398,0.718564
+Model at 55%+ (props mix rule),c2,judged,0.115965,1.000000,0.183197,0.661717
+K: model at 55%+ and the price beats fair,c2,judged,0.115965,1.000000,0.183197,0.661717
+Mo: model at 55%+ and above the price,c2,judged,0.115965,1.000000,0.183197,0.661717
+All props,c3,judged,0.051398,1.000000,0.167279,0.540923
+Unders only (2024 exploration),c3,judged,0.071312,1.000000,0.176302,0.577321
+T1: the model sees 3%+,c3,judged,0.093446,1.000000,0.180942,0.614219
+Engine paper rule: model 3+ points above the cost,c3,judged,0.093503,1.000000,0.180942,0.621819
+Model at 55%+ (props mix rule),c3,judged,0.054170,1.000000,0.168059,0.559622
+K: model at 55%+ and the price beats fair,c3,judged,0.054170,1.000000,0.168059,0.559622
+Mo: model at 55%+ and above the price,c3,judged,0.054170,1.000000,0.168059,0.559622
+All props,c6,judged,0.083832,1.000000,0.180942,0.588221
+Unders only (2024 exploration),c6,judged,0.129927,1.000000,0.193024,0.687816
+T1: the model sees 3%+,c6,judged,0.117066,1.000000,0.183807,0.672416
+Engine paper rule: model 3+ points above the cost,c6,judged,0.159393,1.000000,0.207817,0.740013
+Model at 55%+ (props mix rule),c6,judged,0.105228,1.000000,0.181245,0.655967
+K: model at 55%+ and the price beats fair,c6,judged,0.105228,1.000000,0.181245,0.655967
+Mo: model at 55%+ and above the price,c6,judged,0.105228,1.000000,0.181245,0.655967
+All props,r_lgbm_tft,judged,0.145749,1.000000,0.201398,0.717064
+Unders only (2024 exploration),r_lgbm_tft,judged,0.224880,1.000000,0.254354,0.796260
+T1: the model sees 3%+,r_lgbm_tft,judged,0.077213,1.000000,0.180501,0.588221
+Engine paper rule: model 3+ points above the cost,r_lgbm_tft,judged,0.073571,1.000000,0.176302,0.588221
+Model at 55%+ (props mix rule),r_lgbm_tft,judged,0.039763,1.000000,0.167057,0.459677
+K: model at 55%+ and the price beats fair,r_lgbm_tft,judged,0.039763,1.000000,0.167057,0.459677
+Mo: model at 55%+ and above the price,r_lgbm_tft,judged,0.039763,1.000000,0.167057,0.459677
+All props,r_tft,judged,0.046009,1.000000,0.167057,0.509675
+Unders only (2024 exploration),r_tft,judged,0.139377,1.000000,0.198411,0.689766
+T1: the model sees 3%+,r_tft,judged,0.072265,1.000000,0.176302,0.577321
+Engine paper rule: model 3+ points above the cost,r_tft,judged,0.086264,1.000000,0.180942,0.600120
+Model at 55%+ (props mix rule),r_tft,judged,0.011993,1.000000,0.167057,0.172291
+K: model at 55%+ and the price beats fair,r_tft,judged,0.011993,1.000000,0.167057,0.172291
+Mo: model at 55%+ and above the price,r_tft,judged,0.011993,1.000000,0.167057,0.172291
+All props,tabpfn_v2,judged,0.088525,1.000000,0.180942,0.588221
+Unders only (2024 exploration),tabpfn_v2,judged,0.107622,1.000000,0.182916,0.631968
+T1: the model sees 3%+,tabpfn_v2,judged,0.050908,1.000000,0.167279,0.558772
+Engine paper rule: model 3+ points above the cost,tabpfn_v2,judged,0.062314,1.000000,0.176302,0.577321
+Model at 55%+ (props mix rule),tabpfn_v2,judged,0.094978,1.000000,0.180942,0.616669
+K: model at 55%+ and the price beats fair,tabpfn_v2,judged,0.094978,1.000000,0.180942,0.616669
+Mo: model at 55%+ and above the price,tabpfn_v2,judged,0.094978,1.000000,0.180942,0.616669
+All props,tft_v1,judged,0.204945,1.000000,0.241895,0.790410
+Unders only (2024 exploration),tft_v1,judged,0.250968,1.000000,0.279759,0.810709
+Projection 5%+ from the line,tft_v1,judged,0.192465,1.000000,0.231664,0.782511
+T1: the model sees 3%+,tft_v1,judged,0.138186,1.000000,0.197683,0.689766
+Engine paper rule: model 3+ points above the cost,tft_v1,judged,0.088840,1.000000,0.180942,0.596620
+Model at 55%+ (props mix rule),tft_v1,judged,0.020157,1.000000,0.167057,0.276686
+K: model at 55%+ and the price beats fair,tft_v1,judged,0.020157,1.000000,0.167057,0.276686
+Mo: model at 55%+ and above the price,tft_v1,judged,0.020157,1.000000,0.167057,0.276686
+All props,"A-1.0, B-1.1 and T-props-2 all",judged,0.085514,1.000000,0.180942,0.617269
+All props,"T-props-1 + market, weighted on earlier seasons",judged,0.020082,1.000000,0.167057,0.327484
+All props,"T-props-2 + market, weighted on earlier seasons",judged,0.038988,1.000000,0.167057,0.480476
+All props,"TabICLv2 + market, weighted on earlier seasons",judged,0.216720,1.000000,0.247474,0.796260
+All props,"c1 + market, weighted on earlier seasons",judged,0.038863,1.000000,0.167057,0.480476
+All props,"c2 + market, weighted on earlier seasons",judged,0.022377,1.000000,0.167057,0.342183
+All props,"c3 + market, weighted on earlier seasons",judged,0.044033,1.000000,0.167057,0.529974
+All props,"c6 + market, weighted on earlier seasons",judged,0.026343,1.000000,0.167057,0.383731
+All props,"r_lgbm_tft + market, weighted on earlier seasons",judged,0.019429,1.000000,0.167057,0.313984
+All props,"r_tft + market, weighted on earlier seasons",judged,0.017951,1.000000,0.167057,0.352482
+All props,"tabpfn_v2 + market, weighted on earlier seasons",judged,0.019373,1.000000,0.167057,0.290885
+All props,"tft_v1 + market, weighted on earlier seasons",judged,0.025935,1.000000,0.167057,0.408130
+All props,"A-1.0, B-1.1 and T-props-2 all + market, weighted on earlier seasons",judged,0.057959,1.000000,0.169203,0.577321
+All props,A-1.0,judged,0.192529,1.000000,0.231664,0.776761
+Unders only (2024 exploration),A-1.0,judged,0.391428,1.000000,0.403978,0.894905
+T1: the model sees 3%+,A-1.0,judged,0.183484,1.000000,0.225526,0.769812
+Engine paper rule: model 3+ points above the cost,A-1.0,judged,0.098329,1.000000,0.180942,0.619069
+Model at 55%+ (props mix rule),A-1.0,judged,0.122738,1.000000,0.187315,0.689766
+K: model at 55%+ and the price beats fair,A-1.0,judged,0.122738,1.000000,0.187315,0.689766
+Mo: model at 55%+ and above the price,A-1.0,judged,0.122738,1.000000,0.187315,0.689766
+All props,B-1.1 (as run live),judged,0.090243,1.000000,0.180942,0.645668
+Unders only (2024 exploration),B-1.1 (as run live),judged,0.070885,1.000000,0.176302,0.588221
+T1: the model sees 3%+,B-1.1 (as run live),judged,0.089945,1.000000,0.180942,0.650517
+Engine paper rule: model 3+ points above the cost,B-1.1 (as run live),judged,0.148161,1.000000,0.202395,0.747463
+Model at 55%+ (props mix rule),B-1.1 (as run live),judged,0.067844,1.000000,0.176302,0.588221
+K: model at 55%+ and the price beats fair,B-1.1 (as run live),judged,0.067844,1.000000,0.176302,0.588221
+Mo: model at 55%+ and above the price,B-1.1 (as run live),judged,0.067844,1.000000,0.176302,0.588221
+All props,B-1.2,judged,0.263027,1.000000,0.290062,0.832108
+Unders only (2024 exploration),B-1.2,judged,0.346253,1.000000,0.361705,0.878906
+T1: the model sees 3%+,B-1.2,judged,0.176442,1.000000,0.221503,0.771311
+Engine paper rule: model 3+ points above the cost,B-1.2,judged,0.179106,1.000000,0.222079,0.776761
+Model at 55%+ (props mix rule),B-1.2,judged,0.157583,1.000000,0.207029,0.742213
+K: model at 55%+ and the price beats fair,B-1.2,judged,0.157583,1.000000,0.207029,0.742213
+Mo: model at 55%+ and above the price,B-1.2,judged,0.157583,1.000000,0.207029,0.742213
+All props,B-1.2 + game forecasts,judged,0.203947,1.000000,0.241680,0.791460
+Unders only (2024 exploration),B-1.2 + game forecasts,judged,0.317400,1.000000,0.334961,0.865557
+T1: the model sees 3%+,B-1.2 + game forecasts,judged,0.178045,1.000000,0.221942,0.773461
+Engine paper rule: model 3+ points above the cost,B-1.2 + game forecasts,judged,0.131079,1.000000,0.193024,0.699665
+Model at 55%+ (props mix rule),B-1.2 + game forecasts,judged,0.212730,1.000000,0.245748,0.796260
+K: model at 55%+ and the price beats fair,B-1.2 + game forecasts,judged,0.212730,1.000000,0.245748,0.796260
+Mo: model at 55%+ and above the price,B-1.2 + game forecasts,judged,0.212730,1.000000,0.245748,0.796260
+All props,CatBoost,judged,0.051565,1.000000,0.167279,0.524324
+Unders only (2024 exploration),CatBoost,judged,0.133813,1.000000,0.194276,0.687816
+T1: the model sees 3%+,CatBoost,judged,0.052619,1.000000,0.167279,0.528974
+Engine paper rule: model 3+ points above the cost,CatBoost,judged,0.070819,1.000000,0.176302,0.577321
+Model at 55%+ (props mix rule),CatBoost,judged,0.025730,1.000000,0.167057,0.342983
+K: model at 55%+ and the price beats fair,CatBoost,judged,0.025730,1.000000,0.167057,0.342983
+Mo: model at 55%+ and above the price,CatBoost,judged,0.025730,1.000000,0.167057,0.342983
+All props,P1 projection,judged,0.187763,1.000000,0.229119,0.776761
+Unders only (2024 exploration),P1 projection,judged,0.259068,1.000000,0.287543,0.825759
+Projection 5%+ from the line,P1 projection,judged,0.423495,1.000000,0.431155,0.894905
+T1: the model sees 3%+,P1 projection,judged,0.323774,1.000000,0.340293,0.865557
+Engine paper rule: model 3+ points above the cost,P1 projection,judged,0.262932,1.000000,0.290062,0.832108
+Model at 55%+ (props mix rule),P1 projection,judged,0.118959,1.000000,0.185088,0.682016
+K: model at 55%+ and the price beats fair,P1 projection,judged,0.118959,1.000000,0.185088,0.682016
+Mo: model at 55%+ and above the price,P1 projection,judged,0.118959,1.000000,0.185088,0.682016
+All props,R-props-1,judged,0.068525,1.000000,0.176302,0.577321
+Unders only (2024 exploration),R-props-1,judged,0.158044,1.000000,0.207107,0.727264
+T1: the model sees 3%+,R-props-1,judged,0.050287,1.000000,0.167279,0.529974
+Engine paper rule: model 3+ points above the cost,R-props-1,judged,0.038651,1.000000,0.167057,0.480476
+Model at 55%+ (props mix rule),R-props-1,judged,0.073988,1.000000,0.176302,0.588221
+K: model at 55%+ and the price beats fair,R-props-1,judged,0.073988,1.000000,0.176302,0.588221
+Mo: model at 55%+ and above the price,R-props-1,judged,0.073988,1.000000,0.176302,0.588221
+All props,average of every model,judged,0.145344,1.000000,0.201398,0.718564
+Unders only (2024 exploration),average of every model,judged,0.194533,1.000000,0.233530,0.776761
+T1: the model sees 3%+,average of every model,judged,0.133919,1.000000,0.194276,0.692315
+Engine paper rule: model 3+ points above the cost,average of every model,judged,0.114162,1.000000,0.183158,0.665717
+Model at 55%+ (props mix rule),average of every model,judged,0.055494,1.000000,0.169107,0.559622
+K: model at 55%+ and the price beats fair,average of every model,judged,0.055494,1.000000,0.169107,0.559622
+Mo: model at 55%+ and above the price,average of every model,judged,0.055494,1.000000,0.169107,0.559622
+All props,average of the 42 models,judged,0.154626,1.000000,0.205239,0.729414
+Unders only (2024 exploration),average of the 42 models,judged,0.229171,1.000000,0.258256,0.796260
+T1: the model sees 3%+,average of the 42 models,judged,0.112303,1.000000,0.182916,0.659267
+Engine paper rule: model 3+ points above the cost,average of the 42 models,judged,0.100306,1.000000,0.180942,0.643318
+Model at 55%+ (props mix rule),average of the 42 models,judged,0.101187,1.000000,0.180942,0.636068
+K: model at 55%+ and the price beats fair,average of the 42 models,judged,0.101187,1.000000,0.180942,0.636068
+Mo: model at 55%+ and above the price,average of the 42 models,judged,0.101187,1.000000,0.180942,0.636068
+All props,bayes_od_v1,judged,0.213327,1.000000,0.245748,0.796160
+Unders only (2024 exploration),bayes_od_v1,judged,0.208388,1.000000,0.244464,0.789361
+Projection 5%+ from the line,bayes_od_v1,judged,0.421732,1.000000,0.431155,0.894905
+T1: the model sees 3%+,bayes_od_v1,judged,0.314053,1.000000,0.332793,0.865557
+Engine paper rule: model 3+ points above the cost,bayes_od_v1,judged,0.382901,1.000000,0.395972,0.894905
+Model at 55%+ (props mix rule),bayes_od_v1,judged,0.297906,1.000000,0.318302,0.865557
+K: model at 55%+ and the price beats fair,bayes_od_v1,judged,0.297906,1.000000,0.318302,0.865557
+Mo: model at 55%+ and above the price,bayes_od_v1,judged,0.297906,1.000000,0.318302,0.865557
+All props,bias2,judged,0.068006,1.000000,0.176302,0.577321
+Unders only (2024 exploration),bias2,judged,0.101583,1.000000,0.181022,0.630318
+T1: the model sees 3%+,bias2,judged,0.047506,1.000000,0.167279,0.535073
+Engine paper rule: model 3+ points above the cost,bias2,judged,0.077458,1.000000,0.180501,0.588221
+Model at 55%+ (props mix rule),bias2,judged,0.052428,1.000000,0.167279,0.549123
+K: model at 55%+ and the price beats fair,bias2,judged,0.052428,1.000000,0.167279,0.549123
+Mo: model at 55%+ and above the price,bias2,judged,0.052428,1.000000,0.167279,0.549123
+All props,blend_oa,judged,0.104441,1.000000,0.181245,0.649618
+Unders only (2024 exploration),blend_oa,judged,0.188189,1.000000,0.229119,0.776561
+T1: the model sees 3%+,blend_oa,judged,0.090626,1.000000,0.180942,0.597020
+Engine paper rule: model 3+ points above the cost,blend_oa,judged,0.094739,1.000000,0.180942,0.614919
+Model at 55%+ (props mix rule),blend_oa,judged,0.039722,1.000000,0.167057,0.454177
+K: model at 55%+ and the price beats fair,blend_oa,judged,0.039722,1.000000,0.167057,0.454177
+Mo: model at 55%+ and above the price,blend_oa,judged,0.039722,1.000000,0.167057,0.454177
+All props,blend_rx,judged,0.090298,1.000000,0.180942,0.591670
+Unders only (2024 exploration),blend_rx,judged,0.149722,1.000000,0.203100,0.711814
+T1: the model sees 3%+,blend_rx,judged,0.103370,1.000000,0.181073,0.633968
+Engine paper rule: model 3+ points above the cost,blend_rx,judged,0.094507,1.000000,0.180942,0.619419
+Model at 55%+ (props mix rule),blend_rx,judged,0.048952,1.000000,0.167279,0.507725
+K: model at 55%+ and the price beats fair,blend_rx,judged,0.048952,1.000000,0.167279,0.507725
+Mo: model at 55%+ and above the price,blend_rx,judged,0.048952,1.000000,0.167279,0.507725
+All props,blend_rx2,judged,0.148608,1.000000,0.202468,0.720514
+Unders only (2024 exploration),blend_rx2,judged,0.230805,1.000000,0.259105,0.796260
+T1: the model sees 3%+,blend_rx2,judged,0.120204,1.000000,0.186461,0.671816
+Engine paper rule: model 3+ points above the cost,blend_rx2,judged,0.096004,1.000000,0.180942,0.625269
+Model at 55%+ (props mix rule),blend_rx2,judged,0.069870,1.000000,0.176302,0.577321
+K: model at 55%+ and the price beats fair,blend_rx2,judged,0.069870,1.000000,0.176302,0.577321
+Mo: model at 55%+ and above the price,blend_rx2,judged,0.069870,1.000000,0.176302,0.577321
+All props,blend_rx3,judged,0.115035,1.000000,0.183197,0.659267
+Unders only (2024 exploration),blend_rx3,judged,0.196555,1.000000,0.235409,0.776761
+T1: the model sees 3%+,blend_rx3,judged,0.111444,1.000000,0.182916,0.659267
+Engine paper rule: model 3+ points above the cost,blend_rx3,judged,0.089416,1.000000,0.180942,0.606770
+Model at 55%+ (props mix rule),blend_rx3,judged,0.045949,1.000000,0.167057,0.505325
+K: model at 55%+ and the price beats fair,blend_rx3,judged,0.045949,1.000000,0.167057,0.505325
+Mo: model at 55%+ and above the price,blend_rx3,judged,0.045949,1.000000,0.167057,0.505325
+All props,blend_rxe3,judged,0.110698,1.000000,0.182916,0.659267
+Unders only (2024 exploration),blend_rxe3,judged,0.166223,1.000000,0.214013,0.748513
+T1: the model sees 3%+,blend_rxe3,judged,0.156137,1.000000,0.206712,0.736063
+Engine paper rule: model 3+ points above the cost,blend_rxe3,judged,0.169343,1.000000,0.216406,0.753812
+Model at 55%+ (props mix rule),blend_rxe3,judged,0.099047,1.000000,0.180942,0.621819
+K: model at 55%+ and the price beats fair,blend_rxe3,judged,0.099047,1.000000,0.180942,0.621819
+Mo: model at 55%+ and above the price,blend_rxe3,judged,0.099047,1.000000,0.180942,0.621819
+All props,c4,judged,0.103326,1.000000,0.181073,0.641018
+Unders only (2024 exploration),c4,judged,0.177202,1.000000,0.221503,0.761912
+T1: the model sees 3%+,c4,judged,0.230931,1.000000,0.259105,0.796260
+Engine paper rule: model 3+ points above the cost,c4,judged,0.268370,1.000000,0.294065,0.834308
+Model at 55%+ (props mix rule),c4,judged,0.112498,1.000000,0.182916,0.659267
+K: model at 55%+ and the price beats fair,c4,judged,0.112498,1.000000,0.182916,0.659267
+Mo: model at 55%+ and above the price,c4,judged,0.112498,1.000000,0.182916,0.659267
+All props,c5,judged,0.146771,1.000000,0.201566,0.716464
+Unders only (2024 exploration),c5,judged,0.217833,1.000000,0.248032,0.796260
+T1: the model sees 3%+,c5,judged,0.133847,1.000000,0.194276,0.689766
+Engine paper rule: model 3+ points above the cost,c5,judged,0.204138,1.000000,0.241680,0.787061
+Model at 55%+ (props mix rule),c5,judged,0.100648,1.000000,0.180942,0.621819
+K: model at 55%+ and the price beats fair,c5,judged,0.100648,1.000000,0.180942,0.621819
+Mo: model at 55%+ and above the price,c5,judged,0.100648,1.000000,0.180942,0.621819
+All props,constant_v1,judged,0.241563,1.000000,0.270446,0.804360
+Unders only (2024 exploration),constant_v1,judged,0.302091,1.000000,0.321440,0.865557
+T1: the model sees 3%+,constant_v1,judged,0.279113,1.000000,0.302275,0.850607
+Engine paper rule: model 3+ points above the cost,constant_v1,judged,0.316398,1.000000,0.334589,0.865557
+Model at 55%+ (props mix rule),constant_v1,judged,0.424457,1.000000,0.431155,0.894905
+K: model at 55%+ and the price beats fair,constant_v1,judged,0.424457,1.000000,0.431155,0.894905
+Mo: model at 55%+ and above the price,constant_v1,judged,0.424457,1.000000,0.431155,0.894905
+All props,elo_v1,judged,0.225214,1.000000,0.254354,0.796260
+Unders only (2024 exploration),elo_v1,judged,0.338452,1.000000,0.354273,0.871256
+Projection 5%+ from the line,elo_v1,judged,0.406551,1.000000,0.417912,0.894905
+T1: the model sees 3%+,elo_v1,judged,0.100713,1.000000,0.180942,0.650517
+Engine paper rule: model 3+ points above the cost,elo_v1,judged,0.131931,1.000000,0.193024,0.689466
+Model at 55%+ (props mix rule),elo_v1,judged,0.103234,1.000000,0.181073,0.628019
+K: model at 55%+ and the price beats fair,elo_v1,judged,0.103234,1.000000,0.181073,0.628019
+Mo: model at 55%+ and above the price,elo_v1,judged,0.103234,1.000000,0.181073,0.628019
+All props,game_sim_props,judged,0.292823,1.000000,0.314831,0.865557
+Unders only (2024 exploration),game_sim_props,judged,0.262674,1.000000,0.290062,0.832108
+Projection 5%+ from the line,game_sim_props,judged,0.532944,1.000000,0.533981,0.894905
+Projection 10%+ from the line,game_sim_props,judged,0.416059,1.000000,0.426834,0.894905
+Player simulator 5+ points from DraftKings,game_sim_props,judged,0.179388,1.000000,0.222079,0.776761
+T1: the model sees 3%+,game_sim_props,judged,0.104116,1.000000,0.181245,0.669217
+Engine paper rule: model 3+ points above the cost,game_sim_props,judged,0.134796,1.000000,0.194672,0.717064
+Model at 55%+ (props mix rule),game_sim_props,judged,0.202371,1.000000,0.240695,0.796260
+K: model at 55%+ and the price beats fair,game_sim_props,judged,0.202371,1.000000,0.240695,0.796260
+Mo: model at 55%+ and above the price,game_sim_props,judged,0.202371,1.000000,0.240695,0.796260
+All props,kalman_gs_v1,judged,0.326405,1.000000,0.342360,0.865557
+Unders only (2024 exploration),kalman_gs_v1,judged,0.431629,1.000000,0.436717,0.894905
+Projection 5%+ from the line,kalman_gs_v1,judged,0.467273,1.000000,0.470931,0.894905
+T1: the model sees 3%+,kalman_gs_v1,judged,0.276983,1.000000,0.300942,0.848808
+Engine paper rule: model 3+ points above the cost,kalman_gs_v1,judged,0.211313,1.000000,0.245748,0.796260
+Model at 55%+ (props mix rule),kalman_gs_v1,judged,0.145187,1.000000,0.201398,0.717514
+K: model at 55%+ and the price beats fair,kalman_gs_v1,judged,0.145187,1.000000,0.201398,0.717514
+Mo: model at 55%+ and above the price,kalman_gs_v1,judged,0.145187,1.000000,0.201398,0.717514
+All props,lgbm,judged,0.143667,1.000000,0.201398,0.717064
+Unders only (2024 exploration),lgbm,judged,0.164379,1.000000,0.212168,0.749613
+T1: the model sees 3%+,lgbm,judged,0.146199,1.000000,0.201398,0.720514
+Engine paper rule: model 3+ points above the cost,lgbm,judged,0.131310,1.000000,0.193024,0.689766
+Model at 55%+ (props mix rule),lgbm,judged,0.033410,1.000000,0.167057,0.450877
+K: model at 55%+ and the price beats fair,lgbm,judged,0.033410,1.000000,0.167057,0.450877
+Mo: model at 55%+ and above the price,lgbm,judged,0.033410,1.000000,0.167057,0.450877
+All props,mkt,judged,0.044548,1.000000,0.167057,0.512324
+Unders only (2024 exploration),mkt,judged,0.094596,1.000000,0.180942,0.614919
+T1: the model sees 3%+,mkt,judged,0.046062,1.000000,0.167057,0.522624
+Engine paper rule: model 3+ points above the cost,mkt,judged,0.029800,1.000000,0.167057,0.402030
+Model at 55%+ (props mix rule),mkt,judged,0.008277,1.000000,0.167057,0.171691
+K: model at 55%+ and the price beats fair,mkt,judged,0.008277,1.000000,0.167057,0.171691
+Mo: model at 55%+ and above the price,mkt,judged,0.008277,1.000000,0.167057,0.171691
+All props,oa,judged,0.030927,1.000000,0.167057,0.403530
+Unders only (2024 exploration),oa,judged,0.090806,1.000000,0.180942,0.599670
+T1: the model sees 3%+,oa,judged,0.050141,1.000000,0.167279,0.549123
+Engine paper rule: model 3+ points above the cost,oa,judged,0.035930,1.000000,0.167057,0.470926
+Model at 55%+ (props mix rule),oa,judged,0.014250,1.000000,0.167057,0.236088
+K: model at 55%+ and the price beats fair,oa,judged,0.014250,1.000000,0.167057,0.236088
+Mo: model at 55%+ and above the price,oa,judged,0.014250,1.000000,0.167057,0.236088
+All props,oa_mkt,judged,0.032252,1.000000,0.167057,0.413729
+Unders only (2024 exploration),oa_mkt,judged,0.086879,1.000000,0.180942,0.588221
+T1: the model sees 3%+,oa_mkt,judged,0.047153,1.000000,0.167279,0.524324
+Engine paper rule: model 3+ points above the cost,oa_mkt,judged,0.066431,1.000000,0.176302,0.577321
+Model at 55%+ (props mix rule),oa_mkt,judged,0.013498,1.000000,0.167057,0.246788
+K: model at 55%+ and the price beats fair,oa_mkt,judged,0.013498,1.000000,0.167057,0.246788
+Mo: model at 55%+ and above the price,oa_mkt,judged,0.013498,1.000000,0.167057,0.246788
+All props,player_sim,judged,0.083636,1.000000,0.180942,0.613269
+Unders only (2024 exploration),player_sim,judged,0.147625,1.000000,0.202199,0.724014
+Projection 5%+ from the line,player_sim,judged,0.363610,1.000000,0.376779,0.888156
+Projection 10%+ from the line,player_sim,judged,0.304196,1.000000,0.323012,0.865557
+Player simulator 5+ points from DraftKings,player_sim,judged,0.074287,1.000000,0.176302,0.588221
+T1: the model sees 3%+,player_sim,judged,0.042329,1.000000,0.167057,0.549423
+Engine paper rule: model 3+ points above the cost,player_sim,judged,0.026990,1.000000,0.167057,0.474776
+Model at 55%+ (props mix rule),player_sim,judged,0.033409,1.000000,0.167057,0.545223
+K: model at 55%+ and the price beats fair,player_sim,judged,0.033409,1.000000,0.167057,0.545223
+Mo: model at 55%+ and above the price,player_sim,judged,0.033409,1.000000,0.167057,0.545223
+All props,player_sim_recalibrated,judged,0.425944,1.000000,0.431813,0.894905
+Unders only (2024 exploration),player_sim_recalibrated,judged,0.570155,1.000000,0.570155,0.894905
+Projection 5%+ from the line,player_sim_recalibrated,judged,0.532837,1.000000,0.533981,0.894905
+Projection 10%+ from the line,player_sim_recalibrated,judged,0.460817,1.000000,0.465335,0.894905
+Player simulator 5+ points from DraftKings,player_sim_recalibrated,judged,0.125093,1.000000,0.188371,0.689766
+T1: the model sees 3%+,player_sim_recalibrated,judged,0.275310,1.000000,0.299757,0.846008
+Engine paper rule: model 3+ points above the cost,player_sim_recalibrated,judged,0.154097,1.000000,0.205064,0.736063
+Model at 55%+ (props mix rule),player_sim_recalibrated,judged,0.109807,1.000000,0.182916,0.659267
+K: model at 55%+ and the price beats fair,player_sim_recalibrated,judged,0.109807,1.000000,0.182916,0.659267
+Mo: model at 55%+ and above the price,player_sim_recalibrated,judged,0.109807,1.000000,0.182916,0.659267
+All props,r_lgbm,judged,0.113793,1.000000,0.183158,0.661017
+Unders only (2024 exploration),r_lgbm,judged,0.205259,1.000000,0.241895,0.790410
+T1: the model sees 3%+,r_lgbm,judged,0.075998,1.000000,0.178716,0.588221
+Engine paper rule: model 3+ points above the cost,r_lgbm,judged,0.086794,1.000000,0.180942,0.602120
+Model at 55%+ (props mix rule),r_lgbm,judged,0.030518,1.000000,0.167057,0.423179
+K: model at 55%+ and the price beats fair,r_lgbm,judged,0.030518,1.000000,0.167057,0.423179
+Mo: model at 55%+ and above the price,r_lgbm,judged,0.030518,1.000000,0.167057,0.423179
+All props,recalibrated projection,judged,0.265874,1.000000,0.291951,0.832108
+Unders only (2024 exploration),recalibrated projection,judged,0.265367,1.000000,0.291951,0.827159
+Projection 5%+ from the line,recalibrated projection,judged,0.513096,1.000000,0.516103,0.894905
+Player simulator 5+ points from DraftKings,recalibrated projection,judged,0.044586,1.000000,0.167057,0.577321
+T1: the model sees 3%+,recalibrated projection,judged,0.168982,1.000000,0.216406,0.758512
+Engine paper rule: model 3+ points above the cost,recalibrated projection,judged,0.161635,1.000000,0.209677,0.751562
+Model at 55%+ (props mix rule),recalibrated projection,judged,0.019303,1.000000,0.167057,0.260787
+K: model at 55%+ and the price beats fair,recalibrated projection,judged,0.019303,1.000000,0.167057,0.260787
+Mo: model at 55%+ and above the price,recalibrated projection,judged,0.019303,1.000000,0.167057,0.260787
+All props,ridge_v1,judged,0.081141,1.000000,0.180942,0.588221
+Unders only (2024 exploration),ridge_v1,judged,0.108631,1.000000,0.182916,0.659267
+T1: the model sees 3%+,ridge_v1,judged,0.075776,1.000000,0.178716,0.588221
+Engine paper rule: model 3+ points above the cost,ridge_v1,judged,0.159042,1.000000,0.207817,0.747813
+Model at 55%+ (props mix rule),ridge_v1,judged,0.027271,1.000000,0.167057,0.440628
+K: model at 55%+ and the price beats fair,ridge_v1,judged,0.027271,1.000000,0.167057,0.440628
+Mo: model at 55%+ and above the price,ridge_v1,judged,0.027271,1.000000,0.167057,0.440628
+All props,ridge_v2,judged,0.062879,1.000000,0.176302,0.576371
+Unders only (2024 exploration),ridge_v2,judged,0.116346,1.000000,0.183236,0.661717
+T1: the model sees 3%+,ridge_v2,judged,0.061129,1.000000,0.175875,0.575221
+Engine paper rule: model 3+ points above the cost,ridge_v2,judged,0.090464,1.000000,0.180942,0.618469
+Model at 55%+ (props mix rule),ridge_v2,judged,0.022312,1.000000,0.167057,0.389481
+K: model at 55%+ and the price beats fair,ridge_v2,judged,0.022312,1.000000,0.167057,0.389481
+Mo: model at 55%+ and above the price,ridge_v2,judged,0.022312,1.000000,0.167057,0.389481
+All props,ridge_v2_open,judged,0.084911,1.000000,0.180942,0.588221
+Unders only (2024 exploration),ridge_v2_open,judged,0.163937,1.000000,0.212130,0.736863
+Player simulator 5+ points from DraftKings,ridge_v2_open,judged,0.057678,1.000000,0.169203,0.588221
+T1: the model sees 3%+,ridge_v2_open,judged,0.078690,1.000000,0.180942,0.588221
+Engine paper rule: model 3+ points above the cost,ridge_v2_open,judged,0.139466,1.000000,0.198411,0.709415
+Model at 55%+ (props mix rule),ridge_v2_open,judged,0.040499,1.000000,0.167057,0.519974
+K: model at 55%+ and the price beats fair,ridge_v2_open,judged,0.040499,1.000000,0.167057,0.519974
+Mo: model at 55%+ and above the price,ridge_v2_open,judged,0.040499,1.000000,0.167057,0.519974
+All props,ridge_v3,judged,0.041382,1.000000,0.167057,0.479876
+Unders only (2024 exploration),ridge_v3,judged,0.095944,1.000000,0.180942,0.617269
+T1: the model sees 3%+,ridge_v3,judged,0.061965,1.000000,0.176302,0.559622
+Engine paper rule: model 3+ points above the cost,ridge_v3,judged,0.060626,1.000000,0.175408,0.559622
+Model at 55%+ (props mix rule),ridge_v3,judged,0.027751,1.000000,0.167057,0.354582
+K: model at 55%+ and the price beats fair,ridge_v3,judged,0.027751,1.000000,0.167057,0.354582
+Mo: model at 55%+ and above the price,ridge_v3,judged,0.027751,1.000000,0.167057,0.354582
+All props,ridge_v3_int,judged,0.030740,1.000000,0.167057,0.390780
+Unders only (2024 exploration),ridge_v3_int,judged,0.072725,1.000000,0.176302,0.577321
+T1: the model sees 3%+,ridge_v3_int,judged,0.041483,1.000000,0.167057,0.480476
+Engine paper rule: model 3+ points above the cost,ridge_v3_int,judged,0.070050,1.000000,0.176302,0.577321
+Model at 55%+ (props mix rule),ridge_v3_int,judged,0.023274,1.000000,0.167057,0.348183
+K: model at 55%+ and the price beats fair,ridge_v3_int,judged,0.023274,1.000000,0.167057,0.348183
+Mo: model at 55%+ and above the price,ridge_v3_int,judged,0.023274,1.000000,0.167057,0.348183
+All props,stack_eq_v2,judged,0.099054,1.000000,0.180942,0.634568
+Unders only (2024 exploration),stack_eq_v2,judged,0.176136,1.000000,0.221503,0.765312
+Projection 5%+ from the line,stack_eq_v2,judged,0.213676,1.000000,0.245748,0.796260
+T1: the model sees 3%+,stack_eq_v2,judged,0.177050,1.000000,0.221503,0.768162
+Engine paper rule: model 3+ points above the cost,stack_eq_v2,judged,0.269277,1.000000,0.294432,0.840408
+Model at 55%+ (props mix rule),stack_eq_v2,judged,0.131782,1.000000,0.193024,0.687816
+K: model at 55%+ and the price beats fair,stack_eq_v2,judged,0.131782,1.000000,0.193024,0.687816
+Mo: model at 55%+ and above the price,stack_eq_v2,judged,0.131782,1.000000,0.193024,0.687816
+All props,stack_v2,judged,0.123976,1.000000,0.187315,0.684416
+Unders only (2024 exploration),stack_v2,judged,0.167711,1.000000,0.215389,0.751062
+Projection 5%+ from the line,stack_v2,judged,0.187051,1.000000,0.228816,0.776761
+Player simulator 5+ points from DraftKings,stack_v2,judged,0.032194,1.000000,0.167057,0.503375
+T1: the model sees 3%+,stack_v2,judged,0.141151,1.000000,0.199705,0.704315
+Engine paper rule: model 3+ points above the cost,stack_v2,judged,0.093293,1.000000,0.180942,0.604970
+Model at 55%+ (props mix rule),stack_v2,judged,0.124028,1.000000,0.187315,0.681366
+K: model at 55%+ and the price beats fair,stack_v2,judged,0.124028,1.000000,0.187315,0.681366
+Mo: model at 55%+ and above the price,stack_v2,judged,0.124028,1.000000,0.187315,0.681366
+All props,w6,judged,0.057277,1.000000,0.169203,0.559622
+Unders only (2024 exploration),w6,judged,0.113759,1.000000,0.183158,0.659267
+T1: the model sees 3%+,w6,judged,0.070645,1.000000,0.176302,0.577321
+Engine paper rule: model 3+ points above the cost,w6,judged,0.063409,1.000000,0.176302,0.566472
+Model at 55%+ (props mix rule),w6,judged,0.052944,1.000000,0.167279,0.538773
+K: model at 55%+ and the price beats fair,w6,judged,0.052944,1.000000,0.167279,0.538773
+Mo: model at 55%+ and above the price,w6,judged,0.052944,1.000000,0.167279,0.538773
+All props,win10,judged,0.038062,1.000000,0.167057,0.476376
+Unders only (2024 exploration),win10,judged,0.089033,1.000000,0.180942,0.597020
+T1: the model sees 3%+,win10,judged,0.051924,1.000000,0.167279,0.556772
+Engine paper rule: model 3+ points above the cost,win10,judged,0.092686,1.000000,0.180942,0.621769
+Model at 55%+ (props mix rule),win10,judged,0.042427,1.000000,0.167057,0.510874
+K: model at 55%+ and the price beats fair,win10,judged,0.042427,1.000000,0.167057,0.510874
+Mo: model at 55%+ and above the price,win10,judged,0.042427,1.000000,0.167057,0.510874
+All props,wins,judged,0.044233,1.000000,0.167057,0.490175
+Unders only (2024 exploration),wins,judged,0.095944,1.000000,0.180942,0.617269
+T1: the model sees 3%+,wins,judged,0.069769,1.000000,0.176302,0.577321
+Engine paper rule: model 3+ points above the cost,wins,judged,0.046898,1.000000,0.167279,0.518024
+Model at 55%+ (props mix rule),wins,judged,0.040501,1.000000,0.167057,0.440628
+K: model at 55%+ and the price beats fair,wins,judged,0.040501,1.000000,0.167057,0.440628
+Mo: model at 55%+ and above the price,wins,judged,0.040501,1.000000,0.167057,0.440628
+All props,xgb_huber_oa,judged,0.113983,1.000000,0.183158,0.659267
+Unders only (2024 exploration),xgb_huber_oa,judged,0.207135,1.000000,0.243550,0.790410
+T1: the model sees 3%+,xgb_huber_oa,judged,0.192035,1.000000,0.231664,0.776761
+Engine paper rule: model 3+ points above the cost,xgb_huber_oa,judged,0.221777,1.000000,0.251575,0.796260
+Model at 55%+ (props mix rule),xgb_huber_oa,judged,0.057700,1.000000,0.169203,0.559622
+K: model at 55%+ and the price beats fair,xgb_huber_oa,judged,0.057700,1.000000,0.169203,0.559622
+Mo: model at 55%+ and above the price,xgb_huber_oa,judged,0.057700,1.000000,0.169203,0.559622
+All props,xgb_v1,judged,0.191356,1.000000,0.231664,0.776761
+Unders only (2024 exploration),xgb_v1,judged,0.282436,1.000000,0.304937,0.852357
+T1: the model sees 3%+,xgb_v1,judged,0.319827,1.000000,0.336832,0.865557
+Engine paper rule: model 3+ points above the cost,xgb_v1,judged,0.353042,1.000000,0.368050,0.883256
+Model at 55%+ (props mix rule),xgb_v1,judged,0.086858,1.000000,0.180942,0.588221
+K: model at 55%+ and the price beats fair,xgb_v1,judged,0.086858,1.000000,0.180942,0.588221
+Mo: model at 55%+ and above the price,xgb_v1,judged,0.086858,1.000000,0.180942,0.588221
+All props,xgb_v2,judged,0.127675,1.000000,0.191141,0.686416
+Unders only (2024 exploration),xgb_v2,judged,0.181455,1.000000,0.224099,0.769062
+Projection 5%+ from the line,xgb_v2,judged,0.214837,1.000000,0.246416,0.796260
+T1: the model sees 3%+,xgb_v2,judged,0.216298,1.000000,0.247474,0.796260
+Engine paper rule: model 3+ points above the cost,xgb_v2,judged,0.359924,1.000000,0.374467,0.888156
+Model at 55%+ (props mix rule),xgb_v2,judged,0.080410,1.000000,0.180942,0.581371
+K: model at 55%+ and the price beats fair,xgb_v2,judged,0.080410,1.000000,0.180942,0.581371
+Mo: model at 55%+ and above the price,xgb_v2,judged,0.080410,1.000000,0.180942,0.581371
+All props,xgb_v3,judged,0.140547,1.000000,0.199398,0.703515
+Unders only (2024 exploration),xgb_v3,judged,0.250528,1.000000,0.279759,0.811309
+T1: the model sees 3%+,xgb_v3,judged,0.172591,1.000000,0.218388,0.757362
+Engine paper rule: model 3+ points above the cost,xgb_v3,judged,0.300607,1.000000,0.320523,0.865557
+Model at 55%+ (props mix rule),xgb_v3,judged,0.091966,1.000000,0.180942,0.588221
+K: model at 55%+ and the price beats fair,xgb_v3,judged,0.091966,1.000000,0.180942,0.588221
+Mo: model at 55%+ and above the price,xgb_v3,judged,0.091966,1.000000,0.180942,0.588221
+All props,xgb_v3_deep,judged,0.126560,1.000000,0.190024,0.679966
+Unders only (2024 exploration),xgb_v3_deep,judged,0.161599,1.000000,0.209677,0.726964
+T1: the model sees 3%+,xgb_v3_deep,judged,0.209388,1.000000,0.245079,0.790410
+Engine paper rule: model 3+ points above the cost,xgb_v3_deep,judged,0.213777,1.000000,0.245748,0.796160
+Model at 55%+ (props mix rule),xgb_v3_deep,judged,0.084466,1.000000,0.180942,0.588221
+K: model at 55%+ and the price beats fair,xgb_v3_deep,judged,0.084466,1.000000,0.180942,0.588221
+Mo: model at 55%+ and above the price,xgb_v3_deep,judged,0.084466,1.000000,0.180942,0.588221
+All props,xgb_v3_huber,judged,0.092988,1.000000,0.180942,0.606770
+Unders only (2024 exploration),xgb_v3_huber,judged,0.150742,1.000000,0.203100,0.720514
+T1: the model sees 3%+,xgb_v3_huber,judged,0.178416,1.000000,0.221942,0.768162
+Engine paper rule: model 3+ points above the cost,xgb_v3_huber,judged,0.284042,1.000000,0.306029,0.852357
+Model at 55%+ (props mix rule),xgb_v3_huber,judged,0.099860,1.000000,0.180942,0.613869
+K: model at 55%+ and the price beats fair,xgb_v3_huber,judged,0.099860,1.000000,0.180942,0.613869
+Mo: model at 55%+ and above the price,xgb_v3_huber,judged,0.099860,1.000000,0.180942,0.613869
+All props,xgb_v3_huber_35,judged,0.218172,1.000000,0.248032,0.796260
+Unders only (2024 exploration),xgb_v3_huber_35,judged,0.279384,1.000000,0.302275,0.851657
+T1: the model sees 3%+,xgb_v3_huber_35,judged,0.183486,1.000000,0.225526,0.772361
+Engine paper rule: model 3+ points above the cost,xgb_v3_huber_35,judged,0.361038,1.000000,0.374868,0.888156
+Model at 55%+ (props mix rule),xgb_v3_huber_35,judged,0.170954,1.000000,0.216850,0.747813
+K: model at 55%+ and the price beats fair,xgb_v3_huber_35,judged,0.170954,1.000000,0.216850,0.747813
+Mo: model at 55%+ and above the price,xgb_v3_huber_35,judged,0.170954,1.000000,0.216850,0.747813
+All props,xgb_v3_shallow,judged,0.112377,1.000000,0.182916,0.659267
+Unders only (2024 exploration),xgb_v3_shallow,judged,0.136742,1.000000,0.196297,0.689766
+T1: the model sees 3%+,xgb_v3_shallow,judged,0.272693,1.000000,0.297535,0.843708
+Engine paper rule: model 3+ points above the cost,xgb_v3_shallow,judged,0.258238,1.000000,0.287241,0.823709
+Model at 55%+ (props mix rule),xgb_v3_shallow,judged,0.151832,1.000000,0.203100,0.720514
+K: model at 55%+ and the price beats fair,xgb_v3_shallow,judged,0.151832,1.000000,0.203100,0.720514
+Mo: model at 55%+ and above the price,xgb_v3_shallow,judged,0.151832,1.000000,0.203100,0.720514
+All props,props mix,judged,0.402935,1.000000,0.415024,0.894905
+All props,two thirds of the models,judged,0.153661,1.000000,0.205015,0.728714
+Unders only (2024 exploration),two thirds of the models,judged,0.186700,1.000000,0.228816,0.776561
+T1: the model sees 3%+,two thirds of the models,judged,0.122969,1.000000,0.187315,0.688816
+Engine paper rule: model 3+ points above the cost,two thirds of the models,judged,0.213523,1.000000,0.245748,0.796260
+Model at 55%+ (props mix rule),two thirds of the models,judged,0.071111,1.000000,0.176302,0.577321
+K: model at 55%+ and the price beats fair,two thirds of the models,judged,0.071111,1.000000,0.176302,0.577321
+Mo: model at 55%+ and above the price,two thirds of the models,judged,0.071111,1.000000,0.176302,0.577321
+All props,A-1.0 and B-1.1 both,judged,0.086536,1.000000,0.180942,0.629569
+Unders only (2024 exploration),A-1.0 and B-1.1 both,judged,0.111356,1.000000,0.182916,0.686416
+T1: the model sees 3%+,A-1.0 and B-1.1 both,judged,0.136836,1.000000,0.196297,0.720314
+All props,projection and player simulator both,judged,0.105812,1.000000,0.181644,0.682016
+Unders only (2024 exploration),projection and player simulator both,judged,0.174000,1.000000,0.219632,0.776761
+T1: the model sees 3%+,projection and player simulator both,judged,0.090533,1.000000,0.180942,0.659267
+Engine paper rule: model 3+ points above the cost,projection and player simulator both,judged,0.073127,1.000000,0.176302,0.604970
+All props,"A-1.0 + market, weighted on earlier seasons",judged,0.034655,1.000000,0.167057,0.426229
+All props,"B-1.1 (as run live) + market, weighted on earlier seasons",judged,0.044076,1.000000,0.167057,0.529974
+All props,"B-1.2 + market, weighted on earlier seasons",judged,0.016780,1.000000,0.167057,0.292435
+All props,"B-1.2 + game forecasts + market, weighted on earlier seasons",judged,0.034673,1.000000,0.167057,0.454177
+All props,"CatBoost + market, weighted on earlier seasons",judged,0.017808,1.000000,0.167057,0.312784
+All props,"P1 projection + market, weighted on earlier seasons",judged,0.034469,1.000000,0.167057,0.403980
+All props,"R-props-1 + market, weighted on earlier seasons",judged,0.013791,1.000000,0.167057,0.231038
+All props,"average of every model + market, weighted on earlier seasons",judged,0.038863,1.000000,0.167057,0.480476
+All props,"average of the 42 models + market, weighted on earlier seasons",judged,0.033076,1.000000,0.167057,0.436778
+All props,"bayes_od_v1 + market, weighted on earlier seasons",judged,0.034570,1.000000,0.167057,0.454177
+All props,"bias2 + market, weighted on earlier seasons",judged,0.038863,1.000000,0.167057,0.480476
+All props,"blend_oa + market, weighted on earlier seasons",judged,0.038863,1.000000,0.167057,0.480476
+All props,"blend_rx + market, weighted on earlier seasons",judged,0.044033,1.000000,0.167057,0.529974
+All props,"blend_rx2 + market, weighted on earlier seasons",judged,0.038863,1.000000,0.167057,0.480476
+All props,"blend_rx3 + market, weighted on earlier seasons",judged,0.038863,1.000000,0.167057,0.480476
+All props,"blend_rxe3 + market, weighted on earlier seasons",judged,0.044033,1.000000,0.167057,0.529974
+All props,"c4 + market, weighted on earlier seasons",judged,0.039238,1.000000,0.167057,0.474776
+All props,"c5 + market, weighted on earlier seasons",judged,0.022377,1.000000,0.167057,0.342183
+All props,"constant_v1 + market, weighted on earlier seasons",judged,0.066163,1.000000,0.176302,0.577321
+All props,"elo_v1 + market, weighted on earlier seasons",judged,0.044272,1.000000,0.167057,0.536673
+All props,"game_sim_props + market, weighted on earlier seasons",judged,0.050450,1.000000,0.167279,0.559622
+All props,"kalman_gs_v1 + market, weighted on earlier seasons",judged,0.030362,1.000000,0.167057,0.403530
+All props,"lgbm + market, weighted on earlier seasons",judged,0.039238,1.000000,0.167057,0.474776
+All props,"mkt + market, weighted on earlier seasons",judged,0.044033,1.000000,0.167057,0.529974
+All props,"oa + market, weighted on earlier seasons",judged,0.021211,1.000000,0.167057,0.386181
+All props,"oa_mkt + market, weighted on earlier seasons",judged,0.021211,1.000000,0.167057,0.386181
+All props,"player_sim + market, weighted on earlier seasons",judged,0.037205,1.000000,0.167057,0.440628
+All props,"player_sim_recalibrated + market, weighted on earlier seasons",judged,0.037499,1.000000,0.167057,0.480476
+All props,"r_lgbm + market, weighted on earlier seasons",judged,0.038863,1.000000,0.167057,0.480476
+All props,"recalibrated projection + market, weighted on earlier seasons",judged,0.057949,1.000000,0.169203,0.559622
+All props,"ridge_v1 + market, weighted on earlier seasons",judged,0.044033,1.000000,0.167057,0.529974
+All props,"ridge_v2 + market, weighted on earlier seasons",judged,0.022377,1.000000,0.167057,0.342183
+All props,"ridge_v2_open + market, weighted on earlier seasons",judged,0.072081,1.000000,0.176302,0.588221
+All props,"ridge_v3 + market, weighted on earlier seasons",judged,0.044033,1.000000,0.167057,0.529974
+All props,"ridge_v3_int + market, weighted on earlier seasons",judged,0.044033,1.000000,0.167057,0.529974
+All props,"stack_eq_v2 + market, weighted on earlier seasons",judged,0.019373,1.000000,0.167057,0.290885
+All props,"stack_v2 + market, weighted on earlier seasons",judged,0.044033,1.000000,0.167057,0.529974
+All props,"w6 + market, weighted on earlier seasons",judged,0.033884,1.000000,0.167057,0.461777
+All props,"win10 + market, weighted on earlier seasons",judged,0.044033,1.000000,0.167057,0.529974
+All props,"wins + market, weighted on earlier seasons",judged,0.033884,1.000000,0.167057,0.461777
+All props,"xgb_huber_oa + market, weighted on earlier seasons",judged,0.039238,1.000000,0.167057,0.474776
+All props,"xgb_v1 + market, weighted on earlier seasons",judged,0.014125,1.000000,0.167057,0.242738
+All props,"xgb_v2 + market, weighted on earlier seasons",judged,0.039238,1.000000,0.167057,0.474776
+All props,"xgb_v3 + market, weighted on earlier seasons",judged,0.019373,1.000000,0.167057,0.290885
+All props,"xgb_v3_deep + market, weighted on earlier seasons",judged,0.033491,1.000000,0.167057,0.445578
+All props,"xgb_v3_huber + market, weighted on earlier seasons",judged,0.022377,1.000000,0.167057,0.342183
+All props,"xgb_v3_huber_35 + market, weighted on earlier seasons",judged,0.039238,1.000000,0.167057,0.474776
+All props,"xgb_v3_shallow + market, weighted on earlier seasons",judged,0.039238,1.000000,0.167057,0.474776
+All props,"props mix + market, weighted on earlier seasons",judged,0.058153,1.000000,0.169203,0.559622
+All props,"two thirds of the models + market, weighted on earlier seasons",judged,0.038863,1.000000,0.167057,0.480476
+All props,"A-1.0 and B-1.1 both + market, weighted on earlier seasons",judged,0.044076,1.000000,0.167057,0.529974
+All props,"A-1.0, B-1.1 and props mix all + market, weighted on earlier seasons",judged,0.061778,1.000000,0.176302,0.577321
+All props,"projection and player simulator both + market, weighted on earlier seasons",judged,0.011408,1.000000,0.167057,0.167992
+All props,T-props-1,all,0.073122,1.000000,0.176302,0.577321
+Unders only (2024 exploration),T-props-1,all,0.064568,1.000000,0.176302,0.559622
+T1: the model sees 3%+,T-props-1,all,0.046555,1.000000,0.167279,0.524324
+Engine paper rule: model 3+ points above the cost,T-props-1,all,0.037908,1.000000,0.167057,0.480476
+Model at 55%+ (props mix rule),T-props-1,all,0.013586,1.000000,0.167057,0.290885
+K: model at 55%+ and the price beats fair,T-props-1,all,0.013586,1.000000,0.167057,0.290885
+Mo: model at 55%+ and above the price,T-props-1,all,0.013586,1.000000,0.167057,0.290885
+All props,T-props-2,all,0.069682,1.000000,0.176302,0.577321
+Unders only (2024 exploration),T-props-2,all,0.069074,1.000000,0.176302,0.577321
+T1: the model sees 3%+,T-props-2,all,0.065890,1.000000,0.176302,0.577321
+Engine paper rule: model 3+ points above the cost,T-props-2,all,0.037412,1.000000,0.167057,0.480476
+Model at 55%+ (props mix rule),T-props-2,all,0.008942,1.000000,0.167057,0.192240
+K: model at 55%+ and the price beats fair,T-props-2,all,0.008942,1.000000,0.167057,0.192240
+Mo: model at 55%+ and above the price,T-props-2,all,0.008942,1.000000,0.167057,0.192240
+All props,TabICLv2,all,0.190979,1.000000,0.231664,0.776761
+Unders only (2024 exploration),TabICLv2,all,0.121912,1.000000,0.187315,0.678566
+T1: the model sees 3%+,TabICLv2,all,0.142988,1.000000,0.201398,0.707865
+Engine paper rule: model 3+ points above the cost,TabICLv2,all,0.150811,1.000000,0.203100,0.724014
+Model at 55%+ (props mix rule),TabICLv2,all,0.112591,1.000000,0.182916,0.641818
+K: model at 55%+ and the price beats fair,TabICLv2,all,0.112591,1.000000,0.182916,0.641818
+Mo: model at 55%+ and above the price,TabICLv2,all,0.112591,1.000000,0.182916,0.641818
+All props,c1,all,0.128188,1.000000,0.191352,0.687816
+Unders only (2024 exploration),c1,all,0.151702,1.000000,0.203100,0.720314
+T1: the model sees 3%+,c1,all,0.082794,1.000000,0.180942,0.588221
+Engine paper rule: model 3+ points above the cost,c1,all,0.115367,1.000000,0.183197,0.669217
+Model at 55%+ (props mix rule),c1,all,0.100978,1.000000,0.180942,0.631968
+K: model at 55%+ and the price beats fair,c1,all,0.100978,1.000000,0.180942,0.631968
+Mo: model at 55%+ and above the price,c1,all,0.100978,1.000000,0.180942,0.631968
+All props,c2,all,0.144975,1.000000,0.201398,0.707865
+Unders only (2024 exploration),c2,all,0.134947,1.000000,0.194672,0.689466
+T1: the model sees 3%+,c2,all,0.109362,1.000000,0.182916,0.658667
+Engine paper rule: model 3+ points above the cost,c2,all,0.146258,1.000000,0.201398,0.718564
+Model at 55%+ (props mix rule),c2,all,0.115965,1.000000,0.183197,0.661717
+K: model at 55%+ and the price beats fair,c2,all,0.115965,1.000000,0.183197,0.661717
+Mo: model at 55%+ and above the price,c2,all,0.115965,1.000000,0.183197,0.661717
+All props,c3,all,0.051398,1.000000,0.167279,0.540923
+Unders only (2024 exploration),c3,all,0.071312,1.000000,0.176302,0.577321
+T1: the model sees 3%+,c3,all,0.093446,1.000000,0.180942,0.614219
+Engine paper rule: model 3+ points above the cost,c3,all,0.093503,1.000000,0.180942,0.621819
+Model at 55%+ (props mix rule),c3,all,0.054170,1.000000,0.168059,0.559622
+K: model at 55%+ and the price beats fair,c3,all,0.054170,1.000000,0.168059,0.559622
+Mo: model at 55%+ and above the price,c3,all,0.054170,1.000000,0.168059,0.559622
+All props,c6,all,0.083832,1.000000,0.180942,0.588221
+Unders only (2024 exploration),c6,all,0.129927,1.000000,0.193024,0.687816
+T1: the model sees 3%+,c6,all,0.117066,1.000000,0.183807,0.672416
+Engine paper rule: model 3+ points above the cost,c6,all,0.159393,1.000000,0.207817,0.740013
+Model at 55%+ (props mix rule),c6,all,0.105228,1.000000,0.181245,0.655967
+K: model at 55%+ and the price beats fair,c6,all,0.105228,1.000000,0.181245,0.655967
+Mo: model at 55%+ and above the price,c6,all,0.105228,1.000000,0.181245,0.655967
+All props,r_lgbm_tft,all,0.145749,1.000000,0.201398,0.717064
+Unders only (2024 exploration),r_lgbm_tft,all,0.224880,1.000000,0.254354,0.796260
+T1: the model sees 3%+,r_lgbm_tft,all,0.077213,1.000000,0.180501,0.588221
+Engine paper rule: model 3+ points above the cost,r_lgbm_tft,all,0.073571,1.000000,0.176302,0.588221
+Model at 55%+ (props mix rule),r_lgbm_tft,all,0.039763,1.000000,0.167057,0.459677
+K: model at 55%+ and the price beats fair,r_lgbm_tft,all,0.039763,1.000000,0.167057,0.459677
+Mo: model at 55%+ and above the price,r_lgbm_tft,all,0.039763,1.000000,0.167057,0.459677
+All props,r_tft,all,0.046009,1.000000,0.167057,0.509675
+Unders only (2024 exploration),r_tft,all,0.139377,1.000000,0.198411,0.689766
+T1: the model sees 3%+,r_tft,all,0.072265,1.000000,0.176302,0.577321
+Engine paper rule: model 3+ points above the cost,r_tft,all,0.086264,1.000000,0.180942,0.600120
+Model at 55%+ (props mix rule),r_tft,all,0.011993,1.000000,0.167057,0.172291
+K: model at 55%+ and the price beats fair,r_tft,all,0.011993,1.000000,0.167057,0.172291
+Mo: model at 55%+ and above the price,r_tft,all,0.011993,1.000000,0.167057,0.172291
+All props,tabpfn_v2,all,0.088525,1.000000,0.180942,0.588221
+Unders only (2024 exploration),tabpfn_v2,all,0.107622,1.000000,0.182916,0.631968
+T1: the model sees 3%+,tabpfn_v2,all,0.050908,1.000000,0.167279,0.558772
+Engine paper rule: model 3+ points above the cost,tabpfn_v2,all,0.062314,1.000000,0.176302,0.577321
+Model at 55%+ (props mix rule),tabpfn_v2,all,0.094978,1.000000,0.180942,0.616669
+K: model at 55%+ and the price beats fair,tabpfn_v2,all,0.094978,1.000000,0.180942,0.616669
+Mo: model at 55%+ and above the price,tabpfn_v2,all,0.094978,1.000000,0.180942,0.616669
+All props,tft_v1,all,0.204945,1.000000,0.241895,0.790410
+Unders only (2024 exploration),tft_v1,all,0.250968,1.000000,0.279759,0.810709
+Projection 5%+ from the line,tft_v1,all,0.192465,1.000000,0.231664,0.782511
+T1: the model sees 3%+,tft_v1,all,0.138186,1.000000,0.197683,0.689766
+Engine paper rule: model 3+ points above the cost,tft_v1,all,0.088840,1.000000,0.180942,0.596620
+Model at 55%+ (props mix rule),tft_v1,all,0.020157,1.000000,0.167057,0.276686
+K: model at 55%+ and the price beats fair,tft_v1,all,0.020157,1.000000,0.167057,0.276686
+Mo: model at 55%+ and above the price,tft_v1,all,0.020157,1.000000,0.167057,0.276686
+All props,"A-1.0, B-1.1 and T-props-2 all",all,0.085514,1.000000,0.180942,0.617269
+All props,"T-props-1 + market, weighted on earlier seasons",all,0.020082,1.000000,0.167057,0.327484
+All props,"T-props-2 + market, weighted on earlier seasons",all,0.038988,1.000000,0.167057,0.480476
+All props,"TabICLv2 + market, weighted on earlier seasons",all,0.216720,1.000000,0.247474,0.796260
+All props,"c1 + market, weighted on earlier seasons",all,0.038863,1.000000,0.167057,0.480476
+All props,"c2 + market, weighted on earlier seasons",all,0.022377,1.000000,0.167057,0.342183
+All props,"c3 + market, weighted on earlier seasons",all,0.044033,1.000000,0.167057,0.529974
+All props,"c6 + market, weighted on earlier seasons",all,0.026343,1.000000,0.167057,0.383731
+All props,"r_lgbm_tft + market, weighted on earlier seasons",all,0.019429,1.000000,0.167057,0.313984
+All props,"r_tft + market, weighted on earlier seasons",all,0.017951,1.000000,0.167057,0.352482
+All props,"tabpfn_v2 + market, weighted on earlier seasons",all,0.019373,1.000000,0.167057,0.290885
+All props,"tft_v1 + market, weighted on earlier seasons",all,0.025935,1.000000,0.167057,0.408130
+All props,"A-1.0, B-1.1 and T-props-2 all + market, weighted on earlier seasons",all,0.057959,1.000000,0.169203,0.577321
+All props,A-1.0,all,0.192529,1.000000,0.231664,0.776761
+Unders only (2024 exploration),A-1.0,all,0.391428,1.000000,0.403978,0.894905
+T1: the model sees 3%+,A-1.0,all,0.183484,1.000000,0.225526,0.769812
+Engine paper rule: model 3+ points above the cost,A-1.0,all,0.098329,1.000000,0.180942,0.619069
+Model at 55%+ (props mix rule),A-1.0,all,0.122738,1.000000,0.187315,0.689766
+K: model at 55%+ and the price beats fair,A-1.0,all,0.122738,1.000000,0.187315,0.689766
+Mo: model at 55%+ and above the price,A-1.0,all,0.122738,1.000000,0.187315,0.689766
+All props,B-1.1 (as run live),all,0.090243,1.000000,0.180942,0.645668
+Unders only (2024 exploration),B-1.1 (as run live),all,0.070885,1.000000,0.176302,0.588221
+T1: the model sees 3%+,B-1.1 (as run live),all,0.089945,1.000000,0.180942,0.650517
+Engine paper rule: model 3+ points above the cost,B-1.1 (as run live),all,0.148161,1.000000,0.202395,0.747463
+Model at 55%+ (props mix rule),B-1.1 (as run live),all,0.067844,1.000000,0.176302,0.588221
+K: model at 55%+ and the price beats fair,B-1.1 (as run live),all,0.067844,1.000000,0.176302,0.588221
+Mo: model at 55%+ and above the price,B-1.1 (as run live),all,0.067844,1.000000,0.176302,0.588221
+All props,B-1.2,all,0.263027,1.000000,0.290062,0.832108
+Unders only (2024 exploration),B-1.2,all,0.346253,1.000000,0.361705,0.878906
+T1: the model sees 3%+,B-1.2,all,0.176442,1.000000,0.221503,0.771311
+Engine paper rule: model 3+ points above the cost,B-1.2,all,0.179106,1.000000,0.222079,0.776761
+Model at 55%+ (props mix rule),B-1.2,all,0.157583,1.000000,0.207029,0.742213
+K: model at 55%+ and the price beats fair,B-1.2,all,0.157583,1.000000,0.207029,0.742213
+Mo: model at 55%+ and above the price,B-1.2,all,0.157583,1.000000,0.207029,0.742213
+All props,B-1.2 + game forecasts,all,0.203947,1.000000,0.241680,0.791460
+Unders only (2024 exploration),B-1.2 + game forecasts,all,0.317400,1.000000,0.334961,0.865557
+T1: the model sees 3%+,B-1.2 + game forecasts,all,0.178045,1.000000,0.221942,0.773461
+Engine paper rule: model 3+ points above the cost,B-1.2 + game forecasts,all,0.131079,1.000000,0.193024,0.699665
+Model at 55%+ (props mix rule),B-1.2 + game forecasts,all,0.212730,1.000000,0.245748,0.796260
+K: model at 55%+ and the price beats fair,B-1.2 + game forecasts,all,0.212730,1.000000,0.245748,0.796260
+Mo: model at 55%+ and above the price,B-1.2 + game forecasts,all,0.212730,1.000000,0.245748,0.796260
+All props,CatBoost,all,0.051565,1.000000,0.167279,0.524324
+Unders only (2024 exploration),CatBoost,all,0.133813,1.000000,0.194276,0.687816
+T1: the model sees 3%+,CatBoost,all,0.052619,1.000000,0.167279,0.528974
+Engine paper rule: model 3+ points above the cost,CatBoost,all,0.070819,1.000000,0.176302,0.577321
+Model at 55%+ (props mix rule),CatBoost,all,0.025730,1.000000,0.167057,0.342983
+K: model at 55%+ and the price beats fair,CatBoost,all,0.025730,1.000000,0.167057,0.342983
+Mo: model at 55%+ and above the price,CatBoost,all,0.025730,1.000000,0.167057,0.342983
+All props,P1 projection,all,0.187763,1.000000,0.229119,0.776761
+Unders only (2024 exploration),P1 projection,all,0.259068,1.000000,0.287543,0.825759
+Projection 5%+ from the line,P1 projection,all,0.423495,1.000000,0.431155,0.894905
+T1: the model sees 3%+,P1 projection,all,0.323774,1.000000,0.340293,0.865557
+Engine paper rule: model 3+ points above the cost,P1 projection,all,0.262932,1.000000,0.290062,0.832108
+Model at 55%+ (props mix rule),P1 projection,all,0.118959,1.000000,0.185088,0.682016
+K: model at 55%+ and the price beats fair,P1 projection,all,0.118959,1.000000,0.185088,0.682016
+Mo: model at 55%+ and above the price,P1 projection,all,0.118959,1.000000,0.185088,0.682016
+All props,R-props-1,all,0.068525,1.000000,0.176302,0.577321
+Unders only (2024 exploration),R-props-1,all,0.158044,1.000000,0.207107,0.727264
+T1: the model sees 3%+,R-props-1,all,0.050287,1.000000,0.167279,0.529974
+Engine paper rule: model 3+ points above the cost,R-props-1,all,0.038651,1.000000,0.167057,0.480476
+Model at 55%+ (props mix rule),R-props-1,all,0.073988,1.000000,0.176302,0.588221
+K: model at 55%+ and the price beats fair,R-props-1,all,0.073988,1.000000,0.176302,0.588221
+Mo: model at 55%+ and above the price,R-props-1,all,0.073988,1.000000,0.176302,0.588221
+All props,average of every model,all,0.145344,1.000000,0.201398,0.718564
+Unders only (2024 exploration),average of every model,all,0.194533,1.000000,0.233530,0.776761
+T1: the model sees 3%+,average of every model,all,0.133919,1.000000,0.194276,0.692315
+Engine paper rule: model 3+ points above the cost,average of every model,all,0.114162,1.000000,0.183158,0.665717
+Model at 55%+ (props mix rule),average of every model,all,0.055494,1.000000,0.169107,0.559622
+K: model at 55%+ and the price beats fair,average of every model,all,0.055494,1.000000,0.169107,0.559622
+Mo: model at 55%+ and above the price,average of every model,all,0.055494,1.000000,0.169107,0.559622
+All props,average of the 42 models,all,0.154626,1.000000,0.205239,0.729414
+Unders only (2024 exploration),average of the 42 models,all,0.229171,1.000000,0.258256,0.796260
+T1: the model sees 3%+,average of the 42 models,all,0.112303,1.000000,0.182916,0.659267
+Engine paper rule: model 3+ points above the cost,average of the 42 models,all,0.100306,1.000000,0.180942,0.643318
+Model at 55%+ (props mix rule),average of the 42 models,all,0.101187,1.000000,0.180942,0.636068
+K: model at 55%+ and the price beats fair,average of the 42 models,all,0.101187,1.000000,0.180942,0.636068
+Mo: model at 55%+ and above the price,average of the 42 models,all,0.101187,1.000000,0.180942,0.636068
+All props,bayes_od_v1,all,0.213327,1.000000,0.245748,0.796160
+Unders only (2024 exploration),bayes_od_v1,all,0.208388,1.000000,0.244464,0.789361
+Projection 5%+ from the line,bayes_od_v1,all,0.421732,1.000000,0.431155,0.894905
+T1: the model sees 3%+,bayes_od_v1,all,0.314053,1.000000,0.332793,0.865557
+Engine paper rule: model 3+ points above the cost,bayes_od_v1,all,0.382901,1.000000,0.395972,0.894905
+Model at 55%+ (props mix rule),bayes_od_v1,all,0.297906,1.000000,0.318302,0.865557
+K: model at 55%+ and the price beats fair,bayes_od_v1,all,0.297906,1.000000,0.318302,0.865557
+Mo: model at 55%+ and above the price,bayes_od_v1,all,0.297906,1.000000,0.318302,0.865557
+All props,bias2,all,0.068006,1.000000,0.176302,0.577321
+Unders only (2024 exploration),bias2,all,0.101583,1.000000,0.181022,0.630318
+T1: the model sees 3%+,bias2,all,0.047506,1.000000,0.167279,0.535073
+Engine paper rule: model 3+ points above the cost,bias2,all,0.077458,1.000000,0.180501,0.588221
+Model at 55%+ (props mix rule),bias2,all,0.052428,1.000000,0.167279,0.549123
+K: model at 55%+ and the price beats fair,bias2,all,0.052428,1.000000,0.167279,0.549123
+Mo: model at 55%+ and above the price,bias2,all,0.052428,1.000000,0.167279,0.549123
+All props,blend_oa,all,0.104441,1.000000,0.181245,0.649618
+Unders only (2024 exploration),blend_oa,all,0.188189,1.000000,0.229119,0.776561
+T1: the model sees 3%+,blend_oa,all,0.090626,1.000000,0.180942,0.597020
+Engine paper rule: model 3+ points above the cost,blend_oa,all,0.094739,1.000000,0.180942,0.614919
+Model at 55%+ (props mix rule),blend_oa,all,0.039722,1.000000,0.167057,0.454177
+K: model at 55%+ and the price beats fair,blend_oa,all,0.039722,1.000000,0.167057,0.454177
+Mo: model at 55%+ and above the price,blend_oa,all,0.039722,1.000000,0.167057,0.454177
+All props,blend_rx,all,0.090298,1.000000,0.180942,0.591670
+Unders only (2024 exploration),blend_rx,all,0.149722,1.000000,0.203100,0.711814
+T1: the model sees 3%+,blend_rx,all,0.103370,1.000000,0.181073,0.633968
+Engine paper rule: model 3+ points above the cost,blend_rx,all,0.094507,1.000000,0.180942,0.619419
+Model at 55%+ (props mix rule),blend_rx,all,0.048952,1.000000,0.167279,0.507725
+K: model at 55%+ and the price beats fair,blend_rx,all,0.048952,1.000000,0.167279,0.507725
+Mo: model at 55%+ and above the price,blend_rx,all,0.048952,1.000000,0.167279,0.507725
+All props,blend_rx2,all,0.148608,1.000000,0.202468,0.720514
+Unders only (2024 exploration),blend_rx2,all,0.230805,1.000000,0.259105,0.796260
+T1: the model sees 3%+,blend_rx2,all,0.120204,1.000000,0.186461,0.671816
+Engine paper rule: model 3+ points above the cost,blend_rx2,all,0.096004,1.000000,0.180942,0.625269
+Model at 55%+ (props mix rule),blend_rx2,all,0.069870,1.000000,0.176302,0.577321
+K: model at 55%+ and the price beats fair,blend_rx2,all,0.069870,1.000000,0.176302,0.577321
+Mo: model at 55%+ and above the price,blend_rx2,all,0.069870,1.000000,0.176302,0.577321
+All props,blend_rx3,all,0.115035,1.000000,0.183197,0.659267
+Unders only (2024 exploration),blend_rx3,all,0.196555,1.000000,0.235409,0.776761
+T1: the model sees 3%+,blend_rx3,all,0.111444,1.000000,0.182916,0.659267
+Engine paper rule: model 3+ points above the cost,blend_rx3,all,0.089416,1.000000,0.180942,0.606770
+Model at 55%+ (props mix rule),blend_rx3,all,0.045949,1.000000,0.167057,0.505325
+K: model at 55%+ and the price beats fair,blend_rx3,all,0.045949,1.000000,0.167057,0.505325
+Mo: model at 55%+ and above the price,blend_rx3,all,0.045949,1.000000,0.167057,0.505325
+All props,blend_rxe3,all,0.110698,1.000000,0.182916,0.659267
+Unders only (2024 exploration),blend_rxe3,all,0.166223,1.000000,0.214013,0.748513
+T1: the model sees 3%+,blend_rxe3,all,0.156137,1.000000,0.206712,0.736063
+Engine paper rule: model 3+ points above the cost,blend_rxe3,all,0.169343,1.000000,0.216406,0.753812
+Model at 55%+ (props mix rule),blend_rxe3,all,0.099047,1.000000,0.180942,0.621819
+K: model at 55%+ and the price beats fair,blend_rxe3,all,0.099047,1.000000,0.180942,0.621819
+Mo: model at 55%+ and above the price,blend_rxe3,all,0.099047,1.000000,0.180942,0.621819
+All props,c4,all,0.103326,1.000000,0.181073,0.641018
+Unders only (2024 exploration),c4,all,0.177202,1.000000,0.221503,0.761912
+T1: the model sees 3%+,c4,all,0.230931,1.000000,0.259105,0.796260
+Engine paper rule: model 3+ points above the cost,c4,all,0.268370,1.000000,0.294065,0.834308
+Model at 55%+ (props mix rule),c4,all,0.112498,1.000000,0.182916,0.659267
+K: model at 55%+ and the price beats fair,c4,all,0.112498,1.000000,0.182916,0.659267
+Mo: model at 55%+ and above the price,c4,all,0.112498,1.000000,0.182916,0.659267
+All props,c5,all,0.146771,1.000000,0.201566,0.716464
+Unders only (2024 exploration),c5,all,0.217833,1.000000,0.248032,0.796260
+T1: the model sees 3%+,c5,all,0.133847,1.000000,0.194276,0.689766
+Engine paper rule: model 3+ points above the cost,c5,all,0.204138,1.000000,0.241680,0.787061
+Model at 55%+ (props mix rule),c5,all,0.100648,1.000000,0.180942,0.621819
+K: model at 55%+ and the price beats fair,c5,all,0.100648,1.000000,0.180942,0.621819
+Mo: model at 55%+ and above the price,c5,all,0.100648,1.000000,0.180942,0.621819
+All props,constant_v1,all,0.241563,1.000000,0.270446,0.804360
+Unders only (2024 exploration),constant_v1,all,0.302091,1.000000,0.321440,0.865557
+T1: the model sees 3%+,constant_v1,all,0.279113,1.000000,0.302275,0.850607
+Engine paper rule: model 3+ points above the cost,constant_v1,all,0.316398,1.000000,0.334589,0.865557
+Model at 55%+ (props mix rule),constant_v1,all,0.424457,1.000000,0.431155,0.894905
+K: model at 55%+ and the price beats fair,constant_v1,all,0.424457,1.000000,0.431155,0.894905
+Mo: model at 55%+ and above the price,constant_v1,all,0.424457,1.000000,0.431155,0.894905
+All props,elo_v1,all,0.225214,1.000000,0.254354,0.796260
+Unders only (2024 exploration),elo_v1,all,0.338452,1.000000,0.354273,0.871256
+Projection 5%+ from the line,elo_v1,all,0.406551,1.000000,0.417912,0.894905
+T1: the model sees 3%+,elo_v1,all,0.100713,1.000000,0.180942,0.650517
+Engine paper rule: model 3+ points above the cost,elo_v1,all,0.131931,1.000000,0.193024,0.689466
+Model at 55%+ (props mix rule),elo_v1,all,0.103234,1.000000,0.181073,0.628019
+K: model at 55%+ and the price beats fair,elo_v1,all,0.103234,1.000000,0.181073,0.628019
+Mo: model at 55%+ and above the price,elo_v1,all,0.103234,1.000000,0.181073,0.628019
+All props,game_sim_props,all,0.292823,1.000000,0.314831,0.865557
+Unders only (2024 exploration),game_sim_props,all,0.262674,1.000000,0.290062,0.832108
+Projection 5%+ from the line,game_sim_props,all,0.532944,1.000000,0.533981,0.894905
+Projection 10%+ from the line,game_sim_props,all,0.416059,1.000000,0.426834,0.894905
+Player simulator 5+ points from DraftKings,game_sim_props,all,0.179388,1.000000,0.222079,0.776761
+T1: the model sees 3%+,game_sim_props,all,0.104116,1.000000,0.181245,0.669217
+Engine paper rule: model 3+ points above the cost,game_sim_props,all,0.134796,1.000000,0.194672,0.717064
+Model at 55%+ (props mix rule),game_sim_props,all,0.202371,1.000000,0.240695,0.796260
+K: model at 55%+ and the price beats fair,game_sim_props,all,0.202371,1.000000,0.240695,0.796260
+Mo: model at 55%+ and above the price,game_sim_props,all,0.202371,1.000000,0.240695,0.796260
+All props,kalman_gs_v1,all,0.326405,1.000000,0.342360,0.865557
+Unders only (2024 exploration),kalman_gs_v1,all,0.431629,1.000000,0.436717,0.894905
+Projection 5%+ from the line,kalman_gs_v1,all,0.467273,1.000000,0.470931,0.894905
+T1: the model sees 3%+,kalman_gs_v1,all,0.276983,1.000000,0.300942,0.848808
+Engine paper rule: model 3+ points above the cost,kalman_gs_v1,all,0.211313,1.000000,0.245748,0.796260
+Model at 55%+ (props mix rule),kalman_gs_v1,all,0.145187,1.000000,0.201398,0.717514
+K: model at 55%+ and the price beats fair,kalman_gs_v1,all,0.145187,1.000000,0.201398,0.717514
+Mo: model at 55%+ and above the price,kalman_gs_v1,all,0.145187,1.000000,0.201398,0.717514
+All props,lgbm,all,0.143667,1.000000,0.201398,0.717064
+Unders only (2024 exploration),lgbm,all,0.164379,1.000000,0.212168,0.749613
+T1: the model sees 3%+,lgbm,all,0.146199,1.000000,0.201398,0.720514
+Engine paper rule: model 3+ points above the cost,lgbm,all,0.131310,1.000000,0.193024,0.689766
+Model at 55%+ (props mix rule),lgbm,all,0.033410,1.000000,0.167057,0.450877
+K: model at 55%+ and the price beats fair,lgbm,all,0.033410,1.000000,0.167057,0.450877
+Mo: model at 55%+ and above the price,lgbm,all,0.033410,1.000000,0.167057,0.450877
+All props,mkt,all,0.044548,1.000000,0.167057,0.512324
+Unders only (2024 exploration),mkt,all,0.094596,1.000000,0.180942,0.614919
+T1: the model sees 3%+,mkt,all,0.046062,1.000000,0.167057,0.522624
+Engine paper rule: model 3+ points above the cost,mkt,all,0.029800,1.000000,0.167057,0.402030
+Model at 55%+ (props mix rule),mkt,all,0.008277,1.000000,0.167057,0.171691
+K: model at 55%+ and the price beats fair,mkt,all,0.008277,1.000000,0.167057,0.171691
+Mo: model at 55%+ and above the price,mkt,all,0.008277,1.000000,0.167057,0.171691
+All props,oa,all,0.030927,1.000000,0.167057,0.403530
+Unders only (2024 exploration),oa,all,0.090806,1.000000,0.180942,0.599670
+T1: the model sees 3%+,oa,all,0.050141,1.000000,0.167279,0.549123
+Engine paper rule: model 3+ points above the cost,oa,all,0.035930,1.000000,0.167057,0.470926
+Model at 55%+ (props mix rule),oa,all,0.014250,1.000000,0.167057,0.236088
+K: model at 55%+ and the price beats fair,oa,all,0.014250,1.000000,0.167057,0.236088
+Mo: model at 55%+ and above the price,oa,all,0.014250,1.000000,0.167057,0.236088
+All props,oa_mkt,all,0.032252,1.000000,0.167057,0.413729
+Unders only (2024 exploration),oa_mkt,all,0.086879,1.000000,0.180942,0.588221
+T1: the model sees 3%+,oa_mkt,all,0.047153,1.000000,0.167279,0.524324
+Engine paper rule: model 3+ points above the cost,oa_mkt,all,0.066431,1.000000,0.176302,0.577321
+Model at 55%+ (props mix rule),oa_mkt,all,0.013498,1.000000,0.167057,0.246788
+K: model at 55%+ and the price beats fair,oa_mkt,all,0.013498,1.000000,0.167057,0.246788
+Mo: model at 55%+ and above the price,oa_mkt,all,0.013498,1.000000,0.167057,0.246788
+All props,player_sim,all,0.083636,1.000000,0.180942,0.613269
+Unders only (2024 exploration),player_sim,all,0.147625,1.000000,0.202199,0.724014
+Projection 5%+ from the line,player_sim,all,0.363610,1.000000,0.376779,0.888156
+Projection 10%+ from the line,player_sim,all,0.304196,1.000000,0.323012,0.865557
+Player simulator 5+ points from DraftKings,player_sim,all,0.074287,1.000000,0.176302,0.588221
+T1: the model sees 3%+,player_sim,all,0.042329,1.000000,0.167057,0.549423
+Engine paper rule: model 3+ points above the cost,player_sim,all,0.026990,1.000000,0.167057,0.474776
+Model at 55%+ (props mix rule),player_sim,all,0.033409,1.000000,0.167057,0.545223
+K: model at 55%+ and the price beats fair,player_sim,all,0.033409,1.000000,0.167057,0.545223
+Mo: model at 55%+ and above the price,player_sim,all,0.033409,1.000000,0.167057,0.545223
+All props,player_sim_recalibrated,all,0.425944,1.000000,0.431813,0.894905
+Unders only (2024 exploration),player_sim_recalibrated,all,0.570155,1.000000,0.570155,0.894905
+Projection 5%+ from the line,player_sim_recalibrated,all,0.532837,1.000000,0.533981,0.894905
+Projection 10%+ from the line,player_sim_recalibrated,all,0.460817,1.000000,0.465335,0.894905
+Player simulator 5+ points from DraftKings,player_sim_recalibrated,all,0.125093,1.000000,0.188371,0.689766
+T1: the model sees 3%+,player_sim_recalibrated,all,0.275310,1.000000,0.299757,0.846008
+Engine paper rule: model 3+ points above the cost,player_sim_recalibrated,all,0.154097,1.000000,0.205064,0.736063
+Model at 55%+ (props mix rule),player_sim_recalibrated,all,0.109807,1.000000,0.182916,0.659267
+K: model at 55%+ and the price beats fair,player_sim_recalibrated,all,0.109807,1.000000,0.182916,0.659267
+Mo: model at 55%+ and above the price,player_sim_recalibrated,all,0.109807,1.000000,0.182916,0.659267
+All props,r_lgbm,all,0.113793,1.000000,0.183158,0.661017
+Unders only (2024 exploration),r_lgbm,all,0.205259,1.000000,0.241895,0.790410
+T1: the model sees 3%+,r_lgbm,all,0.075998,1.000000,0.178716,0.588221
+Engine paper rule: model 3+ points above the cost,r_lgbm,all,0.086794,1.000000,0.180942,0.602120
+Model at 55%+ (props mix rule),r_lgbm,all,0.030518,1.000000,0.167057,0.423179
+K: model at 55%+ and the price beats fair,r_lgbm,all,0.030518,1.000000,0.167057,0.423179
+Mo: model at 55%+ and above the price,r_lgbm,all,0.030518,1.000000,0.167057,0.423179
+All props,recalibrated projection,all,0.265874,1.000000,0.291951,0.832108
+Unders only (2024 exploration),recalibrated projection,all,0.265367,1.000000,0.291951,0.827159
+Projection 5%+ from the line,recalibrated projection,all,0.513096,1.000000,0.516103,0.894905
+Player simulator 5+ points from DraftKings,recalibrated projection,all,0.044586,1.000000,0.167057,0.577321
+T1: the model sees 3%+,recalibrated projection,all,0.168982,1.000000,0.216406,0.758512
+Engine paper rule: model 3+ points above the cost,recalibrated projection,all,0.161635,1.000000,0.209677,0.751562
+Model at 55%+ (props mix rule),recalibrated projection,all,0.019303,1.000000,0.167057,0.260787
+K: model at 55%+ and the price beats fair,recalibrated projection,all,0.019303,1.000000,0.167057,0.260787
+Mo: model at 55%+ and above the price,recalibrated projection,all,0.019303,1.000000,0.167057,0.260787
+All props,ridge_v1,all,0.081141,1.000000,0.180942,0.588221
+Unders only (2024 exploration),ridge_v1,all,0.108631,1.000000,0.182916,0.659267
+T1: the model sees 3%+,ridge_v1,all,0.075776,1.000000,0.178716,0.588221
+Engine paper rule: model 3+ points above the cost,ridge_v1,all,0.159042,1.000000,0.207817,0.747813
+Model at 55%+ (props mix rule),ridge_v1,all,0.027271,1.000000,0.167057,0.440628
+K: model at 55%+ and the price beats fair,ridge_v1,all,0.027271,1.000000,0.167057,0.440628
+Mo: model at 55%+ and above the price,ridge_v1,all,0.027271,1.000000,0.167057,0.440628
+All props,ridge_v2,all,0.062879,1.000000,0.176302,0.576371
+Unders only (2024 exploration),ridge_v2,all,0.116346,1.000000,0.183236,0.661717
+T1: the model sees 3%+,ridge_v2,all,0.061129,1.000000,0.175875,0.575221
+Engine paper rule: model 3+ points above the cost,ridge_v2,all,0.090464,1.000000,0.180942,0.618469
+Model at 55%+ (props mix rule),ridge_v2,all,0.022312,1.000000,0.167057,0.389481
+K: model at 55%+ and the price beats fair,ridge_v2,all,0.022312,1.000000,0.167057,0.389481
+Mo: model at 55%+ and above the price,ridge_v2,all,0.022312,1.000000,0.167057,0.389481
+All props,ridge_v2_open,all,0.084911,1.000000,0.180942,0.588221
+Unders only (2024 exploration),ridge_v2_open,all,0.163937,1.000000,0.212130,0.736863
+Player simulator 5+ points from DraftKings,ridge_v2_open,all,0.057678,1.000000,0.169203,0.588221
+T1: the model sees 3%+,ridge_v2_open,all,0.078690,1.000000,0.180942,0.588221
+Engine paper rule: model 3+ points above the cost,ridge_v2_open,all,0.139466,1.000000,0.198411,0.709415
+Model at 55%+ (props mix rule),ridge_v2_open,all,0.040499,1.000000,0.167057,0.519974
+K: model at 55%+ and the price beats fair,ridge_v2_open,all,0.040499,1.000000,0.167057,0.519974
+Mo: model at 55%+ and above the price,ridge_v2_open,all,0.040499,1.000000,0.167057,0.519974
+All props,ridge_v3,all,0.041382,1.000000,0.167057,0.479876
+Unders only (2024 exploration),ridge_v3,all,0.095944,1.000000,0.180942,0.617269
+T1: the model sees 3%+,ridge_v3,all,0.061965,1.000000,0.176302,0.559622
+Engine paper rule: model 3+ points above the cost,ridge_v3,all,0.060626,1.000000,0.175408,0.559622
+Model at 55%+ (props mix rule),ridge_v3,all,0.027751,1.000000,0.167057,0.354582
+K: model at 55%+ and the price beats fair,ridge_v3,all,0.027751,1.000000,0.167057,0.354582
+Mo: model at 55%+ and above the price,ridge_v3,all,0.027751,1.000000,0.167057,0.354582
+All props,ridge_v3_int,all,0.030740,1.000000,0.167057,0.390780
+Unders only (2024 exploration),ridge_v3_int,all,0.072725,1.000000,0.176302,0.577321
+T1: the model sees 3%+,ridge_v3_int,all,0.041483,1.000000,0.167057,0.480476
+Engine paper rule: model 3+ points above the cost,ridge_v3_int,all,0.070050,1.000000,0.176302,0.577321
+Model at 55%+ (props mix rule),ridge_v3_int,all,0.023274,1.000000,0.167057,0.348183
+K: model at 55%+ and the price beats fair,ridge_v3_int,all,0.023274,1.000000,0.167057,0.348183
+Mo: model at 55%+ and above the price,ridge_v3_int,all,0.023274,1.000000,0.167057,0.348183
+All props,stack_eq_v2,all,0.099054,1.000000,0.180942,0.634568
+Unders only (2024 exploration),stack_eq_v2,all,0.176136,1.000000,0.221503,0.765312
+Projection 5%+ from the line,stack_eq_v2,all,0.213676,1.000000,0.245748,0.796260
+T1: the model sees 3%+,stack_eq_v2,all,0.177050,1.000000,0.221503,0.768162
+Engine paper rule: model 3+ points above the cost,stack_eq_v2,all,0.269277,1.000000,0.294432,0.840408
+Model at 55%+ (props mix rule),stack_eq_v2,all,0.131782,1.000000,0.193024,0.687816
+K: model at 55%+ and the price beats fair,stack_eq_v2,all,0.131782,1.000000,0.193024,0.687816
+Mo: model at 55%+ and above the price,stack_eq_v2,all,0.131782,1.000000,0.193024,0.687816
+All props,stack_v2,all,0.123976,1.000000,0.187315,0.684416
+Unders only (2024 exploration),stack_v2,all,0.167711,1.000000,0.215389,0.751062
+Projection 5%+ from the line,stack_v2,all,0.187051,1.000000,0.228816,0.776761
+Player simulator 5+ points from DraftKings,stack_v2,all,0.032194,1.000000,0.167057,0.503375
+T1: the model sees 3%+,stack_v2,all,0.141151,1.000000,0.199705,0.704315
+Engine paper rule: model 3+ points above the cost,stack_v2,all,0.093293,1.000000,0.180942,0.604970
+Model at 55%+ (props mix rule),stack_v2,all,0.124028,1.000000,0.187315,0.681366
+K: model at 55%+ and the price beats fair,stack_v2,all,0.124028,1.000000,0.187315,0.681366
+Mo: model at 55%+ and above the price,stack_v2,all,0.124028,1.000000,0.187315,0.681366
+All props,w6,all,0.057277,1.000000,0.169203,0.559622
+Unders only (2024 exploration),w6,all,0.113759,1.000000,0.183158,0.659267
+T1: the model sees 3%+,w6,all,0.070645,1.000000,0.176302,0.577321
+Engine paper rule: model 3+ points above the cost,w6,all,0.063409,1.000000,0.176302,0.566472
+Model at 55%+ (props mix rule),w6,all,0.052944,1.000000,0.167279,0.538773
+K: model at 55%+ and the price beats fair,w6,all,0.052944,1.000000,0.167279,0.538773
+Mo: model at 55%+ and above the price,w6,all,0.052944,1.000000,0.167279,0.538773
+All props,win10,all,0.038062,1.000000,0.167057,0.476376
+Unders only (2024 exploration),win10,all,0.089033,1.000000,0.180942,0.597020
+T1: the model sees 3%+,win10,all,0.051924,1.000000,0.167279,0.556772
+Engine paper rule: model 3+ points above the cost,win10,all,0.092686,1.000000,0.180942,0.621769
+Model at 55%+ (props mix rule),win10,all,0.042427,1.000000,0.167057,0.510874
+K: model at 55%+ and the price beats fair,win10,all,0.042427,1.000000,0.167057,0.510874
+Mo: model at 55%+ and above the price,win10,all,0.042427,1.000000,0.167057,0.510874
+All props,wins,all,0.044233,1.000000,0.167057,0.490175
+Unders only (2024 exploration),wins,all,0.095944,1.000000,0.180942,0.617269
+T1: the model sees 3%+,wins,all,0.069769,1.000000,0.176302,0.577321
+Engine paper rule: model 3+ points above the cost,wins,all,0.046898,1.000000,0.167279,0.518024
+Model at 55%+ (props mix rule),wins,all,0.040501,1.000000,0.167057,0.440628
+K: model at 55%+ and the price beats fair,wins,all,0.040501,1.000000,0.167057,0.440628
+Mo: model at 55%+ and above the price,wins,all,0.040501,1.000000,0.167057,0.440628
+All props,xgb_huber_oa,all,0.113983,1.000000,0.183158,0.659267
+Unders only (2024 exploration),xgb_huber_oa,all,0.207135,1.000000,0.243550,0.790410
+T1: the model sees 3%+,xgb_huber_oa,all,0.192035,1.000000,0.231664,0.776761
+Engine paper rule: model 3+ points above the cost,xgb_huber_oa,all,0.221777,1.000000,0.251575,0.796260
+Model at 55%+ (props mix rule),xgb_huber_oa,all,0.057700,1.000000,0.169203,0.559622
+K: model at 55%+ and the price beats fair,xgb_huber_oa,all,0.057700,1.000000,0.169203,0.559622
+Mo: model at 55%+ and above the price,xgb_huber_oa,all,0.057700,1.000000,0.169203,0.559622
+All props,xgb_v1,all,0.191356,1.000000,0.231664,0.776761
+Unders only (2024 exploration),xgb_v1,all,0.282436,1.000000,0.304937,0.852357
+T1: the model sees 3%+,xgb_v1,all,0.319827,1.000000,0.336832,0.865557
+Engine paper rule: model 3+ points above the cost,xgb_v1,all,0.353042,1.000000,0.368050,0.883256
+Model at 55%+ (props mix rule),xgb_v1,all,0.086858,1.000000,0.180942,0.588221
+K: model at 55%+ and the price beats fair,xgb_v1,all,0.086858,1.000000,0.180942,0.588221
+Mo: model at 55%+ and above the price,xgb_v1,all,0.086858,1.000000,0.180942,0.588221
+All props,xgb_v2,all,0.127675,1.000000,0.191141,0.686416
+Unders only (2024 exploration),xgb_v2,all,0.181455,1.000000,0.224099,0.769062
+Projection 5%+ from the line,xgb_v2,all,0.214837,1.000000,0.246416,0.796260
+T1: the model sees 3%+,xgb_v2,all,0.216298,1.000000,0.247474,0.796260
+Engine paper rule: model 3+ points above the cost,xgb_v2,all,0.359924,1.000000,0.374467,0.888156
+Model at 55%+ (props mix rule),xgb_v2,all,0.080410,1.000000,0.180942,0.581371
+K: model at 55%+ and the price beats fair,xgb_v2,all,0.080410,1.000000,0.180942,0.581371
+Mo: model at 55%+ and above the price,xgb_v2,all,0.080410,1.000000,0.180942,0.581371
+All props,xgb_v3,all,0.140547,1.000000,0.199398,0.703515
+Unders only (2024 exploration),xgb_v3,all,0.250528,1.000000,0.279759,0.811309
+T1: the model sees 3%+,xgb_v3,all,0.172591,1.000000,0.218388,0.757362
+Engine paper rule: model 3+ points above the cost,xgb_v3,all,0.300607,1.000000,0.320523,0.865557
+Model at 55%+ (props mix rule),xgb_v3,all,0.091966,1.000000,0.180942,0.588221
+K: model at 55%+ and the price beats fair,xgb_v3,all,0.091966,1.000000,0.180942,0.588221
+Mo: model at 55%+ and above the price,xgb_v3,all,0.091966,1.000000,0.180942,0.588221
+All props,xgb_v3_deep,all,0.126560,1.000000,0.190024,0.679966
+Unders only (2024 exploration),xgb_v3_deep,all,0.161599,1.000000,0.209677,0.726964
+T1: the model sees 3%+,xgb_v3_deep,all,0.209388,1.000000,0.245079,0.790410
+Engine paper rule: model 3+ points above the cost,xgb_v3_deep,all,0.213777,1.000000,0.245748,0.796160
+Model at 55%+ (props mix rule),xgb_v3_deep,all,0.084466,1.000000,0.180942,0.588221
+K: model at 55%+ and the price beats fair,xgb_v3_deep,all,0.084466,1.000000,0.180942,0.588221
+Mo: model at 55%+ and above the price,xgb_v3_deep,all,0.084466,1.000000,0.180942,0.588221
+All props,xgb_v3_huber,all,0.092988,1.000000,0.180942,0.606770
+Unders only (2024 exploration),xgb_v3_huber,all,0.150742,1.000000,0.203100,0.720514
+T1: the model sees 3%+,xgb_v3_huber,all,0.178416,1.000000,0.221942,0.768162
+Engine paper rule: model 3+ points above the cost,xgb_v3_huber,all,0.284042,1.000000,0.306029,0.852357
+Model at 55%+ (props mix rule),xgb_v3_huber,all,0.099860,1.000000,0.180942,0.613869
+K: model at 55%+ and the price beats fair,xgb_v3_huber,all,0.099860,1.000000,0.180942,0.613869
+Mo: model at 55%+ and above the price,xgb_v3_huber,all,0.099860,1.000000,0.180942,0.613869
+All props,xgb_v3_huber_35,all,0.218172,1.000000,0.248032,0.796260
+Unders only (2024 exploration),xgb_v3_huber_35,all,0.279384,1.000000,0.302275,0.851657
+T1: the model sees 3%+,xgb_v3_huber_35,all,0.183486,1.000000,0.225526,0.772361
+Engine paper rule: model 3+ points above the cost,xgb_v3_huber_35,all,0.361038,1.000000,0.374868,0.888156
+Model at 55%+ (props mix rule),xgb_v3_huber_35,all,0.170954,1.000000,0.216850,0.747813
+K: model at 55%+ and the price beats fair,xgb_v3_huber_35,all,0.170954,1.000000,0.216850,0.747813
+Mo: model at 55%+ and above the price,xgb_v3_huber_35,all,0.170954,1.000000,0.216850,0.747813
+All props,xgb_v3_shallow,all,0.112377,1.000000,0.182916,0.659267
+Unders only (2024 exploration),xgb_v3_shallow,all,0.136742,1.000000,0.196297,0.689766
+T1: the model sees 3%+,xgb_v3_shallow,all,0.272693,1.000000,0.297535,0.843708
+Engine paper rule: model 3+ points above the cost,xgb_v3_shallow,all,0.258238,1.000000,0.287241,0.823709
+Model at 55%+ (props mix rule),xgb_v3_shallow,all,0.151832,1.000000,0.203100,0.720514
+K: model at 55%+ and the price beats fair,xgb_v3_shallow,all,0.151832,1.000000,0.203100,0.720514
+Mo: model at 55%+ and above the price,xgb_v3_shallow,all,0.151832,1.000000,0.203100,0.720514
+All props,props mix,all,0.402935,1.000000,0.415024,0.894905
+All props,two thirds of the models,all,0.153661,1.000000,0.205015,0.728714
+Unders only (2024 exploration),two thirds of the models,all,0.186700,1.000000,0.228816,0.776561
+T1: the model sees 3%+,two thirds of the models,all,0.122969,1.000000,0.187315,0.688816
+Engine paper rule: model 3+ points above the cost,two thirds of the models,all,0.213523,1.000000,0.245748,0.796260
+Model at 55%+ (props mix rule),two thirds of the models,all,0.071111,1.000000,0.176302,0.577321
+K: model at 55%+ and the price beats fair,two thirds of the models,all,0.071111,1.000000,0.176302,0.577321
+Mo: model at 55%+ and above the price,two thirds of the models,all,0.071111,1.000000,0.176302,0.577321
+All props,A-1.0 and B-1.1 both,all,0.086536,1.000000,0.180942,0.629569
+Unders only (2024 exploration),A-1.0 and B-1.1 both,all,0.111356,1.000000,0.182916,0.686416
+T1: the model sees 3%+,A-1.0 and B-1.1 both,all,0.136836,1.000000,0.196297,0.720314
+All props,projection and player simulator both,all,0.105812,1.000000,0.181644,0.682016
+Unders only (2024 exploration),projection and player simulator both,all,0.174000,1.000000,0.219632,0.776761
+T1: the model sees 3%+,projection and player simulator both,all,0.090533,1.000000,0.180942,0.659267
+Engine paper rule: model 3+ points above the cost,projection and player simulator both,all,0.073127,1.000000,0.176302,0.604970
+All props,"A-1.0 + market, weighted on earlier seasons",all,0.034655,1.000000,0.167057,0.426229
+All props,"B-1.1 (as run live) + market, weighted on earlier seasons",all,0.044076,1.000000,0.167057,0.529974
+All props,"B-1.2 + market, weighted on earlier seasons",all,0.016780,1.000000,0.167057,0.292435
+All props,"B-1.2 + game forecasts + market, weighted on earlier seasons",all,0.034673,1.000000,0.167057,0.454177
+All props,"CatBoost + market, weighted on earlier seasons",all,0.017808,1.000000,0.167057,0.312784
+All props,"P1 projection + market, weighted on earlier seasons",all,0.034469,1.000000,0.167057,0.403980
+All props,"R-props-1 + market, weighted on earlier seasons",all,0.013791,1.000000,0.167057,0.231038
+All props,"average of every model + market, weighted on earlier seasons",all,0.038863,1.000000,0.167057,0.480476
+All props,"average of the 42 models + market, weighted on earlier seasons",all,0.033076,1.000000,0.167057,0.436778
+All props,"bayes_od_v1 + market, weighted on earlier seasons",all,0.034570,1.000000,0.167057,0.454177
+All props,"bias2 + market, weighted on earlier seasons",all,0.038863,1.000000,0.167057,0.480476
+All props,"blend_oa + market, weighted on earlier seasons",all,0.038863,1.000000,0.167057,0.480476
+All props,"blend_rx + market, weighted on earlier seasons",all,0.044033,1.000000,0.167057,0.529974
+All props,"blend_rx2 + market, weighted on earlier seasons",all,0.038863,1.000000,0.167057,0.480476
+All props,"blend_rx3 + market, weighted on earlier seasons",all,0.038863,1.000000,0.167057,0.480476
+All props,"blend_rxe3 + market, weighted on earlier seasons",all,0.044033,1.000000,0.167057,0.529974
+All props,"c4 + market, weighted on earlier seasons",all,0.039238,1.000000,0.167057,0.474776
+All props,"c5 + market, weighted on earlier seasons",all,0.022377,1.000000,0.167057,0.342183
+All props,"constant_v1 + market, weighted on earlier seasons",all,0.066163,1.000000,0.176302,0.577321
+All props,"elo_v1 + market, weighted on earlier seasons",all,0.044272,1.000000,0.167057,0.536673
+All props,"game_sim_props + market, weighted on earlier seasons",all,0.050450,1.000000,0.167279,0.559622
+All props,"kalman_gs_v1 + market, weighted on earlier seasons",all,0.030362,1.000000,0.167057,0.403530
+All props,"lgbm + market, weighted on earlier seasons",all,0.039238,1.000000,0.167057,0.474776
+All props,"mkt + market, weighted on earlier seasons",all,0.044033,1.000000,0.167057,0.529974
+All props,"oa + market, weighted on earlier seasons",all,0.021211,1.000000,0.167057,0.386181
+All props,"oa_mkt + market, weighted on earlier seasons",all,0.021211,1.000000,0.167057,0.386181
+All props,"player_sim + market, weighted on earlier seasons",all,0.037205,1.000000,0.167057,0.440628
+All props,"player_sim_recalibrated + market, weighted on earlier seasons",all,0.037499,1.000000,0.167057,0.480476
+All props,"r_lgbm + market, weighted on earlier seasons",all,0.038863,1.000000,0.167057,0.480476
+All props,"recalibrated projection + market, weighted on earlier seasons",all,0.057949,1.000000,0.169203,0.559622
+All props,"ridge_v1 + market, weighted on earlier seasons",all,0.044033,1.000000,0.167057,0.529974
+All props,"ridge_v2 + market, weighted on earlier seasons",all,0.022377,1.000000,0.167057,0.342183
+All props,"ridge_v2_open + market, weighted on earlier seasons",all,0.072081,1.000000,0.176302,0.588221
+All props,"ridge_v3 + market, weighted on earlier seasons",all,0.044033,1.000000,0.167057,0.529974
+All props,"ridge_v3_int + market, weighted on earlier seasons",all,0.044033,1.000000,0.167057,0.529974
+All props,"stack_eq_v2 + market, weighted on earlier seasons",all,0.019373,1.000000,0.167057,0.290885
+All props,"stack_v2 + market, weighted on earlier seasons",all,0.044033,1.000000,0.167057,0.529974
+All props,"w6 + market, weighted on earlier seasons",all,0.033884,1.000000,0.167057,0.461777
+All props,"win10 + market, weighted on earlier seasons",all,0.044033,1.000000,0.167057,0.529974
+All props,"wins + market, weighted on earlier seasons",all,0.033884,1.000000,0.167057,0.461777
+All props,"xgb_huber_oa + market, weighted on earlier seasons",all,0.039238,1.000000,0.167057,0.474776
+All props,"xgb_v1 + market, weighted on earlier seasons",all,0.014125,1.000000,0.167057,0.242738
+All props,"xgb_v2 + market, weighted on earlier seasons",all,0.039238,1.000000,0.167057,0.474776
+All props,"xgb_v3 + market, weighted on earlier seasons",all,0.019373,1.000000,0.167057,0.290885
+All props,"xgb_v3_deep + market, weighted on earlier seasons",all,0.033491,1.000000,0.167057,0.445578
+All props,"xgb_v3_huber + market, weighted on earlier seasons",all,0.022377,1.000000,0.167057,0.342183
+All props,"xgb_v3_huber_35 + market, weighted on earlier seasons",all,0.039238,1.000000,0.167057,0.474776
+All props,"xgb_v3_shallow + market, weighted on earlier seasons",all,0.039238,1.000000,0.167057,0.474776
+All props,"props mix + market, weighted on earlier seasons",all,0.058153,1.000000,0.169203,0.559622
+All props,"two thirds of the models + market, weighted on earlier seasons",all,0.038863,1.000000,0.167057,0.480476
+All props,"A-1.0 and B-1.1 both + market, weighted on earlier seasons",all,0.044076,1.000000,0.167057,0.529974
+All props,"A-1.0, B-1.1 and props mix all + market, weighted on earlier seasons",all,0.061778,1.000000,0.176302,0.577321
+All props,"projection and player simulator both + market, weighted on earlier seasons",all,0.011408,1.000000,0.167057,0.167992
