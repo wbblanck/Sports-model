@@ -1,0 +1,70 @@
+{
+ "commit": "d1c51fa082da117714cf0bc176df20fee8d05920",
+ "forecast_rows": 35,
+ "frozen_record_matches": true,
+ "games": {
+  "2026_16_BUF_DEN": {
+   "absent_listed": 116,
+   "injury_snapshot": "20261225T0137Z_w16.json.gz",
+   "kickoff_et": "2026-12-25 16:30",
+   "saved_utc": "2026-12-25T01:40:05+00:00"
+  },
+  "2026_16_CIN_IND": {
+   "absent_listed": 116,
+   "injury_snapshot": "20261225T0137Z_w16.json.gz",
+   "kickoff_et": "2026-12-26 16:30",
+   "saved_utc": "2026-12-25T01:40:05+00:00"
+  },
+  "2026_16_GB_CHI": {
+   "absent_listed": 116,
+   "injury_snapshot": "20261225T0137Z_w16.json.gz",
+   "kickoff_et": "2026-12-25 13:00",
+   "saved_utc": "2026-12-25T01:40:05+00:00"
+  },
+  "2026_16_LA_SEA": {
+   "absent_listed": 116,
+   "injury_snapshot": "20261225T0137Z_w16.json.gz",
+   "kickoff_et": "2026-12-25 20:15",
+   "saved_utc": "2026-12-25T01:40:05+00:00"
+  },
+  "2026_16_WAS_MIN": {
+   "absent_listed": 116,
+   "injury_snapshot": "20261225T0137Z_w16.json.gz",
+   "kickoff_et": "2026-12-26 20:00",
+   "saved_utc": "2026-12-25T01:40:05+00:00"
+  }
+ },
+ "games_without_snapshot": [
+  "2026_16_NYG_DET"
+ ],
+ "made_on": "session",
+ "note": "each game is saved once, before its kickoff, and never rewritten; built only from nflverse rows before the target week, the projected active list and the latest injury snapshot before each kickoff",
+ "player_games": 183,
+ "run_utc": "2026-12-25T01:40:05+00:00",
+ "runs": [
+  {
+   "commit": "d1c51fa082da117714cf0bc176df20fee8d05920",
+   "games_added": [
+    "2026_16_BUF_DEN",
+    "2026_16_CIN_IND",
+    "2026_16_GB_CHI",
+    "2026_16_LA_SEA",
+    "2026_16_WAS_MIN"
+   ],
+   "inputs_sha256": {
+    "depth": "9122fc97c660fa6fc8221491f8255c274cffa1c49fa34ef7d01075404b0aab50",
+    "pbp": "f582cca680f6aa92c1a3fb49ce0f0144ec2b379d63f75bf2592f1aeb68d1be34",
+    "rosters": "63c06c155d4c98cb78da2b55501dd1638fc09ff8a0a6e5aba0e5eeb8cc2ce39a",
+    "sched": "28226c62d07f85bb6866bd7ed09e25da6a03dba35598aae63d68e658ac32a9b3",
+    "snaps": "b636b6ca54d55ba24fd3c9e65ca61044aa3cecc0b1ac2fea47e29ac8999eb827",
+    "stats": "d02fe77301419dc1fe020b19a98b6b467369043be6ddde98431180cb7a681408"
+   },
+   "made_on": "session",
+   "saved_utc": "2026-12-25T01:40:05+00:00",
+   "target_rows_sha256": "c83ed23847dc7810955af0e1f2ef9778e5d901972cf61e8d87ffad0fc32fe34e"
+  }
+ ],
+ "season": 2026,
+ "version": "T-props-1",
+ "week": 16
+}
