@@ -1,18 +1,18 @@
 # Live wind-and/or-rain unders C1 (unvalidated)
 
 Rules: docs/wind_rain_rules.md. **Not validated.** The rule comes from market-hawk's own look at 2018-2024, which is exploratory. This page records it on games after the rules were committed and grades final scores.
-Updated 2026-12-24T18:58Z.
+Updated 2026-12-26T14:21Z.
 
 ## Record (official picks: forecast wind >= 15 mph or rain/snow >= 1.0 mm)
 
-**1-3-0**, under rate 0.250 (break-even 0.5238), units -2.07, ROI -51.9%. Interim one-sided binomial p = 0.949 (descriptive; the verdict is after the 2027 regular season).
+**2-3-0**, under rate 0.400 (break-even 0.5238), units -1.11, ROI -22.3%. Interim one-sided binomial p = 0.841 (descriptive; the verdict is after the 2027 regular season).
 
 ## By trigger (descriptive)
 
 | trigger | W | L | P | units |
 |---|---|---|---|---|
 | wind | 0 | 2 | 0 | -2.00 |
-| rain | 1 | 1 | 0 | -0.07 |
+| rain | 2 | 1 | 0 | +0.89 |
 | both | 0 | 0 | 0 | +0.00 |
 
 ## By week
@@ -21,6 +21,7 @@ Updated 2026-12-24T18:58Z.
 |---|---|---|---|---|
 | 14 | 1 | 2 | 0 | -1.07 |
 | 15 | 0 | 1 | 0 | -1.00 |
+| 16 | 1 | 0 | 0 | +0.96 |
 
 ## Every official pick
 
@@ -30,11 +31,11 @@ Updated 2026-12-24T18:58Z.
 | 14 | CHI @ MIA | 2026-12-13T18:00Z | 15.95 | 0.0 | wind | yes | 39.5 | -107.0 | 52 | L | -1.0 |
 | 14 | PIT @ JAX | 2026-12-15T01:15Z | 4.92 | 3.3 | rain | no | 37.5 | -108.0 | 36 | W | 0.9259259259259259 |
 | 15 | NE @ KC | 2026-12-22T01:15Z | 19.3 | 0.0 | wind | no | 36.5 | -101.0 | 43 | L | -1.0 |
-| 16 | HOU @ PHI | 2026-12-25T01:15Z | 10.95 | 13.3 | rain | yes | 35.5 | -104.0 |  | pending |  |
+| 16 | HOU @ PHI | 2026-12-25T01:15Z | 10.95 | 13.3 | rain | yes | 35.5 | -104.0 | 30 | W | 0.9615384615384616 |
 
 ## Descriptive: every recorded outdoor game, flagged or not (not picks)
 
 | group | graded | unders | pushes |
 |---|---|---|---|
-| flagged | 4 | 1 | 0 |
-| not flagged | 20 | 9 | 0 |
+| flagged | 5 | 2 | 0 |
+| not flagged | 22 | 11 | 0 |
