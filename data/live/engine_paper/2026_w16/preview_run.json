@@ -1,22 +1,10 @@
 {
- "run_utc": "2026-12-26T14:27:27+00:00",
+ "run_utc": "2026-12-26T21:18:41+00:00",
  "week": 16,
- "rows": 0,
+ "rows": 905,
  "games_with_a_book": 11,
- "games_with_sides": 0,
+ "games_with_sides": 2,
  "games_without_sides": [
-  {
-   "game_id": "2026_16_CIN_IND",
-   "kickoff_et": "2026-12-26 16:30",
-   "newest_book_utc": "2026-12-23T15:26:52+00:00",
-   "why": "newest Novig book is 78 h before kickoff and no injury report within 72 h of kickoff was saved by then"
-  },
-  {
-   "game_id": "2026_16_WAS_MIN",
-   "kickoff_et": "2026-12-26 20:00",
-   "newest_book_utc": "2026-12-23T15:30:13+00:00",
-   "why": "newest Novig book is 81 h before kickoff and no injury report within 72 h of kickoff was saved by then"
-  },
   {
    "game_id": "2026_16_ARI_NO",
    "kickoff_et": "2026-12-27 13:00",
