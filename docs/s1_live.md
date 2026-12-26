@@ -2,9 +2,9 @@
 
 Rule S1: bet only props where all four signals agree (docs/simulator_confirm.md). NOT validated: in 2025 it
 went 38-23 (+5.2%) on 61 bets, an interval of -16% to +27%. Official pick = the last run before kickoff.
-Updated 2026-12-26 14:17 UTC.
+Updated 2026-12-26 20:57 UTC.
 
-**Season: 23-15, 60.5% wins, +0.18 units, ROI +0.5%** (pending 4, void 1)
+**Season: 23-15, 60.5% wins, +0.18 units, ROI +0.5%** (pending 3, void 1)
 
 | Week | W-L-P | Win % | Units | ROI |
 |---|---|---|---|---|
@@ -21,16 +21,15 @@ Updated 2026-12-26 14:17 UTC.
 News flags (descriptive; S1 unchanged), from ESPN at the pick's run. **Injury against** = an under whose teammate at the same position is Out / Doubtful / IR, or an over whose player is himself listed (from 2026-10-03). **Depth chart against** = the team's listed QB / RB starter differs from its recent usage leader, and the pick is an under on the new starter or an over on the old leader (from 2026-10-03).
 - Injury against: 5-2-0, +1.44 units (pending 0)
 - Depth chart against: 0-0-0 (pending 0)
-- Neither flag against: 18-13-0, -1.26 units (pending 4)
+- Neither flag against: 18-13-0, -1.26 units (pending 3)
 
 ## Picks
 
 | Week | Game | Player | Prop | Side | Line | Odds | News at pick | Result |
 |---|---|---|---|---|---|---|---|---|
 | 16 | GB@CHI | Savion Williams | rec | under | 3.5 | -155 |  | L |
-| 16 | WAS@MIN | Jordan Addison | rec | under | 4.5 | -144 |  | pending |
-| 16 | LAC@MIA | Ladd McConkey | rec | under | 5.5 | -144 |  | pending |
-| 16 | LAC@MIA | Omarion Hampton | rec | under | 2.5 | -169 |  | pending |
+| 16 | CIN@IND | Samaje Perine | rec | under | 3.5 | -132 |  | pending |
+| 16 | TB@ATL | Khalil Herbert | rush_yds | under | 10.5 | -121 |  | pending |
 | 16 | JAX@DAL | Brevyn Spann-Ford | rec | under | 2.5 | -157 |  | pending |
 | 15 | SF@LAC | Keaton Mitchell | rec | over | 0.5 | -189 |  | W |
 | 15 | ATL@WAS | Andy Dalton | rush_yds | under | 2.5 | -121 |  | W |
