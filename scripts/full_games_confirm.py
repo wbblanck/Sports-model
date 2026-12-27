@@ -218,7 +218,8 @@ def summary(d: pl.DataFrame, seed: int = 0) -> dict:
     draws = np.empty(BOOT)
     for k in range(BOOT):
         c = np.bincount(rng.integers(0, weeks.height, weeks.height), minlength=weeks.height)
-        draws[k] = ((b @ c) / (a @ c)).mean() - 1
+        base = a @ c
+        draws[k] = ((b @ c)[base > 0] / base[base > 0]).mean() - 1      # a small subset's cell can draw no rows: it drops out
     lo, hi = np.quantile(draws, [0.025, 0.975])
     return {"change %": round(100 * float(point), 2), "chance it helps": round(float((draws < 0).mean()), 3), "low": round(100 * float(lo), 2), "high": round(100 * float(hi), 2)}
 
