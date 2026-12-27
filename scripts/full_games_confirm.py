@@ -118,6 +118,47 @@ def simproj() -> None:
     save("projection", j.with_columns(pl.lit("weighted projection").alias("model"), ((pl.col("m1") - pl.col("m0")).abs() > 0.05 * pl.col("m0")).alias("moved")))
 
 
+def engine_a() -> None:
+    """Engine A-1.0, fitted and simulated as Test S does it, with the chart rank of D against the rank as built."""
+    import engine_a_tune as T
+    import engine_test_s as A
+    from nflbet.engine import baselines as BL, scoring as S
+    from nflbet.engine.data import nflverse as N
+    from nflbet.engine.features import full_games as FG
+    from nflbet.engine.replication import model as M
+    listed = pl.read_parquet(N.DIR / "features" / "player_game_b12.parquet").filter(pl.col("listed") == 1)
+    listed = FG.listed_rank(listed, listed)
+    built = T.load
+    scored = {}
+    for rule in ("K0", "D"):
+        T.load = built if rule == "K0" else (lambda seasons: (lambda df, teams, pbp: (FG.listed_rank(df, listed), teams, pbp))(*built(seasons)))
+        P, tab, _ = T.fitted()
+        frame = T.load(list(CONFIRM))[0].sort("game_id", "team", "player_id")
+        ys = [c for c, _, _ in BL.MARKETS.values()]
+        runs = {c: np.zeros((frame.height, A.SIMS), dtype=np.int32) for c in ys}
+        at = 0
+        for (gid,), game in frame.group_by(["game_id"], maintain_order=True):
+            sides = [rows for _, rows in game.group_by(["team"], maintain_order=True)]
+            seed = int.from_bytes(str(gid).encode(), "little") % (2 ** 32)
+            for rows, (_, sample) in zip(sides, M.simulate_game(P, tab, sides, A.SIMS, np.random.default_rng([0, seed]))):
+                for c in ys:
+                    runs[c][at:at + rows.height] = sample[c]
+                at += rows.height
+        out = []
+        for market, (ycol, _, _) in BL.MARKETS.items():
+            m = BL.eligible(frame, market).to_numpy() & frame["played"].to_numpy()
+            rows, x = frame.filter(pl.Series(m)), runs[ycol][m]
+            out.append(rows.select("player_id", "game_id", "season", "week", "position").with_columns(
+                pl.lit(market).alias("market"), pl.Series("crps", S.crps_samples(x, frame[ycol].to_numpy()[m])), pl.Series("mean", x.mean(axis=1))))
+        scored[rule] = pl.concat(out)
+        print(rule, "simulated", flush=True)
+    a, b = scored["K0"], scored["D"]
+    j = a.rename({"crps": "k0", "mean": "m0"}).join(b.select("player_id", "game_id", "market", pl.col("crps").alias("new"), pl.col("mean").alias("m1")),
+                                                    on=["player_id", "game_id", "market"])
+    assert j.height == a.height == b.height
+    save("engine_A-1.0", j.with_columns(pl.lit("A-1.0").alias("model"), ((pl.col("m1") - pl.col("m0")).abs() > 0.05 * pl.col("m0")).alias("moved")))
+
+
 def summary(d: pl.DataFrame, seed: int = 0) -> dict:
     """Score = mean over (model, market) of new mean / K0 mean, minus 1, in percent; weeks resampled together."""
     d = d.with_columns((pl.col("season") * 100 + pl.col("week")).alias("w"))
@@ -159,6 +200,8 @@ def main() -> int:
     stage = sys.argv[1]
     if stage == "engine":
         engine(sys.argv[2])
+    elif stage == "engine_a":
+        engine_a()
     elif stage == "quick":
         quick()
     elif stage == "simproj":
