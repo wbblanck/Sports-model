@@ -64,3 +64,8 @@ rule set each spread). Changed before any rule was scored, for computing time: f
 2022 spread, 2021-2022 the 2023 one). Their score is the mean over every model and prop type of score divided by K0's; the lowest below 1
 is frozen for them. K2, K3, K4, K7 and D4 are not run on them. Also: each prop's own history (`h_` windows) is filtered on
 the same games and rows as the usage windows.
+
+## The props simulator chooses for itself too (2026-12-27, before it was scored under a rule)
+Its passer's attempts are his share of team attempts over his last 8 games with a stat row, so it has the fault too and reads
+no depth chart. K0, K1, K5, K6 and K8 on 2022-2023, the rows Engine B was scored on, CRPS of 4,000 draws, the mean of the six
+markets' ratios to K0 (`scripts/full_games_sim.py`). The weighted projection (P1) is scored the same way by squared error.
