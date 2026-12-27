@@ -211,7 +211,7 @@ def arms(model: str) -> None:
     import arms_events_explore as AE
     import engine_b_tune as T
     import full_games_explore as E
-    from nflbet.engine import scoring as S
+    from nflbet.engine import baselines as BL, scoring as S
     from nflbet.engine.challenger import design as D, model as M
     pw, tg = E.inputs(range(2010, max(CONFIRM) + 1))
     fit = {r: E.frame("B-1.2", r, E.FIT, pw, tg) for r in ("K0", "D")}
