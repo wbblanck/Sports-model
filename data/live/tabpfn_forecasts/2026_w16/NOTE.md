@@ -1,6 +1,15 @@
-# 2026 week 16, HOU at PHI: this is the backup forecast (noted 2026-12-24, after kickoff)
+# 2026 week 16: which games here are backups
 
-No timer run of Refresh all started before the game, so main held no forecast for 2026_16_HOU_PHI saved before kickoff
-(2026-12-24 20:15 ET). Under the rule written before the game (data/live/tabpfn_backup/README.md), the backup is the record.
-The three files here are copied unchanged from data/live/tabpfn_backup/2026_w16/, committed on 2026-12-23 02:33 UTC
-(commit 9240e60). Made in a Claude session; its injury snapshot is that folder's 20261223T0230Z_w16.json.gz.
+CIN at IND and WAS at MIN were saved by the GitHub run on 2026-12-26 21:03 UTC, before kickoff.
+
+HOU at PHI (noted 2026-12-24, after kickoff): no timer run of Refresh all started before the game, so main held no forecast
+saved before kickoff (2026-12-24 20:15 ET). Under the rule written before the game (data/live/tabpfn_backup/README.md), the
+backup is the record. Its rows are copied unchanged from data/live/tabpfn_backup/2026_w16/, committed on 2026-12-23 02:33 UTC
+(commit 9240e60).
+
+GB at CHI, BUF at DEN and LA at SEA (noted 2026-12-27 UTC, after the games): main held no forecast saved before kickoff, so the
+backup is the record. Its rows are copied unchanged from data/live/tabpfn_backup/2026_w16_fri_sat/, committed on 2026-12-25 UTC
+(commit 552e5d7), before the first of these kickoffs.
+
+Both backups were made in a Claude session. Each one's injury snapshot is in its own folder. The manifest marks their runs
+"from_backup": true.

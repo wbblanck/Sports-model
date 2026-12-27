@@ -1,36 +1,54 @@
 {
- "commit": "a00c78d55722e1c9252851c8d5174542bdce7084",
- "forecast_rows": 8,
+ "commit": "3708ca14154f62af5bd401cfeba67e1f3e4346c6",
+ "forecast_rows": 42,
  "frozen_record_matches": true,
  "games": {
+  "2026_16_BUF_DEN": {
+   "absent_listed": 116,
+   "injury_snapshot": "20261225T0137Z_w16.json.gz",
+   "kickoff_et": "2026-12-25 16:30",
+   "saved_utc": "2026-12-25T01:40:05+00:00"
+  },
+  "2026_16_CIN_IND": {
+   "absent_listed": 174,
+   "injury_snapshot": "20261226T2057Z_w16.json.gz",
+   "kickoff_et": "2026-12-26 16:30",
+   "saved_utc": "2026-12-26T21:03:12+00:00"
+  },
+  "2026_16_GB_CHI": {
+   "absent_listed": 116,
+   "injury_snapshot": "20261225T0137Z_w16.json.gz",
+   "kickoff_et": "2026-12-25 13:00",
+   "saved_utc": "2026-12-25T01:40:05+00:00"
+  },
   "2026_16_HOU_PHI": {
    "absent_listed": 87,
    "injury_snapshot": "20261223T0230Z_w16.json.gz",
    "kickoff_et": "2026-12-24 20:15",
    "saved_utc": "2026-12-23T02:33:11+00:00"
+  },
+  "2026_16_LA_SEA": {
+   "absent_listed": 116,
+   "injury_snapshot": "20261225T0137Z_w16.json.gz",
+   "kickoff_et": "2026-12-25 20:15",
+   "saved_utc": "2026-12-25T01:40:05+00:00"
+  },
+  "2026_16_WAS_MIN": {
+   "absent_listed": 174,
+   "injury_snapshot": "20261226T2057Z_w16.json.gz",
+   "kickoff_et": "2026-12-26 20:00",
+   "saved_utc": "2026-12-26T21:03:12+00:00"
   }
  },
- "games_without_snapshot": [
-  "2026_16_CIN_IND",
-  "2026_16_WAS_MIN",
-  "2026_16_ARI_NO",
-  "2026_16_CAR_PIT",
-  "2026_16_CLE_BAL",
-  "2026_16_LAC_MIA",
-  "2026_16_NE_NYJ",
-  "2026_16_TB_ATL",
-  "2026_16_TEN_LV",
-  "2026_16_SF_KC",
-  "2026_16_JAX_DAL",
-  "2026_16_NYG_DET"
- ],
- "made_on": "session",
+ "games_without_snapshot": [],
+ "made_on": "github",
  "note": "each game is saved once, before its kickoff, and never rewritten; built only from nflverse rows before the target week, the projected active list and the latest injury snapshot before each kickoff",
- "player_games": 41,
- "run_utc": "2026-12-23T02:33:11+00:00",
+ "player_games": 222,
+ "run_utc": "2026-12-26T21:03:12+00:00",
  "runs": [
   {
    "commit": "a00c78d55722e1c9252851c8d5174542bdce7084",
+   "from_backup": true,
    "games_added": [
     "2026_16_HOU_PHI"
    ],
@@ -45,6 +63,44 @@
    "made_on": "session",
    "saved_utc": "2026-12-23T02:33:11+00:00",
    "target_rows_sha256": "da101f3a5f3feaba9ad1d0757eae696ac738f10b7df37304b116755324a6c232"
+  },
+  {
+   "commit": "d1c51fa082da117714cf0bc176df20fee8d05920",
+   "from_backup": true,
+   "games_added": [
+    "2026_16_BUF_DEN",
+    "2026_16_GB_CHI",
+    "2026_16_LA_SEA"
+   ],
+   "inputs_sha256": {
+    "depth": "9122fc97c660fa6fc8221491f8255c274cffa1c49fa34ef7d01075404b0aab50",
+    "pbp": "f582cca680f6aa92c1a3fb49ce0f0144ec2b379d63f75bf2592f1aeb68d1be34",
+    "rosters": "63c06c155d4c98cb78da2b55501dd1638fc09ff8a0a6e5aba0e5eeb8cc2ce39a",
+    "sched": "28226c62d07f85bb6866bd7ed09e25da6a03dba35598aae63d68e658ac32a9b3",
+    "snaps": "b636b6ca54d55ba24fd3c9e65ca61044aa3cecc0b1ac2fea47e29ac8999eb827",
+    "stats": "d02fe77301419dc1fe020b19a98b6b467369043be6ddde98431180cb7a681408"
+   },
+   "made_on": "session",
+   "saved_utc": "2026-12-25T01:40:05+00:00",
+   "target_rows_sha256": "c83ed23847dc7810955af0e1f2ef9778e5d901972cf61e8d87ffad0fc32fe34e"
+  },
+  {
+   "commit": "3708ca14154f62af5bd401cfeba67e1f3e4346c6",
+   "games_added": [
+    "2026_16_CIN_IND",
+    "2026_16_WAS_MIN"
+   ],
+   "inputs_sha256": {
+    "depth": "4342f596a0c5b944915fd1dda82614cb80d647696cc29f548043c74b8d5f5d79",
+    "pbp": "f582cca680f6aa92c1a3fb49ce0f0144ec2b379d63f75bf2592f1aeb68d1be34",
+    "rosters": "7cc7a909e9b52431b1304af5e9a7bb7d73523ac4f6607149722cc4730f78b173",
+    "sched": "228f2505391ebef06f7d645d8c240d2118483c4b09d46ade1af1909c39fb6a88",
+    "snaps": "b636b6ca54d55ba24fd3c9e65ca61044aa3cecc0b1ac2fea47e29ac8999eb827",
+    "stats": "d02fe77301419dc1fe020b19a98b6b467369043be6ddde98431180cb7a681408"
+   },
+   "made_on": "github",
+   "saved_utc": "2026-12-26T21:03:12+00:00",
+   "target_rows_sha256": "71c5de2a5f80cd7074a37ea755adfa1bd30d4802edee943c57135bb8be4403d5"
   }
  ],
  "season": 2026,
