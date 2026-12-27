@@ -1,9 +1,9 @@
 {
- "run_utc": "2026-12-26T21:21:24+00:00",
+ "run_utc": "2026-12-27T00:48:02+00:00",
  "week": 16,
- "rows": 611,
- "games_with_a_book": 11,
- "games_with_sides": 2,
+ "rows": 256,
+ "games_with_a_book": 10,
+ "games_with_sides": 1,
  "games_without_sides": [
   {
    "game_id": "2026_16_ARI_NO",
