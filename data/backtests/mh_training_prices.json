@@ -1,0 +1,150 @@
+{
+ "old": {
+  "F1": {
+   "weeks": 25,
+   "first port": {
+    "bets": 178,
+    "roi_pct": -3.89,
+    "range": [
+     -22.4,
+     14.6
+    ],
+    "overs": 54
+   },
+   "retrained": {
+    "bets": 177,
+    "roi_pct": -3.34,
+    "range": [
+     -21.7,
+     14.6
+    ],
+    "overs": 54
+   },
+   "bets in both": 176,
+   "difference": 0.54,
+   "difference_range": [
+    -1.3,
+    2.3
+   ],
+   "chance_better": 0.608
+  },
+  "F2": {
+   "weeks": 36,
+   "first port": {
+    "bets": 427,
+    "roi_pct": 8.64,
+    "range": [
+     -0.6,
+     17.8
+    ],
+    "overs": 0
+   },
+   "retrained": {
+    "bets": 426,
+    "roi_pct": 9.27,
+    "range": [
+     0.1,
+     18.3
+    ],
+    "overs": 0
+   },
+   "bets in both": 420,
+   "difference": 0.62,
+   "difference_range": [
+    -1.3,
+    2.4
+   ],
+   "chance_better": 0.748
+  },
+  "lines": {
+   "n": 8681,
+   "went over": 0.4702,
+   "first port": {
+    "mean chance": 0.4413,
+    "log loss": 0.71158
+   },
+   "retrained": {
+    "mean chance": 0.4436,
+    "log loss": 0.71159
+   },
+   "other books": {
+    "mean chance": 0.4969,
+    "log loss": 0.68842
+   }
+  }
+ },
+ "2026": {
+  "F1": {
+   "weeks": 11,
+   "first port": {
+    "bets": 239,
+    "roi_pct": 6.4,
+    "range": [
+     -5.3,
+     19.0
+    ],
+    "overs": 49
+   },
+   "retrained": {
+    "bets": 245,
+    "roi_pct": 4.81,
+    "range": [
+     -7.5,
+     17.9
+    ],
+    "overs": 51
+   },
+   "bets in both": 232,
+   "difference": -1.59,
+   "difference_range": [
+    -3.4,
+    0.3
+   ],
+   "chance_better": 0.052
+  },
+  "F2": {
+   "weeks": 11,
+   "first port": {
+    "bets": 295,
+    "roi_pct": -0.12,
+    "range": [
+     -10.7,
+     11.8
+    ],
+    "overs": 0
+   },
+   "retrained": {
+    "bets": 296,
+    "roi_pct": 0.18,
+    "range": [
+     -10.1,
+     12.4
+    ],
+    "overs": 0
+   },
+   "bets in both": 287,
+   "difference": 0.3,
+   "difference_range": [
+    -3.0,
+    3.0
+   ],
+   "chance_better": 0.592
+  },
+  "lines": {
+   "n": 9004,
+   "went over": 0.4904,
+   "first port": {
+    "mean chance": 0.4582,
+    "log loss": 0.7048
+   },
+   "retrained": {
+    "mean chance": 0.459,
+    "log loss": 0.70456
+   },
+   "other books": {
+    "mean chance": 0.4975,
+    "log loss": 0.6816
+   }
+  }
+ }
+}

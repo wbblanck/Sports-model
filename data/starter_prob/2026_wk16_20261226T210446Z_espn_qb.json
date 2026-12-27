@@ -1,0 +1,551 @@
+[
+ {
+  "espn_id": "4428512",
+  "name": "Kedon Slovis",
+  "espn_pos": "QB",
+  "status": "Out",
+  "date": "2026-12-25T19:22Z",
+  "gsis_id": "00-0039577",
+  "latest_team": "ARI"
+ },
+ {
+  "espn_id": "4430841",
+  "name": "Carson Beck",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T21:42Z",
+  "gsis_id": "00-0041561",
+  "latest_team": "ARI"
+ },
+ {
+  "espn_id": "5151948",
+  "name": "Joey Aguilar",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T17:02Z",
+  "gsis_id": "00-0041203",
+  "latest_team": "ARI"
+ },
+ {
+  "espn_id": "14012",
+  "name": "Andy Dalton",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-22T16:43Z",
+  "gsis_id": "00-0027973",
+  "latest_team": "ATL"
+ },
+ {
+  "espn_id": "5344782",
+  "name": "Jack Strand",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T17:03Z",
+  "gsis_id": "00-0041194",
+  "latest_team": "ATL"
+ },
+ {
+  "espn_id": "2578570",
+  "name": "Jacoby Brissett",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-22T21:19Z",
+  "gsis_id": "00-0033119",
+  "latest_team": "BAL"
+ },
+ {
+  "espn_id": "4429582",
+  "name": "Joe Fagnano",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T17:15Z",
+  "gsis_id": "00-0040981",
+  "latest_team": "BAL"
+ },
+ {
+  "espn_id": "3918298",
+  "name": "Josh Allen",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-26T02:20Z",
+  "gsis_id": "00-0034857",
+  "latest_team": "BUF"
+ },
+ {
+  "espn_id": "4240703",
+  "name": "Kenny Pickett",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T15:37Z",
+  "gsis_id": "00-0038102",
+  "latest_team": "CAR"
+ },
+ {
+  "espn_id": "4685720",
+  "name": "Bryce Young",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-20T23:45Z",
+  "gsis_id": "00-0039150",
+  "latest_team": "CAR"
+ },
+ {
+  "espn_id": "4428993",
+  "name": "Haynes King",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-20T17:07Z",
+  "gsis_id": "00-0041149",
+  "latest_team": "CAR"
+ },
+ {
+  "espn_id": "4431611",
+  "name": "Caleb Williams",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-25T22:14Z",
+  "gsis_id": "00-0039918",
+  "latest_team": "CHI"
+ },
+ {
+  "espn_id": "15168",
+  "name": "Case Keenum",
+  "espn_pos": "QB",
+  "status": "Out",
+  "date": "2026-12-25T16:40Z",
+  "gsis_id": "00-0028986",
+  "latest_team": "CHI"
+ },
+ {
+  "espn_id": "3915511",
+  "name": "Joe Burrow",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-24T20:22Z",
+  "gsis_id": "00-0036442",
+  "latest_team": "CIN"
+ },
+ {
+  "espn_id": "4432762",
+  "name": "Shedeur Sanders",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T01:31Z",
+  "gsis_id": "00-0040668",
+  "latest_team": "CLE"
+ },
+ {
+  "espn_id": "2577417",
+  "name": "Dak Prescott",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T03:36Z",
+  "gsis_id": "00-0033077",
+  "latest_team": "DAL"
+ },
+ {
+  "espn_id": "4426875",
+  "name": "Sam Howell",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-08T17:03Z",
+  "gsis_id": "00-0037077",
+  "latest_team": "DAL"
+ },
+ {
+  "espn_id": "4426338",
+  "name": "Bo Nix",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-26T03:13Z",
+  "gsis_id": "00-0039732",
+  "latest_team": "DEN"
+ },
+ {
+  "espn_id": "4241820",
+  "name": "Sam Ehlinger",
+  "espn_pos": "QB",
+  "status": "Out",
+  "date": "2026-12-25T20:18Z",
+  "gsis_id": "00-0036879",
+  "latest_team": "DEN"
+ },
+ {
+  "espn_id": "3046779",
+  "name": "Jared Goff",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T04:44Z",
+  "gsis_id": "00-0033106",
+  "latest_team": "DET"
+ },
+ {
+  "espn_id": "4036378",
+  "name": "Jordan Love",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-25T21:32Z",
+  "gsis_id": "00-0036264",
+  "latest_team": "GB"
+ },
+ {
+  "espn_id": "4432577",
+  "name": "C.J. Stroud",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-25T05:26Z",
+  "gsis_id": "00-0039163",
+  "latest_team": "HOU"
+ },
+ {
+  "espn_id": "4039034",
+  "name": "Shane Buechele",
+  "espn_pos": "QB",
+  "status": "Out",
+  "date": "2026-12-26T20:20Z",
+  "gsis_id": "00-0036679",
+  "latest_team": "IND"
+ },
+ {
+  "espn_id": "4429084",
+  "name": "Anthony Richardson Sr.",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T00:04Z",
+  "gsis_id": "00-0039164",
+  "latest_team": "IND"
+ },
+ {
+  "espn_id": "4889929",
+  "name": "Quinn Ewers",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-26T01:52Z",
+  "gsis_id": "00-0040234",
+  "latest_team": "JAX"
+ },
+ {
+  "espn_id": "4360310",
+  "name": "Trevor Lawrence",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-24T19:52Z",
+  "gsis_id": "00-0036971",
+  "latest_team": "JAX"
+ },
+ {
+  "espn_id": "3139477",
+  "name": "Patrick Mahomes",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-22T05:16Z",
+  "gsis_id": "00-0033873",
+  "latest_team": "KC"
+ },
+ {
+  "espn_id": "4567747",
+  "name": "Garrett Nussmeier",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-22T00:12Z",
+  "gsis_id": "00-0040906",
+  "latest_team": "KC"
+ },
+ {
+  "espn_id": "4260394",
+  "name": "Aidan O'Connell",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-23T20:04Z",
+  "gsis_id": "00-0038579",
+  "latest_team": "LV"
+ },
+ {
+  "espn_id": "4837248",
+  "name": "Fernando Mendoza",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T02:06Z",
+  "gsis_id": "00-0041562",
+  "latest_team": "LV"
+ },
+ {
+  "espn_id": "3886812",
+  "name": "Jake Browning",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T17:31Z",
+  "gsis_id": "00-0035100",
+  "latest_team": "LAC"
+ },
+ {
+  "espn_id": "4038941",
+  "name": "Justin Herbert",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-18T04:50Z",
+  "gsis_id": "00-0036355",
+  "latest_team": "LAC"
+ },
+ {
+  "espn_id": "12483",
+  "name": "Matthew Stafford",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-26T06:15Z",
+  "gsis_id": "00-0026498",
+  "latest_team": "LA"
+ },
+ {
+  "espn_id": "4685522",
+  "name": "Ty Simpson",
+  "espn_pos": "QB",
+  "status": "Out",
+  "date": "2026-12-25T23:57Z",
+  "gsis_id": "00-0041568",
+  "latest_team": "LA"
+ },
+ {
+  "espn_id": "4242512",
+  "name": "Malik Willis",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-23T16:37Z",
+  "gsis_id": "00-0038128",
+  "latest_team": "MIA"
+ },
+ {
+  "espn_id": "4429435",
+  "name": "Brady Cook",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T17:33Z",
+  "gsis_id": "00-0040398",
+  "latest_team": "MIA"
+ },
+ {
+  "espn_id": "4433971",
+  "name": "Kyle McCord",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-19T18:40Z",
+  "gsis_id": "00-0040014",
+  "latest_team": "MIA"
+ },
+ {
+  "espn_id": "2573079",
+  "name": "Carson Wentz",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-24T00:28Z",
+  "gsis_id": "00-0032950",
+  "latest_team": "MIN"
+ },
+ {
+  "espn_id": "4573398",
+  "name": "Max Brosmer",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T17:33Z",
+  "gsis_id": "00-0040494",
+  "latest_team": "MIN"
+ },
+ {
+  "espn_id": "14880",
+  "name": "Kirk Cousins",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T05:14Z",
+  "gsis_id": "00-0029604",
+  "latest_team": "MIN"
+ },
+ {
+  "espn_id": "3917315",
+  "name": "Kyler Murray",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-16T01:29Z",
+  "gsis_id": "00-0035228",
+  "latest_team": "MIN"
+ },
+ {
+  "espn_id": "4431452",
+  "name": "Drake Maye",
+  "espn_pos": "QB",
+  "status": "Out",
+  "date": "2026-12-25T17:22Z",
+  "gsis_id": "00-0039851",
+  "latest_team": "NE"
+ },
+ {
+  "espn_id": "4240391",
+  "name": "Tommy DeVito",
+  "espn_pos": "QB",
+  "status": "Questionable",
+  "date": "2026-12-25T17:20Z",
+  "gsis_id": "00-0038476",
+  "latest_team": "NE"
+ },
+ {
+  "espn_id": "4431465",
+  "name": "Behren Morton",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-22T00:17Z",
+  "gsis_id": "00-0041123",
+  "latest_team": "NE"
+ },
+ {
+  "espn_id": "4426339",
+  "name": "Spencer Rattler",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-23T00:30Z",
+  "gsis_id": "00-0039376",
+  "latest_team": "NO"
+ },
+ {
+  "espn_id": "4360689",
+  "name": "Tyler Shough",
+  "espn_pos": "QB",
+  "status": "Out",
+  "date": "2026-12-21T19:53Z",
+  "gsis_id": "00-0040743",
+  "latest_team": "NO"
+ },
+ {
+  "espn_id": "4689114",
+  "name": "Jaxson Dart",
+  "espn_pos": "QB",
+  "status": "Injured Reserve",
+  "date": "2026-12-23T20:41Z",
+  "gsis_id": "00-0040691",
+  "latest_team": "NYG"
+ },
+ {
+  "espn_id": "4433970",
+  "name": "J.J. McCarthy",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T01:35Z",
+  "gsis_id": "00-0039923",
+  "latest_team": "NYG"
+ },
+ {
+  "espn_id": "4685413",
+  "name": "Cade Klubnik",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T15:02Z",
+  "gsis_id": "00-0041056",
+  "latest_team": "NYJ"
+ },
+ {
+  "espn_id": "15864",
+  "name": "Geno Smith",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T01:17Z",
+  "gsis_id": "00-0030565",
+  "latest_team": "NYJ"
+ },
+ {
+  "espn_id": "4685201",
+  "name": "Tanner McKee",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-25T05:55Z",
+  "gsis_id": "00-0038400",
+  "latest_team": "PHI"
+ },
+ {
+  "espn_id": "4714771",
+  "name": "Drew Allar",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-24T16:30Z",
+  "gsis_id": "00-0041565",
+  "latest_team": "PIT"
+ },
+ {
+  "espn_id": "3116407",
+  "name": "Mason Rudolph",
+  "espn_pos": "QB",
+  "status": "Out",
+  "date": "2026-12-23T16:02Z",
+  "gsis_id": "00-0034771",
+  "latest_team": "PIT"
+ },
+ {
+  "espn_id": "4429955",
+  "name": "Will Howard",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-23T15:56Z",
+  "gsis_id": "00-0040203",
+  "latest_team": "PIT"
+ },
+ {
+  "espn_id": "4430431",
+  "name": "Kurtis Rourke",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T17:42Z",
+  "gsis_id": "00-0040589",
+  "latest_team": "SF"
+ },
+ {
+  "espn_id": "3912547",
+  "name": "Sam Darnold",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-26T06:10Z",
+  "gsis_id": "00-0034869",
+  "latest_team": "SEA"
+ },
+ {
+  "espn_id": "3059989",
+  "name": "Nick Mullens",
+  "espn_pos": "QB",
+  "status": "Out",
+  "date": "2026-12-25T23:56Z",
+  "gsis_id": "00-0033319",
+  "latest_team": "SEA"
+ },
+ {
+  "espn_id": "3120590",
+  "name": "Easton Stick",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T17:44Z",
+  "gsis_id": "00-0035282",
+  "latest_team": "TB"
+ },
+ {
+  "espn_id": "3052587",
+  "name": "Baker Mayfield",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T02:04Z",
+  "gsis_id": "00-0034855",
+  "latest_team": "TB"
+ },
+ {
+  "espn_id": "4688380",
+  "name": "Cam Ward",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T01:02Z",
+  "gsis_id": "00-0040676",
+  "latest_team": "TEN"
+ },
+ {
+  "espn_id": "4432722",
+  "name": "Athan Kaliakmanis",
+  "espn_pos": "QB",
+  "status": "Active",
+  "date": "2026-12-21T17:46Z",
+  "gsis_id": "00-0041117",
+  "latest_team": "WAS"
+ }
+]

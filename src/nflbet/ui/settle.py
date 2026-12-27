@@ -22,6 +22,7 @@ import polars as pl
 from nflbet import config
 from nflbet.ats import live as AL
 from nflbet.props import agreement as AG
+from nflbet.props import agreement_added as AD
 from nflbet.props import live as Lv
 
 KEYS = ["an_game_id", "player_id", "market"]
@@ -98,12 +99,13 @@ def agreement_grades(data: dict, now: dt.datetime, tables: dict | None = None) -
             pw = OC.with_longest(pw, nr.load_pbp([2026]))
         except Exception:                    # noqa: BLE001
             pass
+    more = {} if data.get("agree_added") is None else {"agree_added": AD.regrade(data["agree_added"], pw, now)}
     led2, n = AG.grade_pending(led, pw, now)
     if not n:
-        return {"newly": 0}
+        return {"newly": 0, **more}
     summ = AG.summarize(led2, old.get("unmatched_outliers", 0))
     summ["built_utc"], summ["graded"] = old.get("built_utc"), True
-    return {"agree_led": led2, "agree_sum": summ, "newly": n}
+    return {"agree_led": led2, "agree_sum": summ, "newly": n, **more}
 
 
 def ats_grades(data: dict, season: int, sched: pl.DataFrame | None = None) -> dict:
@@ -165,7 +167,7 @@ def apply(data: dict, season: int, tables: dict | None = None, now: dt.datetime 
         failed("", e)
     try:
         ag = agreement_grades(data, now, tables)
-        for k in ("agree_led", "agree_sum"):
+        for k in ("agree_led", "agree_sum", "agree_added"):
             if k in ag:
                 data[k] = ag[k]
         out["agree"] = ag["newly"]

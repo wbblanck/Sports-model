@@ -1,0 +1,160 @@
+== trial 1: ratios are squared error against the old setting, chosen on 2019-2021 / 2022-2023
+pass_yds      xgb_v1    best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 6257.0160->6257.0160
+pass_yds      xgb_v2    best  150  choose 0.9993  2022-23 0.9960 ratio to old trees; mse22-23 6210.7104->6186.0053
+pass_yds      xgb_v3    best  150  choose 0.9957  2022-23 0.9943 ratio to old trees; mse22-23 6169.1623->6134.1336
+pass_yds      shallow   best  200  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 6227.7363->6227.7363
+pass_yds      deep      best  150  choose 0.9949  2022-23 1.0006 ratio to old trees; mse22-23 6158.0880->6161.6841
+pass_yds      hub10     best  300  choose 0.9820  2022-23 0.9889 ratio to old trees; mse22-23 6368.5316->6298.1195
+pass_yds      hub_s     best  150  choose 0.9978  2022-23 0.9954 ratio to old trees; mse22-23 6194.3132->6165.7101
+pass_yds      lgbm(x2)  best   75  choose 0.9917  2022-23 0.9880 ratio to old trees; mse22-23 6325.0599->6249.2923
+pass_cmp      xgb_v1    best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 44.5606->44.5606
+pass_cmp      xgb_v2    best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 44.0209->44.0209
+pass_cmp      xgb_v3    best  150  choose 0.9977  2022-23 0.9916 ratio to old trees; mse22-23 43.9687->43.5980
+pass_cmp      shallow   best  200  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 43.9088->43.9088
+pass_cmp      deep      best  150  choose 0.9955  2022-23 1.0070 ratio to old trees; mse22-23 43.5362->43.8417
+pass_cmp      hub10     best  150  choose 0.9986  2022-23 0.9922 ratio to old trees; mse22-23 43.9304->43.5880
+pass_cmp      hub_s     best  150  choose 0.9998  2022-23 0.9939 ratio to old trees; mse22-23 44.0485->43.7790
+pass_cmp      pois      best  200  choose 0.9737  2022-23 0.9693 ratio to old trees; mse22-23 45.4397->44.0461
+pass_cmp      lgbm(x2)  best  200  choose 0.9885  2022-23 0.9838 ratio to old trees; mse22-23 44.5874->43.8644
+pass_att      xgb_v1    best  150  choose 0.9996  2022-23 0.9963 ratio to old trees; mse22-23 93.0622->92.7135
+pass_att      xgb_v2    best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 91.7567->91.7567
+pass_att      xgb_v3    best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 91.6047->91.6047
+pass_att      shallow   best  150  choose 0.9991  2022-23 1.0039 ratio to old trees; mse22-23 91.5609->91.9222
+pass_att      deep      best  150  choose 0.9930  2022-23 0.9980 ratio to old trees; mse22-23 91.2533->91.0714
+pass_att      hub10     best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 92.1052->92.1052
+pass_att      hub_s     best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 92.1734->92.1734
+pass_att      pois      best  300  choose 0.9751  2022-23 0.9664 ratio to old trees; mse22-23 94.1637->90.9974
+pass_att      lgbm(x2)  best  100  choose 0.9928  2022-23 0.9879 ratio to old trees; mse22-23 92.8522->91.7252
+rush_att      xgb_v1    best  300  choose 0.9855  2022-23 0.9877 ratio to old trees; mse22-23 27.7711->27.4289
+rush_att      xgb_v2    best  300  choose 0.9820  2022-23 0.9864 ratio to old trees; mse22-23 27.7243->27.3484
+rush_att      xgb_v3    best  300  choose 0.9822  2022-23 0.9888 ratio to old trees; mse22-23 27.7515->27.4416
+rush_att      shallow   best  400  choose 0.9932  2022-23 0.9928 ratio to old trees; mse22-23 27.6877->27.4892
+rush_att      deep      best  400  choose 0.9995  2022-23 1.0013 ratio to old trees; mse22-23 27.3942->27.4288
+rush_att      hub10     best  300  choose 0.9851  2022-23 0.9931 ratio to old trees; mse22-23 27.7212->27.5310
+rush_att      hub_s     best  300  choose 0.9876  2022-23 0.9971 ratio to old trees; mse22-23 27.6631->27.5823
+rush_att      pois      best  600  choose 0.9377  2022-23 0.9401 ratio to old trees; mse22-23 28.9686->27.2326
+rush_att      lgbm(x2)  best  200  choose 0.9784  2022-23 0.9814 ratio to old trees; mse22-23 28.0668->27.5435
+pass_rush_yds xgb_v1    best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 6816.3593->6816.3593
+pass_rush_yds xgb_v2    best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 6882.2196->6882.2196
+pass_rush_yds xgb_v3    best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 6914.2315->6914.2315
+pass_rush_yds shallow   best  150  choose 0.9981  2022-23 1.0015 ratio to old trees; mse22-23 6828.2718->6838.5399
+pass_rush_yds deep      best  150  choose 0.9843  2022-23 0.9876 ratio to old trees; mse22-23 6862.2813->6777.1249
+pass_rush_yds hub10     best  300  choose 0.9863  2022-23 0.9709 ratio to old trees; mse22-23 7218.6094->7008.7535
+pass_rush_yds hub_s     best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 7067.4106->7067.4106
+pass_rush_yds lgbm(x2)  best   75  choose 0.9980  2022-23 0.9931 ratio to old trees; mse22-23 6988.2386->6940.1117
+rush_yds      xgb_v1    best  300  choose 0.9883  2022-23 0.9916 ratio to old trees; mse22-23 1046.7386->1037.8981
+rush_yds      xgb_v2    best  300  choose 0.9878  2022-23 0.9933 ratio to old trees; mse22-23 1047.4694->1040.4353
+rush_yds      xgb_v3    best  300  choose 0.9884  2022-23 0.9925 ratio to old trees; mse22-23 1050.7273->1042.8536
+rush_yds      shallow   best  400  choose 0.9948  2022-23 0.9974 ratio to old trees; mse22-23 1045.8367->1043.1357
+rush_yds      deep      best  300  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 1038.9018->1038.9018
+rush_yds      hub10     best  300  choose 0.9932  2022-23 1.0069 ratio to old trees; mse22-23 1047.7126->1054.8904
+rush_yds      hub_s     best  300  choose 0.9912  2022-23 1.0017 ratio to old trees; mse22-23 1047.7302->1049.5253
+rush_yds      lgbm(x2)  best  200  choose 0.9808  2022-23 0.9878 ratio to old trees; mse22-23 1057.4982->1044.6420
+rush_rec_yds  xgb_v1    best  150  choose 0.9971  2022-23 0.9982 ratio to old trees; mse22-23 1647.2301->1644.2544
+rush_rec_yds  xgb_v2    best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 1651.0844->1651.0844
+rush_rec_yds  xgb_v3    best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 1652.1636->1652.1636
+rush_rec_yds  shallow   best  150  choose 0.9981  2022-23 0.9973 ratio to old trees; mse22-23 1663.8261->1659.3967
+rush_rec_yds  deep      best  200  choose 0.9903  2022-23 0.9909 ratio to old trees; mse22-23 1688.9826->1673.6922
+rush_rec_yds  hub10     best   75  choose 0.9983  2022-23 0.9968 ratio to old trees; mse22-23 1661.4423->1656.1830
+rush_rec_yds  hub_s     best   75  choose 0.9969  2022-23 0.9952 ratio to old trees; mse22-23 1652.7483->1644.8391
+rush_rec_yds  lgbm(x2)  best   75  choose 0.9973  2022-23 0.9964 ratio to old trees; mse22-23 1664.7923->1658.8786
+rec_yds       xgb_v1    best  400  choose 0.9943  2022-23 0.9918 ratio to old trees; mse22-23 960.7220->952.8034
+rec_yds       xgb_v2    best  300  choose 0.9933  2022-23 0.9915 ratio to old trees; mse22-23 961.9004->953.7415
+rec_yds       xgb_v3    best  400  choose 0.9930  2022-23 0.9896 ratio to old trees; mse22-23 960.1822->950.1944
+rec_yds       shallow   best  600  choose 0.9955  2022-23 0.9948 ratio to old trees; mse22-23 958.7597->953.7644
+rec_yds       deep      best  400  choose 0.9999  2022-23 0.9995 ratio to old trees; mse22-23 951.4420->950.9756
+rec_yds       hub10     best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 957.4308->957.4308
+rec_yds       hub_s     best  400  choose 0.9977  2022-23 0.9944 ratio to old trees; mse22-23 957.7498->952.3425
+rec_yds       lgbm(x2)  best  200  choose 0.9870  2022-23 0.9845 ratio to old trees; mse22-23 968.9602->953.9506
+rec           xgb_v1    best  400  choose 0.9912  2022-23 0.9897 ratio to old trees; mse22-23 4.8628->4.8128
+rec           xgb_v2    best  300  choose 0.9914  2022-23 0.9892 ratio to old trees; mse22-23 4.8723->4.8195
+rec           xgb_v3    best  300  choose 0.9887  2022-23 0.9907 ratio to old trees; mse22-23 4.8672->4.8220
+rec           shallow   best  600  choose 0.9943  2022-23 0.9954 ratio to old trees; mse22-23 4.8455->4.8233
+rec           deep      best  300  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 4.8183->4.8183
+rec           hub10     best  400  choose 0.9886  2022-23 0.9910 ratio to old trees; mse22-23 4.8601->4.8162
+rec           hub_s     best  300  choose 0.9923  2022-23 0.9942 ratio to old trees; mse22-23 4.8429->4.8150
+rec           pois      best  600  choose 0.9588  2022-23 0.9578 ratio to old trees; mse22-23 5.0371->4.8245
+rec           lgbm(x2)  best  300  choose 0.9784  2022-23 0.9808 ratio to old trees; mse22-23 4.9160->4.8215
+pass_td       xgb_v1    best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 1.0791->1.0791
+pass_td       xgb_v2    best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 1.0793->1.0793
+pass_td       xgb_v3    best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 1.0761->1.0761
+pass_td       shallow   best  200  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 1.0677->1.0677
+pass_td       deep      best  150  choose 0.9949  2022-23 0.9968 ratio to old trees; mse22-23 1.0761->1.0727
+pass_td       hub10     best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 1.0744->1.0744
+pass_td       hub_s     best   75  choose 0.9994  2022-23 1.0036 ratio to old trees; mse22-23 1.0684->1.0723
+pass_td       pois      best  200  choose 0.9902  2022-23 0.9844 ratio to old trees; mse22-23 1.0874->1.0704
+pass_td       lgbm(x2)  best  100  choose 0.9942  2022-23 0.9926 ratio to old trees; mse22-23 1.0840->1.0759
+pass_int      xgb_v1    best   75  choose 0.9996  2022-23 0.9947 ratio to old trees; mse22-23 0.7345->0.7306
+pass_int      xgb_v2    best   75  choose 0.9996  2022-23 0.9947 ratio to old trees; mse22-23 0.7298->0.7260
+pass_int      xgb_v3    best   75  choose 0.9992  2022-23 0.9966 ratio to old trees; mse22-23 0.7300->0.7276
+pass_int      shallow   best  150  choose 0.9996  2022-23 0.9990 ratio to old trees; mse22-23 0.7348->0.7341
+pass_int      deep      best  100  choose 0.9935  2022-23 0.9821 ratio to old trees; mse22-23 0.7409->0.7276
+pass_int      hub10     best   75  choose 0.9995  2022-23 0.9966 ratio to old trees; mse22-23 0.7304->0.7279
+pass_int      hub_s     best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 0.7319->0.7319
+pass_int      pois      best  300  choose 0.9951  2022-23 1.0070 ratio to old trees; mse22-23 0.7258->0.7309
+pass_int      lgbm(x2)  best   75  choose 0.9982  2022-23 1.0022 ratio to old trees; mse22-23 0.7280->0.7296
+tds           xgb_v1    best  200  choose 0.9983  2022-23 0.9970 ratio to old trees; mse22-23 0.3118->0.3109
+tds           xgb_v2    best  200  choose 0.9976  2022-23 0.9955 ratio to old trees; mse22-23 0.3113->0.3099
+tds           xgb_v3    best  200  choose 0.9981  2022-23 0.9960 ratio to old trees; mse22-23 0.3117->0.3104
+tds           shallow   best  300  choose 0.9992  2022-23 0.9981 ratio to old trees; mse22-23 0.3110->0.3104
+tds           deep      best  300  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 0.3110->0.3110
+tds           hub10     best  200  choose 0.9982  2022-23 0.9963 ratio to old trees; mse22-23 0.3116->0.3105
+tds           hub_s     best   50  choose 0.9951  2022-23 1.0008 ratio to old trees; mse22-23 0.3124->0.3126
+tds           pois      best  400  choose 0.9867  2022-23 0.9858 ratio to old trees; mse22-23 0.3154->0.3109
+tds           lgbm(x2)  best  150  choose 0.9942  2022-23 0.9914 ratio to old trees; mse22-23 0.3129->0.3102
+long_cmp      xgb_v1    best   75  choose 0.9997  2022-23 0.9962 ratio to old trees; mse22-23 234.4415->233.5519
+long_cmp      xgb_v2    best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 232.9361->232.9361
+long_cmp      xgb_v3    best  100  choose 1.0000  2022-23 1.0000 ratio to old trees; mse22-23 233.9398->233.9398
+long_cmp      shallow   best  100  choose 0.9963  2022-23 0.9983 ratio to old trees; mse22-23 233.6539->233.2676
+long_cmp      deep      best  100  choose 0.9880  2022-23 0.9904 ratio to old trees; mse22-23 236.7816->234.5030
+long_cmp      hub10     best   75  choose 0.9996  2022-23 0.9999 ratio to old trees; mse22-23 232.5574->232.5398
+long_cmp      hub_s     best   75  choose 0.9996  2022-23 0.9978 ratio to old trees; mse22-23 233.2216->232.7018
+long_cmp      lgbm(x2)  best   75  choose 0.9977  2022-23 1.0018 ratio to old trees; mse22-23 234.1491->234.5802
+long_rush     xgb_v1    best  150  choose 0.9991  2022-23 0.9982 ratio to old trees; mse22-23 139.1337->138.8850
+long_rush     xgb_v2    best  150  choose 0.9992  2022-23 0.9988 ratio to old trees; mse22-23 139.2177->139.0552
+long_rush     xgb_v3    best  150  choose 0.9993  2022-23 0.9990 ratio to old trees; mse22-23 139.1013->138.9577
+long_rush     shallow   best  150  choose 0.9994  2022-23 1.0003 ratio to old trees; mse22-23 139.2044->139.2465
+long_rush     deep      best  150  choose 0.9944  2022-23 1.0011 ratio to old trees; mse22-23 138.4811->138.6330
+long_rush     hub10     best  150  choose 0.9981  2022-23 0.9978 ratio to old trees; mse22-23 138.9879->138.6856
+long_rush     hub_s     best  150  choose 0.9978  2022-23 0.9983 ratio to old trees; mse22-23 138.9855->138.7423
+long_rush     lgbm(x2)  best   75  choose 0.9968  2022-23 0.9976 ratio to old trees; mse22-23 139.8958->139.5606
+long_rec      xgb_v1    best  150  choose 0.9985  2022-23 0.9980 ratio to old trees; mse22-23 172.7081->172.3604
+long_rec      xgb_v2    best  150  choose 0.9981  2022-23 0.9982 ratio to old trees; mse22-23 172.7826->172.4794
+long_rec      xgb_v3    best  150  choose 0.9981  2022-23 0.9983 ratio to old trees; mse22-23 172.8846->172.5951
+long_rec      shallow   best  300  choose 0.9993  2022-23 0.9998 ratio to old trees; mse22-23 172.8001->172.7615
+long_rec      deep      best  200  choose 0.9988  2022-23 0.9992 ratio to old trees; mse22-23 172.5797->172.4347
+long_rec      hub10     best  200  choose 0.9978  2022-23 0.9991 ratio to old trees; mse22-23 172.1510->172.0005
+long_rec      hub_s     best  200  choose 0.9981  2022-23 0.9983 ratio to old trees; mse22-23 172.1770->171.8857
+long_rec      lgbm(x2)  best  150  choose 0.9957  2022-23 0.9966 ratio to old trees; mse22-23 173.4904->172.9061
+== trial 2: ratios are squared error against the old setting, chosen on 2019-2021 / 2022-2023
+pass_att       old 1.0000/1.0000 | last3 0.9977/1.0000 | inseason 0.9952/0.9956 | xgb200 1.0000/1.0000 | xgb200 inseason 0.9993/0.9885  alphas [(1000, 316), (1000, 1000), (100, 316), (1000, 1000), (1000, 1000)]
+pass_yds       old 1.0000/1.0000 | last3 0.9992/1.0000 | inseason 0.9952/0.9932 | xgb200 1.0000/1.0000 | xgb200 inseason 0.9955/0.9971  alphas [(1000, 316), (1000, 1000), (100, 316), (1000, 1000), (1000, 1000)]
+pass_cmp       old 1.0000/1.0000 | last3 0.9995/1.0000 | inseason 0.9935/0.9989 | xgb200 1.0000/1.0000 | xgb200 inseason 0.9964/0.9939  alphas [(100, 316), (1000, 1000), (1000, 316), (1000, 1000), (1000, 1000)]
+rush_att       old 1.0000/1.0000 | last3 0.9980/1.0020 | inseason 0.9925/0.9997 | xgb200 1.0000/1.0000 | xgb200 inseason 1.0001/0.9992  alphas [(1, 31), (1000, 316), (100, 316), (100, 316), (1000, 31)]
+pass_rush_yds  old 1.0000/1.0000 | last3 0.9586/1.0000 | inseason 0.9491/0.9961 | xgb200 1.0000/1.0000 | xgb200 inseason 0.9994/0.9948 | wide rows 0.9156/0.9715 | xgb100 wide 0.9222/0.9584 | xgb200 wide 0.9117/0.9659  alphas [(10, 1000), (1000, 316), (1000, 316), (1000, 1000), (1000, 1000)]
+rush_yds       old 1.0000/1.0000 | last3 0.9951/0.9980 | inseason 0.9957/0.9965 | xgb200 1.0000/1.0000 | xgb200 inseason 1.0003/0.9990  alphas [(1, 316), (1000, 1000), (100, 316), (100, 316), (1, 100)]
+rec            old 1.0000/1.0000 | last3 1.0001/1.0000 | inseason 0.9986/0.9951 | xgb200 1.0000/1.0000 | xgb200 inseason 0.9992/0.9980  alphas [(1, 31), (1, 1), (100, 31), (100, 100), (100, 100)]
+rush_rec_yds   old 1.0000/1.0000 | last3 0.9966/1.0000 | inseason 0.9937/0.9884 | xgb200 1.0000/1.0000 | xgb200 inseason 0.9954/0.9950 | wide rows 0.9769/0.9348 | xgb100 wide 0.9715/0.9177 | xgb200 wide 0.9640/0.9223  alphas [(100, 316), (1000, 1000), (1000, 1000), (1000, 1000), (10000, 10000)]
+rec_yds        old 1.0000/1.0000 | last3 0.9998/0.9990 | inseason 0.9994/0.9988 | xgb200 1.0000/1.0000 | xgb200 inseason 0.9975/1.0016  alphas [(10, 100), (100, 100), (100, 100), (1000, 100), (1, 100)]
+pass_td        old 1.0000/1.0000 | last3 0.9959/1.0000 | inseason 0.9948/1.0035 | xgb200 1.0000/1.0000 | xgb200 inseason 0.9932/0.9997  alphas [(1000, 3162), (1000, 3162), (1, 1000), (1000, 1000), (1000, 1000)]
+pass_int       old 1.0000/1.0000 | last3 0.9987/1.0186 | inseason 0.9982/1.0107 | xgb200 1.0000/1.0000 | xgb200 inseason 0.9920/0.9947  alphas [(10000, 3162), (1000, 3162), (1000, 1000), (10000, 3162), (10000, 31622)]
+tds            old 1.0000/1.0000 | last3 0.9991/0.9986 | inseason 0.9984/0.9905 | xgb200 1.0000/1.0000 | xgb200 inseason 0.9983/0.9995  alphas [(1, 3162), (1000, 3162), (1, 316), (1000, 1000), (10000, 3162)]
+long_cmp       old 1.0000/1.0000 | last3 1.0014/0.9920 | inseason 0.9981/0.9858 | xgb200 1.0000/1.0000 | xgb200 inseason 1.0001/0.9923  alphas [(1000, 1000), (1000, 3162), (1000, 1000), (1000, 1000), (10000, 1000)]
+long_rush      old 1.0000/1.0000 | last3 0.9960/1.0000 | inseason 0.9955/0.9938 | xgb200 1.0000/1.0000 | xgb200 inseason 1.0008/1.0014  alphas [(1000, 3162), (100, 3162), (10000, 3162), (100, 3162), (1000, 1000)]
+long_rec       old 1.0000/1.0000 | last3 0.9998/0.9996 | inseason 0.9994/0.9968 | xgb200 1.0000/1.0000 | xgb200 inseason 0.9977/0.9983  alphas [(100, 316), (1000, 316), (1000, 1000), (10000, 3162), (10000, 3162)]
+== trial 3: ratios are squared error against the old setting, chosen on 2019-2021 / 2022-2023
+pass_cmp       6303 55118 ridge 1.0446/1.0606 | xgb200 0.9914/1.0053 | xgb300 0.9860/1.0003
+pass_yds       6303 55118 ridge 1.0428/1.0527 | xgb200 0.9910/1.0121 | xgb300 0.9902/1.0090
+pass_att       6303 55118 ridge 1.0464/1.0624 | xgb200 0.9892/1.0038 | xgb300 0.9886/1.0029
+rush_yds       11234 73454 ridge 1.0267/1.0230 | xgb200 1.0061/0.9980 | xgb300 1.0068/0.9969
+rush_att       11234 73454 ridge 1.0192/1.0262 | xgb200 1.0010/1.0000 | xgb300 1.0006/0.9977
+rec            28788 65989 ridge 1.0044/1.0000 | xgb200 1.0011/0.9997 | xgb300 1.0008/0.9993
+pass_rush_yds  1094 7465 ridge 0.9616/0.9802 | xgb200 0.9125/0.9553 | xgb300 0.8887/0.9611
+rec_yds        28788 65989 ridge 1.0059/1.0132 | xgb200 0.9978/1.0015 | xgb300 0.9979/0.9997
+rush_rec_yds   4465 65989 ridge 0.9720/0.9576 | xgb200 0.9669/0.9696 | xgb300 0.9570/0.9523
+pass_td        6285 7465 ridge 0.9963/0.9974 | xgb200 0.9965/0.9926 | xgb300 0.9963/0.9893
+pass_int       6285 7465 ridge 0.9985/1.0023 | xgb200 0.9943/0.9924 | xgb300 0.9958/0.9880
+tds            35557 73454 ridge 1.0028/0.9910 | xgb200 1.0002/1.0017 | xgb300 0.9997/1.0010
+long_cmp       6285 7465 ridge 0.9996/1.0006 | xgb200 1.0006/0.9919 | xgb300 0.9993/0.9924
+long_rec       28788 65989 ridge 1.0019/1.0020 | xgb200 1.0006/0.9979 | xgb300 0.9999/0.9983
+long_rush      11234 73454 ridge 0.9958/0.9933 | xgb200 0.9969/1.0029 | xgb300 0.9969/1.0055

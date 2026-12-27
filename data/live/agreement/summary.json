@@ -1,9 +1,9 @@
 {
- "rows": 15585,
+ "rows": 16321,
  "unmatched_outliers": 0,
  "phases": {
   "sample": {
-   "rows": 11128,
+   "rows": 11776,
    "with_close": 0,
    "weeks": [
     13,
@@ -14,13 +14,13 @@
    "labels": [
     {
      "label": "M+A+B+T",
-     "n": 10,
+     "n": 12,
      "n_src": 4,
      "win": 6,
      "loss": 4,
      "push": 0,
      "void": 0,
-     "pending": 0,
+     "pending": 2,
      "legs": {
       "M": {
        "clv_n": 0,
@@ -87,13 +87,13 @@
     },
     {
      "label": "A+B+T",
-     "n": 38,
+     "n": 40,
      "n_src": 3,
      "win": 17,
      "loss": 21,
      "push": 0,
      "void": 0,
-     "pending": 0,
+     "pending": 2,
      "legs": {
       "A": {
        "clv_n": 0,
@@ -122,32 +122,32 @@
      "label": "M+A+B",
      "n": 46,
      "n_src": 3,
-     "win": 23,
+     "win": 27,
      "loss": 17,
      "push": 0,
      "void": 0,
-     "pending": 6,
+     "pending": 2,
      "legs": {
       "M": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 40,
-       "roi": -0.004132637800835476
+       "roi_n": 44,
+       "roi": 0.06144294425401112
       },
       "A": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 40,
-       "roi": -0.015916213323025286
+       "roi_n": 44,
+       "roi": 0.05004966753254361
       },
       "B": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 40,
-       "roi": -0.015916213323025286
+       "roi_n": 44,
+       "roi": 0.05004966753254361
       }
      }
     },
@@ -219,27 +219,27 @@
     },
     {
      "label": "A+B",
-     "n": 3389,
+     "n": 3579,
      "n_src": 2,
-     "win": 1377,
-     "loss": 1814,
+     "win": 1424,
+     "loss": 1933,
      "push": 0,
-     "void": 6,
-     "pending": 192,
+     "void": 28,
+     "pending": 194,
      "legs": {
       "A": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 3191,
-       "roi": -0.024049866752674502
+       "roi_n": 3357,
+       "roi": -0.04058478419719685
       },
       "B": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 3191,
-       "roi": -0.024049866752674502
+       "roi_n": 3357,
+       "roi": -0.04058478419719685
       }
      }
     },
@@ -297,13 +297,13 @@
     },
     {
      "label": "B+T",
-     "n": 20,
+     "n": 24,
      "n_src": 2,
      "win": 12,
      "loss": 8,
      "push": 0,
      "void": 0,
-     "pending": 0,
+     "pending": 4,
      "legs": {
       "B": {
        "clv_n": 0,
@@ -323,27 +323,27 @@
     },
     {
      "label": "M+A",
-     "n": 123,
+     "n": 132,
      "n_src": 2,
-     "win": 59,
-     "loss": 50,
+     "win": 68,
+     "loss": 54,
      "push": 0,
      "void": 2,
-     "pending": 12,
+     "pending": 8,
      "legs": {
       "M": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 109,
-       "roi": -0.07477590163258258
+       "roi_n": 122,
+       "roi": -0.047007673466376354
       },
       "A": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 109,
-       "roi": -0.08857360675667421
+       "roi_n": 122,
+       "roi": -0.07021908708735686
       }
      }
     },
@@ -401,58 +401,58 @@
     },
     {
      "label": "A",
-     "n": 5018,
+     "n": 5296,
      "n_src": 1,
-     "win": 2032,
-     "loss": 2544,
+     "win": 2230,
+     "loss": 2770,
      "push": 0,
-     "void": 21,
-     "pending": 421,
+     "void": 24,
+     "pending": 272,
      "legs": {
       "A": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 4576,
-       "roi": -0.10054109929753298
+       "roi_n": 5000,
+       "roi": -0.09877258499748041
       }
      }
     },
     {
      "label": "B",
-     "n": 2109,
+     "n": 2223,
      "n_src": 1,
-     "win": 785,
-     "loss": 1173,
+     "win": 867,
+     "loss": 1225,
      "push": 0,
      "void": 13,
-     "pending": 138,
+     "pending": 118,
      "legs": {
       "B": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 1958,
-       "roi": -0.14917354726505858
+       "roi_n": 2092,
+       "roi": -0.12699400840046862
       }
      }
     },
     {
      "label": "M",
-     "n": 299,
+     "n": 346,
      "n_src": 1,
-     "win": 140,
-     "loss": 75,
+     "win": 157,
+     "loss": 87,
      "push": 0,
-     "void": 4,
-     "pending": 80,
+     "void": 3,
+     "pending": 99,
      "legs": {
       "M": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 215,
-       "roi": 0.10843581653113621
+       "roi_n": 244,
+       "roi": 0.09353233186699297
       }
      }
     },
@@ -477,13 +477,13 @@
     },
     {
      "label": "T",
-     "n": 21,
+     "n": 23,
      "n_src": 1,
      "win": 11,
      "loss": 9,
      "push": 0,
      "void": 1,
-     "pending": 0,
+     "pending": 2,
      "legs": {
       "T": {
        "clv_n": 0,
@@ -804,8 +804,8 @@
      "label": "A",
      "n": 1795,
      "n_src": 1,
-     "win": 894,
-     "loss": 888,
+     "win": 893,
+     "loss": 889,
      "push": 0,
      "void": 13,
      "pending": 0,
@@ -815,7 +815,7 @@
        "clv_mean": -0.032990802213783636,
        "clv_pos": 0.13245033112582782,
        "roi_n": 1782,
-       "roi": -0.057137493687403715
+       "roi": -0.058601153645238595
       }
      }
     },
@@ -879,10 +879,11 @@
    ]
   },
   "new_markets": {
-   "rows": 277,
+   "rows": 365,
    "with_close": 0,
    "weeks": [
-    15
+    15,
+    16
    ],
    "labels": [
     {
@@ -913,32 +914,32 @@
     },
     {
      "label": "A",
-     "n": 267,
+     "n": 351,
      "n_src": 1,
-     "win": 131,
-     "loss": 126,
+     "win": 132,
+     "loss": 127,
      "push": 0,
-     "void": 10,
-     "pending": 0,
+     "void": 8,
+     "pending": 84,
      "legs": {
       "A": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 257,
-       "roi": -0.09679211785970947
+       "roi_n": 259,
+       "roi": -0.09964521460892409
       }
      }
     },
     {
      "label": "B",
-     "n": 4,
+     "n": 8,
      "n_src": 1,
      "win": 1,
      "loss": 3,
      "push": 0,
      "void": 0,
-     "pending": 0,
+     "pending": 4,
      "legs": {
       "B": {
        "clv_n": 0,
@@ -1057,6 +1058,6 @@
   "family": [],
   "any_pass": false
  },
- "built_utc": "2026-12-23T07:48:59Z",
+ "built_utc": "2026-12-27T01:12:48Z",
  "graded": true
 }

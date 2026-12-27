@@ -66,7 +66,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
              seed: int = 0, clock_mult: float = 1.0, max_steps: int = 600, stats: dict | None = None,
              counts: dict | None = None, roster: dict | None = None,
              cover: dict | None = None, ext=None, stm: dict | None = None, tempo: np.ndarray | None = None,
-             start: dict | None = None):
+             start: dict | None = None, trace: list | None = None, plays: list | None = None):
     """off[f] / dfn[f]: arrays (N, 2) of log-odds shifts (sack, scr, int, comp, proe) or log yard scales (ypc, ypr)
     for each element's home (0) and away (1) team. kick: (pools, ids): kickoff start pools (yardline_100 of the
     receiving team) and each element's pool index; xp: (N,) extra-point rate. Returns home and away points, arrays (N,).
@@ -96,7 +96,9 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
       counts['snaps'] (N,) holds each element's scrimmage snap count (pass, run, accepted-penalty snaps; no kneels or spikes).
 
     start (optional, docs/gamesim_state_preregistration.md): begin from a real mid-game state in regulation instead of the opening
-      kickoff: score, sec, pos, recv1, half2, yl, down, togo, tos and rc (clock running after the previous snap). None = engine unchanged."""
+      kickoff: score, sec, pos, recv1, half2, yl, down, togo, tos and rc (clock running after the previous snap). None = engine unchanged.
+
+    plays (optional, record only, no random draw): receives every step of every game, see nflbet.gamesim.replays.PLAY_COLS."""
     rng = np.random.default_rng(seed)
     N = len(xp)
     ar = np.arange(N)
@@ -244,8 +246,10 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
         act = ~done
         if not act.any():
             break
-        p = pos
+        p = pos                     # an alias: changes of possession later in the step change p too
+        p_start = pos.copy()        # the team that had the ball when the step began
         p0 = pos.copy() if tempo is not None else None
+        was = None if plays is None else (sec.copy(), yl.copy(), down.copy(), togo.copy(), score.copy())    # record only
         sdiff = score[ar, p] - score[ar, 1 - p]
         qtr = np.where(ot, 5, np.clip(4 - ((sec - 1) // 900).astype(int), 1, 4))
         half_sec = np.where(sec > 1800, sec - 1800, sec)
@@ -258,6 +262,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
         # ---- choose the play
         is4 = act & (down == 4)
         ch = np.zeros(N, int)            # 0 scrimmage, 1 punt, 2 field goal
+        t_fg, t_gave = np.zeros(N, bool), np.zeros(N, bool)    # record only (trace): made field goal; ball given away
         if is4.any():
             pr = tb.fourth[L.b_yl4(yl), L.b_togo(togo), L.b_sit4(sdiff, gsec, np.minimum(qtr, 4))]
             u = rng.random(N)
@@ -336,6 +341,8 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             changed |= good
             ot_poss[good & ot & ~done] += 1
             miss = fgm & ~make
+            t_fg |= good
+            t_gave |= miss
             acc("fg_good", good.sum()); acc("fg_miss", miss.sum())
             acc("z_fg", (good & zfs).sum()); acc("z_fgmiss", (miss & zfs).sum()); acc("z_fgtry", (fgm & zin).sum())
             new_yl[miss] = np.minimum(80, 100 - (yl[miss] + 7))
@@ -358,6 +365,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             check_ot_change(normal)
             changed |= pm
             stopped |= pm
+            t_gave |= pm
             if ptd.any():
                 pos[ptd] = 1 - pos[ptd]
                 ot_poss[ptd & ot] += 1
@@ -473,7 +481,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             if roster is not None:
                 yi = yards.astype(np.int16)
                 for m_, k_, slot in ((thr, "tgt", ri), (comp, "rec", ri)):
-                    P_[k_][ar[m_], p[m_], slot[m_]] += 1
+                    P_[k_][ar[m_], p_start[m_], slot[m_]] += 1     # p has already flipped on an interception
                 P_["ryd"][ar[comp], p[comp], ri[comp]] += yi[comp]
                 P_["cmp"][ar[comp], p[comp]] += 1
                 P_["pyd"][ar[comp], p[comp]] += yi[comp]
@@ -525,7 +533,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
                     P_[k_td][ar[m_ & td], p[m_ & td], slot[m_ & td]] += 1
                 P_["clng"][ar[comp], p[comp]] = np.maximum(P_["clng"][ar[comp], p[comp]], yi[comp])
                 P_["ptd"][ar[comp & td], p[comp & td]] += 1
-                P_["int"][ar[intc], p[intc]] += 1
+                P_["int"][ar[intc], p_start[intc]] += 1
             safety = play & ~intc & (yl - yards >= 100)
             # fumble: other team at the spot
             fm = fum & ~td & ~safety
@@ -569,6 +577,7 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
                 check_ot_change(tod)
                 turnover |= tod
             stopped |= inc | td | turnover | safety
+            t_gave |= turnover | safety
         newrz = act & ~rz & (yl <= 20)
         rzc[0] += newrz.sum(); rz |= newrz
         rzc[1] += (scored_td & rz).sum()
@@ -591,6 +600,22 @@ def simulate(tb: Tables, off: dict, dfn: dict, kick: tuple, xp: np.ndarray, seas
             kickoff(nxt, 1 - s_team)
             ot_poss[nxt & ot] += 1
             stopped |= scored_td
+        if trace is not None:   # record only, no random draw: every step of the last 5:00 and of overtime (docs/gamesim_endings_declaration.md)
+            i = np.flatnonzero(act & (ot | (sec <= 300)))
+            trace.append((i, sec[i].copy(), qtr[i].copy(), p_start[i].copy(), sdiff[i].copy(), ch[i].copy(),
+                          scored_td[i].copy(), t_fg[i].copy(), t_gave[i].copy()))
+        if plays is not None:   # record only, no random draw (nflbet.gamesim.replays)
+            i = np.flatnonzero(act)
+            kind = np.where(pen, 10, ch)
+            lost, who = np.zeros(N, bool), np.zeros(N, int)              # who: the roster slot a throw or a run is credited to
+            if play.any():
+                kind = np.where(play, np.select([run, scr, sack, comp, inc, intc], [3, 4, 5, 6, 7, 8], 0), kind)
+                lost = fm
+                if roster is not None:
+                    who = np.where(thr, ri, np.where(run, ci, 0))
+            gain = np.where(pen, was[1] - yl, yards)
+            plays.append(np.c_[i, was[0][i], qtr[i], p_start[i], was[1][i], was[2][i], was[3][i], kind[i], gain[i], scored_td[i], lost[i],
+                               t_fg[i], was[4][i], score[i], who[i]])
         # ---- clock
         if stats is not None:
             st_['d3'] += (play & (down_pre == 3)).sum() if play.any() else 0; st_['c3'] += (play & (down_pre == 3) & ((yards >= togo_pre) | td)).sum() if play.any() else 0; st_['yds'] += yards[play].sum() if play.any() else 0

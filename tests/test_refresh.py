@@ -144,7 +144,7 @@ def test_feed_lists_are_ordered_and_consistent():
     assert keys.index("s1_run") < keys.index("mix_run") and "dashboard_file" not in keys
     assert keys.index("s1_grade") > keys.index("s1_run")
     assert "agreement" not in keys and [f.key for f in R.agreement_feeds()] == ["agreement"]   # runs after the engine stage
-    assert [f.key for f in R.engine_feeds("6")] == ["injuries", "novig", "dk_after_novig", "engine_preview"]
+    assert [f.key for f in R.engine_feeds("6")] == ["injuries", "novig", "dk_after_novig", "td_prices", "engine_preview"]
     for f in R.main_feeds() + R.engine_feeds("6") + R.agreement_feeds():
         for need in f.needs:
             assert need in keys or need == "novig"

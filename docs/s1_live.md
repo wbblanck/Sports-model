@@ -2,9 +2,9 @@
 
 Rule S1: bet only props where all four signals agree (docs/simulator_confirm.md). NOT validated: in 2025 it
 went 38-23 (+5.2%) on 61 bets, an interval of -16% to +27%. Official pick = the last run before kickoff.
-Updated 2026-12-23 05:49 UTC.
+Updated 2026-12-27 00:31 UTC.
 
-**Season: 23-14, 62.2% wins, +1.18 units, ROI +3.2%** (pending 2, void 1)
+**Season: 23-15, 60.5% wins, +0.18 units, ROI +0.5%** (pending 3, void 1)
 
 | Week | W-L-P | Win % | Units | ROI |
 |---|---|---|---|---|
@@ -16,18 +16,21 @@ Updated 2026-12-23 05:49 UTC.
 | 13 | 2-1-0 | 66.7% | +0.14 | +4.7% |
 | 14 | 2-3-0 | 40.0% | -1.71 | -34.2% |
 | 15 | 6-2-0 | 75.0% | +2.00 | +25.1% |
+| 16 | 0-1-0 | 0.0% | -1.00 | -100.0% |
 
 News flags (descriptive; S1 unchanged), from ESPN at the pick's run. **Injury against** = an under whose teammate at the same position is Out / Doubtful / IR, or an over whose player is himself listed (from 2026-10-03). **Depth chart against** = the team's listed QB / RB starter differs from its recent usage leader, and the pick is an under on the new starter or an over on the old leader (from 2026-10-03).
 - Injury against: 5-2-0, +1.44 units (pending 0)
 - Depth chart against: 0-0-0 (pending 0)
-- Neither flag against: 18-12-0, -0.26 units (pending 2)
+- Neither flag against: 18-13-0, -1.26 units (pending 3)
 
 ## Picks
 
 | Week | Game | Player | Prop | Side | Line | Odds | News at pick | Result |
 |---|---|---|---|---|---|---|---|---|
-| 16 | WAS@MIN | Jordan Addison | rec | under | 4.5 | -159 |  | pending |
-| 16 | LAC@MIA | Ladd McConkey | rec | under | 5.5 | -154 |  | pending |
+| 16 | GB@CHI | Savion Williams | rec | under | 3.5 | -155 |  | L |
+| 16 | CIN@IND | Samaje Perine | rec | under | 3.5 | -132 |  | pending |
+| 16 | TB@ATL | Khalil Herbert | rush_yds | under | 10.5 | -121 |  | pending |
+| 16 | JAX@DAL | Brevyn Spann-Ford | rec | under | 2.5 | -157 |  | pending |
 | 15 | SF@LAC | Keaton Mitchell | rec | over | 0.5 | -189 |  | W |
 | 15 | ATL@WAS | Andy Dalton | rush_yds | under | 2.5 | -121 |  | W |
 | 15 | MIA@GB | Christian Watson | rec | under | 5.5 | -159 |  | L |

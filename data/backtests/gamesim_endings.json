@@ -1,0 +1,369 @@
+{
+ "sims_per_game": 400,
+ "seed": 101,
+ "cache_sha256": "dd389062b1476c1b9a7593489c9ab9d5023eefea753bf216802e6cf74115ebb0",
+ "samples": {
+  "2022-2025": {
+   "games": 1087,
+   "measures": {
+    "Decided by 3": {
+     "real": 0.14811407543698252,
+     "low": 0.12695492180312787,
+     "high": 0.16835326586936522,
+     "sim": 0.11281048758049678,
+     "real_denominator": 1087,
+     "sim_outside_interval": true
+    },
+    "Decided by 7": {
+     "real": 0.08003679852805888,
+     "low": 0.06437442502299909,
+     "high": 0.09567617295308188,
+     "sim": 0.07065547378104876,
+     "real_denominator": 1087,
+     "sim_outside_interval": false
+    },
+    "Decided by 6": {
+     "real": 0.06899724011039558,
+     "low": 0.05427782888684453,
+     "high": 0.08371665133394664,
+     "sim": 0.07027598896044158,
+     "real_denominator": 1087,
+     "sim_outside_interval": false
+    },
+    "Decided by 10": {
+     "real": 0.045078196872125116,
+     "low": 0.03219871205151794,
+     "high": 0.05703771849126035,
+     "sim": 0.05863615455381785,
+     "real_denominator": 1087,
+     "sim_outside_interval": true
+    },
+    "Decided by 14": {
+     "real": 0.045078196872125116,
+     "low": 0.03311867525298988,
+     "high": 0.05795768169273229,
+     "sim": 0.04341996320147194,
+     "real_denominator": 1087,
+     "sim_outside_interval": false
+    },
+    "Tied": {
+     "real": 0.0027598896044158236,
+     "low": 0.0,
+     "high": 0.006439742410303588,
+     "sim": 0.003962741490340386,
+     "real_denominator": 1087,
+     "sim_outside_interval": false
+    },
+    "Went to overtime": {
+     "real": 0.05795768169273229,
+     "low": 0.04415823367065318,
+     "high": 0.07175712971481141,
+     "sim": 0.04864305427782889,
+     "real_denominator": 1087,
+     "sim_outside_interval": false
+    },
+    "Overtime games decided by 3": {
+     "real": 0.5555555555555556,
+     "low": 0.42857142857142855,
+     "high": 0.6756955484896661,
+     "sim": 0.38732860520094564,
+     "real_denominator": 63,
+     "sim_outside_interval": true
+    },
+    "Overtime games decided by 6": {
+     "real": 0.3333333333333333,
+     "low": 0.22727272727272727,
+     "high": 0.453125,
+     "sim": 0.4684160756501182,
+     "real_denominator": 63,
+     "sim_outside_interval": true
+    },
+    "Overtime games tied": {
+     "real": 0.047619047619047616,
+     "low": 0.0,
+     "high": 0.10294117647058823,
+     "sim": 0.08146572104018912,
+     "real_denominator": 63,
+     "sim_outside_interval": false
+    },
+    "Last possession: clock ran out": {
+     "real": 0.8160073597056118,
+     "low": 0.7939282428702852,
+     "high": 0.8390064397424103,
+     "sim": 0.9250045998160074,
+     "real_denominator": 1087,
+     "sim_outside_interval": true
+    },
+    "Last possession: field goal": {
+     "real": 0.08187672493100276,
+     "low": 0.06623735050597976,
+     "high": 0.09751609935602576,
+     "sim": 0.02092916283348666,
+     "real_denominator": 1087,
+     "sim_outside_interval": true
+    },
+    "Last possession: touchdown": {
+     "real": 0.03679852805887764,
+     "low": 0.025758969641214352,
+     "high": 0.04875804967801288,
+     "sim": 0.02979530818767249,
+     "real_denominator": 1087,
+     "sim_outside_interval": false
+    },
+    "Last possession: gave the ball away": {
+     "real": 0.06531738730450783,
+     "low": 0.051517939282428704,
+     "high": 0.08005979760809555,
+     "sim": 0.024270929162833486,
+     "real_denominator": 1087,
+     "sim_outside_interval": true
+    },
+    "3-point games, last possession: clock ran out": {
+     "real": 0.4906832298136646,
+     "low": 0.4113836685563408,
+     "high": 0.567579561810331,
+     "sim": 0.7840978593272171,
+     "real_denominator": 161,
+     "sim_outside_interval": true
+    },
+    "3-point games, last possession: field goal": {
+     "real": 0.36024844720496896,
+     "low": 0.283578098810759,
+     "high": 0.4319694489907255,
+     "sim": 0.13211009174311927,
+     "real_denominator": 161,
+     "sim_outside_interval": true
+    },
+    "3-point games, last possession: touchdown": {
+     "real": 0.024844720496894408,
+     "low": 0.005747126436781609,
+     "high": 0.053256410256410244,
+     "sim": 0.025117227319062182,
+     "real_denominator": 161,
+     "sim_outside_interval": false
+    },
+    "3-point games, last possession: gave the ball away": {
+     "real": 0.12422360248447205,
+     "low": 0.07461304588170259,
+     "high": 0.17901234567901234,
+     "sim": 0.058674821610601426,
+     "real_denominator": 161,
+     "sim_outside_interval": true
+    },
+    "Seconds per snap, ahead 9+": {
+     "real": 26.90667248146533,
+     "low": 26.069848837525672,
+     "high": 27.75322772028629,
+     "sim": 18.20516563017337,
+     "real_denominator": 2293,
+     "sim_outside_interval": true
+    },
+    "Seconds per snap, ahead 1-8": {
+     "real": 20.19111969111969,
+     "low": 19.5688599695586,
+     "high": 20.79031284132942,
+     "sim": 17.88572453680636,
+     "real_denominator": 2590,
+     "sim_outside_interval": true
+    },
+    "Seconds per snap, behind 1-8": {
+     "real": 15.17566371681416,
+     "low": 14.735868911100264,
+     "high": 15.63946089467778,
+     "sim": 15.59691060305474,
+     "real_denominator": 4520,
+     "sim_outside_interval": false
+    },
+    "Seconds per snap, behind 9+": {
+     "real": 16.41142020497804,
+     "low": 15.917820913652061,
+     "high": 16.92200130421419,
+     "sim": 15.613840966303055,
+     "real_denominator": 4098,
+     "sim_outside_interval": true
+    }
+   }
+  },
+  "2025 + 2026 weeks 1-12": {
+   "games": 451,
+   "measures": {
+    "Decided by 3": {
+     "real": 0.15964523281596452,
+     "low": 0.12638580931263857,
+     "high": 0.19290465631929046,
+     "sim": 0.11518847006651885,
+     "real_denominator": 451,
+     "sim_outside_interval": true
+    },
+    "Decided by 7": {
+     "real": 0.08647450110864745,
+     "low": 0.0598669623059867,
+     "high": 0.1130820399113082,
+     "sim": 0.07683481152993347,
+     "real_denominator": 451,
+     "sim_outside_interval": false
+    },
+    "Decided by 6": {
+     "real": 0.05321507760532151,
+     "low": 0.03325942350332594,
+     "high": 0.07538802660753881,
+     "sim": 0.0637860310421286,
+     "real_denominator": 451,
+     "sim_outside_interval": false
+    },
+    "Decided by 10": {
+     "real": 0.03991130820399113,
+     "low": 0.022172949002217297,
+     "high": 0.0598669623059867,
+     "sim": 0.05856430155210643,
+     "real_denominator": 451,
+     "sim_outside_interval": false
+    },
+    "Decided by 14": {
+     "real": 0.04212860310421286,
+     "low": 0.024390243902439025,
+     "high": 0.06208425720620843,
+     "sim": 0.04177383592017738,
+     "real_denominator": 451,
+     "sim_outside_interval": false
+    },
+    "Tied": {
+     "real": 0.004434589800443459,
+     "low": 0.0,
+     "high": 0.011086474501108648,
+     "sim": 0.004412416851441242,
+     "real_denominator": 451,
+     "sim_outside_interval": false
+    },
+    "Went to overtime": {
+     "real": 0.0598669623059867,
+     "low": 0.037694013303769404,
+     "high": 0.08425720620842572,
+     "sim": 0.05003880266075388,
+     "real_denominator": 451,
+     "sim_outside_interval": false
+    },
+    "Overtime games decided by 3": {
+     "real": 0.48148148148148145,
+     "low": 0.2962418300653595,
+     "high": 0.6774193548387096,
+     "sim": 0.4012407222776116,
+     "real_denominator": 27,
+     "sim_outside_interval": false
+    },
+    "Overtime games decided by 6": {
+     "real": 0.1111111111111111,
+     "low": 0.0,
+     "high": 0.2400344827586205,
+     "sim": 0.31350393264650495,
+     "real_denominator": 27,
+     "sim_outside_interval": true
+    },
+    "Overtime games tied": {
+     "real": 0.07407407407407407,
+     "low": 0.0,
+     "high": 0.17865259740259695,
+     "sim": 0.08817990473025368,
+     "real_denominator": 27,
+     "sim_outside_interval": false
+    },
+    "Last possession: clock ran out": {
+     "real": 0.8004434589800443,
+     "low": 0.7627494456762749,
+     "high": 0.8381374722838137,
+     "sim": 0.9240576496674058,
+     "real_denominator": 451,
+     "sim_outside_interval": true
+    },
+    "Last possession: field goal": {
+     "real": 0.10199556541019955,
+     "low": 0.07317073170731707,
+     "high": 0.13082039911308205,
+     "sim": 0.022200665188470067,
+     "real_denominator": 451,
+     "sim_outside_interval": true
+    },
+    "Last possession: touchdown": {
+     "real": 0.028824833702882482,
+     "low": 0.013303769401330377,
+     "high": 0.04434589800443459,
+     "sim": 0.02355321507760532,
+     "real_denominator": 451,
+     "sim_outside_interval": false
+    },
+    "Last possession: gave the ball away": {
+     "real": 0.06873614190687362,
+     "low": 0.04656319290465632,
+     "high": 0.09312638580931264,
+     "sim": 0.030188470066518848,
+     "real_denominator": 451,
+     "sim_outside_interval": true
+    },
+    "3-point games, last possession: clock ran out": {
+     "real": 0.4861111111111111,
+     "low": 0.37142857142857144,
+     "high": 0.6093845274390244,
+     "sim": 0.7778633301251203,
+     "real_denominator": 72,
+     "sim_outside_interval": true
+    },
+    "3-point games, last possession: field goal": {
+     "real": 0.4166666666666667,
+     "low": 0.2984772085518354,
+     "high": 0.5294340463458109,
+     "sim": 0.13411934552454283,
+     "real_denominator": 72,
+     "sim_outside_interval": true
+    },
+    "3-point games, last possession: touchdown": {
+     "real": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "sim": 0.02728585178055823,
+     "real_denominator": 72,
+     "sim_outside_interval": true
+    },
+    "3-point games, last possession: gave the ball away": {
+     "real": 0.09722222222222222,
+     "low": 0.0322452636968766,
+     "high": 0.17334782608695645,
+     "sim": 0.060731472569778636,
+     "real_denominator": 72,
+     "sim_outside_interval": false
+    },
+    "Seconds per snap, ahead 9+": {
+     "real": 26.73891129032258,
+     "low": 25.504055055016465,
+     "high": 28.017828396215286,
+     "sim": 18.231793545030023,
+     "real_denominator": 992,
+     "sim_outside_interval": true
+    },
+    "Seconds per snap, ahead 1-8": {
+     "real": 19.635832521908473,
+     "low": 18.64325819502931,
+     "high": 20.601532145768694,
+     "sim": 17.906330173629662,
+     "real_denominator": 1027,
+     "sim_outside_interval": true
+    },
+    "Seconds per snap, behind 1-8": {
+     "real": 14.869686800894854,
+     "low": 14.196612760104706,
+     "high": 15.570317140440554,
+     "sim": 15.601769299116018,
+     "real_denominator": 1788,
+     "sim_outside_interval": true
+    },
+    "Seconds per snap, behind 9+": {
+     "real": 16.65427077280651,
+     "low": 15.83588390983384,
+     "high": 17.470484317474064,
+     "sim": 15.618757945018626,
+     "real_denominator": 1721,
+     "sim_outside_interval": true
+    }
+   }
+  }
+ }
+}
