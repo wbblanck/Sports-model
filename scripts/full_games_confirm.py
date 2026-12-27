@@ -295,7 +295,8 @@ def report() -> None:
     # committed copies: the summary, and weekly sums from which every all-row and subset figure can be recomputed
     BT = ROOT / "data" / "backtests"
     t.write_csv(BT / "full_games_confirm.csv")
-    pl.concat(weekly).sort("run", "rows", "model", "market", "season", "week").write_csv(BT / "full_games_confirm_weeks.csv")
+    pl.concat(weekly).filter(pl.col("rows").is_in(["all rows", "changed rows", "posted DraftKings line"])).sort("run", "rows", "model", "market", "season", "week").write_parquet(
+        BT / "full_games_confirm_weeks.parquet", compression="zstd", compression_level=19)
     # Holm over the runs, all rows
     a = t.filter(pl.col("rows") == "all rows", ~pl.col("run").str.starts_with("first_run")).sort("p")
     k, top = a.height, 0.0
