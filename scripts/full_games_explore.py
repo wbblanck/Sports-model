@@ -39,14 +39,19 @@ def frame(recipe: str, rule: str, seasons, pw: pl.DataFrame, tg: pl.DataFrame) -
     feats = pl.read_parquet(N.DIR / "features" / TABLE[recipe])
     if rule != "K0":
         listed = pl.read_parquet(N.DIR / "features" / TABLE["B-1.2"]).filter(pl.col("listed") == 1)
-        feats = FG.apply(feats, pw, tg, rule, FG.expected_qbs(listed))
+        if rule.startswith("D"):                       # chart rank among the listed quarterbacks, then the K rule if any
+            listed = FG.listed_rank(listed, listed)
+            feats = FG.listed_rank(feats, listed)
+        k = "K" + rule[1:] if rule.startswith("D") else rule
+        if k != "K":
+            feats = FG.apply(feats, pw, tg, k, FG.expected_qbs(listed))
     df = feats.filter(pl.col("season").is_in(list(seasons))).join(pw.select("player_id", "game_id", *OUTCOMES), on=["player_id", "game_id"], how="left", maintain_order="left")
     assert df.filter(pl.col("played"))[OUTCOMES[0]].null_count() == 0
     return df.with_columns([pl.col(c).fill_null(0) for c in OUTCOMES])
 
 
 def rows_scored(df: pl.DataFrame, market: str, x: np.ndarray, rows: pl.DataFrame, y: np.ndarray, rule: str) -> pl.DataFrame:
-    hit = FG.changed(rows) if rule != "K0" else pl.Series([False] * rows.height)
+    hit = FG.changed(rows) if "all_p_n_w8" in rows.columns else pl.Series([False] * rows.height)
     return rows.select("player_id", "game_id", "season", "week", "position").with_columns(
         pl.lit(market).alias("market"), pl.Series("crps", S.crps_samples(x, y)), pl.Series("mean", x.mean(axis=1)), pl.Series("y", y), hit.alias("changed"))
 
@@ -68,7 +73,7 @@ def score(recipe: str, rule: str, train, evaluate) -> pl.DataFrame:
 
 def table() -> None:
     d = pl.concat([pl.read_parquet(p).with_columns(pl.lit(p.stem.split("__")[0]).alias("recipe"), pl.lit(p.stem.split("__")[1]).alias("rule"))
-                   for p in sorted(OUT.glob("*__K*.parquet"))])
+                   for p in sorted(OUT.glob("*__[KD]*.parquet"))])
     key = ["recipe", "market", "player_id", "game_id"]
     base = d.filter(pl.col("rule") == "K0").select(*key, pl.col("crps").alias("k0"))
     j = d.join(base, on=key, how="inner")

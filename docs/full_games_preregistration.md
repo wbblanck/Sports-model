@@ -49,3 +49,10 @@ K1-K5 all scored worse than K0 on 2022-2023. Those sets mix backups who are stil
 starters, so three rules that act only on a player whose role is a starter's now were added: K6 (the quarterback expected to
 start: games under 50% of snaps do not count), K7 and K8 (players at 50% or more of snaps over their last 3 games: games
 under 25% or under 10% do not count). Same score, same seasons, same choice rule. No rule is added after these three.
+
+## Amendment: the depth chart does not move up when the starter is ruled out (2026-12-27, before any 2024-2025 forecast)
+Found by taking Rattler's week-15 forecast apart. The nflverse depth chart still lists Tyler Shough first while the injury
+report has him Out, and the list drops Shough but keeps Rattler's rank of 2, so the model reads Rattler as a listed backup.
+Frozen `B-1.1` on his week-15 row: 21.3 passes as built, 26.5 with rank 1, 26.7 with K6, 31.3 with both. This replaces "no
+rule is added after these three" for this one fault. Rules D (rank among the listed quarterbacks), D4 (D then K4) and D6 (D then
+K6) compete on the same score, seasons and choice rule.

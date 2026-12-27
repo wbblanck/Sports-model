@@ -43,6 +43,17 @@ def counts(player_week: pl.DataFrame, kickoffs: pl.DataFrame, rule: str) -> pl.D
     return d.select("player_id", "game_id", ok.fill_null(True).alias("counts"))
 
 
+def listed_rank(features: pl.DataFrame, listed: pl.DataFrame) -> pl.DataFrame:
+    """The table with depth_rank counted among the quarterbacks on the list only, so the next one up is number 1 when
+    the chart's starter has been ruled out. A quarterback the chart does not name (9) stays 9; other rows are unchanged.
+    listed: the (player_id, game_id, team) rows on the list."""
+    on = (listed.select("player_id", "game_id", "team").join(features.select("player_id", "game_id", "position", "depth_rank"), on=["player_id", "game_id"])
+          .filter(pl.col("position") == "QB", pl.col("depth_rank") < 9)
+          .with_columns(pl.col("depth_rank").rank("ordinal").over("game_id", "team").cast(pl.Int64).alias("_rank")))
+    return (features.join(on.select("player_id", "game_id", "_rank"), on=["player_id", "game_id"], how="left", maintain_order="left")
+            .with_columns(pl.coalesce("_rank", "depth_rank").cast(features.schema["depth_rank"]).alias("depth_rank")).drop("_rank"))
+
+
 def expected_qbs(listed: pl.DataFrame) -> pl.DataFrame:
     """(player_id, game_id) of the quarterback expected to start, one per team-game, from a feature table of the listed
     players: first one who played in his team's previous game and threw over half its passes in his last 3, then the
