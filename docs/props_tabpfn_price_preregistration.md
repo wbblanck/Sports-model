@@ -163,3 +163,11 @@ probability and 0.48 passing attempts in a mean. Weeks 14-15 were made in a sess
 records `made_on` per run. Some week-16 DraftKings lines were already saved by the trackers when this was written; test dry
 runs of week-16 forecasts (saved nowhere in the sample) were not compared with any price. The sample, the tests, the models and
 the pass rules are unchanged.
+
+## Amendment (2026-12-27 UTC, after the four games it names): backups made in a session
+No timer run of Refresh all started after 2026-12-22 and no run saved a forecast on main before HOU at PHI (2026-12-24), GB at
+CHI, BUF at DEN or LA at SEA (2026-12-25). Their forecasts were made in a Claude session and committed before kickoff as backups
+(data/live/tabpfn_backup/), under a rule written before the games: use the backup only where main holds no forecast saved before
+kickoff. Every game main lacked was added. They are recorded with `made_on: session` and `from_backup: true`, which departs from
+"weeks 16-18 on GitHub" above. The forecaster reads no price, and these forecasts were not compared with any. The sample, the
+tests, the models and the pass rules are unchanged.
