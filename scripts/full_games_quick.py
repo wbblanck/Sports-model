@@ -1,7 +1,7 @@
 """Exploration of docs/full_games_preregistration.md with the retrained quick models (docs/mh_training.md), 2022-2023.
 
     python scripts/full_games_quick.py frame K0                the frame under one rule
-    python scripts/full_games_quick.py forecast K0 [markets]   every quick model's forecasts, 2019-2023 (2019-2021 set each spread)
+    python scripts/full_games_quick.py forecast K0 [markets]   every quick model's forecasts, 2021-2023 (earlier ones set each spread)
     python scripts/full_games_quick.py table K0 D ...          scores against K0
 
 Needs data/cache/mh_training/inputs.parquet (the retrained models' game columns) and xgboost 3.5.0."""
@@ -20,7 +20,7 @@ import mh_training_eval as EV
 from nflbet.config import ROOT
 
 BASE = ROOT / "data" / "cache" / "full_games" / "quick"
-SEASONS = (2019, 2020, 2021, 2022, 2023)
+SEASONS = (2021, 2022, 2023)          # 2021 sets the first spread
 SCORED = (2022, 2023)
 
 
@@ -78,6 +78,15 @@ def forecast(rule: str, markets) -> None:
         print(rule, f, flush=True)
 
 
+def forecasts(market: str) -> pl.DataFrame:
+    """mh_training_eval.new_forecasts over the seasons run here (the blends and stacks included)."""
+    parts = []
+    for s in SEASONS:
+        p, h = (pl.read_parquet(T.HERE / "explore" / f"{market}_{s}{t}.parquet") for t in ("", "_35"))
+        parts.append(p.join(h.select(*EV.KEY, "xgb_v3_huber_35"), on=EV.KEY, how="left", maintain_order="left"))
+    return T.finish(pl.concat(parts))
+
+
 def table(rules) -> None:
     out = []
     for m in EV.ORDER:
@@ -86,7 +95,7 @@ def table(rules) -> None:
         per = {}
         for r in rules:
             point(r)
-            d = EV.new_forecasts(m, SEASONS[-1])
+            d = forecasts(m)
             y, season = d["outcome"].to_numpy(), d["season"].to_numpy()
             per[r] = (d, {n: EV.scores(m, d[n].to_numpy(), y, season, SCORED) for n in EV.MODELS})
         base_d, base_s = per[rules[0]]

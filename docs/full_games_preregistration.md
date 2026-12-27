@@ -60,6 +60,7 @@ K6) compete on the same score, seasons and choice rule.
 ## Amendment: the quick models choose for themselves (2026-12-27, before any of them was scored under a rule)
 The retrained quick models are the ones that read Rattler lowest, and Engine B's choice need not carry to them. They are
 refitted on 2022-2023 under K0, D, D6, K1, K5, K6 and K8 (`scripts/full_games_quick.py`; 2019-2021 forecasts under the same
-rule set each spread). Their score is the mean over every model and prop type of score divided by K0's; the lowest below 1
+rule set each spread). Changed before any rule was scored, for computing time: forecasts run from 2021 only (2021 sets the
+2022 spread, 2021-2022 the 2023 one). Their score is the mean over every model and prop type of score divided by K0's; the lowest below 1
 is frozen for them. K2, K3, K4, K7 and D4 are not run on them. Also: each prop's own history (`h_` windows) is filtered on
 the same games and rows as the usage windows.
