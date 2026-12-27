@@ -2,7 +2,7 @@
 Forecasts only: no price is read and no side is chosen, and no paper record reads them. The first versions the records use stay as they are.
 
 Run after edge_week.py inputs, prepare and frame for the same week (their files are read, never changed), before the week's first kickoff:
-    python scripts/mh_training_week.py weather 2026 17      the week's game columns: recorded weather for past games, a forecast for coming ones
+    python scripts/mh_training_week.py weather 2026 17 [hours.json]      the week's game columns: recorded weather for past games, a forecast for coming ones
     python scripts/mh_training_week.py quick 2026 17        the 34 quick models
     PYTHONPATH=<xgboost 3.5.0>:src:scripts python scripts/mh_training_week.py quick35 2026 17
     python scripts/mh_training_week.py tabpfn 2026 17       tabpfn_v2, a part per prop type
@@ -75,7 +75,8 @@ def usual(g: pl.DataFrame, stadium: str, month: int, sched: pl.DataFrame) -> dic
     return {c: float(d[c].mean()) for c in ("wx_wind", "wx_wind_10", "wx_cold")}
 
 
-def weather(season: int, week: int) -> None:
+def weather(season: int, week: int, given: str | None = None) -> None:
+    """given: a file of Open-Meteo's hours read elsewhere, {game: [wind mph, temperature F, rain or snow mm]}, four hours each from the kickoff hour."""
     import csv
 
     from nflbet.engine.data import nflverse as N
@@ -87,11 +88,13 @@ def weather(season: int, week: int) -> None:
     sched = N.read("schedules")
     where = {r["stadium_id"]: r for r in csv.DictReader(open(ROOT / "data" / "weather" / "stadiums.csv"))}
     seen = {r["game_id"]: r for r in csv.DictReader(open(ROOT / "data" / "live" / "windrain" / f"records_{season}.csv")) if r["wind_mph"] and r["precip_mm"]}       # rows are in time order: the newest stays
+    hours = json.loads(open(given).read()) if given else {}
+    assert all(len(v) == 3 and all(len(c) == 4 for c in v) for v in hours.values())
     now, rows, log, blocked = dt.datetime.now(dt.timezone.utc), [], {}, False
     ahead = g.filter(pl.col("season") == season, pl.col("game_week") == week, pl.col("wx_outdoor") == 1)["game_id"].to_list()
     for r in sched.filter(pl.col("game_id").is_in(ahead)).iter_rows(named=True):
         gid, s = r["game_id"], where[r["stadium_id"]]
-        f = None if blocked else open_meteo(float(s["lat"]), float(s["lon"]), kickoff_utc(r["gameday"], r["gametime"]))
+        f = (float(np.mean(hours[gid][0])), float(np.mean(hours[gid][1])), float(sum(hours[gid][2]))) if gid in hours else None if blocked else open_meteo(float(s["lat"]), float(s["lon"]), kickoff_utc(r["gameday"], r["gametime"]))
         blocked = f is None
         u = usual(g, r["stadium_id"], int(r["gameday"][5:7]), sched)
         if f:
@@ -247,7 +250,7 @@ def main() -> int:
         print(__doc__)
         return 2
     what, season, week, rest = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4:]
-    {"weather": lambda: weather(season, week), "quick": lambda: quick(season, week, "all"), "quick35": lambda: quick(season, week, "35"),
+    {"weather": lambda: weather(season, week, *rest), "quick": lambda: quick(season, week, "all"), "quick35": lambda: quick(season, week, "35"),
      "tabpfn": lambda: tabpfn(season, week, tuple(rest) or T.HEAVY), "tft": lambda: tft(season, week), "save": lambda: save(season, week, rest[0])}[what]()
     return 0
 
