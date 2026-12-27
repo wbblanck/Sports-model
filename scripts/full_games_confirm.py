@@ -272,9 +272,13 @@ def posted() -> pl.DataFrame:
 def report() -> None:
     pl.Config.set_tbl_rows(80)
     pl.Config.set_tbl_width_chars(200)
-    out = []
+    out, weekly = [], []
     dk = posted()
-    for p in sorted(OUT.glob("*.parquet")):
+    first = OUT.parent / "first_run" / "confirm"
+    again = ("engine_A-1.0", "engine_B-1.1", "quick", "tabpfn_T-props-1")          # run again after the correction
+    old = [first / f"{n}.parquet" for n in again if (first / f"{n}.parquet").exists()]
+    for p in [*sorted(OUT.glob("*.parquet")), *old]:
+        run = f"first_run {p.stem}" if p in old else p.stem
         d = pl.read_parquet(p).with_columns(pl.col("season").cast(pl.Int32), pl.col("week").cast(pl.Int32))
         parts = [("all rows", d), ("changed rows", d.filter("moved")),
                  ("posted DraftKings line", d.join(dk, on=["player_id", "season", "week", "market"], how="semi"))]
@@ -282,10 +286,22 @@ def report() -> None:
         parts += [(q, d.filter(pl.col("position") == q)) for q in ("QB", "RB", "WR", "TE")]
         for label, x in parts:
             if x.height:
-                out.append({"run": p.stem, "rows": label, "n": x.height // x["model"].n_unique(), **summary(x)})
+                out.append({"run": run, "rows": label, "n": x.height // x["model"].n_unique(), **summary(x)})
+                weekly.append(x.group_by("model", "market", "season", "week").agg(pl.col("k0").sum(), pl.col("new").sum(), pl.len().alias("n"))
+                              .with_columns(pl.lit(run).alias("run"), pl.lit(label).alias("rows")))
     t = pl.DataFrame(out)
     t.write_csv(OUT / "report.csv")
     print(t)
+    # committed copies: the summary, and weekly sums from which every all-row and subset figure can be recomputed
+    BT = ROOT / "data" / "backtests"
+    t.write_csv(BT / "full_games_confirm.csv")
+    pl.concat(weekly).sort("run", "rows", "model", "market", "season", "week").write_csv(BT / "full_games_confirm_weeks.csv")
+    # Holm over the runs, all rows
+    a = t.filter(pl.col("rows") == "all rows", ~pl.col("run").str.starts_with("first_run")).sort("p")
+    k, top = a.height, 0.0
+    for i, r in enumerate(a.iter_rows(named=True)):
+        top = max(top, min(1.0, (k - i) * r["p"]))
+        print(f"Holm: {r['run']:<16} change {r['change %']:+.2f}%  p {r['p']:.4f}  adjusted {top:.4f}")
 
 
 def main() -> int:
