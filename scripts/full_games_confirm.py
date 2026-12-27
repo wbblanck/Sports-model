@@ -4,6 +4,7 @@
     python scripts/full_games_confirm.py quick             forecasts under K0 and D
     python scripts/full_games_confirm.py simproj           the props simulator and the weighted projection, K6
     python scripts/full_games_confirm.py tabpfn T-props-1  (and T-props-2) D vs K0, context rows and features both rebuilt
+    python scripts/full_games_confirm.py arms R-props-1    (and CatBoost) D vs K0 on B-1.2's inputs
     python scripts/full_games_confirm.py report            every saved run: estimate, chance of helping, 95% range
 
 Each run writes per-row scores to data/cache/full_games/confirm/ (model, market, player, season, week, position, k0, new)."""
@@ -14,6 +15,8 @@ import sys
 
 if len(sys.argv) > 2 and sys.argv[1] == "engine":
     os.environ["ENGINE_B_VERSION"] = sys.argv[2]
+if len(sys.argv) > 2 and sys.argv[1] == "arms":
+    os.environ["ENGINE_B_VERSION"] = "B-1.2"
 if len(sys.argv) > 2 and sys.argv[1] == "tabpfn":
     os.environ["ENGINE_B_VERSION"] = {"T-props-1": "B-1.1", "T-props-2": "B-1.2"}[sys.argv[2]]
 
@@ -203,6 +206,33 @@ def tabpfn(name: str) -> None:
     save(f"tabpfn_{name}", pl.concat(out))
 
 
+def arms(model: str) -> None:
+    """R-props-1 or CatBoost, own settings, on B-1.2's inputs: the four markets with those inputs that quarterbacks are in."""
+    import arms_events_explore as AE
+    import engine_b_tune as T
+    import full_games_explore as E
+    from nflbet.engine import scoring as S
+    from nflbet.engine.challenger import design as D, model as M
+    pw, tg = E.inputs(range(2010, max(CONFIRM) + 1))
+    fit = {r: E.frame("B-1.2", r, E.FIT, pw, tg) for r in ("K0", "D")}
+    ev = {r: E.frame("B-1.2", r, CONFIRM, pw, tg) for r in ("K0", "D")}
+    out = []
+    for market in ("pass_att", "pass_yds", "rush_att", "rush_yds"):
+        col, got = BL.MARKETS[market][0], {}
+        for r in ("K0", "D"):
+            a, b = (f.filter(pl.Series(M.sample(f, market, True))) for f in (fit[r], ev[r]))
+            X = lambda f: D.matrix(f, M.VOLUME[market], False, True)[0]
+            cdf = AE.forecast(model, X(a), a[col].to_numpy().astype(float), a["season"].to_numpy(), X(b), T.KMAX[market])
+            y = b[col].to_numpy().astype(float)
+            got[r] = (b, S.crps(cdf, y), cdf.shape[1] - 1 - cdf[:, :-1].sum(axis=1))
+            print(market, r, float(got[r][1].mean()), flush=True)
+        (b0, s0, m0), (b1, s1, m1) = got["K0"], got["D"]
+        assert b0.select("player_id", "game_id").equals(b1.select("player_id", "game_id")), "not the same rows"
+        out.append(b0.select("player_id", "season", "week", "position").with_columns(
+            pl.lit(model).alias("model"), pl.lit(market).alias("market"), pl.Series("k0", s0), pl.Series("new", s1), pl.Series("moved", np.abs(m1 - m0) > 0.05 * m0)))
+    save(f"arms_{model}", pl.concat(out))
+
+
 def summary(d: pl.DataFrame, seed: int = 0) -> dict:
     """Score = mean over (model, market) of new mean / K0 mean, minus 1, in percent; weeks resampled together."""
     d = d.with_columns((pl.col("season") * 100 + pl.col("week")).alias("w"))
@@ -266,6 +296,8 @@ def main() -> int:
         engine_a()
     elif stage == "quick":
         quick()
+    elif stage == "arms":
+        arms(sys.argv[2])
     elif stage == "tabpfn":
         tabpfn(sys.argv[2])
     elif stage == "simproj":
