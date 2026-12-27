@@ -221,16 +221,33 @@ def summary(d: pl.DataFrame, seed: int = 0) -> dict:
         base = a @ c
         draws[k] = ((b @ c)[base > 0] / base[base > 0]).mean() - 1      # a small subset's cell can draw no rows: it drops out
     lo, hi = np.quantile(draws, [0.025, 0.975])
-    return {"change %": round(100 * float(point), 2), "chance it helps": round(float((draws < 0).mean()), 3), "low": round(100 * float(lo), 2), "high": round(100 * float(hi), 2)}
+    two = min(1.0, 2 * min((np.sum(draws <= 0) + 1) / (BOOT + 1), (np.sum(draws >= 0) + 1) / (BOOT + 1)))
+    return {"change %": round(100 * float(point), 2), "chance it helps": round(float((draws < 0).mean()), 3), "low": round(100 * float(lo), 2),
+            "high": round(100 * float(hi), 2), "p": round(float(two), 4)}
+
+
+def posted() -> pl.DataFrame:
+    """(player_id, season, week, market) with a screened DraftKings line in 2024-2025 (data/props/an_props_*.csv)."""
+    import engine_test_new_prices as EP
+    import full_games_explore as E
+    from nflbet.engine.data import nflverse as N
+    EP.MARKETS.update({m: m for m in ("pass_att", "pass_yds", "pass_cmp", "rush_att", "rush_yds", "rec", "rec_yds")})
+    rows = pl.read_parquet(N.DIR / "features" / E.TABLE["B-1.1"]).filter(pl.col("season").is_in(list(CONFIRM))).select("game_id", "player_id", "season", "week")
+    ln = pl.concat([EP.lines(s)[0] for s in CONFIRM])
+    j, drop = EP.match(ln, rows, N.read("players"))
+    print("DraftKings lines matched:", j.height, "left out:", drop)
+    return j.select("player_id", pl.col("season").cast(pl.Int32), pl.col("week").cast(pl.Int32), "market").unique()
 
 
 def report() -> None:
     pl.Config.set_tbl_rows(80)
     pl.Config.set_tbl_width_chars(200)
     out = []
+    dk = posted()
     for p in sorted(OUT.glob("*.parquet")):
-        d = pl.read_parquet(p)
-        parts = [("all rows", d), ("changed rows", d.filter("moved"))]
+        d = pl.read_parquet(p).with_columns(pl.col("season").cast(pl.Int32), pl.col("week").cast(pl.Int32))
+        parts = [("all rows", d), ("changed rows", d.filter("moved")),
+                 ("posted DraftKings line", d.join(dk, on=["player_id", "season", "week", "market"], how="semi"))]
         parts += [(m, d.filter(pl.col("market") == m)) for m in d["market"].unique().sort()]
         parts += [(q, d.filter(pl.col("position") == q)) for q in ("QB", "RB", "WR", "TE")]
         for label, x in parts:
