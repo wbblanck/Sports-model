@@ -292,7 +292,7 @@ def report() -> None:
     t = pl.DataFrame(out)
     t.write_csv(OUT / "report.csv")
     print(t)
-    # committed copies: the summary, and weekly sums from which every all-row and subset figure can be recomputed
+    # committed copies: the summary, and weekly sums behind the all-row, changed-row and posted-line figures
     BT = ROOT / "data" / "backtests"
     t.write_csv(BT / "full_games_confirm.csv")
     pl.concat(weekly).filter(pl.col("rows").is_in(["all rows", "changed rows", "posted DraftKings line"])).sort("run", "rows", "model", "market", "season", "week").write_parquet(
