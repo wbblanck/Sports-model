@@ -1,0 +1,175 @@
+"""The confirm of docs/full_games_preregistration.md on 2024-2025: each model under its frozen rule against K0.
+
+    python scripts/full_games_confirm.py engine B-1.1      (and B-1.2)
+    python scripts/full_games_confirm.py quick             forecasts under K0 and D
+    python scripts/full_games_confirm.py simproj           the props simulator and the weighted projection, K6
+    python scripts/full_games_confirm.py report            every saved run: estimate, chance of helping, 95% range
+
+Each run writes per-row scores to data/cache/full_games/confirm/ (model, market, player, season, week, position, k0, new)."""
+from __future__ import annotations
+
+import os
+import sys
+
+if len(sys.argv) > 2 and sys.argv[1] == "engine":
+    os.environ["ENGINE_B_VERSION"] = sys.argv[2]
+
+import numpy as np
+import polars as pl
+
+from nflbet.config import ROOT
+
+OUT = ROOT / "data" / "cache" / "full_games" / "confirm"
+CONFIRM = (2024, 2025)
+COLS = ["model", "market", "player_id", "season", "week", "position", "k0", "new", "moved"]
+BOOT = 4000
+
+
+def save(name: str, d: pl.DataFrame) -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    assert not (OUT / f"{name}.parquet").exists(), f"{name} was already run: the confirm is one look"
+    d.select(COLS).write_parquet(OUT / f"{name}.parquet")
+    print(name, "saved", d.height)
+
+
+def engine(recipe: str) -> None:
+    import full_games_explore as E
+    a = E.score(recipe, "K0", (E.FIT, E.TUNE), CONFIRM)
+    b = E.score(recipe, "D", (E.FIT, E.TUNE), CONFIRM)
+    j = a.select("player_id", "game_id", "market", "season", "week", "position", pl.col("crps").alias("k0"), pl.col("mean").alias("m0")).join(
+        b.select("player_id", "game_id", "market", pl.col("crps").alias("new"), pl.col("mean").alias("m1")), on=["player_id", "game_id", "market"], how="inner")
+    assert j.height == a.height == b.height
+    save(f"engine_{recipe}", j.with_columns(pl.lit(recipe).alias("model"), ((pl.col("m1") - pl.col("m0")).abs() > 0.05 * pl.col("m0")).alias("moved")))
+
+
+def quick() -> None:
+    import full_games_quick as Q
+    import mh_training as T
+    import mh_training_eval as EV
+    Q.SEASONS = (2021, 2022, 2023, *CONFIRM)
+    for rule in ("K0", "D"):
+        Q.build_to(rule, CONFIRM[-1])
+        Q.forecast(rule, T.HEAVY)
+    out = []
+    for m in EV.ORDER:
+        per = {}
+        for rule in ("K0", "D"):
+            Q.point(rule)
+            d = Q.forecasts(m)
+            y, season = d["outcome"].to_numpy(), d["season"].to_numpy()
+            per[rule] = (d, {n: EV.scores(m, d[n].to_numpy(), y, season, CONFIRM) for n in EV.MODELS})
+        (d0, s0), (d1, s1) = per["K0"], per["D"]
+        assert d0.select("player_id", "game_id").equals(d1.select("player_id", "game_id")), "not the same rows"
+        te = np.isin(d0["season"].to_numpy(), CONFIRM)
+        a, b = d0["ridge_v3"].to_numpy(), d1["ridge_v3"].to_numpy()
+        moved = np.abs(b - a) > 0.05 * np.maximum(np.abs(a), 1.0)
+        keys = d0.filter(pl.Series(te)).select("player_id", "season", "week", "position")
+        for n in EV.MODELS:
+            out.append(keys.with_columns(pl.lit(n).alias("model"), pl.lit(m).alias("market"), pl.Series("k0", s0[n][te]), pl.Series("new", s1[n][te]), pl.Series("moved", moved[te])))
+    save("quick", pl.concat(out))
+
+
+def simproj() -> None:
+    import full_games_explore as E
+    import full_games_p1 as P1
+    import full_games_sim as FS
+    from nflbet.engine import scoring as S
+    from nflbet.engine.data import nflverse as N
+    from nflbet.engine.features import full_games as FG
+    from nflbet.props import player_proj as P, sim as SIM
+    rows = pl.read_parquet(OUT / "engine_B-1.1.parquet").select("market", "player_id", "season", "week", "position")
+    ys = E.score_rows(CONFIRM)
+    pw, _ = E.inputs(range(2010, max(CONFIRM) + 1))
+    listed = pl.read_parquet(N.DIR / "features" / E.TABLE["B-1.2"]).filter(pl.col("listed") == 1)
+    expected = FG.expected_qbs(listed).join(listed.select("player_id", "game_id", "season", "week"), on=["player_id", "game_id"]).select("player_id", "season", "week")
+    rows = rows.join(ys, on=["market", "player_id", "season", "week"], how="left")
+    assert rows["y"].null_count() == 0
+    res = []
+    for season in CONFIRM:
+        sim = SIM.Simulator(fit_season=season - 1, seasons=[season - 1, season])
+        by = {}
+        for rule in ("K0", "K6"):
+            x = FS.rates(sim.pg, sim.pos_mean, rule, pw, expected).filter(pl.col("season") == season).join(sim.sched, on=["season", "week", "team"], how="inner")
+            by[rule] = {(r["player_id"], r["week"]): r for r in x.iter_rows(named=True)}
+        for i, m in enumerate(FS.MARKETS):
+            for r in rows.filter(pl.col("market") == m, pl.col("season") == season).iter_rows(named=True):
+                k = (r["player_id"], r["week"])
+                got = {}
+                for rule in ("K0", "K6"):
+                    if k in by[rule]:
+                        rng = np.random.default_rng([season, i, r["week"], int(r["player_id"][-5:])])
+                        d = SIM.simulate_row(by[rule][k], sim.vol, sim.pools, rng).get(m)
+                        if d is not None:
+                            got[rule] = (float(S.crps_samples(d[None, :], np.array([r["y"]]))[0]), float(d.mean()))
+                if len(got) == 2:
+                    res.append(("props simulator", m, r["player_id"], season, r["week"], r["position"], got["K0"][0], got["K6"][0],
+                                abs(got["K6"][1] - got["K0"][1]) > 0.05 * got["K0"][1]))
+    save("sim", pl.DataFrame(res, schema=COLS, orient="row"))
+    hist = range(min(CONFIRM) - 3, max(CONFIRM) + 1)
+    i32 = [pl.col("season").cast(pl.Int32), pl.col("week").cast(pl.Int32)]
+    st, imp = P.stats(list(hist)).with_columns(i32), P.implied_points(list(hist)).with_columns(i32)
+    params = P.fit(P.long(P.features(st, imp)).filter(pl.col("season") == min(CONFIRM) - 1))
+    key = ["market", "player_id", "season", "week"]
+    r32 = rows.with_columns(i32)
+    exp32 = expected.with_columns(i32)
+    a, b = (P1.projections(st, imp, params, rule, pw, exp32).join(r32.select(*key, "position"), on=key, how="inner") for rule in ("K0", "K6"))
+    j = a.select(*key, "position", ((pl.col("proj") - pl.col("actual")) ** 2).alias("k0"), pl.col("proj").alias("m0")).join(
+        b.select(*key, ((pl.col("proj") - pl.col("actual")) ** 2).alias("new"), pl.col("proj").alias("m1")), on=key)
+    save("projection", j.with_columns(pl.lit("weighted projection").alias("model"), ((pl.col("m1") - pl.col("m0")).abs() > 0.05 * pl.col("m0")).alias("moved")))
+
+
+def summary(d: pl.DataFrame, seed: int = 0) -> dict:
+    """Score = mean over (model, market) of new mean / K0 mean, minus 1, in percent; weeks resampled together."""
+    d = d.with_columns((pl.col("season") * 100 + pl.col("week")).alias("w"))
+    g = d.group_by("model", "market", "w").agg(pl.col("k0").sum(), pl.col("new").sum())
+    cells = g.select("model", "market").unique().sort("model", "market").with_row_index("c")
+    weeks = g.select("w").unique().sort("w").with_row_index("i")
+    g = g.join(cells, on=["model", "market"]).join(weeks, on="w")
+    a, b = np.zeros((cells.height, weeks.height)), np.zeros((cells.height, weeks.height))
+    a[g["c"].to_numpy(), g["i"].to_numpy()] = g["k0"].to_numpy()
+    b[g["c"].to_numpy(), g["i"].to_numpy()] = g["new"].to_numpy()
+    point = (b.sum(1) / a.sum(1)).mean() - 1
+    rng = np.random.default_rng(seed)
+    draws = np.empty(BOOT)
+    for k in range(BOOT):
+        c = np.bincount(rng.integers(0, weeks.height, weeks.height), minlength=weeks.height)
+        draws[k] = ((b @ c) / (a @ c)).mean() - 1
+    lo, hi = np.quantile(draws, [0.025, 0.975])
+    return {"change %": round(100 * float(point), 2), "chance it helps": round(float((draws < 0).mean()), 3), "low": round(100 * float(lo), 2), "high": round(100 * float(hi), 2)}
+
+
+def report() -> None:
+    pl.Config.set_tbl_rows(80)
+    pl.Config.set_tbl_width_chars(200)
+    out = []
+    for p in sorted(OUT.glob("*.parquet")):
+        d = pl.read_parquet(p)
+        parts = [("all rows", d), ("changed rows", d.filter("moved"))]
+        parts += [(m, d.filter(pl.col("market") == m)) for m in d["market"].unique().sort()]
+        parts += [(q, d.filter(pl.col("position") == q)) for q in ("QB", "RB", "WR", "TE")]
+        for label, x in parts:
+            if x.height:
+                out.append({"run": p.stem, "rows": label, "n": x.height // x["model"].n_unique(), **summary(x)})
+    t = pl.DataFrame(out)
+    t.write_csv(OUT / "report.csv")
+    print(t)
+
+
+def main() -> int:
+    stage = sys.argv[1]
+    if stage == "engine":
+        engine(sys.argv[2])
+    elif stage == "quick":
+        quick()
+    elif stage == "simproj":
+        simproj()
+    elif stage == "report":
+        report()
+    else:
+        print(__doc__)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

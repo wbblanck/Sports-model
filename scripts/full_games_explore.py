@@ -50,6 +50,12 @@ def frame(recipe: str, rule: str, seasons, pw: pl.DataFrame, tg: pl.DataFrame) -
     return df.with_columns([pl.col(c).fill_null(0) for c in OUTCOMES])
 
 
+def score_rows(seasons) -> pl.DataFrame:
+    """(market, player_id, season, week, y) of the seasons: each market's outcome for every player-week."""
+    pw, _ = inputs(range(min(seasons), max(seasons) + 1))
+    return pl.concat([pw.select(pl.lit(m).alias("market"), "player_id", "season", "week", pl.col(c).cast(pl.Float64).alias("y")) for m, (c, _, _) in BL.MARKETS.items()])
+
+
 def rows_scored(df: pl.DataFrame, market: str, x: np.ndarray, rows: pl.DataFrame, y: np.ndarray, rule: str) -> pl.DataFrame:
     hit = FG.changed(rows) if "all_p_n_w8" in rows.columns else pl.Series([False] * rows.height)
     return rows.select("player_id", "game_id", "season", "week", "position").with_columns(

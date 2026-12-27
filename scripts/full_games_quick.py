@@ -61,6 +61,14 @@ def build(rule: str) -> pl.DataFrame:
     return df.filter(pl.col("season").is_in(list(seasons))).sort("game_id", "team", "player_id")
 
 
+def build_to(rule: str, last: int) -> None:
+    """The rule's frame carried to a later season (the exploration's frame ends at 2023)."""
+    f = BASE / rule / "frame.parquet"
+    if pl.read_parquet(f, columns=["season"])["season"].max() < last:
+        f.parent.mkdir(parents=True, exist_ok=True)
+        build(rule).write_parquet(f)
+
+
 def point(rule: str) -> None:
     T.FRAME, T.HERE = BASE / rule / "frame.parquet", BASE / rule
     T.INPUTS = ROOT / "data" / "cache" / "mh_training" / "inputs.parquet"
