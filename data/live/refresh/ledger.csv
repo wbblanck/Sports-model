@@ -494,3 +494,8 @@ run_utc,feed,status,seconds,note
 2026-12-27T17:24:00Z,mix_v2_run,ok,107.6,
 2026-12-27T17:24:00Z,mix_v2_grade,ok,0.7,
 2026-12-27T17:24:00Z,sim_replays,ok,69.1,
+2026-12-27T17:33:21Z,injuries,ok,2.4,
+2026-12-27T17:33:21Z,novig,ok,2744.9,
+2026-12-27T17:33:21Z,dk_after_novig,ok,5.0,
+2026-12-27T17:33:21Z,td_prices,ok,3.0,
+2026-12-27T17:33:21Z,engine_preview,ok,29.8,
