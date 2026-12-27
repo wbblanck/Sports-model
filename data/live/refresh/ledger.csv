@@ -474,3 +474,8 @@ run_utc,feed,status,seconds,note
 2026-12-27T00:30:03Z,wind_rain,ok,4.3,
 2026-12-27T00:30:03Z,mix_v2_run,ok,131.8,
 2026-12-27T00:30:03Z,mix_v2_grade,ok,0.6,
+2026-12-27T00:38:13Z,injuries,ok,2.2,
+2026-12-27T00:38:13Z,novig,ok,403.9,
+2026-12-27T00:38:13Z,dk_after_novig,ok,4.8,
+2026-12-27T00:38:13Z,td_prices,ok,3.3,
+2026-12-27T00:38:13Z,engine_preview,ok,45.5,
