@@ -89,7 +89,7 @@ def test_shadow_record_is_kept_apart(panes):
 
 
 def test_page_loads_nothing_from_elsewhere(doc):
-    code = re.sub(r'(?:src|href)="\$\{photo\(p\)\}"', "", doc)                                # player photos, saved beside the page in photos/
+    code = re.sub(r'(?:src|href)="(?:\$\{photo\(p\)\}|logos\.css\?v=\w{8})"', "", doc)                                # saved beside the page: player photos in photos/, and the marks
     assert not re.search(r'<(?:script|img|iframe|link)[^>]+(?:src|href)="(?!data:)', code)
     assert not re.search(r"""url\((?!"?data:|\$\{small\(p\)|photos/|#|%23)|@import|fetch\(|XMLHttpRequest""", code)
     assert set(re.findall(r'["`(](\w+)/(?:s/)?\$\{f', doc)) <= {"photos"} and "photos/" in doc and "espncdn" not in doc
@@ -258,6 +258,8 @@ def test_plain_tables_stay_when_the_drawn_pages_fail(data, monkeypatch):
 def test_the_previous_dashboard_links_back(data, tmp_path):
     page.write(tmp_path, data, NOW)
     assert (tmp_path / "classic.html").read_text().count('<a href="index.html"') == 1 and 'href="classic.html"' in (tmp_path / "index.html").read_text()
+    marks = re.findall(r'<link rel="stylesheet" href="(\w+\.css)\?v=\w{8}">', (tmp_path / "index.html").read_text())
+    assert marks == ["logos.css"] and (tmp_path / "logos.css").read_text() == (page.ASSETS / "logos.css").read_text()
 
 
 def test_spreads_page_adds_up_to_the_record(data, drawn):
