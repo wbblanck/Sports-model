@@ -22,10 +22,15 @@ def _rate(df: pl.DataFrame, num: str, den: str) -> np.ndarray:
     return np.where(d > 0, n / np.maximum(d, 1e-9), np.nan)
 
 
+def _as_built(df: pl.DataFrame, col: str) -> np.ndarray:
+    """A player window built from all games: a table from features.full_games keeps those as all_p_*."""
+    return df[f"all_{col}" if f"all_{col}" in df.columns else col].to_numpy().astype(float)
+
+
 def active_share(df: pl.DataFrame, vol: str) -> np.ndarray:
     """Per row: the share of the team's volume over the last 8 games held by players on this game's list (rows of the
     same team-game, played or not). Below 1 when a usual contributor is not active. Computed from features only."""
-    own = df[f"p_{vol}_w8"].to_numpy().astype(float)
+    own = _as_built(df, f"p_{vol}_w8")
     key = (df["game_id"] + "|" + df["team"]).to_numpy()
     _, inv = np.unique(key, return_inverse=True)
     tot = np.bincount(inv, weights=own)[inv]
@@ -47,7 +52,7 @@ def list_share(df: pl.DataFrame) -> pl.DataFrame:
     listed = df["listed"].to_numpy().astype(float) if "listed" in df.columns else np.ones(df.height)
     out = []
     for vol, market in LIST_MARKET.items():
-        own = df[f"p_{vol}_w8"].to_numpy().astype(float) * listed * BL.eligible(df, market).to_numpy()
+        own = _as_built(df, f"p_{vol}_w8") * listed * BL.eligible(df, market).to_numpy()
         tot = np.bincount(inv, weights=own)[inv]
         team = df[f"o_{TEAM[vol]}_w8"].to_numpy().astype(float) / np.maximum(df["o_n_w8"].to_numpy(), 1) * 8
         out.append(pl.Series(f"list_share_{vol}", np.where(team > 0, tot / np.maximum(team, 1e-9), np.nan)))

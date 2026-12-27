@@ -27,10 +27,17 @@ BANDS = (0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 1e9)       # volume per game over the las
 MIN_GAMES = 2
 
 
+def as_built(df: pl.DataFrame) -> pl.DataFrame:
+    """The table with every player window as built from all games: a table from features.full_games keeps those as all_p_*."""
+    kept = [c for c in df.columns if c.startswith("all_p_")]
+    return df.with_columns([pl.col(c).alias(c[4:]) for c in kept]) if kept else df
+
+
 def eligible(df: pl.DataFrame, market: str) -> pl.Series:
     """Rows a prop was plausible for, decided only from earlier games: at least 2 of the player's last 3 games on
     record and volume per game in them at or above the market's minimum. Chosen in advance, not tuned."""
     _, vol, lo = MARKETS[market]
+    df = as_built(df)
     return ((df["p_n_w3"] >= MIN_GAMES) & (df[f"p_{vol}_w3"] / df["p_n_w3"].clip(lower_bound=1) >= lo)).fill_null(False)
 
 
@@ -41,6 +48,7 @@ def _per_game(df: pl.DataFrame, col: str, window: str) -> np.ndarray:
 
 def band(df: pl.DataFrame, market: str) -> np.ndarray:
     _, vol, lo = MARKETS[market]
+    df = as_built(df)
     v = df[f"p_{vol}_w3"].to_numpy() / np.maximum(df["p_n_w3"].to_numpy(), 1) / lo
     return np.digitize(v, BANDS[1:-1])
 
@@ -68,6 +76,7 @@ def means(df: pl.DataFrame, market: str, const: dict) -> dict[str, np.ndarray]:
     """Baseline name -> mean per row, after fallbacks. Uses feature columns only; the outcome is never read."""
     y, _, _ = MARKETS[market]
     pv, tv_in, tv, num = B4[market]
+    df = as_built(df)
     raw = {"B1": _per_game(df, y, "prev"), "B2": _per_game(df, y, "std"), "B3": _per_game(df, y, "w8")}
     share = df[f"p_{pv}_w8"].to_numpy() / np.maximum(df[f"p_{tv_in}_w8"].to_numpy(), 1)
     team = df[f"o_{tv}_w8"].to_numpy() / np.maximum(df["o_n_w8"].to_numpy(), 1)

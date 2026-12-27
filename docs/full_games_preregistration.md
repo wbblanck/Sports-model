@@ -1,0 +1,45 @@
+# Brief appearances in player averages: pre-registration (2026-12-27, before any candidate was scored)
+
+Will, 2026-12-27: "Fix that flaw". A new version only. The frozen paper records keep their current versions through week 18.
+
+## The flaw
+Every player window (last 3, 5 and 8 games, season to date, last season) counts any game with an offensive snap as one full
+game (`engine/features/build.py`). Spencer Rattler entering 2026 week 15 averaged 17.5 passes over his last 8 such games,
+three of them with 0 or 1 pass.
+
+## Candidates (`engine/features/full_games.py`)
+| Rule | A past game does not count when | Applies to |
+|---|---|---|
+| K0 | never (today) | |
+| K1 | the player took under 10% of the offense's snaps | every position |
+| K2 | under 25% | every position |
+| K3 | under half his usual share (median of his previous 8 games) | every position |
+| K4 | under 50% | rows of a quarterback listed first on the depth chart |
+| K5 | under 50% | every quarterback row |
+
+Only the player's own sums and game counts change. Eligibility, the listed players' share of team volume and the baselines
+read the original windows, so every rule is scored on the same rows. A row with no earlier qualifying game keeps its
+original values.
+
+## Exploration: 2022-2023 only
+Engine B as `B-1.1` and as `B-1.2` (refitted per rule on 2018-2021, tails on 2022-2023), the six Test S markets, CRPS,
+4,000 runs with the same draws for every rule. A rule's score is the mean over 12 numbers (6 markets x 2 recipes) of its
+CRPS divided by K0's. The lowest score below 1 is frozen; a tie within 0.0001 goes to the rule that changes fewer rows.
+If no rule is below 1 there is nothing to confirm. Every run is logged. A rule added after this file (for example one
+rule for quarterbacks joined to another for the other positions) is logged as added, and competes on the same score.
+
+## Confirm: 2024 and 2025, once, the frozen rule against K0
+Every model that reads these windows: Engine B-1.1 and B-1.2, Engine A, TabPFN T-props-1 and T-props-2, the quick and slow
+all-model versions, the baselines, the weighted projection `props/player_proj.py` (P1, D1) and the props-mix player shares
+(`props/sim.py`). Any that is not run is named to Will with the reason.
+
+Per model: the paired difference in score (CRPS, or log loss where the model has only a chance), week-clustered bootstrap,
+the estimate, the chance the rule helps, the 95% range, all rows and changed rows, each market and quarterbacks, running
+backs, receivers and tight ends apart. Decision by Will's rule of 2026-12-24: a model takes the rule if its estimate over
+all rows favors it. Holm over the models is reported last. Secondary, descriptive: the same on rows with a posted
+DraftKings line.
+
+## Disclosure
+Read before this file: the Rattler games and week-16 saved forecasts; how many 2022-2023 and 2026 eligible rows each rule
+changes; Rattler's week-15 average under each rule (K1 24.6, K2 29.4, K3 31.0, K4 17.5, K5 31.0). No forecast under any
+rule has been scored. 2024-2025 outcomes were seen for other questions, never for this one.
