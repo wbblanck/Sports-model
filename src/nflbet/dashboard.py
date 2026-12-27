@@ -2163,6 +2163,13 @@ def model_forecasts(folder: Path) -> tuple[pl.DataFrame, dict | None]:
         new, more = pl.read_parquet(dirs[-1] / "retrained.parquet"), _json(dirs[-1] / "retrained.json")
         fc = pl.concat([fc.filter(~pl.col("model").is_in(new["model"].unique().to_list())), new.select(fc.columns)])
         man = man | {"models": sorted({*man["models"], *more["models"]}), "retrained": more}
+    if (dirs[-1] / "newinputs.parquet").exists():
+        # scripts/newinputs_week.py: TabFM, shown with the rest, and a second view of the models with 22 more inputs, under their own names
+        x, rec = pl.read_parquet(dirs[-1] / "newinputs.parquet"), _json(dirs[-1] / "newinputs.json")
+        plain = x.filter(pl.col("model") == "TabFM")
+        fc = pl.concat([fc, plain.select(fc.columns)])
+        added = x.filter(pl.col("model") != "TabFM").with_columns(pl.col("model").str.strip_suffix(" + new inputs"))
+        man = man | {"models": sorted({*man["models"], *plain["model"].unique().to_list()}), "new": rec | {"fc": added}}
     return fc, man
 
 

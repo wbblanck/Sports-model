@@ -228,10 +228,11 @@ function draw(p, force) {
 function every(p) {
   const f = $("[data-every]", p); if (!f || p.hidden) return;
   if (window.EVERY === undefined) { if (!f._s) { f._s = document.body.appendChild(el("script", {src: "models.js"})); f._s.onload = () => every(p); f._s.onerror = () => { f.textContent = ""; f.appendChild(el("p", {class: "nt"}, "The forecasts could not be loaded. Reload the page to try again.")); }; } return; }
-  const E = window.EVERY, v = Object.fromEntries(ctls(p).map(c => [c.k, c.get()])), W = f.clientWidth, key = [v.stat, v.m, v.g, W].join(); if (!E || !W || f._k === key) return; const what = [v.stat, v.g].join(); if (f._w !== what) f._all = 0; f._w = what; f._k = key;
-  const S = E.stats[v.stat], c = E.models.indexOf(v.m), R = S.rows.filter(r => !v.g || r[3] === v.g), fm = q => q === -2 ? "–" : q === -1 ? "under " + S.low : S.pct ? q + "%" : (q / S.k).toFixed(S.k > 1 ? 1 : 0), at = q => q === -1 ? S.low * S.k : q;
+  const all = window.EVERY, v = Object.fromEntries(ctls(p).map(c => [c.k, c.get()])), W = f.clientWidth, key = [v.stat, v.m, v.g, v.inp, W].join(); if (!all || !W || f._k === key) return; const what = [v.stat, v.g, v.inp].join(); if (f._w !== what) f._all = 0; f._w = what; f._k = key;
+  const E = v.inp === "new" && all.new || all, S = E.stats[v.stat] || {rows: []}, c = E.models.indexOf(v.m), R = S.rows.filter(r => !v.g || r[3] === v.g), fm = q => q === -2 ? "–" : q === -1 ? "under " + S.low : S.pct ? q + "%" : (q / S.k).toFixed(S.k > 1 ? 1 : 0), at = q => q === -1 ? S.low * S.k : q;
   $(".chs", f.previousElementSibling).parentNode.hidden = c < 0;
-  f.textContent = ""; const L = f.appendChild(el("ul", {class: "fcs"})), show = f._all ? R : R.slice(0, 20);
+  f.textContent = ""; if (E !== all) f.appendChild(el("p", {class: "nt"}, `${E.models.length} models given 22 extra inputs. Untested for betting.`));
+  const L = f.appendChild(el("ul", {class: "fcs"})), show = f._all ? R : R.slice(0, 20);
   show.forEach(r => {
     const li = L.appendChild(el("li")), b = li.appendChild(el("button", {type: "button", class: "fc", "aria-expanded": "false"})), mid = at(r[4]), got = r[5].map((q, i) => [q, i]).filter(q => q[0] > -2), lo = Math.min(...got.map(q => at(q[0]))), hi = Math.max(...got.map(q => at(q[0]))), T = q => S.pct ? q + "%" : (q / S.k).toFixed(S.k > 1 ? 1 : 0);
     b.innerHTML = TRADE.mug(r[0], r[2]); const nm = b.appendChild(el("span", {class: "n"})); nm.appendChild(el("b", {}, r[1])); nm.appendChild(el("span", {}, r[3]));

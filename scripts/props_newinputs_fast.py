@@ -46,6 +46,7 @@ def table(arm: str) -> pl.DataFrame:
 
 
 SIDES = os.environ.get("SIDES") == "1"
+KEEP: dict | None = None
 _chances: dict = {}
 _lines = None
 
@@ -128,6 +129,9 @@ def mh(market: str, arm: str) -> list:
     for s in range(2020, 2026):
         past = (season >= 2019) & (season < s)
         preds["stack_v2"][season == s] = F[season == s] @ AM.simplex_weights(F[past], y[past])
+    if KEEP is not None:                                             # the forecasts themselves, for scripts/newinputs_week.py
+        KEEP[market] = (d.select("player_id", "game_id"), preds)
+        return []
     out = []
     for n, v in preds.items():
         if n in ("elo_v1", "kalman_gs_v1"):
@@ -150,6 +154,9 @@ def h35(market: str, arm: str) -> list:
     v = np.full(d.height, np.nan)
     for s in range(2019, 2026):
         v[season == s] = AM.xgb(X["v3"][season < s], y[season < s], X["v3"][season == s], **E3.HUBER)
+    if KEEP is not None:
+        KEEP[market] = (d.select("player_id", "game_id"), {"xgb_v3_huber_35": v})
+        return []
     out = []
     for s in SCORED:
         past = (season >= 2019) & (season < s)
