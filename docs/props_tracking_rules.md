@@ -67,3 +67,8 @@ nothing in a frozen engine or its forecasts changes. In 2026 he is the only play
 *A second mistake of the same kind, found by the reviewer of this fix and corrected with it:* the table had no row for a fullback, so a fullback who played was graded
 void, against the rule that only a player without an offensive snap is void. He now counts as a running back in the grading table.
 - **What it changed here.** Nothing so far: the scores of weeks 14-15 are the same in all six markets with the old and the new table (week 13 has no saved baselines, so no scores).
+
+## Amendment (2026-12-27 UTC): week 16 backups made in a session
+HOU at PHI, GB at CHI, BUF at DEN and LA at SEA have their forecasts and baselines from backups made in a Claude session and
+committed before kickoff, because main held none (data/live/tabpfn_forecasts/2026_w16/NOTE.md). The sample, the grading and the
+pass rules are unchanged.
