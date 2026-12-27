@@ -3,6 +3,7 @@
     python scripts/full_games_confirm.py engine B-1.1      (and B-1.2)
     python scripts/full_games_confirm.py quick             forecasts under K0 and D
     python scripts/full_games_confirm.py simproj           the props simulator and the weighted projection, K6
+    python scripts/full_games_confirm.py tabpfn T-props-1  (and T-props-2) D vs K0, context rows and features both rebuilt
     python scripts/full_games_confirm.py report            every saved run: estimate, chance of helping, 95% range
 
 Each run writes per-row scores to data/cache/full_games/confirm/ (model, market, player, season, week, position, k0, new)."""
@@ -13,6 +14,8 @@ import sys
 
 if len(sys.argv) > 2 and sys.argv[1] == "engine":
     os.environ["ENGINE_B_VERSION"] = sys.argv[2]
+if len(sys.argv) > 2 and sys.argv[1] == "tabpfn":
+    os.environ["ENGINE_B_VERSION"] = {"T-props-1": "B-1.1", "T-props-2": "B-1.2"}[sys.argv[2]]
 
 import numpy as np
 import polars as pl
@@ -159,6 +162,47 @@ def engine_a() -> None:
     save("engine_A-1.0", j.with_columns(pl.lit("A-1.0").alias("model"), ((pl.col("m1") - pl.col("m0")).abs() > 0.05 * pl.col("m0")).alias("moved")))
 
 
+def tabpfn(name: str) -> None:
+    """TabPFN D vs K0. Both arms are rebuilt from the same data: the context is the frozen version's fit rows (same seeded
+    subsample) with that arm's features. Only the markets with quarterbacks can differ (rec and rec_yds have none)."""
+    import engine_b_tune as T
+    import full_games_explore as E
+    from nflbet.engine import scoring as S
+    from nflbet.propsml import arms as A, b12 as B
+    import props_ml_explore as P1X
+    recipe, prep = {"T-props-1": ("B-1.1", P1X.prep), "T-props-2": ("B-1.2", B.prep)}[name]
+    pw, tg = E.inputs(range(2010, max(CONFIRM) + 1))
+    fit = {r: E.frame(recipe, r, E.FIT, pw, tg) for r in ("K0", "D")}
+    ev = {r: E.frame(recipe, r, CONFIRM, pw, tg) for r in ("K0", "D")}
+    frozen = np.load(ROOT / "data" / "backtests" / f"props_tabpfn_{name}_context.npz")
+    out = []
+    for market in ("pass_att", "pass_yds", "rush_att", "rush_yds"):
+        got = {}
+        for r in ("K0", "D"):
+            _, X, y = prep(fit[r], market)
+            ix = A.context_rows(len(y))
+            rows, Xe, ye = prep(ev[r], market)
+            if r == "K0":
+                same = X[ix].shape == frozen[f"{market}|X"].shape and float(np.abs(X[ix] - frozen[f"{market}|X"]).max())
+                print(f"{market}: rebuilt K0 context against the frozen one, largest difference {same}", flush=True)
+                keys = rows.select("player_id", "game_id")
+            else:
+                assert keys.equals(rows.select("player_id", "game_id")), "not the same rows"
+                print(f"{market}: {int((np.abs(X[ix] - got['K0'][2]) > 0).any(1).sum())} context rows and {int((np.abs(Xe - got['K0'][3]) > 0).any(1).sum())} scored rows differ", flush=True)
+            t = A.TabPFNDist()
+            t.model.memory_saving_mode = False
+            t.ctx = None
+            t.model.fit(X[ix], y[ix])
+            cdf = t.cdf(Xe, T.KMAX[market], chunk=6000)
+            got[r] = (S.crps(cdf, ye), cdf.shape[1] - 1 - cdf[:, :-1].sum(axis=1), X[ix], Xe)
+            print(market, r, float(got[r][0].mean()), flush=True)
+        m0, m1 = got["K0"][1], got["D"][1]
+        out.append(rows.select("player_id", "season", "week", "position").with_columns(
+            pl.lit(name).alias("model"), pl.lit(market).alias("market"), pl.Series("k0", got["K0"][0]), pl.Series("new", got["D"][0]),
+            pl.Series("moved", np.abs(m1 - m0) > 0.05 * m0)))
+    save(f"tabpfn_{name}", pl.concat(out))
+
+
 def summary(d: pl.DataFrame, seed: int = 0) -> dict:
     """Score = mean over (model, market) of new mean / K0 mean, minus 1, in percent; weeks resampled together."""
     d = d.with_columns((pl.col("season") * 100 + pl.col("week")).alias("w"))
@@ -204,6 +248,8 @@ def main() -> int:
         engine_a()
     elif stage == "quick":
         quick()
+    elif stage == "tabpfn":
+        tabpfn(sys.argv[2])
     elif stage == "simproj":
         simproj()
     elif stage == "report":
