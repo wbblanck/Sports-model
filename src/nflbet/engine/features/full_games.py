@@ -46,11 +46,12 @@ def counts(player_week: pl.DataFrame, kickoffs: pl.DataFrame, rule: str) -> pl.D
 def listed_rank(features: pl.DataFrame, listed: pl.DataFrame) -> pl.DataFrame:
     """The table with depth_rank counted among the quarterbacks on the list only, so the next one up is number 1 when
     the chart's starter has been ruled out. A quarterback the chart does not name (9) stays 9; other rows are unchanged.
-    listed: the (player_id, game_id, team) rows on the list."""
-    on = (listed.select("player_id", "game_id", "team").join(features.select("player_id", "game_id", "position", "depth_rank"), on=["player_id", "game_id"])
-          .filter(pl.col("position") == "QB", pl.col("depth_rank") < 9)
-          .with_columns(pl.col("depth_rank").rank("ordinal").over("game_id", "team").cast(pl.Int64).alias("_rank")))
-    return (features.join(on.select("player_id", "game_id", "_rank"), on=["player_id", "game_id"], how="left", maintain_order="left")
+    listed: the feature rows of the players on the pregame list. The count is read from these rows alone: a table that
+    lacks a game-day inactive's row must not move the next quarterback up, since that is not known before kickoff."""
+    on = (listed.filter(pl.col("position") == "QB", pl.col("depth_rank") < 9)
+          .with_columns(pl.col("depth_rank").rank("ordinal").over("game_id", "team").cast(pl.Int64).alias("_rank"))
+          .select("player_id", "game_id", "_rank"))
+    return (features.join(on, on=["player_id", "game_id"], how="left", maintain_order="left")
             .with_columns(pl.coalesce("_rank", "depth_rank").cast(features.schema["depth_rank"]).alias("depth_rank")).drop("_rank"))
 
 

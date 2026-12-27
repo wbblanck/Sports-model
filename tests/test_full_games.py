@@ -67,3 +67,9 @@ def test_listed_rank_moves_the_backup_up_when_the_starter_is_off_the_list():
     listed = f.filter(pl.col("player_id") != "shough")
     out = dict(zip(*FG.listed_rank(f, listed).select("player_id", "depth_rank").to_dict(as_series=False).values()))
     assert out == {"shough": 1, "rattler": 1, "wilson": 2, "wr": 9}
+
+
+def test_listed_rank_does_not_learn_who_was_inactive_from_a_table_without_his_row():
+    listed = pl.DataFrame({"player_id": ["starter", "backup"], "game_id": ["g"] * 2, "team": ["NO"] * 2, "position": ["QB"] * 2, "depth_rank": [1, 2]})
+    table = listed.filter(pl.col("player_id") == "backup")          # the starter was inactive on game day, so no row
+    assert FG.listed_rank(table, listed)["depth_rank"].to_list() == [2]

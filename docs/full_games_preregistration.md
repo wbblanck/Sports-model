@@ -83,3 +83,13 @@ markets' ratios to K0 (`scripts/full_games_sim.py`). The weighted projection (P1
 K1, K5 and K8 were not run on the quick models, for computing time. Engine A and TabPFN take Engine B's pick, D. `game_sim_props`
 and `player_sim` use the simulator's shares and take K6. Because D changes a column the sim and P1 do not read, and K6 is the
 rule that fixes their averages, the two picks are different fixes for different faults.
+
+## Correction: rule D read one thing that is not known before kickoff (2026-12-27, after the first confirm)
+A fresh review found it. D counted the ranks only over quarterbacks who also had a row in the model's own table. In
+B-1.1's table (also read by Engine A, the quick models and T-props-1) a starter who was inactive on game day has no row, so
+the backup was moved to number 1 using that. B-1.2's table has the whole pregame list, so B-1.2, T-props-2, R-props-1 and
+CatBoost were not affected. D now counts over the pregame list only (72 quarterback rows of 2024-2025 in B-1.1's table get
+a different rank than in the first run). The choice on 2022-2023 is run again for Engine B-1.1 (D, D4, D6) and the quick
+models (D, D6), same score and seasons, and the affected confirm runs (Engine B-1.1, Engine A, the quick models,
+T-props-1) are run again under the same rule. This is a second look at 2024-2025 for those four. The first run's numbers
+are kept and reported beside the corrected ones. K6 (the props simulator and P1) does not use this count.
