@@ -69,3 +69,17 @@ the same games and rows as the usage windows.
 Its passer's attempts are his share of team attempts over his last 8 games with a stat row, so it has the fault too and reads
 no depth chart. K0, K1, K5, K6 and K8 on 2022-2023, the rows Engine B was scored on, CRPS of 4,000 draws, the mean of the six
 markets' ratios to K0 (`scripts/full_games_sim.py`). The weighted projection (P1) is scored the same way by squared error.
+
+## Frozen for the confirm (2026-12-27, before any 2024-2025 forecast under any rule)
+2022-2023 scores against K0 (below 1 is better):
+
+| Chooser | Rules tried | Scores | Frozen |
+|---|---|---|---|
+| Engine B (B-1.1 and B-1.2) | K1-K8, D, D4, D6 | D 0.9991, K6 1.0000, D6 1.0003, K8 1.0005, D4 1.0012, K4 1.0016, K5 1.0023, K1 1.0024, K7 1.0025, K3 1.0070, K2 1.0097 | D |
+| Quick models (35 x 15) | D, K6, D6 | D 0.9953, D6 0.9954, K6 0.9991 | D |
+| Props simulator | K1, K5, K6, K8 | K6 0.9858, K5 0.9924, K8 0.9946, K1 0.9956 | K6 |
+| Weighted projection (P1) | K1, K5, K6, K8 | K6 0.9904, K8 1.0016, K1 1.0067, K5 1.0286 | K6 |
+
+K1, K5 and K8 were not run on the quick models, for computing time. Engine A and TabPFN take Engine B's pick, D. `game_sim_props`
+and `player_sim` use the simulator's shares and take K6. Because D changes a column the sim and P1 do not read, and K6 is the
+rule that fixes their averages, the two picks are different fixes for different faults.

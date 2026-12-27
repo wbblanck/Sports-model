@@ -84,7 +84,9 @@ def main() -> int:
                     if k not in by:
                         continue
                     rng = np.random.default_rng([season, i, r["week"], int(r["player_id"][-5:])])
-                    d = SIM.simulate_row(by[k], sim.vol, sim.pools, rng)[m]
+                    d = SIM.simulate_row(by[k], sim.vol, sim.pools, rng).get(m)
+                    if d is None:                       # the simulator lists him at another position
+                        continue
                     res.append((rule, m, r["player_id"], season, r["week"], float(S.crps_samples(d[None, :], np.array([r["y"]]))[0]), float(d.mean()), float(r["y"])))
             print(season, rule, flush=True)
     t = pl.DataFrame(res, schema=["rule", "market", "player_id", "season", "week", "crps", "mean", "y"], orient="row")
