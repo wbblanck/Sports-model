@@ -56,3 +56,10 @@ report has him Out, and the list drops Shough but keeps Rattler's rank of 2, so 
 Frozen `B-1.1` on his week-15 row: 21.3 passes as built, 26.5 with rank 1, 26.7 with K6, 31.3 with both. This replaces "no
 rule is added after these three" for this one fault. Rules D (rank among the listed quarterbacks), D4 (D then K4) and D6 (D then
 K6) compete on the same score, seasons and choice rule.
+
+## Amendment: the quick models choose for themselves (2026-12-27, before any of them was scored under a rule)
+The retrained quick models are the ones that read Rattler lowest, and Engine B's choice need not carry to them. They are
+refitted on 2022-2023 under K0, D, D6, K1, K5, K6 and K8 (`scripts/full_games_quick.py`; 2019-2021 forecasts under the same
+rule set each spread). Their score is the mean over every model and prop type of score divided by K0's; the lowest below 1
+is frozen for them. K2, K3, K4, K7 and D4 are not run on them. Also: each prop's own history (`h_` windows) is filtered on
+the same games and rows as the usage windows.
