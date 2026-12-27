@@ -19,6 +19,10 @@ RULES = {
     "K3": (None, 0.5, "all"),             # under half his usual share (median of his previous 8 games)
     "K4": (0.50, None, "qb_starter"),     # quarterback listed first on the depth chart: games under 50% do not count
     "K5": (0.50, None, "qb"),             # every quarterback row: games under 50% do not count
+    # Added after K1-K5 were scored (all worse than K0): the rule applies only to a player whose role is a starter's NOW.
+    "K6": (0.50, None, "expected_qb"),    # the quarterback expected to start: games under 50% do not count
+    "K7": (0.25, None, "now_starter"),    # snap share of 50% or more over his last 3 games: games under 25% do not count
+    "K8": (0.10, None, "now_starter"),    # the same players: games under 10% do not count
 }
 WINDOWS = (*[f"w{w}" for w in B.WINDOWS], "std", "prev")
 COLS = [c for c in B.PLAYER if c not in ("db_on_field", "team_db_charted")]     # participation is not used by any live version
@@ -39,7 +43,31 @@ def counts(player_week: pl.DataFrame, kickoffs: pl.DataFrame, rule: str) -> pl.D
     return d.select("player_id", "game_id", ok.fill_null(True).alias("counts"))
 
 
-def apply(features: pl.DataFrame, player_week: pl.DataFrame, team_game: pl.DataFrame, rule: str) -> pl.DataFrame:
+def expected_qbs(listed: pl.DataFrame) -> pl.DataFrame:
+    """(player_id, game_id) of the quarterback expected to start, one per team-game, from a feature table of the listed
+    players: first one who played in his team's previous game and threw over half its passes in his last 3, then the
+    depth chart's rank, then passes over his last 8 games. Read on the original windows, before any rule."""
+    d = listed.filter(pl.col("position") == "QB").with_columns(
+        ((pl.col("p_last_kickoff") == pl.col("o_last_kickoff")).fill_null(False)
+         & (pl.col("p_attempts_w3") > 0.5 * pl.col("p_team_att_w3"))).alias("recent"))
+    return (d.sort(["recent", "depth_rank", "p_attempts_w8"], descending=[True, False, True], maintain_order=True)
+            .unique(["game_id", "team"], keep="first", maintain_order=True).select("player_id", "game_id"))
+
+
+def recent_share(player_week: pl.DataFrame, features: pl.DataFrame, team_game: pl.DataFrame) -> pl.DataFrame:
+    """(player_id, game_id, recent): mean snap share over the player's last 3 games with a snap before this row."""
+    past = (player_week.select("player_id", "game_id", "team", "offense_pct")
+            .join(team_game.select("game_id", "team", "kickoff"), on=["game_id", "team"], how="inner")
+            .sort("player_id", "kickoff")
+            .with_columns(pl.col("offense_pct").rolling_mean(3, min_samples=1).over("player_id").alias("recent"))
+            .select("player_id", "kickoff", "recent").sort("kickoff"))
+    return (features.select("player_id", "game_id", "kickoff").sort("kickoff")
+            .join_asof(past, on="kickoff", by="player_id", strategy="backward", allow_exact_matches=False, check_sortedness=False)
+            .select("player_id", "game_id", "recent"))
+
+
+def apply(features: pl.DataFrame, player_week: pl.DataFrame, team_game: pl.DataFrame, rule: str,
+          starters: pl.DataFrame | None = None) -> pl.DataFrame:
     """The feature table with its p_* windows rebuilt from qualifying games only, originals kept as all_p_*."""
     flag = counts(player_week, team_game.select("game_id", "team", "kickoff"), rule)
     own = [c for c in COLS if c in player_week.columns]
@@ -55,11 +83,19 @@ def apply(features: pl.DataFrame, player_week: pl.DataFrame, team_game: pl.DataF
     if who == "qb_starter":
         on = on & (pl.col("depth_rank") == 1)
     out = features.join(new, on=["player_id", "game_id"], how="left", maintain_order="left")
+    if who == "expected_qb":
+        assert starters is not None, f"{rule} needs expected_qbs of the listed players"
+        out = out.join(starters.with_columns(pl.lit(True).alias("_on")), on=["player_id", "game_id"], how="left", maintain_order="left")
+        on = pl.col("_on").fill_null(False)
+    if who == "now_starter":
+        out = out.join(recent_share(player_week, features, team_game).with_columns((pl.col("recent") >= 0.5).alias("_on")).drop("recent"),
+                       on=["player_id", "game_id"], how="left", maintain_order="left")
+        on = pl.col("_on").fill_null(False)
     any_full = sum(pl.col(f"new_p_n_{w}") for w in WINDOWS) > 0
     use = on & any_full
     out = out.with_columns([pl.col(n).alias(f"all_{n}") for n in NAMES])
     out = out.with_columns([pl.when(use).then(pl.col(f"new_{n}")).otherwise(pl.col(n)).cast(out.schema[n]).alias(n) for n in NAMES])
-    return out.drop([f"new_{n}" for n in NAMES])
+    return out.drop([f"new_{n}" for n in NAMES] + [c for c in ("_on",) if c in out.columns])
 
 
 def changed(df: pl.DataFrame) -> pl.Series:

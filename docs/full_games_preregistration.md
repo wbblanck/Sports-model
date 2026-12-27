@@ -43,3 +43,9 @@ DraftKings line.
 Read before this file: the Rattler games and week-16 saved forecasts; how many 2022-2023 and 2026 eligible rows each rule
 changes; Rattler's week-15 average under each rule (K1 24.6, K2 29.4, K3 31.0, K4 17.5, K5 31.0). No forecast under any
 rule has been scored. 2024-2025 outcomes were seen for other questions, never for this one.
+
+## Added after K1-K5 were scored (2026-12-27, exploration only)
+K1-K5 all scored worse than K0 on 2022-2023. Those sets mix backups who are still backups with players who have become
+starters, so three rules that act only on a player whose role is a starter's now were added: K6 (the quarterback expected to
+start: games under 50% of snaps do not count), K7 and K8 (players at 50% or more of snaps over their last 3 games: games
+under 25% or under 10% do not count). Same score, same seasons, same choice rule. No rule is added after these three.
