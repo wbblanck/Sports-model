@@ -465,6 +465,27 @@ def test_retrained_market_hawk_models_take_the_place_of_the_first_versions(tmp_p
         assert r["sha256"] == hashlib.sha256((f.parent / "retrained.parquet").read_bytes()).hexdigest() and r["beside"] == first["sha256"] == hashlib.sha256((f.parent / "forecasts.parquet").read_bytes()).hexdigest()
 
 
+def test_depth_fix_lines_replace_only_their_own_model_player_and_market(tmp_path):
+    """scripts/depth_fix_week.py: a fixed line takes the place of the saved one; the same model's other players and markets, and every other model, stay."""
+    import hashlib
+    row = lambda model, v, player="p", m="pass_att": {"market": m, "game_id": "2026_17_A_B", "player_id": player, "model": model, "value": v, "where": "", "player_name": player, "team": "A"}
+    wk = tmp_path / "2026_w17"
+    wk.mkdir()
+    pl.DataFrame([row("B-1.2", 1.0), row("B-1.2", 2.0, "q"), row("B-1.2", 3.0, m="rec"), row("A-1.0", 4.0), row(more.AVERAGE, 5.0)]).write_parquet(wk / "forecasts.parquet")
+    (wk / "manifest.json").write_text(json.dumps({"models": ["A-1.0", "B-1.2"]}))
+    assert "depthfix" not in D.model_forecasts(tmp_path)[1]
+    pl.DataFrame([row("B-1.2", 10.0), row(more.AVERAGE, 50.0)]).write_parquet(wk / "depthfix.parquet")
+    (wk / "depthfix.json").write_text(json.dumps({"starters": [{"name": "p", "team": "A"}]}))
+    fc, man = D.model_forecasts(tmp_path)
+    got = {(r["model"], r["player_id"], r["market"]): r["value"] for r in fc.iter_rows(named=True)}
+    assert got == {("B-1.2", "p", "pass_att"): 10.0, ("B-1.2", "q", "pass_att"): 2.0, ("B-1.2", "p", "rec"): 3.0, ("A-1.0", "p", "pass_att"): 4.0, (more.AVERAGE, "p", "pass_att"): 50.0}
+    assert man["depthfix"]["starters"] and man["models"] == ["A-1.0", "B-1.2"]
+    for f in (ROOT / "data" / "live" / "model_forecasts").glob("*_w*/depthfix.json"):
+        r = json.loads(f.read_text())
+        assert r["sha256"] == hashlib.sha256((f.parent / "depthfix.parquet").read_bytes()).hexdigest()
+        assert all(v == hashlib.sha256((f.parent / n).read_bytes()).hexdigest() for n, v in r["beside"].items())
+
+
 def test_simulator_page_shows_forecasts_without_a_line_to_beat(data, panes):
     h = panes["simulator"]
     v = data["sim_tests"]["versions"]["mean_miss"]

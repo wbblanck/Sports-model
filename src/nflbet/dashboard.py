@@ -2163,6 +2163,13 @@ def model_forecasts(folder: Path) -> tuple[pl.DataFrame, dict | None]:
         new, more = pl.read_parquet(dirs[-1] / "retrained.parquet"), _json(dirs[-1] / "retrained.json")
         fc = pl.concat([fc.filter(~pl.col("model").is_in(new["model"].unique().to_list())), new.select(fc.columns)])
         man = man | {"models": sorted({*man["models"], *more["models"]}), "retrained": more}
+    if (dirs[-1] / "depthfix.parquet").exists():
+        # scripts/depth_fix_week.py: the models tested with the depth chart fix, a ruled-out quarterback's replacement counted as the starter.
+        # Their lines take the place of the saved ones player by player; every other model and file stays as saved.
+        fix = pl.read_parquet(dirs[-1] / "depthfix.parquet").select(fc.columns)
+        who = ["market", "game_id", "player_id", "model"]
+        fc = pl.concat([fc.join(fix.select(who), on=who, how="anti"), fix])
+        man = man | {"depthfix": _json(dirs[-1] / "depthfix.json")}
     return fc, man
 
 

@@ -85,11 +85,23 @@ Relief-game skipping was not adopted for either engine. The script for this tabl
 - R-props-1 and CatBoost on completions, passing touchdowns, interceptions and touchdowns.
 - The simple baselines, which stay as they are so the yardstick does not move.
 
-## Not switched on
-No live forecast, dashboard page or frozen record changed. To switch a model on:
-- Apply D to the training rows and the coming week's rows, and save it as a new version. Applying it only to the
-  coming week with today's fitted numbers was not tested.
-- `engine_forecast.py`, `props_ml_forecast.py` and `edge_week.py` pass the full depth chart today.
+## On the All models page (Will, 2026-12-28)
+The depth chart fix is on that page from week 17, through `scripts/depth_fix_week.py` (run after step 4 of the week's
+forecasts). It adds `depthfix.parquet` beside the saved files, which do not change, and no paper record reads it.
+
+- Fixed there: the 35 quick Market Hawk models (every prop type), and B-1.2, R-props-1 and CatBoost (passing and
+  rushing attempts and yards). Each is refitted on ranks counted the same way.
+- Not fixed there: B-1.1 (as run live) and T-props-1, whose page versions take inputs that were not the tested ones;
+  A-1.0, B-1.2 + game forecasts, the simulators, the projections and the 8 slow Market Hawk models, which did not take
+  the fix or were not tested with it.
+- Checked on week 16 (not published): Spencer Rattler was the one starter it moved. The mean of the 35 quick models for
+  Rattler went from 21.6 to 26.3 passes on the same inputs. The other 29 starters moved by -0.25 to +0.39 passes. The 24
+  backups read lower, 1.5 passes on average and at most 4.3. Receptions and receiving yards did not move.
+
+## Still not switched on
+No live pick, tracker or frozen record changed. The live Engine B, the TabPFN page and the weekly record forecasts
+read the depth chart as published.
+- `engine_forecast.py`, `props_ml_forecast.py` and `edge_week.py` pass the full depth chart.
 - The live list of absent players also drops injured reserve and suspended players; the history test dropped only Out
   and Doubtful.
 - A Questionable starter who then sits is still not handled.
