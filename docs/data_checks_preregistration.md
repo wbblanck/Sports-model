@@ -65,3 +65,9 @@ ESPN both start from the league's official feed, so agreement does not prove tha
 
 The statistic and the box-score comparison are tested on hand cases first, with a planted signal found and noise not
 flagged (`tests/test_data_checks.py`). A fresh reviewer checks the finished results.
+
+## Amendment 1 (2026-12-28, before any input was compared with a result)
+
+Market Hawk's 2025 season is its locked holdout (`config/holdout/nfl_games_2025_v1.json`). Its game tables (G-A, G-B)
+are therefore checked against game results on every season except 2025. Adding 2025 needs Will's yes and a logged
+holdout read. Prop tables keep 2025: Will allowed finished 2025 games as player-model inputs on 2026-12-22.
