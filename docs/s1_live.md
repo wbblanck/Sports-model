@@ -2,7 +2,7 @@
 
 Rule S1: bet only props where all four signals agree (docs/simulator_confirm.md). NOT validated: in 2025 it
 went 38-23 (+5.2%) on 61 bets, an interval of -16% to +27%. Official pick = the last run before kickoff.
-Updated 2026-12-28 17:35 UTC.
+Updated 2026-12-28 21:30 UTC.
 
 **Season: 24-16, 60.0% wins, -0.06 units, ROI -0.2%** (pending 0, void 1)
 
