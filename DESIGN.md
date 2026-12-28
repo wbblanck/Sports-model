@@ -89,7 +89,7 @@ Most of a page is dark blue and white text. Color is spent on the figure that ma
 | `assets/retro.js` | the retro game at the top of Simulator. The build writes it to `retro.js` with the saved games, read only when that page opens. Games come from `scripts/sim_replays.py`, run in Refresh all |
 | `assets/sift.js` | the drag chart on Trends: picks by edge, and by week once chosen |
 | `assets/glass.css` | Liquid Glass; loaded last |
-| `assets/logos.css` | team and sportsbook marks, run through svgo (one decimal) |
+| `assets/logos.css` | team and sportsbook marks, run through svgo (one decimal). Written beside the page, not in it: the marks do not change, so a browser keeps them when the page is rebuilt |
 | `assets/photos/` | player photos from ESPN and `players.json` (nflverse player id to ESPN id) |
 
 If the drawn pages cannot be made or fail to start, the plain tables show instead. A test checks this.
