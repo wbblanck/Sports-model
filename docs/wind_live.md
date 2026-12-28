@@ -1,7 +1,7 @@
 # Live wind unders (unvalidated)
 
 Rules: docs/wind_live_rules.md. **Not validated:** the 2000-2014 test FAILED (docs/wind_totals_report.md). This page records the frozen rule on games after the rules were committed and is graded on final scores.
-Updated 2026-12-27T00:35Z.
+Updated 2026-12-28T03:56Z.
 
 ## Record (official picks, 8 <= forecast wind < 15 knots)
 
@@ -43,6 +43,6 @@ Updated 2026-12-27T00:35Z.
 
 | bucket | graded | unders | pushes |
 |---|---|---|---|
-| calm <8 | 37 | 15 | 0 |
+| calm <8 | 42 | 19 | 0 |
 | moderate 8-15 | 15 | 12 | 0 |
 | strong 15+ | 1 | 0 | 0 |
