@@ -346,7 +346,8 @@ def stage_report() -> None:
             L.append(f"| {period} | {n} | {100 * r['tabfm']:.1f}% | {100 * r['books']:.1f}% | {100 * r['lo']:+.1f} to {100 * r['hi']:+.1f} points |")
     L += ["", "When TabFM or the books give a chance in a range, how often the player scored (books' figures include the house cut):", "",
           "| Games | Chance given | Players, TabFM | TabFM said | Scored | Players, books | Books said | Scored |", "|---|---|---|---|---|---|---|---|"]
-    half = lambda r: f"{r['players']:,} | {'' if not r['players'] else f'{100 * r[chr(115) + 'aid']:.1f}%'} | {'' if not r['players'] else f'{100 * r[chr(115) + 'cored']:.1f}%'}"  # noqa: E731
+    pct_of = lambda r, k: f"{100 * r[k]:.1f}%" if r["players"] else ""  # noqa: E731
+    half = lambda r: f"{r['players']:,} | {pct_of(r, 'said')} | {pct_of(r, 'scored')}"  # noqa: E731
     for period in {**EXTRA, **PERIODS}:
         for a, b in zip(v[f"{period}|bands"]["tabfm"], v[f"{period}|bands"]["books"]):
             L.append(f"| {period} | {100 * a['from']:.0f}-{100 * a['to']:.0f}% | {half(a)} | {half(b)} |")
@@ -362,7 +363,8 @@ def stage_report() -> None:
         for rule, words in RULES.items():
             r, d = t[f"{period}|{rule}"], lock[f"{period}|{rule}"]["smallest_detectable_return"]
             span = "" if not r["bets"] else f"{pct(r['lo'])} to {pct(r['hi'])}"
-            L.append(f"| {period} | {words} | {r['bets']:,} | {r.get('wins', 0)} | {pct(r.get('roi'))} | {span} | {'' if r['verdict'] == chr(67) + 'AN' + chr(39) + 'T TELL' else f'{r[chr(112) + '_holm_6']:.2f}'} | {r['verdict']} | {'' if d is None else f'{100 * d:.0f}%'} |")
+            holm = "" if r["verdict"] == "CAN'T TELL" else f"{r['p_holm_6']:.2f}"
+            L.append(f"| {period} | {words} | {r['bets']:,} | {r.get('wins', 0)} | {pct(r.get('roi'))} | {span} | {holm} | {r['verdict']} | {'' if d is None else f'{100 * d:.0f}%'} |")
     for rule, words in RULES.items():
         r = v[f"2023|{rule}"]
         L.append(f"| 2023, not judged | {words} | {r['bets']:,} | {r.get('wins', 0)} | {pct(r.get('roi'))} | {'' if not r['bets'] else pct(r['lo']) + ' to ' + pct(r['hi'])} |  | not judged |  |")
