@@ -179,13 +179,14 @@ def tft(season: int, week: int) -> None:
 
 # ------------------------------------------------------------------------------------------ the page's file
 
-def chances(season: int, week: int, market: str, lines: list[float], slow_too: bool) -> pl.DataFrame:
+def chances(season: int, week: int, market: str, lines: list[float], slow_too: bool, here=None) -> pl.DataFrame:
     """Each model's chance of going over each line, for the coming week's players. Spread and level from the seasons before, as in the test."""
     import allmodels_lib as AM
     import mh_training_eval as V
     from mh_training_prices import over
     W, past = home(season, week), V.new_forecasts(market, season - 1)
-    a, b = pl.read_parquet(W / "mh_training" / "week" / f"{market}_{season}.parquet"), pl.read_parquet(W / "mh_training" / "week" / f"{market}_{season}_35.parquet")
+    made = here or W / "mh_training"                                       # depth_fix_week.py keeps its own forecasts
+    a, b = pl.read_parquet(made / "week" / f"{market}_{season}.parquet"), pl.read_parquet(made / "week" / f"{market}_{season}_35.parquet")
     raw = ["player_id", "game_id", "season", "week", "position", "outcome", *[c for c in a.columns if c in V.MODELS], "xgb_v3_huber_35"]
     now = a.join(b.select(*V.KEY, "xgb_v3_huber_35"), on=V.KEY, how="left", maintain_order="left").select(raw)
     d = T.finish(pl.concat([past.select(raw), now]))
