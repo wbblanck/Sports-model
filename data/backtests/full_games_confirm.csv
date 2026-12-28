@@ -1,0 +1,176 @@
+run,rows,n,change %,chance it helps,low,high,p
+arms_CatBoost,all rows,5938,-0.77,1.0,-1.07,-0.48,0.0005
+arms_CatBoost,changed rows,865,-2.77,0.998,-4.86,-0.75,0.005
+arms_CatBoost,posted DraftKings line,4849,-0.73,1.0,-1.13,-0.36,0.001
+arms_CatBoost,pass_att,1051,-1.16,0.999,-2.0,-0.38,0.002
+arms_CatBoost,pass_yds,1051,-2.09,1.0,-2.73,-1.46,0.0005
+arms_CatBoost,rush_att,1918,0.14,0.243,-0.24,0.55,0.4859
+arms_CatBoost,rush_yds,1918,0.01,0.368,-0.06,0.09,0.7363
+arms_CatBoost,QB,2716,-0.8,1.0,-1.17,-0.44,0.001
+arms_CatBoost,RB,3206,0.09,0.173,-0.1,0.29,0.3459
+arms_CatBoost,TE,16,-1.62,0.78,-5.62,2.12,0.4409
+arms_R-props-1,all rows,5938,-0.64,1.0,-1.03,-0.24,0.0015
+arms_R-props-1,changed rows,326,-2.65,0.93,-5.77,0.98,0.141
+arms_R-props-1,posted DraftKings line,4849,-0.38,0.945,-0.89,0.07,0.1115
+arms_R-props-1,pass_att,1051,-1.5,0.999,-2.51,-0.5,0.0025
+arms_R-props-1,pass_yds,1051,-1.07,1.0,-1.66,-0.47,0.001
+arms_R-props-1,rush_att,1918,0.02,0.208,-0.03,0.09,0.4164
+arms_R-props-1,rush_yds,1918,-0.01,0.605,-0.1,0.07,0.7898
+arms_R-props-1,QB,2716,-0.61,0.988,-1.07,-0.09,0.024
+arms_R-props-1,RB,3206,-0.0,0.505,-0.01,0.01,0.9898
+arms_R-props-1,TE,16,0.11,0.079,-0.03,0.24,0.1585
+engine_A-1.0,all rows,15622,0.05,0.144,-0.03,0.14,0.2894
+engine_A-1.0,changed rows,184,2.28,0.048,-0.25,3.6,0.096
+engine_A-1.0,posted DraftKings line,13314,-0.0,0.555,-0.06,0.05,0.8908
+engine_A-1.0,pass_att,1115,0.2,0.096,-0.09,0.53,0.193
+engine_A-1.0,pass_yds,1115,0.09,0.225,-0.14,0.33,0.4504
+engine_A-1.0,rec,4637,-0.0,0.573,-0.01,0.0,0.8538
+engine_A-1.0,rec_yds,4637,0.0,0.397,-0.01,0.01,0.7938
+engine_A-1.0,rush_att,2059,-0.0,0.68,-0.01,0.01,0.6393
+engine_A-1.0,rush_yds,2059,-0.0,0.539,-0.02,0.01,0.9228
+engine_A-1.0,QB,2876,0.06,0.206,-0.07,0.21,0.4129
+engine_A-1.0,RB,5050,0.0,0.27,-0.0,0.01,0.5409
+engine_A-1.0,WR,5532,0.0,0.282,-0.01,0.01,0.5649
+engine_A-1.0,TE,2164,-0.0,0.88,-0.01,0.0,0.2399
+engine_B-1.1,all rows,15622,-0.2,0.988,-0.37,-0.03,0.024
+engine_B-1.1,changed rows,175,-5.11,0.993,-9.97,-0.92,0.0155
+engine_B-1.1,posted DraftKings line,13314,-0.09,0.783,-0.33,0.12,0.4339
+engine_B-1.1,pass_att,1115,-0.95,1.0,-1.64,-0.32,0.0015
+engine_B-1.1,pass_yds,1115,-0.28,0.875,-0.72,0.23,0.2504
+engine_B-1.1,rec,4637,0.0,0.0,0.0,0.0,1.0
+engine_B-1.1,rec_yds,4637,0.0,0.0,0.0,0.0,1.0
+engine_B-1.1,rush_att,2059,0.04,0.179,-0.04,0.15,0.3579
+engine_B-1.1,rush_yds,2059,-0.02,0.63,-0.12,0.08,0.7398
+engine_B-1.1,QB,2876,-0.35,0.964,-0.75,0.03,0.0735
+engine_B-1.1,RB,5050,0.01,0.051,-0.0,0.03,0.1025
+engine_B-1.1,WR,5532,0.0,0.0,0.0,0.0,1.0
+engine_B-1.1,TE,2164,0.4,0.001,0.14,0.63,0.0025
+engine_B-1.2,all rows,14552,-0.36,1.0,-0.57,-0.15,0.001
+engine_B-1.2,changed rows,250,-4.44,0.999,-7.82,-1.51,0.0025
+engine_B-1.2,posted DraftKings line,12483,-0.17,0.879,-0.46,0.1,0.2414
+engine_B-1.2,pass_att,1051,-1.22,0.999,-2.09,-0.44,0.002
+engine_B-1.2,pass_yds,1051,-0.91,0.999,-1.47,-0.36,0.002
+engine_B-1.2,rec,4307,0.0,0.0,0.0,0.0,1.0
+engine_B-1.2,rec_yds,4307,0.0,0.0,0.0,0.0,1.0
+engine_B-1.2,rush_att,1918,0.01,0.405,-0.06,0.08,0.8098
+engine_B-1.2,rush_yds,1918,-0.02,0.691,-0.09,0.05,0.6183
+engine_B-1.2,QB,2716,-0.63,0.999,-1.0,-0.23,0.003
+engine_B-1.2,RB,4674,0.01,0.046,-0.0,0.02,0.0925
+engine_B-1.2,WR,5148,0.0,0.0,0.0,0.0,1.0
+engine_B-1.2,TE,2014,-0.04,0.65,-0.28,0.18,0.7003
+projection,all rows,15232,-1.69,0.995,-3.23,-0.3,0.0115
+projection,changed rows,639,-2.55,0.635,-14.25,9.81,0.7293
+projection,posted DraftKings line,13094,-2.98,1.0,-4.91,-1.18,0.0015
+projection,pass_att,1086,-5.51,0.991,-10.77,-0.78,0.0185
+projection,pass_yds,1086,-5.12,0.998,-9.14,-1.46,0.004
+projection,rec,4507,0.0,0.0,0.0,0.0,1.0
+projection,rec_yds,4507,0.0,0.0,0.0,0.0,1.0
+projection,rush_att,2023,0.28,0.037,-0.03,0.58,0.0755
+projection,rush_yds,2023,0.23,0.009,0.04,0.44,0.0195
+projection,QB,2804,-0.62,0.642,-3.88,2.6,0.7163
+projection,RB,4978,0.0,0.0,0.0,0.0,1.0
+projection,WR,5372,0.0,0.0,0.0,0.0,1.0
+projection,TE,2078,0.0,0.0,0.0,0.0,1.0
+quick,all rows,33790,-0.35,0.999,-0.58,-0.14,0.002
+quick,changed rows,905,-3.33,1.0,-5.12,-1.21,0.0015
+quick,posted DraftKings line,22667,-0.11,0.791,-0.38,0.14,0.4179
+quick,long_cmp,1115,-0.64,0.989,-1.18,-0.11,0.022
+quick,long_rec,4637,0.0,0.0,0.0,0.0,1.0
+quick,long_rush,2059,-0.01,0.677,-0.04,0.03,0.6463
+quick,pass_att,1115,-1.37,1.0,-2.19,-0.6,0.0005
+quick,pass_cmp,1115,-1.2,0.999,-2.02,-0.4,0.003
+quick,pass_int,1115,-0.21,0.993,-0.4,-0.04,0.0155
+quick,pass_rush_yds,316,-0.22,0.739,-0.83,0.44,0.5229
+quick,pass_td,1115,-0.5,1.0,-0.74,-0.28,0.0005
+quick,pass_yds,1115,-1.16,1.0,-1.93,-0.45,0.001
+quick,rec,4637,0.0,0.0,0.0,0.0,1.0
+quick,rec_yds,4637,0.0,0.0,0.0,0.0,1.0
+quick,rush_att,2059,-0.0,0.556,-0.02,0.02,0.8883
+quick,rush_rec_yds,714,0.0,0.0,0.0,0.0,1.0
+quick,rush_yds,2059,-0.0,0.586,-0.02,0.02,0.8288
+quick,tds,5982,0.0,0.309,-0.01,0.01,0.6178
+quick,QB,8298,-0.48,0.999,-0.79,-0.18,0.003
+quick,RB,10100,-0.0,0.639,-0.0,0.0,0.7228
+quick,WR,11064,-0.0,0.941,-0.0,0.0,0.118
+quick,TE,4328,0.02,0.135,-0.02,0.06,0.2694
+sim,all rows,15132,-1.47,1.0,-2.31,-0.64,0.0015
+sim,changed rows,611,-8.89,0.996,-14.83,-2.18,0.0095
+sim,posted DraftKings line,13067,-2.04,1.0,-3.05,-1.09,0.0005
+sim,pass_att,1072,-5.0,1.0,-7.94,-2.14,0.001
+sim,pass_yds,1072,-3.77,0.999,-6.07,-1.55,0.002
+sim,rec,4492,0.0,0.0,0.0,0.0,1.0
+sim,rec_yds,4492,0.0,0.0,0.0,0.0,1.0
+sim,rush_att,2002,-0.01,0.526,-0.26,0.22,0.9473
+sim,rush_yds,2002,-0.02,0.578,-0.17,0.14,0.8453
+sim,QB,2768,-2.25,0.996,-3.94,-0.57,0.008
+sim,RB,4940,0.0,0.0,0.0,0.0,1.0
+sim,WR,5354,0.0,0.0,0.0,0.0,1.0
+sim,TE,2070,0.0,0.0,0.0,0.0,1.0
+tabpfn_T-props-1,all rows,6348,-0.09,0.902,-0.24,0.04,0.1955
+tabpfn_T-props-1,changed rows,104,-5.87,1.0,-10.32,-2.18,0.0015
+tabpfn_T-props-1,posted DraftKings line,5154,-0.04,0.686,-0.2,0.1,0.6283
+tabpfn_T-props-1,pass_att,1115,-0.08,0.7,-0.4,0.21,0.6003
+tabpfn_T-props-1,pass_yds,1115,-0.21,0.919,-0.52,0.07,0.163
+tabpfn_T-props-1,rush_att,2059,-0.03,0.95,-0.07,0.01,0.1015
+tabpfn_T-props-1,rush_yds,2059,-0.04,0.963,-0.09,0.0,0.075
+tabpfn_T-props-1,QB,2876,-0.15,0.956,-0.33,0.02,0.088
+tabpfn_T-props-1,RB,3456,-0.02,0.976,-0.05,-0.0,0.049
+tabpfn_T-props-1,TE,16,0.67,0.101,-0.35,1.45,0.2024
+tabpfn_T-props-2,all rows,5938,-0.47,1.0,-0.75,-0.2,0.0015
+tabpfn_T-props-2,changed rows,210,-6.03,1.0,-8.84,-3.31,0.0005
+tabpfn_T-props-2,posted DraftKings line,4849,-0.2,0.897,-0.54,0.1,0.2054
+tabpfn_T-props-2,pass_att,1051,-0.91,0.999,-1.52,-0.3,0.0025
+tabpfn_T-props-2,pass_yds,1051,-0.9,1.0,-1.43,-0.39,0.001
+tabpfn_T-props-2,rush_att,1918,-0.06,0.97,-0.12,0.0,0.06
+tabpfn_T-props-2,rush_yds,1918,-0.02,0.693,-0.09,0.05,0.6153
+tabpfn_T-props-2,QB,2716,-0.5,0.999,-0.79,-0.21,0.002
+tabpfn_T-props-2,RB,3206,-0.03,0.913,-0.07,0.01,0.1745
+tabpfn_T-props-2,TE,16,-0.82,0.999,-1.33,-0.28,0.002
+first_run engine_A-1.0,all rows,15622,0.08,0.042,-0.01,0.19,0.0845
+first_run engine_A-1.0,changed rows,178,0.44,0.35,-1.92,3.11,0.7013
+first_run engine_A-1.0,posted DraftKings line,13314,0.01,0.46,-0.07,0.1,0.9193
+first_run engine_A-1.0,pass_att,1115,0.32,0.013,0.03,0.68,0.0265
+first_run engine_A-1.0,pass_yds,1115,0.19,0.064,-0.05,0.48,0.1285
+first_run engine_A-1.0,rec,4637,-0.0,0.639,-0.01,0.0,0.7228
+first_run engine_A-1.0,rec_yds,4637,-0.0,0.65,-0.01,0.01,0.6993
+first_run engine_A-1.0,rush_att,2059,-0.02,0.914,-0.05,0.0,0.1715
+first_run engine_A-1.0,rush_yds,2059,-0.01,0.867,-0.05,0.01,0.2664
+first_run engine_A-1.0,QB,2876,0.05,0.295,-0.15,0.26,0.5904
+first_run engine_A-1.0,RB,5050,0.0,0.42,-0.01,0.01,0.8408
+first_run engine_A-1.0,WR,5532,-0.0,0.726,-0.01,0.0,0.5489
+first_run engine_A-1.0,TE,2164,-0.0,0.507,-0.01,0.01,0.9868
+first_run engine_B-1.1,all rows,15622,-0.5,1.0,-0.66,-0.33,0.0005
+first_run engine_B-1.1,changed rows,324,-5.04,0.965,-10.6,0.45,0.071
+first_run engine_B-1.1,posted DraftKings line,13314,-0.37,1.0,-0.59,-0.17,0.0005
+first_run engine_B-1.1,pass_att,1115,-2.16,1.0,-2.81,-1.48,0.0005
+first_run engine_B-1.1,pass_yds,1115,-0.83,1.0,-1.26,-0.4,0.001
+first_run engine_B-1.1,rec,4637,0.0,0.0,0.0,0.0,1.0
+first_run engine_B-1.1,rec_yds,4637,0.0,0.0,0.0,0.0,1.0
+first_run engine_B-1.1,rush_att,2059,-0.01,0.616,-0.12,0.12,0.7683
+first_run engine_B-1.1,rush_yds,2059,0.02,0.39,-0.07,0.13,0.7793
+first_run engine_B-1.1,QB,2876,-0.88,0.996,-1.41,-0.31,0.008
+first_run engine_B-1.1,RB,5050,0.02,0.017,0.0,0.03,0.034
+first_run engine_B-1.1,WR,5532,0.0,0.0,0.0,0.0,1.0
+first_run engine_B-1.1,TE,2164,0.17,0.013,0.02,0.32,0.027
+first_run quick,all rows,33790,-0.91,1.0,-1.16,-0.66,0.0005
+first_run quick,changed rows,1080,-6.54,1.0,-9.1,-4.26,0.0005
+first_run quick,posted DraftKings line,22667,-0.62,1.0,-0.95,-0.33,0.0005
+first_run quick,long_cmp,1115,-1.18,1.0,-1.89,-0.53,0.0005
+first_run quick,long_rec,4637,0.0,0.0,0.0,0.0,1.0
+first_run quick,long_rush,2059,-0.0,0.507,-0.04,0.04,0.9863
+first_run quick,pass_att,1115,-3.43,1.0,-4.3,-2.5,0.0005
+first_run quick,pass_cmp,1115,-3.53,1.0,-4.45,-2.58,0.0005
+first_run quick,pass_int,1115,-0.41,1.0,-0.66,-0.18,0.0005
+first_run quick,pass_rush_yds,316,-1.62,1.0,-2.76,-0.63,0.0005
+first_run quick,pass_td,1115,-0.73,1.0,-1.09,-0.36,0.0005
+first_run quick,pass_yds,1115,-2.78,1.0,-3.67,-1.88,0.0005
+first_run quick,rec,4637,0.0,0.0,0.0,0.0,1.0
+first_run quick,rec_yds,4637,0.0,0.0,0.0,0.0,1.0
+first_run quick,rush_att,2059,-0.0,0.543,-0.02,0.02,0.9148
+first_run quick,rush_rec_yds,714,0.0,0.0,0.0,0.0,1.0
+first_run quick,rush_yds,2059,-0.0,0.596,-0.03,0.02,0.8088
+first_run quick,tds,5982,-0.0,0.814,-0.01,0.0,0.3719
+first_run quick,QB,8298,-1.25,1.0,-1.61,-0.9,0.0005
+first_run quick,RB,10100,0.0,0.43,-0.0,0.0,0.8613
+first_run quick,WR,11064,0.0,0.295,-0.0,0.0,0.5904
+first_run quick,TE,4328,0.01,0.385,-0.06,0.07,0.7693

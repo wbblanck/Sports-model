@@ -525,12 +525,17 @@ def allmodels(c: Ctx) -> str:
     else:
         words = (f'<p>Forecasts saved {at(man["saved_utc"])}. Injury news after that is not in them, and outdoor games are entered as dry and without wind. In weeks 5 to 15, missing wind left the 35 Market Hawk models about 5% too low on passing touchdowns outdoors, and under 2% off on every other stat here.</p>'
                  "<p>These 35 are their first versions. This week has no forecasts from the retrained ones.</p>")
+    if "depthfix" in man:
+        out = ", ".join(f'{x["name"]} ({F.FIX.get(x["team"], x["team"])})' for x in man["depthfix"]["starters"]) or "none"
+        words += (f'<p>Where a starting quarterback is ruled out, the 35 quick Market Hawk models count the next one up as the starter, and so do B-1.2, CatBoost and R-props-1 '
+                  f'for passing and rushing attempts and yards (this week: {esc(out)}). Their other numbers, and every other model, do not.</p>')
     if extra_in:
         # named, so nothing is left out of the second view without saying so
         without = [m for m in (*HAWK, *SLOW, *OWN) if m in here and m not in set(extra_in["fc"]["model"].unique().to_list())]
         words += (f'<p>Inputs, "Depth + red zone": the same models given 22 more inputs about how deep a player is thrown to and his work near the goal line, saved {at(extra_in["saved_utc"])}. '
                   "Untested for betting. In a test on 2024 and 2025 games, 26 of 39 models got slightly more accurate with them, and none then did better than always taking the under against DraftKings' lines."
                   + (" In that view the Market Hawk models are the first versions with the new inputs, not the retrained ones." if new else "")
+                  + (" The depth chart fix above is not in that view." if "depthfix" in man else "")
                   + (f' Not in that view: {", ".join(without)}.' if without else "") + "</p>")
     head = U.acc(f"{len(here)} models", f'Week {man["week"]} player props', words
                  + '<p>Each figure is the model\'s own line: the number it thinks the player is as likely to go over as under. Touchdowns and interceptions show a chance instead.</p><p>Squares pile up where models agree, and each row runs from its own lowest model to its highest. Open a player for every model by name.</p>')

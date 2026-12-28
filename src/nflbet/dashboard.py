@@ -8,6 +8,7 @@ and the pass rule, which are quoted from docs/simulator_confirm.md.
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import html
 import json
 import math
@@ -2163,6 +2164,17 @@ def model_forecasts(folder: Path) -> tuple[pl.DataFrame, dict | None]:
         new, more = pl.read_parquet(dirs[-1] / "retrained.parquet"), _json(dirs[-1] / "retrained.json")
         fc = pl.concat([fc.filter(~pl.col("model").is_in(new["model"].unique().to_list())), new.select(fc.columns)])
         man = man | {"models": sorted({*man["models"], *more["models"]}), "retrained": more}
+    rec = _json(dirs[-1] / "depthfix.json") if (dirs[-1] / "depthfix.parquet").exists() else None
+    same = lambda n, sha: (dirs[-1] / n).exists() and hashlib.sha256((dirs[-1] / n).read_bytes()).hexdigest() == sha
+    if rec and not all(same(n, sha) for n, sha in rec["beside"].items()):
+        print(f"depth chart fix skipped: {dirs[-1].name} was saved again after it was made")
+    elif rec:
+        # scripts/depth_fix_week.py: the models tested with the depth chart fix, a ruled-out quarterback's replacement counted as the starter.
+        # Their lines take the place of the saved ones player by player; every other model and file stays as saved.
+        fix = pl.read_parquet(dirs[-1] / "depthfix.parquet").select(fc.columns)
+        who = ["market", "game_id", "player_id", "model"]
+        fc = pl.concat([fc.join(fix.select(who), on=who, how="anti"), fix])
+        man = man | {"depthfix": rec}
     if (dirs[-1] / "newinputs.parquet").exists():
         # scripts/newinputs_week.py: TabFM, shown with the rest, and a second view of the models with 22 more inputs, under their own names
         x, rec = pl.read_parquet(dirs[-1] / "newinputs.parquet"), _json(dirs[-1] / "newinputs.json")
