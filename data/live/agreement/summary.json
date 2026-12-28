@@ -1,9 +1,9 @@
 {
- "rows": 16899,
+ "rows": 16903,
  "unmatched_outliers": 0,
  "phases": {
   "sample": {
-   "rows": 12251,
+   "rows": 12255,
    "with_close": 0,
    "weeks": [
     13,
@@ -404,17 +404,17 @@
      "n": 5533,
      "n_src": 1,
      "win": 2479,
-     "loss": 3021,
+     "loss": 3030,
      "push": 0,
-     "void": 33,
+     "void": 24,
      "pending": 0,
      "legs": {
       "A": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 5500,
-       "roi": -0.09308047778602759
+       "roi_n": 5509,
+       "roi": -0.09456210343495221
       }
      }
     },
@@ -422,37 +422,37 @@
      "label": "B",
      "n": 2305,
      "n_src": 1,
-     "win": 948,
+     "win": 951,
      "loss": 1341,
      "push": 0,
-     "void": 16,
+     "void": 13,
      "pending": 0,
      "legs": {
       "B": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 2289,
-       "roi": -0.11230742195052174
+       "roi_n": 2292,
+       "roi": -0.11104136362910118
       }
      }
     },
     {
      "label": "M",
-     "n": 319,
+     "n": 323,
      "n_src": 1,
-     "win": 191,
-     "loss": 106,
+     "win": 200,
+     "loss": 109,
      "push": 0,
-     "void": 10,
-     "pending": 12,
+     "void": 6,
+     "pending": 8,
      "legs": {
       "M": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 297,
-       "roi": 0.0948815191060438
+       "roi_n": 309,
+       "roi": 0.10145715062463108
       }
      }
     },
@@ -917,17 +917,17 @@
      "n": 451,
      "n_src": 1,
      "win": 227,
-     "loss": 206,
+     "loss": 207,
      "push": 0,
-     "void": 18,
+     "void": 17,
      "pending": 0,
      "legs": {
       "A": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 433,
-       "roi": -0.04078994340754249
+       "roi_n": 434,
+       "roi": -0.043000104828262435
       }
      }
     },
@@ -1058,6 +1058,6 @@
   "family": [],
   "any_pass": false
  },
- "built_utc": "2026-12-28T04:03:37Z",
+ "built_utc": "2026-12-28T17:42:31Z",
  "graded": true
 }
