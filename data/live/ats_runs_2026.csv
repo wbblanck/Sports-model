@@ -1375,3 +1375,4 @@ game_id,game,start_time,home,away,fair,consensus,exchange,n_exchanges,side,side_
 2026_16_SF_KC,KC|SF,2026-12-27T21:25:00.000Z,KC,SF,-1.41,-2.5,-2.5,6,KC,true,FanDuel,-2.5,-100.0,1.09,false,0.26,true,"",No Value,-2.5,-2.5,-2.5,-2.5,-2.5,2026-12-27T17:24:23Z,16
 2026_16_JAX_DAL,DAL|JAX,2026-12-28T01:20:00.000Z,DAL,JAX,-6.13,-3.5,-3.5,6,JAX,false,DraftKings,-3.0,-118.0,3.13,false,0.73,true,"",Monitor,-3.0,-3.5,-3.5,-3.0,-3.0,2026-12-27T17:24:23Z,16
 2026_16_NYG_DET,DET|NYG,2026-12-29T01:15:00.000Z,DET,NYG,4.64,6.0,6.25,6,NYG,false,DraftKings,6.0,-108.0,1.36,false,0.32,false,"",No Value,6.0,5.5,6.0,6.0,6.0,2026-12-27T17:24:23Z,16
+2026_16_NYG_DET,DET|NYG,2026-12-29T01:15:00.000Z,DET,NYG,4.64,6.5,6.5,6,NYG,false,DraftKings,6.5,-105.0,1.86,false,0.44,true,"",Monitor,6.5,6.5,6.5,6.5,6.5,2026-12-28T03:54:25Z,16
