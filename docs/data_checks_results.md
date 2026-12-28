@@ -15,62 +15,79 @@ Nothing here is a betting hypothesis, and no model, frozen test or record was ch
 
 ## Check 1: does any input know the result?
 
-383 game inputs (766 tests, spreads and totals) and 673 prop inputs (13,532 tests, 15 prop markets) were tested.
-27 flags: 2 game, 25 prop.
+863 game inputs (1,726 tests, spreads and totals) and 1,100 prop inputs (21,443 tests, 12 prop markets) were tested.
+64 flags: 2 game, 62 prop.
 
-| Flag | Where | t | Verdict |
-|---|---|---|---|
-| `wx_wind`, two versions of the Market Hawk game table | game totals, r = -0.07 and -0.08 | -5.1, -5.5 | uses later information |
-| Engine B-1.1 `active_share` (passing attempts) | pass_att (both measures), pass_cmp, pass_yds, pass_rush_yds | -4.1 to -5.3 | uses later information |
-| 12 Engine A passing-history inputs, 4 player-simulator inputs, 2 long-completion history inputs | rush_rec_yds, rec_yds (over chance) | 4.0 to 15.3 | built from earlier information only |
-| `log_attempts_pg_std_missing` (B-1.1) | rush_att, actual minus line | 4.1 | built from earlier information only |
-| Market Hawk `own_pa_std` | pass_att, actual minus line | -4.1 | built from earlier information only |
+| Flags | Inputs | Where | t | Verdict |
+|---|---|---|---|---|
+| 2 | `wx_wind` in two versions of the Market Hawk game table | game totals, r = -0.07 and -0.08 | -5.1, -5.5 | uses later information |
+| 5 | Engine B-1.1 `active_share` (passing attempts) | pass_att (both measures), pass_cmp, pass_yds, pass_rush_yds | -4.1 to -5.3 | uses later information |
+| 40 | passing-history inputs (engine features, player simulator, projection, `tft_v1` games) | rush_rec_yds, over chance | 4.0 to 15.3 | built from earlier information only |
+| 10 | past passing, long-completion and rushing-plus-receiving inputs | rec_yds, r of 0.02 to 0.04 either way | 4.0 to 4.6 | built from earlier information only |
+| 3 | one quarterback rushing number from two games back, under three names | pass_int, over chance | -4.1 to -4.2 | built from earlier information only |
+| 4 | `log_attempts_pg_std_missing` (B-1.1); Market Hawk `own_pa_std`; `tft_v1` pass-plus-rush yards 14 games back and passing touchdowns 15 games back | rush_att, pass_att, pass_td, rush_yds | 4.1 to 4.8 either way | built from earlier information only |
 
-Holm-adjusted p is under 0.05 for: both wind flags; `active_share` on pass_att and pass_cmp (actual minus line); and,
-on rush_rec_yds, `p_attempts_std`, `p_attempts_w5`, `p_attempts_w8`, `p_completions_std`, `p_passing_yards_std` and the
-player simulator's `att_share` and `p_attempts`. The other flags are above 0.05 after correction.
+**All 40 rush_rec_yds flags come from one row**, a 6.5 line on a player listed as a quarterback (2025_17_NO_TEN). Without
+it none reaches |t| 4. The clustered standard error cannot handle one row that extreme, so their t values and Holm p
+values mean nothing.
 
-**Wind.** Training and backtests read the wind recorded at the game; a live week reads a forecast. Market Hawk's
-`features/weather.py` says so, and says test rows using recorded weather are optimistic. The correlation by itself
-cannot separate that from the closing total really missing wind.
+Holm-adjusted p is under 0.05 for 30 flags: 25 of those rush_rec_yds ones, both wind flags, `active_share` on pass_att and
+pass_cmp (actual minus line), and passing touchdowns 15 games back on rush_yds.
 
-**`active_share`.** It is built from who played. Changing whether one quarterback is recorded as playing moves 158 of 335
-values. Engine B-1.2 (2026-12) replaced it with a share over listed players, and B-1.2's version is not flagged. B-1.1 is
-still the version in Test M and the agreement tracker's B flag.
+### Inputs that use later information
 
-**What the history flags rest on** (looked at after the results, not part of the rules):
-- All 25 prop flags remain when each season's average is removed first.
-- The largest ones on rush_rec_yds come from one row, a line on a player listed as a quarterback. Without it the
-  attempts and attempt-share flags fall to |t| 1.1 to 2.1; three completion and passing-yard inputs stay at 3.2 to 3.5.
-- The rec_yds ones stay at |t| 4.2 to 4.6 without quarterback rows, with r about 0.04.
+| Input | How it was checked | Flagged |
+|---|---|---|
+| Recorded wind in the Market Hawk game table | code: training reads the wind at the game, a live week reads a forecast | yes |
+| `active_share` in Engine B-1.1 | changing who is recorded as playing moves 158 of 335 values | yes |
+| `o_*` (opponent factor) in the player projection | scrambling later results moves earlier values | no |
+| `team_factor` in the player projection | scrambling later results and lines moves earlier values | no |
+| Recorded weather in the simulator and player tables | code: read at the game | no (largest: simulator wind on totals, t = -3.5) |
+| The recorded starting quarterback's number | code: the starter is known after the game | no |
+| `log_expected` in B-1.1 | documented as built from who played | no (largest 3.96) |
 
-**Rebuild.** The rebuilt Engine A feature table matches the saved one (22,560 rows, 0 differ). Scrambling later results at
-three cut dates moved 0 earlier rows for the engine features, the history inputs, the player simulator and Market Hawk's
-points-against input, while later rows did move.
+- **Wind.** Market Hawk's `features/weather.py` says test rows using recorded weather are optimistic. The flag by itself
+  cannot separate that from the closing total really missing wind.
+- **`active_share`.** Engine B-1.2 (2026-12) replaced it with a share over listed players, and B-1.2's version is not
+  flagged. B-1.1 is still the version in Test M and the agreement tracker's B flag.
+- **`o_*` and `team_factor`.** The first divides by a league average over every loaded game, the second by the whole
+  season's average implied points. A live week has no later games, so this concerns backtests on past seasons. Its size on
+  any past result was not measured. S1's live tracker and the edge audit's projection models use this code.
+
+**Rebuild.** For the flagged history inputs, scrambling later results at three or four cut dates moved 0 earlier values:
+the 17 engine passing-history columns, the long-completion history column, the player simulator, the projection's `u_*`,
+the `tft_v1` games and Market Hawk's points-against input, while later values did move. The 17 rebuilt columns and the
+history column match the saved table for 2023 to 2025 (0 rows differ). 2026 engine rows were not rebuilt.
+
+**Other looks** (after the results, not part of the rules): 61 of the 62 prop flags stay at |t| 4 or more when each
+season's average is removed first.
 
 ### Can the check find a leak?
 
 - **Planted leaks** (a last-5 average that includes the current game) were flagged for the spread (t = 26.9) and for
   every prop market that could be tested (t = 6.7 to 34.5). No leak was planted for game totals.
-- **Known case:** B-1.1's `active_share` was flagged for passing attempts but not for carries or targets (largest |t| 1.7
-  and 1.2), and `log_expected`, also built from who played, was not flagged (largest |t| 3.96). So **no flag does not mean
-  no leak**.
-- **Smallest correlation flaggable 80% of the time** (middle input of each set): game 0.074 to 0.075; props 0.036 (touchdowns)
-  to 0.13 (interceptions).
+- **It misses real ones.** The last five rows of the table above read later information and were not flagged. So **no
+  flag does not mean no leak**.
+- **Smallest correlation flaggable 80% of the time** (middle input of each set): game 0.073 to 0.074; props 0.038
+  (touchdowns) to 0.13 (interceptions).
 
 ### Not tested
 
 - 52 inputs never varied enough to test: constants (`dproe` is set to 0 in the simulator's team factors), missing-value
   and position flags, and game counts that are the same on nearly every row.
 - Longest completion, longest reception and longest rush props have 4, 23 and 8 rows.
-- Market Hawk's 2025 season (its locked holdout) was left out of the two Market Hawk game tables (Amendment 1).
+- Market Hawk's 2025 season (its locked holdout) was left out of its game tables and team sequences (Amendment 1).
 - Market Hawk research's 2026 day-ahead forecast weather is not committed, so it could not be rebuilt.
 - The research features' quarterback ratings were rebuilt with their frozen settings; the original file is not saved.
 
-### Changed after the first look
+### Where this departs from the rules
 
-The first run treated every alternate line as its own prop (138 flags, mostly season-mix effects). The rules say "the
-consensus line", so each prop now uses one line: the one most venues priced, then the fair chance closest to 0.5.
+- The first run treated every alternate line as its own prop (138 flags, mostly season-mix effects). The rules say "the
+  consensus line", so each prop now uses one line: the one most venues priced, then the fair chance closest to 0.5.
+- The reviewer found missed inputs (Amendment 2). They added 37 flags and changed none of the first 27.
+- 2023 to 2025 prop quotes carry no time, so "last price before kickoff" can only be enforced for 2026.
+- Touchdown prices drop the book-weeks found earlier to be another bet's prices (`edge_td_test.WRONG_PRICES`).
+- The wind and recorded-weather verdicts come from reading the code; changing results would not move a weather reading.
 
 ## Check 2: does the simulator read play-by-play the way box scores do?
 
@@ -92,7 +109,9 @@ totals within 0.1%.
 | punts | 98.21% | fail | ESPN does not count a blocked punt as a punt 191; unknown 2 |
 | fumbles lost | 91.80% | fail | our reading 884; records differ 7; unknown 1 |
 
-ESPN has no kicking table for 130 team-games and no punting table for 111; those are not counted as equal or unequal.
+ESPN gives no kicking total for 130 team-games and no punting total for 111; those are not counted as equal or unequal.
+We count none in all but 1 (kicking: 2023_15_NYJ_MIA, MIA) and 6 (punts: 2008_07_MIN_CHI MIN, 2009_04_TB_WAS TB,
+2021_11_PIT_LAC LAC, 2022_02_ATL_LA LA, 2023_15_NYJ_MIA both teams) of them.
 
 **Our reading rules, by cause** (54 team-games, leaving fumbles and points aside):
 1. A play that counted, with a penalty added after it, is labelled `no_play` in nflverse, and the simulator drops it.
@@ -116,5 +135,5 @@ simulator already ignores them.
 ## Rerun
 
 `scripts/data_checks_mh_inputs.py`, `data_checks_game_inputs.py`, `data_checks_prop_inputs.py`, `data_checks_leak.py`,
-`data_checks_rebuild.py` and `data_checks_mh_qb_table.py` and `data_checks_boxscore.py`; the statistics are in `src/nflbet/audit/datachecks.py`
+`data_checks_extra_inputs.py`, `data_checks_rebuild.py`, `data_checks_mh_qb_table.py` and `data_checks_boxscore.py`; the statistics are in `src/nflbet/audit/datachecks.py`
 (`tests/test_data_checks.py`). Each script's docstring lists the files it needs.

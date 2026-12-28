@@ -13,6 +13,7 @@ import sys
 import numpy as np
 import polars as pl
 
+import data_checks_extra_inputs
 import engine_feature_check as FC
 from nflbet.engine.challenger import design as D
 from nflbet.engine.features import build as B, facts as F
@@ -53,6 +54,11 @@ def engine_and_history() -> dict:
            "history": {"cuts": {}}, "active_share": {}}
     hist = frame.select("player_id", "game_id", "season", "kickoff", "played", "y_long_cmp")
     h0 = B._windows(hist, ["player_id"], ["y_long_cmp"], "h_")
+    saved = pl.read_parquet(f"{AUDIT}/frame.parquet")             # every saved season, so no window is cut short
+    full = B._windows(saved.select(hist.columns), ["player_id"], ["y_long_cmp"], "h_")
+    past = moved(saved.filter(pl.col("season") >= 2023).select("player_id", "game_id", "h_y_long_cmp_w8"), full, ["player_id", "game_id"],
+                 ["h_y_long_cmp_w8"], pl.lit(True))
+    out["history"]["rows_differing_from_the_saved_column"] = past["moved"]
     rng = np.random.default_rng(1)
     for cut in CUTS:
         late = set(games.filter(pl.col("kickoff") >= cut)["game_id"])
@@ -88,6 +94,48 @@ def player_sim() -> dict:
     return {"cuts": out}
 
 
+def extra() -> dict:
+    """Amendment 2's inputs: the projection's u_, o_ and team_factor, and the player sequences of tft_v1."""
+    import nflreadpy as nfl
+
+    from nflbet.props import player_proj as PP
+    from nflbet.props.core import STAT
+
+    data_checks_extra_inputs.stub_torch()
+    import allmodels_tft as T
+
+    seasons = list(range(2022, 2027))
+    st, imp = PP.stats(seasons), PP.implied_points(seasons)
+    base = PP.features(st, imp)
+    groups = {"u": [f"u_{m}" for m in STAT], "o": [f"o_{m}" for m in STAT], "team_factor": ["team_factor"]}
+    pw = st.select("player_id", "season", "week", "t", "rec_yds")
+    rows = pw.select("player_id", "season", "week", "t")
+
+    def sequences(history: pl.DataFrame) -> np.ndarray:
+        h = history.with_columns([pl.lit(0.0).alias(c) for c in (*T.USAGE, "tds", "home")], stat=pl.col("rec_yds").cast(pl.Float64))
+        h = h.with_columns([pl.col("stat").alias(c) for c in T.USAGE])         # every past column carries the scrambled number
+        return T.sequences(h, rows)[0]
+
+    seq0 = sequences(pw)
+    rng = np.random.default_rng(4)
+    out = {k: {"cuts": {}} for k in (*groups, "tft_v1")}
+    for cut in (202311, 202406, 202511, 202608):
+        late = pl.col("t") >= cut
+        noisy = st.with_columns([pl.when(late).then(pl.Series(rng.integers(0, 80, st.height))).otherwise(pl.col(m)).alias(m) for m in STAT])
+        lines = imp.with_columns(pl.when(pl.col("season") * 100 + pl.col("week") >= cut)
+                                 .then(pl.Series(rng.uniform(10, 35, imp.height))).otherwise(pl.col("imp")).alias("imp"))
+        lines = lines.with_columns((pl.col("imp") / pl.col("imp").mean().over("season")).alias("team_factor"))
+        new = PP.features(noisy, lines)
+        for k, cols in groups.items():
+            out[k]["cuts"][str(cut)] = moved(base, new, ["player_id", "t"], cols, pl.col("t") <= cut)
+        seq = sequences(noisy.select("player_id", "season", "week", "t", "rec_yds"))
+        differs = (seq != seq0).any(axis=(1, 2))
+        upto = rows["t"].to_numpy() <= cut
+        out["tft_v1"]["cuts"][str(cut)] = {"rows_up_to_cut": int(upto.sum()), "moved": int((differs & upto).sum()),
+                                           "later_rows_moved": int((differs & ~upto).sum())}
+    return out
+
+
 def market_hawk(repo: str) -> dict:
     sys.path.insert(0, f"{repo}/src")
     import pandas as pd
@@ -113,7 +161,7 @@ def market_hawk(repo: str) -> dict:
 
 
 def main(repo: str, out_path: str) -> None:
-    res = {**engine_and_history(), "player_sim": player_sim(), "market_hawk_points_against": market_hawk(repo)}
+    res = {**engine_and_history(), "player_sim": player_sim(), "market_hawk_points_against": market_hawk(repo), "amendment_2": extra()}
     with open(out_path, "w") as f:
         json.dump(res, f, indent=1)
     print(json.dumps(res, indent=1))

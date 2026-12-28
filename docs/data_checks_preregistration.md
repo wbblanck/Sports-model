@@ -71,3 +71,11 @@ flagged (`tests/test_data_checks.py`). A fresh reviewer checks the finished resu
 Market Hawk's 2025 season is its locked holdout (`config/holdout/nfl_games_2025_v1.json`). Its game tables (G-A, G-B)
 are therefore checked against game results on every season except 2025. Adding 2025 needs Will's yes and a logged
 holdout read. Prop tables keep 2025: Will allowed finished 2025 games as player-model inputs on 2026-12-22.
+
+## Amendment 2 (2026-12-28, after the first results)
+
+The reviewer found inputs the first run left out. They are added with the same statistic, flag bar and verdict rule, and
+Holm is recomputed over each whole family. The first run's 27 flags are unchanged by it.
+- **P-F** (prop): `nflbet.props.player_proj`'s `u_*`, `o_*` and `team_factor`; the last 16 games `tft_v1` reads; the game
+  simulator's quarterback number.
+- **G-E** (game): the last 16 games Market Hawk's research TFT reads for each team (2025 left out, as in Amendment 1).

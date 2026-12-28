@@ -1,6 +1,6 @@
 """Check 1 of docs/data_checks_preregistration.md: does any pre-game input line up with what the closing line missed?
 
-    PYTHONPATH=src python scripts/data_checks_leak.py <nflverse dir> <G-B.parquet> <qb_mkt.parquet> <G-C/D.parquet> <props.parquet> <out dir>
+    PYTHONPATH=src python scripts/data_checks_leak.py <nflverse dir> <G-B.parquet> <qb_mkt.parquet> <G-C/D.parquet> <props.parquet> <extra inputs dir> <out dir>
 
 Writes <out dir>/tests.parquet (every test) and <out dir>/summary.json (flags, power, controls)."""
 from __future__ import annotations
@@ -44,7 +44,7 @@ def game_rows(d: str) -> pl.DataFrame:
                     pl.col("result").cast(pl.Float64).alias("margin")).sort("season", "week", "game_id")
 
 
-def game_tables(g_b: str, qb: str, g_cd: str) -> list[tuple[str, pl.DataFrame, bool]]:
+def game_tables(g_b: str, qb: str, g_cd: str, extra: str) -> list[tuple[str, pl.DataFrame, bool]]:
     """(table, frame keyed by game_id, is a Market Hawk table)."""
     a = pl.read_parquet(GAME_TABLE)
     a = a.select("game_id", *[pl.col(c).alias(f"G-A:game_table:{c}") for c in numeric(a)])
@@ -58,13 +58,15 @@ def game_tables(g_b: str, qb: str, g_cd: str) -> list[tuple[str, pl.DataFrame, b
     q = q.select("game_id", *[pl.col(c).alias(f"G-B:qb_market:{c}") for c in numeric(q)])
     cd = pl.read_parquet(g_cd)
     cd = cd.select("game_id", *[pl.col(c).alias(("G-C:" + c[2:]) if c.startswith("C:") else ("G-D:" + c[2:])) for c in numeric(cd)])
-    return [("G-A", a, True), ("G-A first version", first, True), ("G-B", b, True), ("G-B quarterback", q, True), ("G-C/D", cd, False)]
+    e = pl.read_parquet(f"{extra}/game_extra.parquet")            # Market Hawk's team sequences (amendment 2)
+    return [("G-A", a, True), ("G-A first version", first, True), ("G-B", b, True), ("G-B quarterback", q, True), ("G-C/D", cd, False),
+            ("G-E", e, True)]
 
 
-def game_tests(d: str, g_b: str, qb: str, g_cd: str) -> list[dict]:
+def game_tests(d: str, g_b: str, qb: str, g_cd: str, extra: str) -> list[dict]:
     games, out = game_rows(d), []
     cluster = arr(games["season"]) * 100 + arr(games["week"])
-    for _, table, mh in game_tables(g_b, qb, g_cd):
+    for _, table, mh in game_tables(g_b, qb, g_cd, extra):
         rows = games.join(table.unique("game_id", keep="first", maintain_order=True), on="game_id", how="left", maintain_order="left")
         assert rows.height == games.height
         allowed = arr(rows["season"]) != HOLDOUT if mh else np.ones(rows.height, bool)
@@ -170,12 +172,14 @@ def prop_planted(rows: pl.DataFrame, frame: pl.DataFrame) -> list[dict]:
     return out
 
 
-def main(d: str, g_b: str, qb: str, g_cd: str, props: str, out_dir: str) -> None:
+def main(d: str, g_b: str, qb: str, g_cd: str, props: str, extra: str, out_dir: str) -> None:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     frame = pl.read_parquet(f"{AUDIT}/frame.parquet")
     rows = prop_rows(frame, pl.read_parquet(f"{props}.td_yes"))
-    tests = game_tests(d, g_b, qb, g_cd) + prop_tests(rows, pl.read_parquet(props))
+    more = pl.read_parquet(f"{extra}/prop_extra.parquet")
+    inputs = pl.read_parquet(props).join(more.drop("season", "week"), on=["game_id", "player_id"], how="left", maintain_order="left")
+    tests = game_tests(d, g_b, qb, g_cd, extra) + prop_tests(rows, inputs)
     t = pl.DataFrame(tests, infer_schema_length=None)
     parts = []
     for family in ("game", "prop"):

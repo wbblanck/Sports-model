@@ -263,6 +263,8 @@ def main(d: str, cache: str, out_path: str) -> None:
            "by_season": {s: summarise([r for r in rows if r["season"] == s]) for s in sorted({r["season"] for r in rows})},
            "differences": [{"game_id": r["game_id"], "team": r["team"], "stat": s, "ours": r["ours"][s], "official": r["official"][s]}
                            for r in rows for s in STATS if r["official"].get(s) is not None and r["ours"][s] != r["official"][s]]}
+    res["not_supplied_by_espn"] = [{"game_id": r["game_id"], "team": r["team"], "stat": s, "ours": r["ours"][s]}       # listed, not passed
+                                   for r in rows for s in STATS if r["official"].get(s) is None]
     causes(res["differences"], d, sched)
     res["causes"] = pl.DataFrame(res["differences"]).group_by("stat", "cause").len().sort("stat", "len", descending=[False, True]).to_dicts()
     Path(out_path).write_text(json.dumps(res, indent=1))
@@ -270,6 +272,8 @@ def main(d: str, cache: str, out_path: str) -> None:
         print(s, v)
     for c in res["causes"]:
         print(c)
+    gaps = pl.DataFrame(res["not_supplied_by_espn"])
+    print("not supplied:", gaps.group_by("stat").agg(pl.len(), (pl.col("ours") != 0).sum().alias("we_count")).sort("stat").to_dicts())
     print("games", len(games), "team-games compared", len(rows), "not compared", len(missing))
 
 
