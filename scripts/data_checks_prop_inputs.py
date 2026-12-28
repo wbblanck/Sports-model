@@ -139,7 +139,25 @@ def team_side(base: pl.DataFrame, games: pl.DataFrame) -> pl.DataFrame:
     return j.select(*KEY, *cols)
 
 
-def player_sim(base: pl.DataFrame) -> pl.DataFrame:
+def blank_games(history: pl.DataFrame, base: pl.DataFrame, sched: pl.DataFrame, opp: str, groups: dict):
+    """The history builders read stat rows only, so a priced player who recorded nothing has no row and would get no value: a
+    blank decided by the outcome. Yields `history` with one empty row added per such player-game, one per player at a time, so
+    that no added row is ever inside another's window. Only the added rows' values are to be kept."""
+    g = sched.select("game_id", "home_team", "away_team")
+    want = base.join(g, on="game_id", how="left", maintain_order="left") \
+        .select("player_id", "season", "week", pl.col("position").replace_strict(groups, default=None).alias("listed"), pl.when(pl.col("is_home")).then("home_team").otherwise("away_team").alias("team"),
+                pl.when(pl.col("is_home")).then("away_team").otherwise("home_team").alias(opp)) \
+        .with_columns(pl.col("season", "week").cast(history.schema["season"]), t=(pl.col("season") * 100 + pl.col("week")))
+    want = want.with_columns(pl.col("t").cast(history.schema["t"])).join(history.select("player_id", "t"), on=["player_id", "t"], how="anti")
+    last = history.select("player_id", "t", "pos").sort("t")
+    want = want.sort("t").join_asof(last, on="t", by="player_id", strategy="backward") \
+        .with_columns(pl.col("pos").fill_null(pl.col("listed"))).drop("listed").filter(pl.col("pos").is_not_null()) \
+        .with_columns(pl.col("player_id").cum_count().over("player_id").alias("nth"))
+    for (n,), part in want.sort("nth").group_by("nth", maintain_order=True):
+        yield part.select("player_id", "season", "week"), pl.concat([history, part.drop("nth")], how="diagonal_relaxed").sort("t")
+
+
+def player_sim(base: pl.DataFrame, sched_full: pl.DataFrame) -> pl.DataFrame:
     seasons = list(range(2021, 2027))
     pg = SIM.player_games(seasons)
     sched = SIM.schedule_features(seasons)
@@ -149,7 +167,10 @@ def player_sim(base: pl.DataFrame) -> pl.DataFrame:
         dfac = SIM.defense_factors(pg, pos_mean, pg.filter(pl.col("season") == season - 1))
         x = SIM.inputs(pg, sched, season, pos_mean, dfac)
         cols = numeric(x, SIM_ACTUAL | {"player_id"})
-        parts.append(x.select("player_id", "season", "week", *[pl.col(c).cast(pl.Float64).alias(f"P-D:player_sim:{c}") for c in cols]))
+        keep = lambda f: f.select("player_id", "season", "week", *[pl.col(c).cast(pl.Float64).alias(f"P-D:player_sim:{c}") for c in cols])  # noqa: E731
+        parts.append(keep(x))
+        for keys, padded in blank_games(pg, base.filter(pl.col("season") == season), sched_full, "opp", SIM.POS):
+            parts.append(keep(SIM.inputs(padded, sched, season, pos_mean, dfac).join(keys, on=["player_id", "season", "week"], how="semi")))
     x = pl.concat(parts, how="diagonal_relaxed").unique(["player_id", "season", "week"])
     return base.select(*KEY, "season", "week").join(x, on=["player_id", "season", "week"], how="left").drop("season", "week")
 
@@ -192,13 +213,14 @@ def main(d: str, games_path: str, out_path: str) -> None:
     frame = pl.read_parquet(f"{AUDIT}/frame.parquet")
     b12 = pl.read_parquet(f"{AUDIT}/engine_frame_B-1.2_B-1.2.parquet")
     games = pl.read_parquet(games_path)
-    sched = pl.read_parquet(f"{d}/schedules.parquet").select("game_id", pl.col("home_team").replace(FR).alias("home"))
-    base = lines.select(*KEY, "season", "week").unique(KEY).join(frame.select(*KEY, "team"), on=KEY, how="inner") \
+    full = pl.read_parquet(f"{d}/schedules.parquet")
+    sched = full.select("game_id", pl.col("home_team").replace(FR).alias("home"))
+    base = lines.select(*KEY, "season", "week").unique(KEY).join(frame.select(*KEY, "team", "position"), on=KEY, how="inner") \
         .join(sched, on="game_id", how="left").with_columns((pl.col("team").replace(FR) == pl.col("home")).alias("is_home")) \
         .sort("season", "week", "game_id", "player_id")
     print("player-games with a line:", lines.select(KEY).unique().height, "in the feature table:", base.height)
     out = base.select(*KEY, "season", "week")
-    parts = [engine_table(frame), *derived(frame, b12), engine_a(frame), history_rates(frame), *game_side(base, games), team_side(base, games), player_sim(base)]
+    parts = [engine_table(frame), *derived(frame, b12), engine_a(frame), history_rates(frame), *game_side(base, games), team_side(base, games), player_sim(base, full)]
     for f in parts:
         out = out.join(f, on=KEY, how="left", maintain_order="left")
     out.write_parquet(out_path)

@@ -23,7 +23,7 @@ Nothing here is a betting hypothesis, and no model, frozen test or record was ch
 | 2 | `wx_wind` in two versions of the Market Hawk game table | game totals, r = -0.07 and -0.08 | -5.1, -5.5 | uses later information |
 | 5 | Engine B-1.1 `active_share` (passing attempts) | pass_att (both measures), pass_cmp, pass_yds, pass_rush_yds | -4.1 to -5.3 | uses later information |
 | 40 | passing-history inputs (engine features, player simulator, projection, `tft_v1` games) | rush_rec_yds, over chance | 4.0 to 15.3 | built from earlier information only |
-| 10 | past passing, long-completion and rushing-plus-receiving inputs | rec_yds, r of 0.02 to 0.04 either way | 4.0 to 4.6 | built from earlier information only |
+| 10 | past passing and long-completion inputs | rec_yds, over chance, r = 0.02 to 0.04 | 4.2 to 4.6 | built from earlier information only |
 | 3 | one quarterback rushing number from two games back, under three names | pass_int, over chance | -4.1 to -4.2 | built from earlier information only |
 | 4 | `log_attempts_pg_std_missing` (B-1.1); Market Hawk `own_pa_std`; `tft_v1` pass-plus-rush yards 14 games back and passing touchdowns 15 games back | rush_att, pass_att, pass_td, rush_yds | 4.1 to 4.8 either way | built from earlier information only |
 
@@ -57,10 +57,11 @@ pass_cmp (actual minus line), and passing touchdowns 15 games back on rush_yds.
 **Rebuild.** For the flagged history inputs, scrambling later results at three or four cut dates moved 0 earlier values:
 the 17 engine passing-history columns, the long-completion history column, the player simulator, the projection's `u_*`,
 the `tft_v1` games and Market Hawk's points-against input, while later values did move. The 17 rebuilt columns and the
-history column match the saved table for 2023 to 2025 (0 rows differ). 2026 engine rows were not rebuilt.
+history column match the saved table for 2023 to 2025 (0 rows differ). Not rebuilt: 2026 engine rows; Market Hawk's 2025 rows
+(532 of the 1,532 behind `own_pa_std`); and `tft_v1` was rebuilt on a stand-in history, not through the player-week builder.
 
-**Other looks** (after the results, not part of the rules): 61 of the 62 prop flags stay at |t| 4 or more when each
-season's average is removed first.
+**Other looks** (after the results, not part of the rules): all 62 prop flags stay at |t| 4 or more when each season's
+average is removed first.
 
 ### Can the check find a leak?
 
@@ -85,6 +86,9 @@ season's average is removed first.
 - The first run treated every alternate line as its own prop (138 flags, mostly season-mix effects). The rules say "the
   consensus line", so each prop now uses one line: the one most venues priced, then the fair chance closest to 0.5.
 - The reviewer found missed inputs (Amendment 2). They added 37 flags and changed none of the first 27.
+- The projection and player-simulator inputs were first blank for players who recorded nothing, because they are built
+  from stat rows. A blank decided by the outcome skews the test, so those players now get a value from their earlier games.
+  That removed one flag and added one.
 - 2023 to 2025 prop quotes carry no time, so "last price before kickoff" can only be enforced for 2026.
 - Touchdown prices drop the book-weeks found earlier to be another bet's prices (`edge_td_test.WRONG_PRICES`).
 - The wind and recorded-weather verdicts come from reading the code; changing results would not move a weather reading.

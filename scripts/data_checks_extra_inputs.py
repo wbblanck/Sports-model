@@ -18,6 +18,7 @@ from pathlib import Path
 import numpy as np
 import polars as pl
 
+from data_checks_prop_inputs import blank_games
 from nflbet.engine.data import player_week as PW
 from nflbet.gamesim.teams import FRANCHISE as FR
 from nflbet.props import player_proj as PP
@@ -34,12 +35,17 @@ def stub_torch() -> None:
     sys.modules.update({"torch": torch, "torch.nn": nn})
 
 
-def projection(base: pl.DataFrame) -> pl.DataFrame:
+def projection(base: pl.DataFrame, sched: pl.DataFrame) -> pl.DataFrame:
     seasons = list(range(2022, 2027))
-    f = PP.features(PP.stats(seasons), PP.implied_points(seasons))
+    st, imp = PP.stats(seasons), PP.implied_points(seasons)
+    f = PP.features(st, imp)
     cols = [c for c in f.columns if c.startswith(("u_", "o_"))] + ["team_factor"]
-    x = f.select("player_id", "season", "week", *[pl.col(c).cast(pl.Float64).alias(f"P-F:projection:{c}") for c in cols])
-    return base.join(x.unique(["player_id", "season", "week"]), on=["player_id", "season", "week"], how="left", maintain_order="left")
+    keep = lambda x: x.select("player_id", "season", "week", *[pl.col(c).cast(pl.Float64).alias(f"P-F:projection:{c}") for c in cols])  # noqa: E731
+    parts = [keep(f)]
+    for keys, padded in blank_games(st, base, sched, "opponent_team", PP.POS_GROUP):        # a value for players who recorded nothing too
+        parts.append(keep(PP.features(padded, imp).join(keys, on=["player_id", "season", "week"], how="semi")))
+    x = pl.concat(parts, how="vertical_relaxed").unique(["player_id", "season", "week"], keep="first", maintain_order=True)
+    return base.join(x, on=["player_id", "season", "week"], how="left", maintain_order="left")
 
 
 def player_sequences(base: pl.DataFrame, d: str) -> pl.DataFrame:
@@ -101,12 +107,13 @@ def main(d: str, g_cd: str, props: str, research: str, out_dir: str) -> None:
     stub_torch()
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    frame = pl.read_parquet("/mnt/project-files/edge_audit_2026-12-23/frame.parquet", columns=[*KEY, "team"])
-    sched = pl.read_parquet(f"{d}/schedules.parquet").select("game_id", pl.col("home_team").replace(FR).alias("home"))
+    frame = pl.read_parquet("/mnt/project-files/edge_audit_2026-12-23/frame.parquet", columns=[*KEY, "team", "position"])
+    full = pl.read_parquet(f"{d}/schedules.parquet")
+    sched = full.select("game_id", pl.col("home_team").replace(FR).alias("home"))
     base = pl.read_parquet(props, columns=[*KEY, "season", "week"]).join(frame, on=KEY, how="left", maintain_order="left") \
         .join(sched, on="game_id", how="left", maintain_order="left").with_columns((pl.col("team").replace(FR) == pl.col("home")).alias("is_home"))
-    projected = projection(base)
-    prop = pl.concat([projected.drop("team", "home", "is_home"), player_sequences(base, d), sim_qb(base, pl.read_parquet(g_cd))], how="horizontal")
+    projected = projection(base, full)
+    prop = pl.concat([projected.drop("team", "position", "home", "is_home"), player_sequences(base, d), sim_qb(base, pl.read_parquet(g_cd))], how="horizontal")
     assert prop.height == base.height
     prop.write_parquet(out / "prop_extra.parquet")
     game = team_sequences(d, Path(research))
