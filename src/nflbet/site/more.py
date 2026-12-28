@@ -514,8 +514,8 @@ def allmodels(c: Ctx) -> str:
                  "<p>These 35 are their first versions. This week has no forecasts from the retrained ones.</p>")
     if "depthfix" in man:
         out = ", ".join(f'{x["name"]} ({F.FIX.get(x["team"], x["team"])})' for x in man["depthfix"]["starters"]) or "none"
-        words += (f'<p>Where a starting quarterback is ruled out, the 35 quick Market Hawk models, B-1.2, CatBoost and R-props-1 count the next one up as the starter (this week: {esc(out)}). '
-                  "B-1.1, T-props-1, A-1.0, the simulators, the projections and the 8 slow Market Hawk models do not.</p>")
+        words += (f'<p>Where a starting quarterback is ruled out, the 35 quick Market Hawk models count the next one up as the starter, and so do B-1.2, CatBoost and R-props-1 '
+                  f'for passing and rushing attempts and yards (this week: {esc(out)}). Their other numbers, and every other model, do not.</p>')
     head = U.acc(f"{len(here)} models", f'Week {man["week"]} player props', words
                  + '<p>Each figure is the model\'s own line: the number it thinks the player is as likely to go over as under. Touchdowns and interceptions show a chance instead.</p><p>Squares pile up where models agree, and each row runs from its own lowest model to its highest. Open a player for every model by name.</p>')
     if late:

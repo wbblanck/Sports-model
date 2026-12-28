@@ -475,7 +475,10 @@ def test_depth_fix_lines_replace_only_their_own_model_player_and_market(tmp_path
     (wk / "manifest.json").write_text(json.dumps({"models": ["A-1.0", "B-1.2"]}))
     assert "depthfix" not in D.model_forecasts(tmp_path)[1]
     pl.DataFrame([row("B-1.2", 10.0), row(more.AVERAGE, 50.0)]).write_parquet(wk / "depthfix.parquet")
-    (wk / "depthfix.json").write_text(json.dumps({"starters": [{"name": "p", "team": "A"}]}))
+    sha = hashlib.sha256((wk / "forecasts.parquet").read_bytes()).hexdigest()
+    (wk / "depthfix.json").write_text(json.dumps({"starters": [{"name": "p", "team": "A"}], "beside": {"forecasts.parquet": "made from an earlier save"}}))
+    assert "depthfix" not in D.model_forecasts(tmp_path)[1]                 # a fix made from an earlier save of the week is not laid over the new one
+    (wk / "depthfix.json").write_text(json.dumps({"starters": [{"name": "p", "team": "A"}], "beside": {"forecasts.parquet": sha}}))
     fc, man = D.model_forecasts(tmp_path)
     got = {(r["model"], r["player_id"], r["market"]): r["value"] for r in fc.iter_rows(named=True)}
     assert got == {("B-1.2", "p", "pass_att"): 10.0, ("B-1.2", "q", "pass_att"): 2.0, ("B-1.2", "p", "rec"): 3.0, ("A-1.0", "p", "pass_att"): 4.0, (more.AVERAGE, "p", "pass_att"): 50.0}

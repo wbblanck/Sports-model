@@ -90,7 +90,10 @@ The depth chart fix is on that page from week 17, through `scripts/depth_fix_wee
 forecasts). It adds `depthfix.parquet` beside the saved files, which do not change, and no paper record reads it.
 
 - Fixed there: the 35 quick Market Hawk models (every prop type), and B-1.2, R-props-1 and CatBoost (passing and
-  rushing attempts and yards). Each is refitted on ranks counted the same way.
+  rushing attempts and yards). Each is refitted on past seasons with ranks counted the same way. The quick models' spread and level are still set from
+  their published past forecasts, made with the old ranks; the confirm set them from forecasts with the new ranks. On week
+  16, switching between the two (2021-2025 forecasts in both) moved the mean chance of the 35 models by 0.0008 on average
+  and 0.054 at most.
 - Not fixed there: B-1.1 (as run live) and T-props-1, whose page versions take inputs that were not the tested ones;
   A-1.0, B-1.2 + game forecasts, the simulators, the projections and the 8 slow Market Hawk models, which did not take
   the fix or were not tested with it.

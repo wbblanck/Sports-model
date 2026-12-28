@@ -17,6 +17,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import shutil
 import sys
 import time
 from multiprocessing import get_context
@@ -55,6 +56,8 @@ def moved(season: int, week: int) -> list[dict]:
 
 def frame(season: int, week: int) -> None:
     W = MW.home(season, week)
+    shutil.rmtree(W / "depth_fix", ignore_errors=True)                   # nothing made from an earlier build of the week may be saved
+    (W / "depth_fix").mkdir()
     d = pl.read_parquet(W / "frame.parquet")
     out = FG.listed_rank(d, listed(W))
     out.write_parquet(W / "frame_depth.parquet")
@@ -134,6 +137,8 @@ def pieces(season: int, week: int, by_model: str) -> pl.DataFrame:
     fixed = new.join(rest.select(*KEY, "model"), on=[*KEY, "model"], how="semi")
     # every player and line these models had in the saved files gets the fixed number, so no one is left on the old one unsaid
     old = rest.filter(pl.col("model").is_in(OTHERS), pl.col("market").is_in(MARKETS))
+    games = set(pl.read_parquet(W / "frame.parquet").filter(pl.col("season") == season, pl.col("week") == week)["game_id"])
+    assert old.height and set(old["game_id"]) <= games, "by_model is not this week's"
     assert fixed.height == old.height, f"{old.height - fixed.height} saved chances have no fixed one"
     rest = pl.concat([rest.join(fixed.select(*KEY, "model"), on=[*KEY, "model"], how="anti"), fixed.cast(dict(rest.schema))])
     avg = EW.average(pl.concat([d, rest])).select(*KEY, pl.col("p_average").alias("p"), pl.lit(MW.AVERAGE).alias("model"))
@@ -142,14 +147,21 @@ def pieces(season: int, week: int, by_model: str) -> pl.DataFrame:
 
 def save(season: int, week: int, by_model: str) -> None:
     from model_forecasts import HOME
-    out_dir = HOME / f"{season}_w{week:02d}"
+    W, out_dir = MW.home(season, week), HOME / f"{season}_w{week:02d}"
+    assert (out_dir / "retrained.parquet").exists(), "run mh_training_week.py save first"
+    built = max((W / f).stat().st_mtime for f in ("frame.parquet", "engine/features/player_game_b12.parquet"))
+    made = [W / "frame_depth.parquet", W / "depth_fix" / "engine.parquet", *(W / "depth_fix" / "week" / f"{m}_{season}{t}.parquet" for m in T.HEAVY for t in ("", "_35"))]
+    stale = [f.name for f in made if not f.exists() or f.stat().st_mtime < built]
+    assert not stale, f"missing or older than the week's tables, run the steps again: {stale[:5]}"
     out = pieces(season, week, by_model)
     assert out.height == out.unique(WHO).height
     old = pl.read_parquet(out_dir / "forecasts.parquet")
     names = old.select("game_id", "player_id", "player_name", "team").unique(["game_id", "player_id"])
+    re = pl.read_parquet(out_dir / "retrained.parquet")
     for (market, model), x in out.group_by("market", "model"):             # one page, one list of players
-        a = set(old.filter(pl.col("market") == market, pl.col("model") == model).select("game_id", "player_id").iter_rows())
-        if a:                                                              # the retrained file alone has the longest plays
+        who = [f.filter(pl.col("market") == market, pl.col("model") == model).select("game_id", "player_id") for f in (old, re)]
+        a = set((who[0] if who[0].height else who[1]).iter_rows())         # the retrained file alone has the longest plays
+        if a:
             b = set(x.select("game_id", "player_id").iter_rows())
             assert a == b, f"{market} {model}: the saved and fixed files differ by {len(a ^ b)} players"
     out = out.join(names, on=["game_id", "player_id"], how="left").with_columns(pl.col("value").round(3).cast(pl.Float32))
