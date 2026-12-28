@@ -173,4 +173,4 @@ game_id,game,start_time,home,away,fair,consensus,exchange,n_exchanges,side,side_
 2026_16_TEN_LV,LV|TEN,2026-12-27T21:05:00.000Z,LV,TEN,1.51,3.0,2.75,6,TEN,false,FanDuel,3.0,-112.0,1.49,false,0.35,true,"",No Value,3.0,3.0,2.5,3.0,3.0,2026-12-27T17:24:23Z,16,false,6,2.5,L,-1.0,0.5
 2026_16_SF_KC,KC|SF,2026-12-27T21:25:00.000Z,KC,SF,-1.41,-2.5,-2.5,6,KC,true,FanDuel,-2.5,-100.0,1.09,false,0.26,true,"",No Value,-2.5,-2.5,-2.5,-2.5,-2.5,2026-12-27T17:24:23Z,16,true,11,-1.5,W,1.0,1.0
 2026_16_JAX_DAL,DAL|JAX,2026-12-28T01:20:00.000Z,DAL,JAX,-6.13,-3.5,-3.5,6,JAX,false,DraftKings,-3.0,-118.0,3.13,false,0.73,true,"",Monitor,-3.0,-3.5,-3.5,-3.0,-3.0,2026-12-27T17:24:23Z,16,false,-6,-3.0,W,0.847457627118644,0.0
-2026_16_NYG_DET,DET|NYG,2026-12-29T01:15:00.000Z,DET,NYG,4.64,7.0,7.0,6,NYG,false,DraftKings,7.0,-106.0,2.36,false,0.55,true,"",Monitor,7.0,7.0,7.0,7.0,7.0,2026-12-28T21:29:08Z,16,false,,7.0,pending,0.0,
+2026_16_NYG_DET,DET|NYG,2026-12-29T01:15:00.000Z,DET,NYG,4.64,7.0,7.0,6,NYG,false,DraftKings,7.0,-106.0,2.36,false,0.55,true,"",Monitor,7.0,7.0,7.0,7.0,7.0,2026-12-28T23:53:08Z,16,false,,7.0,pending,0.0,
