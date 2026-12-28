@@ -1,0 +1,25 @@
+strategy,model,seasons,p,p_holm,p_fdr,p_romano_wolf
+All props,TabFM,judged,0.723697,1.000000,0.723697,0.817759
+Unders only (2024 exploration),TabFM,judged,0.619041,1.000000,0.723697,0.817759
+Projection 5%+ from the line,TabFM,judged,0.665337,1.000000,0.723697,0.817759
+Projection 10%+ from the line,TabFM,judged,0.524412,1.000000,0.723697,0.779611
+Player simulator 5+ points from DraftKings,TabFM,judged,0.409594,1.000000,0.723697,0.703465
+T1: the model sees 3%+,TabFM,judged,0.509480,1.000000,0.723697,0.779611
+Engine paper rule: model 3+ points above the cost,TabFM,judged,0.287320,1.000000,0.689568,0.575321
+Model at 55%+ (props mix rule),TabFM,judged,0.256062,1.000000,0.689568,0.555322
+K: model at 55%+ and the price beats fair,TabFM,judged,0.256062,1.000000,0.689568,0.555322
+Mo: model at 55%+ and above the price,TabFM,judged,0.256062,1.000000,0.689568,0.555322
+"Market EV M1: any better price, two or more other books",TabFM,judged,0.564861,1.000000,0.723697,0.781011
+All props,"TabFM + market, weighted on earlier seasons",judged,0.238064,1.000000,0.689568,0.555322
+All props,TabFM,all,0.723697,1.000000,0.723697,0.817759
+Unders only (2024 exploration),TabFM,all,0.619041,1.000000,0.723697,0.817759
+Projection 5%+ from the line,TabFM,all,0.665337,1.000000,0.723697,0.817759
+Projection 10%+ from the line,TabFM,all,0.524412,1.000000,0.723697,0.779611
+Player simulator 5+ points from DraftKings,TabFM,all,0.409594,1.000000,0.723697,0.703465
+T1: the model sees 3%+,TabFM,all,0.509480,1.000000,0.723697,0.779611
+Engine paper rule: model 3+ points above the cost,TabFM,all,0.287320,1.000000,0.689568,0.575321
+Model at 55%+ (props mix rule),TabFM,all,0.256062,1.000000,0.689568,0.555322
+K: model at 55%+ and the price beats fair,TabFM,all,0.256062,1.000000,0.689568,0.555322
+Mo: model at 55%+ and above the price,TabFM,all,0.256062,1.000000,0.689568,0.555322
+"Market EV M1: any better price, two or more other books",TabFM,all,0.564861,1.000000,0.723697,0.781011
+All props,"TabFM + market, weighted on earlier seasons",all,0.238064,1.000000,0.689568,0.555322

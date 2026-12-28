@@ -1,0 +1,28 @@
+strategy,model,liked,not_liked,roi_liked,roi_not,diff,se,p,lo,hi
+All props,TabFM,372,334,-0.016041,-0.040682,0.024641,0.066740,0.357165,-0.111143,0.160425
+Unders only (2024 exploration),TabFM,378,174,0.097271,0.183773,-0.086502,0.093416,0.819411,-0.276559,0.103555
+Overs only,TabFM,169,368,-0.197184,-0.082306,-0.114878,0.090200,0.894147,-0.298391,0.068635
+H1: under at the highest line when books differ,TabFM,8,3,0.672996,-0.376812,1.049808,0.603341,0.066256,-0.426515,2.526130
+R1: H1 with 3+ books,TabFM,5,3,0.506594,-0.376812,0.883406,0.580650,0.094321,-0.609204,2.376015
+R2: H1 priced below -120,TabFM,1,0,,,,,,,
+"R3: H1, high line at BetRivers or BetMGM",TabFM,5,1,,,,,,,
+Projection 5%+ from the line,TabFM,241,136,-0.092873,-0.159759,0.066886,0.097147,0.247974,-0.130761,0.264532
+Projection 10%+ from the line,TabFM,203,95,-0.100305,-0.175221,0.074917,0.113829,0.257504,-0.156670,0.306504
+Projection 20%+ from the line,TabFM,111,46,-0.133058,-0.167112,0.034053,0.181033,0.425973,-0.334261,0.402367
+Projection 30%+ from the line,TabFM,55,22,-0.199238,-0.065316,-0.133923,0.249391,0.702083,-0.646553,0.378708
+Player simulator 5+ points from DraftKings,TabFM,232,61,-0.039337,-0.125094,0.085757,0.151204,0.287220,-0.221869,0.393383
+"S1 V2: three votes, none against",TabFM,8,2,-0.335563,-0.187500,-0.148063,0.684816,0.583177,-1.697223,1.401098
+"S1 V4: projection, simulator, price agree, books level",TabFM,8,2,-0.335563,-0.187500,-0.148063,0.684816,0.583177,-1.697223,1.401098
+"S1 V11: V2, unders only",TabFM,5,1,,,,,,,
+P1 at any venue posting DraftKings' line,TabFM,1,0,,,,,,,
+S1 (V1) at any venue posting DraftKings' line,TabFM,0,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,TabFM,63,35,-0.027503,0.210364,-0.237868,0.275380,0.801870,-0.806225,0.330489
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",TabFM,62,35,-0.011818,0.210364,-0.222182,0.274857,0.786587,-0.789459,0.345094
+"Market EV M1: any better price, two or more other books",TabFM,135,129,-0.016292,-0.019734,0.003441,0.109798,0.487628,-0.223170,0.230053
+"Screener: one or more signals, none against",TabFM,39,25,-0.103162,-0.134795,0.031633,0.201229,0.438108,-0.380565,0.443832
+"Screener: two or more signals, none against",TabFM,27,11,-0.118811,-0.381896,0.263085,0.298154,0.193350,-0.353692,0.879863
+Screener: the 3 strongest each week,TabFM,1,0,,,,,,,
+Screener: the 5 strongest each week,TabFM,1,0,,,,,,,
+Screener: the 10 strongest each week,TabFM,2,2,-0.100000,-0.187500,0.087500,0.990002,0.467571,-3.063129,3.238129
+Screener: the 20 strongest each week,TabFM,4,2,-0.072727,-0.187500,0.114773,0.903131,0.452503,-2.392720,2.622266
+Teammate out: overs for the players left,TabFM,16,64,-0.072290,-0.230469,0.158178,0.198857,0.216649,-0.249844,0.566200

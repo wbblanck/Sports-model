@@ -443,7 +443,8 @@ HAWK = {"constant_v1": "The average for the position", "ridge_v1": "Straight-lin
         "blend_oa": "Mean of oa and xgb_huber_oa", "c4": "Mean of xgb_v3, xgb_v3_huber and xgb_v3_shallow", "c5": "Mean of ridge_v3 and those three", "r_lgbm": "Mean of oa_mkt and lgbm"}
 OWN = {"A-1.0": "Engine A: player roles and team rates", "B-1.1 (as run live)": "Engine B: player history, usage shares and opponent", "B-1.2": "Engine B with the usage share fixed", "B-1.2 + game forecasts": "B-1.2 plus Market Hawk's ridge_v2 game forecast",
        "R-props-1": "Straight-line fit on B-1.2's inputs", "CatBoost": "CatBoost trees on B-1.2's inputs", "T-props-1": "TabPFN. Shown here, but not in the average", "P1 projection": "Player history, usage, opponent and the game's closing line", "recalibrated projection": "P1 projection with a correction fitted on past seasons",
-       "player_sim": "Simulated games per player, as in rule S1", "player_sim_recalibrated": "player_sim with a correction fitted on past seasons", "game_sim_props": "The game simulator's plays shared among players"}
+       "player_sim": "Simulated games per player, as in rule S1", "player_sim_recalibrated": "player_sim with a correction fitted on past seasons", "game_sim_props": "The game simulator's plays shared among players",
+       "TabFM": "Google's TabFM on B-1.2's inputs. Shown here, but not in the average. Its license allows research only"}
 # models with a backtest but no forecast for the week, and those never built for player props
 SLOW = {"tabpfn_v2": "TabPFN on ridge_v3's inputs", "tft_v1": "A small transformer over the last 16 games", "c1": "Mean of ridge_v3, xgb_v3 and tabpfn_v2", "c2": "Mean of xgb_v3 and tabpfn_v2", "c3": "Mean of ridge_v3 and tabpfn_v2",
         "c6": "Mean of ridge_v3, three xgb_v3 versions and tabpfn_v2", "r_tft": "Mean of oa_mkt and tft_v1", "r_lgbm_tft": "Mean of oa_mkt, lgbm and tft_v1"}
@@ -455,7 +456,17 @@ def every_model(data: dict) -> str:
     fc, man = data.get("all_models") or (pl.DataFrame(), None)
     if not man or not fc.height:
         return "window.EVERY=null;"
-    names = [m for m in (*HAWK, *SLOW, *OWN) if m in man["models"]] + sorted(set(man["models"]) - HAWK.keys() - SLOW.keys() - OWN.keys())
+    out = one_view(fc, man["models"])
+    if "new" in man:
+        x = man["new"]["fc"]
+        out["new"] = one_view(x, x["model"].unique().to_list())
+    return "window.EVERY=" + json.dumps(out, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/") + ";"
+
+
+def one_view(fc: pl.DataFrame, models: list) -> dict:
+    here = set(models) - {AVERAGE, AVERAGE + " + new inputs"}
+    avg = next((a for a in (AVERAGE, AVERAGE + " + new inputs") if a in set(fc["model"].unique().to_list())), AVERAGE)
+    names = [m for m in (*HAWK, *SLOW, *OWN) if m in here] + sorted(here - HAWK.keys() - SLOW.keys() - OWN.keys())
     out = {"models": names, "hawk": sum(m in HAWK or m in SLOW for m in names), "stats": {}}
     for m, label in STATS:
         d = fc.filter(pl.col("market") == m)
@@ -466,10 +477,10 @@ def every_model(data: dict) -> str:
         rows = []
         for (pid, game, who, team), x in d.group_by(["player_id", "game_id", "player_name", "team"], maintain_order=True):
             v = {n: -1 if w == "low" else round(float(z) * k) for n, z, w in x.select("model", "value", "where").iter_rows()}
-            rows.append([pid, who, F.FIX.get(team, team), " at ".join(game.split("_")[2:]), v.get(AVERAGE, -2), [v.get(n, -2) for n in names]])
+            rows.append([pid, who, F.FIX.get(team, team), " at ".join(game.split("_")[2:]), v.get(avg, -2), [v.get(n, -2) for n in names]])
         rows.sort(key=lambda r: (-r[4], r[1]))
         out["stats"][m] = {"k": k, "low": float(low[0]) if low.len() else None, "pct": k == 100, "rows": rows}
-    return "window.EVERY=" + json.dumps(out, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/") + ";"
+    return out
 
 
 def retraining() -> str:
@@ -500,7 +511,9 @@ def allmodels(c: Ctx) -> str:
     games = sorted({tuple(g.split("_")[2:4]) for g in fc["game_id"].unique().to_list()})
     grp = lambda label, ms: f'<optgroup label="{label}">' + "".join(f'<option value="{esc(m)}">{esc(m)}</option>' for m in ms) + "</optgroup>"
     pick = f'<label>Model<select data-sel="m"><option value="">Average of all</option>{grp("Market Hawk", hawk)}{grp("This project", own + extra)}</select></label>'
-    ctl = '<div class="flt">' + U.pickone("stat", "Stat", [(m, n) for m, n in STATS if fc["market"].is_in([m]).any()]) + pick + U.pickone("g", "Game", [("", "Every game")] + [(f"{a} at {h}", f"{a} at {h}") for a, h in games]) + "</div>"
+    extra_in = man.get("new")
+    swap = U.pickone("inp", "Inputs", [("", "Usual"), ("new", "Depth + red zone")]) if extra_in else ""
+    ctl = '<div class="flt">' + U.pickone("stat", "Stat", [(m, n) for m, n in STATS if fc["market"].is_in([m]).any()]) + pick + U.pickone("g", "Game", [("", "Every game")] + [(f"{a} at {h}", f"{a} at {h}") for a, h in games]) + swap + "</div>"
     what = lambda ms, d: '<dl class="mdl">' + "".join(f'<div><dt><a href="#allmodels/m-{quote(m)}">{esc(m)}</a></dt><dd>{esc(d[m])}</dd></div>' if m in here else f"<div><dt>{esc(m)}</dt><dd>{esc(d[m])}</dd></div>" for m in ms) + "</dl>"
     at = lambda t: when(t.replace("+00:00", "Z")) + " ET"
     if new:
@@ -516,6 +529,14 @@ def allmodels(c: Ctx) -> str:
         out = ", ".join(f'{x["name"]} ({F.FIX.get(x["team"], x["team"])})' for x in man["depthfix"]["starters"]) or "none"
         words += (f'<p>Where a starting quarterback is ruled out, the 35 quick Market Hawk models count the next one up as the starter, and so do B-1.2, CatBoost and R-props-1 '
                   f'for passing and rushing attempts and yards (this week: {esc(out)}). Their other numbers, and every other model, do not.</p>')
+    if extra_in:
+        # named, so nothing is left out of the second view without saying so
+        without = [m for m in (*HAWK, *SLOW, *OWN) if m in here and m not in set(extra_in["fc"]["model"].unique().to_list())]
+        words += (f'<p>Inputs, "Depth + red zone": the same models given 22 more inputs about how deep a player is thrown to and his work near the goal line, saved {at(extra_in["saved_utc"])}. '
+                  "Untested for betting. In a test on 2024 and 2025 games, 26 of 39 models got slightly more accurate with them, and none then did better than always taking the under against DraftKings' lines."
+                  + (" In that view the Market Hawk models are the first versions with the new inputs, not the retrained ones." if new else "")
+                  + (" The depth chart fix above is not in that view." if "depthfix" in man else "")
+                  + (f' Not in that view: {", ".join(without)}.' if without else "") + "</p>")
     head = U.acc(f"{len(here)} models", f'Week {man["week"]} player props', words
                  + '<p>Each figure is the model\'s own line: the number it thinks the player is as likely to go over as under. Touchdowns and interceptions show a chance instead.</p><p>Squares pile up where models agree, and each row runs from its own lowest model to its highest. Open a player for every model by name.</p>')
     if late:

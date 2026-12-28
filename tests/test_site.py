@@ -467,6 +467,23 @@ def test_retrained_market_hawk_models_take_the_place_of_the_first_versions(tmp_p
         assert r["sha256"] == hashlib.sha256((f.parent / "retrained.parquet").read_bytes()).hexdigest() and r["beside"] == first["sha256"] == hashlib.sha256((f.parent / "forecasts.parquet").read_bytes()).hexdigest()
 
 
+def test_tabfm_joins_all_models_and_the_new_input_versions_get_their_own_view(tmp_path):
+    """TabFM is one more model outside the average. The versions with 22 more inputs sit apart, under the same names, with their own average."""
+    row = lambda model, v: {"market": "rec", "game_id": "2026_17_A_B", "player_id": "p", "model": model, "value": v, "where": "", "player_name": "P", "team": "A"}
+    wk = tmp_path / "2026_w17"
+    wk.mkdir()
+    pl.DataFrame([row("ridge_v3", 1.0), row("A-1.0", 2.0), row(more.AVERAGE, 3.0)]).write_parquet(wk / "forecasts.parquet")
+    (wk / "manifest.json").write_text(json.dumps({"week": 17, "models": ["A-1.0", "ridge_v3"]}))
+    pl.DataFrame([row("TabFM", 9.0), row("TabFM + new inputs", 8.0), row("ridge_v3 + new inputs", 4.0), row(more.AVERAGE + " + new inputs", 5.0)]).write_parquet(wk / "newinputs.parquet")
+    (wk / "newinputs.json").write_text(json.dumps({"saved_utc": "2026-12-30T20:00:00+00:00"}))
+    fc, man = D.model_forecasts(tmp_path)
+    assert man["models"] == ["A-1.0", "TabFM", "ridge_v3"] and dict(fc.select("model", "value").iter_rows())[more.AVERAGE] == 3.0
+    js = json.loads(more.every_model({"all_models": (fc, man)}).removeprefix("window.EVERY=").removesuffix(";"))
+    one = lambda v: (v["models"], v["stats"]["rec"]["rows"][0][4:])
+    assert one(js) == (["ridge_v3", "A-1.0", "TabFM"], [30, [10, 20, 90]])
+    assert one(js["new"]) == (["ridge_v3", "TabFM"], [50, [40, 80]])
+
+
 def test_depth_fix_lines_replace_only_their_own_model_player_and_market(tmp_path):
     """scripts/depth_fix_week.py: a fixed line takes the place of the saved one; the same model's other players and markets, and every other model, stay."""
     import hashlib
