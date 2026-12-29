@@ -1,2 +1,2 @@
-poll_utc
-2026-12-28T23:54:50Z
+side_id,starts,kind,game,side,venue,gap_next,pin_price,pin_other,pin_hold,fair_mult,fair_power,best_cost,best_depth,edge_mult,edge_power,move_pp,poll_utc
+Kansas City Chiefs @ Los Angeles Chargers|Spread|KC -7.5,2027-01-03T01:00:00Z,Spread,Kansas City Chiefs @ Los Angeles Chargers,KC -7.5,Novig,0.07007435869673229,1.917,1.961,0.03159231514267402,0.5056730273336771,0.5059395550802102,0.487488,966.07,0.03730353841259104,0.03785027545336539,0.33462434660453955,2026-12-29T18:56:10Z
