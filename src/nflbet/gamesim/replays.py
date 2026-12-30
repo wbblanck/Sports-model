@@ -1,11 +1,9 @@
-"""Full simulated games, play by play, for the Simulator page to replay (scripts/sim_replays.py). Display only: nothing here
-feeds a tracker, a test or a pick.
+"""Full simulated games, play by play, for the Simulator page to replay. Display only: nothing here feeds a tracker, a test
+or a pick.
 
-The simulator's next version plays each game of the week SIMS times, with its player layer on (players.py): every throw goes to a
-receiver and every run to a runner, so a box score is the sum of the plays. The first KEEP games it plays are saved whole, in the
-order they were played, so none is picked for its score. The win chances come from all SIMS games.
-
-The player layer did not beat the simpler way of simulating props (docs/gamesim_players.md), so its lines are a story, not a forecast.
+The games come from the forecast run itself (forecast.py): its first KEEP simulated games of each matchup are saved whole, so none is
+picked for its score, and the win chances are the forecast's. The run knows teams and the quarterback, not who catches or carries:
+names are put on the finished plays by each player's recent share. A name changes no play, so a box score is a story, not a forecast.
 """
 from __future__ import annotations
 
@@ -18,13 +16,13 @@ import numpy as np
 import polars as pl
 
 from nflbet import config
-from nflbet.gamesim import next_version as NV, package as PK, players as PL, starters as ST
+from nflbet.gamesim import players as PL, starters as ST
 from nflbet.props import live as Lv
 from nflbet.props.sim import inputs
 from nflbet.sources import injuries as INJ
 
 DIR = Lv.LIVE / "sim_replays"
-SIMS, KEEP, SEED = 4000, 20, 303
+KEEP = 20
 CONC = json.loads((config.ROOT / "data" / "backtests" / "gamesim_players_c.json").read_text())["chosen"]      # how much a player's share moves from game to game
 PLAY_COLS = ("i", "sec", "qtr", "side", "yl", "down", "togo", "kind", "gain", "td", "lost", "fg", "home0", "away0", "home", "away", "who")
 # kind: -3 spike, -2 kneel, -1 kickoff returned for a touchdown, 1 punt, 2 field goal, 3 run, 4 scramble, 5 sack, 6 catch, 7 incomplete,
@@ -104,50 +102,52 @@ def lineups(season: int, wk: int, data: dict, games: pl.DataFrame, folder: Path 
     return out
 
 
-def play(game: pl.DataFrame, inp: dict, pa: dict, qb: dict, sims: int = SIMS, keep: int = KEEP, seed: int = SEED, team: tuple[dict, dict] | None = None) -> dict:
-    """One game: the share of simulated games each side wins, the average score, both teams' players and the first `keep` games.
-    `team`: lineup() of the home and the away team."""
-    steps: list = []
-    draws: dict = {}
-    roster = None if team is None else PL.draw([(team[0]["roster"], team[1]["roster"])], sims, CONC, np.random.default_rng(seed))
-    _, margins = NV.simulate(game, inp, pa, qb, sims=sims, seed=seed, draws=draws, plays=steps, roster=roster)[:2]
-    m, t = margins[0], draws["totals"][0]
-    rows = np.concatenate([s[s[:, 0] < keep] for s in steps])
-    r = game.row(0, named=True)
-    who = {} if team is None else {"players": [team[1]["names"], team[0]["names"]], "kickers": [team[1]["kicker"], team[0]["kicker"]]}
+def names(rows: np.ndarray, team: tuple[dict, dict], keep: int, rng: np.random.Generator) -> np.ndarray:
+    """`rows` with the last column (who) filled in: every throw gets a receiver and every run a runner, drawn from the team's shares,
+    which move from game to game (players.draw). Plays are not touched. `team`: lineup() of the home and the away team."""
+    shares = PL.draw([(team[0]["roster"], team[1]["roster"])], keep, CONC, rng)
+    out = rows.copy()
+    game, side, kind = out[:, 0].astype(int), out[:, PLAY_COLS.index("side")].astype(int), out[:, PLAY_COLS.index("kind")]
+    u = rng.random(len(out))
+    for cum, kinds in ((shares["tcum"], (6, 7, 8)), (shares["rcum"], (3,))):
+        m = np.isin(kind, kinds)
+        out[m, -1] = np.minimum((u[m, None] > cum[game[m], side[m]]).sum(1), cum.shape[2] - 1)
+    return out
+
+
+def one_game(r: dict, margins: np.ndarray, totals: np.ndarray, rows: np.ndarray, team: tuple[dict, dict], keep: int, seed) -> dict:
+    """One game as saved: the share of the run's games each side wins, the average score, both teams' players and the first `keep`
+    games. r: the game's schedule row; margins (home) and totals: every simulated game; rows: the plays of the first `keep`."""
+    m, t = margins, totals
+    rows = names(rows, team, keep, np.random.default_rng(seed))
     return {"id": r["game_id"], "away": r["away_team"], "home": r["home_team"], "win": [round(float((m < 0).mean()), 4), round(float((m > 0).mean()), 4)],
-            "avg": [round(float((t - m).mean() / 2), 1), round(float((t + m).mean() / 2), 1)], **who,
+            "avg": [round(float((t - m).mean() / 2), 1), round(float((t + m).mean() / 2), 1)],
+            "players": [team[1]["names"], team[0]["names"]], "kickers": [team[1]["kicker"], team[0]["kicker"]],
             "final": [[int((t[i] - m[i]) / 2), int((t[i] + m[i]) / 2)] for i in range(keep)],
             "runs": [pack(rows[rows[:, 0] == i], team) for i in range(keep)]}
 
 
-def week(season: int, wk: int, data: dict, sims: int = SIMS, keep: int = KEEP, now: dt.datetime | None = None, before: dict | None = None) -> dict:
-    """The week's games, played with ESPN's quarterbacks and Out list as of `now` (starters.py). A game that has started keeps
-    the one saved in `before`; one with nothing saved is played with the schedule's quarterbacks."""
-    now = now or Lv.now_utc()
-    pbp = data["pbp"]
-    sched, report, picks = ST.current(data, season, wk, now)
-    games = sched.filter(pl.col("game_type") == "REG", pl.col("season") == season, pl.col("week") == wk).select(
-        "season", "week", "game_id", "home_team", "away_team", (pl.col("location") == "Neutral").alias("neutral"), "gameday", "gametime", "home_qb_id", "away_qb_id").sort("gameday", "gametime", "game_id")
-    inp = PK.build(pbp, season - 1, data["zv"], upcoming=games)
-    pa = NV.play_action_shift(pbp, data["ftn"], upcoming=games)
-    qb = NV.qb_injury_shift(pbp, sched, report, data["snaps"], data["players"])
+def week(season: int, wk: int, data: dict, run: dict, now: dt.datetime, before: dict | None = None) -> dict:
+    """The week's games to watch, taken from the forecast `run` (mix_v2.volumes). A game that has started keeps the one saved in
+    `before`."""
+    games, sched, picks = run["games"], run["sched"], run["picks"]
     starting = {r["team"]: r["qb_id"] for r in picks.iter_rows(named=True) if r["source"] == "espn"}
-    team = lineups(season, wk, {**data, "inj": report}, games, starting=starting)
-    started = {g for g, k in ST.kickoffs(sched, season, wk).items() if k <= now}
+    team = lineups(season, wk, {**data, "inj": run["report"]}, games, starting=starting)
+    kick = ST.kickoffs(sched, season, wk)
     old = {g["id"]: g for g in (before or {}).get("games", [])}
     qbs = {(r["game_id"], r["side"]): r["qb_id"] for r in picks.iter_rows(named=True)}
     out = []
-    for i in range(games.height):
-        gid = games["game_id"][i]
-        if gid in started and gid in old:
+    for i, r in sorted(enumerate(games.iter_rows(named=True)), key=lambda x: (kick[x[1]["game_id"]], x[1]["game_id"])):
+        gid = r["game_id"]
+        if kick[gid] <= now and gid in old:
             out.append(old[gid])
             continue
-        one = play(games[i], inp, pa, qb, sims, keep, SEED + i, (team[games["home_team"][i]], team[games["away_team"][i]]))
+        one = one_game(r, run["margins"][i], run["totals"][i], run["plays"][i], (team[r["home_team"]], team[r["away_team"]]), run["keep"],
+                       [run["seed"], i])
         if (gid, "home") in qbs:
             one["qb"] = [qbs[gid, "away"], qbs[gid, "home"]]
         out.append(one)
-    return {"season": season, "week": wk, "made_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "sims": sims, "games": out}
+    return {"season": season, "week": wk, "made_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "sims": run["sims"], "games": out}
 
 
 def stale(saved: dict, picks: pl.DataFrame, kick: dict, now: dt.datetime) -> str | None:

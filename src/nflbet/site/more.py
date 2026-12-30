@@ -560,14 +560,35 @@ def by(margin: float, home: str, away: str) -> str:
     return "Even" if not v else f"{home if v > 0 else away} by {abs(v):g}"
 
 
-def sim_rows(games: pl.DataFrame, results: pl.DataFrame) -> list[dict]:
-    """One row per game of the latest week: the last forecast saved before kickoff, and the final score once graded."""
-    if not games.height:
+SIM_COLS = ("run_utc", "week", "game_id", "start_time", "home", "away", "margin", "total")
+
+
+def sim_rows(games: pl.DataFrame, results: pl.DataFrame, record: pl.DataFrame | None = None, graded: pl.DataFrame | None = None) -> list[dict]:
+    """One row per game of the latest week: the last forecast saved before kickoff, and the final score once graded. `record` and
+    `graded` are the simulator's own (docs/sim_record.md); `games` and `results` are props mix v2's copy of the same forecasts, the
+    only one there is before that record began."""
+    old = games.rename({"margin_v2": "margin", "total_v2": "total"}) if games.height else games
+    have = [f.select(SIM_COLS).with_columns(pl.all().cast(pl.Utf8)) for f in (old, record) if f is not None and f.height]
+    if not have:
         return []
-    g = games.with_columns(pl.col("week").cast(pl.Int64), *[pl.col(x).cast(pl.Float64) for x in ("margin_v2", "total_v2", "margin_v1", "total_v1")])
+    g = pl.concat(have).with_columns(pl.col("week").cast(pl.Int64), *[pl.col(x).cast(pl.Float64) for x in ("margin", "total")])
     g = g.filter(pl.col("week") == g["week"].max(), pl.col("run_utc") < pl.col("start_time")).sort("run_utc").unique("game_id", keep="last", maintain_order=True)
-    done = {r["game_id"]: r for r in results.iter_rows(named=True)} if results.height else {}
+    done = {r["game_id"]: r for f in (results, graded) if f is not None and f.height for r in f.iter_rows(named=True)}
     return [dict(r, result=done.get(r["game_id"])) for r in g.sort("start_time", "game_id").iter_rows(named=True)]
+
+
+def season_table(graded: pl.DataFrame) -> str:
+    """The recorded forecasts of finished games against the scores, beside the closing line's miss on the same games."""
+    if not graded.height:
+        return ""
+    cols = ("margin_miss", "total_miss", "close_margin_miss", "close_total_miss")
+    d = graded.with_columns(pl.col(c).cast(pl.Float64) for c in cols).drop_nulls(list(cols))
+    if not d.height:
+        return ""
+    rows = [["Simulator", f'{d["margin_miss"].mean():.2f}', f'{d["total_miss"].mean():.2f}'],
+            ["Closing line", f'{d["close_margin_miss"].mean():.2f}', f'{d["close_total_miss"].mean():.2f}']]
+    return U.sec(f"Average miss, {d.height} recorded game{'s' if d.height != 1 else ''}", U.table(["", "Winner's margin", "Total points"], rows, sort=False),
+                 "<p>Each game's last forecast saved before kickoff. Points from the final score, smaller is better.</p>")
 
 
 def version_table(t: dict) -> str:
@@ -608,8 +629,8 @@ def retro(d: dict) -> str:
     opts = "".join(f'<option value="{esc(g["id"])}"{" selected" if i == 0 else ""}>{NICK[g["away"]]} at {NICK[g["home"]]}</option>' for i, g in enumerate(w["games"]))
     note = (f"<p>Each time you press Play you see one whole game our simulator played, one of {keep} saved for each matchup. They are the first {keep} it played, not picked for their scores.</p>"
             "<p>Every play, gain, clock, score and player's line comes from the simulator. How the players run is drawn, and quieter plays go by fast.</p>"
-            "<p>Players listed Out, Doubtful or on injured reserve when the games were saved do not play. Who gets each throw and run follows each player's recent share. "
-            "In testing, these player lines were worse than DraftKings' own prices, so read them as a story, not a forecast. The simulator does not name defenders or kick returners.</p>"
+            "<p>These games come from the same run as the forecast. Names are put on the throws and runs afterwards, by each player's recent share. The plays do not depend on who is named, so read them as a story, not a forecast. "
+            "Players listed Out, Doubtful or on injured reserve when the games were saved do not play. The simulator does not name defenders or kick returners.</p>"
             f'<p>Saved {when(w["made_utc"])}, week {w["week"]}. It has not beaten the closing line in testing, and no side is picked.</p>')
     nick = esc(json.dumps({t: NICK[t] for g in w["games"] for t in (g["away"], g["home"])}))
     return (f'<div class="rg" data-retro="{nick}"><canvas role="img" aria-label="Simulated football game"></canvas>'
@@ -633,7 +654,7 @@ def simulator(c: Ctx) -> str:
     d, t = c.d, c.d.get("sim_tests") or {}
     tip = ("<p>Our play-by-play game simulator. It plays each game thousands of times. The new version adds team pace, opponent strength, preseason win totals, punting and play action to the older one, which already adjusts for the quarterback and injuries.</p>"
            "<p>It has not beaten the closing line in testing.</p>" + NOT_PASSED)
-    games = sim_rows(d.get("sim_games", pl.DataFrame()), d.get("sim_results", pl.DataFrame()))
+    games = sim_rows(d.get("sim_games", pl.DataFrame()), d.get("sim_results", pl.DataFrame()), d.get("sim_fc"), d.get("sim_fc_results"))
     rec, props, runs = (d.get(k, pl.DataFrame()) for k in ("v2_rec", "v2_props", "v2_runs"))
     g = rec.filter(pl.col("result").is_in(["W", "L"])) if rec.height else rec
     w = int((g["result"] == "W").sum()) if g.height else 0
@@ -655,12 +676,13 @@ def simulator(c: Ctx) -> str:
             else:
                 last = when(r["start_time"])
             rows.append([f'<span class="simvs"><span>{F.tile(r["away"])}{F.tile(r["home"])}</span>{esc(r["away"])} at {esc(r["home"])}</span>',
-                         esc(by(r["margin_v2"], r["home"], r["away"])), f'{r["total_v2"]:.1f}', last])
+                         esc(by(r["margin"], r["home"], r["away"])), f'{r["total"]:.1f}', last])
         left += U.sec(f'Week {games[0]["week"]}', U.table(["Game", "Margin", "Total", "Kickoff or score"], rows, left=2, sort=False),
                       "<p>The new simulator's last forecast before kickoff, with quarterbacks and players out as ESPN had them at that run. "
                       "The 2022 to 2025 figures used the quarterback who did start.</p><p>No betting line is shown beside it and no side is picked.</p>")
     else:
         left += U.sec("Upcoming games", U.note("The first forecast is saved at the next refresh."))
+    left += season_table(d.get("sim_fc_results", pl.DataFrame()))
     if rec.height:
         units = float(g["units"].cast(pl.Float64).sum()) if g.height else 0.0
         try:

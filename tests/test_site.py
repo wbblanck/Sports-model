@@ -518,7 +518,7 @@ def test_simulator_page_shows_forecasts_without_a_line_to_beat(data, panes):
                            "margin_v2": m, "total_v2": "41.5", "margin_v1": "-1.0", "total_v1": "42.0"}
                           for run, m in (("2027-01-02T10:00:00Z", "1.0"), ("2027-01-03T10:00:00Z", "3.1"), ("2027-01-03T19:00:00Z", "9.0"))])
     rows = more.sim_rows(games, pl.DataFrame())
-    assert [r["margin_v2"] for r in rows] == [3.1] and rows[0]["result"] is None
+    assert [r["margin"] for r in rows] == [3.1] and rows[0]["result"] is None
     assert more.by(3.1, "PHI", "HOU") == "PHI by 3.1" and more.by(-1.0, "PHI", "HOU") == "HOU by 1" and more.by(0.02, "PHI", "HOU") == "Even"
 
 
