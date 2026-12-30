@@ -10,7 +10,7 @@ import sys
 import polars as pl
 
 from nflbet import config
-from nflbet.gamesim import mix_live as ML, mix_v2 as M
+from nflbet.gamesim import mix_live as ML, mix_v2 as M, starters as ST
 from nflbet.props import live as Lv
 
 
@@ -26,7 +26,9 @@ def do_run() -> None:
     if not ML.lines_file(snap, M.SEASON, week, tmp):
         print(f"props mix v2, week {week}: snapshot {snap.name} has no DraftKings rows for this week's games"); return
     when = Lv.now_utc()
-    props, log, games = M.score(M.SEASON, tmp, when, snap.name, M.load_inputs())
+    data = {**M.load_inputs(), "now": when}
+    props, log, games = M.score(M.SEASON, tmp, when, snap.name, data)
+    ST.log(data.get("starters_used", pl.DataFrame()), when)
     Lv.append(props, M.PROPS)
     Lv.append(log, M.RUNS)
     Lv.append(games, M.GAMES)

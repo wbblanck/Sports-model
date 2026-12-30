@@ -41,6 +41,15 @@ the judgment.
 - **Nothing is recorded** by a run if the win totals fail their checksum or FTN charting has no 2026 game. FTN can lag a few
   days; each run notes the last week it held.
 
+## Amendment, 2026-12-28: where the quarterback and the Out list come from
+From the first run after this reaches `main`, version 2 takes each not-started game's starting quarterback from ESPN's depth
+chart, and where ESPN says a player is Out, Doubtful, Questionable or Active, that replaces the injury report's status
+(docs/sim_starters.md has the exact rule). Why: in week 16 nflverse's schedule
+named Kyle McCord for MIA and Malik Willis started. Version 1 is frozen and still reads nflverse, so from that run on, version 2
+minus version 1 covers this change as well as the simulator. Rows already recorded are not changed. The 55% rule, the blend
+weights, the grading and the judgment are unchanged. This replaces the inputs line's "schedules" for the quarterback only; a
+game ESPN cannot answer for still uses the schedule's name.
+
 ## Judgment: once, after the 2027 regular season
 On every official prop that has both probabilities (2026 from the first v2 run through week 18, and 2027 weeks 1-18):
 
