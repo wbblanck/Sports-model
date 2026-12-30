@@ -1,0 +1,141 @@
+{
+ "season": 2026,
+ "week": 17,
+ "saved_utc": "2026-12-30T15:42:09+00:00",
+ "injuries": "20261230T1406Z_w17.json.gz",
+ "beside": "3cb21403784737d3cfbc331aa3bcca21125e7f5ccb7f85963b3916ac06ac5ea4",
+ "models": [
+  "bayes_od_v1",
+  "bias2",
+  "blend_oa",
+  "blend_rx",
+  "blend_rx2",
+  "blend_rx3",
+  "blend_rxe3",
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "constant_v1",
+  "elo_v1",
+  "kalman_gs_v1",
+  "lgbm",
+  "mkt",
+  "oa",
+  "oa_mkt",
+  "r_lgbm",
+  "r_lgbm_tft",
+  "r_tft",
+  "ridge_v1",
+  "ridge_v2",
+  "ridge_v2_open",
+  "ridge_v3",
+  "ridge_v3_int",
+  "stack_eq_v2",
+  "stack_v2",
+  "tabpfn_v2",
+  "tft_v1",
+  "w6",
+  "win10",
+  "wins",
+  "xgb_huber_oa",
+  "xgb_v1",
+  "xgb_v2",
+  "xgb_v3",
+  "xgb_v3_deep",
+  "xgb_v3_huber",
+  "xgb_v3_huber_35",
+  "xgb_v3_shallow"
+ ],
+ "average_of": 46,
+ "weather": {
+  "2026_17_BAL_CIN": {
+   "wx_wind": 7.74,
+   "wx_wind_10": 0.47,
+   "wx_cold": 3.89,
+   "wx_precip": 0.0,
+   "from": "usual for the stadium and month, dry"
+  },
+  "2026_17_SEA_CAR": {
+   "wx_wind": 8.25,
+   "wx_wind_10": 1.88,
+   "wx_cold": 0.12,
+   "wx_precip": 0.0,
+   "from": "usual for the stadium and month, dry"
+  },
+  "2026_17_IND_CLE": {
+   "wx_wind": 17.0,
+   "wx_wind_10": 7.6,
+   "wx_cold": 5.0,
+   "wx_precip": 0.0,
+   "from": "usual for the stadium and month, dry"
+  },
+  "2026_17_WAS_JAX": {
+   "wx_wind": 9.86,
+   "wx_wind_10": 2.43,
+   "wx_cold": 0.43,
+   "wx_precip": 0.0,
+   "from": "usual for the stadium and month, dry"
+  },
+  "2026_17_BUF_MIA": {
+   "wx_wind": 8.83,
+   "wx_wind_10": 0.83,
+   "wx_cold": 0.0,
+   "wx_precip": 0.0,
+   "from": "usual for the stadium and month, dry"
+  },
+  "2026_17_DEN_NE": {
+   "wx_wind": 8.68,
+   "wx_wind_10": 1.6,
+   "wx_cold": 5.72,
+   "wx_precip": 0.0,
+   "from": "usual for the stadium and month, dry"
+  },
+  "2026_17_MIN_NYJ": {
+   "wx_wind": 9.17,
+   "wx_wind_10": 1.33,
+   "wx_cold": 2.17,
+   "wx_precip": 0.0,
+   "from": "usual for the stadium and month, dry"
+  },
+  "2026_17_LA_TB": {
+   "wx_wind": 6.45,
+   "wx_wind_10": 1.18,
+   "wx_cold": 0.0,
+   "wx_precip": 0.0,
+   "from": "usual for the stadium and month, dry"
+  },
+  "2026_17_PIT_TEN": {
+   "wx_wind": 7.0,
+   "wx_wind_10": 0.67,
+   "wx_cold": 2.83,
+   "wx_precip": 0.0,
+   "from": "usual for the stadium and month, dry"
+  },
+  "2026_17_DET_CHI": {
+   "wx_wind": 8.3,
+   "wx_wind_10": 1.4,
+   "wx_cold": 11.3,
+   "wx_precip": 0.0,
+   "from": "usual for the stadium and month, dry"
+  },
+  "2026_17_PHI_SF": {
+   "wx_wind": 8.08,
+   "wx_wind_10": 1.0,
+   "wx_cold": 0.0,
+   "wx_precip": 0.0,
+   "from": "usual for the stadium and month, dry"
+  },
+  "2026_17_HOU_GB": {
+   "wx_wind": 10.24,
+   "wx_wind_10": 1.94,
+   "wx_cold": 16.47,
+   "wx_precip": 0.0,
+   "from": "usual for the stadium and month, dry"
+  }
+ },
+ "rows": 57156,
+ "sha256": "5886ec0525ebbbf7b0bfe816ca5865033727cb7bf9d5ba32c20f814b4deba9a0"
+}
