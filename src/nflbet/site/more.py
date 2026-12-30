@@ -737,7 +737,7 @@ def every_model_by_prop() -> str:
                  "<p>How each model did on each prop in tests already saved. Press a prop's name to sort by it, a square for its record and range.</p>"
                  "<p>A good price beats the other books' fair price. For anytime TD, it pays more than the other books' average. One bet per player, prop and game. "
                  "2024 and 2025 prices carry no times, so some may never have been on offer together.</p>"
-                 "<p>Anytime TD takes yes bets only, is not in All props and has 4 weeks in weeks 5 to 15. Longest plays have no price test. Rows with the props mix have nothing for weeks 5 to 15.</p>"
+                 "<p>Anytime TD takes yes bets only, is not in All props and has 4 weeks in weeks 5 to 15. Longest plays have no price test. Under 2024 and 2025, rows with the props mix have 2025 only.</p>"
                  "<p>Accuracy scores the whole range of outcomes a model gives, and log loss for anytime TD. Models are scored on different numbers of players. "
                  "player_sim, game_sim_props and the play-by-play game simulator are scored only on players who ended with a stat line. "
                  "For B-1.1, CatBoost, R-props-1, T-props-1 and TabICLv2, accuracy scores a version that knew who played, and the price views do not.</p>"
