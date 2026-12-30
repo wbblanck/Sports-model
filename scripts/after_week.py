@@ -122,7 +122,10 @@ def built(week: int, live: Path = ROOT / "data" / "live") -> bool:
 
 
 def graded(week: int, live: Path = ROOT / "data" / "live") -> bool:
-    """The chart has the week, touchdowns included (grid_week.py exits 0 without them when a forecast file is not there yet)."""
+    """Nothing left for the chart: it has the week, touchdowns included (grid_week.py exits 0 without them when a forecast file is not there yet), or no
+    forecasts were saved before the week's games, so it can never have it."""
+    if not list((live / "crowd_forward" / f"{SEASON}_w{week:02d}").glob("manifest_*.json")):
+        return True
     f = live / "model_grid" / f"{SEASON}_w{week:02d}.json"
     return f.exists() and bool(json.loads(f.read_text()).get("td_from"))
 

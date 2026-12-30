@@ -51,7 +51,10 @@ def test_due_weeks_start_at_15_a_day_after_the_last_kickoff(tmp_path, monkeypatc
 def test_the_chart_job_is_for_weeks_16_to_18_and_waits_for_touchdowns(tmp_path, monkeypatch):
     monkeypatch.setattr(A, "DONE", tmp_path / "done.json")
     assert "model_grid" not in A.pending(15) and "model_grid" in A.pending(16) and "model_grid" not in A.pending(19)
-    assert not A.graded(17, live=tmp_path)                             # nothing written: no forecasts were saved
+    assert A.graded(17, live=tmp_path)                                 # no forecasts saved before the games: never gradable, so not asked again
+    (tmp_path / "crowd_forward" / "2026_w17").mkdir(parents=True)
+    (tmp_path / "crowd_forward" / "2026_w17" / "manifest_x.json").write_text("{}")
+    assert not A.graded(17, live=tmp_path)                             # forecasts there, chart not written yet
     f = tmp_path / "model_grid" / "2026_w17.json"
     f.parent.mkdir()
     f.write_text(json.dumps({"td_from": []}))

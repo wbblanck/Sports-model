@@ -151,7 +151,7 @@ def data(what: dict | None = None, this_week: list | None = None) -> dict:
     """what: each model in one line, by its name on All models. this_week: the models All models shows now, so a name can lead there."""
     money_, acc, files = returns(), accuracy(), later()
     priced = {m for k, v in money_.items() if not k.endswith("|later") for m in v["own"]}
-    since = None if not files else {"label": later_label(files), "missing": sorted(priced - set(money_["both|later"]["own"]), key=str.lower)}
+    since = None if not files else {"label": later_label(files), "no_td": [f["week"] for f in files if not f.get("td_from")], "missing": sorted(priced - set(money_["both|later"]["own"]), key=str.lower)}
     together = [name_of(m) for m in TOGETHER]
     by_name = lambda names: sorted(names, key=str.lower)
     return {"cols": {k: "All props" if k == "all" else Pt.LABEL[PT_KEY.get(k, k)] for k in ["all", *ACC_COLS]},

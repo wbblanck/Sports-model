@@ -149,6 +149,9 @@ def td_chances(season: int, wk: int) -> tuple[pl.DataFrame, dict, list]:
         x = pl.read_parquet(saved).join(d.filter(pl.col("model") == "average of every model"), on=keys, how="left")
         gap = (x["p_average"] - x["p"].cast(pl.Float32)).abs()
         assert gap.null_count() == 0 and gap.max() < 1e-6, f"{p.name} does not give back the average saved before the games"
+        t = pl.read_parquet(saved).join(d.filter(pl.col("model") == "T-props-1"), on=keys, how="left")          # kept out of the average, so checked on its own
+        gap = (t["p_tprops1"] - t["p"].cast(pl.Float32)).abs()
+        assert gap.filter(t["p_tprops1"].is_not_null()).fill_null(1).max() in (None, 0.0), f"{p.name} does not give back the T-props-1 forecast saved before the games"
         saved_utc = json.loads(record.read_text())["saved_utc"]
         for g in d["game_id"].unique():
             parts[g], made[g] = d.filter(pl.col("game_id") == g).select("model", *keys, pl.col("p").cast(pl.Float64)), dt.datetime.fromisoformat(saved_utc)
@@ -165,6 +168,8 @@ def td_prices(season: int, wk: int, sched: pl.DataFrame, players: pl.DataFrame, 
     q = pl.concat([one(books.rename({"moment": "t"})), one(swaps)]).filter(pl.col("week") == wk, pl.col("game_id").is_in(list(made)), pl.col("over") > 1)
     q = q.filter(pl.col("t") > pl.col("game_id").replace_strict(made, return_dtype=pl.Datetime("us", "UTC")))
     q = q.unique(["season", "week", "game_id", "player_id", "venue", "t"], keep="first", maintain_order=True).sort("game_id", "player_id", "venue", "t")
+    if not q.height:
+        return q.select("season", "week", "game_id", "player_id", "venue", "over", "t")
     return C.one_moment(q.with_columns(pl.lit("tds").alias("market"), pl.lit(0.5).alias("line"))).select("season", "week", "game_id", "player_id", "venue", "over", "t")
 
 
@@ -199,6 +204,9 @@ def week(season: int, wk: int) -> int:
     q = FWD.prices(season, sched, players, FWD.forecasts(season)).filter(pl.col("week") == wk, pl.col("game_id").is_in(list(made)))
     q = q.filter(pl.col("t") > pl.col("game_id").replace_strict(made, return_dtype=pl.Datetime("us", "UTC")))          # only prices seen after that game's forecast
     o = offers(q)
+    if not o.height:
+        print(f"::warning::week {wk}: no price was saved between the forecasts and kickoff, so the chart has no week {wk}")
+        return 0
     done = FWD.finished(sched, season)
     assert set(o["game_id"]) <= done, f"not finished or no results yet: {sorted(set(o['game_id']) - done)}"
     priced = o.filter(pl.col("n_ind") >= 1, pl.col("bettable")).select("market", "game_id", "player_id", "line").unique()
@@ -212,8 +220,8 @@ def week(season: int, wk: int) -> int:
         cells = score(where, results(season))
     td, td_made, td_used = td_chances(season, wk)
     priced_td = {"td_from": td_used, "td_players_priced": 0, "td_games": 0}
-    if td_used:                                                        # its own column: not part of All props, and no version mixed with the market
-        tq = td_prices(season, wk, sched, players, td_made)
+    tq = td_prices(season, wk, sched, players, td_made) if td_used else None
+    if tq is not None and tq.height:                                   # its own column: not part of All props, and no version mixed with the market
         assert set(tq["game_id"]) <= done, f"touchdown prices in games without results: {sorted(set(tq['game_id']) - done)}"
         to, _ = TD.price_edges(tq.drop("t"))
         priced_td |= {"td_players_priced": to.select(C.PROP).unique().height, "td_games": to["game_id"].n_unique()}
@@ -221,7 +229,8 @@ def week(season: int, wk: int) -> int:
             for model, c in models.items():
                 cells[(group, "own")].setdefault(model, {})["tds"] = c
     else:
-        print(f"::warning::week {wk}: no touchdown forecast was saved model by model, so the chart has no touchdowns for it")
+        priced_td["td_from"] = []
+        print(f"::warning::week {wk}: no touchdown forecast was saved model by model, or no price after it, so the chart has no touchdowns for it")
     out = {"season": season, "week": wk, "forecast_utc": max(made.values()).isoformat(timespec="seconds"), "from": used, "games": o["game_id"].n_unique(), "props_priced": o.select(C.PROP).unique().height,
            "lines_priced": priced.height, "lines_stored_as_one_side": one_side, "lines_not_in_file": absent,
            **priced_td,
