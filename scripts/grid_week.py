@@ -74,8 +74,43 @@ def results(season: int) -> pl.DataFrame:
     return pl.concat([FR.value(pw, m).with_columns(pl.lit(m).alias("market")) for m in FR.MARKETS])
 
 
-def score(where: Path, y: pl.DataFrame) -> dict:
-    """{(group, version): {model: {prop: [bets, wins, losses, units]}}} from the offers and chances in `where`. Every offer's game must have its results in y."""
+KEY = ["game_id", "player_id", "market", "line", "side"]
+
+
+def made_rows(b: pl.DataFrame, group: str, version: str, model: str) -> pl.DataFrame:
+    return b.select(pl.lit(group).alias("group"), pl.lit(version).alias("version"), pl.lit(model).alias("model"), "season", "week", *KEY, "result")
+
+
+def packed(x: pl.DataFrame, names: dict) -> tuple[pl.DataFrame, pl.DataFrame]:
+    """(bets, models) from made_rows: each different bet once, newest week first, and each model's bets as bits in that order."""
+    order = ["season", "week", "player", "market", "line", "side"]
+    x = x.with_columns(pl.col("player_id").replace_strict(names, default=pl.col("player_id"), return_dtype=pl.String).alias("player"))
+    bets = x.select(*order, *KEY[:2], "result").unique(KEY, maintain_order=True)
+    bets = bets.sort(*order, "game_id", descending=[True, True, False, False, False, False, False]).with_row_index("i")
+    assert x.select(*KEY, "result").unique().height == bets.height, "a bet has two results"
+    who = ["group", "version", "model"]
+    x = x.join(bets.select(*KEY, "i"), on=KEY, how="left")
+    assert x.select(*who, "i").unique().height == x.height, "a model made the same bet twice, which one bit cannot hold"
+    models = []
+    for key, d in x.sort(who).group_by(who, maintain_order=True):
+        bit = np.zeros(bets.height, dtype=np.uint8)
+        bit[d["i"].to_numpy()] = 1
+        models.append((*key, np.packbits(bit, bitorder="little").tobytes()))
+    return bets.select(*order, "result"), pl.DataFrame(models, schema=[*who, "bits"], orient="row")
+
+
+def save_bets(rows: list, players: pl.DataFrame, stem: Path) -> None:
+    """<stem>_bets.parquet and <stem>_models.parquet: the bets behind each square. No price is kept."""
+    names = dict(players.filter(pl.col("gsis_id").is_not_null()).select("gsis_id", "display_name").iter_rows())
+    bets, models = packed(pl.concat(rows), names)
+    stem.parent.mkdir(parents=True, exist_ok=True)
+    bets.write_parquet(stem.with_name(stem.name + "_bets.parquet"), compression="zstd", compression_level=19)
+    models.write_parquet(stem.with_name(stem.name + "_models.parquet"), compression="zstd", compression_level=19)
+
+
+def score(where: Path, y: pl.DataFrame, rows: list) -> dict:
+    """{(group, version): {model: {prop: [bets, wins, losses, units]}}} from the offers and chances in `where`. Every offer's game must have its results in y.
+    Each model's settled bets are added to `rows`."""
     ER.CACHE, w, out = where, weights(), {(g, v): {} for g in GROUPS.values() for v in ("own", "mixed")}
     for part2 in (False, True):
         u = ER.Universe("2026", part2)
@@ -89,6 +124,7 @@ def score(where: Path, y: pl.DataFrame) -> dict:
                 if not d.height:
                     continue
                 cells = d.group_by("market").agg(pl.len().alias("n"), (pl.col("result") == "win").sum().alias("w"), (pl.col("result") == "loss").sum().alias("l"), pl.col("profit").sum().alias("u"))
+                rows.append(made_rows(d, GROUPS[g], version, n.removesuffix(ER.BLEND)))
                 by = {m: [k, won, lost, units] for m, k, won, lost, units in cells.iter_rows()}
                 by["all"] = [d.height, int((d["result"] == "win").sum()), int((d["result"] == "loss").sum()), float(d["profit"].sum())]
                 out[(GROUPS[g], version)][n.removesuffix(ER.BLEND)] = by
@@ -173,7 +209,7 @@ def td_prices(season: int, wk: int, sched: pl.DataFrame, players: pl.DataFrame, 
     return C.one_moment(q.with_columns(pl.lit("tds").alias("market"), pl.lit(0.5).alias("line"))).select("season", "week", "game_id", "player_id", "venue", "over", "t")
 
 
-def td_score(offers_: pl.DataFrame, d: pl.DataFrame, y: pl.DataFrame) -> dict:
+def td_score(offers_: pl.DataFrame, d: pl.DataFrame, y: pl.DataFrame, rows: list) -> dict:
     """{group: {model: [bets, wins, losses, units]}}: the audit's touchdown rule "All" (the price pays more than the other books' average, the model's chance is
     above break-even) and the model alone at the best price it likes."""
     out = {g: {} for g in GROUPS.values()}
@@ -182,6 +218,7 @@ def td_score(offers_: pl.DataFrame, d: pl.DataFrame, y: pl.DataFrame) -> dict:
         for g, name in GROUPS.items():
             b = C.settle(TD.pick(z, "All", g), y).filter(pl.col("result") != "void")
             if b.height:
+                rows.append(made_rows(b.with_columns(pl.lit("tds").alias("market"), pl.lit(0.5).alias("line"), pl.lit("yes").alias("side")), name, "own", model))
                 out[name][model] = [b.height, int((b["result"] == "win").sum()), int((b["result"] == "loss").sum()), float(b["profit"].sum())]
     return out
 
@@ -217,7 +254,8 @@ def week(season: int, wk: int) -> int:
         o.write_parquet(where / "offers_2026.parquet")
         averages(d.filter(~pl.col("model").is_in(SLOW))).write_parquet(where / "chances_2026.parquet")
         d.filter(pl.col("model").is_in(SLOW)).select("model", "market", "game_id", "player_id", "line", "p").write_parquet(where / "chances_2026_part2.parquet")
-        cells = score(where, results(season))
+        rows: list = []
+        cells = score(where, results(season), rows)
     td, td_made, td_used = td_chances(season, wk)
     priced_td = {"td_from": td_used, "td_players_priced": 0, "td_games": 0}
     tq = td_prices(season, wk, sched, players, td_made) if td_used else None
@@ -225,7 +263,7 @@ def week(season: int, wk: int) -> int:
         assert set(tq["game_id"]) <= done, f"touchdown prices in games without results: {sorted(set(tq['game_id']) - done)}"
         to, _ = TD.price_edges(tq.drop("t"))
         priced_td |= {"td_players_priced": to.select(C.PROP).unique().height, "td_games": to["game_id"].n_unique()}
-        for group, models in td_score(to, td, touchdown_results(season, players)).items():
+        for group, models in td_score(to, td, touchdown_results(season, players), rows).items():
             for model, c in models.items():
                 cells[(group, "own")].setdefault(model, {})["tds"] = c
     else:
@@ -237,6 +275,7 @@ def week(season: int, wk: int) -> int:
            "views": {f"{g}|{v}": {m: {k: [c[0], c[1], c[2], round(c[3], 6)] for k, c in sorted(by.items())} for m, by in sorted(cells[(g, v)].items())} for g, v in cells}}
     f = OUT / f"{season}_w{wk:02d}.json"
     OUT.mkdir(parents=True, exist_ok=True)
+    save_bets(rows, players, OUT / "bets" / f"{season}_w{wk:02d}")
     f.write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False) + "\n")
     print({k: v for k, v in out.items() if k != "views"}, {k: len(v) for k, v in out["views"].items()}, f"{f.stat().st_size / 1e3:.0f} KB")
     return 0
@@ -295,7 +334,7 @@ def check(src: Path) -> int:
             shutil.copy(src / "offers_2026.parquet", where)
             for name, d in zip(("chances_2026", "chances_2026_part2"), tables):
                 d.write_parquet(where / f"{name}.parquet")
-            got = score(where, y)
+            got = score(where, y, [])
         if label == "same lines, unrounded chances":
             want = got
             continue

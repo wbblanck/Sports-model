@@ -278,8 +278,9 @@ function grid(p) {
       const c = src[m][k]; if (!c) { tr.appendChild(el("td", {class: "hx"})); return; }
       const td = tr.appendChild(el("td", {class: "hc " + (thin(c) ? "thin" : mark(c) === 1 ? "pos" : mark(c) === -1 ? "neg" : "flat") + (c[0] < 0 ? " neg0" : ""), style: `--h:${(Math.min(Math.abs(c[0]) / (acc ? 15 : 30), 1) * (thin(c) ? .2 : 1)).toFixed(2)}`}));
       td.appendChild(el("b", {}, signed(c[0], acc ? 1 : 0))); td.appendChild(el("span", {}, c[1].toLocaleString("en-US")));
-      const show = () => { const r = td.getBoundingClientRect(); tipAt(r.left + r.width / 2, r.top, said(m, c, k)); };
-      hover(td, said(m, c, k)); td.addEventListener("click", e => { e.stopPropagation(); show(); });          // the page's own click closes notes
+      const lines = said(m, c, k);
+      if (acc) { hover(td, lines); td.addEventListener("click", e => { e.stopPropagation(); const r = td.getBoundingClientRect(); tipAt(r.left + r.width / 2, r.top, lines); }); }          // the page's own click closes notes
+      else hover(td, lines, e => { if (e) { e.stopPropagation(); td.blur(); } betSheet({m, k, c, lines, view: v.yrs, key: `${v.show}|${v.ver}|${m}`, when: $("[data-sel=yrs]", p).selectedOptions[0].textContent, all: k === "all", cols: G.cols}); });
     });
   };
   const body = t.appendChild(el("tbody")); (f._all ? solo : solo.slice(0, 20)).forEach(m => row(body, m));
@@ -301,6 +302,43 @@ function grid(p) {
   }
   wide(p);
 }
+/* ---- the bets behind one square, in the page's pick pop-up ---- */
+function betList(view, then) {
+  if ((window.BETS || {})[view]) return then(window.BETS[view]);
+  const s = document.body.appendChild(el("script", {src: `bets-${view}.js`})); s.onload = () => then((window.BETS || {})[view]); s.onerror = () => { s.remove(); then(); };
+}
+let betsAt = null;          /* where the page was: closing through history can jump to the top instead */
+function betsStay() { if (betsAt === null) return; const y = betsAt; betsAt = null; scrollTo(0, y); requestAnimationFrame(() => scrollTo(0, y)); }
+function betSheet(q) {
+  const d = $("#drawer"), b = $(".dbody", d); hide(); b.textContent = ""; b.dataset.cell = [q.view, q.key, q.k].join();
+  const h = b.appendChild(el("h2", {tabindex: "-1"}, q.m)); b.appendChild(el("p", {class: "dm"}, `${q.cols[q.k]}, ${q.when}`));
+  q.lines.slice(1).forEach(t => b.appendChild(el("p", {class: "db"}, t)));
+  const box = b.appendChild(el("div", {role: "status"}, "Loading the bets"));
+  $("[data-share]", d).hidden = true; if (!d.open) { betsAt = scrollY; d.dataset.bets = "1"; history[history.state && history.state.bets ? "replaceState" : "pushState"]({bets: 1}, ""); d.showModal(); } d.scrollTop = 0; h.focus({preventScroll: true});          // Back closes it
+  const want = b.dataset.cell;
+  betList(q.view, B => {
+    if (b.dataset.cell !== want) return;
+    box.textContent = ""; box.removeAttribute("role");
+    const on = atob((B && B.m[q.key]) || ""), rows = B ? B.b.filter((r, i) => on.charCodeAt(i >> 3) & 1 << (i & 7) && (q.all ? B.k[r[3]] !== "tds" : B.k[r[3]] === q.k)) : [];
+    if (!rows.length) return void box.appendChild(el("p", {class: "db"}, B ? "The bets behind this square are not saved yet." : "The bets could not be loaded. Reload the page."));
+    if (rows.length !== q.c[1]) box.appendChild(el("p", {class: "db"}, `This list has ${rows.length.toLocaleString("en-US")} bets and the square counted ${q.c[1].toLocaleString("en-US")}.`));
+    const list = n => {
+      const t = el("table"), head = t.appendChild(el("thead")).appendChild(el("tr")), body = t.appendChild(el("tbody")); let week = "";
+      ["Player", "Bet", "Result"].forEach((x, i) => head.appendChild(el("th", {scope: "col", class: i < 2 ? "l" : ""}, x)));
+      rows.slice(0, n).forEach(([season, wk, who, mk, line, side, res]) => {
+        const at = `${season} week ${wk}`; if (at !== week) { week = at; body.appendChild(el("tr", {class: "wk"})).appendChild(el("th", {scope: "rowgroup", colspan: 3, class: "l"}, at)); }
+        const tr = body.appendChild(el("tr")); tr.appendChild(el("td", {class: "l"}, B.p[who]));
+        tr.appendChild(el("td", {class: "l"}, side === 2 ? "Yes" : `${side ? "Under" : "Over"} ${line}` + (q.all ? ` ${q.cols[B.k[mk]].toLowerCase()}` : "")));
+        tr.appendChild(el("td", {class: ["lost", "won", ""][res]}, ["Lost", "Won", "Push"][res]));
+      });
+      return t;
+    };
+    const w = box.appendChild(el("div", {class: "tw betl"})); w.appendChild(list(50));
+    if (rows.length > 50) { const more = box.appendChild(el("button", {type: "button", class: "btn"}, `Show all ${rows.length.toLocaleString("en-US")} bets`)); more.onclick = () => { w.textContent = ""; w.appendChild(list(rows.length)); more.remove(); w.tabIndex = -1; w.focus({preventScroll: true}); }; }
+  });
+}
+$("#drawer").addEventListener("close", () => { const d = $("#drawer"); $("[data-share]", d).hidden = false; if (!d.dataset.bets) return; delete d.dataset.bets; $(".dbody", d).dataset.cell = ""; if (history.state && history.state.bets) history.back(); else betsStay(); });
+addEventListener("popstate", () => { const d = $("#drawer"); if (d.open && d.dataset.bets && !(history.state && history.state.bets)) d.close(); else if (!d.open) betsStay(); });
 /* ---- Simulator: the retro game, loaded when the page first opens ---- */
 function retro(p) {
   const b = $("[data-retro]", p); if (!b || p.hidden) return; if (b._r) return b._r.id === $("[data-sel=game]", b).value ? b._r.paint() : b._r.choose(); if (b._s) return;

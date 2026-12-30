@@ -5,13 +5,17 @@ Nothing is run, scored or chosen here. Every figure is read from a result file a
   * returns: the edge audit's per-prop breakdown (v3 and, for the slow models, v3bp2), TabFM's run of the same rules, and the audit's anytime touchdown test;
   * accuracy: each model's score against the simple baseline on 2024-2025, from the all-models test, Test S, Test N and the TabFM, TabPFN and TabICL confirm runs.
 
+bets-<view>.js, read when a square is tapped: the bets behind it (scripts/grid_bets.py for the audit's weeks, scripts/grid_week.py for later ones).
+
 A return cell is [return %, bets, won, lost, mark, low %, high %]; an accuracy cell is [% smaller error than the baseline, players, mark].
 mark: 1 the whole range is above zero (or the model passed its test), -1 below (or worse), 0 neither, 2 too few bets or weeks to read."""
 from __future__ import annotations
 
+import base64
 import json
 from pathlib import Path
 
+import numpy as np
 import polars as pl
 
 from nflbet.ui import proptypes as Pt
@@ -144,6 +148,47 @@ def accuracy() -> dict:
     d = _json("props_tabicl_I-props-1_confirm.json")
     t = d["tests"]["baseline"]
     put("TabICLv2", d["market"], d["result"]["crps"]["I"], d["result"]["crps"]["baseline"], d["result"]["n"], 1 if t["reject"] and t["mean"] < 0 else 0)
+    return out
+
+
+SIDES, RESULTS = ["over", "under", "yes"], {"win": 1, "loss": 0, "push": 2}
+
+
+def bet_stems() -> dict:
+    """{the chart's view: the saved bet lists for it}, newest week first."""
+    past = {y: [BT / "model_bets" / y] for y in YEARS if (BT / "model_bets" / f"{y}_bets.parquet").exists()}
+    weeks = [BT.parent / "live" / "model_grid" / "bets" / f"{f['season']}_w{f['week']:02d}" for f in reversed(later())]
+    return past | ({"later": [w for w in weeks if w.with_name(w.name + "_bets.parquet").exists()]} if weeks else {})
+
+
+def bets(stems: list) -> dict:
+    """{p: players, k: props, b: [season, week, player, prop, line, side, result], m: {"both|own|model": which of b it made, one bit each, base64}}."""
+    players, markets, rows, made = {}, {}, [], {}
+    for stem in stems:
+        first = len(rows)
+        for season, week, player, market, line, side, result in pl.read_parquet(stem.with_name(stem.name + "_bets.parquet")).iter_rows():
+            rows.append([season, week, players.setdefault(player, len(players)), markets.setdefault(market, len(markets)), line, SIDES.index(side), RESULTS[result]])
+        for group, version, model, bits in pl.read_parquet(stem.with_name(stem.name + "_models.parquet")).iter_rows():
+            key = f"{group}|{version}|{name_of(model)}"
+            on = np.unpackbits(np.frombuffer(bits, dtype=np.uint8), bitorder="little")[: len(rows) - first]
+            made.setdefault(key, []).extend((first + np.flatnonzero(on)).tolist())
+    packed = {}
+    for key, at in made.items():
+        bit = np.zeros(len(rows), dtype=np.uint8)
+        bit[at] = 1
+        packed[key] = base64.b64encode(np.packbits(bit, bitorder="little").tobytes()).decode()
+    return {"p": list(players), "k": list(markets), "b": rows, "m": packed}
+
+
+def bet_files() -> dict:
+    """{file name: script} read when a square is tapped. A view whose lists cannot be read is left out, and its squares say there is no list."""
+    out = {}
+    for view, stems in bet_stems().items():
+        try:
+            body = json.dumps(bets(stems), separators=(",", ":"), ensure_ascii=False, allow_nan=False).replace("</", "<\\/")
+            out[f"bets-{view}.js"] = f'(window.BETS=window.BETS||{{}})["{view}"]={body};'
+        except Exception as e:  # noqa: BLE001
+            print(f"bet lists for {view} skipped: {type(e).__name__}: {e}")
     return out
 
 
