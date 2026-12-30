@@ -121,12 +121,10 @@ def run(live: Path = Lv.LIVE) -> int:
         print(f"interception record: no game left to start in week {week}; graded calls: {grade(live)}")
         return 0
     rows = fetch(live, Lv.now_utc())
-    quotes = (I.book_quotes(rows, qbs) if rows is not None else []) + novig(live, qbs, Lv.now_utc())
+    quotes = (I.book_quotes(rows, qbs, Lv.now_utc()) if rows is not None else []) + novig(live, qbs, Lv.now_utc())
     now = Lv.now_utc()                                  # the run is stamped when its prices are in hand, never before them
-    run_utc, commit = I.stamp(now), code()
-    chance = [{"run_utc": run_utc, "code": commit, **r} for r in chance if I.parse_stamp(r["kickoff_utc"]) > now]
+    chance, quotes = I.stamped(chance, quotes, now, code())
     open_games = {r["game_id"] for r in chance}
-    quotes = [{"run_utc": run_utc, **r} for r in quotes if r["game_id"] in open_games]
     home(live).mkdir(parents=True, exist_ok=True)
     for name, new, schema in (("chances", chance, I.CHANCE_COLS), ("quotes", quotes, I.QUOTE_COLS)):
         path = home(live) / f"{name}.csv"
@@ -134,7 +132,7 @@ def run(live: Path = Lv.LIVE) -> int:
     n = grade(live)
     c = I.calls(pl.DataFrame(chance, schema=I.CHANCE_COLS), pl.DataFrame(quotes, schema=I.QUOTE_COLS))
     books = sorted({r["venue"] for r in quotes})
-    print(f"interception record, week {week}: {len(open_games)} games, {c.height} calls on paper ({int(c['judged'].sum())} with a price), "
+    print(f"interception record, week {week}: {len(open_games)} games, {c.height} calls on paper, "
           f"books: {', '.join(books) or 'none'}; graded calls so far: {n}")
     return 0
 

@@ -6,6 +6,7 @@ import polars as pl
 
 from nflbet.gamesim import int_forward as I
 
+NOW = dt.datetime(2026, 12, 31, 20, tzinfo=dt.timezone.utc)
 QBS = {"q1": ("g1", {"joe burrow"}, "BAL|CIN", "CIN"), "q2": ("g1", {"gardner minshew"}, "BAL|CIN", "BAL")}
 
 
@@ -23,7 +24,7 @@ def test_book_quotes_match_full_names_only_and_screen():
             row("sleeper", "Joe Burrow", 0.5, 120, -150),           # pick'em app: not a venue here
             row("draftkings", "Joe Burrow", 0.5, 110, -140, period="1H"),
             row("prophetx", "Joe Burrow", 0.5, 125, -145)]
-    got = {(r["venue"], r["qb_id"]): r for r in I.book_quotes(rows, QBS)}
+    got = {(r["venue"], r["qb_id"]): r for r in I.book_quotes(rows, QBS, NOW)}
     assert set(got) == {("draftkings", "q1"), ("hardrock", "q2"), ("prophetx", "q1")}
     assert abs(got["draftkings", "q1"]["over_cost"] - 100 / 220) < 1e-4
     assert got["prophetx", "q1"]["under_cost"] > 145 / 245          # its commission is added
@@ -51,8 +52,8 @@ def test_calls_take_the_last_priced_run_before_kickoff_and_the_cheapest_price():
     c = I.calls(*frames(ch, qu))
     assert c.height == 1
     r = c.row(0, named=True)
-    assert (r["run_utc"], r["side"], r["chance"], r["venue"], r["cost"], r["dk_cost"], r["yours_cost"], r["judged"]) == \
-        (late, "under", 0.7, "novig", 0.55, 0.58, 0.55, True)
+    assert (r["run_utc"], r["side"], r["chance"], r["venue"], r["cost"], r["dk_cost"], r["yours_cost"]) == \
+        (late, "under", 0.7, "novig", 0.55, 0.58, 0.55)
 
 
 def test_a_later_run_that_drops_below_the_bar_removes_the_call():
@@ -62,12 +63,26 @@ def test_a_later_run_that_drops_below_the_bar_removes_the_call():
     assert I.calls(*frames(ch, qu)).height == 0
 
 
-def test_a_run_without_prices_does_not_replace_a_priced_one_and_novig_alone_is_not_judged():
+def test_only_a_sportsbook_price_for_that_quarterback_replaces_a_call():
     a, b = "2026-12-30T00:00:00Z", "2026-12-31T23:00:00Z"
-    c = I.calls(*frames([chance(a, 0.30), chance(b, 0.45)], [quote(a, "draftkings", 0.45, 0.60)]))
-    assert c["run_utc"].to_list() == [a]
-    c = I.calls(*frames([chance(a, 0.30)], [quote(a, "novig", 0.45, 0.55)]))
-    assert c["judged"].to_list() == [False]
+    first = [quote(a, "draftkings", 0.45, 0.60)]
+    for later in ([], [quote(b, "novig", 0.45, 0.55)], [quote(b, "draftkings", 0.45, 0.60, qb="q2")]):
+        c = I.calls(*frames([chance(a, 0.30), chance(b, 0.45), chance(b, 0.30, qb="q2")], first + later))
+        assert c.filter(pl.col("qb_id") == "q1").select("run_utc", "cost").rows() == [(a, 0.60)], later
+    assert I.calls(*frames([chance(a, 0.30)], [quote(a, "novig", 0.45, 0.55)])).height == 0
+
+
+def test_a_started_game_is_never_priced_or_saved():
+    begun = row("draftkings", "Joe Burrow", 0.5, 120, -150, commence_time="2026-12-31T19:00:00Z")
+    ahead = row("hardrock", "Joe Burrow", 0.5, 120, -150, commence_time="2027-01-01T01:16:00Z")
+    got = I.book_quotes([begun, ahead], QBS, NOW)
+    assert [r["venue"] for r in got] == ["hardrock"]
+    # the schedule says Sunday, a book says the game starts today: the earlier time is the kickoff
+    moved = {**got[0], "starts": NOW + dt.timedelta(hours=1)}
+    sched = chance("unstamped", 0.3, kickoff="2027-01-03T18:00:00Z")
+    ch, qu = I.stamped([sched], [moved], NOW, "abc")
+    assert (ch[0]["kickoff_utc"], ch[0]["run_utc"], qu[0]["run_utc"]) == ("2026-12-31T21:00:00Z", I.stamp(NOW), I.stamp(NOW)) and "starts" not in qu[0]
+    assert I.stamped([sched], [moved], NOW + dt.timedelta(hours=2), "abc") == ([], [])
 
 
 def test_the_line_is_draftkings_and_its_chance():
@@ -113,7 +128,7 @@ def season(hit: float, seed: int) -> pl.DataFrame:
     for v in I.VERSIONS:
         for i in range(300):
             win = bool(rng.random() < hit)
-            out.append({"version": v, "season": 2027, "week": i % 18 + 1, "judged": True, "result": "win" if win else "loss",
+            out.append({"version": v, "season": 2027, "week": i % 18 + 1, "result": "win" if win else "loss",
                         "cost": 0.575, "ret": 1 / 0.575 - 1 if win else -1.0})
     return pl.DataFrame(out)
 
