@@ -32,12 +32,10 @@ def run(season: int, week: int, data: dict, sims: int = ML.SIMS):
 
 
 def code() -> str:
-    """The commit the run was made with, "" if unknown."""
-    sha = os.environ.get("GITHUB_SHA")
-    if not sha:
-        got = subprocess.run(["git", "rev-parse", "HEAD"], cwd=config.ROOT, capture_output=True, text=True, check=False)
-        sha = got.stdout.strip()
-    return sha[:7]
+    """The commit checked out when the run was made (a queued job checks out the branch head, not the commit it was started
+    from), "" if unknown."""
+    got = subprocess.run(["git", "rev-parse", "HEAD"], cwd=config.ROOT, capture_output=True, text=True, check=False)
+    return (got.stdout.strip() or os.environ.get("GITHUB_SHA", ""))[:7]
 
 
 def rows(run: dict, season: int, week: int, data: dict, now: dt.datetime) -> pl.DataFrame:

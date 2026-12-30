@@ -644,7 +644,7 @@ def retro_file(d: dict) -> str:
     w = d.get("sim_replays")
     if not w:
         return "window.RETRO=null;"
-    keep = {"sims": w["sims"], "games": [{k: g[k] for k in ("id", "away", "home", "win", "players", "kickers", "runs")} for g in w["games"]]}
+    keep = {"sims": w["sims"], "games": [{k: g[k] for k in ("id", "away", "home", "win", "players", "kickers", "runs", "sims") if k in g} for g in w["games"]]}
     return "window.RETRO=" + json.dumps(keep, separators=(",", ":")).replace("</", "<\\/") + ";\n" + (Path(__file__).parent / "assets" / "retro.js").read_text()
 
 

@@ -140,7 +140,7 @@ def week(season: int, wk: int, data: dict, run: dict, now: dt.datetime, before: 
     for i, r in sorted(enumerate(games.iter_rows(named=True)), key=lambda x: (kick[x[1]["game_id"]], x[1]["game_id"])):
         gid = r["game_id"]
         if kick[gid] <= now and gid in old:
-            out.append(old[gid])
+            out.append({**old[gid], "sims": old[gid].get("sims", before["sims"])})      # its own count: it may be from an earlier run
             continue
         one = one_game(r, run["margins"][i], run["totals"][i], run["plays"][i], (team[r["home_team"]], team[r["away_team"]]), run["keep"],
                        [run["seed"], i])

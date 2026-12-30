@@ -61,6 +61,8 @@ def grade_props() -> None:
     g = ML.grade(props, runs, M.SEASON)
     g.write_csv(M.RECORD)
     if M.GAMES.exists() and M.GAMES.stat().st_size:
+        import nflreadpy as nfl
+
         M.results(pl.read_csv(M.GAMES, infer_schema_length=0), nfl.load_schedules(seasons=[M.SEASON])).write_csv(M.RESULTS)
     t = Lv.record(g)
     j = M.judge(props, runs)

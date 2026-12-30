@@ -94,3 +94,46 @@ def test_the_page_shows_the_average_miss_only_once_a_recorded_game_is_final():
     graded = pl.DataFrame({"margin_miss": ["7.0", "3.0"], "total_miss": ["16.0", "4.0"], "close_margin_miss": ["6.5", "2.5"], "close_total_miss": ["18.5", "3.5"]})
     h = more.season_table(graded)
     assert "Average miss, 2 recorded games" in h and ">5.00<" in h and ">10.00<" in h and ">4.50<" in h and ">11.00<" in h
+
+
+def test_grading_runs_from_start_to_end(tmp_path, monkeypatch):
+    """`mix_v2.py grade` is a live step: every name it uses is there, and the simulator's record is graded after the props."""
+    import importlib.util
+
+    import nflreadpy
+
+    from nflbet import config
+
+    spec = importlib.util.spec_from_file_location("mix_v2_script", config.ROOT / "scripts" / "mix_v2.py")
+    s = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(s)
+    (tmp_path / "docs").mkdir()
+    for name in ("PROPS", "RUNS", "RECORD", "GAMES", "RESULTS"):
+        monkeypatch.setattr(s.M, name, tmp_path / f"{name}.csv")
+    pl.DataFrame({"a": ["1"]}).write_csv(s.M.PROPS)
+    pl.DataFrame({"a": ["1"]}).write_csv(s.M.RUNS)
+    pl.DataFrame([_saved("2027-01-03T17:00:00Z", 3.0)]).write_csv(s.M.GAMES)
+    sched = pl.DataFrame({"game_id": ["g1"], "result": [-4], "total": [60], "spread_line": [2.5], "total_line": [41.5]})
+    graded = []
+    monkeypatch.setattr(nflreadpy, "load_schedules", lambda **_: sched)
+    monkeypatch.setattr(s.ML, "grade", lambda *_: pl.DataFrame({"result": []}))
+    monkeypatch.setattr(s.Lv, "record", lambda _: {"W": 0, "L": 0, "P": 0, "units": 0.0, "pending": 0, "void": 0, "win_pct": None})
+    monkeypatch.setattr(s.M, "judge", lambda *_: {"n": 0})
+    monkeypatch.setattr(s.config, "ROOT", tmp_path)
+    monkeypatch.setattr(s.F, "grade", lambda got: graded.append(got) or 1)
+    s.do_grade()
+    assert graded == [sched] and s.M.RESULTS.exists() and (tmp_path / "docs" / "mix_v2_live.md").exists()
+
+
+def test_a_started_game_keeps_its_own_run_count():
+    before = {"sims": 4000, "games": [{"id": "g1", "win": [0.5, 0.5]}]}
+    run = {"games": pl.DataFrame({"game_id": ["g1"], "home_team": ["A"], "away_team": ["B"]}), "sims": 10000,
+           "sched": pl.DataFrame({"game_type": ["REG"], "season": [2026], "week": [17], "game_id": ["g1"], "gameday": ["2026-12-31"], "gametime": ["20:15"]}),
+           "picks": pl.DataFrame(schema={c: pl.Utf8 for c in ("game_id", "team", "side", "qb_id", "source")}), "report": None}
+    old = RP.lineups
+    try:
+        RP.lineups = lambda *_a, **_k: {}
+        d = RP.week(2026, 17, {}, run, KICK, before)
+    finally:
+        RP.lineups = old
+    assert d["sims"] == 10000 and d["games"][0]["sims"] == 4000

@@ -35,7 +35,7 @@ resolve() {
     [ -n "$files" ] || return 0
     for f in $files; do
       case "$f" in
-        data/live/injuries/*|data/live/novig_books/*|data/live/novig_quotes/*|data/live/depth/*)
+        data/live/injuries/*|data/live/novig_books/*|data/live/novig_quotes/*|data/live/depth/*|data/live/sim_replays/*)
           git checkout --ours -- "$f" && git add "$f" || return 1;;      # during a rebase, "ours" is the branch already pushed
         *) return 1;;
       esac
