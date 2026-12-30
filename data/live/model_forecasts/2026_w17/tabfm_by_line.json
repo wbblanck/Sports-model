@@ -1,0 +1,10 @@
+{
+ "season": 2026,
+ "week": 17,
+ "unit": "chance of going over the line, in thousandths",
+ "model": "TabFM",
+ "made_utc": "2026-12-30T15:46:56+00:00",
+ "saved_utc": "2026-12-30T22:28:08+00:00",
+ "rows": 89328,
+ "sha256": "14e9c5fa09fe567376d3e372372649c35794ed5aa6cc5d7e19cb0d57b8744a5c"
+}
