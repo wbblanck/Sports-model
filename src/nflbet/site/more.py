@@ -716,6 +716,7 @@ def proptypes(c: Ctx) -> str:
     hr = [(f'<button type="button" data-pickt="{k}">{esc(name_of(k)[0])}' + (f"<span>{name_of(k)[1]}</span>" if name_of(k)[1] else "") + "</button>", "", [per[k]["all"]] + [per[k]["by_group"].get(g) for g in gc] + [per[k]["by_market"].get(m) for m in cols]) for k in ks]
     top += U.sec("Every tracker, every prop", U.heat(hr, ["All props"] + gc + [Pt.LABEL.get(m, m) for m in cols], "Tracker", len(gc) + 1, Pt.verdict, f"under {Pt.MIN_BETS} bets or {Pt.MIN_GAMES} games"),
                  "<p>Press a tracker's name to see its props one by one.</p><p>Trackers are not independent: the same side can sit in several of them. With this many cells a few will look good by luck.</p>")
+    top += every_model_by_prop()
     left = U.sec("One tracker at a time", f'<div class="flt">{U.pickone("tracker", "Tracker", opts, "data-tracker")}</div>{panes}',
                  "<p>Most of these are noise this early. A coin-flip bet moves the return by about 14 points at 50 bets, so read the range, not the square. A prop earns a second look only when its whole range clears the line.</p><p>Dropping or adding a prop for a tracker would be a new rule with its own test.</p>", sid="one")
     full = lambda k: ", ".join(q for q in name_of(k) if q)
@@ -725,6 +726,24 @@ def proptypes(c: Ctx) -> str:
                     "TabPFN's forecasts and the per-prop forecast tracking are not bets and have no record here. Only the TabPFN rule attaches a price, on pass and rush attempts.",
                     "Log loss is the engine's minus DraftKings' on the same props in Test M so far. Lower is better, so a positive number means DraftKings was closer."]))
     return U.page("proptypes", tip, left, right, top=top)
+
+
+def every_model_by_prop() -> str:
+    """The chart of every model against every prop (site/grid.py). The script draws it from grid.js, read only when this page opens."""
+    ctl = ('<div class="flt">' + U.pickone("show", "Show", [("both", "Good price and model likes it"), ("model", "Model likes it, any price"), ("acc", "Forecast accuracy")])
+           + U.pickone("yrs", "Games", [("2026", "2026, weeks 5 to 15"), ("2025", "2024 and 2025")]) + U.pickone("ver", "Model used", [("own", "On its own"), ("mixed", "Mixed with the market price")]) + "</div>")
+    return U.sec("Every model, every prop", ctl + '<div data-grid><p class="nt">Loading the models.</p></div>',
+                 "<p>How each model did on each prop in tests already saved. Press a prop's name to sort by it, a square for its record and range.</p>"
+                 "<p>A good price beats the other books' fair price. For anytime TD, it pays more than the other books' average. One bet per player, prop and game. "
+                 "2024 and 2025 prices carry no times, so some may never have been on offer together.</p>"
+                 "<p>Anytime TD takes yes bets only, is not in All props and has 4 weeks in 2026. Longest plays have no price test. Rows with the props mix have 2025 only.</p>"
+                 "<p>Accuracy scores the whole range of outcomes a model gives, and log loss for anytime TD. Models are scored on different numbers of players. "
+                 "player_sim, game_sim_props and the play-by-play game simulator are scored only on players who ended with a stat line. "
+                 "For B-1.1, CatBoost, R-props-1, T-props-1 and TabICLv2, accuracy scores a version that knew who played, and the price views do not.</p>"
+                 "<p>The projection, recalibrated projection and player_sim use the game's closing line, and the two projections use averages that include later games. "
+                 "A-1.0 was told who was active about 90 minutes before kickoff. Some Market Hawk models used the weather recorded at the game. "
+                 "The props mix and every mix with the market price contain the price, so liking a side is not a separate second check.</p>"
+                 "<p>With this many squares some clear the line by luck. A good square is a lead to test, not a result.</p>", sid="bymodel")
 
 
 # ------------------------------------------------------------------------------------------------ agreement

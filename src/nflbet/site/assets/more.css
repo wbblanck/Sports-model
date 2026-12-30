@@ -89,7 +89,7 @@
 .ui .far .hs{display:inline;color:var(--ink)}
 .ui .hm td{min-width:54px;height:44px;padding:4px 2px;text-align:center;border-radius:3px;background:var(--band)}
 .ui .hm .hx{background:none}
-.ui .hm .hc{--g:var(--up);background:color-mix(in srgb,var(--g) calc(6% + var(--h)*58%),var(--bg))}
+.ui .hm .hc{--g:var(--up);background:color-mix(in srgb,var(--g) calc(6% + var(--h)*56%),var(--bg))}
 .ui .hm .neg0{--g:var(--dn)}
 .ui .hm td b,.ui .hm td span{display:block;line-height:1.2}
 .ui .hm td b{font-size:15px}
@@ -97,6 +97,16 @@
 .ui .hm .hc.pos,.ui .hm .hc.neg{box-shadow:inset 0 0 0 2px var(--g)}
 .ui .hm .thin b{font-weight:450}
 .ui .hm .gc{border-left:10px solid var(--bg);background-clip:padding-box}
+.ui .mg th button{text-decoration:none;font-weight:450;color:inherit;text-align:center}
+.ui .mg th[aria-sort] button{font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.ui .mg th[scope=row] a{display:block;color:var(--ink);text-decoration:underline;text-decoration-color:var(--off);text-underline-offset:3px;overflow-wrap:anywhere}
+.ui .mg th[scope=row] .m{display:block;font-size:14px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.ui .mg .set td{height:auto;min-width:0;background:none}
+.ui .mg .set th{padding-top:16px}
+.ui .mg .hc{cursor:pointer}
+.ui .mg .thin :is(b,span){color:var(--soft)}
+.ui #bymodel .flt label:first-child{grid-column:1/-1}
+@media(min-width:1100px){.ui #bymodel .flt label:first-child{grid-column:auto}}
 .ui .lamps{display:inline-flex;gap:3px}
 .ui .lamps i{width:20px;height:20px;display:grid;place-items:center;border-radius:3px;font-size:13px;font-weight:700;color:var(--off);background:var(--band)}
 .ui .lamps .on{background:var(--ink);color:var(--bg)}

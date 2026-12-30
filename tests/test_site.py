@@ -11,6 +11,7 @@ import pytest
 
 from nflbet import dashboard as D
 from nflbet.site import field as F
+from nflbet.site import grid as G
 from nflbet.site import more, page, tabs, trade
 from nflbet.site import parts as P
 from nflbet.site import ui as U
@@ -567,3 +568,20 @@ def test_glass_stays_off_figures_and_has_a_solid_fallback():
     css = re.sub(r"/\*.*?\*/", "", (page.ASSETS / "glass.css").read_text(), flags=re.S)
     assert "prefers-reduced-transparency" in css and "@supports not" in css
     assert not re.search(r"\.(sec|tbl|cols|acc|pk|fo|pc|fg)\b", css)
+
+
+def test_every_model_by_prop_reads_the_saved_tests_and_picks_no_side(panes):
+    """Prop types' second chart. The All props figures are docs/edge_audit/report_tables.md's own."""
+    g = json.loads(G.file()[len("window.GRID="):-1])
+    both = {y: g["views"][f"both|{y}"]["own"] for y in G.YEARS}
+    assert both["2025"]["A-1.0"]["all"][:2] == [1.7, 538] and both["2026"]["A-1.0"]["all"][:2] == [-10.5, 334]
+    assert both["2025"]["CatBoost"]["all"][:2] == [6.8, 535] and both["2026"]["c2"]["all"][:2] == [4.9, 366]
+    for view in g["views"].values():
+        for cells in (c for own in view.values() for row in own.values() for c in row.values()):
+            roi, n, won, lost, mark, *rng = cells
+            assert won + lost <= n and mark in (-1, 0, 1, 2) and (mark == 2 or n >= 30)
+            assert mark != 1 or rng[0] >= 0                                  # the range shown is rounded, the mark is not
+            assert mark != -1 or rng[1] <= 0
+    assert set(g["together"]) <= set(both["2025"]) and set(g["untested"]).isdisjoint(g["accuracy"]) and g["unpriced"]
+    assert 'data-grid' in panes["proptypes"] and "Every model, every prop" in panes["proptypes"]
+    assert G.file(page_data={"all_models": 5}) == "window.GRID=null;"
