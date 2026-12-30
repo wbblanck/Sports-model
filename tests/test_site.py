@@ -635,3 +635,22 @@ def test_bet_lists_are_one_bit_a_bet():
     bets, models = W.packed(x, {"p1": "One Player", "p2": "Two Player"})
     assert bets.rows() == [(2026, 16, "One Player", "rec", 4.5, "over", "win"), (2026, 15, "Two Player", "rec", 2.5, "under", "loss")]
     assert {m: b for _, _, m, b in models.iter_rows()} == {"a": bytes([3]), "b": bytes([1])}
+
+
+def test_earlier_weeks_of_the_props_mix_are_files_that_add_up_to_the_record(data, tmp_path):
+    """Each earlier week's rows are written beside the page, one row a recorded pick, and the page offers exactly those weeks and this one."""
+    page.write(tmp_path, {**data, "mix_now": pl.DataFrame(), "photo_fetch": False}, NOW)
+    rec = data["mix_rec"].with_columns(pl.col("week").cast(pl.Int64))
+    now = int(data["mix_runs"]["week"].cast(pl.Int64).max())
+    weeks = sorted(set(rec["week"]) - {now})
+    assert weeks and sorted(int(f.stem.split("-")[1]) for f in tmp_path.glob("picks-*.js")) == weeks
+    index = (tmp_path / "index.html").read_text()
+    menu = re.search(r'data-sel="week"[^>]*>(.*?)</select>', index, re.S).group(1)
+    assert [int(v) for v in re.findall(r'value="(\d+)"', menu)] == sorted({*weeks, now}) and f'value="{now}" selected' in menu
+    for w in weeks:
+        rows = json.loads(re.search(r'\["\d+"\]=(.*);$', (tmp_path / f"picks-{w}.js").read_text(), re.S).group(1))
+        x = rec.filter(pl.col("week") == w)
+        got = re.findall(r'class="pk" data-k="(\w+)" data-res="(\w*)" data-u="([^"]*)"', rows)
+        assert sorted((k, r) for k, r, _ in got) == sorted(x.select("market", "result").iter_rows()), w
+        assert sum(float(u) for *_, u in got if u) == pytest.approx(x["units"].cast(pl.Float64).sum()), w
+        assert rows.count('<details class="wg">') == x.select("start_time", "away", "home").n_unique() and "data-ph=" not in rows, w

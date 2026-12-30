@@ -42,8 +42,45 @@ function apply(p) {
   if ("by" in v) $$("[data-by]", p).forEach(x => { x.hidden = x.dataset.by !== v.by; });
   if ("tracker" in v) $$("[data-t]", p).forEach(x => { x.hidden = x.dataset.t !== v.tracker; });
   const c = $("[data-list]", p); if (c) list(c, v);
+  if ("week" in v) week(p, v);
   $$("[data-only]", p).forEach(g => { const L = document.getElementById(g.dataset.only), on = v[$("button", g).dataset.f]; cut(L, $$(".pk:not(.pkh)", L).filter(r => !(r.hidden = on !== "all" && r.dataset.k !== on))); });
 }
+
+/* ---- Props mix: an earlier week's picks, game by game ---- */
+function week(p, v) {
+  const s = $("[data-sel=week]", p), past = v.week !== $("option[selected]", s).value, sec = s.closest(".sec"), box = $("[data-past]", sec), games = $("[data-games]", box);
+  $$("[data-cur]", sec).forEach(x => { x.hidden = past; }); box.hidden = !past; $("h2", sec).textContent = `Week ${v.week} picks`;
+  if (!past) return void $$("[data-f=kind]", box).forEach((b, i) => b.setAttribute("aria-pressed", String(!i)));    // this week has its own filters, so the address drops the prop type
+  if (games.dataset.week === v.week) return tally(box, v.kind);
+  games.dataset.week = v.week; games.textContent = ""; games.appendChild(el("p", {class: "nt"}, "Loading the picks")); tally(box, v.kind);
+  const put = () => {
+    if (games.dataset.week !== v.week) return;
+    const h = (window.PICKS || {})[v.week];
+    if (h) games.innerHTML = h; else { delete games.dataset.week; games.textContent = ""; games.appendChild(el("p", {class: "nt"}, "The picks could not be loaded. Reload the page.")); }
+    tally(box, $("[data-f=kind][aria-pressed=true]", box).dataset.v);
+  };
+  if ((window.PICKS || {})[v.week]) return put();
+  const f = document.body.appendChild(el("script", {src: `picks-${v.week}.js`})); f.onload = put; f.onerror = () => { f.remove(); put(); };
+}
+/* each game's record and units, the week's, and how many picks each prop type has, all counted from the rows */
+function tally(box, kind) {
+  const rows = $$("[data-games] .pk[data-k]", box), of = r => ({W: r.filter(x => x.dataset.res === "W").length, L: r.filter(x => x.dataset.res === "L").length, v: r.filter(x => x.dataset.res === "void").length, u: r.reduce((a, x) => a + +x.dataset.u, 0)});
+  $$("[data-f=kind]", box).forEach(b => { const n = b.dataset.v === "all" ? rows.length : rows.filter(x => x.dataset.k === b.dataset.v).length; $("span", b).textContent = n || ""; b.hidden = !n && b.dataset.v !== "all" && b.dataset.v !== kind; });
+  rows.forEach(x => { x.hidden = kind !== "all" && x.dataset.k !== kind; });
+  $$("[data-games] details", box).forEach(g => {
+    const on = $$(".pk[data-k]:not([hidden])", g), t = of(on), graded = t.W + t.L; g.hidden = !on.length;
+    $("[data-rec]", g).textContent = graded ? `${t.W}–${t.L}` : `${on.length} picks`;
+    const u = $("[data-units]", g); u.textContent = ""; if (graded) u.appendChild(el("b", {class: t.u > 0 ? "u" : t.u < 0 ? "d" : "s"}, sgn(t.u, 2)));
+  });
+  const on = rows.filter(x => !x.hidden), t = of(on), left = on.length - t.W - t.L - t.v, line = $("[data-total]", box);
+  line.textContent = !rows.length ? "" : !on.length ? "No pick of this prop type this week." : [`${t.W} won`, `${t.L} lost`, t.v && `${t.v} void`, left && `${left} awaiting stats`].filter(Boolean).join(", ") + ", ";
+  if (on.length) line.appendChild(el("b", {class: t.u > 0 ? "u" : t.u < 0 ? "d" : "s"}, `${sgn(t.u, 2)} units`));
+}
+/* the stadium asks for a week: null is the season, which shows this week's list */
+document.addEventListener("bowlweek", e => {
+  const s = $("#mix [data-sel=week]"); if (!s) return; const cur = $("option[selected]", s).value, w = String(e.detail ?? cur);
+  s.value = [...s.options].some(o => o.value === w) ? w : cur; const p = s.closest(".pane"); apply(p); keep(p);
+});
 
 /* ---- a list of sides: filter, sort, show more ---- */
 function list(c, v) {
@@ -362,7 +399,7 @@ document.addEventListener("change", e => {
   if ("from" in s.dataset || "to" in s.dataset) { const a = $("[data-from]", p), z = $("[data-to]", p); if (+a.value > +z.value) (s === a ? z : a).value = s.value; draw(p, true); }
   apply(p); keep(p); draw(p);
 });
-document.addEventListener("toggle", e => { if (e.target.open) draw(e.target.closest(".pane")); }, true);
+document.addEventListener("toggle", e => { if (e.target.open && !e.target.matches(".wg")) draw(e.target.closest(".pane")); }, true);
 $$("table[data-sortable]").forEach(sortable);
 $$(".tbl[data-cap]").forEach(t => cut(t, $$("tbody tr", t)));
 $$(".pks[data-cap]").forEach(l => { if (!l.id || !$(`[data-list="${l.id}"],[data-only="${l.id}"]`)) cut(l, $$(".pk:not(.pkh)", l)); });
