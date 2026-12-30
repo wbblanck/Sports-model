@@ -39,6 +39,13 @@ MARKETS = ["rec", "rec_yds", "rush_att", "rush_yds", "rush_rec_yds", "pass_att",
            "pass_td", "pass_int", "anytime_td"]
 LEVELS = (0.5, 0.6, 0.7)
 KEY = ["player_id", "week", "market"]
+# Found in review 2026-12-30: props/core.join's last-name + first-initial fallback graded these on a different player
+# (book name, nflverse name it was given). Their rows are left out of the scoring. The shared join is not changed here.
+WRONG_MATCH = {("Brian Robinson", "Bijan Robinson"), ("Brian Thomas", "Bryan Thomas Jr."), ("Carlos Washington", "Casey Washington"),
+               ("Connor Heyward", "Cameron Heyward"), ("Devontez Walker", "Deone Walker"), ("Jason Brownlee", "Jarvis Brownlee Jr."),
+               ("Javon Baker", "Jerome Baker"), ("Jaycee Horn", "Jimmy Horn Jr."), ("Jimmy Horn", "Jaycee Horn"),
+               ("Jeff Wilson", "Jared Wilson"), ("Justin Watson", "Jaylen Watson"), ("Trishton Jackson", "Theo Jackson"),
+               ("Tyler Scott", "Trent Scott")}
 
 
 # ------------------------------------------------------------------------------------------- lines
@@ -384,7 +391,11 @@ def main(argv) -> None:
     out = Path(argv[1])
     seasons = [2024, 2025] if argv[0] == "explore" else [2024, 2025, 2026]
     f = pl.concat([pl.read_parquet(out / f"forecasts_{s}.parquet") for s in seasons], how="diagonal_relaxed")
-    cells = all_cells(f)
+    import nflreadpy as nfl
+    name = dict(nfl.load_players().select("gsis_id", "display_name").iter_rows())
+    wrong = pl.Series([(p, name.get(i)) in WRONG_MATCH for p, i in f.select("player", "player_id").iter_rows()], dtype=pl.Boolean)
+    print(f"{int(wrong.sum())} forecast rows left out: graded on the wrong player")
+    cells = all_cells(f.filter(~wrong))
     cells.write_csv(out / f"cells_{argv[0]}.csv")
     if argv[0] == "explore":
         g = chosen(cells)
