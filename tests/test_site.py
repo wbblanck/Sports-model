@@ -1,4 +1,5 @@
 """The public dashboard page: every tab builds, every link lands, and nothing on it claims more than its record."""
+import base64
 import datetime as dt
 import json
 import re
@@ -601,3 +602,36 @@ def test_weeks_since_the_audit_have_their_own_view_and_mark_nothing(panes):
             assert [sum(c[i] for k, c in by.items() if k not in ("all", "tds")) for i in range(3)] == by["all"][:3]
         assert f["td_from"] and any("tds" in by for by in f["views"]["both|own"].values())        # touchdowns have their own column, outside All props
         assert not any("tds" in by for by in f["views"]["both|mixed"].values())
+
+
+def test_the_bets_behind_each_square_add_up_to_it():
+    """Tapping a square lists its bets (grid.bet_files); they are the bets the square counted."""
+    g = json.loads(G.file()[len("window.GRID="):-1])
+    files, off = G.bet_files(), set()
+    for name, script in files.items():
+        view, body = name[len("bets-"):-len(".js")], json.loads(script.split("]=", 1)[1][:-1].replace("<\\/", "</"))
+        rows, keys = body["b"], body["k"]
+        assert not any("price" in k or "odds" in k for k in body)
+        for show in G.GROUPS:
+            for version, models in g["views"][f"{show}|{view}"].items():
+                for model, cells in models.items():
+                    bits = base64.b64decode(body["m"].get(f"{show}|{version}|{model}", ""))
+                    mine = [r for i, r in enumerate(rows) if i >> 3 < len(bits) and bits[i >> 3] >> (i & 7) & 1]
+                    for prop, c in cells.items():
+                        on = [r for r in mine if (keys[r[3]] != "tds" if prop == "all" else keys[r[3]] == prop)]
+                        if [len(on), sum(r[6] == 1 for r in on), sum(r[6] == 0 for r in on)] != c[1:4]:
+                            assert abs(len(on) - c[1]) <= 1, (view, show, version, model, prop, len(on), c[:4])
+                            off.add((view, show, version, model, prop))
+    assert set(files) == {"bets-2025.js", "bets-2026.js", "bets-later.js"}
+    # the mixed version's weights are read back from a rounded file, which moves one bet in these four squares; the pop-up says so
+    assert off == {("2026", "model", "mixed", m, p) for m, p in (("kalman_gs_v1", "all"), ("kalman_gs_v1", "rec_yds"), ("oa_mkt", "all"), ("oa_mkt", "pass_att"))}
+
+
+def test_bet_lists_are_one_bit_a_bet():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import grid_week as W
+    x = pl.DataFrame({"group": ["both"] * 3, "version": ["own"] * 3, "model": ["a", "a", "b"], "season": [2026] * 3, "week": [16, 15, 16], "game_id": ["g2", "g1", "g2"],
+                      "player_id": ["p1", "p2", "p1"], "market": ["rec"] * 3, "line": [4.5, 2.5, 4.5], "side": ["over", "under", "over"], "result": ["win", "loss", "win"]})
+    bets, models = W.packed(x, {"p1": "One Player", "p2": "Two Player"})
+    assert bets.rows() == [(2026, 16, "One Player", "rec", 4.5, "over", "win"), (2026, 15, "Two Player", "rec", 2.5, "under", "loss")]
+    assert {m: b for _, _, m, b in models.iter_rows()} == {"a": bytes([3]), "b": bytes([1])}
