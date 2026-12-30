@@ -7,7 +7,8 @@ leaves edge_week.py's forecasts alone.
     python scripts/td_week.py all 2026 16            every quick stage, side by side (add --replay for a finished week prepared with edge_week.py --replay)
     python scripts/td_week.py stage 2026 16 <name>   mh | mh35 | proj | b12 | bg12 | a10 | arms <name> | sims | slow <name>
     python scripts/td_week.py check 2026 15 --replay the replay against the chances edge_td.py made for the same week
-    python scripts/td_week.py save 2026 16           data/live/td_forward/2026_w16/chances_<time>.parquet and manifest_<time>.json
+    python scripts/td_week.py save 2026 16           data/live/td_forward/2026_w16/chances_<time>.parquet and manifest_<time>.json, and by_model_<time> with each model's own chance
+    python scripts/td_week.py each 2026 16           each model's own chance beside the newest saved forecast, if it was saved without them
 """
 from __future__ import annotations
 
@@ -154,6 +155,31 @@ def save(season: int, week: int) -> None:
                   "commit": head, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}
     (home / f"manifest_{stamp}.json").write_text(json.dumps(man, indent=1) + "\n")
     print(json.dumps({k: v for k, v in man.items() if k not in ("models", "games")} | {"games": len(ok), "models": len(man["models"])}, indent=1))
+    each(season, week)
+
+
+def each(season: int, week: int) -> None:
+    """Each model's own chance, beside the newest saved forecast. Refused unless the chances give back that forecast's average and T-props-1 exactly."""
+    W, home = work(season, week), SAVED / f"{season}_w{week:02d}"
+    src = sorted(home.glob("manifest_*.json"))[-1]
+    man, old = json.loads(src.read_text()), pl.read_parquet(src.with_name(src.name.replace("manifest_", "chances_").replace(".json", ".parquet")))
+    f = home / src.name.replace("manifest_", "by_model_").replace(".json", ".parquet")
+    assert not f.exists(), f"{f.name} is already saved"
+    d = gathered(season, week).filter(pl.col("game_id").is_in(man["games"]))
+    assert proves(d, old) and sorted(d["model"].unique()) == man["models"], "these are not the chances behind the saved forecast"
+    d.sort("model", *KEY).write_parquet(f, compression="zstd", compression_level=19)
+    made = max(p.stat().st_mtime for p in [*(W / "2026" / "scores").glob("*.parquet"), W / "sims" / f"{season}.parquet"])
+    f.with_suffix(".json").write_text(json.dumps({"season": season, "week": week, "from": src.name, "from_sha256": man["sha256"], "made_utc": dt.datetime.fromtimestamp(made, dt.timezone.utc).isoformat(timespec="seconds"),
+                                                  "saved_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "models": man["models"], "players": d["player_id"].n_unique(), "rows": d.height,
+                                                  "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}, indent=1) + "\n")
+    print(f"{f.name}: {len(man['models'])} models, {d['player_id'].n_unique()} players, {d.height} rows, {f.stat().st_size / 1e3:.0f} KB")
+
+
+def proves(d: pl.DataFrame, old: pl.DataFrame) -> bool:
+    """Do these chances give back the saved average and T-props-1 exactly?"""
+    t = d.filter(pl.col("model") == "T-props-1").select(*KEY, pl.col("p").cast(pl.Float32).alias("t"))
+    j = old.join(average(d).select(*KEY, pl.col("p_average").cast(pl.Float32).alias("a")), on=KEY, how="left", maintain_order="left").join(t, on=KEY, how="left", maintain_order="left")
+    return j["a"].equals(j["p_average"]) and j["t"].equals(j["p_tprops1"])
 
 
 def main() -> int:
@@ -165,7 +191,7 @@ def main() -> int:
     if what == "stage":
         stage(season, week, a[3:])
     else:
-        {"folder": folder, "all": run_all, "check": check, "save": save}[what](season, week)
+        {"folder": folder, "all": run_all, "check": check, "save": save, "each": each}[what](season, week)
     return 0
 
 
