@@ -1,15 +1,13 @@
-/* The stadium at the top of This week. One block of seats a week, one seat for every prop the Props mix picked: a fan won, an empty seat lost, an outline is still to play. The yellow rail is how many wins the prices needed.
+/* The stadium at the top of Props mix. One block of seats a week, one seat for every prop the Props mix picked: a fan won, an empty seat lost, an outline is still to play. The yellow rail is how many wins the prices needed.
    Drawn on a canvas from D.mix (site/trade.py); returns the element and what the page may ask of it. */
 window.BOWL = (mix, calm, sgn) => {
 "use strict";
-const weeks = mix.filter(w => w.W + w.L || w.open), done = weeks.filter(w => w.W + w.L); let last;
+const weeks = mix.filter(w => w.W + w.L || w.open), done = weeks.filter(w => w.W + w.L);
 if (!done.length) return null;
-last = done[done.length - 1];
 const el = document.createElement("section");
 el.id = "bowl"; el.setAttribute("aria-label", "Props mix this season");
-const range = done.length > 1 ? `weeks ${done[0].w} to ${last.w}` : `week ${last.w}`, sum = k => done.reduce((s, w) => s + w[k], 0);
-el.innerHTML = `<canvas role="img" aria-label="A stadium with one block of seats a week. ${done.map(w => `Week ${w.w}: ${w.W} won, ${w.L} lost, ${sgn(w.u, 1)} units, the prices needed ${w.need} wins`).join(". ")}."></canvas><div class="say"><h2>Every fan is a prop that won</h2><p aria-live="polite"></p></div>`
-  + `<div class="ctl"><div class="wks" role="group" aria-label="Week"><button type="button" aria-pressed="true">Season</button>${done.map(w => `<button type="button" aria-pressed="false" aria-label="Week ${w.w}">${w.w}</button>`).join("")}</div><div class="act"><button type="button" class="goto">See this week's sides</button><button type="button" class="again">Replay season</button></div></div>`;
+el.innerHTML = `<canvas role="img" aria-label="A stadium with one block of seats a week. ${done.map(w => `Week ${w.w}: ${w.W} won, ${w.L} lost, ${sgn(w.u, 1)} units, the prices needed ${w.need} wins`).join(". ")}."></canvas><div class="say"><h2>Props mix season</h2><p aria-live="polite"></p></div>`
+  + `<div class="ctl"><div class="wks" role="group" aria-label="Week"><button type="button" aria-pressed="true">Season</button>${done.map(w => `<button type="button" aria-pressed="false" aria-label="Week ${w.w}">${w.w}</button>`).join("")}</div><div class="act"><button type="button" class="goto">See this week's picks</button><button type="button" class="again">Replay season</button></div></div>`;
 const cv = el.querySelector("canvas"), g = cv.getContext("2d"), say = el.querySelector(".say"), line_ = say.querySelector("p"), btns = [...el.querySelectorAll(".wks button")];
 const GAP = 3.2, ROW = 2.75, RISE = 1.45, F = '"Hanken Grotesk",sans-serif', DONE = done.length;
 let W = 0, H, P, RM, yaw = 0, f = 1, cx = 0, cy = 0, tilt, dist, ring, blocks, sel = -1, raf = 0, fill = weeks.map(() => 1), wave = -1, num, hot = [], ready = false, played = false;
@@ -18,7 +16,7 @@ const tot = k => { const a = done.slice(0, k), s = q => a.reduce((t, w) => t + w
 const goal = () => sel < 0 ? tot(DONE) : [done[sel].u, done[sel].W, done[sel].L];
 function words() {
   const w = done[sel];
-  line_.textContent = w ? `Week ${w.w}: ${w.W} won and ${w.L} lost. The prices needed ${Math.round(w.need)} wins.` : `Props mix, ${range}. Empty seats lost. Yellow marks the wins the prices needed.`;
+  line_.textContent = w ? `Week ${w.w}: ${w.W} won and ${w.L} lost. The prices needed ${Math.round(w.need)} wins.` : `Each fan is a prop that won, each empty seat one that lost. Yellow marks the wins the prices needed.`;
 }
 /* seats in feet-like units, seen from above one long side; on a phone the field stands upright */
 function proj(x, y, z = 0) { const c = Math.cos(yaw), s = Math.sin(yaw), X = x * c - y * s, Y = x * s + y * c, d = dist + Y * Math.cos(tilt) - z * Math.sin(tilt), k = f / d; return [cx + X * k, cy - (Y * Math.sin(tilt) + z * Math.cos(tilt)) * k, k]; }
@@ -102,6 +100,7 @@ function pick(i) { sel = i; words(); btns.forEach((b, k) => b.setAttribute("aria
 /* the seats fill week by week while the total on the field counts along, then the crowd does a wave */
 function replay(each) { sel = -1; words(); btns.forEach((b, k) => b.setAttribute("aria-pressed", !k)); const T = DONE * each + 1300; run(T, p => { const t = p * T, k = Math.min(DONE - 1, Math.floor(t / each)), q = Math.min(1, (t - k * each) / each * 1.15), a = tot(k), b = tot(k + 1); fill = weeks.map((_, i) => i < k ? 1 : i === k ? q : p === 1 ? 1 : 0); num = p === 1 ? tot(DONE) : a.map((v, j) => v + (b[j] - v) * q); wave = t > DONE * each ? (t - DONE * each) / 1300 * 1.2 - .1 : -1; }); }
 btns.forEach((b, i) => { b.onclick = () => pick(i - 1 === sel ? -1 : i - 1); });
+el.querySelector(".goto").onclick = () => { const n = el.nextElementSibling; if (n) scrollTo({top: scrollY + n.getBoundingClientRect().top - (innerWidth < 1100 ? 0 : 96), behavior: calm.matches ? "auto" : "smooth"}); };
 el.querySelector(".again").onclick = () => replay(460);
 let dn = null;
 cv.onpointerdown = e => { dn = {x: e.clientX, y: yaw, m: 0}; };

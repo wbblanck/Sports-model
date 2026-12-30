@@ -1,0 +1,74 @@
+{
+ "old|All props": {
+  "bets": 529,
+  "wins": 259,
+  "losses": 270,
+  "weeks": 34,
+  "roi": -0.003054,
+  "lo": -0.076566,
+  "hi": 0.070458,
+  "p": 0.533425,
+  "p_holm_6": 1.0,
+  "verdict": "NOT SHOWN"
+ },
+ "old|T1: the model sees 3%+": {
+  "bets": 484,
+  "wins": 232,
+  "losses": 252,
+  "weeks": 34,
+  "roi": -0.023393,
+  "lo": -0.108369,
+  "hi": 0.061583,
+  "p": 0.710399,
+  "p_holm_6": 1.0,
+  "verdict": "NOT SHOWN"
+ },
+ "old|TO: outlier price and the model sees 3%+": {
+  "bets": 63,
+  "wins": 29,
+  "losses": 34,
+  "weeks": 23,
+  "roi": -0.022729,
+  "lo": -0.287486,
+  "hi": 0.242027,
+  "p": 0.569841,
+  "p_holm_6": 1.0,
+  "verdict": "CAN'T TELL"
+ },
+ "2026|All props": {
+  "bets": 360,
+  "wins": 174,
+  "losses": 186,
+  "weeks": 11,
+  "roi": -0.029394,
+  "lo": -0.135974,
+  "hi": 0.077186,
+  "p": 0.723697,
+  "p_holm_6": 1.0,
+  "verdict": "NOT SHOWN"
+ },
+ "2026|T1: the model sees 3%+": {
+  "bets": 328,
+  "wins": 163,
+  "losses": 165,
+  "weeks": 11,
+  "roi": -0.00113,
+  "lo": -0.104466,
+  "hi": 0.102206,
+  "p": 0.50948,
+  "p_holm_6": 1.0,
+  "verdict": "NOT SHOWN"
+ },
+ "2026|TO: outlier price and the model sees 3%+": {
+  "bets": 25,
+  "wins": 10,
+  "losses": 15,
+  "weeks": 9,
+  "roi": -0.146039,
+  "lo": -0.584039,
+  "hi": 0.291961,
+  "p": 0.76797,
+  "p_holm_6": 1.0,
+  "verdict": "CAN'T TELL"
+ }
+}

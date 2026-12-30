@@ -1,0 +1,42 @@
+strategy,model,liked,not_liked,roi_liked,roi_not,diff,se,p,lo,hi
+All props,TabFM,1031,914,-0.031738,-0.032695,0.000958,0.042452,0.491070,-0.085413,0.087328
+Unders only (2024 exploration),TabFM,903,548,0.079160,0.118648,-0.039488,0.044927,0.807106,-0.130892,0.051916
+Overs only,TabFM,578,880,-0.116525,-0.054593,-0.061932,0.054258,0.869046,-0.172321,0.048458
+H1: under at the highest line when books differ,TabFM,170,156,0.142848,0.086444,0.056403,0.069377,0.215430,-0.093477,0.206284
+R1: H1 with 3+ books,TabFM,83,74,0.111514,0.192079,-0.080565,0.101082,0.779538,-0.300804,0.139675
+R2: H1 priced below -120,TabFM,13,7,0.094391,0.529670,-0.435279,0.293000,0.918411,-1.073671,0.203113
+"R3: H1, high line at BetRivers or BetMGM",TabFM,63,54,0.188231,0.277947,-0.089716,0.168333,0.698475,-0.453377,0.273946
+"D2: under at the higher of DraftKings and FanDuel, below -120",TabFM,5,2,-0.299155,-0.100000,-0.199155,0.680192,0.607879,-2.087672,1.689362
+"P1: DraftKings has the highest line, 10%+ above the projection",TabFM,30,6,-0.185605,-0.053571,-0.132034,0.481402,0.605729,-1.180918,0.916851
+"D1: DraftKings' line above FanDuel's, 10%+ above the projection",TabFM,4,1,,,,,,,
+Projection 5%+ from the line,TabFM,732,410,-0.056706,-0.087508,0.030802,0.056750,0.295471,-0.084658,0.146261
+Projection 10%+ from the line,TabFM,602,293,-0.073600,-0.110337,0.036736,0.069520,0.300370,-0.104703,0.178176
+Projection 20%+ from the line,TabFM,374,155,-0.033589,-0.129830,0.096241,0.098882,0.168746,-0.104937,0.297419
+Projection 30%+ from the line,TabFM,251,95,-0.032874,-0.065864,0.032990,0.126377,0.397841,-0.224126,0.290106
+Player simulator 5+ points from DraftKings,TabFM,443,145,-0.023355,-0.167828,0.144472,0.088998,0.057017,-0.036594,0.325539
+S1 (V1): all four votes,TabFM,5,0,,,,,,,
+"S1 V2: three votes, none against",TabFM,66,14,-0.127983,-0.253341,0.125359,0.240382,0.303615,-0.373163,0.623881
+"S1 V3: books, projection, simulator agree, price neutral",TabFM,46,5,-0.051657,-0.241075,0.189419,0.352163,0.300249,-0.577878,0.956715
+"S1 V4: projection, simulator, price agree, books level",TabFM,12,6,-0.113030,-0.152686,0.039656,0.479908,0.467657,-0.989644,1.068955
+S1 V5: projection 15%,TabFM,5,0,,,,,,,
+S1 V6: simulator 8 points,TabFM,4,0,,,,,,,
+S1 V7: price below -110,TabFM,43,3,-0.177025,-0.374269,0.197244,0.554375,0.364361,-1.022926,1.417415
+S1 V8: price below -130,TabFM,5,0,,,,,,,
+S1 V9: DraftKings against FanDuel only,TabFM,4,0,,,,,,,
+S1 V10: unders only,TabFM,4,0,,,,,,,
+"S1 V11: V2, unders only",TabFM,42,7,-0.170311,-0.048772,-0.121540,0.339715,0.637868,-0.830173,0.587093
+S1 V12: price no worse than -120,TabFM,46,5,-0.051657,-0.241075,0.189419,0.352163,0.300249,-0.577878,0.956715
+S1 V13: any price,TabFM,51,5,-0.080206,-0.241075,0.160870,0.346126,0.325208,-0.593275,0.915014
+P1 at any venue posting DraftKings' line,TabFM,33,6,-0.148530,-0.053571,-0.094958,0.475368,0.577619,-1.121929,0.932013
+D1 at any venue posting DraftKings' line,TabFM,6,1,,,,,,,
+S1 (V1) at any venue posting DraftKings' line,TabFM,7,1,,,,,,,
+Market EV M2: 3%+ better than the other books' fair price,TabFM,62,34,-0.011818,0.245963,-0.257781,0.280280,0.816566,-0.836251,0.320688
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",TabFM,61,34,0.004382,0.245963,-0.241582,0.279877,0.801706,-0.819219,0.336056
+"Market EV M1: any better price, two or more other books",TabFM,187,159,-0.006617,0.060569,-0.067185,0.110091,0.726291,-0.294402,0.160032
+"Screener: one or more signals, none against",TabFM,218,135,-0.012672,-0.131802,0.119130,0.099189,0.119144,-0.082672,0.320932
+"Screener: two or more signals, none against",TabFM,156,71,-0.004249,-0.250445,0.246197,0.121635,0.025828,-0.001880,0.494273
+Screener: the 3 strongest each week,TabFM,4,0,,,,,,,
+Screener: the 5 strongest each week,TabFM,10,0,,,,,,,
+Screener: the 10 strongest each week,TabFM,11,2,0.144455,-0.187500,0.331955,0.664464,0.315409,-1.200302,1.864211
+Screener: the 20 strongest each week,TabFM,20,4,-0.093811,-0.151442,0.057632,0.472557,0.452276,-0.949600,1.064864
+Teammate out: overs for the players left,TabFM,35,137,-0.123506,-0.123345,-0.000161,0.161305,0.500395,-0.328728,0.328406

@@ -1,0 +1,34 @@
+strategy,model,seasons,p,p_holm,p_fdr,p_romano_wolf
+All props,TabFM,judged,0.533425,1.000000,0.991971,0.931803
+Unders only (2024 exploration),TabFM,judged,0.013915,0.194812,0.194812,0.118094
+Overs only,TabFM,judged,0.991971,1.000000,0.991971,0.991650
+Projection 5%+ from the line,TabFM,judged,0.935572,1.000000,0.991971,0.991650
+Projection 10%+ from the line,TabFM,judged,0.932471,1.000000,0.991971,0.991200
+Projection 20%+ from the line,TabFM,judged,0.946296,1.000000,0.991971,0.991650
+Player simulator 5+ points from DraftKings,TabFM,judged,0.788719,1.000000,0.991971,0.988301
+T1: the model sees 3%+,TabFM,judged,0.710399,1.000000,0.991971,0.982351
+Engine paper rule: model 3+ points above the cost,TabFM,judged,0.547928,1.000000,0.991971,0.937503
+Model at 55%+ (props mix rule),TabFM,judged,0.815770,1.000000,0.991971,0.988301
+K: model at 55%+ and the price beats fair,TabFM,judged,0.815770,1.000000,0.991971,0.988301
+Mo: model at 55%+ and above the price,TabFM,judged,0.815770,1.000000,0.991971,0.988301
+"Market EV M1: any better price, two or more other books",TabFM,judged,0.727703,1.000000,0.991971,0.983801
+All props,"TabFM + market, weighted on earlier seasons",judged,0.219245,1.000000,0.991971,0.728514
+All props,TabFM,all,0.055368,0.775152,0.175332,0.341933
+Unders only (2024 exploration),TabFM,all,0.012239,0.220301,0.066245,0.122744
+Overs only,TabFM,all,0.641199,1.000000,0.812186,0.908005
+Projection 5%+ from the line,TabFM,all,0.828615,1.000000,0.922978,0.950552
+Projection 10%+ from the line,TabFM,all,0.874400,1.000000,0.922978,0.956452
+Projection 20%+ from the line,TabFM,all,0.795953,1.000000,0.922978,0.943653
+Projection 30%+ from the line,TabFM,all,0.971372,1.000000,0.971372,0.974151
+Player simulator 5+ points from DraftKings,TabFM,all,0.518539,1.000000,0.703731,0.899855
+Market EV M2: 3%+ better than the other books' fair price,TabFM,all,0.013487,0.229285,0.066245,0.170141
+"O1: outlier price (5%+ over the next book, 3%+ over fair)",TabFM,all,0.013946,0.229285,0.066245,0.163042
+T1: the model sees 3%+,TabFM,all,0.164114,1.000000,0.389770,0.636818
+TO: outlier price and the model sees 3%+,TabFM,all,0.018410,0.276149,0.069958,0.183591
+Engine paper rule: model 3+ points above the cost,TabFM,all,0.184813,1.000000,0.390161,0.674316
+"Engine paper rule on passing TDs, interceptions and combined yards",TabFM,all,0.146326,1.000000,0.389770,0.617269
+Model at 55%+ (props mix rule),TabFM,all,0.494793,1.000000,0.703731,0.898155
+K: model at 55%+ and the price beats fair,TabFM,all,0.494793,1.000000,0.703731,0.898155
+Mo: model at 55%+ and above the price,TabFM,all,0.494793,1.000000,0.703731,0.898155
+"Market EV M1: any better price, two or more other books",TabFM,all,0.007691,0.146122,0.066245,0.136343
+All props,"TabFM + market, weighted on earlier seasons",all,0.219245,1.000000,0.416565,0.714214

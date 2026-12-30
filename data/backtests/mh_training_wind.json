@@ -1,0 +1,112 @@
+{
+ "games": 105,
+ "market": {
+  "pass_att": {
+   "rows": 210,
+   "models moved": 24,
+   "average of 35 forecast pct": -0.89,
+   "ridge_v3 forecast pct": -2.38,
+   "score of moved models pct": 0.175
+  },
+  "pass_cmp": {
+   "rows": 210,
+   "models moved": 24,
+   "average of 35 forecast pct": -0.96,
+   "ridge_v3 forecast pct": -1.93,
+   "score of moved models pct": 0.173
+  },
+  "pass_yds": {
+   "rows": 210,
+   "models moved": 24,
+   "average of 35 forecast pct": -0.32,
+   "ridge_v3 forecast pct": -0.82,
+   "score of moved models pct": -0.242
+  },
+  "rush_att": {
+   "rows": 397,
+   "models moved": 23,
+   "average of 35 forecast pct": 0.16,
+   "ridge_v3 forecast pct": 0.54,
+   "score of moved models pct": -0.051
+  },
+  "rush_yds": {
+   "rows": 397,
+   "models moved": 22,
+   "average of 35 forecast pct": -0.91,
+   "ridge_v3 forecast pct": -1.85,
+   "score of moved models pct": -0.103
+  },
+  "rec": {
+   "rows": 930,
+   "models moved": 24,
+   "average of 35 forecast pct": 0.27,
+   "ridge_v3 forecast pct": 0.79,
+   "score of moved models pct": -0.062
+  },
+  "rec_yds": {
+   "rows": 930,
+   "models moved": 24,
+   "average of 35 forecast pct": 0.59,
+   "ridge_v3 forecast pct": 1.38,
+   "score of moved models pct": -0.191
+  },
+  "pass_rush_yds": {
+   "rows": 44,
+   "models moved": 24,
+   "average of 35 forecast pct": -1.17,
+   "ridge_v3 forecast pct": -3.19,
+   "score of moved models pct": 0.53
+  },
+  "rush_rec_yds": {
+   "rows": 147,
+   "models moved": 23,
+   "average of 35 forecast pct": -1.01,
+   "ridge_v3 forecast pct": -2.19,
+   "score of moved models pct": 0.095
+  },
+  "tds": {
+   "rows": 1180,
+   "models moved": 23,
+   "average of 35 forecast pct": 3.42,
+   "ridge_v3 forecast pct": 10.76,
+   "score of moved models pct": -0.484
+  },
+  "pass_td": {
+   "rows": 210,
+   "models moved": 24,
+   "average of 35 forecast pct": 4.72,
+   "ridge_v3 forecast pct": 10.59,
+   "score of moved models pct": -0.831
+  },
+  "pass_int": {
+   "rows": 210,
+   "models moved": 23,
+   "average of 35 forecast pct": -1.83,
+   "ridge_v3 forecast pct": -5.27,
+   "score of moved models pct": 0.021
+  },
+  "long_rec": {
+   "rows": 930,
+   "models moved": 24,
+   "average of 35 forecast pct": 1.15,
+   "ridge_v3 forecast pct": 2.68,
+   "score of moved models pct": -0.262
+  },
+  "long_rush": {
+   "rows": 397,
+   "models moved": 23,
+   "average of 35 forecast pct": -2.9,
+   "ridge_v3 forecast pct": -7.18,
+   "score of moved models pct": -0.286
+  },
+  "long_cmp": {
+   "rows": 210,
+   "models moved": 24,
+   "average of 35 forecast pct": -1.12,
+   "ridge_v3 forecast pct": -2.7,
+   "score of moved models pct": 0.353
+  }
+ },
+ "score pct": -0.078,
+ "props better": 9
+}

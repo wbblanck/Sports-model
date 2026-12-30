@@ -1,0 +1,17 @@
+strategy,model,seasons,p,p_holm,p_fdr,p_romano_wolf
+All props,TabFM,judged,0.056244,0.177713,0.056244,0.062447
+Unders only (2024 exploration),TabFM,judged,0.051910,0.177713,0.056244,0.062447
+T1: the model sees 3%+,TabFM,judged,0.047729,0.177713,0.056244,0.062447
+Engine paper rule: model 3+ points above the cost,TabFM,judged,0.023996,0.177713,0.045863,0.044798
+Model at 55%+ (props mix rule),TabFM,judged,0.022214,0.177713,0.045863,0.045248
+K: model at 55%+ and the price beats fair,TabFM,judged,0.022214,0.177713,0.045863,0.045248
+Mo: model at 55%+ and above the price,TabFM,judged,0.022214,0.177713,0.045863,0.045248
+All props,"TabFM + market, weighted on earlier seasons",judged,0.028664,0.177713,0.045863,0.058997
+All props,TabFM,all,0.056244,0.177713,0.056244,0.062447
+Unders only (2024 exploration),TabFM,all,0.051910,0.177713,0.056244,0.062447
+T1: the model sees 3%+,TabFM,all,0.047729,0.177713,0.056244,0.062447
+Engine paper rule: model 3+ points above the cost,TabFM,all,0.023996,0.177713,0.045863,0.044798
+Model at 55%+ (props mix rule),TabFM,all,0.022214,0.177713,0.045863,0.045248
+K: model at 55%+ and the price beats fair,TabFM,all,0.022214,0.177713,0.045863,0.045248
+Mo: model at 55%+ and above the price,TabFM,all,0.022214,0.177713,0.045863,0.045248
+All props,"TabFM + market, weighted on earlier seasons",all,0.028664,0.177713,0.045863,0.058997

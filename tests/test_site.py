@@ -2,7 +2,9 @@
 import datetime as dt
 import json
 import re
+import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 import polars as pl
 import pytest
@@ -56,12 +58,14 @@ def test_every_link_lands(doc, drawn):
     ids = set(re.findall(r'\bid="([^"]+)"', doc))
     assert set(page.ALIAS.values()) <= set(IDS)
     for h in re.findall(r'href="#([^"]+)"', doc):
-        assert h in ids or h in page.ALIAS, h
+        tab, _, model = h.partition("/m-")                        # All models with one model chosen
+        assert tab in ids or tab in page.ALIAS, h
+        assert not model or f'<option value="{P.esc(unquote(model))}">' in doc, h
     opened = set(re.findall(r'data-open="([^"$]+)"', doc))
     assert opened and not [o for o in opened if f"d-{o}" not in ids]
     assert all(f"d-{k}" in ids for k in links(drawn)), [k for k in links(drawn) if f"d-{k}" not in ids]
     for s in json.loads(re.search(r'id="find-data">(.*?)</script>', doc, re.S).group(1)):
-        tab, _, pick = s["h"][1:].partition("/pick-")
+        tab, _, pick = s["h"][1:].partition("/m-")[0].partition("/pick-")
         assert tab in ids and (not pick or f"d-{pick}" in ids), s
 
 
@@ -85,7 +89,7 @@ def test_shadow_record_is_kept_apart(panes):
 
 
 def test_page_loads_nothing_from_elsewhere(doc):
-    code = re.sub(r'(?:src|href)="\$\{photo\(p\)\}"', "", doc)                                # player photos, saved beside the page in photos/
+    code = re.sub(r'(?:src|href)="(?:\$\{photo\(p\)\}|logos\.css\?v=\w{8})"', "", doc)                                # saved beside the page: player photos in photos/, and the marks
     assert not re.search(r'<(?:script|img|iframe|link)[^>]+(?:src|href)="(?!data:)', code)
     assert not re.search(r"""url\((?!"?data:|\$\{small\(p\)|photos/|#|%23)|@import|fetch\(|XMLHttpRequest""", code)
     assert set(re.findall(r'["`(](\w+)/(?:s/)?\$\{f', doc)) <= {"photos"} and "photos/" in doc and "espncdn" not in doc
@@ -254,6 +258,8 @@ def test_plain_tables_stay_when_the_drawn_pages_fail(data, monkeypatch):
 def test_the_previous_dashboard_links_back(data, tmp_path):
     page.write(tmp_path, data, NOW)
     assert (tmp_path / "classic.html").read_text().count('<a href="index.html"') == 1 and 'href="classic.html"' in (tmp_path / "index.html").read_text()
+    marks = re.findall(r'<link rel="stylesheet" href="(\w+\.css)\?v=\w{8}">', (tmp_path / "index.html").read_text())
+    assert marks == ["logos.css"] and (tmp_path / "logos.css").read_text() == (page.ASSETS / "logos.css").read_text()
 
 
 def test_spreads_page_adds_up_to_the_record(data, drawn):
@@ -318,6 +324,41 @@ def test_the_stadium_seats_every_graded_props_mix_pick(data, drawn, panes):
     assert sum(w["open"] for w in m) == sum("mix" in p["src"] for p in drawn["picks"])
 
 
+def test_every_game_to_come_has_a_block(drawn):
+    """This week opens on the games, so a game nobody has a side in still needs its line and ours."""
+    ids = [g["id"] for g in drawn["games"]]
+    assert len(ids) == len(set(ids)) and {s["g"] for s in drawn["spreads"]} <= set(ids)
+
+
+SIZES = {13, 14, 15, 16, 22, 44}
+
+
+def test_text_keeps_to_the_sizes_in_design_md():
+    """DESIGN.md, Type. The stadium's own lettering (bowl.css) is the one exception."""
+    for f in ("base", "site", "trade", "more", "charts", "glass"):
+        css = (page.ASSETS / f"{f}.css").read_text()
+        found = {float(x) for x in re.findall(r"font(?:-size)?:[^;}]*?([\d.]+)px", css)}
+        assert found <= SIZES, (f, found - SIZES)
+
+
+def test_text_colors_can_be_read_on_every_ground():
+    """4.5:1 for each text color on the page, a block, a band and a chosen row, dark and light."""
+    css = (page.ASSETS / "base.css").read_text()
+    dark, light = (dict(re.findall(r"--([\w]+):(#[0-9a-f]{3,6})\b", b)) for b in (css[css.index(":root{"):css.index(":root[data-theme=light]")], css[css.index(":root[data-theme=light]"):css.index("*{box-sizing")]))
+
+    def lum(h):
+        h = h[1:] if len(h) == 7 else "".join(c * 2 for c in h[1:])
+        v = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+        return sum(w * (x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4) for w, x in zip((.2126, .7152, .0722), v))
+    for theme in (dark, {**dark, **light}):
+        for fg in ("ink", "soft", "soft2", "up", "dn", "lt"):
+            for bg in ("page", "bg", "band", "on"):
+                a, b = sorted((lum(theme[fg]), lum(theme[bg])))
+                assert (b + .05) / (a + .05) >= 4.5, (fg, theme[fg], bg, theme[bg])
+        a, b = sorted((lum(theme["up"]), lum(theme["upbg"])))
+        assert (b + .05) / (a + .05) >= 4.5
+
+
 def test_backtests_show_the_audits_numbers_and_no_pick(panes):
     from nflbet.audit import board
     h, b = panes["backtests"], board.backtests()
@@ -374,6 +415,131 @@ def test_paper_rules_read_before_and_after_their_first_bet():
     assert "None finished" in more.paper_rule({**r, "tally": FW.tally(p.tail(1))})
     all_ = more.paper_bets([{**r, "rows": p.to_dicts()}, {**r, "id": "TD", "rows": t.to_dicts()}])
     assert "Every paper bet, 3" in all_ and "under 55.5" in all_ and "to score" in all_ and "Open" in all_ and "data-sortable" not in all_
+
+
+def test_a_tabpfn_forecast_draws_its_saved_shape_and_no_line_to_beat(data, panes):
+    fc = data["tabpfn"][0]
+    rows = panes["tabpfn"].split('<li class="fc">')[1:]
+    assert len(rows) == fc.filter(pl.col("market").is_in(["pass_att", "rush_att"])).height > 0
+    x = [r for m in ("pass_att", "rush_att") for r in fc.filter(pl.col("market") == m).sort("mean", descending=True).to_dicts()]
+    for r, row in zip(x, rows, strict=True):  # the tallest bar stands at the likeliest count
+        chance = [p - q for p, q in zip(r["cdf"], [0, *r["cdf"]])]
+        assert f"M{chance.index(max(chance))} 40V2h1" in row
+    assert all('class="z"' not in r and 'class="u"' not in r and 'class="d"' not in r for r in rows)
+
+
+def test_all_models_carries_every_saved_forecast_and_no_pick(data, panes):
+    fc, man = data["all_models"]
+    js = json.loads(more.every_model(data).removeprefix("window.EVERY=").removesuffix(";"))
+    assert sorted(js["models"]) == man["models"] and js["hawk"] == len((more.HAWK | more.SLOW).keys() & set(man["models"]))
+    want = {(r["market"], r["player_id"], r["model"]): r for r in fc.to_dicts()}
+    seen = 0
+    for m, s in js["stats"].items():
+        for pid, _, _, _, avg, vals in s["rows"]:
+            for n, v in [*zip(js["models"], vals), (more.AVERAGE, avg)]:
+                r = want.get((m, pid, n))
+                assert (r is None) == (v == -2)
+                if r:
+                    seen += 1
+                    assert v == -1 and r["value"] == s["low"] if r["where"] == "low" else abs(v / s["k"] - r["value"]) <= 0.51 / s["k"]
+    assert seen == fc.height
+    h = panes["allmodels"]
+    for mark in ("data-open", 'class="pk', 'class="gt', 'class="eg', 'class="bl ', "Bet Now"):
+        assert mark not in h, mark
+    assert "No side, no price, no pick" in h and all(f"<dt>{n}</dt>" in h or f">{n}</a></dt>" in h for n in [*more.HAWK, *more.SLOW]) and all(n in h for n in more.NEVER)
+
+
+def test_retrained_market_hawk_models_take_the_place_of_the_first_versions(tmp_path):
+    """The page's forecasts: every model once, the retrained ones where there are any, the rest untouched. The first versions' own file stays as saved."""
+    import hashlib
+    row = lambda model, v, m="rec": {"market": m, "game_id": "2026_16_A_B", "player_id": "p", "model": model, "value": v, "where": "", "player_name": "P", "team": "A"}
+    wk = tmp_path / "2026_w16"
+    wk.mkdir()
+    pl.DataFrame([row("ridge_v3", 1.0), row("A-1.0", 2.0), row(more.AVERAGE, 3.0)]).write_parquet(wk / "forecasts.parquet")
+    (wk / "manifest.json").write_text(json.dumps({"models": ["A-1.0", "ridge_v3"]}))
+    assert D.model_forecasts(tmp_path)[0].height == 3 and "retrained" not in D.model_forecasts(tmp_path)[1]
+    pl.DataFrame([row("ridge_v3", 5.0), row("tabpfn_v2", 6.0), row(more.AVERAGE, 7.0)]).write_parquet(wk / "retrained.parquet")
+    (wk / "retrained.json").write_text(json.dumps({"models": ["ridge_v3", "tabpfn_v2"]}))
+    fc, man = D.model_forecasts(tmp_path)
+    assert dict(fc.select("model", "value").iter_rows()) == {"A-1.0": 2.0, "ridge_v3": 5.0, "tabpfn_v2": 6.0, more.AVERAGE: 7.0} and man["models"] == ["A-1.0", "ridge_v3", "tabpfn_v2"]
+    for f in (ROOT / "data" / "live" / "model_forecasts").glob("*_w*/retrained.json"):
+        r, first = json.loads(f.read_text()), json.loads((f.parent / "manifest.json").read_text())
+        assert r["sha256"] == hashlib.sha256((f.parent / "retrained.parquet").read_bytes()).hexdigest() and r["beside"] == first["sha256"] == hashlib.sha256((f.parent / "forecasts.parquet").read_bytes()).hexdigest()
+
+
+def test_tabfm_joins_all_models_and_the_new_input_versions_get_their_own_view(tmp_path):
+    """TabFM is one more model outside the average. The versions with 22 more inputs sit apart, under the same names, with their own average."""
+    row = lambda model, v: {"market": "rec", "game_id": "2026_17_A_B", "player_id": "p", "model": model, "value": v, "where": "", "player_name": "P", "team": "A"}
+    wk = tmp_path / "2026_w17"
+    wk.mkdir()
+    pl.DataFrame([row("ridge_v3", 1.0), row("A-1.0", 2.0), row(more.AVERAGE, 3.0)]).write_parquet(wk / "forecasts.parquet")
+    (wk / "manifest.json").write_text(json.dumps({"week": 17, "models": ["A-1.0", "ridge_v3"]}))
+    pl.DataFrame([row("TabFM", 9.0), row("TabFM + new inputs", 8.0), row("ridge_v3 + new inputs", 4.0), row(more.AVERAGE + " + new inputs", 5.0)]).write_parquet(wk / "newinputs.parquet")
+    (wk / "newinputs.json").write_text(json.dumps({"saved_utc": "2026-12-30T20:00:00+00:00"}))
+    fc, man = D.model_forecasts(tmp_path)
+    assert man["models"] == ["A-1.0", "TabFM", "ridge_v3"] and dict(fc.select("model", "value").iter_rows())[more.AVERAGE] == 3.0
+    js = json.loads(more.every_model({"all_models": (fc, man)}).removeprefix("window.EVERY=").removesuffix(";"))
+    one = lambda v: (v["models"], v["stats"]["rec"]["rows"][0][4:])
+    assert one(js) == (["ridge_v3", "A-1.0", "TabFM"], [30, [10, 20, 90]])
+    assert one(js["new"]) == (["ridge_v3", "TabFM"], [50, [40, 80]])
+
+
+def test_depth_fix_lines_replace_only_their_own_model_player_and_market(tmp_path):
+    """scripts/depth_fix_week.py: a fixed line takes the place of the saved one; the same model's other players and markets, and every other model, stay."""
+    import hashlib
+    row = lambda model, v, player="p", m="pass_att": {"market": m, "game_id": "2026_17_A_B", "player_id": player, "model": model, "value": v, "where": "", "player_name": player, "team": "A"}
+    wk = tmp_path / "2026_w17"
+    wk.mkdir()
+    pl.DataFrame([row("B-1.2", 1.0), row("B-1.2", 2.0, "q"), row("B-1.2", 3.0, m="rec"), row("A-1.0", 4.0), row(more.AVERAGE, 5.0)]).write_parquet(wk / "forecasts.parquet")
+    (wk / "manifest.json").write_text(json.dumps({"models": ["A-1.0", "B-1.2"]}))
+    assert "depthfix" not in D.model_forecasts(tmp_path)[1]
+    pl.DataFrame([row("B-1.2", 10.0), row(more.AVERAGE, 50.0)]).write_parquet(wk / "depthfix.parquet")
+    sha = hashlib.sha256((wk / "forecasts.parquet").read_bytes()).hexdigest()
+    (wk / "depthfix.json").write_text(json.dumps({"starters": [{"name": "p", "team": "A"}], "beside": {"forecasts.parquet": "made from an earlier save"}}))
+    assert "depthfix" not in D.model_forecasts(tmp_path)[1]                 # a fix made from an earlier save of the week is not laid over the new one
+    (wk / "depthfix.json").write_text(json.dumps({"starters": [{"name": "p", "team": "A"}], "beside": {"forecasts.parquet": sha}}))
+    fc, man = D.model_forecasts(tmp_path)
+    got = {(r["model"], r["player_id"], r["market"]): r["value"] for r in fc.iter_rows(named=True)}
+    assert got == {("B-1.2", "p", "pass_att"): 10.0, ("B-1.2", "q", "pass_att"): 2.0, ("B-1.2", "p", "rec"): 3.0, ("A-1.0", "p", "pass_att"): 4.0, (more.AVERAGE, "p", "pass_att"): 50.0}
+    assert man["depthfix"]["starters"] and man["models"] == ["A-1.0", "B-1.2"]
+    for f in (ROOT / "data" / "live" / "model_forecasts").glob("*_w*/depthfix.json"):
+        r = json.loads(f.read_text())
+        assert r["sha256"] == hashlib.sha256((f.parent / "depthfix.parquet").read_bytes()).hexdigest()
+        assert all(v == hashlib.sha256((f.parent / n).read_bytes()).hexdigest() for n, v in r["beside"].items())
+
+
+def test_simulator_page_shows_forecasts_without_a_line_to_beat(data, panes):
+    h = panes["simulator"]
+    v = data["sim_tests"]["versions"]["mean_miss"]
+    assert f'{v["next"]["margin"]:.2f}' in h and f'{v["older"]["total"]:.2f}' in h and "has not beaten the closing line" in h and "Closing line" in h
+    for mark in ("data-open", 'class="eg', 'class="bl ', "Bet Now"):
+        assert mark not in h, mark
+    games = pl.DataFrame([{"run_utc": run, "week": "17", "game_id": "g", "start_time": "2027-01-03T18:00:00Z", "home": "PHI", "away": "HOU",
+                           "margin_v2": m, "total_v2": "41.5", "margin_v1": "-1.0", "total_v1": "42.0"}
+                          for run, m in (("2027-01-02T10:00:00Z", "1.0"), ("2027-01-03T10:00:00Z", "3.1"), ("2027-01-03T19:00:00Z", "9.0"))])
+    rows = more.sim_rows(games, pl.DataFrame())
+    assert [r["margin_v2"] for r in rows] == [3.1] and rows[0]["result"] is None
+    assert more.by(3.1, "PHI", "HOU") == "PHI by 3.1" and more.by(-1.0, "PHI", "HOU") == "HOU by 1" and more.by(0.02, "PHI", "HOU") == "Even"
+
+
+def test_the_retro_game_replays_saved_games_and_picks_no_side(data, panes):
+    w, h = data["sim_replays"], panes["simulator"]
+    assert [m for m in re.findall(r'<option value="([^"]+)"', h) if "_" in m] == [g["id"] for g in w["games"]]
+    js = more.retro_file(data)
+    kept = json.loads(js[len("window.RETRO="):js.index(";\n")])
+    assert kept["sims"] == w["sims"] and [(g["win"], g["runs"]) for g in kept["games"]] == [(g["win"], g["runs"]) for g in w["games"]]
+    assert "one whole game our simulator played" in h and "no side is picked" in h
+    assert all(g["players"] and g["kickers"] for g in kept["games"]) and "data-box hidden" in h and "read them as a story, not a forecast" in h
+    assert more.retro({}) == "" and more.retro_file({}) == "window.RETRO=null;"
+    assert set(re.findall(r"\b([A-Z]{2,3}): \"[0-9a-f]", js)) == set(trade.NICK)                     # every team has a shirt
+
+
+def test_a_models_own_line_is_where_over_and_under_are_even():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from model_forecasts import own_line
+    row = lambda who, ps, m="rec": [{"market": m, "game_id": "g", "player_id": who, "model": "x", "line": i + .5, "p": p} for i, p in enumerate(ps)]
+    got = {r["player_id"]: (r["value"], r["where"]) for r in own_line(pl.DataFrame(row("mid", [.9, .6, .4]) + row("low", [.4, .2]) + row("high", [.9, .8]) + row("int", [.3, .1], "pass_int") + row("td", [.7, .25], "pass_td"))).to_dicts()}
+    assert got == {"mid": (pytest.approx(2.0), ""), "low": (.5, "low"), "high": (1.5, "high"), "int": (.3, "chance"), "td": (.25, "chance")}
 
 
 def test_the_page_stays_under_400_kb_zipped(doc):

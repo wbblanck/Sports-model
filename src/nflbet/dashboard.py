@@ -8,6 +8,7 @@ and the pass rule, which are quoted from docs/simulator_confirm.md.
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import html
 import json
 import math
@@ -18,6 +19,8 @@ from zoneinfo import ZoneInfo
 import polars as pl
 
 from nflbet import config
+from nflbet.gamesim import replays as RP
+from nflbet.props import agreement_added as AD
 from nflbet.ui import agree as Ag
 from nflbet.ui import cards as Cd
 from nflbet.ui import fx as Fx
@@ -77,6 +80,9 @@ def load(live: Path | None = None) -> dict:
             "mix_props": _read(live / f"mix_props_{SEASON}.csv"), "mix_runs": _read(live / f"mix_runs_{SEASON}.csv"),
             "mix_rec": _read(live / f"mix_record_{SEASON}.csv"), "mix_best": _read(live / f"mix_bestprice_{SEASON}.csv"),
             "pinn_runs": _read(live / "close" / f"pinnacle_runs_{SEASON}.csv"), "mix_clv": _read(live / f"mix_clv_{SEASON}.csv"),
+            "v2_props": _read(live / f"mix_v2_props_{SEASON}.csv"), "v2_runs": _read(live / f"mix_v2_runs_{SEASON}.csv"),
+            "v2_rec": _read(live / f"mix_v2_record_{SEASON}.csv"), "sim_games": _read(live / f"mix_v2_games_{SEASON}.csv"),
+            "sim_results": _read(live / f"mix_v2_results_{SEASON}.csv"), "sim_tests": sim_tests(), "sim_replays": RP.latest(live / "sim_replays"),
             "engine_interim": _json(live / "engine_forecasts" / "interim.json"),
             "engine_paper": _json(live / "engine_paper" / "summary.json"),
             "engine_fills": engine_fills_main(engine_fills(live / "engine_paper"), live / "novig_books"),
@@ -84,10 +90,16 @@ def load(live: Path | None = None) -> dict:
             "engine_clv_b12t2": _read(live / "engine_paper_b12t2" / "clv.csv"),
             "engine_preview": engine_preview(live / "engine_paper", live / "novig_books"),
             "engine_preview_b12t2": engine_preview(live / "engine_paper_b12t2", live / "novig_books"),
-            "tabpfn": tabpfn_forecasts(live / "tabpfn_forecasts"),
+            "tabpfn": tabpfn_forecasts(live / "tabpfn_forecasts"), "all_models": model_forecasts(live / "model_forecasts"),
             "out_cur": _read(live / "outliers" / "current.csv"), "out_rec": _read(live / "outliers" / f"records_{SEASON}.csv"),
             "out_sum": _json(live / "outliers" / "summary.json"),
-            "agree_sum": _json(live / "agreement" / "summary.json"), "agree_cur": _read(live / "agreement" / "current.csv"), "agree_led": agreement_ledger(live)}
+            "agree_sum": _json(live / "agreement" / "summary.json"), "agree_cur": _read(live / "agreement" / "current.csv"), "agree_led": agreement_ledger(live), "agree_added": AD.load(live)}
+
+
+def sim_tests() -> dict:
+    """The committed simulator tests the Simulator page reads; a missing one is None."""
+    bt = Path(__file__).resolve().parents[2] / "data" / "backtests"
+    return {k: _json(bt / f"{f}.json") for k, f in (("versions", "gamesim_next_vs_older"), ("close", "gamesim_close_compare"), ("v2", "mix_v2_check"))}
 
 
 def agreement_ledger(live: Path) -> pl.DataFrame:
@@ -2138,7 +2150,39 @@ def tabpfn_forecasts(folder: Path) -> tuple[pl.DataFrame, dict | None]:
     dirs = sorted(d for d in folder.glob("*_w*") if (d / "forecasts.parquet").exists()) if folder.exists() else []
     if not dirs:
         return pl.DataFrame(), None
-    return pl.read_parquet(dirs[-1] / "forecasts.parquet").drop("cdf"), _json(dirs[-1] / "manifest.json")
+    return pl.read_parquet(dirs[-1] / "forecasts.parquet"), _json(dirs[-1] / "manifest.json")
+
+
+def model_forecasts(folder: Path) -> tuple[pl.DataFrame, dict | None]:
+    """Newest week's own line of every model (scripts/model_forecasts.py) and its record; empty if none yet. Where the retrained Market Hawk models have
+    forecasts of the week (scripts/mh_training_week.py), they and the average made with them take the place of the first versions."""
+    dirs = sorted(d for d in folder.glob("*_w*") if (d / "forecasts.parquet").exists()) if folder.exists() else []
+    if not dirs:
+        return pl.DataFrame(), None
+    fc, man = pl.read_parquet(dirs[-1] / "forecasts.parquet"), _json(dirs[-1] / "manifest.json")
+    if (dirs[-1] / "retrained.parquet").exists():
+        new, more = pl.read_parquet(dirs[-1] / "retrained.parquet"), _json(dirs[-1] / "retrained.json")
+        fc = pl.concat([fc.filter(~pl.col("model").is_in(new["model"].unique().to_list())), new.select(fc.columns)])
+        man = man | {"models": sorted({*man["models"], *more["models"]}), "retrained": more}
+    rec = _json(dirs[-1] / "depthfix.json") if (dirs[-1] / "depthfix.parquet").exists() else None
+    same = lambda n, sha: (dirs[-1] / n).exists() and hashlib.sha256((dirs[-1] / n).read_bytes()).hexdigest() == sha
+    if rec and not all(same(n, sha) for n, sha in rec["beside"].items()):
+        print(f"depth chart fix skipped: {dirs[-1].name} was saved again after it was made")
+    elif rec:
+        # scripts/depth_fix_week.py: the models tested with the depth chart fix, a ruled-out quarterback's replacement counted as the starter.
+        # Their lines take the place of the saved ones player by player; every other model and file stays as saved.
+        fix = pl.read_parquet(dirs[-1] / "depthfix.parquet").select(fc.columns)
+        who = ["market", "game_id", "player_id", "model"]
+        fc = pl.concat([fc.join(fix.select(who), on=who, how="anti"), fix])
+        man = man | {"depthfix": rec}
+    if (dirs[-1] / "newinputs.parquet").exists():
+        # scripts/newinputs_week.py: TabFM, shown with the rest, and a second view of the models with 22 more inputs, under their own names
+        x, rec = pl.read_parquet(dirs[-1] / "newinputs.parquet"), _json(dirs[-1] / "newinputs.json")
+        plain = x.filter(pl.col("model") == "TabFM")
+        fc = pl.concat([fc, plain.select(fc.columns)])
+        added = x.filter(pl.col("model") != "TabFM").with_columns(pl.col("model").str.strip_suffix(" + new inputs"))
+        man = man | {"models": sorted({*man["models"], *plain["model"].unique().to_list()}), "new": rec | {"fc": added}}
+    return fc, man
 
 
 TABPFN_MARKETS = (("pass_att", "Pass attempts", "TabPFN"), ("rush_att", "Rush attempts", "TabPFN"))

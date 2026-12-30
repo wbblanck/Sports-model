@@ -49,6 +49,11 @@ Calibration: favored side's probability band | version | n | said | hit
 90%-100% | NB | 93 | 93.9% | 53.8%
 75%+ | NB | 660 | hit 52.6% | ROI -3.2%
 
+## Note added 2026-12-23
+The `pass_att` numbers on this page were computed with a fault in the simulator: the target on an intercepted pass was
+credited to the other team, and quarterback attempts are the sum of targets. The same fault touched receivers' simulated
+targets, so the K2 to K4 checks and the box score ran with it too. It is fixed in `engine.py`; nothing was rerun.
+
 ## Reading
 - Pre-registered verdict: **NOT BETTER**. Putting players on every play made props worse than the negative binomial
   version overall (log loss +0.0123, interval +0.0025 to +0.0210), and both stay worse than a coin flip and DraftKings.

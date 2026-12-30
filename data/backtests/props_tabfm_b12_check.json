@@ -1,0 +1,205 @@
+{
+ "recorded_means_matched": {
+  "pass_att|baseline": {
+   "model": "baseline",
+   "rows": 1115,
+   "mean": 6.285418104700783
+  },
+  "pass_att|live engine": {
+   "model": "B-1.2 live",
+   "rows": 1051,
+   "mean": 5.45264775903901
+  },
+  "pass_yds|baseline": {
+   "model": "baseline",
+   "rows": 1115,
+   "mean": 54.44820475381859
+  },
+  "pass_yds|live engine": {
+   "model": "B-1.2 live",
+   "rows": 1051,
+   "mean": 44.66175234663416
+  },
+  "rush_att|baseline": {
+   "model": "baseline",
+   "rows": 2059,
+   "mean": 2.928631033124701
+  },
+  "rush_att|live engine": {
+   "model": "B-1.1 live",
+   "rows": 2059,
+   "mean": 2.648568131981545
+  },
+  "rush_yds|baseline": {
+   "model": "baseline",
+   "rows": 2059,
+   "mean": 17.79994769857
+  },
+  "rush_yds|live engine": {
+   "model": "B-1.1 live",
+   "rows": 2059,
+   "mean": 16.451522451372025
+  },
+  "rec|baseline": {
+   "model": "baseline",
+   "rows": 4637,
+   "mean": 1.2058220149512455
+  },
+  "rec|live engine": {
+   "model": "B-1.1 live",
+   "rows": 4637,
+   "mean": 1.1639434627722665
+  },
+  "rec_yds|baseline": {
+   "model": "baseline",
+   "rows": 4637,
+   "mean": 16.989831546714207
+  },
+  "rec_yds|live engine": {
+   "model": "B-1.1 live",
+   "rows": 4637,
+   "mean": 15.912064704348175
+  },
+  "pass_cmp|baseline": {
+   "model": "baseline",
+   "rows": 1115,
+   "mean": 4.348390996847439
+  },
+  "pass_rush_yds|baseline": {
+   "model": "baseline",
+   "rows": 316,
+   "mean": 52.99087620428321
+  },
+  "pass_rush_yds|live engine": {
+   "model": "B-1.1 live",
+   "rows": 316,
+   "mean": 45.243732350079114
+  },
+  "rush_rec_yds|baseline": {
+   "model": "baseline",
+   "rows": 714,
+   "mean": 23.30861715027448
+  },
+  "rush_rec_yds|live engine": {
+   "model": "B-1.1 live",
+   "rows": 714,
+   "mean": 22.61542975507703
+  },
+  "tds|baseline": {
+   "model": "baseline",
+   "rows": 5982,
+   "mean": 0.57854802779002
+  },
+  "tds|live engine": {
+   "model": "A-1.0 live",
+   "rows": 5982,
+   "mean": 0.5703812064950793
+  },
+  "pass_td|baseline": {
+   "model": "baseline",
+   "rows": 1115,
+   "mean": 0.6339151688137158
+  },
+  "pass_td|live engine": {
+   "model": "A-1.0 live",
+   "rows": 1115,
+   "mean": 0.5997232627802691
+  },
+  "pass_int|baseline": {
+   "model": "baseline",
+   "rows": 1115,
+   "mean": 0.39925841124661443
+  },
+  "pass_int|live engine": {
+   "model": "A-1.0 live",
+   "rows": 1115,
+   "mean": 0.3875680269618834
+  },
+  "long_rec|baseline": {
+   "model": "baseline",
+   "rows": 4637,
+   "mean": 6.890157943861948
+  },
+  "long_rec|live engine": {
+   "model": "A-1.0 live",
+   "rows": 4637,
+   "mean": 6.747647046932284
+  },
+  "long_rush|baseline": {
+   "model": "baseline",
+   "rows": 2059,
+   "mean": 5.695613126094409
+  },
+  "long_rush|live engine": {
+   "model": "A-1.0 live",
+   "rows": 2059,
+   "mean": 5.616542875151772
+  },
+  "long_cmp|baseline": {
+   "model": "baseline",
+   "rows": 1115,
+   "mean": 8.73276370213485
+  },
+  "long_cmp|live engine": {
+   "model": "A-1.0 live",
+   "rows": 1115,
+   "mean": 8.130802665022422
+  }
+ },
+ "tabfm_vs_b12": {
+  "rush_att": {
+   "rows": 1918,
+   "tabfm": 2.7666571794473995,
+   "b12": 2.68496831758342,
+   "b11": 2.645289043665276,
+   "tabfm_minus_b12": 0.08168886186397924,
+   "lo": 0.03515833969530575,
+   "hi": 0.12843276206580947
+  },
+  "rush_yds": {
+   "rows": 1918,
+   "tabfm": 16.963623880070198,
+   "b12": 16.695391149960898,
+   "b11": 16.539174497132432,
+   "tabfm_minus_b12": 0.26823273010930127,
+   "lo": 0.10659760451243204,
+   "hi": 0.4262696498903237
+  },
+  "rec": {
+   "rows": 4307,
+   "tabfm": 1.1844609077138293,
+   "b12": 1.1720389836893428,
+   "b11": 1.1700321464911771,
+   "tabfm_minus_b12": 0.012421924024486287,
+   "lo": 0.00744545705956641,
+   "hi": 0.017508752258580514
+  },
+  "rec_yds": {
+   "rows": 4307,
+   "tabfm": 16.014631039611043,
+   "b12": 15.999417104901902,
+   "b11": 15.99132552703448,
+   "tabfm_minus_b12": 0.015213934709138831,
+   "lo": -0.0436394168586063,
+   "hi": 0.07290359152093598
+  },
+  "pass_rush_yds": {
+   "rows": 300,
+   "tabfm": 50.28196633333333,
+   "b12": 46.989803308750005,
+   "b11": 45.87642570291666,
+   "tabfm_minus_b12": 3.2921630245833335,
+   "lo": 2.0044728014010404,
+   "hi": 4.59600837649806
+  },
+  "rush_rec_yds": {
+   "rows": 663,
+   "tabfm": 23.189821667444328,
+   "b12": 22.825264903092005,
+   "b11": 22.721837613027905,
+   "tabfm_minus_b12": 0.3645567643523207,
+   "lo": -0.06862796457795291,
+   "hi": 0.792341870460553
+  }
+ }
+}

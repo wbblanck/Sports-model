@@ -51,3 +51,6 @@ For the held-out check on 2026 weeks 14-18 (on or after 2027-01-13, once) the co
 
 ## Amendment 3 (2026-12-23; Will said "Go" to writing the plan; no 2026 week 15-18 score or play has been read for it; in force only if Will approves and merges it)
 The January run also produces one extra table, defined in `docs/gamesim_five_piece_preregistration.md`: spread error and total-points error per real game in 2026 weeks 15-18 (64 games), step C against step C plus that plan's five pieces. It is descriptive and has no pass rule. Every configuration, metric, week and rule above is unchanged, and step C stays primary. "Bundle" in this document keeps its meaning; the five pieces are called "the package".
+
+## Amendment 4 (2026-12-24; Will answered "Yes" to adding both versions to this check; no 2026 week 15-18 score or play has been read for it; in force only if Will merges it)
+The per-game table of Amendment 3 gains two columns, the simulator's next version and the older simulator with the quarterback and injury layer, defined in `docs/gamesim_january_next_version.md`. Descriptive, no pass rule. Every configuration, metric, week and rule above is unchanged.

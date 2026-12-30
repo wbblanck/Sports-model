@@ -131,9 +131,10 @@ def spreads(c) -> list[dict]:
 
 def games(picks: list[dict], lines: list[dict]) -> list[dict]:
     out: dict[str, dict] = {}
-    for s in lines:
+    for s in lines:                                            # a game nobody has a side in is still a game to come
+        g = out.setdefault(s["g"], {"id": s["g"], "at": s["at"], "p": []})
         if s["lab"] in SHOWN and s["best"] is not None:
-            out.setdefault(s["g"], {"id": s["g"], "at": s["at"], "p": []})["p"].append(s["key"])
+            g["p"].append(s["key"])
     for p in sorted(picks, key=lambda p: -(p["p"] - p["be"])):
         out.setdefault(p["g"], {"id": p["g"], "at": p["at"], "p": []})["p"].append(p["key"])
     return sorted(out.values(), key=lambda g: (g["at"], g["id"]))
@@ -239,7 +240,7 @@ def photos(ids: set[str], fetch: bool) -> tuple[dict[str, str], dict[str, Path |
 
 
 def bowl(c, picks: list[dict]) -> list[dict]:
-    """The stadium: every week of the Props mix. Wins, losses, units at DraftKings, the wins the prices needed, and the sides still to play."""
+    """The stadium on Props mix and the season chart on This week: every week of the Props mix. Wins, losses, units at DraftKings, the wins the prices needed, and the sides still to play."""
     rec, weeks = c.d["mix_rec"], {}
     new = lambda w: weeks.setdefault(int(w), {"w": int(w), "W": 0, "L": 0, "need": 0.0, "u": 0.0, "open": 0})
     for r in rec.filter(pl.col("result").is_in(["W", "L"])).iter_rows(named=True) if rec.height else ():
