@@ -50,6 +50,7 @@ QUICK = ["average of every model", "average of the 42 models"]                  
 SLOW = ["T-props-1", "T-props-2", "TabICLv2", "tabpfn_v2", "tft_v1", "c1", "c2", "c3", "c6", "r_tft", "r_lgbm_tft"]     # the audit kept these out of them
 # the files beside the agreement record that carry the rest, and whether each was made after the games
 LATER_FILES = {"slow_by_model": False, "slow_by_model_rebuilt_after_games": True, "tabfm_by_line": False}
+AGREE = {"A-1.0, B-1.1 and T-props-2 all": "T-props-2"}                                     # a row built from one of them: rebuilt when its part was
 
 
 def offers(q: pl.DataFrame) -> pl.DataFrame:
@@ -315,6 +316,7 @@ def week(season: int, wk: int) -> int:
     else:
         priced_td["td_from"] = []
         print(f"::warning::week {wk}: no touchdown forecast was saved model by model, or no price after it, so the chart has no touchdowns for it")
+    rebuilt = rebuilt + [row for row, part in AGREE.items() if part in rebuilt]
     out = {"season": season, "week": wk, "forecast_utc": max(made.values()).isoformat(timespec="seconds"), "from": used + more_used, "rebuilt": sorted(rebuilt), "games": o["game_id"].n_unique(), "props_priced": o.select(C.PROP).unique().height,
            "lines_priced": priced.height, "lines_stored_as_one_side": one_side, "lines_not_in_file": absent,
            **priced_td,
