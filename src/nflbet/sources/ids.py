@@ -42,14 +42,25 @@ def last_name(s: str) -> str:
 
 # Short forms that are not the start of the long form, each seen for one player under two spellings in 2024-2026.
 NICKNAMES = (frozenset(("kenny", "kenneth")), frozenset(("mike", "michael")), frozenset(("nate", "nathan")),
-             frozenset(("jody", "joseph")), frozenset(("kc", "kevin")))
+             frozenset(("jody", "joseph")), frozenset(("kc", "kevin")), frozenset(("gabe", "gabriel")), frozenset(("dee", "dwayne")))
+
+
+def _first(name: str) -> str:
+    """The whole first name: an apostrophe does not split it ("D'Andre" is "dandre", not "d")."""
+    p = norm_name(re.sub("['’`]", "", name or "")).split()
+    if len(p) > 2 and len(p[0]) == 1:        # an already normalized key, "d andre swift"
+        return p[0] + p[1]
+    return p[0] if p else ""
 
 
 def same_first(a: str, b: str) -> bool:
-    """Whether two names' first names can be one person's: one begins the other ("josh"/"joshua", "g"/"garrett") or
-    they are in NICKNAMES. Anything else is another player, left unmatched rather than guessed."""
-    x, y = (norm_name(n).split()[:1] for n in (a, b))
-    return bool(x and y) and (x[0].startswith(y[0]) or y[0].startswith(x[0]) or frozenset((x[0], y[0])) in NICKNAMES)
+    """Whether two names' first names can be one person's: equal, a single initial or at least three letters that begin
+    the other ("josh"/"joshua", "g"/"garrett", not "ty"/"tyler"), or a pair in NICKNAMES. Anything else is another
+    player, left unmatched rather than guessed."""
+    x, y = _first(a), _first(b)
+    short, full = sorted((x, y), key=len)
+    return bool(short) and (x == y or frozenset((x, y)) in NICKNAMES
+                            or (len(short) != 2 and full.startswith(short)))
 
 
 def game_key(a: str, b: str) -> str:

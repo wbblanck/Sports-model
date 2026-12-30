@@ -278,7 +278,7 @@ void, against the rule that only a player without an offensive snap is void. He 
 
 ## Amendment 2026-12-30 (Will approved): a short name alone no longer matches a player
 The fallback to last name and first initial could give one player's prop to another (Jermar Jefferson's line to Justin Jefferson). It now also needs the
-first names to be able to be one person's: one begins the other, or they are a listed short form (`nflbet.sources.ids.same_first`). Test M's matcher and
-the Novig contract matcher follow it. Full-name matches are unchanged.
+first names to be able to be one person's: equal, an initial or three or more letters that begin the other, or a listed short form
+(`nflbet.sources.ids.same_first`). Test M's matcher and the Novig contract matcher follow it. Full-name matches are unchanged.
 - **What it changed in Test M.** Nothing so far: the old and the new matcher give the same matched props in every week built (11-15). The change was
   made after the interim numbers of weeks 11-15 had been seen, and applies to weeks 16-18 and the one verdict.

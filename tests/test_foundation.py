@@ -78,10 +78,14 @@ def test_ids_keys():
 
 def test_same_first_tells_two_players_from_two_spellings():
     for a, b in (("Josh Palmer", "Joshua Palmer"), ("G. Wilson", "Garrett Wilson"), ("DJ Moore", "D.J. Moore"),
-                 ("Kenneth Gainwell", "Kenny Gainwell"), ("Kevin Concepcion", "KC Concepcion")):
+                 ("Kenneth Gainwell", "Kenny Gainwell"), ("Kevin Concepcion", "KC Concepcion"),
+                 ("Gabriel Davis", "Gabe Davis"), ("D'Andre Swift", "Dandre Swift"), ("Ke'Shawn Williams", "Keshawn Williams"),
+                 ("Dee Eskridge", "D'Wayne Eskridge")):
         assert ids.same_first(a, b) and ids.same_first(b, a), (a, b)
     for a, b in (("Connor Heyward", "Cameron Heyward"), ("Jermar Jefferson", "Justin Jefferson"),
-                 ("Jason Brownlee", "Jarvis Brownlee Jr."), ("Carlos Washington", "Casey Washington")):
+                 ("Jason Brownlee", "Jarvis Brownlee Jr."), ("Carlos Washington", "Casey Washington"), ("Ty Johnson", "Tyler Johnson"),
+                 ("J'Mari Taylor", "Jonathan Taylor"), ("Dontae Swift", "D'Andre Swift"), ("Dontae Swift", "d andre swift"),
+                 ("Ja'Seem Reed", "Jayden Reed")):
         assert not ids.same_first(a, b) and not ids.same_first(b, a), (a, b)
     assert not ids.same_first("", "Josh Allen")
 
