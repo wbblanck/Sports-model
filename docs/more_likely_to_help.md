@@ -27,7 +27,7 @@ Simulator week-1 term 55%; T-props-2 for receiving yards 56% and rush attempts 5
 
 ## More likely to hurt, stay out
 
-Surface mismatch 13%, special-teams bundle on the spread 15%, home-field refit in the simulator 16%, weather terms 18% and 20%, handing an absent back's rushing yards to teammates 33%, T-props-2 for receptions under 1%.
+Surface mismatch 13%, special-teams bundle on the spread 15%, home-field refit in the simulator 16%, weather terms 14% and 16% (corrected 2026-12-24: first given as 18% and 20%, by reading wider intervals as 95%; now from the published two-sided p), handing an absent back's rushing yards to teammates 33%, T-props-2 for receptions under 1%.
 
 ## Betting props, by what was required
 
