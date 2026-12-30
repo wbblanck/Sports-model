@@ -58,7 +58,7 @@ def money(x: dict, weeks: int) -> list:
 
 def later() -> list[dict]:
     """The weeks scored after the audit, oldest first."""
-    return [json.loads(f.read_text()) for f in sorted(BT.glob("edge_audit/week_2026_w*.json"))]
+    return [json.loads(f.read_text()) for f in sorted((BT.parent / "live" / "model_grid").glob("2026_w*.json"))]
 
 
 def later_label(files: list[dict]) -> str:

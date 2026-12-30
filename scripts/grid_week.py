@@ -4,11 +4,18 @@ The bets are the audit's own (scripts/edge_run.py, "All props", both conditions 
   * prices: every stamped two-sided price the trackers saved for the week, after the week's forecasts were made and before kickoff, at the audit's one moment per prop;
   * chances: each model's chance at each line, saved before the games for the agreement record (data/live/crowd_forward/), rounded there to a tenth of a point;
   * mixed with the market: the audit's committed weights for 2026, fitted on earlier seasons.
-Models whose chances were not saved for the week have no row. Anytime touchdown is not scored: no chance per model was saved for it.
+Models whose chances were not saved for the week have no row for that prop.
+
+Anytime touchdown is yes bets only and stays out of All props, as in the audit's touchdown test (scripts/edge_td_test.py, whose price and pick code this uses):
+  * chances: each model's own, made before the games (data/live/td_forward/.../by_model_*), checked to give back the saved average;
+  * prices: the yes prices saved after the forecast and before kickoff (data/live/parlay_td/ and the exchange quotes), one moment per player.
 
     python scripts/grid_week.py check <dir>    weeks 5-15 again from the audit's saved files (offers_2026, chances_2026, chances_2026_part2, quotes), compared with the committed
                                                tables (2026-12-30: offers identical; 4 of 2,811 cells differ by one bet, all model only and mixed, cause not traced)
-    python scripts/grid_week.py 2026 16        writes data/backtests/edge_audit/week_2026_w16.json
+    python scripts/grid_week.py 2026 16        writes data/live/model_grid/2026_w16.json
+
+"Refresh all" runs it for each finished week (scripts/after_week.py, job model_grid). Without forecasts saved before the games it writes nothing; without
+touchdown forecasts by model it leaves touchdowns out and says so, and the job runs again at the next refresh.
 """
 from __future__ import annotations
 
@@ -27,12 +34,14 @@ sys.path.insert(0, str(Path(__file__).parent))
 import edge_forward as FWD  # noqa: E402
 import edge_frame as FR  # noqa: E402
 import edge_run as ER  # noqa: E402
+import edge_td_test as TD  # noqa: E402
 import line_plus_model as L  # noqa: E402
+import td_forward as TDR  # noqa: E402
 from nflbet.audit import core as C  # noqa: E402
 from nflbet.audit import crowd as K  # noqa: E402
 from nflbet.config import ROOT  # noqa: E402
 
-AUDIT = ROOT / "data" / "backtests" / "edge_audit"
+AUDIT, OUT = ROOT / "data" / "backtests" / "edge_audit", ROOT / "data" / "live" / "model_grid"
 GROUPS = {"BOTH": "both", "MODEL ONLY": "model"}
 QUICK, SLOW = ["average of every model", "average of the 42 models"], ["T-props-1"]      # the averages are rebuilt here; the audit kept slow models out of them
 
@@ -124,8 +133,67 @@ def saved_chances(season: int, wk: int) -> tuple[pl.DataFrame, dict, list]:
     return chances, made, used
 
 
+def td_chances(season: int, wk: int) -> tuple[pl.DataFrame, dict, list]:
+    """(model, game_id, player_id, p; {game: when the forecast was saved}; files used). The two averages are added, and the average of every model must be the
+    one the touchdown rule saved before the games."""
+    home = ROOT / "data/live/td_forward" / f"{season}_w{wk:02d}"
+    keys, parts, made, used = ["game_id", "player_id"], {}, {}, []
+    for m in sorted(home.glob("by_model_*.json")):
+        man, p = json.loads(m.read_text()), m.with_suffix(".parquet")
+        record = home / man["from"]
+        saved = record.with_name(record.name.replace("manifest_", "chances_").replace(".json", ".parquet"))
+        assert hashlib.sha256(p.read_bytes()).hexdigest() == man["sha256"], f"{p.name} is not the file its manifest describes"
+        assert hashlib.sha256(saved.read_bytes()).hexdigest() == man["from_sha256"], f"{saved.name} is not the file {m.name} was checked against"
+        d = averages(pl.read_parquet(p).filter(~pl.col("model").is_in(SLOW)))
+        d = pl.concat([d, pl.read_parquet(p).filter(pl.col("model").is_in(SLOW)).select(d.columns)])
+        x = pl.read_parquet(saved).join(d.filter(pl.col("model") == "average of every model"), on=keys, how="left")
+        gap = (x["p_average"] - x["p"].cast(pl.Float32)).abs()
+        assert gap.null_count() == 0 and gap.max() < 1e-6, f"{p.name} does not give back the average saved before the games"
+        saved_utc = json.loads(record.read_text())["saved_utc"]
+        for g in d["game_id"].unique():
+            parts[g], made[g] = d.filter(pl.col("game_id") == g).select("model", *keys, pl.col("p").cast(pl.Float64)), dt.datetime.fromisoformat(saved_utc)
+        used.append(str(p.relative_to(ROOT)))
+    return (pl.concat([parts[g] for g in sorted(parts)]) if parts else pl.DataFrame()), made, used
+
+
+def td_prices(season: int, wk: int, sched: pl.DataFrame, players: pl.DataFrame, made: dict) -> pl.DataFrame:
+    """Every saved yes price for one or more touchdowns after that game's forecast and before kickoff, then the audit's one moment per player."""
+    books, _ = TDR.downloads(season, sched, players, TDR.forecasts(season))                       # the sportsbooks' yes prices, downloads before kickoff only
+    swaps = FWD.prices(season, sched, players, FWD.forecasts(season)).filter(pl.col("market") == "tds", pl.col("line") == 0.5)      # exchange quotes
+    cols = ["season", "week", "game_id", "player_id", "venue", "over", "t"]
+    one = lambda d: d.select(*cols).with_columns(pl.col("season", "week").cast(pl.Int64), pl.col("over").cast(pl.Float64), pl.col("t").cast(pl.Datetime("us", "UTC")))  # noqa: E731
+    q = pl.concat([one(books.rename({"moment": "t"})), one(swaps)]).filter(pl.col("week") == wk, pl.col("game_id").is_in(list(made)), pl.col("over") > 1)
+    q = q.filter(pl.col("t") > pl.col("game_id").replace_strict(made, return_dtype=pl.Datetime("us", "UTC")))
+    q = q.unique(["season", "week", "game_id", "player_id", "venue", "t"], keep="first", maintain_order=True).sort("game_id", "player_id", "venue", "t")
+    return C.one_moment(q.with_columns(pl.lit("tds").alias("market"), pl.lit(0.5).alias("line"))).select("season", "week", "game_id", "player_id", "venue", "over", "t")
+
+
+def td_score(offers_: pl.DataFrame, d: pl.DataFrame, y: pl.DataFrame) -> dict:
+    """{group: {model: [bets, wins, losses, units]}}: the audit's touchdown rule "All" (the price pays more than the other books' average, the model's chance is
+    above break-even) and the model alone at the best price it likes."""
+    out = {g: {} for g in GROUPS.values()}
+    for (model,), x in d.group_by("model"):
+        z = TD.with_model(offers_, x.select("game_id", "player_id", "p")).filter(pl.col("p").is_not_null())
+        for g, name in GROUPS.items():
+            b = C.settle(TD.pick(z, "All", g), y).filter(pl.col("result") != "void")
+            if b.height:
+                out[name][model] = [b.height, int((b["result"] == "win").sum()), int((b["result"] == "loss").sum()), float(b["profit"].sum())]
+    return out
+
+
+def touchdown_results(season: int, players: pl.DataFrame) -> pl.DataFrame:
+    """One or more touchdowns for each player who took an offensive snap or has a stat row, as the paper record settles them."""
+    import nflreadpy as nr
+    from nflbet.engine.data import player_week as PW
+    pw, _ = PW.graded(nr.load_player_stats([season]), nr.load_snap_counts([season]), players)
+    return pw.select("player_id", "game_id", pl.lit("tds").alias("market"), pl.sum_horizontal([pl.col(c).fill_null(0) for c in TD.TD_COLUMNS]).cast(pl.Float64).alias("y"))
+
+
 def week(season: int, wk: int) -> int:
     import nflreadpy as nr
+    if not list((ROOT / "data/live/crowd_forward" / f"{season}_w{wk:02d}").glob("manifest_*.json")):
+        print(f"::warning::week {wk}: no forecasts were saved before the games, so the chart has no week {wk}")
+        return 0
     sched, players = nr.load_schedules([season]).filter(pl.col("game_type") == "REG"), nr.load_players()
     (d, raw), made, used = saved_chances(season, wk)
     q = FWD.prices(season, sched, players, FWD.forecasts(season)).filter(pl.col("week") == wk, pl.col("game_id").is_in(list(made)))
@@ -142,10 +210,24 @@ def week(season: int, wk: int) -> int:
         averages(d.filter(~pl.col("model").is_in(SLOW))).write_parquet(where / "chances_2026.parquet")
         d.filter(pl.col("model").is_in(SLOW)).select("model", "market", "game_id", "player_id", "line", "p").write_parquet(where / "chances_2026_part2.parquet")
         cells = score(where, results(season))
+    td, td_made, td_used = td_chances(season, wk)
+    priced_td = {"td_from": td_used, "td_players_priced": 0, "td_games": 0}
+    if td_used:                                                        # its own column: not part of All props, and no version mixed with the market
+        tq = td_prices(season, wk, sched, players, td_made)
+        assert set(tq["game_id"]) <= done, f"touchdown prices in games without results: {sorted(set(tq['game_id']) - done)}"
+        to, _ = TD.price_edges(tq.drop("t"))
+        priced_td |= {"td_players_priced": to.select(C.PROP).unique().height, "td_games": to["game_id"].n_unique()}
+        for group, models in td_score(to, td, touchdown_results(season, players)).items():
+            for model, c in models.items():
+                cells[(group, "own")].setdefault(model, {})["tds"] = c
+    else:
+        print(f"::warning::week {wk}: no touchdown forecast was saved model by model, so the chart has no touchdowns for it")
     out = {"season": season, "week": wk, "forecast_utc": max(made.values()).isoformat(timespec="seconds"), "from": used, "games": o["game_id"].n_unique(), "props_priced": o.select(C.PROP).unique().height,
            "lines_priced": priced.height, "lines_stored_as_one_side": one_side, "lines_not_in_file": absent,
+           **priced_td,
            "views": {f"{g}|{v}": {m: {k: [c[0], c[1], c[2], round(c[3], 6)] for k, c in sorted(by.items())} for m, by in sorted(cells[(g, v)].items())} for g, v in cells}}
-    f = AUDIT / f"week_{season}_w{wk:02d}.json"
+    f = OUT / f"{season}_w{wk:02d}.json"
+    OUT.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False) + "\n")
     print({k: v for k, v in out.items() if k != "views"}, {k: len(v) for k, v in out["views"].items()}, f"{f.stat().st_size / 1e3:.0f} KB")
     return 0

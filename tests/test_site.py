@@ -598,4 +598,6 @@ def test_weeks_since_the_audit_have_their_own_view_and_mark_nothing(panes):
         assert g["views"]["both|later"]["own"]["mkt"]["all"][:4] == [round(100 * a[3] / a[0], 1), *a[:3]]
     for f in files:                                                        # one bet per prop, so a model's props add up to its total
         for by in f["views"]["both|own"].values():
-            assert [sum(c[i] for k, c in by.items() if k != "all") for i in range(3)] == by["all"][:3]
+            assert [sum(c[i] for k, c in by.items() if k not in ("all", "tds")) for i in range(3)] == by["all"][:3]
+        assert f["td_from"] and any("tds" in by for by in f["views"]["both|own"].values())        # touchdowns have their own column, outside All props
+        assert not any("tds" in by for by in f["views"]["both|mixed"].values())
