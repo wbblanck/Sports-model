@@ -35,9 +35,21 @@ def norm_name(s: str | None) -> str:
 
 def last_name(s: str) -> str:
     """Last name plus first initial ("garrett wilson" -> "wilson g"), so a fallback never pairs M. Wilson
-    with Garrett Wilson."""
+    with Garrett Wilson. On its own it pairs Connor Heyward with Cameron Heyward: check `same_first` too."""
     p = norm_name(s).split()
     return f"{p[-1]} {p[0][0]}" if len(p) >= 2 else (p[0] if p else "")
+
+
+# Short forms that are not the start of the long form, each seen for one player under two spellings in 2024-2026.
+NICKNAMES = (frozenset(("kenny", "kenneth")), frozenset(("mike", "michael")), frozenset(("nate", "nathan")),
+             frozenset(("jody", "joseph")), frozenset(("kc", "kevin")))
+
+
+def same_first(a: str, b: str) -> bool:
+    """Whether two names' first names can be one person's: one begins the other ("josh"/"joshua", "g"/"garrett") or
+    they are in NICKNAMES. Anything else is another player, left unmatched rather than guessed."""
+    x, y = (norm_name(n).split()[:1] for n in (a, b))
+    return bool(x and y) and (x[0].startswith(y[0]) or y[0].startswith(x[0]) or frozenset((x[0], y[0])) in NICKNAMES)
 
 
 def game_key(a: str, b: str) -> str:

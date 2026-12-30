@@ -76,6 +76,16 @@ def test_ids_keys():
     assert ids.TEAMS["Los Angeles Rams"] == "LA" and ids.TEAM_FIX["JAC"] == "JAX"
 
 
+def test_same_first_tells_two_players_from_two_spellings():
+    for a, b in (("Josh Palmer", "Joshua Palmer"), ("G. Wilson", "Garrett Wilson"), ("DJ Moore", "D.J. Moore"),
+                 ("Kenneth Gainwell", "Kenny Gainwell"), ("Kevin Concepcion", "KC Concepcion")):
+        assert ids.same_first(a, b) and ids.same_first(b, a), (a, b)
+    for a, b in (("Connor Heyward", "Cameron Heyward"), ("Jermar Jefferson", "Justin Jefferson"),
+                 ("Jason Brownlee", "Jarvis Brownlee Jr."), ("Carlos Washington", "Casey Washington")):
+        assert not ids.same_first(a, b) and not ids.same_first(b, a), (a, b)
+    assert not ids.same_first("", "Josh Allen")
+
+
 class _Resp(io.BytesIO):
     def __enter__(self):
         return self

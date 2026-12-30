@@ -45,6 +45,7 @@ def test_player_match_never_guesses():
     assert AG.resolve_player("Mike Wilson", ("NYJ", "ARI"), pool)[0] is None         # two on the game's teams: ambiguous
     assert AG.resolve_player("Mike Wilson", ("NYJ", "NE"), pool) == ("2", "name")    # only the game's teams are searched
     assert AG.resolve_player("Nobody Here", ("NYJ", "NE"), pool) == (None, "not on either roster")
+    assert AG.resolve_player("Greg Wilson", ("NYJ", "NE"), pool)[0] is None          # not Garrett: same short name only
 
 
 def test_settle_and_profit():
