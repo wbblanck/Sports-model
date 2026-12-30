@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 import polars as pl
 
-from nflbet.gamesim import mix_live as ML, next_version as NV, package as PK, wintotal as WT
+from nflbet.gamesim import mix_live as ML, next_version as NV, package as PK, starters as ST, wintotal as WT
 from nflbet.props import live as Lv
 
 SEASON = ML.SEASON
@@ -64,13 +64,17 @@ def load_inputs(season: int = SEASON) -> dict:
 
 
 def volumes(season: int, week: int, data: dict, sims: int = ML.SIMS, seed: int = 202):
-    """The next version for the week's games: (games frame, att, car), shaped as `mix_live.game_volumes`."""
-    pbp, sched = data["pbp"], data["sched"]
+    """The next version for the week's games: (games frame, att, car), shaped as `mix_live.game_volumes`. With `data["now"]`
+    (a live run) each game not yet started takes its quarterbacks and Out list from ESPN (starters.py), and the picks used are
+    left in `data["starters_used"]`."""
+    pbp, sched, report = data["pbp"], data["sched"], data["inj"]
+    if data.get("now"):
+        sched, report, data["starters_used"] = ST.current(data, season, week, data["now"])
     games = sched.filter(pl.col("game_type") == "REG", pl.col("season") == season, pl.col("week") == week).select(
         "season", "week", "game_id", "home_team", "away_team", (pl.col("location") == "Neutral").alias("neutral")).sort("game_id")
     inp = PK.build(pbp, season - 1, data["zv"], upcoming=games)
     pa = NV.play_action_shift(pbp.filter(pl.col("season") >= NV.BASE[0]), data["ftn"], upcoming=games)
-    qb = NV.qb_injury_shift(pbp, sched, data["inj"], data["snaps"], data["players"])
+    qb = NV.qb_injury_shift(pbp, sched, report, data["snaps"], data["players"])
     out, _, att, car = NV.simulate(games, inp, pa, qb, sims=sims, seed=seed, want_counts=True)
     return out, att, car
 

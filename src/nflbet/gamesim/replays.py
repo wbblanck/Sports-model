@@ -9,6 +9,7 @@ The player layer did not beat the simpler way of simulating props (docs/gamesim_
 """
 from __future__ import annotations
 
+import datetime as dt
 import gzip
 import json
 from pathlib import Path
@@ -17,7 +18,7 @@ import numpy as np
 import polars as pl
 
 from nflbet import config
-from nflbet.gamesim import next_version as NV, package as PK, players as PL
+from nflbet.gamesim import next_version as NV, package as PK, players as PL, starters as ST
 from nflbet.props import live as Lv
 from nflbet.props.sim import inputs
 from nflbet.sources import injuries as INJ
@@ -68,7 +69,8 @@ def lineup(rows: list[dict], squad: dict[str, dict], qb: str | None, f_scr: floa
             "catch": [ids.index(i) for i in r["rec_ids"]], "run": [ids.index(i) for i in r["rus_ids"]]}
 
 
-def lineups(season: int, wk: int, data: dict, games: pl.DataFrame, folder: Path = Lv.LIVE / "injuries") -> dict[str, dict]:
+def lineups(season: int, wk: int, data: dict, games: pl.DataFrame, folder: Path = Lv.LIVE / "injuries",
+            starting: dict[str, str] | None = None) -> dict[str, dict]:
     """{team: lineup, with its kicker} for the week's games. Active players come from nflverse's weekly rosters; anyone ESPN's last saved injury list or
     nflverse's report has as Out, Doubtful or on a reserve list is left out."""
     import nflreadpy as nfl
@@ -91,6 +93,9 @@ def lineups(season: int, wk: int, data: dict, games: pl.DataFrame, folder: Path 
     out = {}
     for team, qb in named.items():
         squad = squads[team]
+        if qb not in squad and qb == (starting or {}).get(team):      # ESPN's pick plays even if the roster list lags
+            man = data["players"].filter(pl.col("gsis_id") == qb)["display_name"].to_list()
+            squad = {**squad, qb: {"name": man[0] if man else qb, "pos": "QB"}}
         mine = [r for r in rows.iter_rows(named=True) if r["player_id"] in squad and (r["team"] == team or r["player_id"] == qb)]
         last = [i for i in kicks.filter(pl.col("posteam") == team)["kicker_player_id"].to_list()[::-1] if i in squad]
         only = [i for i, m in squad.items() if m["pos"] == "K"]
@@ -116,16 +121,46 @@ def play(game: pl.DataFrame, inp: dict, pa: dict, qb: dict, sims: int = SIMS, ke
             "runs": [pack(rows[rows[:, 0] == i], team) for i in range(keep)]}
 
 
-def week(season: int, wk: int, data: dict, sims: int = SIMS, keep: int = KEEP) -> dict:
-    pbp, sched = data["pbp"], data["sched"]
+def week(season: int, wk: int, data: dict, sims: int = SIMS, keep: int = KEEP, now: dt.datetime | None = None, before: dict | None = None) -> dict:
+    """The week's games, played with ESPN's quarterbacks and Out list as of `now` (starters.py). A game that has started keeps
+    the one saved in `before`; one with nothing saved is played with the schedule's quarterbacks."""
+    now = now or Lv.now_utc()
+    pbp = data["pbp"]
+    sched, report, picks = ST.current(data, season, wk, now)
     games = sched.filter(pl.col("game_type") == "REG", pl.col("season") == season, pl.col("week") == wk).select(
         "season", "week", "game_id", "home_team", "away_team", (pl.col("location") == "Neutral").alias("neutral"), "gameday", "gametime", "home_qb_id", "away_qb_id").sort("gameday", "gametime", "game_id")
     inp = PK.build(pbp, season - 1, data["zv"], upcoming=games)
     pa = NV.play_action_shift(pbp, data["ftn"], upcoming=games)
-    qb = NV.qb_injury_shift(pbp, sched, data["inj"], data["snaps"], data["players"])
-    team = lineups(season, wk, data, games)
-    return {"season": season, "week": wk, "made_utc": Lv.now_utc().strftime("%Y-%m-%dT%H:%M:%SZ"), "sims": sims,
-            "games": [play(games[i], inp, pa, qb, sims, keep, SEED + i, (team[games["home_team"][i]], team[games["away_team"][i]])) for i in range(games.height)]}
+    qb = NV.qb_injury_shift(pbp, sched, report, data["snaps"], data["players"])
+    starting = {r["team"]: r["qb_id"] for r in picks.iter_rows(named=True) if r["source"] == "espn"}
+    team = lineups(season, wk, {**data, "inj": report}, games, starting=starting)
+    started = {g for g, k in ST.kickoffs(sched, season, wk).items() if k <= now}
+    old = {g["id"]: g for g in (before or {}).get("games", [])}
+    qbs = {(r["game_id"], r["side"]): r["qb_id"] for r in picks.iter_rows(named=True)}
+    out = []
+    for i in range(games.height):
+        gid = games["game_id"][i]
+        if gid in started and gid in old:
+            out.append(old[gid])
+            continue
+        one = play(games[i], inp, pa, qb, sims, keep, SEED + i, (team[games["home_team"][i]], team[games["away_team"][i]]))
+        if (gid, "home") in qbs:
+            one["qb"] = [qbs[gid, "away"], qbs[gid, "home"]]
+        out.append(one)
+    return {"season": season, "week": wk, "made_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "sims": sims, "games": out}
+
+
+def stale(saved: dict, picks: pl.DataFrame, kick: dict, now: dt.datetime) -> str | None:
+    """Why the saved week must be simulated again, or None. `picks`: starters.pick for the games not yet started."""
+    made = dt.datetime.fromisoformat(saved["made_utc"].replace("Z", "+00:00"))
+    games = {g["id"]: g for g in saved["games"]}
+    qbs = {(r["game_id"], r["side"]): r["qb_id"] for r in picks.iter_rows(named=True)}
+    for gid in picks["game_id"].unique(maintain_order=True).to_list():
+        if games.get(gid, {}).get("qb") != [qbs[gid, "away"], qbs[gid, "home"]]:
+            return f"a starting quarterback changed ({gid})"
+        if made < kick[gid] - ST.INACTIVES <= now:
+            return f"the inactive list is out ({gid})"
+    return None
 
 
 def path(season: int, wk: int, folder: Path = DIR) -> Path:

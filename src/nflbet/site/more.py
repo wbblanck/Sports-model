@@ -657,7 +657,7 @@ def simulator(c: Ctx) -> str:
             rows.append([f'<span class="simvs"><span>{F.tile(r["away"])}{F.tile(r["home"])}</span>{esc(r["away"])} at {esc(r["home"])}</span>',
                          esc(by(r["margin_v2"], r["home"], r["away"])), f'{r["total_v2"]:.1f}', last])
         left += U.sec(f'Week {games[0]["week"]}', U.table(["Game", "Margin", "Total", "Kickoff or score"], rows, left=2, sort=False),
-                      "<p>The new simulator's last forecast before kickoff, using the starting quarterback and injury list published by then. "
+                      "<p>The new simulator's last forecast before kickoff, with quarterbacks and players out as ESPN had them at that run. "
                       "The 2022 to 2025 figures used the quarterback who did start.</p><p>No betting line is shown beside it and no side is picked.</p>")
     else:
         left += U.sec("Upcoming games", U.note("The first forecast is saved at the next refresh."))
