@@ -18,7 +18,8 @@ Props: passing yards, completions, attempts, interceptions. Quarterback-games wi
 1. **Known-answer check.** Change one quarterback's own completion rate and yards per completion by a large amount and
    rerun with the same seed. Also change his receivers' catch rate and yards per catch. Record what moves.
 2. **Spread and agreement.** For each version's mean: standard deviation across quarterback-games, average level,
-   correlation with the DraftKings line and with the real number, and the average miss. The same for the line.
+   correlation with the DraftKings line and with the real number, and the average miss. The same for the line. Also the
+   completion rate and yards per completion that the means imply.
 3. **Swaps, named-player versions only**, same seeds, one change at a time:
    - `own`: the team's passing completion and yards-per-completion numbers replaced by the passer's own (his last
      8 games, shrunk as the team-split version shrinks them);
