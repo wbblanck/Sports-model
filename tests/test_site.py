@@ -592,7 +592,7 @@ def test_weeks_since_the_audit_have_their_own_view_and_mark_nothing(panes):
     g = json.loads(G.file()[len("window.GRID="):-1])
     cells = [c for v in g["views"]["both|later"].values() for row in v.values() for c in row.values()]
     assert g["later"]["label"] == G.later_label(files) and G.later_label(files) in panes["proptypes"] and "T-props-2" in g["later"]["missing"]
-    assert cells and all(len(c) == 5 and c[4] == (2 if c[1] < 30 else 0) for c in cells)          # no range, so never above or below
+    assert cells and all(len(c) == 5 and c[4] == 2 for c in cells)                                # under 5 weeks: faded, no range, never above or below
     a = files[0]["views"]["both|own"]["mkt"]["all"]
     if len(files) == 1:
         assert g["views"]["both|later"]["own"]["mkt"]["all"][:4] == [round(100 * a[3] / a[0], 1), *a[:3]]

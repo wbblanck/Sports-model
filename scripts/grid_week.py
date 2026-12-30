@@ -6,12 +6,14 @@ The bets are the audit's own (scripts/edge_run.py, "All props", both conditions 
   * mixed with the market: the audit's committed weights for 2026, fitted on earlier seasons.
 Models whose chances were not saved for the week have no row. Anytime touchdown is not scored: no chance per model was saved for it.
 
-    python scripts/grid_week.py check <dir>    weeks 5-15 again from the audit's saved files (offers_2026, chances_2026, chances_2026_part2, quotes): must give the committed tables
+    python scripts/grid_week.py check <dir>    weeks 5-15 again from the audit's saved files (offers_2026, chances_2026, chances_2026_part2, quotes), compared with the committed
+                                               tables (2026-12-30: offers identical; 4 of 2,811 cells differ by one bet, all model only and mixed, cause not traced)
     python scripts/grid_week.py 2026 16        writes data/backtests/edge_audit/week_2026_w16.json
 """
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import shutil
 import sys
@@ -105,30 +107,42 @@ def averages(d: pl.DataFrame) -> pl.DataFrame:
     return d
 
 
+def saved_chances(season: int, wk: int) -> tuple[pl.DataFrame, dict, list]:
+    """(chances, {game: when its forecast was made}, files used): for each game the newest agreement file that has it, each checked against its own fingerprint."""
+    home = ROOT / "data/live/crowd_forward" / f"{season}_w{wk:02d}"
+    chances, made, used = None, {}, []
+    for m in sorted(home.glob("manifest_*.json")):
+        man, p = json.loads(m.read_text()), m.with_name(m.name.replace("manifest_", "chances_").replace(".json", ".parquet"))
+        assert hashlib.sha256(p.read_bytes()).hexdigest() == man["sha256"], f"{p.name} is not the file its manifest describes"
+        named = json.loads((ROOT / man["from"].replace("chances_", "manifest_").replace(".parquet", ".json")).read_text())["models"]
+        d = long(pl.read_parquet(p), named).filter(pl.col("game_id").is_in(man["games"]))
+        raw = pl.read_parquet(p).filter(pl.col("game_id").is_in(man["games"])).select(*K.KEY, "every")
+        chances = (d, raw) if chances is None else tuple(pl.concat([old.filter(~pl.col("game_id").is_in(man["games"])), new], how="diagonal_relaxed") for old, new in zip(chances, (d, raw)))
+        made |= {g: dt.datetime.fromisoformat(man["forecast_utc"]) for g in man["games"]}
+        used.append(str(m.relative_to(ROOT)))
+    assert used, f"no saved chances for week {wk}"
+    return chances, made, used
+
+
 def week(season: int, wk: int) -> int:
     import nflreadpy as nr
     sched, players = nr.load_schedules([season]).filter(pl.col("game_type") == "REG"), nr.load_players()
-    mans = sorted((ROOT / "data/live/crowd_forward" / f"{season}_w{wk:02d}").glob("manifest_*.json"))
-    man = json.loads(mans[0].read_text())
-    chances = pl.read_parquet(mans[0].with_name(mans[0].name.replace("manifest_", "chances_").replace(".json", ".parquet")))
-    made = dt.datetime.fromisoformat(man["forecast_utc"])
-    q = FWD.prices(season, sched, players, FWD.forecasts(season)).filter(pl.col("week") == wk, pl.col("t") > made, pl.col("game_id").is_in(man["games"]))
+    (d, raw), made, used = saved_chances(season, wk)
+    q = FWD.prices(season, sched, players, FWD.forecasts(season)).filter(pl.col("week") == wk, pl.col("game_id").is_in(list(made)))
+    q = q.filter(pl.col("t") > pl.col("game_id").replace_strict(made, return_dtype=pl.Datetime("us", "UTC")))          # only prices seen after that game's forecast
     o = offers(q)
     done = FWD.finished(sched, season)
     assert set(o["game_id"]) <= done, f"not finished or no results yet: {sorted(set(o['game_id']) - done)}"
     priced = o.filter(pl.col("n_ind") >= 1, pl.col("bettable")).select("market", "game_id", "player_id", "line").unique()
-    one_side = priced.join(chances.filter(pl.col("every").is_not_null()), on=K.KEY, how="semi").height
-    absent = priced.join(chances, on=K.KEY, how="anti").height
-    early = sorted((ROOT / "data/live/edge_forward" / f"{season}_w{wk:02d}").glob("manifest_*.json"))[-1]
-    named = json.loads(early.read_text())["models"]
-    d = long(chances, named).filter(pl.col("game_id").is_in(man["games"]))
+    one_side = priced.join(raw.filter(pl.col("every").is_not_null()), on=K.KEY, how="semi").height
+    absent = priced.join(raw, on=K.KEY, how="anti").height
     with tempfile.TemporaryDirectory() as tmp:
         where = Path(tmp)
         o.write_parquet(where / "offers_2026.parquet")
         averages(d.filter(~pl.col("model").is_in(SLOW))).write_parquet(where / "chances_2026.parquet")
         d.filter(pl.col("model").is_in(SLOW)).select("model", "market", "game_id", "player_id", "line", "p").write_parquet(where / "chances_2026_part2.parquet")
         cells = score(where, results(season))
-    out = {"season": season, "week": wk, "forecast_utc": man["forecast_utc"], "from": str(mans[0].relative_to(ROOT)), "games": o["game_id"].n_unique(), "props_priced": o.select(C.PROP).unique().height,
+    out = {"season": season, "week": wk, "forecast_utc": max(made.values()).isoformat(timespec="seconds"), "from": used, "games": o["game_id"].n_unique(), "props_priced": o.select(C.PROP).unique().height,
            "lines_priced": priced.height, "lines_stored_as_one_side": one_side, "lines_not_in_file": absent,
            "views": {f"{g}|{v}": {m: {k: [c[0], c[1], c[2], round(c[3], 6)] for k, c in sorted(by.items())} for m, by in sorted(cells[(g, v)].items())} for g, v in cells}}
     f = AUDIT / f"week_{season}_w{wk:02d}.json"

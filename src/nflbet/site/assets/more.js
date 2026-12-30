@@ -261,7 +261,7 @@ function grid(p) {
   const key = [v.show, v.yrs, v.ver, by, f._up, f._all].join(); if (f._k === key) return; f._k = key;
   const thin = c => !acc && c[4] === 2, mark = c => acc ? c[2] : c[4], signed = (x, d) => sgn(x, d, "%");
   /* readable squares first, then thin ones, then none: a few lucky bets never top the list */
-  const at = m => { const c = src[m][by]; return !c ? [2, 0] : [thin(c) ? 1 : 0, (f._up ? 1 : -1) * c[0]]; };
+  const at = m => { const c = src[m][by]; return !c ? [3, 0] : [thin(c) ? (c[1] < 30 ? 2 : 1) : 0, (f._up ? 1 : -1) * c[0]]; };
   const order = a => a.sort((x, y) => { const [i, j] = at(x), [k, l] = at(y); return i - k || j - l || x.localeCompare(y); });
   const names = Object.keys(src), solo = order(names.filter(m => !G.together.includes(m))), many = order(names.filter(m => G.together.includes(m)));
   const said = (m, c, k) => [m + ", " + G.cols[k], ...(acc ? [`Error ${Math.abs(c[0]).toFixed(1)}% ${c[0] < 0 ? "larger" : "smaller"} than the simple forecast's`, `${c[1].toLocaleString("en-US")} player games`]
@@ -288,11 +288,10 @@ function grid(p) {
   const cells = names.flatMap(m => cols.filter(k => src[m][k] && !thin(src[m][k])).map(k => [m, k, src[m][k]])), up = cells.filter(x => mark(x[2]) === 1), down = cells.filter(x => mark(x[2]) === -1);
   const nt = f.appendChild(el("p", {class: "nt"})); nt.appendChild(el("span", {class: "hs"}, "Scroll sideways for the rest. "));
   nt.appendChild(document.createTextNode(acc ? "How much smaller each forecast's error is than a simple forecast's on 2024 and 2025 games, with the player games under it. Outlined: passed its test, or did worse. "
-    : later ? "Return on money staked, with the bet count under it. Faded: under 30 bets. "
     : "Return on money staked, with the bet count under it. Outlined: the whole 95% range is on one side of break-even. Faded: under 30 bets or 5 weeks. "));
   if (!f._all && solo.length > 20) { const b = el("button", {type: "button", class: "rest"}, `Show all ${solo.length} models`); b.onclick = () => { f._all = 1; grid(p); }; hm.after(b); b.after(nt); }
   const none = acc ? G.untested : G.unpriced;
-  if (later) f.appendChild(el("p", {class: "nt"}, `No square is marked above or below break-even: there are too few weeks for a range. A prop with no column had no bet. No ${G.later.label.replace("2026, ", "")} figures for ${G.later.missing.join("; ")}. Market Hawk models are the versions from before the December 24 retraining.`));
+  if (later) f.appendChild(el("p", {class: "nt"}, `These chances were saved before the games and miss later injury news that prices may have had. No square is marked above or below break-even: there are too few weeks for a range. Anytime TD was not scored. Another prop with no column had no bet. No ${G.later.label.replace("2026, ", "")} figures for ${G.later.missing.join("; ")}. Market Hawk models are the versions from before the December 24 retraining.`));
   else f.appendChild(el("p", {class: "nt"}, `${up.length} of ${cells.length.toLocaleString("en-US")} squares ${acc ? "are clearly better than the simple forecast" : "are clearly above break-even"} and ${down.length} ${acc ? "clearly worse" : "clearly below"}. ${none.length ? (acc ? "No accuracy score: " : "No price test: ") + none.join("; ") + ". " : ""}Market Hawk models are the versions from before the December 24 retraining.`));
   if (!acc && up.length) {
     const d = f.appendChild(el("details", {class: "dd"})); if (f._open) d.open = true; d.ontoggle = () => { f._open = d.open; };

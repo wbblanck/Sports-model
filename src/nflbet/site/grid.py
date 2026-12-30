@@ -1,7 +1,7 @@
 """grid.js: how every model did on every prop type, for the Prop types page. Read only when that page opens.
 
 Nothing is run, scored or chosen here. Every figure is read from a result file already committed:
-  * weeks played since that audit: scripts/grid_week.py's file for each (its own view; no square is marked, a few weeks give no range);
+  * weeks played since that audit: scripts/grid_week.py's file for each (its own view; every square is faded and none marked, a few weeks give no range);
   * returns: the edge audit's per-prop breakdown (v3 and, for the slow models, v3bp2), TabFM's run of the same rules, and the audit's anytime touchdown test;
   * accuracy: each model's score against the simple baseline on 2024-2025, from the all-models test, Test S, Test N and the TabFM, TabPFN and TabICL confirm runs.
 
@@ -63,11 +63,13 @@ def later() -> list[dict]:
 
 def later_label(files: list[dict]) -> str:
     w = [f["week"] for f in files]
-    return f"2026, week {w[0]}" if len(w) == 1 else f"2026, weeks {w[0]} to {w[-1]}"
+    if len(w) > 1 and w == list(range(w[0], w[-1] + 1)):
+        return f"2026, weeks {w[0]} to {w[-1]}"
+    return f"2026, week{'s' * (len(w) > 1)} {', '.join(map(str, w))}"
 
 
 def summed(files: list[dict], view: str) -> dict:
-    """{model: {prop: cell}} over those weeks. Too few weeks for a range, so nothing is marked above or below; under 30 bets is faded."""
+    """{model: {prop: cell}} over those weeks. Under 5 weeks, like every view's thin squares: all faded, none marked."""
     total: dict = {}
     for f in files:
         for model, by in f["views"].get(view, {}).items():
@@ -75,7 +77,7 @@ def summed(files: list[dict], view: str) -> dict:
                 t = total.setdefault(name_of(model), {}).setdefault(prop, [0, 0, 0, 0.0])
                 for i, v in enumerate(c):
                     t[i] += v
-    return {m: {p: [round(100 * u / n, 1), n, w, lost, 2 if n < Pt.MIN_BETS else 0] for p, (n, w, lost, u) in by.items()} for m, by in total.items()}
+    return {m: {p: [round(100 * u / n, 1), n, w, lost, 2] for p, (n, w, lost, u) in by.items()} for m, by in total.items()}
 
 
 def returns() -> dict:
