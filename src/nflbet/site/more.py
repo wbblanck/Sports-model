@@ -781,7 +781,7 @@ FLAG_NAME = {**Pt.AG_NAME, "S1": "Player props", "D1": "D1, DraftKings line too 
 def lamps(label: str) -> str:
     """The trackers that flagged a side, and only those."""
     on = [f for f in FLAG if f in label.split("+")]
-    return f'<span class="lamps" role="img" aria-label="{esc(", ".join(FLAG_NAME[f] for f in on))}">' + "".join(f'<i class="on" title="{esc(FLAG_NAME[f])}">{f}</i>' for f in on) + "</span>"
+    return f'<span class="lamps" role="img" aria-label="{esc(", ".join(FLAG_NAME[f] for f in on))}">' + "".join(f'<i class="on f-{f}" title="{esc(FLAG_NAME[f])}">{f}</i>' for f in on) + "</span>"
 
 
 def named(label: str) -> str:
@@ -851,7 +851,7 @@ def agreement(c: Ctx) -> str:
         head += wrap(basis, U.info_row([(U.val(by[k]["v"], pct(by[k]["v"])), w) for k, w in (("2+", "when two or more agree"), ("1", "when one stands alone")) if k in by], AGREE_NOTE) + U.forest(fr["roll"], 0.3, "sides")) if fr["roll"] else ""
         big, few = [r for r in fr["combo"] if not r["thin"]], [r for r in fr["combo"] if r["thin"]]
         combo += wrap(basis, (U.forest(big, 0.6, "sides") if big else U.note("No combination has enough sides yet.")) + (U.more(f"{len(few)} more combinations with too few sides to read", U.forest(few, 0.6, "sides")) if few else ""))
-        heats += wrap(basis, U.heat(ht, ["All props"] + [Pt.LABEL[m] for m in Pt.AG_COLS] + ["Other props"], "Flagged by", 99, Pt.verdict, f"under {Pt.MIN_BETS} bets or {Pt.MIN_GAMES} games"))
+        heats += wrap(basis, U.heat(ht, ["All props"] + [Pt.LABEL[m] for m in Pt.AG_COLS] + ["Other props"], "Flagged by", 1, Pt.verdict, f"under {Pt.MIN_BETS} bets or {Pt.MIN_GAMES} games"))
     left = f'<div id="pay"><div class="vw">{U.tabs("basis", [("cheap", "Cheapest price"), ("dear", "Dearest price")], "Price each side at the cheapest or the dearest of the prices its trackers recorded")}</div>{head}</div>'
     left += U.sec("When these eight trackers agree", who + combo, f"<p>The letters are the trackers that flagged the side, and only those. Player props is rule S1. D1 is the under when DraftKings' line is above FanDuel's and our projection is at least 10% under it. D2 is the under at the higher of the two lines when it costs more than -120, with no model behind it. S1, D1 and D2 joined on December 24, after weeks 11 to 15 were played, so they are shown and never judged here. D1, D2 and S1 often react to the same line gap, and S1 and the props mix share a simulator, so two of them agreeing can be one idea counted twice. {link('docs/agreement_rules.md', 'Rules')}.</p><p> Many sides are the same player at several lines, so the counts overstate the evidence. The range counts games and does not.</p>")
     left += "" if not (co := company(led)) else U.sec("Player props, D1 and D2", U.forest(co, 0.6, "sides"), "<p>Each one's own sides at its own price, split by whether any of the other seven flagged the same side. Weeks 11 on, in-sample.</p>", sid="added")
