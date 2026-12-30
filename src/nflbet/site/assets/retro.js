@@ -207,7 +207,7 @@ function mount(box, nick) {
     g.fillStyle = "#287a35"; g.fillRect(0, 0, W, H); for (let x = -((160 - W / 2 % 160) % 160); x < W; x += 160) g.drawImage(crowd[0], x, 0); g.drawImage(turf, sx(-6), 26); g.fillStyle = "#05070c"; g.fillRect(0, H - foot, W, foot); g.fillStyle = "#ffd23f"; g.fillRect(0, H - foot - 2, W, 2);
     helmet(g, G.away, m - gap / 2 - w, y, z); helmet(g, G.home, m + gap / 2, y, z, 1); inked(g, "at", m, y + 5 * z, "#fff", big ? 3 : 2, .5);
     const ax = big ? m - gap / 2 - w / 2 : W / 4, hx = W - ax, ny = H - foot + 9, pc = v => Math.round(v * 100) + "%"; [[ax, 0], [hx, 1]].forEach(([x, i]) => { write(g, N[i], x, ny, "#f3f6fa", big ? 2 : len(N[i], 2) < W / 2 - 4 ? 2 : 1, .5); write(g, pc(G.win[i]), x, ny + (big ? 20 : 23), "#ffd23f", big ? 3 : 4, .5); });
-    write(g, `wins in ${D.sims.toLocaleString("en-US")} simulated games`, m, ny + (big ? 48 : 58), "#b9c4d2", 1, .5);
+    write(g, `wins in ${(G.sims || D.sims).toLocaleString("en-US")} simulated games`, m, ny + (big ? 48 : 58), "#b9c4d2", 1, .5);
   }
   function final() {                                                      // points by quarter
     const Z = P[P.length - 1], ot = Z.q > 4, qs = ot ? 5 : 4, big = W > 300, line = [0, 1].map(i => Array.from({length: qs}, (_, k) => P.filter(p => p.q === k + 1).reduce((s, p) => s + (i ? p.h : p.a), 0)));
@@ -253,7 +253,7 @@ function mount(box, nick) {
   function start() { const n = G.runs.length; order[G.id] = order[G.id] === undefined ? Math.floor(Math.random() * n) : (order[G.id] + 1) % n; run = order[G.id]; P = read(G.runs[run]); S = cut(P); mode = "on"; sheets.hidden = true; last = 0; cam = X(P[0]); live.textContent = `${N[0]} at ${N[1]}, simulated game`; enter(0); label("Pause"); skip.hidden = false; beep(880, .3, "square", .03, 820); raf = raf || requestAnimationFrame(tick); }
   function hold() { mode = "held"; label("Resume"); }
   function done() { mode = "final"; skip.hidden = true; label("Play again"); final(); const Z = P[P.length - 1], T = tally(P); sheets.innerHTML = [0, 1].map(i => sheet(T[i], G.players[i], G.kickers[i], N[i], i ? G.home : G.away, i ? Z.h1 : Z.a1)).join(""); sheets.hidden = false; live.textContent = `Final. ${N[0]} ${Z.a1}, ${N[1]} ${Z.h1}.`; tune([523, 494, 440, 392]); alt(); }
-  const alt = () => cv.setAttribute("aria-label", mode === "final" ? live.textContent : `${N[0]} at ${N[1]}. The ${N[0]} win ${Math.round(G.win[0] * 100)}% and the ${N[1]} ${Math.round(G.win[1] * 100)}% of ${D.sims.toLocaleString("en-US")} simulated games.`);
+  const alt = () => cv.setAttribute("aria-label", mode === "final" ? live.textContent : `${N[0]} at ${N[1]}. The ${N[0]} win ${Math.round(G.win[0] * 100)}% and the ${N[1]} ${Math.round(G.win[1] * 100)}% of ${(G.sims || D.sims).toLocaleString("en-US")} simulated games.`);
   function choose() { G = D.games.find(q => q.id === pick.value) || D.games[0]; N = [nick[G.away], nick[G.home]]; turf = null; mode = "title"; sheets.hidden = true; skip.hidden = true; label("Play"); live.textContent = ""; if (size()) title(); alt(); }
   function paint() { if (!size()) return; if (mode === "title") title(); else if (mode === "final") final(); else frame(performance.now()); }
   go.onclick = () => { if (ac && ac.state === "suspended") ac.resume(); if (mode === "on") hold(); else if (mode === "held") { mode = "on"; last = 0; label("Pause"); raf = raf || requestAnimationFrame(tick); } else start(); };

@@ -17,6 +17,7 @@ import polars as pl
 from nflbet import dashboard as D
 from nflbet.props import live as Lv
 from nflbet.site import field as F
+from nflbet.site import grid as G
 from nflbet.site import more as M
 from nflbet.site import parts as P
 from nflbet.site import tabs as T
@@ -179,6 +180,7 @@ def write(out_dir: Path, data: dict, now: dt.datetime) -> Path:
         f.write_bytes(src) if isinstance(src, bytes) else shutil.copyfile(src, f)
     shutil.copyfile(ASSETS / "logos.css", out_dir / "logos.css")
     (out_dir / "models.js").write_text(M.every_model(data))      # read only when All models is opened
+    (out_dir / "grid.js").write_text(G.file(M.HAWK | M.SLOW | M.OWN, data))      # read only when Prop types is opened
     (out_dir / "retro.js").write_text(M.retro_file(data))        # read only when Simulator is opened
     (out_dir / ".nojekyll").write_text("")
     print(f"pages: {out} ({data['mix_now'].height if data.get('mix_now') is not None else 0} open picks priced live)")

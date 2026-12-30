@@ -1,0 +1,170 @@
+"""grid.js: how every model did on every prop type, for the Prop types page. Read only when that page opens.
+
+Nothing is run, scored or chosen here. Every figure is read from a result file already committed:
+  * weeks played since that audit: scripts/grid_week.py's file for each (its own view; every square is faded and none marked, a few weeks give no range);
+  * returns: the edge audit's per-prop breakdown (v3 and, for the slow models, v3bp2), TabFM's run of the same rules, and the audit's anytime touchdown test;
+  * accuracy: each model's score against the simple baseline on 2024-2025, from the all-models test, Test S, Test N and the TabFM, TabPFN and TabICL confirm runs.
+
+A return cell is [return %, bets, won, lost, mark, low %, high %]; an accuracy cell is [% smaller error than the baseline, players, mark].
+mark: 1 the whole range is above zero (or the model passed its test), -1 below (or worse), 0 neither, 2 too few bets or weeks to read."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import polars as pl
+
+from nflbet.ui import proptypes as Pt
+
+BT = Path(__file__).resolve().parents[3] / "data" / "backtests"
+
+RETURN_COLS = ["all", "rec", "rec_yds", "rush_att", "rush_yds", "pass_att", "pass_cmp", "pass_yds", "rush_rec_yds", "pass_rush_yds", "tds", "pass_td", "pass_int"]
+ACC_COLS = RETURN_COLS[1:] + ["long_rec", "long_rush", "long_cmp"]
+PT_KEY = {"tds": "td", "pass_int": "int"}                     # result files' names -> the Prop types page's
+MIXED = " + market, weighted on earlier seasons"
+GROUPS = {"both": "BOTH", "model": "MODEL ONLY"}
+YEARS = {"2026": ("2026", "2026"), "2025": ("old", "2024-2025")}          # view -> (audit universe, touchdown file's key)
+
+# several models that must agree, or an average of models: listed apart
+TOGETHER = ("average of every model", "average of the 42 models", "two thirds of the models", "A-1.0 and B-1.1 both", "A-1.0, B-1.1 and T-props-2 all",
+            "A-1.0, B-1.1 and props mix all", "projection and player simulator both")
+RENAME = {"B-1.1 (as run live)": "B-1.1", "props mix": "Props mix", "B-G": "B-1.1 + game forecasts", "prop simulator": "player_sim",
+          "game simulator (team volume)": "game_sim_props", "game simulator (player by player)": "Game simulator, play by play"}
+# inputs counted who went on to play, which a forecast cannot know (docs/engine_b12_preregistration.md, docs/props_all_models_test.md)
+KNEW = ("B-1.0", "B-1.1", "B-1.1 + game forecasts", "R-props-1", "CatBoost", "Game simulator, play by play", "T-props-1", "TabICLv2")
+
+
+def _json(name: str) -> dict:
+    return json.loads((BT / name).read_text())
+
+
+def _csv(name: str) -> pl.DataFrame:
+    return pl.read_csv(BT / name, infer_schema_length=None)
+
+
+def name_of(model: str) -> str:
+    return RENAME.get(model, model)
+
+
+def money(x: dict, weeks: int) -> list:
+    """One return cell. A range is kept only when there is enough to read it."""
+    n = int(x["bets"])
+    thin = n < Pt.MIN_BETS or weeks < Pt.MIN_GAMES or x.get("lo") is None or x.get("hi") is None
+    won = int(x["wins"])
+    lost = int(x["losses"]) if x.get("losses") is not None else n - won                     # a touchdown bet cannot push
+    mark = 2 if thin else 1 if x["lo"] > 0 else -1 if x["hi"] < 0 else 0
+    return [round(100 * x["roi"], 1), n, won, lost, mark] + ([] if thin else [round(100 * x["lo"]), round(100 * x["hi"])])
+
+
+def later() -> list[dict]:
+    """The weeks scored after the audit, oldest first."""
+    return [json.loads(f.read_text()) for f in sorted((BT.parent / "live" / "model_grid").glob("2026_w*.json"))]
+
+
+def later_label(files: list[dict]) -> str:
+    w = [f["week"] for f in files]
+    if len(w) > 1 and w == list(range(w[0], w[-1] + 1)):
+        return f"2026, weeks {w[0]} to {w[-1]}"
+    return f"2026, week{'s' * (len(w) > 1)} {', '.join(map(str, w))}"
+
+
+def summed(files: list[dict], view: str) -> dict:
+    """{model: {prop: cell}} over those weeks. Under 5 weeks, like every view's thin squares: all faded, none marked."""
+    total: dict = {}
+    for f in files:
+        for model, by in f["views"].get(view, {}).items():
+            for prop, c in by.items():
+                t = total.setdefault(name_of(model), {}).setdefault(prop, [0, 0, 0, 0.0])
+                for i, v in enumerate(c):
+                    t[i] += v
+    return {m: {p: [round(100 * u / n, 1), n, w, lost, 2] for p, (n, w, lost, u) in by.items()} for m, by in total.items()}
+
+
+def returns() -> dict:
+    """{"both|2026": {"own": {model: {prop: cell}}, "mixed": {...}}, ...}"""
+    out = {f"{g}|{y}": {"own": {}, "mixed": {}} for g in GROUPS for y in YEARS}
+    td = _json("edge_audit/anytime_td.json")["models"]
+    for year, (universe, td_key) in YEARS.items():
+        files = [(f"edge_audit/{v}_{universe}_{{}}", ".csv.gz") for v in ("v3", "v3bp2")] + [(f"props_tabfm_price/tabfmp2_{universe}_{{}}", ".csv")]
+        for stem, packed in files:
+            for kind, frame in (("results", _csv(stem.format("results") + ".csv")), ("breakdown", _csv(stem.format("breakdown") + packed))):
+                frame = frame.filter(pl.col("strategy") == "All props", pl.col("group").is_in(list(GROUPS.values())))
+                if kind == "breakdown":
+                    frame = frame.filter(pl.col("split") == "market")
+                for x in frame.iter_rows(named=True):
+                    if not x["bets"] or x["roi"] is None:
+                        continue
+                    group = next(g for g, v in GROUPS.items() if v == x["group"])
+                    version, model = ("mixed", x["model"].removesuffix(MIXED)) if x["model"].endswith(MIXED) else ("own", x["model"])
+                    prop = "all" if kind == "results" else x["value"]
+                    out[f"{group}|{year}"][version].setdefault(name_of(model), {})[prop] = money(x, int(x["weeks"]))
+        for key, v in td.items():
+            model, period = key.split("|")
+            if period != td_key:
+                continue
+            for group, x in (("both", v["All"]), ("model", v["All"].get("model alone"))):
+                if x and x.get("bets"):
+                    out[f"{group}|{year}"]["own"].setdefault(name_of(model), {})["tds"] = money(x, int(x["weeks"]))
+    files = later()
+    for g in GROUPS if files else ():
+        out[f"{g}|later"] = {v: summed(files, f"{g}|{v}") for v in ("own", "mixed")}
+    return out
+
+
+def accuracy() -> dict:
+    """{model: {prop: [% smaller error than the baseline, players, mark]}}"""
+    out: dict[str, dict] = {}
+
+    def put(model: str, prop: str, score: float, base: float, rows: int, mark: int) -> None:
+        cells = out.setdefault(name_of(model), {})
+        assert prop not in cells, f"{model} {prop} is scored twice"
+        cells[prop] = [round(100 * (base - score) / base, 1), int(rows), mark]
+
+    word = {"PASS": 1, "WORSE": -1}
+    for t in _json("props_all_models_test.json")["tests"].values():
+        if t["against"] == "baseline":
+            put(t["model"].removesuffix(" new heads"), t["market"], t["score"], t["other"], t["rows"], word.get(t["verdict"], 0))
+    for version in ("A-1.0", "B-1.0", "B-1.1", "B-1.2"):                                       # the engines' six first markets (Test S)
+        for prop, x in _json(f"engine_test_s_{version}.json")["markets"].items():
+            put(version, prop, x["engine_crps"], x["baseline_crps"], x["n"], word.get(x["verdict"], 0))
+    for key, x in _json("engine_test_new.json")["tests"].items():                              # Test N: Engine A-1.0 and B-1.1
+        engine, prop = key.split("|")
+        put("A-1.0" if engine == "A" else "B-1.1", prop, x["engine_score"], x["baseline_score"], x["n"], word.get(x["verdict"], 0))
+    for key, x in _json("engine_test_new2.json")["tests"].items():                             # the two combined markets, the other models
+        model, prop = key.split("|")
+        put(model, prop, x["model_score"], x["baseline_score"], x["rows"], word.get(x["verdict"], 0))
+    tabfm = _json("props_tabfm_confirm.json")
+    for prop, x in tabfm["markets"].items():
+        put("TabFM", prop, x["tabfm"], x["scores"]["baseline"], x["rows"], word.get(tabfm["tests"][f"{prop}|baseline"]["verdict"], 0))
+    for version in ("T-props-1", "T-props-2"):
+        d = _json(f"props_tabpfn_{version}_confirm.json")
+        for prop, x in d["markets"].items():
+            t = d["tests"]["baseline"][prop]
+            put(version, prop, x["crps"]["T"], x["crps"]["baseline"], x["n"], (1 if t["mean"] < 0 else -1) if t["reject"] else 0)
+    d = _json("props_tabicl_I-props-1_confirm.json")
+    t = d["tests"]["baseline"]
+    put("TabICLv2", d["market"], d["result"]["crps"]["I"], d["result"]["crps"]["baseline"], d["result"]["n"], 1 if t["reject"] and t["mean"] < 0 else 0)
+    return out
+
+
+def data(what: dict | None = None, this_week: list | None = None) -> dict:
+    """what: each model in one line, by its name on All models. this_week: the models All models shows now, so a name can lead there."""
+    money_, acc, files = returns(), accuracy(), later()
+    priced = {m for k, v in money_.items() if not k.endswith("|later") for m in v["own"]}
+    since = None if not files else {"label": later_label(files), "no_td": [f["week"] for f in files if not f.get("td_from")], "missing": sorted(priced - set(money_["both|later"]["own"]), key=str.lower)}
+    together = [name_of(m) for m in TOGETHER]
+    by_name = lambda names: sorted(names, key=str.lower)
+    return {"cols": {k: "All props" if k == "all" else Pt.LABEL[PT_KEY.get(k, k)] for k in ["all", *ACC_COLS]},
+            "money": RETURN_COLS, "acc": ACC_COLS, "together": together, "knew": list(KNEW),
+            "what": {name_of(m): d for m, d in (what or {}).items()}, "now": {name_of(m): m for m in this_week or []},
+            "views": money_, "later": since, "accuracy": acc, "untested": by_name(priced - set(acc) - set(together)), "unpriced": by_name(set(acc) - priced)}
+
+
+def file(what: dict | None = None, page_data: dict | None = None) -> str:
+    """grid.js. If a result file cannot be read the page says so; the rest of the dashboard still builds."""
+    try:
+        man = ((page_data or {}).get("all_models") or (None, None))[1]
+        return "window.GRID=" + json.dumps(data(what, (man or {}).get("models")), separators=(",", ":"), ensure_ascii=False, allow_nan=False).replace("</", "<\\/") + ";"
+    except Exception as e:  # noqa: BLE001
+        print(f"every model by prop skipped: {type(e).__name__}: {e}")
+        return "window.GRID=null;"
