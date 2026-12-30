@@ -69,7 +69,7 @@ def simulate_games(games: pl.DataFrame, fac: pl.DataFrame, tb: E.Tables, kicks, 
                    seed: int = 0, chunk: int = 60000, shift: dict | None = None,
                    want_counts: bool = False, cover: tuple | None = None, ext=None, stm_fac: pl.DataFrame | None = None,
                    tempo: np.ndarray | None = None, want_snaps: bool = False, clock_mult: float = 1.0,
-                   draws: dict | None = None, plays: list | None = None, roster: dict | None = None):
+                   draws: dict | None = None, plays: list | None = None, roster: dict | None = None, sample: dict | None = None):
     """games: season, week, game_id, home_team, away_team, neutral. fac: per team-game factors (o*/d*).
     shift: optional extra per-team-game factor shifts {(game_id, team): {factor: value}} (personnel layer).
     cover: optional (coverage dict from nflbet.gamesim.coverage.pregame, k_cov) for the coverage layer.
@@ -78,6 +78,8 @@ def simulate_games(games: pl.DataFrame, fac: pl.DataFrame, tb: E.Tables, kicks, 
     clock_mult: the engine's league-wide clock scalar (default 1.0 = as before).
     draws: optional dict that receives every simulated total, draws['totals'] (G, sims), next to the margins returned.
     plays: optional list that receives every step (engine.simulate `plays`), for one game at a time.
+    sample: optional {'keep': n}. Receives 'plays', one array per game of every step of its first n simulated games, column 0 the
+    simulated game's number. Recording only: no result moves. Works on a whole slate, unlike `plays`.
     roster: optional players on every play (players.draw for this game), for one game at a time; their totals come back in roster['out'].
     want_snaps: add `sim_snaps` (mean scrimmage snaps per game over the simulations) to the output.
     Returns per game: mean home margin (fair), mean total, P(margin > x) is left to the caller via `margins`."""
@@ -90,6 +92,9 @@ def simulate_games(games: pl.DataFrame, fac: pl.DataFrame, tb: E.Tables, kicks, 
     G = g.height
     if (plays is not None or roster is not None) and (G != 1 or sims > chunk):
         raise ValueError("plays and players are recorded for one game at a time")
+    if sample is not None and plays is not None:
+        raise ValueError("ask for plays or a sample, not both")
+    kept = None if sample is None else [[] for _ in range(G)]
     margins = np.zeros((G, sims), dtype=np.float32)
     totals = np.zeros((G, sims), dtype=np.float32)
     per = max(1, chunk // sims)
@@ -114,7 +119,8 @@ def simulate_games(games: pl.DataFrame, fac: pl.DataFrame, tb: E.Tables, kicks, 
             from . import coverage as CV
             cv = CV.arrays(gg, sims, cover[0], cover[1])
         hh, aa = _sim_hfa(tb, off, dfn, (pools, np.repeat(pidx[sl], sims)), np.repeat(xp[sl], sims),
-                          np.repeat(gg["season"].to_numpy(), sims), h, seed + c0, cnt, cv, ext, stm, tmp, clock_mult, plays, roster)
+                          np.repeat(gg["season"].to_numpy(), sims), h, seed + c0, cnt, cv, ext, stm, tmp, clock_mult, plays, roster,
+                          None if kept is None else (sims, sample["keep"], kept[sl]))
         if want_counts:
             att[sl] = cnt["att"].reshape(-1, sims, 2)
             car[sl] = cnt["car"].reshape(-1, sims, 2)
@@ -126,6 +132,8 @@ def simulate_games(games: pl.DataFrame, fac: pl.DataFrame, tb: E.Tables, kicks, 
         pl.Series("fair", margins.mean(1).astype(float)), pl.Series("sim_total", totals.mean(1).astype(float)))
     if draws is not None:
         draws["totals"] = totals
+    if sample is not None:
+        sample["plays"] = [np.concatenate(k) for k in kept]
     if want_snaps:
         out = out.with_columns(pl.Series("sim_snaps", snp.mean(1).astype(float)))
     if want_counts:
@@ -133,7 +141,24 @@ def simulate_games(games: pl.DataFrame, fac: pl.DataFrame, tb: E.Tables, kicks, 
     return out, margins
 
 
-def _sim_hfa(tb, off, dfn, kick, xp, season, h, seed, cnt=None, cv=None, ext=None, stm=None, tempo=None, clock_mult=1.0, plays=None, roster=None):
+class _Sample:
+    """Stands in for engine.simulate's `plays` list and keeps only the first `keep` simulated games of each game."""
+
+    def __init__(self, where: np.ndarray, sims: int, keep: int, games: list):
+        self.where, self.sims, self.keep, self.games = where, sims, keep, games      # where: element -> game * sims + simulation
+
+    def append(self, a: np.ndarray) -> None:
+        at = self.where[a[:, 0].astype(int)]
+        m = at % self.sims < self.keep
+        if m.any():
+            b, game = a[m], at[m] // self.sims
+            b[:, 0] = at[m] % self.sims
+            for g in np.unique(game):
+                self.games[g].append(b[game == g])
+
+
+def _sim_hfa(tb, off, dfn, kick, xp, season, h, seed, cnt=None, cv=None, ext=None, stm=None, tempo=None, clock_mult=1.0, plays=None, roster=None,
+             sample=None):
     """Per-element home-field: the engine takes one scalar; split elements by their h value."""
     N = len(xp)
     hh, aa = np.zeros(N), np.zeros(N)
@@ -146,6 +171,8 @@ def _sim_hfa(tb, off, dfn, kick, xp, season, h, seed, cnt=None, cv=None, ext=Non
         d = {f: a[m] for f, a in dfn.items()}
         c = {} if cnt is not None else None
         r = None if roster is None else {k: a[m] for k, a in roster.items() if k != "out"}
+        if sample is not None:
+            plays = _Sample(np.flatnonzero(m), *sample)
         a1, a2 = E.simulate(tb, o, d, (kick[0], kick[1][m]), xp[m], season[m], float(v), seed=seed + int(v * 1000), counts=c,
                             cover=None if cv is None else {kk: a[m] for kk, a in cv.items()}, ext=ext,
                             stm=None if stm is None else {kk: a[m] for kk, a in stm.items()},

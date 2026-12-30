@@ -220,7 +220,7 @@ const C = {
 /* draw what is on screen, at its real width; hidden charts wait until they are shown */
 function draw(p, force) {
   if (!eight(p)) return;
-  wide(p); every(p); retro(p);
+  wide(p); every(p); retro(p); grid(p);
   $$("[data-line],.fg", p).forEach(f => { const w = f.clientWidth; if (!w || !force && f._w === w) return; try { f.dataset.line ? total(f) : C[f.dataset.chart](f, f._d || (f._d = JSON.parse(f.dataset.d))); } catch (e) { console.error(e); f.textContent = f.getAttribute("aria-label"); } f._w = w; });
   $$(".sift", p).forEach(f => { const w = f.clientWidth, k = w + ctls(p).map(c => c.get()).join(); if (!w || f._k === k) return; f._k = k; SIFT.show(f, {which: () => ($("[data-f=by][aria-pressed=true]", p) || {dataset: {v: Object.keys(f._all)[0]}}).dataset.v, calm, hide, tip: tipAt, changed: () => { f._k = w + ctls(p).map(c => c.get()).join(); keep(p); }}); });
 }
@@ -248,6 +248,97 @@ function every(p) {
   if (!R.length) f.appendChild(el("p", {class: "nt"}, "No player in this game has a forecast for this stat."));
   if (show.length < R.length) { const b = f.appendChild(el("button", {type: "button", class: "rest"}, "Show all " + R.length)); b.onclick = () => { f._all = 1; f._k = ""; every(p); $$(".fc", f)[20].focus({preventScroll: true}); }; }
 }
+/* ---- Prop types: every model on every prop (grid.js). A prop's name sorts the models by it; a square says its record ---- */
+function grid(p) {
+  const f = $("[data-grid]", p); if (!f || p.hidden) return;
+  if (window.GRID === undefined) { if (!f._s) { f._s = document.body.appendChild(el("script", {src: "grid.js"})); f._s.onload = () => grid(p); f._s.onerror = () => { f.textContent = ""; f.appendChild(el("p", {class: "nt"}, "The models could not be loaded. Reload the page to try again.")); }; } return; }
+  const G = window.GRID; if (!G) { f.textContent = ""; f.appendChild(el("p", {class: "nt"}, "This chart could not be made from the saved tests.")); return; }
+  const v = Object.fromEntries(ctls(p).map(c => [c.k, c.get()])), acc = v.show === "acc";
+  ["yrs", "ver"].forEach(k => { $(`[data-sel=${k}]`, p).parentNode.hidden = acc; });
+  const src = acc ? G.accuracy : G.views[`${v.show}|${v.yrs}`][v.ver], cols = (acc ? G.acc : G.money).filter(k => Object.values(src).some(r => r[k])), by = cols.includes(f._by) ? f._by : acc ? "rec_yds" : "all";
+  const later = !acc && v.yrs === "later";
+  const other = acc ? null : G.views[`${v.show}|${v.yrs === "2026" ? "2025" : "2026"}`][v.ver], then = v.yrs === "2026" ? "2024 and 2025" : "2026, weeks 5 to 15";
+  const key = [v.show, v.yrs, v.ver, by, f._up, f._all].join(); if (f._k === key) return; f._k = key;
+  const thin = c => !acc && c[4] === 2, mark = c => acc ? c[2] : c[4], signed = (x, d) => sgn(x, d, "%");
+  /* readable squares first, then thin ones, then none: a few lucky bets never top the list */
+  const at = m => { const c = src[m][by]; return !c ? [3, 0] : [thin(c) ? (c[1] < 30 ? 2 : 1) : 0, (f._up ? 1 : -1) * c[0]]; };
+  const order = a => a.sort((x, y) => { const [i, j] = at(x), [k, l] = at(y); return i - k || j - l || x.localeCompare(y); });
+  const names = Object.keys(src), solo = order(names.filter(m => !G.together.includes(m))), many = order(names.filter(m => G.together.includes(m)));
+  const said = (m, c, k) => [m + ", " + G.cols[k], ...(acc ? [`Error ${Math.abs(c[0]).toFixed(1)}% ${c[0] < 0 ? "larger" : "smaller"} than the simple forecast's`, `${c[1].toLocaleString("en-US")} player games`]
+    : [`${signed(c[0], 1)} on ${c[1].toLocaleString("en-US")} bets, ${c[2]} won and ${c[3]} lost`, c.length > 5 ? `95% range ${signed(c[5], 0)} to ${signed(c[6], 0)}` : later ? "No range from so few weeks" : "Too few to read",
+      (o => o ? `${then}: ${signed(o[0], 1)} on ${o[1].toLocaleString("en-US")} bets` : `${then}: no bets`)((other[m] || {})[k])])];
+  f.textContent = "";
+  const hm = f.appendChild(el("div", {class: "hm mg", tabindex: "0", role: "region", "aria-label": "Every model by prop, scrolls sideways"})), t = hm.appendChild(el("table")), head = t.appendChild(el("thead")).appendChild(el("tr"));
+  head.appendChild(el("th", {scope: "col"}, "Model"));
+  cols.forEach(k => { const h = head.appendChild(el("th", {scope: "col"})), b = h.appendChild(el("button", {type: "button"}, G.cols[k])); if (k === by) h.setAttribute("aria-sort", f._up ? "ascending" : "descending"); b.onclick = () => { f._up = k === by && !f._up; f._by = k; const x = hm.scrollLeft; grid(p); const n = $(".mg", f); n.scrollLeft = x; $$("thead button", n)[cols.indexOf(k)].focus({preventScroll: true}); }; });
+  const row = (body, m) => {
+    const tr = body.appendChild(el("tr")), th = tr.appendChild(el("th", {scope: "row"})), now = G.now[m];
+    th.appendChild(now ? el("a", {href: "#allmodels/m-" + encodeURIComponent(now)}, m) : el("span", {class: "m"}, m)); if (G.what[m]) th.title = G.what[m]; if (acc && G.knew.includes(m)) th.appendChild(el("span", {}, "Knew who played"));
+    cols.forEach(k => {
+      const c = src[m][k]; if (!c) { tr.appendChild(el("td", {class: "hx"})); return; }
+      const td = tr.appendChild(el("td", {class: "hc " + (thin(c) ? "thin" : mark(c) === 1 ? "pos" : mark(c) === -1 ? "neg" : "flat") + (c[0] < 0 ? " neg0" : ""), style: `--h:${(Math.min(Math.abs(c[0]) / (acc ? 15 : 30), 1) * (thin(c) ? .2 : 1)).toFixed(2)}`}));
+      td.appendChild(el("b", {}, signed(c[0], acc ? 1 : 0))); td.appendChild(el("span", {}, c[1].toLocaleString("en-US")));
+      const lines = said(m, c, k);
+      if (acc) { hover(td, lines); td.addEventListener("click", e => { e.stopPropagation(); const r = td.getBoundingClientRect(); tipAt(r.left + r.width / 2, r.top, lines); }); }          // the page's own click closes notes
+      else hover(td, lines, e => { if (e) { e.stopPropagation(); td.blur(); } betSheet({m, k, c, lines, view: v.yrs, key: `${v.show}|${v.ver}|${m}`, when: $("[data-sel=yrs]", p).selectedOptions[0].textContent, all: k === "all", cols: G.cols}); });
+    });
+  };
+  const body = t.appendChild(el("tbody")); (f._all ? solo : solo.slice(0, 20)).forEach(m => row(body, m));
+  if (many.length) { const b = t.appendChild(el("tbody")), h = b.appendChild(el("tr", {class: "set"})); h.appendChild(el("th", {scope: "row"}, "Several together")); h.appendChild(el("td", {colspan: cols.length})); many.forEach(m => row(b, m)); }
+  hm.addEventListener("scroll", hide, {passive: true});
+  const cells = names.flatMap(m => cols.filter(k => src[m][k] && !thin(src[m][k])).map(k => [m, k, src[m][k]])), up = cells.filter(x => mark(x[2]) === 1), down = cells.filter(x => mark(x[2]) === -1);
+  const nt = f.appendChild(el("p", {class: "nt"})); nt.appendChild(el("span", {class: "hs"}, "Scroll sideways for the rest. "));
+  nt.appendChild(document.createTextNode(acc ? "How much smaller each forecast's error is than a simple forecast's on 2024 and 2025 games, with the player games under it. Outlined: passed its test, or did worse. "
+    : "Return on money staked, with the bet count under it. Outlined: the whole 95% range is on one side of break-even. Faded: under 30 bets or 5 weeks. "));
+  if (!f._all && solo.length > 20) { const b = el("button", {type: "button", class: "rest"}, `Show all ${solo.length} models`); b.onclick = () => { f._all = 1; grid(p); }; hm.after(b); b.after(nt); }
+  const none = acc ? G.untested : G.unpriced;
+  if (later) f.appendChild(el("p", {class: "nt"}, `The models made these forecasts before the games, so they miss later injury news that prices may have had. No square is marked above or below break-even: there are too few weeks for a range. A prop with no column had no bet. Anytime TD has no mixed version.${G.later.no_td.length ? ` No anytime TD figures for week ${G.later.no_td.join(", ")}.` : ""} No ${G.later.label.replace("2026, ", "")} figures for ${G.later.missing.join("; ")}. Market Hawk models are the versions from before the December 24 retraining.`));
+  else f.appendChild(el("p", {class: "nt"}, `${up.length} of ${cells.length.toLocaleString("en-US")} squares ${acc ? "are clearly better than the simple forecast" : "are clearly above break-even"} and ${down.length} ${acc ? "clearly worse" : "clearly below"}. ${none.length ? (acc ? "No accuracy score: " : "No price test: ") + none.join("; ") + ". " : ""}Market Hawk models are the versions from before the December 24 retraining.`));
+  if (!acc && up.length) {
+    const d = f.appendChild(el("details", {class: "dd"})); if (f._open) d.open = true; d.ontoggle = () => { f._open = d.open; };
+    d.appendChild(el("summary")).appendChild(el("span", {}, `The ${up.length === 1 ? "one square" : up.length + " squares"} clearly above break-even`));
+    const L = d.appendChild(el("div")).appendChild(el("ul", {class: "why"}));
+    up.sort((a, b) => b[2][0] - a[2][0]).forEach(([m, k, c]) => { const o = (other[m] || {})[k]; L.appendChild(el("li", {}, `${m}, ${G.cols[k]}: ${signed(c[0], 1)} on ${c[1]} bets. ${then}: ${o ? `${signed(o[0], 1)} on ${o[1]}` : "no bets"}.`)); });
+  }
+  wide(p);
+}
+/* ---- the bets behind one square, in the page's pick pop-up ---- */
+function betList(view, then) {
+  if ((window.BETS || {})[view]) return then(window.BETS[view]);
+  const s = document.body.appendChild(el("script", {src: `bets-${view}.js`})); s.onload = () => then((window.BETS || {})[view]); s.onerror = () => { s.remove(); then(); };
+}
+let betsAt = null;          /* where the page was: closing through history can jump to the top instead */
+function betsStay() { if (betsAt === null) return; const y = betsAt; betsAt = null; scrollTo(0, y); requestAnimationFrame(() => scrollTo(0, y)); }
+function betSheet(q) {
+  const d = $("#drawer"), b = $(".dbody", d); hide(); b.textContent = ""; b.dataset.cell = [q.view, q.key, q.k].join();
+  const h = b.appendChild(el("h2", {tabindex: "-1"}, q.m)); b.appendChild(el("p", {class: "dm"}, `${q.cols[q.k]}, ${q.when}`));
+  q.lines.slice(1).forEach(t => b.appendChild(el("p", {class: "db"}, t)));
+  const box = b.appendChild(el("div", {role: "status"}, "Loading the bets"));
+  $("[data-share]", d).hidden = true; if (!d.open) { betsAt = scrollY; d.dataset.bets = "1"; history[history.state && history.state.bets ? "replaceState" : "pushState"]({bets: 1}, ""); d.showModal(); } d.scrollTop = 0; h.focus({preventScroll: true});          // Back closes it
+  const want = b.dataset.cell;
+  betList(q.view, B => {
+    if (b.dataset.cell !== want) return;
+    box.textContent = ""; box.removeAttribute("role");
+    const on = atob((B && B.m[q.key]) || ""), rows = B ? B.b.filter((r, i) => on.charCodeAt(i >> 3) & 1 << (i & 7) && (q.all ? B.k[r[3]] !== "tds" : B.k[r[3]] === q.k)) : [];
+    if (!rows.length) return void box.appendChild(el("p", {class: "db"}, B ? "The bets behind this square are not saved yet." : "The bets could not be loaded. Reload the page."));
+    if (rows.length !== q.c[1]) box.appendChild(el("p", {class: "db"}, `This list has ${rows.length.toLocaleString("en-US")} bets and the square counted ${q.c[1].toLocaleString("en-US")}.`));
+    const list = n => {
+      const t = el("table"), head = t.appendChild(el("thead")).appendChild(el("tr")), body = t.appendChild(el("tbody")); let week = "";
+      ["Player", "Bet", "Result"].forEach((x, i) => head.appendChild(el("th", {scope: "col", class: i < 2 ? "l" : ""}, x)));
+      rows.slice(0, n).forEach(([season, wk, who, mk, line, side, res]) => {
+        const at = `${season} week ${wk}`; if (at !== week) { week = at; body.appendChild(el("tr", {class: "wk"})).appendChild(el("th", {scope: "rowgroup", colspan: 3, class: "l"}, at)); }
+        const tr = body.appendChild(el("tr")); tr.appendChild(el("td", {class: "l"}, B.p[who]));
+        tr.appendChild(el("td", {class: "l"}, side === 2 ? "Yes" : `${side ? "Under" : "Over"} ${line}` + (q.all ? ` ${q.cols[B.k[mk]].toLowerCase()}` : "")));
+        tr.appendChild(el("td", {class: ["lost", "won", ""][res]}, ["Lost", "Won", "Push"][res]));
+      });
+      return t;
+    };
+    const w = box.appendChild(el("div", {class: "tw betl"})); w.appendChild(list(50));
+    if (rows.length > 50) { const more = box.appendChild(el("button", {type: "button", class: "btn"}, `Show all ${rows.length.toLocaleString("en-US")} bets`)); more.onclick = () => { w.textContent = ""; w.appendChild(list(rows.length)); more.remove(); w.tabIndex = -1; w.focus({preventScroll: true}); }; }
+  });
+}
+$("#drawer").addEventListener("close", () => { const d = $("#drawer"); $("[data-share]", d).hidden = false; if (!d.dataset.bets) return; delete d.dataset.bets; $(".dbody", d).dataset.cell = ""; if (history.state && history.state.bets) history.back(); else betsStay(); });
+addEventListener("popstate", () => { const d = $("#drawer"); if (d.open && d.dataset.bets && !(history.state && history.state.bets)) d.close(); else if (!d.open) betsStay(); });
 /* ---- Simulator: the retro game, loaded when the page first opens ---- */
 function retro(p) {
   const b = $("[data-retro]", p); if (!b || p.hidden) return; if (b._r) return b._r.id === $("[data-sel=game]", b).value ? b._r.paint() : b._r.choose(); if (b._s) return;
@@ -257,7 +348,7 @@ function retro(p) {
 /* a tracker's name in the heat map opens its rows below */
 document.addEventListener("click", e => { const b = e.target.closest("[data-pickt]"); if (!b) return; const s = $("[data-tracker]", b.closest(".pane")); s.value = b.dataset.pickt; s.dispatchEvent(new Event("change", {bubbles: true})); s.closest(".sec").scrollIntoView({behavior: calm() ? "auto" : "smooth"}); s.focus({preventScroll: true}); });
 /* a map wider than the screen fades at its edge and says that it scrolls */
-function wide(p) { $$(".hm,.tbl", p).forEach(h => { if (!h.clientWidth) return; const on = () => h.classList.toggle("cut", h.scrollWidth - h.clientWidth - h.scrollLeft > 4); on(); if (h.matches(".hm")) h.nextElementSibling.classList.toggle("far", h.scrollWidth > h.clientWidth + 4); h.onscroll = on; }); }
+function wide(p) { $$(".hm,.tbl", p).forEach(h => { if (!h.clientWidth) return; const on = () => h.classList.toggle("cut", h.scrollWidth - h.clientWidth - h.scrollLeft > 4); on(); if (h.matches(".hm")) { let s = h.nextElementSibling; if (s.matches("button")) s = s.nextElementSibling; s.classList.toggle("far", h.scrollWidth > h.clientWidth + 4); } h.onscroll = on; }); }
 /* a page is shown: its strip scrolls to its name, its note goes to the top bar */
 function show(p) {
   const n = $(".mn [aria-current]", p), s = $(".mn", p), note = document.getElementById("note"); if (n && s.scrollWidth > s.clientWidth) s.scrollLeft = n.offsetLeft - 60;

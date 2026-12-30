@@ -48,6 +48,21 @@ def test_due_weeks_start_at_15_a_day_after_the_last_kickoff(tmp_path, monkeypatc
     assert A.due_weeks(rows(), utc("2026-12-30T00:00")) == [16]
 
 
+def test_the_chart_job_is_for_weeks_16_to_18_and_waits_for_touchdowns(tmp_path, monkeypatch):
+    monkeypatch.setattr(A, "DONE", tmp_path / "done.json")
+    assert "model_grid" not in A.pending(15) and "model_grid" in A.pending(16) and "model_grid" not in A.pending(19)
+    assert A.graded(17, live=tmp_path)                                 # no forecasts saved before the games: never gradable, so not asked again
+    (tmp_path / "crowd_forward" / "2026_w17").mkdir(parents=True)
+    (tmp_path / "crowd_forward" / "2026_w17" / "manifest_x.json").write_text("{}")
+    assert not A.graded(17, live=tmp_path)                             # forecasts there, chart not written yet
+    f = tmp_path / "model_grid" / "2026_w17.json"
+    f.parent.mkdir()
+    f.write_text(json.dumps({"td_from": []}))
+    assert not A.graded(17, live=tmp_path)                             # written without touchdowns: run again next time
+    f.write_text(json.dumps({"td_from": ["by_model.parquet"]}))
+    assert A.graded(17, live=tmp_path)
+
+
 def test_forecast_week(tmp_path):
     f = lambda now: A.forecast_week(rows(), utc(now), live=tmp_path)    # noqa: E731
     assert f("2026-12-24T18:00") is None                                # 7 h 15 min before kickoff

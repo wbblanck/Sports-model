@@ -1,4 +1,5 @@
 """The public dashboard page: every tab builds, every link lands, and nothing on it claims more than its record."""
+import base64
 import datetime as dt
 import json
 import re
@@ -11,6 +12,7 @@ import pytest
 
 from nflbet import dashboard as D
 from nflbet.site import field as F
+from nflbet.site import grid as G
 from nflbet.site import more, page, tabs, trade
 from nflbet.site import parts as P
 from nflbet.site import ui as U
@@ -518,7 +520,7 @@ def test_simulator_page_shows_forecasts_without_a_line_to_beat(data, panes):
                            "margin_v2": m, "total_v2": "41.5", "margin_v1": "-1.0", "total_v1": "42.0"}
                           for run, m in (("2027-01-02T10:00:00Z", "1.0"), ("2027-01-03T10:00:00Z", "3.1"), ("2027-01-03T19:00:00Z", "9.0"))])
     rows = more.sim_rows(games, pl.DataFrame())
-    assert [r["margin_v2"] for r in rows] == [3.1] and rows[0]["result"] is None
+    assert [r["margin"] for r in rows] == [3.1] and rows[0]["result"] is None
     assert more.by(3.1, "PHI", "HOU") == "PHI by 3.1" and more.by(-1.0, "PHI", "HOU") == "HOU by 1" and more.by(0.02, "PHI", "HOU") == "Even"
 
 
@@ -567,3 +569,69 @@ def test_glass_stays_off_figures_and_has_a_solid_fallback():
     css = re.sub(r"/\*.*?\*/", "", (page.ASSETS / "glass.css").read_text(), flags=re.S)
     assert "prefers-reduced-transparency" in css and "@supports not" in css
     assert not re.search(r"\.(sec|tbl|cols|acc|pk|fo|pc|fg)\b", css)
+
+
+def test_every_model_by_prop_reads_the_saved_tests_and_picks_no_side(panes):
+    """Prop types' second chart. The All props figures are docs/edge_audit/report_tables.md's own."""
+    g = json.loads(G.file()[len("window.GRID="):-1])
+    both = {y: g["views"][f"both|{y}"]["own"] for y in G.YEARS}
+    assert both["2025"]["A-1.0"]["all"][:2] == [1.7, 538] and both["2026"]["A-1.0"]["all"][:2] == [-10.5, 334]
+    assert both["2025"]["CatBoost"]["all"][:2] == [6.8, 535] and both["2026"]["c2"]["all"][:2] == [4.9, 366]
+    for view in g["views"].values():
+        for cells in (c for own in view.values() for row in own.values() for c in row.values()):
+            roi, n, won, lost, mark, *rng = cells
+            assert won + lost <= n and mark in (-1, 0, 1, 2) and (mark == 2 or n >= 30)
+            assert mark != 1 or rng[0] >= 0                                  # the range shown is rounded, the mark is not
+            assert mark != -1 or rng[1] <= 0
+    assert set(g["together"]) <= set(both["2025"]) and set(g["untested"]).isdisjoint(g["accuracy"]) and g["unpriced"]
+    assert 'data-grid' in panes["proptypes"] and "Every model, every prop" in panes["proptypes"]
+    assert G.file(page_data={"all_models": 5}) == "window.GRID=null;"
+
+
+def test_weeks_since_the_audit_have_their_own_view_and_mark_nothing(panes):
+    files = G.later()
+    g = json.loads(G.file()[len("window.GRID="):-1])
+    cells = [c for v in g["views"]["both|later"].values() for row in v.values() for c in row.values()]
+    assert g["later"]["label"] == G.later_label(files) and G.later_label(files) in panes["proptypes"] and "T-props-2" in g["later"]["missing"]
+    assert cells and all(len(c) == 5 and c[4] == 2 for c in cells)                                # under 5 weeks: faded, no range, never above or below
+    a = files[0]["views"]["both|own"]["mkt"]["all"]
+    if len(files) == 1:
+        assert g["views"]["both|later"]["own"]["mkt"]["all"][:4] == [round(100 * a[3] / a[0], 1), *a[:3]]
+    for f in files:                                                        # one bet per prop, so a model's props add up to its total
+        for by in f["views"]["both|own"].values():
+            assert [sum(c[i] for k, c in by.items() if k not in ("all", "tds")) for i in range(3)] == by["all"][:3]
+        assert f["td_from"] and any("tds" in by for by in f["views"]["both|own"].values())        # touchdowns have their own column, outside All props
+        assert not any("tds" in by for by in f["views"]["both|mixed"].values())
+
+
+def test_the_bets_behind_each_square_add_up_to_it():
+    """Tapping a square lists its bets (grid.bet_files); they are the bets the square counted."""
+    g = json.loads(G.file()[len("window.GRID="):-1])
+    files, off = G.bet_files(), set()
+    for name, script in files.items():
+        view, body = name[len("bets-"):-len(".js")], json.loads(script.split("]=", 1)[1][:-1].replace("<\\/", "</"))
+        rows, keys = body["b"], body["k"]
+        assert not any("price" in k or "odds" in k for k in body)
+        for show in G.GROUPS:
+            for version, models in g["views"][f"{show}|{view}"].items():
+                for model, cells in models.items():
+                    bits = base64.b64decode(body["m"].get(f"{show}|{version}|{model}", ""))
+                    mine = [r for i, r in enumerate(rows) if i >> 3 < len(bits) and bits[i >> 3] >> (i & 7) & 1]
+                    for prop, c in cells.items():
+                        on = [r for r in mine if (keys[r[3]] != "tds" if prop == "all" else keys[r[3]] == prop)]
+                        if [len(on), sum(r[6] == 1 for r in on), sum(r[6] == 0 for r in on)] != c[1:4]:
+                            assert abs(len(on) - c[1]) <= 1, (view, show, version, model, prop, len(on), c[:4])
+                            off.add((view, show, version, model, prop))
+    assert set(files) == {"bets-2025.js", "bets-2026.js", "bets-later.js"}
+    # the mixed version's weights are read back from a rounded file, which moves one bet in these four squares; the pop-up says so
+    assert off == {("2026", "model", "mixed", m, p) for m, p in (("kalman_gs_v1", "all"), ("kalman_gs_v1", "rec_yds"), ("oa_mkt", "all"), ("oa_mkt", "pass_att"))}
+
+
+def test_bet_lists_are_one_bit_a_bet():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import grid_week as W
+    x = pl.DataFrame({"group": ["both"] * 3, "version": ["own"] * 3, "model": ["a", "a", "b"], "season": [2026] * 3, "week": [16, 15, 16], "game_id": ["g2", "g1", "g2"],
+                      "player_id": ["p1", "p2", "p1"], "market": ["rec"] * 3, "line": [4.5, 2.5, 4.5], "side": ["over", "under", "over"], "result": ["win", "loss", "win"]})
+    bets, models = W.packed(x, {"p1": "One Player", "p2": "Two Player"})
+    assert bets.rows() == [(2026, 16, "One Player", "rec", 4.5, "over", "win"), (2026, 15, "Two Player", "rec", 2.5, "under", "loss")]
+    assert {m: b for _, _, m, b in models.iter_rows()} == {"a": bytes([3]), "b": bytes([1])}

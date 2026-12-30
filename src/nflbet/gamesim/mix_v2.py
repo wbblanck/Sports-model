@@ -63,19 +63,25 @@ def load_inputs(season: int = SEASON) -> dict:
     return data
 
 
-def volumes(season: int, week: int, data: dict, sims: int = ML.SIMS, seed: int = 202):
+def volumes(season: int, week: int, data: dict, sims: int = ML.SIMS, seed: int = 202, run: dict | None = None):
     """The next version for the week's games: (games frame, att, car), shaped as `mix_live.game_volumes`. With `data["now"]`
     (a live run) each game not yet started takes its quarterbacks and Out list from ESPN (starters.py), and the picks used are
-    left in `data["starters_used"]`."""
+    left in `data["starters_used"]`.
+    `run` ({"keep": n}) also receives the same run's games, margins, totals and first n simulated games, play by play."""
     pbp, sched, report = data["pbp"], data["sched"], data["inj"]
     if data.get("now"):
         sched, report, data["starters_used"] = ST.current(data, season, week, data["now"])
     games = sched.filter(pl.col("game_type") == "REG", pl.col("season") == season, pl.col("week") == week).select(
-        "season", "week", "game_id", "home_team", "away_team", (pl.col("location") == "Neutral").alias("neutral")).sort("game_id")
+        "season", "week", "game_id", "home_team", "away_team", (pl.col("location") == "Neutral").alias("neutral"), "gameday", "gametime", "home_qb_id", "away_qb_id").sort("game_id")
     inp = PK.build(pbp, season - 1, data["zv"], upcoming=games)
     pa = NV.play_action_shift(pbp.filter(pl.col("season") >= NV.BASE[0]), data["ftn"], upcoming=games)
     qb = NV.qb_injury_shift(pbp, sched, report, data["snaps"], data["players"])
-    out, _, att, car = NV.simulate(games, inp, pa, qb, sims=sims, seed=seed, want_counts=True)
+    draws: dict = {}
+    sample = None if run is None else {"keep": run["keep"]}
+    out, margins, att, car = NV.simulate(games, inp, pa, qb, sims=sims, seed=seed, want_counts=True, draws=draws, sample=sample)
+    if run is not None:
+        run.update(games=games, sched=sched, report=report, margins=margins, totals=draws["totals"], plays=sample["plays"], sims=sims, seed=seed,
+                   picks=data.get("starters_used"))
     return out, att, car
 
 
@@ -106,12 +112,13 @@ def combine(v2: pl.DataFrame, v1: pl.DataFrame, cf: dict | None = None) -> pl.Da
     return d.with_columns(pl.Series("p_mix", p, dtype=pl.Float64)).select(PROP_COLS)
 
 
-def score(season: int, lines_path: Path, when: dt.datetime, snapshot: str, data: dict, sims: int = ML.SIMS):
-    """(props, log, games) for games not started at `when`."""
+def score(season: int, lines_path: Path, when: dt.datetime, snapshot: str, data: dict, sims: int = ML.SIMS, ran: tuple | None = None):
+    """(props, log, games) for games not started at `when`. `ran`: what `volumes` already returned for this week, so the props use
+    the very run the forecast was saved from."""
     kept: dict = {}
     with _volumes_from(ML.game_volumes, kept, "v1"):
         v1, _ = ML.score(season, lines_path, when, snapshot, data, sims)
-    with _volumes_from(volumes, kept, "v2"):
+    with _volumes_from(volumes if ran is None else (lambda *_: ran), kept, "v2"):
         v2, log = ML.score(season, lines_path, when, snapshot, data, sims)
     ftn_week = int(data["ftn"].filter(pl.col("season") == season)["week"].max())
     log = log.with_columns(pl.lit(ftn_week).alias("ftn_through_week"))

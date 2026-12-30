@@ -150,6 +150,8 @@
 .old .l,.old th.l{text-align:left}
 .old td.l:first-child{font-weight:600;white-space:normal}
 .old tr.dim td{color:var(--soft)}
+.old .betl td{white-space:normal;vertical-align:top}.old .betl .wk th{color:var(--ink);font-weight:680;padding-top:20px}.old .betl .won{color:var(--up)}.old .betl .lost{color:var(--dn)}
+.old .dbody>div>.btn{margin-top:16px}
 .old .wb{display:inline-flex;align-items:center;gap:8px}
 .old .wt{position:relative;width:110px;height:8px;background:var(--press)}
 .old .wt i{position:absolute;inset:0 auto 0 0;background:var(--up)}

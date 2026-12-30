@@ -33,7 +33,7 @@ The rule is the same; what ESPN knows differs.
 - The late run is the one the timers already aim at, about 25 minutes before kickoff (docs/scheduler.md). Without a working
   timer, start Refresh all by hand between 90 and about 30 minutes before kickoff.
 
-Each version 2 run appends the quarterback it used for every game to `data/live/sim_starters_2026.csv`.
+Each forecast run (docs/sim_record.md) appends the quarterback it used for every game to `data/live/sim_starters_2026.csv`.
 
 ## How often the rule was right
 Depth chart minus injury list, newest snapshot saved before kickoff, against who took the first dropback:
