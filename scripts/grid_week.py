@@ -1,0 +1,214 @@
+"""One week of the dashboard's "Every model, every prop" chart, scored the way the edge audit scored weeks 5-15. Descriptive: it judges nothing and picks nothing.
+
+The bets are the audit's own (scripts/edge_run.py, "All props", both conditions and model only), taken by its own code from:
+  * prices: every stamped two-sided price the trackers saved for the week, after the week's forecasts were made and before kickoff, at the audit's one moment per prop;
+  * chances: each model's chance at each line, saved before the games for the agreement record (data/live/crowd_forward/), rounded there to a tenth of a point;
+  * mixed with the market: the audit's committed weights for 2026, fitted on earlier seasons.
+Models whose chances were not saved for the week have no row. Anytime touchdown is not scored: no chance per model was saved for it.
+
+    python scripts/grid_week.py check <dir>    weeks 5-15 again from the audit's saved files (offers_2026, chances_2026, chances_2026_part2, quotes): must give the committed tables
+    python scripts/grid_week.py 2026 16        writes data/backtests/edge_audit/week_2026_w16.json
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+import numpy as np
+import polars as pl
+
+sys.path.insert(0, str(Path(__file__).parent))
+import edge_forward as FWD  # noqa: E402
+import edge_frame as FR  # noqa: E402
+import edge_run as ER  # noqa: E402
+import line_plus_model as L  # noqa: E402
+from nflbet.audit import core as C  # noqa: E402
+from nflbet.audit import crowd as K  # noqa: E402
+from nflbet.config import ROOT  # noqa: E402
+
+AUDIT = ROOT / "data" / "backtests" / "edge_audit"
+GROUPS = {"BOTH": "both", "MODEL ONLY": "model"}
+QUICK, SLOW = ["average of every model", "average of the 42 models"], ["T-props-1"]      # the averages are rebuilt here; the audit kept slow models out of them
+
+
+def offers(q: pl.DataFrame) -> pl.DataFrame:
+    """scripts/edge_frame.py's steps for 2026, without the columns only the old rules read (their projections and line mover need local caches)."""
+    s = C.one_moment(C.screen(q.filter(pl.col("market").is_in(FR.MARKETS)).sort(*C.PROP, "venue", "line", "over")))
+    o = C.offers(s)
+    own = pl.col("over") ** -1 / (pl.col("over") ** -1 + pl.col("under") ** -1)
+    x = s.filter(pl.col("venue") == "DraftKings").select(*C.PROP, "line", own.alias("_f")).unique([*C.PROP, "line"])
+    o = o.join(x, on=[*C.PROP, "line"], how="left", maintain_order="left").with_columns(pl.when(pl.col("side") == "over").then(pl.col("_f")).otherwise(1 - pl.col("_f")).alias("nv_dk")).drop("_f")
+    return o.with_columns(pl.col("season", "week").cast(pl.Int64), (~pl.col("venue").is_in(FR.NOT_BETTABLE)).alias("bettable"))
+
+
+def weights() -> dict:
+    out = {}
+    for part2, v in ((False, "v3"), (True, "v3bp2")):
+        out[part2] = {(m, int(s)): np.array([a, w]) for m, s, a, w in pl.read_csv(AUDIT / f"{v}_2026_weights.csv").iter_rows()}
+    return out
+
+
+def results(season: int) -> pl.DataFrame:
+    """What happened, as the audit settled it: a row per player who took an offensive snap or has a stat row."""
+    import nflreadpy as nr
+
+    from nflbet.engine.data import player_week as PW
+    PW.POSITIONS = ("QB", "RB", "WR", "TE", "FB", "HB")
+    st, sn, players = nr.load_player_stats([season]), nr.load_snap_counts([season]), nr.load_players()
+    pw = PW.build(FR.as_played(st, sn, players), sn, players)[0]
+    return pl.concat([FR.value(pw, m).with_columns(pl.lit(m).alias("market")) for m in FR.MARKETS])
+
+
+def score(where: Path, y: pl.DataFrame) -> dict:
+    """{(group, version): {model: {prop: [bets, wins, losses, units]}}} from the offers and chances in `where`. Every offer's game must have its results in y."""
+    ER.CACHE, w, out = where, weights(), {(g, v): {} for g in GROUPS.values() for v in ("own", "mixed")}
+    for part2 in (False, True):
+        u = ER.Universe("2026", part2)
+        for version in ("own", "mixed"):
+            if version == "mixed":
+                u.names = ER.blend(u, w[part2])
+            for _, n, g, b in ER.bets(u, ("All props",)):
+                if g not in GROUPS or n == "-":
+                    continue
+                d = C.settle(b, y).filter(pl.col("result") != "void")
+                if not d.height:
+                    continue
+                cells = d.group_by("market").agg(pl.len().alias("n"), (pl.col("result") == "win").sum().alias("w"), (pl.col("result") == "loss").sum().alias("l"), pl.col("profit").sum().alias("u"))
+                by = {m: [k, won, lost, units] for m, k, won, lost, units in cells.iter_rows()}
+                by["all"] = [d.height, int((d["result"] == "win").sum()), int((d["result"] == "loss").sum()), float(d["profit"].sum())]
+                out[(GROUPS[g], version)][n.removesuffix(ER.BLEND)] = by
+    return out
+
+
+def long(chances: pl.DataFrame, named: dict) -> pl.DataFrame:
+    """The saved agreement file (a column a model, thousandths) as the audit's table (a row a model and line). On a line where every model was below 25% or above
+    75% only the side was stored: each model named for that stat then gets the 25% or 75% mark itself, which likes the same side at any screened price."""
+    ms = [c for c in chances.columns if c not in (*K.KEY, "models", "every")]
+    d = chances.filter(pl.col("every").is_null()).unpivot(on=ms, index=K.KEY, variable_name="model", value_name="p").drop_nulls("p").with_columns(pl.col("p").cast(pl.Float64) / K.SCALE)
+    who = pl.DataFrame([(m, x) for m, xs in named.items() for x in xs], schema=["market", "model"], orient="row")
+    far = chances.filter(pl.col("every").is_not_null()).join(who, on="market").with_columns(pl.when(pl.col("every") == "under").then(K.FAR[0] - 1e-4).otherwise(K.FAR[1] + 1e-4).alias("p"))
+    return pl.concat([d, far.select(d.columns)])
+
+
+def averages(d: pl.DataFrame) -> pl.DataFrame:
+    """scripts/edge_chances.py's two plain averages on the log-odds scale."""
+    cols = ["model", "market", "game_id", "player_id", "line", "p"]
+    d = d.select(cols)
+    x = d.with_columns(pl.col("p").clip(L.CLIP, 1 - L.CLIP).alias("q")).with_columns((pl.col("q") / (1 - pl.col("q"))).log().alias("z"))
+    for name, who, least in ((L.BUNDLE, L.MODELS, 20), ("average of every model", d["model"].unique().to_list(), 30)):
+        g = x.filter(pl.col("model").is_in(list(who))).group_by(cols[1:5]).agg(pl.len(), pl.col("z").mean()).filter(pl.col("len") >= least)
+        d = pl.concat([d, g.select(pl.lit(name).alias("model"), *cols[1:5], (1 / (1 + (-pl.col("z")).exp())).alias("p"))])
+    return d
+
+
+def week(season: int, wk: int) -> int:
+    import nflreadpy as nr
+    sched, players = nr.load_schedules([season]).filter(pl.col("game_type") == "REG"), nr.load_players()
+    mans = sorted((ROOT / "data/live/crowd_forward" / f"{season}_w{wk:02d}").glob("manifest_*.json"))
+    man = json.loads(mans[0].read_text())
+    chances = pl.read_parquet(mans[0].with_name(mans[0].name.replace("manifest_", "chances_").replace(".json", ".parquet")))
+    made = dt.datetime.fromisoformat(man["forecast_utc"])
+    q = FWD.prices(season, sched, players, FWD.forecasts(season)).filter(pl.col("week") == wk, pl.col("t") > made, pl.col("game_id").is_in(man["games"]))
+    o = offers(q)
+    done = FWD.finished(sched, season)
+    assert set(o["game_id"]) <= done, f"not finished or no results yet: {sorted(set(o['game_id']) - done)}"
+    priced = o.filter(pl.col("n_ind") >= 1, pl.col("bettable")).select("market", "game_id", "player_id", "line").unique()
+    far = priced.join(chances.filter(pl.col("every").is_not_null()), on=K.KEY, how="semi").height
+    early = sorted((ROOT / "data/live/edge_forward" / f"{season}_w{wk:02d}").glob("manifest_*.json"))[-1]
+    named = json.loads(early.read_text())["models"]
+    d = long(chances, named).filter(pl.col("game_id").is_in(man["games"]))
+    with tempfile.TemporaryDirectory() as tmp:
+        where = Path(tmp)
+        o.write_parquet(where / "offers_2026.parquet")
+        averages(d.filter(~pl.col("model").is_in(SLOW))).write_parquet(where / "chances_2026.parquet")
+        d.filter(pl.col("model").is_in(SLOW)).select("model", "market", "game_id", "player_id", "line", "p").write_parquet(where / "chances_2026_part2.parquet")
+        cells = score(where, results(season))
+    out = {"season": season, "week": wk, "forecast_utc": man["forecast_utc"], "from": str(mans[0].relative_to(ROOT)), "games": o["game_id"].n_unique(), "props_priced": o.select(C.PROP).unique().height,
+           "lines_priced": priced.height, "lines_without_chances": far,
+           "views": {f"{g}|{v}": {m: {k: [c[0], c[1], c[2], round(c[3], 6)] for k, c in sorted(by.items())} for m, by in sorted(cells[(g, v)].items())} for g, v in cells}}
+    f = AUDIT / f"week_{season}_w{wk:02d}.json"
+    f.write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False) + "\n")
+    print({k: v for k, v in out.items() if k != "views"}, {k: len(v) for k, v in out["views"].items()}, f"{f.stat().st_size / 1e3:.0f} KB")
+    return 0
+
+
+def committed() -> dict:
+    """The audit's committed counts for weeks 5-15, in score()'s shape: [bets, wins, losses, units]."""
+    out = {(g, v): {} for g in GROUPS.values() for v in ("own", "mixed")}
+    for v in ("v3", "v3bp2"):
+        for kind, suffix in (("results", ".csv"), ("breakdown", ".csv.gz")):
+            f = pl.read_csv(AUDIT / f"{v}_2026_{kind}{suffix}", infer_schema_length=None).filter(pl.col("strategy") == "All props", pl.col("group").is_in(list(GROUPS)), pl.col("bets") > 0)
+            if kind == "breakdown":
+                f = f.filter(pl.col("split") == "market")
+            for x in f.iter_rows(named=True):
+                version = "mixed" if x["model"].endswith(ER.BLEND) else "own"
+                prop = "all" if kind == "results" else x["value"]
+                out[(GROUPS[x["group"]], version)].setdefault(x["model"].removesuffix(ER.BLEND), {})[prop] = [x["bets"], x["wins"], x["losses"], x["units"]]
+    return out
+
+
+def compare(got: dict, want: dict) -> tuple[int, list]:
+    """(cells compared, cells that differ)."""
+    n, bad = 0, []
+    for key in want:
+        for m in sorted(set(want[key]) | set(got[key])):
+            a, b = want[key].get(m, {}), got[key].get(m, {})
+            for prop in sorted(set(a) | set(b)):
+                n += 1
+                x, z = a.get(prop), b.get(prop)
+                if x is None or z is None or x[:3] != z[:3] or abs(x[3] - z[3]) > 1e-6:
+                    bad.append((*key, m, prop, x, z))
+    return n, bad
+
+
+def check(src: Path) -> int:
+    """Known answers: the committed weeks 5-15 tables, from the audit's saved offers and chances. Then the two things week 16 does differently, each alone:
+    offers built here from the saved quotes, and chances put through the agreement file's rounding."""
+    y, want = results(2026), committed()
+    o = pl.read_parquet(src / "offers_2026.parquet")
+    mine = offers(pl.read_parquet(src / "quotes.parquet").filter(pl.col("season") == 2026))
+    k, cols = [*C.PROP, "venue", "line", "side"], ["be", "n_ind", "edge", "nv_dk", "bettable"]
+    j = o.select(*k, *cols).join(mine.select(*k, *cols), on=k, how="full", suffix="_mine", coalesce=True)
+    off = j.filter(pl.any_horizontal((pl.col(c).cast(pl.Float64) - pl.col(f"{c}_mine").cast(pl.Float64)).abs().fill_null(0) > 1e-9 for c in cols) | (pl.col("be").is_null() != pl.col("be_mine").is_null()))
+    print(f"offers: {o.height} saved, {mine.height} built here, {off.height} differ")
+    one, two = (pl.read_parquet(src / f"{n}.parquet") for n in ("chances_2026", "chances_2026_part2"))
+    # as the agreement file holds them: the quick models and T-props-1 in one table, rounded, lines with 30 or more models only
+    full = pl.concat([one.filter(~pl.col("model").is_in(QUICK)).select(one.columns), two.filter(pl.col("model").is_in(SLOW)).select(one.columns)])
+    saved = K.pack(full)
+    named = {m: sorted(x) for m, x in full.group_by("market").agg(pl.col("model").unique()).iter_rows()}
+    packed = long(saved, named)
+    split = lambda d: (averages(d.filter(~pl.col("model").is_in(SLOW))), d.filter(pl.col("model").is_in(SLOW)).select("model", "market", "game_id", "player_id", "line", "p"))  # noqa: E731
+    same = set(full["model"].unique()) | set(QUICK) | {"two thirds of the models", "A-1.0 and B-1.1 both", "props mix", "A-1.0, B-1.1 and props mix all", "projection and player simulator both"}
+    for label, tables in (("saved files", (one, two)), ("same lines, unrounded chances", split(full.join(saved.select(K.KEY), on=K.KEY, how="semi"))), ("agreement file's rounding against that", split(packed))):
+        with tempfile.TemporaryDirectory() as tmp:
+            where = Path(tmp)
+            shutil.copy(src / "offers_2026.parquet", where)
+            for name, d in zip(("chances_2026", "chances_2026_part2"), tables):
+                d.write_parquet(where / f"{name}.parquet")
+            got = score(where, y)
+        if label == "same lines, unrounded chances":
+            want = got
+            continue
+        keep = lambda t: {k: {m: c for m, c in v.items() if label == "saved files" or m in same} for k, v in t.items()}  # noqa: E731
+        g, w_ = keep(got), keep(want)
+        for key in want:
+            n, bad = compare({key: g[key]}, {key: w_[key]})
+            total = sum(c["all"][0] for c in w_[key].values())
+            moved = [abs((x or [0])[0] - (z or [0])[0]) for *_, p, x, z in bad if p == "all"]
+            wins = [abs((x or [0, 0])[1] - (z or [0, 0])[1]) + abs((x or [0, 0, 0])[2] - (z or [0, 0, 0])[2]) for *_, p, x, z in bad if p == "all"]
+            print(f"{label}, {key[0]}, {key[1]}: {len(bad)} of {n} cells differ; All props: {total} bets, counts off by {sum(moved)}, won and lost off by {sum(wins)}, largest in one cell {max(wins, default=0)}")
+    return 0
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a[:1] == ["check"] and len(a) == 2:
+        sys.exit(check(Path(a[1])))
+    if len(a) == 2 and all(x.isdigit() for x in a):
+        sys.exit(week(int(a[0]), int(a[1])))
+    print(__doc__)
+    sys.exit(2)
