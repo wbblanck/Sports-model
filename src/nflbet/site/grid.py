@@ -1,6 +1,7 @@
 """grid.js: how every model did on every prop type, for the Prop types page. Read only when that page opens.
 
 Nothing is run, scored or chosen here. Every figure is read from a result file already committed:
+  * weeks played since that audit: scripts/grid_week.py's file for each (its own view; no square is marked, a few weeks give no range);
   * returns: the edge audit's per-prop breakdown (v3 and, for the slow models, v3bp2), TabFM's run of the same rules, and the audit's anytime touchdown test;
   * accuracy: each model's score against the simple baseline on 2024-2025, from the all-models test, Test S, Test N and the TabFM, TabPFN and TabICL confirm runs.
 
@@ -55,6 +56,28 @@ def money(x: dict, weeks: int) -> list:
     return [round(100 * x["roi"], 1), n, won, lost, mark] + ([] if thin else [round(100 * x["lo"]), round(100 * x["hi"])])
 
 
+def later() -> list[dict]:
+    """The weeks scored after the audit, oldest first."""
+    return [json.loads(f.read_text()) for f in sorted(BT.glob("edge_audit/week_2026_w*.json"))]
+
+
+def later_label(files: list[dict]) -> str:
+    w = [f["week"] for f in files]
+    return f"2026, week {w[0]}" if len(w) == 1 else f"2026, weeks {w[0]} to {w[-1]}"
+
+
+def summed(files: list[dict], view: str) -> dict:
+    """{model: {prop: cell}} over those weeks. Too few weeks for a range, so nothing is marked above or below; under 30 bets is faded."""
+    total: dict = {}
+    for f in files:
+        for model, by in f["views"].get(view, {}).items():
+            for prop, c in by.items():
+                t = total.setdefault(name_of(model), {}).setdefault(prop, [0, 0, 0, 0.0])
+                for i, v in enumerate(c):
+                    t[i] += v
+    return {m: {p: [round(100 * u / n, 1), n, w, lost, 2 if n < Pt.MIN_BETS else 0] for p, (n, w, lost, u) in by.items()} for m, by in total.items()}
+
+
 def returns() -> dict:
     """{"both|2026": {"own": {model: {prop: cell}}, "mixed": {...}}, ...}"""
     out = {f"{g}|{y}": {"own": {}, "mixed": {}} for g in GROUPS for y in YEARS}
@@ -80,6 +103,9 @@ def returns() -> dict:
             for group, x in (("both", v["All"]), ("model", v["All"].get("model alone"))):
                 if x and x.get("bets"):
                     out[f"{group}|{year}"]["own"].setdefault(name_of(model), {})["tds"] = money(x, int(x["weeks"]))
+    files = later()
+    for g in GROUPS if files else ():
+        out[f"{g}|later"] = {v: summed(files, f"{g}|{v}") for v in ("own", "mixed")}
     return out
 
 
@@ -121,14 +147,15 @@ def accuracy() -> dict:
 
 def data(what: dict | None = None, this_week: list | None = None) -> dict:
     """what: each model in one line, by its name on All models. this_week: the models All models shows now, so a name can lead there."""
-    money_, acc = returns(), accuracy()
-    priced = {m for v in money_.values() for m in v["own"]}
+    money_, acc, files = returns(), accuracy(), later()
+    priced = {m for k, v in money_.items() if not k.endswith("|later") for m in v["own"]}
+    since = None if not files else {"label": later_label(files), "missing": sorted(priced - set(money_["both|later"]["own"]), key=str.lower)}
     together = [name_of(m) for m in TOGETHER]
     by_name = lambda names: sorted(names, key=str.lower)
     return {"cols": {k: "All props" if k == "all" else Pt.LABEL[PT_KEY.get(k, k)] for k in ["all", *ACC_COLS]},
             "money": RETURN_COLS, "acc": ACC_COLS, "together": together, "knew": list(KNEW),
             "what": {name_of(m): d for m, d in (what or {}).items()}, "now": {name_of(m): m for m in this_week or []},
-            "views": money_, "accuracy": acc, "untested": by_name(priced - set(acc) - set(together)), "unpriced": by_name(set(acc) - priced)}
+            "views": money_, "later": since, "accuracy": acc, "untested": by_name(priced - set(acc) - set(together)), "unpriced": by_name(set(acc) - priced)}
 
 
 def file(what: dict | None = None, page_data: dict | None = None) -> str:

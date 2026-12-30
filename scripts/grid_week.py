@@ -117,7 +117,8 @@ def week(season: int, wk: int) -> int:
     done = FWD.finished(sched, season)
     assert set(o["game_id"]) <= done, f"not finished or no results yet: {sorted(set(o['game_id']) - done)}"
     priced = o.filter(pl.col("n_ind") >= 1, pl.col("bettable")).select("market", "game_id", "player_id", "line").unique()
-    far = priced.join(chances.filter(pl.col("every").is_not_null()), on=K.KEY, how="semi").height
+    one_side = priced.join(chances.filter(pl.col("every").is_not_null()), on=K.KEY, how="semi").height
+    absent = priced.join(chances, on=K.KEY, how="anti").height
     early = sorted((ROOT / "data/live/edge_forward" / f"{season}_w{wk:02d}").glob("manifest_*.json"))[-1]
     named = json.loads(early.read_text())["models"]
     d = long(chances, named).filter(pl.col("game_id").is_in(man["games"]))
@@ -128,7 +129,7 @@ def week(season: int, wk: int) -> int:
         d.filter(pl.col("model").is_in(SLOW)).select("model", "market", "game_id", "player_id", "line", "p").write_parquet(where / "chances_2026_part2.parquet")
         cells = score(where, results(season))
     out = {"season": season, "week": wk, "forecast_utc": man["forecast_utc"], "from": str(mans[0].relative_to(ROOT)), "games": o["game_id"].n_unique(), "props_priced": o.select(C.PROP).unique().height,
-           "lines_priced": priced.height, "lines_without_chances": far,
+           "lines_priced": priced.height, "lines_stored_as_one_side": one_side, "lines_not_in_file": absent,
            "views": {f"{g}|{v}": {m: {k: [c[0], c[1], c[2], round(c[3], 6)] for k, c in sorted(by.items())} for m, by in sorted(cells[(g, v)].items())} for g, v in cells}}
     f = AUDIT / f"week_{season}_w{wk:02d}.json"
     f.write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False) + "\n")

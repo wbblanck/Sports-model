@@ -585,3 +585,17 @@ def test_every_model_by_prop_reads_the_saved_tests_and_picks_no_side(panes):
     assert set(g["together"]) <= set(both["2025"]) and set(g["untested"]).isdisjoint(g["accuracy"]) and g["unpriced"]
     assert 'data-grid' in panes["proptypes"] and "Every model, every prop" in panes["proptypes"]
     assert G.file(page_data={"all_models": 5}) == "window.GRID=null;"
+
+
+def test_weeks_since_the_audit_have_their_own_view_and_mark_nothing(panes):
+    files = G.later()
+    g = json.loads(G.file()[len("window.GRID="):-1])
+    cells = [c for v in g["views"]["both|later"].values() for row in v.values() for c in row.values()]
+    assert g["later"]["label"] == G.later_label(files) and G.later_label(files) in panes["proptypes"] and "T-props-2" in g["later"]["missing"]
+    assert cells and all(len(c) == 5 and c[4] == (2 if c[1] < 30 else 0) for c in cells)          # no range, so never above or below
+    a = files[0]["views"]["both|own"]["mkt"]["all"]
+    if len(files) == 1:
+        assert g["views"]["both|later"]["own"]["mkt"]["all"][:4] == [round(100 * a[3] / a[0], 1), *a[:3]]
+    for f in files:                                                        # one bet per prop, so a model's props add up to its total
+        for by in f["views"]["both|own"].values():
+            assert [sum(c[i] for k, c in by.items() if k != "all") for i in range(3)] == by["all"][:3]
