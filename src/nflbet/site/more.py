@@ -766,7 +766,7 @@ def every_model_by_prop() -> str:
                  "<p>The projection, recalibrated projection and player_sim use the game's closing line, and the two projections use averages that include later games. "
                  "A-1.0 was told who was active about 90 minutes before kickoff. Some Market Hawk models used the weather recorded at the game. "
                  "The props mix and every mix with the market price contain the price, so liking a side is not a separate second check.</p>"
-                 "<p>Weeks since week 15 are not like weeks 5 to 15. The models made their forecasts before the games and before most of the prices, so they lack later injury news, the closing line, "
+                 "<p>Weeks since week 15 are not like weeks 5 to 15. The models made their forecasts before the games and before most of the prices (a row marked rebuilt was made later from the same information), so they lack later injury news, the closing line, "
                  "the active list and game-day weather. Yards and count forecasts are rounded to the nearest tenth of a percent. Anytime TD forecasts are each model's own, made before the games, and its prices come from a different set of books than weeks 5 to 15. "
                  "player_sim, player_sim_recalibrated and game_sim_props are scored there only on the lines most other models have.</p>"
                  "<p>With this many squares some clear the line by luck. A good square is a lead to test, not a result.</p>", sid="bymodel")

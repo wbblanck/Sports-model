@@ -192,11 +192,22 @@ def bet_files() -> dict:
     return out
 
 
+def _weeks_of(files: list[dict], models) -> dict:
+    """{model's name on the page: the weeks in which models(week's file) has it}."""
+    out: dict = {}
+    for f in files:
+        for m in models(f):
+            out.setdefault(name_of(m), []).append(f["week"])
+    return out
+
+
 def data(what: dict | None = None, this_week: list | None = None) -> dict:
     """what: each model in one line, by its name on All models. this_week: the models All models shows now, so a name can lead there."""
     money_, acc, files = returns(), accuracy(), later()
     priced = {m for k, v in money_.items() if not k.endswith("|later") for m in v["own"]}
-    since = None if not files else {"label": later_label(files), "no_td": [f["week"] for f in files if not f.get("td_from")], "missing": sorted(priced - set(money_["both|later"]["own"]), key=str.lower)}
+    since = None if not files else {"label": later_label(files), "no_td": [f["week"] for f in files if not f.get("td_from")], "missing": sorted(priced - set(money_["both|later"]["own"]), key=str.lower),
+                                  "rebuilt": _weeks_of(files, lambda f: f.get("rebuilt", [])),
+                                  "short": {m: w for m, w in _weeks_of(files, lambda f: {x for v in f["views"].values() for x in v}).items() if len(w) < len(files)}}
     together = [name_of(m) for m in TOGETHER]
     by_name = lambda names: sorted(names, key=str.lower)
     return {"cols": {k: "All props" if k == "all" else Pt.LABEL[PT_KEY.get(k, k)] for k in ["all", *ACC_COLS]},
