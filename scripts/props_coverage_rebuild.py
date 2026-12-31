@@ -215,7 +215,7 @@ def layers(arm: str, season: int) -> None:
         f = OUT / f"volumes_{which}_{'with' if arm == 'with' else 'without'}_{season}.npz"
         if arm.startswith("shuffle") and name == NEXT:
             continue
-        z = np.load(f)
+        z = dict(np.load(f))                                              # read once: every look into the file unpacks it again
         vol[name] = {(int(w), SH.FRANCHISE.get(str(t), str(t))): (z["att"][i, :, s], z["car"][i, :, s]) for i, w in enumerate(z["week"])
                      for s, t in ((0, z["home"][i]), (1, z["away"][i]))}
     res: dict = {n: [] for n in (S1, *vol)}
