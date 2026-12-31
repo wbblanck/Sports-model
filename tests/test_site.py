@@ -533,10 +533,13 @@ def test_the_backup_game_fix_goes_over_the_depth_chart_fix_and_names_its_quarter
         r, x = json.loads(f.read_text()), pl.read_parquet(f.parent / "backupfix.parquet")
         assert r["sha256"] == hashlib.sha256((f.parent / "backupfix.parquet").read_bytes()).hexdigest() and r["by_line_sha256"] == hashlib.sha256((f.parent / "backupfix_by_line.parquet").read_bytes()).hexdigest()
         assert all(v == hashlib.sha256((f.parent / n).read_bytes()).hexdigest() for n, v in r["beside"].items())
-        assert set(x["model"]) == {"player_sim", "player_sim_recalibrated", "game_sim_props", more.AVERAGE} and set(x["market"]) == {"pass_att", "pass_cmp", "pass_yds", "pass_rush_yds"}
-        only = {s["player_id"] for s in r["added"]}                         # starters the other models have no forecast for: no average either
+        sims, only = {"player_sim", "player_sim_recalibrated", "game_sim_props"}, {s["player_id"] for s in r["added"]}
+        usual, extra = x.filter(~pl.col("player_id").is_in(only)), x.filter(pl.col("player_id").is_in(only), ~pl.col("model").is_in(sims))
+        assert set(usual["model"]) == sims | {more.AVERAGE} and set(x["market"]) == {"pass_att", "pass_cmp", "pass_yds", "pass_rush_yds"}
         assert set(x["player_id"]) == {s["player_id"] for s in r["starters"]} | only
-        assert not x.filter(pl.col("player_id").is_in(only), pl.col("model") == more.AVERAGE).height
+        # starters the page's rule leaves out: the tested models on the tested props, one average each, and none without them
+        for (p, m), g in extra.group_by("player_id", "market"):
+            assert (g["model"] == more.AVERAGE).sum() == 1 and g["model"].n_unique() == g.height == r["tested"][m] + 1 and r["tested"][m] == (42 if m == "pass_cmp" else 43)
 
 
 def test_a_player_without_an_average_stands_by_the_models_he_has():

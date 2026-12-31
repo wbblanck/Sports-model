@@ -567,8 +567,9 @@ def allmodels(c: Ctx) -> str:
         words += (f'<p>For the quarterback expected to start, player_sim, player_sim_recalibrated and game_sim_props leave out past games where he played under half the snaps '
                   f'(this week: {esc(who)}). Only their passing attempts, completions, passing yards, and passing and rushing yards do, and the average is made with these.</p>')
         if man["backupfix"].get("added"):
-            words += (f'<p>{esc(", ".join(name(x) for x in man["backupfix"]["added"]))}: expected to start, but too few recent passes for the other models. '
-                      "Only those three forecast his passing, so there is no average.</p>")
+            words += (f'<p>{esc(", ".join(name(x) for x in man["backupfix"]["added"]))}: expected to start, with too few recent passes for the page\'s usual rule. '
+                      + ("His games under half the snaps are left out, except in elo_v1, kalman_gs_v1 and bayes_od_v1, which rate every game. His average is of the 43 models tested on starters like him (42 for completions), not those three.</p>"
+                         if man["backupfix"].get("tested") else "Only those three forecast his passing, so there is no average.</p>"))
     if extra_in:
         # named, so nothing is left out of the second view without saying so
         without = [m for m in (*HAWK, *SLOW, *OWN) if m in here and m not in set(extra_in["fc"]["model"].unique().to_list())]

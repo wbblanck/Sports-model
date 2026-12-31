@@ -40,6 +40,18 @@ A fresh reviewer recomputed every number above with their own code and got the s
 
 Not said in the plan:
 - The tested rows also carry the depth chart fix the page already uses (`depth_rank` 2 to 1 for 39 of 57 in the engine tables). It is known before the game.
+- The plan said short games are left out in every model. `elo_v1`, `kalman_gs_v1` and `bayes_od_v1` rate every game a player appeared in, so they still count them, and so do
+  `stack_v2`, `stack_eq_v2` and `blend_rxe3`, which are partly made of them. Found after the result, while building week 17. Without these six the average still beats the guess
+  (chance: yards 92%, attempts 68%, completions 65%) but does slightly worse than with them, so they stay in, as tested.
 - `bias2` may still learn from a tested starter's earlier games of the same season, and so may `elo_v1`, `kalman_gs_v1` and `bayes_od_v1`. Past games only.
 
 Not checked: the older history columns the Market Hawk models use, against an outside rebuild.
+
+## Week 17: Jameis Winston and Tanner McKee
+`scripts/left_out_week.py` makes the tested models' forecasts for a coming week with the test's own code; `backup_fix_week.py save` puts them on the page with their
+average, which leaves the three simulators out. Everyone else's forecasts from the same run match the saved ones: exactly for CatBoost, R-props-1 and the two projections, within
+0.031 of a chance for A-1.0 and the three Engine B versions (simulation noise), and exactly for the Market Hawk models without XGBoost.
+
+**XGBoost version:** the page's week 17 files (`retrained.parquet`, `depthfix.parquet`) were made with XGBoost 3.5.0 for all models. The tests of 34 of them used 3.4.1, and
+their past misses, which set the spread, still come from 3.4.1. On the 52 other passers it moves the average by 0.07 attempts, 0.04 completions and 0.56 yards on average, at
+most 0.32, 0.17 and 2.8. Winston's and McKee's numbers use 3.4.1. The other passers' rows are left as published. The two weekly scripts now stop on the wrong version.

@@ -190,20 +190,26 @@ def save(season: int, week: int, by_model: str) -> None:
     was = a.filter(who).select(*WHO, pl.col("value").alias("before"))
     added = missing(season, week, W, set(page["player_id"]), new, every)
     out = pl.concat([out, line(added).join(people_of(W, names), on=["game_id", "player_id"]).select(out.columns)])
+    # the models tested on starters like them (left_out_week.py) and those models' own average, the three simulators not in it
+    f = ROOT / "data" / "cache" / "left_out_week" / W.name / "chances.parquet"
+    assert f.exists() and f.stat().st_mtime > made_from[1].stat().st_mtime, "run left_out_week.py first"
+    tested = pl.read_parquet(f).select(*ids, "p").cast(dict(added.schema))
+    assert set(tested["player_id"]) <= set(added["player_id"]) and not set(tested["model"]) & set(MODELS)
+    out = pl.concat([out, line(tested).join(people_of(W, names), on=["game_id", "player_id"]).select(out.columns)])
     was = pl.concat([was, line(every.join(added, on=ids, how="semi")).select(*WHO, pl.col("value").alias("before"))])
     out = out.join(was, on=WHO, how="left").sort(WHO)
-    assert out["before"].null_count() == 0
+    assert out["before"].null_count() == line(tested).height
     out.write_parquet(out_dir / "backupfix.parquet", compression="zstd", compression_level=19)
     # every chance with and without the fix, for grading the two against each other after the games
-    lines = pl.concat([fixed, added]).join(pl.concat([old, every.join(added, on=ids, how="semi").select(*ids, "p")]), on=ids, how="left", suffix="_before").sort(*WHO, "line")
-    assert lines["p_before"].null_count() == 0
+    lines = pl.concat([fixed, added, tested]).join(pl.concat([old, every.join(added, on=ids, how="semi").select(*ids, "p")]), on=ids, how="left", suffix="_before").sort(*WHO, "line")
+    assert lines["p_before"].null_count() == tested.height
     lines.write_parquet(out_dir / "backupfix_by_line.parquet", compression="zstd", compression_level=19)
     on = set(fixed["player_id"]) - set(added["player_id"])
     pack = lambda r: {k: r[k] for k in ("player_id", "game_id", "team", "name", "left_out")}
     (out_dir / "backupfix.json").write_text(json.dumps({"season": season, "week": week, "saved_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-        "beside": {p: sha(out_dir / p) for p in ("forecasts.parquet", "retrained.parquet", "depthfix.parquet")}, "models": sorted(out["model"].unique().to_list()), "markets": list(MARKETS),
+        "beside": {p: sha(out_dir / p) for p in ("forecasts.parquet", "retrained.parquet", "depthfix.parquet")}, "models": sorted({*MODELS, AVERAGE}), "markets": list(MARKETS),
         "starters": [pack(r) for r in names if r["player_id"] in on], "added": [pack(r) for r in names if r["player_id"] in set(added["player_id"])],
-        "no_forecast": [pack(r) for r in names if r["player_id"] not in set(page["player_id"]) | set(added["player_id"])], "rows": out.height,
+        "tested": {m: n for m, n in tested.filter(pl.col("model") != AVERAGE).group_by("market").agg(pl.col("model").n_unique()).sort("market").iter_rows()}, "no_forecast": [pack(r) for r in names if r["player_id"] not in set(page["player_id"]) | set(added["player_id"])], "rows": out.height,
         "sha256": sha(out_dir / "backupfix.parquet"), "by_line_sha256": sha(out_dir / "backupfix_by_line.parquet")}, indent=1) + "\n")
     with pl.Config(tbl_rows=200):
         print(out.select("team", "player_name", "market", "model", "before", "value", "where"))

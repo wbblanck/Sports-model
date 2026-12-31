@@ -1,7 +1,7 @@
 {
  "season": 2026,
  "week": 17,
- "saved_utc": "2026-12-31T19:07:47+00:00",
+ "saved_utc": "2026-12-31T20:05:13+00:00",
  "beside": {
   "forecasts.parquet": "3cb21403784737d3cfbc331aa3bcca21125e7f5ccb7f85963b3916ac06ac5ea4",
   "retrained.parquet": "5886ec0525ebbbf7b0bfe816ca5865033727cb7bf9d5ba32c20f814b4deba9a0",
@@ -131,6 +131,11 @@
    ]
   }
  ],
+ "tested": {
+  "pass_att": 43,
+  "pass_cmp": 42,
+  "pass_yds": 43
+ },
  "no_forecast": [
   {
    "player_id": "00-0040203",
@@ -140,7 +145,7 @@
    "left_out": []
   }
  ],
- "rows": 123,
- "sha256": "801416654cbb6501ce623600b23610a7ade5fa3916b605bc12782c9140b5a4b9",
- "by_line_sha256": "7e23e4cf591b0ec4e63dac8436e354ad1d1c09bb1e9a18939defe2a66a69da8d"
+ "rows": 385,
+ "sha256": "664f01a789d79df1d905d19bb44a39a16648fb29ab277fa3b4b5b6ed42ed2285",
+ "by_line_sha256": "21051d734e52aab271a138e2a11ca9e5d2ac6716cdfc20546da2e625fa1ca293"
 }

@@ -6,7 +6,7 @@ attempts and yards). Each is refitted on past seasons with the ranks counted the
 
 Run after mh_training_week.py save for the same week, before the week's first kickoff:
     python scripts/depth_fix_week.py frame 2026 17       the quick models' table with quarterback ranks counted over the pregame list
-    python scripts/depth_fix_week.py quick 2026 17       the 34 quick models on it
+    python scripts/depth_fix_week.py quick 2026 17       the 34 quick models on it (xgboost 3.4.1)
     PYTHONPATH=<xgboost 3.5.0>:src:scripts python scripts/depth_fix_week.py quick35 2026 17
     python scripts/depth_fix_week.py engine 2026 17      B-1.2, R-props-1 and CatBoost
     python scripts/depth_fix_week.py save 2026 17 <by_model.parquet>     depthfix.parquet and depthfix.json (the same by_model as mh_training_week.py)
@@ -78,9 +78,8 @@ def quick_one(job: tuple) -> str:
 
 
 def quick(season: int, week: int, which: str) -> None:
-    if which == "35":
-        import xgboost
-        assert xgboost.__version__ == "3.5.0", xgboost.__version__
+    import xgboost
+    assert xgboost.__version__ == ("3.5.0" if which == "35" else "3.4.1"), xgboost.__version__       # the version each was tested with
     t0 = time.time()
     with get_context("spawn").Pool(int(os.environ.get("WORKERS", 4))) as p:
         for f in p.imap_unordered(quick_one, [(season, week, m, which) for m in T.HEAVY], chunksize=1):

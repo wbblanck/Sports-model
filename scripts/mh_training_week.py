@@ -3,7 +3,7 @@ Forecasts only: no price is read and no side is chosen, and no paper record read
 
 Run after edge_week.py inputs, prepare and frame for the same week (their files are read, never changed), before the week's first kickoff:
     python scripts/mh_training_week.py weather 2026 17 [hours.json]      the week's game columns: recorded weather for past games, a forecast for coming ones
-    python scripts/mh_training_week.py quick 2026 17        the 34 quick models
+    python scripts/mh_training_week.py quick 2026 17        the 34 quick models (xgboost 3.4.1)
     PYTHONPATH=<xgboost 3.5.0>:src:scripts python scripts/mh_training_week.py quick35 2026 17
     python scripts/mh_training_week.py tabpfn 2026 17       tabpfn_v2, a part per prop type
     python scripts/mh_training_week.py tft 2026 17          tft_v1, five seeds a prop type
@@ -123,9 +123,8 @@ def quick_one(job: tuple) -> str:
 
 
 def quick(season: int, week: int, which: str) -> None:
-    if which == "35":
-        import xgboost
-        assert xgboost.__version__ == "3.5.0", xgboost.__version__
+    import xgboost
+    assert xgboost.__version__ == ("3.5.0" if which == "35" else "3.4.1"), xgboost.__version__       # the version each was tested with
     t0 = time.time()
     with get_context("spawn").Pool(int(os.environ.get("WORKERS", 4))) as p:
         for f in p.imap_unordered(quick_one, [(season, week, m, which) for m in T.HEAVY], chunksize=1):
