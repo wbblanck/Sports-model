@@ -28,6 +28,7 @@ It changes no tracker rule and no saved record: each feed is the same script, ru
 | | DraftKings once more, after Novig | none (test N1) | ParlayAPI, about 3 of 1,000 monthly requests; runs only if the Novig step ran. Saved in `data/live/parlay_after_novig/`, which only N1 reads: D1, D2, Test M, the T-props price test and the Agreement tab's TabPFN sides take the last file in `data/live/parlay/`, so a second file there would change their prices. Not made (EMPTY) if that Novig run saved no books, or if the trackers last recorded fewer than 200 requests left in the month |
 | | Engine paper pre-game view | Engine | saved books and nflverse; runs only if the Novig step ran |
 | 3 agreement | Agreement ledger (after stages 1 and 2, so it sees the engine preview) | Agreement | saved records only, no fetch |
+| | This week's props that match a charted model pair (`scripts/pairs_week.py`) | Agreement | saved prices and forecasts; downloads only nflverse's schedule and player list; overwritten each run, no record |
 | 4 pages | Rebuild and deploy | all tabs | live exchange prices (free), no secrets |
 | beside 2-4 (tabpfn) | TabPFN forecasts (ESPN injury snapshot first) | Prop types, TabPFN | games starting within 6 hours, weeks 16-18, each saved once. About 13 minutes; no quota |
 | beside 3-4 (late) | B-1.2 and T-props-2 pre-game view | Engine | saved books and nflverse; runs only with the engine stage |

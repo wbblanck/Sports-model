@@ -184,3 +184,8 @@ Will, 2026-12-24: "D1 and D2, player props, prop mix should be added to the agre
 - **Weeks 11-15 are shown too.** Their results already existed when this was written, so every combination with these flags is descriptive, in-sample, and proves nothing.
 - **They are not independent.** D1 and D2 often fire on the same line gap, S1 uses that kind of gap as one of its four signals, S1 and the props mix share the simulator, and S1 and D1 share the projection. "Two agree" can be one idea counted twice.
 - They are not in the count of the 47 models (docs/crowd_forward_rules.md): that count needs a chance for every line, and D1 and D2 give none.
+
+## Amendment 2026-12-30 (Will approved): a short name alone no longer matches a player
+Where the full name misses, last name and first initial now match only if the first names can be one person's: equal, an initial or three or more letters
+that begin the other, or a listed short form (`nflbet.sources.ids.same_first`), so Jermar Jefferson is no longer Justin Jefferson. This holds for the player match and for finding the
+Pinnacle close. Every name already in the saved records still matches the same player.

@@ -5,7 +5,8 @@ docs/props_confirm_preregistration.md is committed).
 
 Joining: Action Network player ids are not nflverse ids, so a prop is matched to the nflverse player-game with
 the same week and team by normalized full name (accents, punctuation and Jr/Sr/II-V suffixes removed), else by a
-last name + first initial that is unique on that team that week. Unmatched props are kept and counted, never guessed.
+last name + first initial that is unique on that team that week and whose first name can be the same person's
+(`ids.same_first`). Unmatched props are kept and counted, never guessed.
 """
 from __future__ import annotations
 
@@ -15,7 +16,7 @@ import polars as pl
 
 from nflbet import config
 from nflbet.quant.odds import american_to_decimal, profit  # noqa: F401 - used by callers as props.core.*
-from nflbet.sources.ids import NON_BOOKS, TEAM_FIX, last_name, norm_name  # noqa: F401
+from nflbet.sources.ids import NON_BOOKS, TEAM_FIX, last_name, norm_name, same_first  # noqa: F401
 
 STAT = {                                    # market -> nflverse expression for the graded quantity
     "pass_yds": pl.col("passing_yards"), "pass_att": pl.col("attempts"), "pass_cmp": pl.col("completions"),
@@ -80,8 +81,9 @@ def join(lines: pl.DataFrame, stats: pl.DataFrame, snaps: pl.DataFrame | None = 
     st = stats.with_columns(pl.col("player_display_name").map_elements(norm_name, return_dtype=pl.Utf8).alias("nkey"),
                             pl.col("player_display_name").map_elements(last_name, return_dtype=pl.Utf8).alias("lkey"))
     full = {(r["week"], r["team"], r["nkey"]): r["player_id"] for r in st.iter_rows(named=True)}
-    lk = {}
+    lk, names = {}, {}
     for r in st.iter_rows(named=True):
+        names[r["player_id"]] = r["player_display_name"]
         lk.setdefault((r["week"], r["team"], r["lkey"]), set()).add(r["player_id"])
     played = set()
     if snaps is not None:
@@ -97,6 +99,8 @@ def join(lines: pl.DataFrame, stats: pl.DataFrame, snaps: pl.DataFrame | None = 
             ids.append(next(iter(hit))); how.append("full")
             continue
         c = set().union(*(lk.get((w, x, last_name(p)), set()) for x in teams))
+        if len(c) == 1 and not same_first(p, names[next(iter(c))]):
+            c = set()       # a teammate or opponent with the same short name, not this player
         if len(c) == 1 and not hit:
             ids.append(next(iter(c))); how.append("last")
         elif not (hit or c) and any((w, x, norm_name(p)) in played for x in teams):

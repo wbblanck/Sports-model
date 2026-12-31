@@ -44,3 +44,7 @@ By dated amendment before any 2027 price is read: the models that are refitted e
 ## How it runs
 After `edge_week.py`'s inputs, prepare, frame and volumes for the week: `python scripts/td_week.py all <season> <week>`, `check` on a replay when the code changed, `save`, commit before the first kickoff. By hand in a project session.
 `python scripts/td_forward.py record 2026` is an after-week job of Refresh all; it rebuilds the record from saved files and stops if an earlier bet would change.
+
+## Amendment 2026-12-30 (Will approved): a short name alone no longer matches a player
+Prices are still matched to players by full name, else last name and first initial, but the second now also needs the first names to be able to be one
+person's (`nflbet.sources.ids.same_first`), so one player's price can no longer be recorded as another's.

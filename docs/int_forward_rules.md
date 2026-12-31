@@ -1,7 +1,7 @@
 # Interception paper record: rules (pre-registered 2026-12-30, before its first run)
 
 Will asked for it on 2026-12-30, after [the hit-rate test](sim_hit_rate_results.md). Paper only: no orders, no stakes, not on
-the dashboard. Labeled **unvalidated**. It is the fifteenth pick-list exception in CLAUDE.md.
+the dashboard. Labeled **unvalidated**. It is the sixteenth pick-list exception in CLAUDE.md (renumbered 2026-12-31 before the first run: another exception took fifteen).
 
 ## Why
 On Will's question whether any simulator is right about a prop more than 60% of the time, one over/under group passed on both

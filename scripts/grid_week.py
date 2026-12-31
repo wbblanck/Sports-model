@@ -3,6 +3,8 @@
 The bets are the audit's own (scripts/edge_run.py, "All props", both conditions and model only), taken by its own code from:
   * prices: every stamped two-sided price the trackers saved for the week, after the week's forecasts were made and before kickoff, at the audit's one moment per prop;
   * chances: each model's chance at each line, saved before the games for the agreement record (data/live/crowd_forward/), rounded there to a tenth of a point;
+  * the slow models, which that record leaves out: data/live/model_forecasts/<week>/slow_by_model.parquet, saved before the games. Week 16's was not; its file is
+    named _rebuilt_after_games (made later, from the inputs saved before the games) and the chart marks those models' week 16. TabFM: tabfm_by_line.parquet.
   * mixed with the market: the audit's committed weights for 2026, fitted on earlier seasons.
 Models whose chances were not saved for the week have no row for that prop.
 
@@ -11,7 +13,8 @@ Anytime touchdown is yes bets only and stays out of All props, as in the audit's
   * prices: the yes prices saved after the forecast and before kickoff (data/live/parlay_td/ and the exchange quotes), one moment per player.
 
     python scripts/grid_week.py check <dir>    weeks 5-15 again from the audit's saved files (offers_2026, chances_2026, chances_2026_part2, quotes), compared with the committed
-                                               tables (2026-12-30: offers identical; 4 of 2,811 cells differ by one bet, all model only and mixed, cause not traced)
+                                               tables (2026-12-30: offers identical; 4 of 2,811 cells differ by one bet, all model only and mixed: one bet in each
+                                               sits within a ten-millionth of break-even, and the mixing weights are read back at six decimals)
     python scripts/grid_week.py 2026 16        writes data/live/model_grid/2026_w16.json
 
 "Refresh all" runs it for each finished week (scripts/after_week.py, job model_grid). Without forecasts saved before the games it writes nothing; without
@@ -43,7 +46,11 @@ from nflbet.config import ROOT  # noqa: E402
 
 AUDIT, OUT = ROOT / "data" / "backtests" / "edge_audit", ROOT / "data" / "live" / "model_grid"
 GROUPS = {"BOTH": "both", "MODEL ONLY": "model"}
-QUICK, SLOW = ["average of every model", "average of the 42 models"], ["T-props-1"]      # the averages are rebuilt here; the audit kept slow models out of them
+QUICK = ["average of every model", "average of the 42 models"]                             # rebuilt here
+SLOW = ["T-props-1", "T-props-2", "TabICLv2", "tabpfn_v2", "tft_v1", "c1", "c2", "c3", "c6", "r_tft", "r_lgbm_tft"]     # the audit kept these out of them
+# the files beside the agreement record that carry the rest, and whether each was made after the games
+LATER_FILES = {"slow_by_model": False, "slow_by_model_rebuilt_after_games": True, "tabfm_by_line": False}
+AGREE = {"A-1.0, B-1.1 and T-props-2 all": "T-props-2"}                                     # a row built from one of them: rebuilt when its part was
 
 
 def offers(q: pl.DataFrame) -> pl.DataFrame:
@@ -78,7 +85,7 @@ KEY = ["game_id", "player_id", "market", "line", "side"]
 
 
 def made_rows(b: pl.DataFrame, group: str, version: str, model: str) -> pl.DataFrame:
-    return b.select(pl.lit(group).alias("group"), pl.lit(version).alias("version"), pl.lit(model).alias("model"), "season", "week", *KEY, "result")
+    return b.select(pl.lit(group).alias("group"), pl.lit(version).alias("version"), pl.lit(model).alias("model"), "season", "week", *KEY, "result", *[c for c in ("profit",) if c in b.columns])
 
 
 def packed(x: pl.DataFrame, names: dict) -> tuple[pl.DataFrame, pl.DataFrame]:
@@ -111,14 +118,19 @@ def save_bets(rows: list, players: pl.DataFrame, stem: Path) -> None:
 def score(where: Path, y: pl.DataFrame, rows: list) -> dict:
     """{(group, version): {model: {prop: [bets, wins, losses, units]}}} from the offers and chances in `where`. Every offer's game must have its results in y.
     Each model's settled bets are added to `rows`."""
-    ER.CACHE, w, out = where, weights(), {(g, v): {} for g in GROUPS.values() for v in ("own", "mixed")}
-    for part2 in (False, True):
+    w, out = weights(), {(g, v): {} for g in GROUPS.values() for v in ("own", "mixed")}
+    runs = [(where, False, w[False], None), (where, True, w[True], None)]
+    if (where / "tabfm").is_dir():                                     # TabFM was tested on its own, with its own weights
+        t = pl.read_csv(ROOT / "data/backtests/props_tabfm_price/tabfmp2_2026_weights.csv")
+        runs.append((where / "tabfm", True, {(m, int(s)): np.array([a, b]) for m, s, a, b in t.iter_rows()}, "TabFM"))
+    for cache, part2, wts, only in runs:
+        ER.CACHE = cache
         u = ER.Universe("2026", part2)
         for version in ("own", "mixed"):
             if version == "mixed":
-                u.names = ER.blend(u, w[part2])
+                u.names = ER.blend(u, wts)
             for _, n, g, b in ER.bets(u, ("All props",)):
-                if g not in GROUPS or n == "-":
+                if g not in GROUPS or n == "-" or (only and n.removesuffix(ER.BLEND) != only):
                     continue
                 d = C.settle(b, y).filter(pl.col("result") != "void")
                 if not d.height:
@@ -195,6 +207,29 @@ def td_chances(season: int, wk: int) -> tuple[pl.DataFrame, dict, list]:
     return (pl.concat([parts[g] for g in sorted(parts)]) if parts else pl.DataFrame()), made, used
 
 
+def later_chances(season: int, wk: int) -> tuple[pl.DataFrame | None, list, list]:
+    """(model, market, game_id, player_id, line, p; models made after the games; files used) from the files in LATER_FILES, each checked against its fingerprint."""
+    home = ROOT / "data/live/model_forecasts" / f"{season}_w{wk:02d}"
+    parts, rebuilt, used = [], [], []
+    for name, after in LATER_FILES.items():
+        p = home / f"{name}.parquet"
+        if not p.exists():
+            continue
+        man = json.loads(p.with_suffix(".json").read_text())
+        assert hashlib.sha256(p.read_bytes()).hexdigest() == man["sha256"], f"{p.name} is not the file its description names"
+        assert man.get("rebuilt_after_games", False) == after, f"{p.name} and its description disagree on when it was made"
+        d = pl.read_parquet(p)
+        d = d.unpivot(on=[c for c in d.columns if c not in K.KEY], index=K.KEY, variable_name="model", value_name="p").drop_nulls("p")
+        parts.append(d.select("model", "market", "game_id", "player_id", pl.col("line").cast(pl.Float64), pl.col("p").cast(pl.Float64) / K.SCALE))
+        rebuilt += sorted(d["model"].unique()) if after else []
+        used.append(str(p.relative_to(ROOT)))
+    if not parts:
+        return None, [], []
+    d = pl.concat(parts)
+    assert d.unique(["model", "market", "game_id", "player_id", "line"]).height == d.height, "a model's chance is saved twice"
+    return d, rebuilt, used
+
+
 def td_prices(season: int, wk: int, sched: pl.DataFrame, players: pl.DataFrame, made: dict) -> pl.DataFrame:
     """Every saved yes price for one or more touchdowns after that game's forecast and before kickoff, then the audit's one moment per player."""
     books, _ = TDR.downloads(season, sched, players, TDR.forecasts(season))                       # the sportsbooks' yes prices, downloads before kickoff only
@@ -238,6 +273,10 @@ def week(season: int, wk: int) -> int:
         return 0
     sched, players = nr.load_schedules([season]).filter(pl.col("game_type") == "REG"), nr.load_players()
     (d, raw), made, used = saved_chances(season, wk)
+    more, rebuilt, more_used = later_chances(season, wk)
+    if more is not None:
+        assert not set(more["model"].unique()) & set(d["model"].unique()), "a model is in both the agreement record and a later file"
+        d = pl.concat([d, more.filter(pl.col("market") != "tds", pl.col("game_id").is_in(list(made))).select(d.columns)])
     q = FWD.prices(season, sched, players, FWD.forecasts(season)).filter(pl.col("week") == wk, pl.col("game_id").is_in(list(made)))
     q = q.filter(pl.col("t") > pl.col("game_id").replace_strict(made, return_dtype=pl.Datetime("us", "UTC")))          # only prices seen after that game's forecast
     o = offers(q)
@@ -252,11 +291,19 @@ def week(season: int, wk: int) -> int:
     with tempfile.TemporaryDirectory() as tmp:
         where = Path(tmp)
         o.write_parquet(where / "offers_2026.parquet")
-        averages(d.filter(~pl.col("model").is_in(SLOW))).write_parquet(where / "chances_2026.parquet")
+        averages(d.filter(~pl.col("model").is_in([*SLOW, "TabFM"]))).write_parquet(where / "chances_2026.parquet")
         d.filter(pl.col("model").is_in(SLOW)).select("model", "market", "game_id", "player_id", "line", "p").write_parquet(where / "chances_2026_part2.parquet")
+        tabfm = d.filter(pl.col("model") == "TabFM").select("model", "market", "game_id", "player_id", "line", "p")
+        if tabfm.height:
+            (where / "tabfm").mkdir()
+            for f in ("offers_2026.parquet", "chances_2026.parquet"):
+                shutil.copy(where / f, where / "tabfm" / f)
+            tabfm.write_parquet(where / "tabfm" / "chances_2026_part2.parquet")
         rows: list = []
         cells = score(where, results(season), rows)
     td, td_made, td_used = td_chances(season, wk)
+    if td_used and more is not None:
+        td = pl.concat([td, more.filter(pl.col("market") == "tds", pl.col("line") == 0.5, pl.col("game_id").is_in(list(td_made))).select(td.columns)])
     priced_td = {"td_from": td_used, "td_players_priced": 0, "td_games": 0}
     tq = td_prices(season, wk, sched, players, td_made) if td_used else None
     if tq is not None and tq.height:                                   # its own column: not part of All props, and no version mixed with the market
@@ -269,7 +316,8 @@ def week(season: int, wk: int) -> int:
     else:
         priced_td["td_from"] = []
         print(f"::warning::week {wk}: no touchdown forecast was saved model by model, or no price after it, so the chart has no touchdowns for it")
-    out = {"season": season, "week": wk, "forecast_utc": max(made.values()).isoformat(timespec="seconds"), "from": used, "games": o["game_id"].n_unique(), "props_priced": o.select(C.PROP).unique().height,
+    rebuilt = rebuilt + [row for row, part in AGREE.items() if part in rebuilt]
+    out = {"season": season, "week": wk, "forecast_utc": max(made.values()).isoformat(timespec="seconds"), "from": used + more_used, "rebuilt": sorted(rebuilt), "games": o["game_id"].n_unique(), "props_priced": o.select(C.PROP).unique().height,
            "lines_priced": priced.height, "lines_stored_as_one_side": one_side, "lines_not_in_file": absent,
            **priced_td,
            "views": {f"{g}|{v}": {m: {k: [c[0], c[1], c[2], round(c[3], 6)] for k, c in sorted(by.items())} for m, by in sorted(cells[(g, v)].items())} for g, v in cells}}

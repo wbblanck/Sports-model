@@ -346,6 +346,8 @@ def agreement_feeds() -> list[Feed]:
     return [
         Feed("agreement", "Agreement ledger rebuild and grading (reads the records from stages 1 and 2)", "Agreement",
              [_py("scripts/agreement_live.py", "build")], gap=False),
+        Feed("model_pairs", "This week's props that match a charted model pair (reads saved prices and forecasts)", "Agreement",
+             [_py("scripts/pairs_week.py", "2026")], gap=False),
     ]
 
 

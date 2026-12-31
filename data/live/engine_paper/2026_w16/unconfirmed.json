@@ -1,0 +1,106 @@
+[
+ {
+  "engine": "A",
+  "market_id": "01a2a0de-7a80-7fa2-9c57-a8c29d63d8f1",
+  "player": "Josh Williams",
+  "market": "long_rec",
+  "line": 11.5,
+  "side": "Under"
+ },
+ {
+  "engine": "A",
+  "market_id": "01a2a0de-7a80-7fa2-9c57-a9824d3c0fd9",
+  "player": "Jalen McMillan",
+  "market": "long_rec",
+  "line": 13.5,
+  "side": "Under"
+ },
+ {
+  "engine": "A",
+  "market_id": "01a2a11f-fe9c-7032-afa7-16849fa67e68",
+  "player": "Josh Williams",
+  "market": "long_rec",
+  "line": 9.5,
+  "side": "Under"
+ },
+ {
+  "engine": "A",
+  "market_id": "01a2a120-9d35-7872-a45a-d4483a2e5ac9",
+  "player": "Jalen McMillan",
+  "market": "long_rec",
+  "line": 15.5,
+  "side": "Under"
+ },
+ {
+  "engine": "A",
+  "market_id": "01a2a290-b903-74f1-862d-e0ab56b54ee1",
+  "player": "Jalen McMillan",
+  "market": "long_rec",
+  "line": 16.5,
+  "side": "Under"
+ },
+ {
+  "engine": "A",
+  "market_id": "01a2a463-54d9-76f0-ba45-edf2048af43b",
+  "player": "Jalen McMillan",
+  "market": "long_rec",
+  "line": 14.5,
+  "side": "Under"
+ },
+ {
+  "engine": "A",
+  "market_id": "01a2a813-bd24-7943-8dcc-272a8a161688",
+  "player": "Derrick Henry",
+  "market": "long_rec",
+  "line": 9.5,
+  "side": "Over"
+ },
+ {
+  "engine": "A",
+  "market_id": "01a2a985-59e2-7f63-b243-d02e83374285",
+  "player": "Josh Williams",
+  "market": "long_rec",
+  "line": 10.5,
+  "side": "Under"
+ },
+ {
+  "engine": "A",
+  "market_id": "01a2b00f-26bb-7e82-8f08-dd31eb869fe6",
+  "player": "Jordan Watkins",
+  "market": "long_rec",
+  "line": 19.5,
+  "side": "Under"
+ },
+ {
+  "engine": "A",
+  "market_id": "01a2b01a-24f6-7fe1-8422-c4b6f3aeb92b",
+  "player": "Jordan Watkins",
+  "market": "long_rec",
+  "line": 14.5,
+  "side": "Under"
+ },
+ {
+  "engine": "A",
+  "market_id": "01a2b26c-fb6c-70f2-abe5-8f59406cfd26",
+  "player": "Jordan Watkins",
+  "market": "long_rec",
+  "line": 17.5,
+  "side": "Under"
+ },
+ {
+  "engine": "A",
+  "market_id": "01a2b7e4-e8f2-7773-a877-f8c774e728b8",
+  "player": "Brandin Cooks",
+  "market": "long_rec",
+  "line": 9.5,
+  "side": "Over"
+ },
+ {
+  "engine": "A",
+  "market_id": "01a2b7ed-d0ed-7922-b696-2e1edc0bc12c",
+  "player": "Brandin Cooks",
+  "market": "long_rec",
+  "line": 14.5,
+  "side": "Over"
+ }
+]

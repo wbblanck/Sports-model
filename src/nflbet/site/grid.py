@@ -2,6 +2,7 @@
 
 Nothing is run, scored or chosen here. Every figure is read from a result file already committed:
   * weeks played since that audit: scripts/grid_week.py's file for each (its own view; every square is faded and none marked, a few weeks give no range);
+  * the season so far: the audit's weeks (data/backtests/model_bets/2026_totals.parquet) and the weeks since, added up, with the audit's own range;
   * returns: the edge audit's per-prop breakdown (v3 and, for the slow models, v3bp2), TabFM's run of the same rules, and the audit's anytime touchdown test;
   * accuracy: each model's score against the simple baseline on 2024-2025, from the all-models test, Test S, Test N and the TabFM, TabPFN and TabICL confirm runs.
 
@@ -13,10 +14,12 @@ from __future__ import annotations
 
 import base64
 import json
+import math
 from pathlib import Path
 
 import numpy as np
 import polars as pl
+from scipy.stats import t as student
 
 from nflbet.ui import proptypes as Pt
 
@@ -84,6 +87,33 @@ def summed(files: list[dict], view: str) -> dict:
     return {m: {p: [round(100 * u / n, 1), n, w, lost, 2] for p, (n, w, lost, u) in by.items()} for m, by in total.items()}
 
 
+def season_label(files: list[dict]) -> str:
+    w = [f["week"] for f in files]
+    return "2026 so far, weeks 5 to " + (str(w[-1]) if w == list(range(16, w[-1] + 1)) else ", ".join(map(str, [15, *w])))
+
+
+def season(files: list[dict]) -> dict:
+    """{"both|own": {model: {prop: cell}}} for 2026 so far: the audit's weeks and those since. The range is the audit's (nflbet.audit.core.cluster_t: whole weeks), from sums over weeks."""
+    sums: dict = {}
+    for group, version, model, prop, *c in pl.read_parquet(BT / "model_bets" / "2026_totals.parquet").iter_rows():
+        sums[(f"{group}|{version}", name_of(model), prop)] = c
+    for f in files:
+        for view, models in f["views"].items():
+            for model, by in models.items():
+                for prop, (n, won, lost, u) in by.items():
+                    key = (view, name_of(model), prop)
+                    sums[key] = [a + b for a, b in zip(sums.get(key, [0] * 8), (1, n, won, lost, u, n * n, n * u, u * u))]
+    out: dict = {}
+    for (view, model, prop), (k, n, won, lost, units, nn, nu, uu) in sums.items():
+        roi, lo, hi = units / n, None, None
+        spread = uu - 2 * roi * nu + roi * roi * nn                                   # sum over weeks of (units - return x bets) squared
+        if k > 1 and spread > 1e-9:
+            q = float(student.ppf(0.975, k - 1)) * math.sqrt(k / (k - 1) * spread) / n
+            lo, hi = roi - q, roi + q
+        out.setdefault(view, {}).setdefault(model, {})[prop] = money({"bets": n, "wins": won, "losses": lost, "roi": roi, "lo": lo, "hi": hi}, k)
+    return out
+
+
 def returns() -> dict:
     """{"both|2026": {"own": {model: {prop: cell}}, "mixed": {...}}, ...}"""
     out = {f"{g}|{y}": {"own": {}, "mixed": {}} for g in GROUPS for y in YEARS}
@@ -112,6 +142,9 @@ def returns() -> dict:
     files = later()
     for g in GROUPS if files else ():
         out[f"{g}|later"] = {v: summed(files, f"{g}|{v}") for v in ("own", "mixed")}
+    whole = season(files) if files else {}
+    for g in GROUPS if files else ():
+        out[f"{g}|season"] = {v: whole[f"{g}|{v}"] for v in ("own", "mixed")}
     return out
 
 
@@ -158,7 +191,8 @@ def bet_stems() -> dict:
     """{the chart's view: the saved bet lists for it}, newest week first."""
     past = {y: [BT / "model_bets" / y] for y in YEARS if (BT / "model_bets" / f"{y}_bets.parquet").exists()}
     weeks = [BT.parent / "live" / "model_grid" / "bets" / f"{f['season']}_w{f['week']:02d}" for f in reversed(later())]
-    return past | ({"later": [w for w in weeks if w.with_name(w.name + "_bets.parquet").exists()]} if weeks else {})
+    since = [w for w in weeks if w.with_name(w.name + "_bets.parquet").exists()]
+    return past | ({"later": since, "season": since + past["2026"]} if weeks else {})
 
 
 def bets(stems: list) -> dict:
@@ -192,11 +226,22 @@ def bet_files() -> dict:
     return out
 
 
+def _weeks_of(files: list[dict], models) -> dict:
+    """{model's name on the page: the weeks in which models(week's file) has it}."""
+    out: dict = {}
+    for f in files:
+        for m in models(f):
+            out.setdefault(name_of(m), []).append(f["week"])
+    return out
+
+
 def data(what: dict | None = None, this_week: list | None = None) -> dict:
     """what: each model in one line, by its name on All models. this_week: the models All models shows now, so a name can lead there."""
     money_, acc, files = returns(), accuracy(), later()
-    priced = {m for k, v in money_.items() if not k.endswith("|later") for m in v["own"]}
-    since = None if not files else {"label": later_label(files), "no_td": [f["week"] for f in files if not f.get("td_from")], "missing": sorted(priced - set(money_["both|later"]["own"]), key=str.lower)}
+    priced = {m for k, v in money_.items() if k.split("|")[1] in YEARS for m in v["own"]}
+    since = None if not files else {"label": later_label(files), "no_td": [f["week"] for f in files if not f.get("td_from")], "missing": sorted(priced - set(money_["both|later"]["own"]), key=str.lower),
+                                  "rebuilt": _weeks_of(files, lambda f: f.get("rebuilt", [])),
+                                  "short": {m: w for m, w in _weeks_of(files, lambda f: {x for v in f["views"].values() for x in v}).items() if len(w) < len(files)}}
     together = [name_of(m) for m in TOGETHER]
     by_name = lambda names: sorted(names, key=str.lower)
     return {"cols": {k: "All props" if k == "all" else Pt.LABEL[PT_KEY.get(k, k)] for k in ["all", *ACC_COLS]},

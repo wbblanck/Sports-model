@@ -114,6 +114,17 @@ def backtests(root: Path = ROOT) -> dict:
     return {"props": props(root), "types": types(root), "games": games(root), "moneylines": moneylines(root), "tds": tds(root)}
 
 
+def model_pairs(root: Path = ROOT) -> dict:
+    """The best pairs of models in each prop type in past games (scripts/model_pairs.py)."""
+    return json.loads((root / "data/backtests/model_pairs.json").read_text())
+
+
+def pairs_now(root: Path = ROOT) -> dict | None:
+    """The active week's props that match a charted pair (scripts/pairs_week.py), or None before its first run."""
+    f = root / "data/live/model_pairs/now_2026.json"
+    return json.loads(f.read_text()) if f.exists() else None
+
+
 def ledger(home: Path) -> pl.DataFrame | None:
     f = sorted(home.glob("bets_*.csv"))
     if not f:

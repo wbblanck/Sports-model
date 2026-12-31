@@ -14,8 +14,10 @@ let W = 0, H, P, RM, yaw = 0, f = 1, cx = 0, cy = 0, tilt, dist, ring, blocks, s
 const rnd = i => { const x = Math.sin(i * 127.1) * 43758.5453; return x - Math.floor(x); };
 const tot = k => { const a = done.slice(0, k), s = q => a.reduce((t, w) => t + w[q], 0); return [s("u"), s("W"), s("L")]; };
 const goal = () => sel < 0 ? tot(DONE) : [done[sel].u, done[sel].W, done[sel].L];
+const now = () => +document.querySelector("#mix [data-sel=week] option[selected]")?.value, tell = () => el.dispatchEvent(new CustomEvent("bowlweek", {bubbles: true, detail: sel < 0 ? null : done[sel].w}));
 function words() {
   const w = done[sel];
+  el.querySelector(".goto").textContent = w && now() && w.w !== now() ? `See week ${w.w}'s picks` : "See this week's picks";
   line_.textContent = w ? `Week ${w.w}: ${w.W} won and ${w.L} lost. The prices needed ${Math.round(w.need)} wins.` : `Each fan is a prop that won, each empty seat one that lost. Yellow marks the wins the prices needed.`;
 }
 /* seats in feet-like units, seen from above one long side; on a phone the field stands upright */
@@ -96,11 +98,11 @@ function draw() {
 }
 const rest = () => { cancelAnimationFrame(raf); wave = -1; fill.fill(1); num = goal(); };
 function run(ms, fn) { cancelAnimationFrame(raf); if (calm.matches) { fn(1); wave = -1; draw(); return; } const t0 = performance.now(); (function s(t) { const p = Math.min(1, Math.max(0, (t - t0) / ms)); fn(p); if (p === 1) wave = -1; draw(); if (p < 1 && el.isConnected) raf = requestAnimationFrame(s); else if (p < 1) rest(); })(t0); }
-function pick(i) { sel = i; words(); btns.forEach((b, k) => b.setAttribute("aria-pressed", k - 1 === i)); const a = num.slice(), b = goal(), at = i < 0 ? 0 : blocks.findIndex(q => q.w === done[i].w); fill.fill(1); run(700, p => { const e = 1 - (1 - p) ** 3; num = a.map((v, k) => p === 1 ? b[k] : v + (b[k] - v) * e); wave = i < 0 ? -1 : blocks[at].q0 - .1 + p * .33; }); }
+function pick(i) { sel = i; words(); tell(); btns.forEach((b, k) => b.setAttribute("aria-pressed", k - 1 === i)); const a = num.slice(), b = goal(), at = i < 0 ? 0 : blocks.findIndex(q => q.w === done[i].w); fill.fill(1); run(700, p => { const e = 1 - (1 - p) ** 3; num = a.map((v, k) => p === 1 ? b[k] : v + (b[k] - v) * e); wave = i < 0 ? -1 : blocks[at].q0 - .1 + p * .33; }); }
 /* the seats fill week by week while the total on the field counts along, then the crowd does a wave */
 function replay(each) { sel = -1; words(); btns.forEach((b, k) => b.setAttribute("aria-pressed", !k)); const T = DONE * each + 1300; run(T, p => { const t = p * T, k = Math.min(DONE - 1, Math.floor(t / each)), q = Math.min(1, (t - k * each) / each * 1.15), a = tot(k), b = tot(k + 1); fill = weeks.map((_, i) => i < k ? 1 : i === k ? q : p === 1 ? 1 : 0); num = p === 1 ? tot(DONE) : a.map((v, j) => v + (b[j] - v) * q); wave = t > DONE * each ? (t - DONE * each) / 1300 * 1.2 - .1 : -1; }); }
 btns.forEach((b, i) => { b.onclick = () => pick(i - 1 === sel ? -1 : i - 1); });
-el.querySelector(".goto").onclick = () => { const n = el.nextElementSibling; if (n) scrollTo({top: scrollY + n.getBoundingClientRect().top - (innerWidth < 1100 ? 0 : 96), behavior: calm.matches ? "auto" : "smooth"}); };
+el.querySelector(".goto").onclick = () => { tell(); const n = document.getElementById("mix-week") || el.nextElementSibling; if (n) scrollTo({top: scrollY + n.getBoundingClientRect().top - (innerWidth < 1100 ? 0 : 96), behavior: calm.matches ? "auto" : "smooth"}); };
 el.querySelector(".again").onclick = () => replay(460);
 let dn = null;
 cv.onpointerdown = e => { dn = {x: e.clientX, y: yaw, m: 0}; };

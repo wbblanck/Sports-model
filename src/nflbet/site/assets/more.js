@@ -42,8 +42,45 @@ function apply(p) {
   if ("by" in v) $$("[data-by]", p).forEach(x => { x.hidden = x.dataset.by !== v.by; });
   if ("tracker" in v) $$("[data-t]", p).forEach(x => { x.hidden = x.dataset.t !== v.tracker; });
   const c = $("[data-list]", p); if (c) list(c, v);
+  if ("week" in v) week(p, v);
   $$("[data-only]", p).forEach(g => { const L = document.getElementById(g.dataset.only), on = v[$("button", g).dataset.f]; cut(L, $$(".pk:not(.pkh)", L).filter(r => !(r.hidden = on !== "all" && r.dataset.k !== on))); });
 }
+
+/* ---- Props mix: an earlier week's picks, game by game ---- */
+function week(p, v) {
+  const s = $("[data-sel=week]", p), past = v.week !== $("option[selected]", s).value, sec = s.closest(".sec"), box = $("[data-past]", sec), games = $("[data-games]", box);
+  $$("[data-cur]", sec).forEach(x => { x.hidden = past; }); box.hidden = !past; $("h2", sec).textContent = `Week ${v.week} picks`;
+  if (!past) return void $$("[data-f=kind]", box).forEach((b, i) => b.setAttribute("aria-pressed", String(!i)));    // this week has its own filters, so the address drops the prop type
+  if (games.dataset.week === v.week) return tally(box, v.kind);
+  games.dataset.week = v.week; games.textContent = ""; games.appendChild(el("p", {class: "nt"}, "Loading the picks")); tally(box, v.kind);
+  const put = () => {
+    if (games.dataset.week !== v.week) return;
+    const h = (window.PICKS || {})[v.week];
+    if (h) games.innerHTML = h; else { delete games.dataset.week; games.textContent = ""; games.appendChild(el("p", {class: "nt"}, "The picks could not be loaded. Reload the page.")); }
+    tally(box, $("[data-f=kind][aria-pressed=true]", box).dataset.v);
+  };
+  if ((window.PICKS || {})[v.week]) return put();
+  const f = document.body.appendChild(el("script", {src: `picks-${v.week}.js`})); f.onload = put; f.onerror = () => { f.remove(); put(); };
+}
+/* each game's record and units, the week's, and how many picks each prop type has, all counted from the rows */
+function tally(box, kind) {
+  const rows = $$("[data-games] .pk[data-k]", box), of = r => ({W: r.filter(x => x.dataset.res === "W").length, L: r.filter(x => x.dataset.res === "L").length, v: r.filter(x => x.dataset.res === "void").length, u: r.reduce((a, x) => a + +x.dataset.u, 0)});
+  $$("[data-f=kind]", box).forEach(b => { const n = b.dataset.v === "all" ? rows.length : rows.filter(x => x.dataset.k === b.dataset.v).length; $("span", b).textContent = n || ""; b.hidden = !n && b.dataset.v !== "all" && b.dataset.v !== kind; });
+  rows.forEach(x => { x.hidden = kind !== "all" && x.dataset.k !== kind; });
+  $$("[data-games] details", box).forEach(g => {
+    const on = $$(".pk[data-k]:not([hidden])", g), t = of(on), graded = t.W + t.L; g.hidden = !on.length;
+    $("[data-rec]", g).textContent = graded ? `${t.W}–${t.L}` : `${on.length} picks`;
+    const u = $("[data-units]", g); u.textContent = ""; if (graded) u.appendChild(el("b", {class: t.u > 0 ? "u" : t.u < 0 ? "d" : "s"}, sgn(t.u, 2)));
+  });
+  const on = rows.filter(x => !x.hidden), t = of(on), left = on.length - t.W - t.L - t.v, line = $("[data-total]", box);
+  line.textContent = !rows.length ? "" : !on.length ? "No pick of this prop type this week." : [`${t.W} won`, `${t.L} lost`, t.v && `${t.v} void`, left && `${left} awaiting stats`].filter(Boolean).join(", ") + ", ";
+  if (on.length) line.appendChild(el("b", {class: t.u > 0 ? "u" : t.u < 0 ? "d" : "s"}, `${sgn(t.u, 2)} units`));
+}
+/* the stadium asks for a week: null is the season, which shows this week's list */
+document.addEventListener("bowlweek", e => {
+  const s = $("#mix [data-sel=week]"); if (!s) return; const cur = $("option[selected]", s).value, w = String(e.detail ?? cur);
+  s.value = [...s.options].some(o => o.value === w) ? w : cur; const p = s.closest(".pane"); apply(p); keep(p);
+});
 
 /* ---- a list of sides: filter, sort, show more ---- */
 function list(c, v) {
@@ -256,24 +293,25 @@ function grid(p) {
   const v = Object.fromEntries(ctls(p).map(c => [c.k, c.get()])), acc = v.show === "acc";
   ["yrs", "ver"].forEach(k => { $(`[data-sel=${k}]`, p).parentNode.hidden = acc; });
   const src = acc ? G.accuracy : G.views[`${v.show}|${v.yrs}`][v.ver], cols = (acc ? G.acc : G.money).filter(k => Object.values(src).some(r => r[k])), by = cols.includes(f._by) ? f._by : acc ? "rec_yds" : "all";
-  const later = !acc && v.yrs === "later";
-  const other = acc ? null : G.views[`${v.show}|${v.yrs === "2026" ? "2025" : "2026"}`][v.ver], then = v.yrs === "2026" ? "2024 and 2025" : "2026, weeks 5 to 15";
+  const later = !acc && v.yrs === "later", season = !acc && v.yrs === "season", since = later || season;
+  const other = acc ? null : G.views[`${v.show}|${v.yrs === "2026" || season ? "2025" : "2026"}`][v.ver], then = v.yrs === "2026" || season ? "2024 and 2025" : "2026, weeks 5 to 15";
   const key = [v.show, v.yrs, v.ver, by, f._up, f._all].join(); if (f._k === key) return; f._k = key;
   const thin = c => !acc && c[4] === 2, mark = c => acc ? c[2] : c[4], signed = (x, d) => sgn(x, d, "%");
   /* readable squares first, then thin ones, then none: a few lucky bets never top the list */
   const at = m => { const c = src[m][by]; return !c ? [3, 0] : [thin(c) ? (c[1] < 30 ? 2 : 1) : 0, (f._up ? 1 : -1) * c[0]]; };
   const order = a => a.sort((x, y) => { const [i, j] = at(x), [k, l] = at(y); return i - k || j - l || x.localeCompare(y); });
   const names = Object.keys(src), solo = order(names.filter(m => !G.together.includes(m))), many = order(names.filter(m => G.together.includes(m)));
+  const after = m => (w => w ? `Week ${w.join(" and ")} forecasts were made after the games` : "")(since && G.later.rebuilt[m]);
   const said = (m, c, k) => [m + ", " + G.cols[k], ...(acc ? [`Error ${Math.abs(c[0]).toFixed(1)}% ${c[0] < 0 ? "larger" : "smaller"} than the simple forecast's`, `${c[1].toLocaleString("en-US")} player games`]
     : [`${signed(c[0], 1)} on ${c[1].toLocaleString("en-US")} bets, ${c[2]} won and ${c[3]} lost`, c.length > 5 ? `95% range ${signed(c[5], 0)} to ${signed(c[6], 0)}` : later ? "No range from so few weeks" : "Too few to read",
-      (o => o ? `${then}: ${signed(o[0], 1)} on ${o[1].toLocaleString("en-US")} bets` : `${then}: no bets`)((other[m] || {})[k])])];
+      (o => o ? `${then}: ${signed(o[0], 1)} on ${o[1].toLocaleString("en-US")} bets` : `${then}: no bets`)((other[m] || {})[k]), ...(since && after(m) ? [`${after(m)}, from what was known before the games`] : [])])];
   f.textContent = "";
   const hm = f.appendChild(el("div", {class: "hm mg", tabindex: "0", role: "region", "aria-label": "Every model by prop, scrolls sideways"})), t = hm.appendChild(el("table")), head = t.appendChild(el("thead")).appendChild(el("tr"));
   head.appendChild(el("th", {scope: "col"}, "Model"));
   cols.forEach(k => { const h = head.appendChild(el("th", {scope: "col"})), b = h.appendChild(el("button", {type: "button"}, G.cols[k])); if (k === by) h.setAttribute("aria-sort", f._up ? "ascending" : "descending"); b.onclick = () => { f._up = k === by && !f._up; f._by = k; const x = hm.scrollLeft; grid(p); const n = $(".mg", f); n.scrollLeft = x; $$("thead button", n)[cols.indexOf(k)].focus({preventScroll: true}); }; });
   const row = (body, m) => {
     const tr = body.appendChild(el("tr")), th = tr.appendChild(el("th", {scope: "row"})), now = G.now[m];
-    th.appendChild(now ? el("a", {href: "#allmodels/m-" + encodeURIComponent(now)}, m) : el("span", {class: "m"}, m)); if (G.what[m]) th.title = G.what[m]; if (acc && G.knew.includes(m)) th.appendChild(el("span", {}, "Knew who played"));
+    th.appendChild(now ? el("a", {href: "#allmodels/m-" + encodeURIComponent(now)}, m) : el("span", {class: "m"}, m)); if (G.what[m]) th.title = G.what[m]; if (acc && G.knew.includes(m)) th.appendChild(el("span", {}, "Knew who played")); if (since && G.later.rebuilt[m]) th.appendChild(el("span", {}, `Week ${G.later.rebuilt[m].join(" and ")} rebuilt`));
     cols.forEach(k => {
       const c = src[m][k]; if (!c) { tr.appendChild(el("td", {class: "hx"})); return; }
       const td = tr.appendChild(el("td", {class: "hc " + (thin(c) ? "thin" : mark(c) === 1 ? "pos" : mark(c) === -1 ? "neg" : "flat") + (c[0] < 0 ? " neg0" : ""), style: `--h:${(Math.min(Math.abs(c[0]) / (acc ? 15 : 30), 1) * (thin(c) ? .2 : 1)).toFixed(2)}`}));
@@ -292,8 +330,9 @@ function grid(p) {
     : "Return on money staked, with the bet count under it. Outlined: the whole 95% range is on one side of break-even. Faded: under 30 bets or 5 weeks. "));
   if (!f._all && solo.length > 20) { const b = el("button", {type: "button", class: "rest"}, `Show all ${solo.length} models`); b.onclick = () => { f._all = 1; grid(p); }; hm.after(b); b.after(nt); }
   const none = acc ? G.untested : G.unpriced;
-  if (later) f.appendChild(el("p", {class: "nt"}, `The models made these forecasts before the games, so they miss later injury news that prices may have had. No square is marked above or below break-even: there are too few weeks for a range. A prop with no column had no bet. Anytime TD has no mixed version.${G.later.no_td.length ? ` No anytime TD figures for week ${G.later.no_td.join(", ")}.` : ""} No ${G.later.label.replace("2026, ", "")} figures for ${G.later.missing.join("; ")}. Market Hawk models are the versions from before the December 24 retraining.`));
+  if (later) f.appendChild(el("p", {class: "nt"}, `${Object.keys(G.later.rebuilt).length ? "Models marked rebuilt made that week's forecasts after the games, from what was known before them; the rest made them before the games. All miss" : "The models made these forecasts before the games, so they miss"} later injury news that prices may have had. No square is marked above or below break-even: there are too few weeks for a range. A prop with no column had no bet. Anytime TD has no mixed version.${G.later.no_td.length ? ` No anytime TD figures for week ${G.later.no_td.join(", ")}.` : ""}${G.later.missing.length ? ` No ${G.later.label.replace("2026, ", "")} figures for ${G.later.missing.join("; ")}.` : ""}${Object.entries(G.later.short).map(([m, w]) => ` ${m} has week ${w.join(" and ")} only.`).join("")} Market Hawk models are the versions from before the December 24 retraining.`));
   else f.appendChild(el("p", {class: "nt"}, `${up.length} of ${cells.length.toLocaleString("en-US")} squares ${acc ? "are clearly better than the simple forecast" : "are clearly above break-even"} and ${down.length} ${acc ? "clearly worse" : "clearly below"}. ${none.length ? (acc ? "No accuracy score: " : "No price test: ") + none.join("; ") + ". " : ""}Market Hawk models are the versions from before the December 24 retraining.`));
+  if (season) f.appendChild(el("p", {class: "nt"}, `${Object.keys(G.later.rebuilt).length ? "Models marked rebuilt made that week's forecasts after the games, from what was known before them. " : ""}Forecasts after week 15 miss later injury news that prices may have had. Anytime TD has no mixed version.${G.later.no_td.length ? ` No anytime TD figures for week ${G.later.no_td.join(", ")}.` : ""}${G.later.missing.length ? ` Weeks 5 to 15 only: ${G.later.missing.join("; ")}.` : ""}${Object.entries(G.later.short).map(([m, w]) => ` After week 15, ${m} has week ${w.join(" and ")} only.`).join("")}`));
   if (!acc && up.length) {
     const d = f.appendChild(el("details", {class: "dd"})); if (f._open) d.open = true; d.ontoggle = () => { f._open = d.open; };
     d.appendChild(el("summary")).appendChild(el("span", {}, `The ${up.length === 1 ? "one square" : up.length + " squares"} clearly above break-even`));
@@ -348,7 +387,7 @@ function retro(p) {
 /* a tracker's name in the heat map opens its rows below */
 document.addEventListener("click", e => { const b = e.target.closest("[data-pickt]"); if (!b) return; const s = $("[data-tracker]", b.closest(".pane")); s.value = b.dataset.pickt; s.dispatchEvent(new Event("change", {bubbles: true})); s.closest(".sec").scrollIntoView({behavior: calm() ? "auto" : "smooth"}); s.focus({preventScroll: true}); });
 /* a map wider than the screen fades at its edge and says that it scrolls */
-function wide(p) { $$(".hm,.tbl", p).forEach(h => { if (!h.clientWidth) return; const on = () => h.classList.toggle("cut", h.scrollWidth - h.clientWidth - h.scrollLeft > 4); on(); if (h.matches(".hm")) { let s = h.nextElementSibling; if (s.matches("button")) s = s.nextElementSibling; s.classList.toggle("far", h.scrollWidth > h.clientWidth + 4); } h.onscroll = on; }); }
+function wide(p) { $$(".hm,.tbl", p).forEach(h => { if (!h.clientWidth) return; const on = () => h.classList.toggle("cut", h.scrollWidth - h.clientWidth - h.scrollLeft > 4); on(); if (h.matches(".hm")) { let s = h.nextElementSibling; if (s && s.matches("button")) s = s.nextElementSibling; if (s) s.classList.toggle("far", h.scrollWidth > h.clientWidth + 4); } h.onscroll = on; }); }
 /* a page is shown: its strip scrolls to its name, its note goes to the top bar */
 function show(p) {
   const n = $(".mn [aria-current]", p), s = $(".mn", p), note = document.getElementById("note"); if (n && s.scrollWidth > s.clientWidth) s.scrollLeft = n.offsetLeft - 60;
@@ -362,7 +401,7 @@ document.addEventListener("change", e => {
   if ("from" in s.dataset || "to" in s.dataset) { const a = $("[data-from]", p), z = $("[data-to]", p); if (+a.value > +z.value) (s === a ? z : a).value = s.value; draw(p, true); }
   apply(p); keep(p); draw(p);
 });
-document.addEventListener("toggle", e => { if (e.target.open) draw(e.target.closest(".pane")); }, true);
+document.addEventListener("toggle", e => { if (e.target.open && !e.target.matches(".wg")) draw(e.target.closest(".pane")); }, true);
 $$("table[data-sortable]").forEach(sortable);
 $$(".tbl[data-cap]").forEach(t => cut(t, $$("tbody tr", t)));
 $$(".pks[data-cap]").forEach(l => { if (!l.id || !$(`[data-list="${l.id}"],[data-only="${l.id}"]`)) cut(l, $$(".pk:not(.pkh)", l)); });
