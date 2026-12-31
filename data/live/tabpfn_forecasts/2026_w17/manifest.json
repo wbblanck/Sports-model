@@ -1,0 +1,43 @@
+{
+ "commit": "daf403abc1cf3e1def2f66ed83e66903d9147240",
+ "forecast_rows": 7,
+ "frozen_record_matches": true,
+ "games": {
+  "2026_17_BAL_CIN": {
+   "absent_listed": 96,
+   "injury_snapshot": "20261231T2130Z_w17.json.gz",
+   "kickoff_et": "2026-12-31 20:15",
+   "saved_utc": "2026-12-31T21:32:45+00:00"
+  }
+ },
+ "games_without_snapshot": [
+  "2026_17_DEN_NE",
+  "2026_17_HOU_GB"
+ ],
+ "made_on": "github",
+ "note": "each game is saved once, before its kickoff, and never rewritten; built only from nflverse rows before the target week, the projected active list and the latest injury snapshot before each kickoff",
+ "player_games": 38,
+ "run_utc": "2026-12-31T21:32:45+00:00",
+ "runs": [
+  {
+   "commit": "daf403abc1cf3e1def2f66ed83e66903d9147240",
+   "games_added": [
+    "2026_17_BAL_CIN"
+   ],
+   "inputs_sha256": {
+    "depth": "fa51064eff7f5c41829c59fa500782515ac3f17023f3929f7cadbc0f5a3ff95a",
+    "pbp": "c689ea426c80493f133f4a01cbf092f07209a2d4386de6393a28da39f68af314",
+    "rosters": "844591715521e2f3fa152eb54ee27ed5c9fca1970dd88a69191ba7e1aa72380d",
+    "sched": "6973121bb93f11f8538bf947e4eb8fc989fd2179b545ba967f64531b1fe38d2d",
+    "snaps": "f25f5211c449f4ba165249ab50e6a36e9ed65d9a4f40c637111265329472d1d8",
+    "stats": "8523ed1442299627e5f9ca8ef8aee45b284d2ac1042ce1c0af869577cbd9c075"
+   },
+   "made_on": "github",
+   "saved_utc": "2026-12-31T21:32:45+00:00",
+   "target_rows_sha256": "86cbfac7be7eb573f126f1ddcca1b8f56715e0254cc8d0b4ecc8b1c2f6ee399c"
+  }
+ ],
+ "season": 2026,
+ "version": "T-props-1",
+ "week": 17
+}
