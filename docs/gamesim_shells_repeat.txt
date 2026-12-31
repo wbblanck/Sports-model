@@ -1,0 +1,61 @@
+dropbacks 36919
+OFFENSE EPA/dropback split, seven types {'all': (353, 0.01, np.float64(0.1)), '2_MAN': (23, 0.18, np.float64(0.44)), 'COVER_0': (20, -0.11, np.float64(0.48)), 'COVER_1': (64, 0.02, np.float64(0.25)), 'COVER_2': (63, -0.05, np.float64(0.25)), 'COVER_3': (64, -0.17, np.float64(0.25)), 'COVER_4': (64, 0.07, np.float64(0.25)), 'COVER_6': (55, 0.04, np.float64(0.27))}
+RECEIVER EPA/target split, seven types {'all': (421, -0.09, np.float64(0.1)), 'COVER_1': (181, 0.02, np.float64(0.15)), 'COVER_2': (43, -0.22, np.float64(0.31)), 'COVER_3': (144, -0.19, np.float64(0.17)), 'COVER_4': (49, -0.04, np.float64(0.29))}
+OFFENSE EPA/dropback split, man/zone {'all': (128, -0.28, np.float64(0.18)), 'man': (64, -0.32, np.float64(0.25)), 'zone': (64, -0.17, np.float64(0.25))}
+RECEIVER EPA/target split, man/zone {'all': (616, -0.03, np.float64(0.08)), 'man': (219, -0.05, np.float64(0.13)), 'zone': (397, -0.02, np.float64(0.1))}
+OFFENSE EPA/dropback split, one-high/two-high {'all': (128, -0.14, np.float64(0.18)), 'one-high': (64, -0.19, np.float64(0.25)), 'two-high': (64, -0.1, np.float64(0.25))}
+RECEIVER EPA/target split, one-high/two-high {'all': (611, -0.1, np.float64(0.08)), 'one-high': (338, -0.1, np.float64(0.11)), 'two-high': (273, -0.11, np.float64(0.12))}
+OFFENSE overall EPA/dropback odd-even 64 0.59
+DEFENSE share COVER_0 64 0.76
+DEFENSE share COVER_1 64 0.78
+DEFENSE share 2_MAN 57 0.68
+DEFENSE share COVER_2 64 0.76
+DEFENSE share COVER_3 64 0.88
+DEFENSE share COVER_4 64 0.8
+DEFENSE share COVER_6 64 0.88
+Will's tables, weeks 1-8 vs 9-16: {'cov0': 0.36, 'cov1': 0.75, 'cov2man': 0.48, 'cov2': 0.56, 'cov3': 0.62, 'cov4': 0.66, 'cov6': 0.78, 'man': 0.73, 'mean_gap_points': 3.42}
+PLANTED sd 0.1 seven types (353, 0.15, np.float64(0.1))
+PLANTED sd 0.2 seven types (353, 0.39, np.float64(0.1))
+SHUFFLED seven types mean -0.009 range -0.2 0.12
+PLANTED sd 0.1 man/zone (128, 0.24, np.float64(0.18))
+PLANTED sd 0.2 man/zone (128, 0.66, np.float64(0.18))
+SHUFFLED man/zone mean 0.023 range -0.26 0.21
+PLANTED sd 0.1 one-high/two-high (128, 0.56, np.float64(0.18))
+PLANTED sd 0.2 one-high/two-high (128, 0.79, np.float64(0.18))
+SHUFFLED one-high/two-high mean -0.017 range -0.23 0.27
+OFFENSE succ seven types (353, 0.01, np.float64(0.1))
+OFFENSE sack1 seven types (353, 0.1, np.float64(0.1))
+OFFENSE comp seven types (338, 0.13, np.float64(0.11))
+RECEIVER target share seven types (1086, 0.17, np.float64(0.06))
+OFFENSE succ man/zone (128, -0.18, np.float64(0.18))
+OFFENSE sack1 man/zone (128, 0.18, np.float64(0.18))
+OFFENSE comp man/zone (128, 0.11, np.float64(0.18))
+RECEIVER target share man/zone (406, 0.31, np.float64(0.1))
+OFFENSE succ one-high/two-high (128, 0.13, np.float64(0.18))
+OFFENSE sack1 one-high/two-high (128, 0.26, np.float64(0.18))
+OFFENSE comp one-high/two-high (128, 0.16, np.float64(0.18))
+RECEIVER target share one-high/two-high (386, 0.34, np.float64(0.1))
+TARGET SHARE seven types league average removed players-seasons 203 r 0.18 95% [0.11 0.26]
+     WR 708 0.15
+     TE 217 0.25
+     RB 122 0.23
+TARGET SHARE seven types position average removed players-seasons 203 r 0.11 95% [0.02 0.19]
+     WR 708 0.12
+     TE 217 0.15
+     RB 122 -0.1
+TARGET SHARE man/zone league average removed players-seasons 203 r 0.34 95% [0.22 0.47]
+     WR 274 0.18
+     TE 86 0.52
+     RB 46 0.82
+TARGET SHARE man/zone position average removed players-seasons 203 r 0.17 95% [0.03 0.31]
+     WR 274 0.1
+     TE 86 0.4
+     RB 46 0.39
+TARGET SHARE one-high/two-high league average removed players-seasons 193 r 0.35 95% [0.23 0.46]
+     WR 260 0.26
+     TE 80 0.48
+     RB 46 0.56
+TARGET SHARE one-high/two-high position average removed players-seasons 193 r 0.18 95% [0.05 0.31]
+     WR 260 0.18
+     TE 80 0.36
+     RB 46 -0.21
