@@ -345,6 +345,12 @@ def agreement_feeds() -> list[Feed]:
              [_py("scripts/agreement_live.py", "build")], gap=False),
         Feed("model_pairs", "This week's props that match a charted model pair (reads saved prices and forecasts)", "Agreement",
              [_py("scripts/pairs_week.py", "2026")], gap=False),
+        Feed("edge_forward", "Paper record of prop rules F1, F2 and F4: new bets, closes, grades", "Backtests",
+             [_py("scripts/edge_forward.py", "record", "2026")], gap=False),
+        Feed("td_forward", "Paper record of the anytime touchdown rule: new bets, grades", "Backtests",
+             [_py("scripts/td_forward.py", "record", "2026")], gap=False),
+        Feed("crowd_forward", "Paper record of how many models agree: new sides, closes, grades", "Agreement",
+             [_py("scripts/crowd_forward.py", "record", "2026")], gap=False),
     ]
 
 

@@ -90,7 +90,7 @@ def prices(season: int, sched: pl.DataFrame, players: pl.DataFrame, saved: list)
     ok, _ = TM.match(q.select("game_id", "nkey", "player").unique(["game_id", "nkey"]), pool, players)
     q = q.join(ok.select("game_id", "nkey", "player_id"), on=["game_id", "nkey"], how="inner").join(players.select(pl.col("gsis_id").alias("player_id"), "display_name").unique("player_id"), on="player_id", how="left")
     same = pl.col("nkey").str.slice(0, 2) == pl.col("display_name").map_elements(lambda n: norm_name(n)[:2], return_dtype=pl.Utf8)      # Jermar is not Justin Jefferson
-    return q.filter(same).select(*FW.C.PROP, "venue", "line", "over", "under", "t").unique()
+    return q.filter(same).select(*FW.C.PROP, "venue", "line", "over", "under", "t").unique().sort(*FW.C.PROP, "venue", "t", "line", "over", "under")      # a fixed order: ties in the closing price must fall the same way every run
 
 
 def finished(sched: pl.DataFrame, season: int) -> set:
