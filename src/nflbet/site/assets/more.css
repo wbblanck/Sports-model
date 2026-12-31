@@ -109,6 +109,9 @@
 .ui .tiles td i{font-style:normal;font-size:13px}
 .ui .tiles .gc{border-left:0;position:relative}
 .ui .tiles .gc::before{content:"";position:absolute;left:-3px;top:0;bottom:0;border-left:1px solid var(--mid)}
+.ui .prs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 0}
+.ui .prs h3{margin:0 var(--pad);font-size:16px;font-weight:650}
+.ui .prs .all th{color:var(--soft)}
 .ui .key{display:inline-flex;align-items:center;gap:8px;margin-right:8px;vertical-align:middle}
 .ui .key i{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--dn) 60%,var(--bg)),var(--band),color-mix(in srgb,var(--up) 60%,var(--bg)))}
 .ui .mg th button{text-decoration:none;font-weight:450;color:inherit;text-align:center}

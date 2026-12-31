@@ -846,15 +846,21 @@ def company(led: pl.DataFrame) -> list[dict]:
     return out
 
 
-def crowds(p: dict) -> list[dict]:
-    """The audit's groups that must all like a side (scripts/edge_run.py): two thirds of the models first, then the named groups."""
-    out = []
-    for m in sorted((m for m in p["models"] if m["name"].startswith("two thirds") or m["name"].endswith((" both", " all"))), key=lambda m: not m["name"].startswith("two")):
-        for k, yr in (("y2026", "2026"), ("y2024_25", "2024-25")):
-            if (x := m[k]) and x["bets"]:
-                nm = m["name"][0].upper() + m["name"][1:]
-                out.append({"name": esc(nm) if k == "y2026" else yr, "sub": f'{"2026, " if k == "y2026" else ""}{x["bets"]:,} bets, {x["label"].lower()}', "v": x["roi"], "lo": plain(x["lo"]), "hi": plain(x["hi"]), "cls": "" if k == "y2026" else "sub"})
-    return out
+PAIR_ORDER = ["rec", "rec_yds", "rush_att", "rush_yds", "pass_att", "pass_cmp", "pass_yds", "pass_td", "pass_int", "tds"]
+PAIR_NAMES = {"pass_int": "Interceptions", "tds": "Anytime TD"}
+
+
+def pairs(d: dict) -> str:
+    """The best pairs of models in each prop type, by name, in past games (scripts/model_pairs.py). No square is ringed: a range does not allow for a pair being picked as the best of all of them."""
+    name = lambda m: PAIR_NAMES.get(m) or Pt.LABEL[m]  # noqa: E731
+    seen = lambda x: "none" if x is None else "thin" if x["n"] <= d["enough"] else "flat"  # noqa: E731
+    ks, h = ("2026", "2024_25"), ""
+    for m in (m for m in PAIR_ORDER if d["props"][m]["pairs"]):
+        x = d["props"][m]
+        rows = [(esc(" + ".join(p["models"])), "", [p[k] for k in ks]) for p in x["pairs"]] + [("Every good price", "all", [x["every"][k] for k in ks])]
+        h += f'<div><h3>{name(m)}</h3>{U.heat(rows, ["2026", "2024 and 2025"], "Both models like it", -1, seen, label=name(m) + ", best model pairs")}</div>'
+    none = [name(m).lower() for m in PAIR_ORDER if not d["props"][m]["pairs"]]
+    return f'<div class="prs">{h}</div>' + U.heat_key(f'{d["enough"]} bets or fewer', ringed=False) + U.note((f'No pair passed on {", ".join(none[:-1])} or {none[-1]}. ' if len(none) > 1 else "") + 'Backtests, not live picks. Every model by name is on <a href="#backtests">Backtests</a>.')
 
 
 def agreement(c: Ctx) -> str:
@@ -891,8 +897,10 @@ def agreement(c: Ctx) -> str:
                 for k, t in cr["bands"].items() if t["settled"]]
         left += U.sec(f"How many of the {cr['models']} models agree", (U.forest(live, 0.35) if live else "") + U.note("$5 on paper for each good price, grouped by how many models like the side." if live else f"Starts with {esc(cr['from'].replace(', 2026', ''))}. Results show after each week's games."),
                       f"<p>Every good price is recorded, whatever the models say. A good price beats the fair price of two or more other sportsbooks. Then it is grouped by the share of the {cr['models']} models that give the side a better chance than its price needs. Many models share methods, so they are not separate opinions. Unvalidated, no orders, judged once after week 18 of 2027. {link('docs/crowd_forward_rules.md', 'Rules')}.</p>", sid="count")
-    left += U.sec("When more models agreed in past games", U.forest(crowds(Bd.backtests()["props"]), 0.35) + U.note('Backtests, not live picks. Every model by name is on <a href="#backtests">Backtests</a>.'),
-                  "<p>Props where the price beat the fair price of the other sportsbooks and every model in the group liked the side. Two thirds means at least that share of the models that had a forecast for the prop. The slow models are not counted in it: T-props-1, T-props-2, TabICLv2, tabpfn_v2, tft_v1, c1, c2, c3, c6, r_tft and r_lgbm_tft. Prices for 2024-25 carry no times, so those bets may not have been available. Under 20 bets no range is shown.</p>", sid="crowd")
+    pr = Bd.model_pairs()
+    left += U.sec("Best model pairs by prop type", pairs(pr), f'<p>Good prices where both models gave the side a better chance than its price needs. Each prop shows its five best pairs that returned over {pr["return"]:.0%} on more than {pr["enough"]} bets in 2026, weeks 5 to 15. A pair that did so in 2024 and 2025 too comes first. Passing TDs are ranked on 2024 and 2025, since no pair passed in 2026.</p>'
+                  f'<p>These are the best of {pr["models"] * (pr["models"] - 1) // 2:,} pairs in each prop, so some are there by luck, and none has been tested on new games. Many pairs made the same bets.</p>'
+                  f'<p>Anytime TD in 2026 is weeks 8 to 11 only, {pr["props"]["tds"]["every"]["2026"]["games"]} games. Prices for 2024 and 2025 carry no times, so those bets may not have been available. The props mix has forecasts from 2025 on and contains DraftKings\' own price. {link("docs/edge_audit/model_inventory.psv", "What each model is")}.</p>', sid="pairs")
     rest_ = ", ".join(sorted(Pt.LABEL.get(m, m) for m in led["market"].unique().to_list() if m not in Pt.AG_COLS))
     left += U.sec("By prop", heats, (f"<p>Other props: {esc(rest_)}.</p>" if rest_ else "") + "<p>With this many cells a few will look good by luck. Read whole rows first.</p><p>One player can be here at several lines, so the counts overstate the evidence.</p>")
     stamp = c.now.strftime("%Y-%m-%dT%H:%M:%SZ")

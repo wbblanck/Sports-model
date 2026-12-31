@@ -176,8 +176,15 @@ def table(cols: list[str], rows: list[list], left: int = 1, cap: int = 0, cls: s
 MARKS = {"pos": '<i aria-hidden="true"> ▲</i>', "neg": '<i aria-hidden="true"> ▼</i>'}
 
 
-def heat(rows: list[tuple[str, str, list[dict | None]]], cols: list[str], first: str, gcol: int, verdict, thin: str) -> str:
-    """Return by row and prop. Green is a gain, red a loss, strength follows size up to 30%. An outline means the whole range is on one side of zero."""
+def heat_key(thin: str, ringed: bool = True) -> str:
+    """The line under a return chart: its color scale and what its marks mean. One is enough under several charts of a kind."""
+    return ('<p class="nt"><span class="hs">Scroll sideways for the rest. </span><span class="key">−30%<i></i>+30%</span> Return on money staked, with the bet count under it. '
+            + ("Ringed with an arrow: the whole 95% range is on one side of break-even. " if ringed else "") + f"Dashed: {thin}, too few to read.</p>")
+
+
+def heat(rows: list[tuple[str, str, list[dict | None]]], cols: list[str], first: str, gcol: int, verdict, thin: str = "", label: str = "") -> str:
+    """Return by row and column. Green is a gain, red a loss, strength follows size up to 30%. An outline means the whole range is on one side of zero.
+    gcol: the column with a line before it, or -1. thin: what makes a square too few to read; left out, the caller puts heat_key under its last chart."""
     body = ""
     for name, cls, cells in rows:
         td = ""
@@ -190,8 +197,8 @@ def heat(rows: list[tuple[str, str, list[dict | None]]], cols: list[str], first:
             tip = f'{P.record(x["W"], x["L"])} over {x["games"]} games' + (f', 95% range {pct(x["lo"], 0)} to {pct(x["hi"], 0)}' if x["lo"] is not None else "")
             td += (f'<td class="hc {v}{g}{"" if x["roi"] >= 0 else " neg0"}" style="--h:{min(abs(x["roi"]) / .3, 1) * (0.2 if v == "thin" else 1):.2f}" title="{esc(tip)}"><b>{pct(x["roi"], 0)}</b>{MARKS.get(v, "")}<span>{x["n"]:,}</span></td>')
         body += f'<tr class="{cls}"><th scope="row">{name}</th>{td}</tr>'
-    return (f'<div class="hm tiles" tabindex="0" role="region" aria-label="{esc(first)} by prop, scrolls sideways"><table><thead><tr><th scope="col">{first}</th>' + "".join(f'<th scope="col"{" class=gc" if i == gcol else ""}>{esc(h)}</th>' for i, h in enumerate(cols))
-            + f'</tr></thead><tbody>{body}</tbody></table></div><p class="nt"><span class="hs">Scroll sideways for the rest. </span><span class="key">−30%<i></i>+30%</span> Return on money staked, with the bet count under it. Ringed with an arrow: the whole 95% range is on one side of break-even. Dashed: {thin}, too few to read.</p>')
+    return (f'<div class="hm tiles" tabindex="0" role="region" aria-label="{esc(label or first + " by prop")}, scrolls sideways"><table><thead><tr><th scope="col">{first}</th>' + "".join(f'<th scope="col"{" class=gc" if i == gcol else ""}>{esc(h)}</th>' for i, h in enumerate(cols))
+            + f'</tr></thead><tbody>{body}</tbody></table></div>' + (heat_key(thin) if thin else ""))
 
 
 def book(name: str | None) -> str:
