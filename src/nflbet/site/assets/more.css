@@ -97,6 +97,23 @@
 .ui .hm .hc.pos,.ui .hm .hc.neg{box-shadow:inset 0 0 0 2px var(--g)}
 .ui .hm .thin b{font-weight:450}
 .ui .hm .gc{border-left:10px solid var(--bg);background-clip:padding-box}
+/* return charts (ui.heat): separate tinted tiles, as on the dashboard before the redesign */
+.ui .tiles table{width:100%;border-spacing:4px}
+.ui .tiles td{min-width:62px;height:48px;border-radius:5px}
+.ui .tiles .hx{background:none;color:var(--soft)}
+.ui .tiles .hc{background:color-mix(in srgb,var(--g) calc(var(--h)*60%),var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g) 40%,var(--hair))}
+.ui .tiles .hc.pos,.ui .tiles .hc.neg{box-shadow:inset 0 0 0 2px var(--g)}
+.ui .tiles .hc.thin{box-shadow:none;outline:1px dashed var(--off);outline-offset:-1px}
+.ui .tiles .thin :is(b,span){color:var(--soft)}
+.ui .tiles td b{display:inline}
+.ui .tiles td i{font-style:normal;font-size:13px}
+.ui .tiles .gc{border-left:0;position:relative}
+.ui .tiles .gc::before{content:"";position:absolute;left:-3px;top:0;bottom:0;border-left:1px solid var(--mid)}
+.ui .prs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 0}
+.ui .prs h3{margin:0 var(--pad);font-size:16px;font-weight:650}
+.ui .prs .all th{color:var(--soft)}
+.ui .key{display:inline-flex;align-items:center;gap:8px;margin-right:8px;vertical-align:middle}
+.ui .key i{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--dn) 60%,var(--bg)),var(--band),color-mix(in srgb,var(--up) 60%,var(--bg)))}
 .ui .mg th button{text-decoration:none;font-weight:450;color:inherit;text-align:center}
 .ui .mg th[aria-sort] button{font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .ui .mg th[scope=row] a{display:block;color:var(--ink);text-decoration:underline;text-decoration-color:var(--off);text-underline-offset:3px;overflow-wrap:anywhere}
@@ -109,7 +126,11 @@
 @media(min-width:1100px){.ui #bymodel .flt label:first-child{grid-column:auto}}
 .ui .lamps{display:inline-flex;gap:3px}
 .ui .lamps i{width:20px;height:20px;display:grid;place-items:center;border-radius:3px;font-size:13px;font-weight:700;color:var(--off);background:var(--band)}
-.ui .lamps .on{background:var(--ink);color:var(--bg)}
+/* each of the five judged trackers keeps its own color; the three shown beside them are grey */
+:root{--lamp:#0b1117;--f-M:#c58af0;--f-A:#5aa2f0;--f-B:#4cc3a1;--f-T:#ee6b8b;--f-O:#f0a04b}
+:root[data-theme=light]{--lamp:#fff;--f-M:#7a3fb8;--f-A:#1f6fd0;--f-B:#0b7a5e;--f-T:#c42a55;--f-O:#a85c00}
+.ui .lamps i.on{border-radius:50%;color:var(--lamp);background:var(--soft)}
+.ui .lamps i.f-M{background:var(--f-M)}.ui .lamps i.f-A{background:var(--f-A)}.ui .lamps i.f-B{background:var(--f-B)}.ui .lamps i.f-T{background:var(--f-T)}.ui .lamps i.f-O{background:var(--f-O)}
 .ui .who{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;padding:0 var(--pad) 8px;font-size:14px;color:var(--soft)}
 .ui .who li{display:flex;align-items:center;gap:8px}
 /* recorded sides */

@@ -386,7 +386,7 @@ function retro(p) {
 /* a tracker's name in the heat map opens its rows below */
 document.addEventListener("click", e => { const b = e.target.closest("[data-pickt]"); if (!b) return; const s = $("[data-tracker]", b.closest(".pane")); s.value = b.dataset.pickt; s.dispatchEvent(new Event("change", {bubbles: true})); s.closest(".sec").scrollIntoView({behavior: calm() ? "auto" : "smooth"}); s.focus({preventScroll: true}); });
 /* a map wider than the screen fades at its edge and says that it scrolls */
-function wide(p) { $$(".hm,.tbl", p).forEach(h => { if (!h.clientWidth) return; const on = () => h.classList.toggle("cut", h.scrollWidth - h.clientWidth - h.scrollLeft > 4); on(); if (h.matches(".hm")) { let s = h.nextElementSibling; if (s.matches("button")) s = s.nextElementSibling; s.classList.toggle("far", h.scrollWidth > h.clientWidth + 4); } h.onscroll = on; }); }
+function wide(p) { $$(".hm,.tbl", p).forEach(h => { if (!h.clientWidth) return; const on = () => h.classList.toggle("cut", h.scrollWidth - h.clientWidth - h.scrollLeft > 4); on(); if (h.matches(".hm")) { let s = h.nextElementSibling; if (s && s.matches("button")) s = s.nextElementSibling; if (s) s.classList.toggle("far", h.scrollWidth > h.clientWidth + 4); } h.onscroll = on; }); }
 /* a page is shown: its strip scrolls to its name, its note goes to the top bar */
 function show(p) {
   const n = $(".mn [aria-current]", p), s = $(".mn", p), note = document.getElementById("note"); if (n && s.scrollWidth > s.clientWidth) s.scrollLeft = n.offsetLeft - 60;
