@@ -83,6 +83,14 @@ def test_only_the_newest_prices_of_a_game_count():
     assert pin.select("venue", "side").rows() == [("DraftKings", "under")]
 
 
+def test_a_newer_download_that_reaches_few_books_does_not_hide_a_price_that_still_stands():
+    first = [("p", "DraftKings", 3.5, 1.9, 1.9, 0), ("p", "Kalshi", 3.5, 1.9, 1.9, 0), ("p", "FanDuel", 3.5, 2.2, 1.7, 0)]
+    got = lambda *more: [(r["venue"], r["side"]) for r in W.prop_prices(quotes([*first, *more])).iter_rows(named=True)]  # noqa: E731
+    assert got(("p", "FanDuel", 3.5, 2.2, 1.7, 40)) == [("FanDuel", "over")]                                          # the same price again, nobody else read
+    assert got(("p", "FanDuel", 3.5, 2.0, 1.8, 40)) == []                                                             # it has changed: the others were not read again, so nobody can tell
+    assert got(("p", "DraftKings", 3.5, 2.2, 1.7, 40), ("p", "Kalshi", 3.5, 2.2, 1.7, 40), ("p", "FanDuel", 3.5, 2.2, 1.7, 40)) == []      # every book moved to it: no longer better
+
+
 def test_a_prop_matches_only_when_both_models_of_a_pair_like_it():
     b = pl.DataFrame({"market": ["rec", "rec", "pass_att"], "game_id": ["g"] * 3, "player_id": ["p", "q", "p"], "line": [3.5] * 3, "side": ["over", "under", "over"], "venue": ["FanDuel"] * 3, "be": [0.5] * 3,
                       "n_ind": [2] * 3, "moment": [T0] * 3})

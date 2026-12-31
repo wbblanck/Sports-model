@@ -4,7 +4,7 @@
 
 A list to look at (Will, 2026-12-31), made again from saved files at every run. It keeps no record, grades nothing and places nothing.
 A prop matches when, at the newest prices of its game, it has a good price by the chart's own rule (scripts/model_pairs.py) and both models of a charted pair
-give the side a better chance than that price needs. Prices older than the rest of their game's newest download are left out: that line may be gone.
+give the side a better chance than that price needs. Prop prices over two hours older (touchdowns: one hour) than their game's newest are left out: that line may be gone.
 Games that have started, and players listed out, are left out. Touchdown prices are the ones the live touchdown record reads (docs/td_forward_rules.md): data/live/parlay_td/ only,
 while the chart's past touchdown bets also used exchange quotes.
 """
@@ -30,28 +30,38 @@ from nflbet.sources import injuries as INJ
 
 OUT = ROOT / "data/live/model_pairs"
 SAME_PULL = dt.timedelta(minutes=60)                                 # one download reaches the books over some minutes
+FRESH = dt.timedelta(hours=2)                                        # a prop's price counts this long after it was read, if nothing read since differs
 GONE = ("Out", "Injured Reserve", "Suspension", "Physically Unable to Perform", "Non-Football Injury")
 UTC = pl.Datetime("us", "UTC")
 
 
-def newest(q: pl.DataFrame) -> pl.DataFrame:
-    """Each game's newest prices only: those within SAME_PULL of the last one."""
-    return q.filter(pl.col("t") >= pl.col("t").max().over("game_id") - SAME_PULL)
+def newest(q: pl.DataFrame, within: dt.timedelta) -> pl.DataFrame:
+    """Each game's newest prices only: those read within that time of the last one."""
+    return q.filter(pl.col("t") >= pl.col("t").max().over("game_id") - within)
 
 
 def prop_prices(q: pl.DataFrame) -> pl.DataFrame:
-    """The good prices at each prop's last moment, by the live record's code: two or more other venues, better than fair under all four methods, a venue one can bet at."""
-    m = FW.moments(newest(q))
+    """The good prices now, by the live record's code: two or more other venues, better than fair under all four methods, a venue one can bet at. Each line is read at its newest
+    moment with enough venues to tell, since a download can reach only some of them. If one of those venues has changed its price since, the line is left out: nobody can tell."""
+    q = newest(q, FRESH)
+    m = FW.moments(q)
     if not m.height:
         return m
-    o = FW.offers(m.filter(pl.col("moment") == pl.col("moment").max().over(C.PROP)))
-    o = o.filter(~pl.col("venue").is_in(FW.NOT_BETTABLE), pl.col("n_ind") >= 2, pl.col("edge") > 0)
+    line = [*C.PROP, "line"]
+    m = m.filter(pl.len().over(*line, "moment") >= 3)
+    m = m.filter(pl.col("moment") == pl.col("moment").max().over(line))
+    last = q.sort("t").unique([*line, "venue"], keep="last").select(*line, "venue", pl.col("over").alias("_o"), pl.col("under").alias("_u"))
+    same = ((pl.col("over") - pl.col("_o")).abs() < 1e-6) & ((pl.col("under") - pl.col("_u")).abs() < 1e-6)
+    m = m.join(last, on=[*line, "venue"], how="left").filter(same.all().over(line)).drop("_o", "_u")
+    if not m.height:
+        return m
+    o = FW.offers(m).filter(~pl.col("venue").is_in(FW.NOT_BETTABLE), pl.col("n_ind") >= 2, pl.col("edge") > 0)
     return C.pick(o.with_columns(pl.lit(None, pl.Float64).alias("p")), "PRICE ONLY").drop("p", "m_edge", strict=False)
 
 
 def td_prices(q: pl.DataFrame) -> pl.DataFrame:
     """The good yes prices of the newest download, by the touchdown test's rule with two or more other books."""
-    d = newest(q)
+    d = newest(q, SAME_PULL)
     at = d.group_by("game_id", "player_id").agg(pl.col("t").max().alias("moment"))
     o, _ = TD.price_edges(d.sort("t").unique(["game_id", "player_id", "venue"], keep="last").drop("t"))
     g = TD.pick(o.filter(pl.col("n_ind") >= 2).with_columns(pl.lit(None, pl.Float64).alias("p")), "All", "PRICE ONLY").drop("p", "m_edge", strict=False)
@@ -60,7 +70,7 @@ def td_prices(q: pl.DataFrame) -> pl.DataFrame:
 
 def with_mix(ch: pl.DataFrame, q: pl.DataFrame) -> pl.DataFrame:
     """ch and the props mix where DraftKings has the line now, as scripts/model_pairs.py makes it. ch: model, ON, chance of the over."""
-    dk = newest(q).filter(pl.col("venue") == "DraftKings").sort("t").unique(MP.ON, keep="last").select(*MP.ON, (pl.col("under") / (pl.col("over") + pl.col("under"))).alias("nv"))
+    dk = newest(q, FRESH).filter(pl.col("venue") == "DraftKings").sort("t").unique(MP.ON, keep="last").select(*MP.ON, (pl.col("under") / (pl.col("over") + pl.col("under"))).alias("nv"))
     s = dk.join(ch.filter(pl.col("model") == "game_sim_props"), on=MP.ON).filter(pl.col("market").is_in(list(ML.GROUPS)))
     mix = ML.mix(s["market"].to_numpy(), s["nv"].to_numpy(), s["chance"].to_numpy(), ML.coefs()) if s.height else np.zeros(0)
     return pl.concat([ch, s.select(pl.lit("props mix").alias("model"), *MP.ON, pl.Series("chance", mix, pl.Float64))])
