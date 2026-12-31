@@ -1,7 +1,7 @@
 {
  "season": 2026,
  "week": 17,
- "saved_utc": "2026-12-31T17:02:03+00:00",
+ "saved_utc": "2026-12-31T17:08:24+00:00",
  "beside": {
   "forecasts.parquet": "3cb21403784737d3cfbc331aa3bcca21125e7f5ccb7f85963b3916ac06ac5ea4",
   "retrained.parquet": "5886ec0525ebbbf7b0bfe816ca5865033727cb7bf9d5ba32c20f814b4deba9a0",
@@ -109,8 +109,6 @@
    "team": "NYG",
    "name": "Jameis Winston",
    "left_out": [
-    "2025 week 15",
-    "2026 week 7",
     "2026 week 9",
     "2026 week 10",
     "2026 week 11",
@@ -127,8 +125,6 @@
    "team": "PHI",
    "name": "Tanner McKee",
    "left_out": [
-    "2025 week 8",
-    "2025 week 15",
     "2025 week 16",
     "2026 week 14",
     "2026 week 15"

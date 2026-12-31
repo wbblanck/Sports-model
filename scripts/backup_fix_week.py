@@ -123,7 +123,7 @@ def sims(season: int, week: int) -> None:
     names = pl.read_parquet(W / "engine" / "players" / "all.parquet").select(pl.col("gsis_id").alias("player_id"), "display_name")
     who = start.filter(pl.col("season") == season, pl.col("week") == week).join(names, on="player_id", how="left").sort("game_id", "team")
     pct = FS.dropped(sim.pg, RULE, pw)
-    left = sim.pg.with_columns(pct.alias("_drop")).join(names, on="player_id", how="left").filter(pl.col("_drop"))
+    left = sim.pg.with_columns(pct.alias("_drop")).filter(pl.col("t") < season * 100 + week).filter(pl.col("t").rank("ordinal", descending=True).over("player_id") <= SIM.ROLL, pl.col("_drop"))   # his last 8 before the week
     (W / "backup_fix").mkdir(exist_ok=True)
     fixed.filter(pl.col("market").is_in(MARKETS)).write_parquet(W / "backup_fix" / "chances.parquet")
     (W / "backup_fix" / "starters.json").write_text(json.dumps({"starters": [r | {"changed": (r["player_id"], week) in new,

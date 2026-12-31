@@ -113,7 +113,7 @@ rebuilds "average of every quick model" with them. It writes `backupfix.parquet`
 - Not switched on: rushing, receiving and touchdown numbers, the named-player simulators, props mix v1 and v2.
 - Not tested on its own: passing and rushing yards of `player_sim_recalibrated` (no DraftKings lines for it). It is `player_sim`'s number, which passed, with a fixed correction.
 - Before it changes anything the script plays the week again without the rule and stops unless every saved chance and the page's average come back. Week 17: all 1,103,970 chances equal.
-- Week 17: ten expected starters have a game that is left out. Eight are on the page. Jameis Winston (NYG) and Tanner McKee (PHI) are not on the page for passing props at all, because
+- Week 17: ten expected starters have a game among their last eight that is left out. Eight are on the page. Jameis Winston (NYG) and Tanner McKee (PHI) are not on the page for passing props at all, because
   the page lists only quarterbacks with enough passes in their last three games.
 - After weeks 17 and 18: `backupfix_by_line.parquet` holds each chance with and without the rule. The two are compared by prop type on the error of the forecast.
   That is a description of a few quarterbacks, not a second test.
