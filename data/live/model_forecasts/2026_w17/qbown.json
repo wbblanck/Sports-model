@@ -1,0 +1,32 @@
+{
+ "season": 2026,
+ "week": 17,
+ "saved_utc": "2026-12-31T19:16:55+00:00",
+ "models": [
+  "game sim, QB's own numbers",
+  "next game sim, QB's own numbers"
+ ],
+ "games": [
+  "2026_17_BAL_CIN",
+  "2026_17_BUF_MIA",
+  "2026_17_DEN_NE",
+  "2026_17_DET_CHI",
+  "2026_17_HOU_GB",
+  "2026_17_IND_CLE",
+  "2026_17_KC_LAC",
+  "2026_17_LA_TB",
+  "2026_17_LV_ARI",
+  "2026_17_MIN_NYJ",
+  "2026_17_NO_ATL",
+  "2026_17_NYG_DAL",
+  "2026_17_PHI_SF",
+  "2026_17_PIT_TEN",
+  "2026_17_SEA_CAR",
+  "2026_17_WAS_JAX"
+ ],
+ "left_out": [
+  "Jameis Winston",
+  "Tanner McKee",
+  "Drew Allar"
+ ]
+}

@@ -475,6 +475,8 @@ HAWK = {"constant_v1": "The average for the position", "ridge_v1": "Straight-lin
 OWN = {"A-1.0": "Engine A: player roles and team rates", "B-1.1 (as run live)": "Engine B: player history, usage shares and opponent", "B-1.2": "Engine B with the usage share fixed", "B-1.2 + game forecasts": "B-1.2 plus Market Hawk's ridge_v2 game forecast",
        "R-props-1": "Straight-line fit on B-1.2's inputs", "CatBoost": "CatBoost trees on B-1.2's inputs", "T-props-1": "TabPFN. Shown here, but not in the average", "P1 projection": "Player history, usage, opponent and the game's closing line", "recalibrated projection": "P1 projection with a correction fitted on past seasons",
        "player_sim": "Simulated games per player, as in rule S1", "player_sim_recalibrated": "player_sim with a correction fitted on past seasons", "game_sim_props": "The game simulator's plays shared among players",
+       "game sim, QB's own numbers": "The play-by-play game simulator with the starter's own passing rates. Completions and interceptions only, not in the average",
+       "next game sim, QB's own numbers": "The next version of that simulator, with the same change. Completions and interceptions only, not in the average",
        "TabFM": "Google's TabFM on B-1.2's inputs. Shown here, but not in the average. Its license allows research only"}
 # models with a backtest but no forecast for the week, and those never built for player props
 SLOW = {"tabpfn_v2": "TabPFN on ridge_v3's inputs", "tft_v1": "A small transformer over the last 16 games", "c1": "Mean of ridge_v3, xgb_v3 and tabpfn_v2", "c2": "Mean of xgb_v3 and tabpfn_v2", "c3": "Mean of ridge_v3 and tabpfn_v2",
@@ -564,6 +566,8 @@ def allmodels(c: Ctx) -> str:
         who = ", ".join(f'{x["name"]} ({F.FIX.get(x["team"], x["team"])})' for x in man["backupfix"]["starters"]) or "none"
         words += (f'<p>For the quarterback expected to start, player_sim, player_sim_recalibrated and game_sim_props leave out past games where he played under half the snaps '
                   f'(this week: {esc(who)}). Only their passing attempts, completions, passing yards, and passing and rushing yards do, and the average is made with these.</p>')
+    if "qbown" in man:
+        words += f'<p>The two "QB\'s own numbers" simulators were saved {at(man["qbown"]["saved_utc"])}, with the injury list and quarterbacks ESPN had then.</p>'
     if extra_in:
         # named, so nothing is left out of the second view without saying so
         without = [m for m in (*HAWK, *SLOW, *OWN) if m in here and m not in set(extra_in["fc"]["model"].unique().to_list())]

@@ -2186,6 +2186,13 @@ def model_forecasts(folder: Path) -> tuple[pl.DataFrame, dict | None]:
         who = ["market", "game_id", "player_id", "model"]
         fc = pl.concat([fc.join(fix.select(who), on=who, how="anti"), fix])
         man = man | {"backupfix": rec}
+    if (dirs[-1] / "qbown.parquet").exists():
+        # scripts/qb_own_week.py: completions and interceptions of the two play-by-play simulators with the starter's own numbers, under their own
+        # names and outside the average
+        x = pl.read_parquet(dirs[-1] / "qbown.parquet")
+        x = x.join(fc.select("market", "game_id", "player_id").unique(), on=["market", "game_id", "player_id"], how="semi")
+        fc = pl.concat([fc, x.select(fc.columns)])
+        man = man | {"models": sorted({*man["models"], *x["model"].unique().to_list()}), "qbown": _json(dirs[-1] / "qbown.json")}
     if (dirs[-1] / "newinputs.parquet").exists():
         # scripts/newinputs_week.py: TabFM, shown with the rest, and a second view of the models with 22 more inputs, under their own names
         x, rec = pl.read_parquet(dirs[-1] / "newinputs.parquet"), _json(dirs[-1] / "newinputs.json")

@@ -116,7 +116,7 @@ def run(live: Path = Lv.LIVE) -> int:
         return 0
     started = Lv.now_utc()
     data = M.load_inputs()
-    chance, qbs = I.chances(data, season, week, started)
+    chance, qbs, own = I.chances(data, season, week, started)
     if not chance:
         print(f"interception record: no game left to start in week {week}; graded calls: {grade(live)}")
         return 0
@@ -129,10 +129,18 @@ def run(live: Path = Lv.LIVE) -> int:
     for name, new, schema in (("chances", chance, I.CHANCE_COLS), ("quotes", quotes, I.QUOTE_COLS)):
         path = home(live) / f"{name}.csv"
         pl.concat([read(path, schema), pl.DataFrame(new, schema=schema)]).write_csv(path)
+    # the extra versions only now that the judged rows and the prices are on disk: same stamp, kickoffs and prices
+    kick = {r["game_id"]: r["kickoff_utc"] for r in chance}
+    more = [{**r, "run_utc": stamp, "code": commit, "kickoff_utc": kick[r["game_id"]]} for stamp, commit in {(r["run_utc"], r["code"]) for r in chance}
+            for r in own() if r["game_id"] in kick]
+    if more:
+        path = home(live) / "chances.csv"
+        pl.concat([read(path, I.CHANCE_COLS), pl.DataFrame(more, schema=I.CHANCE_COLS)]).write_csv(path)
     n = grade(live)
-    c = I.calls(pl.DataFrame(chance, schema=I.CHANCE_COLS), pl.DataFrame(quotes, schema=I.QUOTE_COLS))
+    c = I.calls(pl.DataFrame(chance + more, schema=I.CHANCE_COLS), pl.DataFrame(quotes, schema=I.QUOTE_COLS))
     books = sorted({r["venue"] for r in quotes})
-    print(f"interception record, week {week}: {len(open_games)} games, {c.height} calls on paper, "
+    print(f"interception record, week {week}: {len(open_games)} games, {c.filter(pl.col('version').is_in(I.VERSIONS)).height} calls on paper "
+          f"and {c.filter(pl.col('version').is_in(list(I.OWN))).height} beside them with the starter's own numbers, "
           f"books: {', '.join(books) or 'none'}; graded calls so far: {n}")
     return 0
 
