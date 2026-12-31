@@ -135,6 +135,7 @@ If the drawn pages cannot be made or fail to start, the plain tables show instea
 - **What every model says** about a player: one square per model, piled up where they agree, on the player's own scale with the lowest and highest written at its ends. No boxes on boxes (Will, 2026-12-24).
 - **Lines** carry their name and last figure at their end, or their names on top on a phone. More than three lines become small charts on one scale. Wins and losses are bars, wins up and losses down.
 - **Tables** of three or more rows sort by any column; text left, figures right. Long ones show their first rows and a button for the rest.
+- **By prop** (Agreement): a heading orders the combinations by that column's return, then the reverse. Squares with enough bets come first, then dashed ones, then empty ones. The three totals stay on top, and "Flagged by" brings back the first order.
 
 ## Words
 "Cut taglines, helper text and secondary labels. If a screen needs them to make sense, fix the layout." (Will, 2026-12-24)
