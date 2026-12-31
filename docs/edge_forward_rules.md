@@ -66,3 +66,11 @@ session and committed. `python scripts/edge_forward.py record 2026` is an after-
 ## Amendment 2026-12-30 (Will approved): a short name alone no longer matches a player
 Prices are still matched to players by full name, else last name and first initial, but the second now also needs the first names to be able to be one
 person's (`nflbet.sources.ids.same_first`), so one player's price can no longer be recorded as another's.
+
+## Amendment 2026-12-31 (Will: "yes at every refresh"): the record is rebuilt at every Refresh all
+`edge_forward.py record 2026` moves from the after-week jobs to the agreement stage, so bets, closes and grades show after each run instead of once a week. No rule changes: the bets are still worked out from
+saved files only, and the run still stops if an earlier bet would change. Checked by rebuilding the record as of each of the 12 full runs from 2026-12-24 15:32 to 2026-12-31 05:05 UTC: no bet of one run was missing or different in the next.
+A bet can now show before its game starts. A sportsbook's price that first arrives in a later run with an earlier time of its own could still move a bet; that stops the job, as before.
+
+Same day, a repair: when one venue had two lines equally near the bet's line (or two prices of one line) at the same minute, which one counted as its close depended on the order the rows happened to come in, so the closing-line value
+of a few bets could differ from one rebuild to the next. Prices are now put in one fixed order first: the higher line counts, then the higher over price. This was fixed without looking at which choice gives better values.

@@ -28,7 +28,7 @@ def moments(q: pl.DataFrame) -> pl.DataFrame:
     quote per line of the last 15 minutes. Moments without two venues on one line are left out. Adds `moment`."""
     out = []
     for _, d in C.screen(q).group_by(C.PROP):
-        d = d.sort("t")
+        d = d.sort("t", maintain_order=True)
         t = d["t"].dt.epoch("s").to_numpy()
         line, venue = d["line"].to_list(), d["venue"].to_list()
         for i in np.flatnonzero(np.r_[t[1:] != t[:-1], True]):

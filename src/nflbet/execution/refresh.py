@@ -337,7 +337,8 @@ def engine_feeds(hours: str) -> list[Feed]:
 
 
 def agreement_feeds() -> list[Feed]:
-    """Stage 3 (Python 3.11): the Agreement ledger. It joins the records of the props mix, the engines, the outliers tracker
+    """Stage 3 (Python 3.11): the Agreement ledger, the week's model pairs and the three paper records (F1/F2/F4, anytime touchdown, how many models agree).
+    The ledger joins the records of the props mix, the engines, the outliers tracker
     and TabPFN, so it must run after stages 1 and 2 have committed theirs (it once ran before the engine preview and showed no
     Engine A or B sides for the new week)."""
     return [
@@ -345,6 +346,12 @@ def agreement_feeds() -> list[Feed]:
              [_py("scripts/agreement_live.py", "build")], gap=False),
         Feed("model_pairs", "This week's props that match a charted model pair (reads saved prices and forecasts)", "Agreement",
              [_py("scripts/pairs_week.py", "2026")], gap=False),
+        Feed("edge_forward", "Paper record of prop rules F1, F2 and F4: new bets, closes, grades", "Backtests",
+             [_py("scripts/edge_forward.py", "record", "2026")], gap=False),
+        Feed("td_forward", "Paper record of the anytime touchdown rule: new bets, grades", "Backtests",
+             [_py("scripts/td_forward.py", "record", "2026")], gap=False),
+        Feed("crowd_forward", "Paper record of how many models agree: new sides, closes, grades", "Agreement",
+             [_py("scripts/crowd_forward.py", "record", "2026")], gap=False),
     ]
 
 

@@ -90,7 +90,7 @@ def prices(season: int, sched: pl.DataFrame, players: pl.DataFrame, saved: list)
     ok, _ = TM.match(q.select("game_id", "nkey", "player").unique(["game_id", "nkey"]), pool, players)
     q = q.join(ok.select("game_id", "nkey", "player_id"), on=["game_id", "nkey"], how="inner").join(players.select(pl.col("gsis_id").alias("player_id"), "display_name").unique("player_id"), on="player_id", how="left")
     same = pl.col("nkey").str.slice(0, 2) == pl.col("display_name").map_elements(lambda n: norm_name(n)[:2], return_dtype=pl.Utf8)      # Jermar is not Justin Jefferson
-    return q.filter(same).select(*FW.C.PROP, "venue", "line", "over", "under", "t").unique()
+    return q.filter(same).select(*FW.C.PROP, "venue", "line", "over", "under", "t").unique().sort(*FW.C.PROP, "venue", "t", "line", "over", "under")      # a fixed order: ties in the closing price must fall the same way every run
 
 
 def finished(sched: pl.DataFrame, season: int) -> set:
@@ -183,7 +183,7 @@ def record(season: int) -> int:
         return 0
     now = dt.datetime.now(dt.timezone.utc)
     b = FW.closing(b, q, kick, FW.Moves(np.load(SHAPES)))
-    b = b.with_columns([pl.when(pl.col("game_id").replace_strict(kick) <= now).then(pl.col(c)).alias(c) for c in ("clv", *[f"close_{m}" for m in FW.C.METHODS])])
+    b = b.with_columns([pl.when(pl.col("game_id").replace_strict(kick) <= now).then(pl.col(c)).alias(c) for c in ("clv", "clv_all", "clv_pinnacle", "close_utc", *[f"close_{m}" for m in FW.C.METHODS])])
     b = grade(b, season, sched, players).join(players.select(pl.col("gsis_id").alias("player_id"), pl.col("display_name").alias("player")).unique("player_id"), on="player_id", how="left")
     b = b.with_columns(pl.col("moment", "forecast_utc", "close_utc").dt.strftime("%Y-%m-%dT%H:%M:%SZ"), pl.selectors.float().round(6)).sort("season", "week", "game_id", "player_id", "market", "rule")
     f = HOME / f"bets_{season}.csv"
