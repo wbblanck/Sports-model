@@ -428,7 +428,8 @@ def report() -> None:
     ALL = "the 43 together"
     e = errors(pl.concat([d, avg.with_columns(pl.lit(ALL).alias("model")).select(COLS), g, knows, high, pl.read_parquet(LO / "chances_sim.parquet").select(COLS)]))
     e.write_parquet(LO / "errors.parquet")
-    b, out = "simple guess", {"checks": {"3 guess against itself": against(e, b, b, "pass_att"), "4 knows": {m: against(e, "knows", b, m) for m in MARKETS}, "4 twenty too high": against(e, "20 too high", b, "pass_att")}, "props": {}}
+    b = "simple guess"
+    out = {"checks": {"3 guess against itself": against(e, b, b, "pass_att"), "4 knows": {m: against(e, "knows", b, m) for m in MARKETS}, "4 twenty too high": against(e, "20 too high", b, "pass_att")}, "props": {}}
     assert out["checks"]["3 guess against itself"]["diff"] == 0 and all(v["high"] < 0 for v in out["checks"]["4 knows"].values()) and out["checks"]["4 twenty too high"]["low"] > 0
     for m in MARKETS:
         r = {"the 43 together against the simple guess": against(e, ALL, b, m)}
