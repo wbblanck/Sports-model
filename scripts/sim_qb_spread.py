@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -24,7 +25,7 @@ from nflbet.gamesim import next_version as NV, package as PK, players as PL, pro
 from nflbet.gamesim.teams import FRANCHISE
 
 SEASONS = [2024, 2025]
-SIMS = 4000
+SIMS = 2000
 BT = config.ROOT / "data" / "backtests"
 MARKETS = ["pass_yds", "pass_cmp", "pass_att", "pass_int"]
 C = float(json.loads((BT / "gamesim_players_c.json").read_text())["chosen"])
@@ -211,8 +212,15 @@ def check(cache):
 
 # ------------------------------------------------------------------------------------------- run and report
 
-def run(cache, ftn_dir, csv, lines_dir, out_dir):
+VARIANTS = ["older, named", "older, named, own", "older, named, loose", "older, named, noqb", "older, named, int_own",
+            "older, split", "next, split",
+            "next, named", "next, named, own", "next, named, loose", "next, named, noqb", "next, named, int_own"]
+
+
+def run(cache, ftn_dir, csv, lines_dir, out_dir, *which):
+    """Runs the named variants (all of VARIANTS by default) and writes one file each, so several processes can share the work."""
     out_dir = Path(out_dir)
+    which = list(which) or VARIANTS
     S = GPL.setup(cache, SEASONS)
     qbs = passers(S)
     ints, base_int = int_rates(S)
@@ -224,39 +232,34 @@ def run(cache, ftn_dir, csv, lines_dir, out_dir):
         key = (r["season"], r["week"], r["player_id"])
         if key in named:
             want.setdefault(key, {})[r["market"]] = r["line"]
-    lines.write_parquet(out_dir / "qb_lines.parquet")
-    keep = Keep(want)
+    lines.write_parquet(out_dir / f"qb_lines_{os.getpid()}.tmp")
+    os.replace(out_dir / f"qb_lines_{os.getpid()}.tmp", out_dir / "qb_lines.parquet")
     print(f"{len(want)} quarterback-games with a line and a named passer", flush=True)
-
-    def save():
-        pl.DataFrame(keep.rows, infer_schema_length=None).write_parquet(out_dir / "qb_forecasts.parquet")
-
-    pbp = pl.concat([pl.read_parquet(f"{cache}/pbp_{s}.parquet") for s in range(2015, max(SEASONS) + 1)], how="diagonal_relaxed")
-    T = json.loads((BT / "gamesim_league.json").read_text())
-    k = S["k"]
-    loose = TM.factors(TM.game_stats(pbp, T), k["league"], k["h"], 0.001, k["r"])
-    allg = S["games"]
-    run_old(S, keep, "older, named", S["fac"], S["shift"], qbs)
-    run_old(S, keep, "older, named, own", swap(S["fac"], allg, qbs, S, "own"), S["shift"], qbs)
-    run_old(S, keep, "older, named, loose", loose, S["shift"], qbs)
-    run_old(S, keep, "older, named, noqb", S["fac"], None, qbs)
-    run_old(S, keep, "older, named, int_own", swap(S["fac"], allg, qbs, S, "int_own", ints, base_int), S["shift"], qbs)
-    save()
-    run_split(S, keep, "older, split", G.game_volumes(cache, SEASONS), ints)
-    run_split(S, keep, "next, split", V2.next_volumes(cache, ftn_dir, csv, SEASONS, 10000, 101), ints)
-    save()
-    games, build, qb, pa = next_inputs(cache, ftn_dir, csv)
-    inp = build()
-    run_next(S, keep, "next, named", games, inp, pa, qb, qbs)
-    save()
-    run_next(S, keep, "next, named, own", games, inp, pa, qb, qbs, "own")
-    save()
-    run_next(S, keep, "next, named, loose", games, build(loose=True), pa, qb, qbs)
-    save()
-    run_next(S, keep, "next, named, noqb", games, inp, pa, {}, qbs)
-    save()
-    run_next(S, keep, "next, named, int_own", games, inp, pa, qb, qbs, "int_own", ints, base_int)
-    save()
+    allg, k = S["games"], S["k"]
+    nxt = None
+    for v in which:
+        keep = Keep(want)
+        sim, kind, *rest = v.split(", ")
+        how = rest[0] if rest else None
+        if kind == "split":
+            vol = G.game_volumes(cache, SEASONS) if sim == "older" else V2.next_volumes(cache, ftn_dir, csv, SEASONS, 10000, 101)
+            run_split(S, keep, v, vol, ints)
+        elif sim == "older":
+            fac, shift = S["fac"], S["shift"]
+            if how in ("own", "int_own"):
+                fac = swap(fac, allg, qbs, S, how, ints, base_int)
+            elif how == "loose":
+                pbp = pl.concat([pl.read_parquet(f"{cache}/pbp_{s}.parquet") for s in range(2015, max(SEASONS) + 1)], how="diagonal_relaxed")
+                fac = TM.factors(TM.game_stats(pbp, json.loads((BT / "gamesim_league.json").read_text())), k["league"], k["h"], 0.001, k["r"])
+            elif how == "noqb":
+                shift = None
+            run_old(S, keep, v, fac, shift, qbs)
+        else:
+            nxt = nxt or next_inputs(cache, ftn_dir, csv)
+            games, build, qb, pa = nxt
+            run_next(S, keep, v, games, build(loose=how == "loose"), pa, {} if how == "noqb" else qb, qbs,
+                     how if how in ("own", "int_own") else None, ints, base_int)
+        pl.DataFrame(keep.rows, infer_schema_length=None).write_parquet(out_dir / f"qb_fc_{v.replace(', ', '_')}.parquet")
 
 
 def actuals():
@@ -272,9 +275,11 @@ def corr(a, b):
 
 def report(out_dir):
     out_dir = Path(out_dir)
-    f = pl.read_parquet(out_dir / "qb_forecasts.parquet")
-    lines = pl.read_parquet(out_dir / "qb_lines.parquet").select("season", "week", "player_id", "market", "line", "p_over")
-    act = actuals().unpivot(index=["season", "week", "player_id"], variable_name="market", value_name="actual")
+    files = [out_dir / f"qb_fc_{v.replace(', ', '_')}.parquet" for v in VARIANTS]
+    cast = [pl.col("season").cast(pl.Int64), pl.col("week").cast(pl.Int64)]
+    f = pl.concat([pl.read_parquet(p).with_columns(cast) for p in files], how="vertical_relaxed")
+    lines = pl.read_parquet(out_dir / "qb_lines.parquet").select(*cast, "player_id", "market", "line", "p_over")
+    act = actuals().with_columns(cast).unpivot(index=["season", "week", "player_id"], variable_name="market", value_name="actual")
     d = f.join(lines, on=["season", "week", "player_id", "market"]).join(act, on=["season", "week", "player_id", "market"])
     res = {"spread": [], "ratios": [], "int": []}
     for (ver, m), g in d.sort("version", "market", "season", "week", "player_id").group_by("version", "market", maintain_order=True):
@@ -309,5 +314,76 @@ def report(out_dir):
     print(res["int_calls_older"], res["int_calls_next"])
 
 
+def slope(x, y):
+    return float(np.cov(x, y, bias=True)[0, 1] / np.var(x))
+
+
+def extra(out_dir):
+    """Added after the first report was read (not in the declaration): slopes, lean by line size, where the level comes
+    from, and whose throws the team's recent history is."""
+    out_dir = Path(out_dir)
+    cast = [pl.col("season").cast(pl.Int64), pl.col("week").cast(pl.Int64)]
+    files = [out_dir / f"qb_fc_{v.replace(', ', '_')}.parquet" for v in VARIANTS]
+    f = pl.concat([pl.read_parquet(p).with_columns(cast) for p in files], how="vertical_relaxed")
+    lines = pl.read_parquet(out_dir / "qb_lines.parquet").select(*cast, "player_id", "market", "line", "p_over")
+    act = actuals().with_columns(cast)
+    d = f.join(lines, on=["season", "week", "player_id", "market"]).join(
+        act.unpivot(index=["season", "week", "player_id"], variable_name="market", value_name="actual"), on=["season", "week", "player_id", "market"])
+    d = d.sort("version", "market", "season", "week", "player_id")
+    res = {"pass_yds": [], "line_thirds": [], "int_history": []}
+    y = d.filter(pl.col("market") == "pass_yds")
+    cuts = np.quantile(y.filter(pl.col("version") == "older, named")["line"].to_numpy(), [1 / 3, 2 / 3])
+    for (ver,), g in y.group_by("version", maintain_order=True):
+        mean, line, a, p = (g[c].to_numpy().astype(float) for c in ("mean", "line", "actual", "p"))
+        row = {"version": ver, "sim_yards_per_line_yard": slope(line, mean), "real_yards_per_sim_yard": slope(mean, a),
+               "real_yards_per_line_yard": slope(line, a)}
+        for s in SEASONS:
+            m = g["season"].to_numpy() == s
+            row[f"sd_{s}"], row[f"corr_line_{s}"] = float(mean[m].std()), corr(mean[m], line[m])
+        res["pass_yds"].append(row)
+        t = np.searchsorted(cuts, line, side="right")
+        for i, name in enumerate(("low", "middle", "high")):
+            m = t == i
+            res["line_thirds"].append({"version": ver, "lines": name, "n": int(m.sum()), "line": line[m].mean(), "sim": mean[m].mean(),
+                                       "real": a[m].mean(), "p_over": p[m].mean()})
+    # team throws in the same quarterback-games, and the share of the team's previous 8 games' throws that were this passer's
+    import nflreadpy as nfl
+    st = nfl.load_player_stats(seasons=[2023, *SEASONS]).filter(pl.col("season_type") == "REG", pl.col("attempts") > 0) \
+        .with_columns((pl.col("season").cast(pl.Int64) * 100 + pl.col("week")).alias("t"), pl.col("team").replace(TM.FRANCHISE))
+    team = st.group_by("team", "t").agg(pl.col("attempts").sum().alias("team_att")).sort("team", "t")
+    hist = {}
+    for tm, t, pid, att in st.select("team", "t", "player_id", "attempts").iter_rows():
+        hist.setdefault(tm, {}).setdefault(t, {})[pid] = att
+    g = y.filter(pl.col("version") == "older, named")
+    who = g.join(st.select(*cast, "player_id", "team", "t"), on=["season", "week", "player_id"]).join(team, on=["team", "t"])
+    share = {}
+    for s, w, pid, tm, t in who.select("season", "week", "player_id", "team", "t").iter_rows():
+        prev = sorted(x for x in hist[tm] if x < t)[-8:]
+        tot = sum(sum(hist[tm][x].values()) for x in prev)
+        share[(s, w, pid)] = sum(hist[tm][x].get(pid, 0) for x in prev) / tot
+    sv = np.array(list(share.values()))
+    res["level"] = {"n": who.height, "team_attempts_real": float(who["team_att"].mean()),
+                    "passer_attempts_real": float(g["actual"].len() and d.filter(pl.col("version") == "older, named", pl.col("market") == "pass_att")["actual"].mean()),
+                    "older_sim_attempts": float(d.filter(pl.col("version") == "older, named", pl.col("market") == "pass_att")["mean"].mean()),
+                    "next_sim_attempts": float(d.filter(pl.col("version") == "next, named", pl.col("market") == "pass_att")["mean"].mean())}
+    res["history"] = {"quarterback_games": int(len(sv)), "under_half_his": int((sv < 0.5).sum()), "90pct_or_more_his": int((sv >= 0.9).sum())}
+    for v in ("older, named", "next, named"):
+        g = d.filter(pl.col("version") == v, pl.col("market") == "pass_int")
+        keys = list(zip(g["season"], g["week"], g["player_id"]))
+        sh = np.array([share.get(k, np.nan) for k in keys])
+        p, dk = g["p"].to_numpy(), g["p_over"].to_numpy()
+        called = (p >= 0.6) | (p <= 0.4)
+        res["int_history"].append({"version": v, "calls_60": int(called.sum()), "under_half_his": int((called & (sh < 0.5)).sum()),
+                                   "90pct_or_more_his": int((called & (sh >= 0.9)).sum()), "no_share": int((called & np.isnan(sh)).sum()),
+                                   "p_sd": float(p.std()), "dk_sd": float(dk.std())})
+    (out_dir / "extra.json").write_text(json.dumps(res, indent=1) + "\n")
+    with pl.Config(tbl_rows=100, tbl_cols=20, tbl_width_chars=220, float_precision=3, tbl_hide_dataframe_shape=True):
+        for k_ in ("pass_yds", "line_thirds", "int_history"):
+            print(k_)
+            print(pl.DataFrame(res[k_]))
+    print("level", res["level"])
+    print("history", res["history"])
+
+
 if __name__ == "__main__":
-    {"check": check, "run": run, "report": report}[sys.argv[1]](*sys.argv[2:])
+    {"check": check, "run": run, "report": report, "extra": extra}[sys.argv[1]](*sys.argv[2:])
