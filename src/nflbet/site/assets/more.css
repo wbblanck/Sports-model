@@ -300,3 +300,19 @@ html:not(.js) .eight :is(.flt,.vw,.un>button),.fallback .eight .un>button{displa
 @media (max-width:639px){.ui .rgs th.l{width:35%}.ui .rgs .few th.l{width:30%}.ui .rgs th:not(.l),.ui .rgs td{padding-left:0}.ui .rgs th:last-child{width:62px}.ui .rgs .feet th:last-child{width:104px}}
 .ui .rgs .all>*{font-weight:600}
 @media (min-width:1000px){.ui .rgs:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.ui .rgs section+section{margin-top:0}}
+/* Props mix, an earlier week: one closed block a game */
+.ui #mix-week .sh label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.ui #mix-week .sh select{appearance:auto;height:40px;padding:0 8px;border:0;border-radius:4px;background:var(--band);color:var(--ink);font:600 14px "Hanken Grotesk"}
+.ui [data-total]{padding:8px var(--pad)}
+.ui [data-total] b.u{color:var(--up)}
+.ui [data-total] b.d{color:var(--dn)}
+.ui .wg{border-top:1px solid var(--hair)}
+.ui .wg>summary{list-style:none;cursor:pointer;grid-template-columns:44px minmax(0,1fr) 76px 16px}
+.ui .wg>summary::-webkit-details-marker{display:none}
+.ui .wg>summary:hover,.ui .wg[open]>summary{background:var(--band)}
+.ui .wg>summary .two2{width:44px}
+.ui .wg>summary .p,.ui .wg>summary .e{grid-column:3}
+.ui .wg>summary .go{grid-column:4;grid-row:1/3;align-self:center;color:var(--soft);display:flex}
+.ui .wg>summary .go svg{width:16px;height:16px}
+.ui .wg[open]>summary .go svg{transform:rotate(90deg)}
+@media(min-width:1100px){.ui .wg>summary{grid-template-columns:44px minmax(0,1fr) 72px 72px 16px}.ui .wg>summary .p{justify-content:flex-end}.ui .wg>summary .go{grid-column:auto!important;grid-row:auto!important}}
