@@ -129,3 +129,22 @@ test used only two seasons and could not see it. It now uses four, fails on the 
 The first run had been scored (data/backtests/qb_rates_results_void_first_run.json; void). So the rerun of the choice, the runs,
 the power figures and the score is a **second scoring**, by code that now does what the rules say. Nothing in the rules,
 the choice list, the grid, the pass rule or the seasons changes. Drop reasons are also now counted as the rules describe them.
+
+## Addendum 2 (2026-12-31 UTC): after the fix, before the second scoring
+Addendum 1's choice table and power figures came from the faulty code. These replace them.
+
+**Chosen on 2022-2023:** interceptions, his interception-worthy rate (pulled m 3200); completions, half his and half the team's
+(pull 400; pulled m 200); yards per completion, half and half (pull 100; pulled m 100); sacks, three quarters his (pull 200;
+pulled m 0); scrambles, corrected for who threw (pull 100; pulled m 0).
+
+**Games:** 1,329 scored of 1,474; 52 listed starters threw no pass, 51 starters have too little history, 42 opponents of 43 of
+those have no game to simulate.
+
+**Power**, chance each prop type passes, older / next version:
+
+| If the truth is | Interceptions | Passing yards | Completions | All three |
+|---|---|---|---|---|
+| The fixed copy | 84% / 84% | 98% / 97% | 99% / 98% | 82% / 80% |
+| Three parts fixed, one part pulled control | 69% / 68% | 84% / 81% | 86% / 86% | 52% / 49% |
+| Half and half | 47% / 48% | 47% / 48% | 49% / 48% | 14% / 14% |
+| The pulled control | 13% / 12% | 1% / 2% | 2% / 1% | 0% / 0% |
