@@ -6,10 +6,11 @@
                                                                                              ("Refresh all" runs it once a week, scripts/after_week.py, job pair_picks)
 
 Descriptive: the pairs were chosen on weeks 5 to 15, so those weeks and the later ones are never added together, and nothing is judged here. A later week's picks are the good
-prices of the live agreement record (data/live/crowd_forward/bets_2026.csv, its own results) that both models of a pair like, by the forecasts saved for the week; touchdowns
-are priced and settled as in scripts/grid_week.py. The props mix uses DraftKings' newest price at or before the pick. Voids are left out, as on the chart.
+prices of the live agreement record (data/live/crowd_forward/bets_2026.csv, its own results) that both models of a pair like, by the forecasts saved before the pick; the ones made
+again after the games are named under `rebuilt`. Touchdowns are priced and settled as in scripts/grid_week.py. The props mix uses DraftKings' price of the two hours before the pick. Voids are left out, as on the chart.
 """
 import datetime as dt
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -23,6 +24,7 @@ import edge_td_test as TD
 import grid_bets as GB
 import grid_week as GW
 import model_pairs as MP
+import pairs_week as W
 from nflbet.audit import core as C
 from nflbet.config import ROOT
 from nflbet.gamesim import mix_live as ML
@@ -93,12 +95,41 @@ def past(audit: Path, tabfm: Path, td: Path) -> int:
 
 
 def with_mix(b: pl.DataFrame, ch: pl.DataFrame, q: pl.DataFrame) -> pl.DataFrame:
-    """ch and the props mix at each pick's line, from DraftKings' newest price at or before the pick's moment. No such price, no mix."""
-    dk = q.filter(pl.col("venue") == "DraftKings").select(*MP.ON, "t", "over", "under").join(b.select(*MP.ON, "moment"), on=MP.ON).filter(pl.col("t") <= pl.col("moment"))
+    """ch and the props mix at each pick's line, from DraftKings' newest price of the two hours up to the pick's moment. No such price, no mix."""
+    dk = q.filter(pl.col("venue") == "DraftKings").select(*MP.ON, "t", "over", "under").join(b.select(*MP.ON, "moment"), on=MP.ON).filter(pl.col("t") <= pl.col("moment"), pl.col("t") >= pl.col("moment") - W.FRESH)
     dk = dk.sort("t").unique(MP.ON, keep="last").select(*MP.ON, (pl.col("under") / (pl.col("over") + pl.col("under"))).alias("nv"))
     s = dk.join(ch.filter(pl.col("model") == "game_sim_props"), on=MP.ON).filter(pl.col("market").is_in(list(ML.GROUPS)))
     mix = ML.mix(s["market"].to_numpy(), s["nv"].to_numpy(), s["chance"].to_numpy(), ML.coefs()) if s.height else np.zeros(0)
     return pl.concat([ch, s.select(pl.lit("props mix").alias("model"), *MP.ON, pl.Series("chance", mix, pl.Float64))])
+
+
+def quick(b: pl.DataFrame, season: int, wk: int) -> tuple[pl.DataFrame, dict, list]:
+    """(chances, {prop: the models with a forecast of it that week}, files used): for each pick the saved forecast the agreement record used for it, never a newer one."""
+    out, have, used = [], {}, []
+    for m in sorted((CF.HOME / f"{season}_w{wk:02d}").glob("manifest_*.json")):
+        man, p = json.loads(m.read_text()), m.with_name(m.name.replace("manifest_", "chances_").replace(".json", ".parquet"))
+        assert hashlib.sha256(p.read_bytes()).hexdigest() == man["sha256"], f"{p.name} is not the file its manifest describes"
+        mine = b.filter(pl.col("forecast_utc") == dt.datetime.fromisoformat(man["saved_utc"]).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        named = json.loads((ROOT / man["from"].replace("chances_", "manifest_").replace(".parquet", ".json")).read_text())["models"]
+        d = GW.long(pl.read_parquet(p), named)
+        for (x,), g in d.group_by("market"):
+            have.setdefault(x, set()).update(g["model"])
+        d = d.join(mine.select(MP.ON), on=MP.ON, how="semi")
+        out.append(d.select("model", *MP.ON, pl.col("p").cast(pl.Float64).alias("chance")))
+        used.append(str(m.relative_to(ROOT)))
+    ch = pl.concat(out)
+    assert ch.join(b.select(MP.ON).unique(), on=MP.ON, how="semi").select(MP.ON).unique().height == b.height, "a pick's forecast file is missing"
+    return ch, have, used
+
+
+def in_time(ch: pl.DataFrame, b: pl.DataFrame, saved: dict) -> pl.DataFrame:
+    """ch without the chances of a model whose file was saved after the pick. saved: model -> when its file was saved; the rebuilt ones are not in it, they carry their own label."""
+    at = pl.DataFrame({"model": list(saved), "_at": list(saved.values())}, schema={"model": pl.Utf8, "_at": W.UTC})
+    j = ch.join(b.select(*MP.ON, "moment"), on=MP.ON, how="inner").join(at, on="model", how="left")
+    late = j.filter(pl.col("_at") > pl.col("moment"))
+    if late.height:
+        print(f"::warning::{late.select(MP.ON).unique().height} picks came before the forecasts of {', '.join(sorted(late['model'].unique()))} were saved, so those models do not count there")
+    return j.filter(pl.col("_at").is_null() | (pl.col("_at") <= pl.col("moment"))).select(ch.columns)
 
 
 def absent(pairs: dict, have: dict) -> dict:
@@ -118,19 +149,22 @@ def week(season: int, wk: int) -> int:
     games = set(sched.filter(pl.col("week") == wk)["game_id"])
     if left := sorted(games - set(json.loads(CF.CLOSED.read_text()))):
         raise SystemExit(f"the agreement record has not graded {', '.join(left)}")
-    (ch, _), _, used = GW.saved_chances(season, wk)
-    later, rebuilt, more_used = GW.later_chances(season, wk)
-    ch = pl.concat([ch.select("model", *MP.ON, pl.col("p").cast(pl.Float64).alias("chance"))] + ([later.select("model", *MP.ON, pl.col("p").alias("chance"))] if later is not None else []))
     b = pl.read_csv(CF.HOME / f"bets_{season}.csv", infer_schema_length=None).filter(pl.col("rule") == "good", pl.col("week") == wk).with_columns(pl.col("moment").str.to_datetime("%Y-%m-%dT%H:%M:%SZ", time_zone="UTC", time_unit="us"))
     assert b["result"].null_count() == 0, "a pick of a finished game has no result"
+    ch, have, used = quick(b, season, wk)
+    later, rebuilt, more_used = GW.later_chances(season, wk)
+    if later is not None:
+        for (x,), g in later.group_by("market"):
+            have.setdefault(x, set()).update(g["model"])
+        saved = {x: dt.datetime.fromisoformat(json.loads((ROOT / f).with_suffix(".json").read_text())["saved_utc"]) for f in more_used for x in pl.read_parquet_schema(ROOT / f) if x not in rebuilt}
+        ch = pl.concat([ch, in_time(later.select("model", *MP.ON, pl.col("p").alias("chance")), b, saved)])
     q = EF.prices(season, sched, players, CF.forecasts(season)).filter(pl.col("week") == wk)
     ch = with_mix(b, ch, q)
-    have = {m: set(d["model"]) for (m,), d in ch.group_by("market")}
+    for m in ML.GROUPS:
+        have.setdefault(m, set()).add("props mix")
     rows = picks(b, ch, MP.ON, {m: p for m, p in pairs.items() if m != "tds"})
     td, made, td_used = GW.td_chances(season, wk)
-    if td_used:
-        if later is not None:
-            td = pl.concat([td, later.filter(pl.col("market") == "tds", pl.col("line") == 0.5, pl.col("game_id").is_in(list(made))).select(td.columns)])
+    if td_used:                                                        # the charted touchdown pairs need none of the later files
         have["tds"] = set(td["model"])
         tq = GW.td_prices(season, wk, sched, players, made)
         if tq.height:

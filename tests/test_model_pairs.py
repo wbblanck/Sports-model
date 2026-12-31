@@ -141,7 +141,7 @@ def test_the_props_mix_never_reads_a_price_later_than_the_pick():
     b = pl.DataFrame({"market": ["rec"], "game_id": ["2026_17_A_B"], "player_id": ["p"], "line": [3.5], "moment": [T0]}, schema_overrides={"moment": pl.Datetime("us", "UTC")})
     ch = pl.DataFrame({"model": ["game_sim_props"], "market": ["rec"], "game_id": ["2026_17_A_B"], "player_id": ["p"], "line": [3.5], "chance": [.5]})
     mix = lambda *q: G.with_mix(b, ch, quotes([("p", "DraftKings", 3.5, *x) for x in q])).filter(pl.col("model") == "props mix")["chance"].to_list()  # noqa: E731
-    assert mix((1.5, 2.5, -10)) == mix((1.5, 2.5, -10), (2.5, 1.5, 5)) != mix((2.5, 1.5, -10)) and mix((1.5, 2.5, 5)) == []
+    assert mix((1.5, 2.5, -10)) == mix((1.5, 2.5, -10), (2.5, 1.5, 5)) != mix((2.5, 1.5, -10)) and mix((1.5, 2.5, 5)) == [] == mix((1.5, 2.5, -121))
 
 
 def test_the_chart_weeks_picks_add_up_to_the_chart():
@@ -183,3 +183,10 @@ def test_a_list_made_for_other_pairs_is_not_shown(tmp_path):
     f = tmp_path / "data/backtests/model_pairs_picks.json"
     f.write_text(f.read_text().replace('"elo_v1"', '"other"'))
     assert Bd.pair_picks(tmp_path) == []
+
+
+def test_a_forecast_saved_after_the_pick_does_not_count():
+    b = pl.DataFrame({"market": ["rec"], "game_id": ["g"], "player_id": ["p"], "line": [3.5], "moment": [T0]}, schema_overrides={"moment": pl.Datetime("us", "UTC")})
+    ch = pl.DataFrame({"model": ["early", "late", "rebuilt"], "market": ["rec"] * 3, "game_id": ["g"] * 3, "player_id": ["p"] * 3, "line": [3.5] * 3, "chance": [.6] * 3})
+    hour = dt.timedelta(hours=1)
+    assert sorted(G.in_time(ch, b, {"early": T0 - hour, "late": T0 + hour})["model"]) == ["early", "rebuilt"]
