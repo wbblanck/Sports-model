@@ -149,6 +149,14 @@ def sides(d: pl.DataFrame, over: np.ndarray, p0: np.ndarray, p1: np.ndarray) -> 
                 "log_loss_change": w.ratio(ll(p1) - ll(p0), np.ones(len(a)))}
 
 
+def moved_line(o: pl.DataFrame, col: str) -> pl.DataFrame:
+    """As f1, with the other books' lines moved to the bet's line by the audit's table (edge_x). Added after the first scoring, because two other
+    books almost never post the same yardage line; reported only."""
+    p = pl.when(pl.col("side") == "under").then(1 - pl.col(col)).otherwise(pl.col(col))
+    q = o.filter("bettable", pl.col("nx") >= 2, pl.col("edge_x") > 0, pl.col(col).is_not_nan(), p > pl.col("be"))
+    return q.sort(["edge_x", "venue", "side", "line"], descending=[True, False, False, False]).unique(K, keep="first", maintain_order=True)
+
+
 def f1(o: pl.DataFrame, col: str) -> pl.DataFrame:
     """Rule F1's bets: a price better than the other books' fair price on all four methods, two or more of them, and the model above break-even."""
     fair = ["fair_proportional", "fair_additive", "fair_power", "fair_shin"]
@@ -246,6 +254,7 @@ def score() -> None:
                     q = o.join(keys.with_columns(pl.Series("_a", a), pl.Series("_b", b)), on=[*K, "line"], how="left", maintain_order="left").with_columns(
                         pl.col("_a").fill_null(float("nan")), pl.col("_b").fill_null(float("nan")))
                     v["price_and_model"] = {"without": settle(f1(q, "_a"), y), "with": settle(f1(q, "_b"), y)}
+                    v["moved_line"] = {"without": settle(moved_line(q, "_a"), y), "with": settle(moved_line(q, "_b"), y)}
                 r[way][n] = v
         models = [n for n in pairs if not n.startswith("average")]
         base = {n: at_dk(d, keys, pairs[n][0]) for n in (*models, AVERAGE)}
@@ -253,8 +262,8 @@ def score() -> None:
         for s in shuffles:                                             # way 1 with rows moved between players, weights fitted again
             z = shift(d, s, m, weights(m, train, s))
             gain = {n: np.nanmean(np.where(np.isfinite(p), ((sig(logit(p) + z) > 0.5) == over).astype(float) - ((p > 0.5) == over), np.nan)) for n, p in base.items() if n != MIX}
-            avg.append(100 * gain.pop(AVERAGE))
-            ups.append(sum(v > 0 for v in gain.values()))
+            avg.append(float(100 * gain.pop(AVERAGE)))
+            ups.append(int(sum(v > 0 for v in gain.values())))
         r["way 1 shuffled"] = {"models": len(models) - 1, "models_up": ups, "average_change": avg}
         r["weights"] = {str(t): {"b": w[t][0].tolist(), "se": w[t][1].tolist()} for t in w}
         res[m] = r
@@ -264,7 +273,7 @@ def score() -> None:
     for i, (m, way, n) in enumerate(sorted(rows, key=lambda k: res[k[0]][k[1]][k[2]]["p"])):
         floor = max(floor, min(1.0, (len(rows) - i) * res[m][way][n]["p"]))
         res[m][way][n]["p_holm"] = floor
-    (OUT / "props_coverage.json").write_text(json.dumps(res, indent=1))
+    (OUT / "props_coverage.json").write_text(json.dumps(res, indent=1, default=float))
 
 
 if __name__ == "__main__":

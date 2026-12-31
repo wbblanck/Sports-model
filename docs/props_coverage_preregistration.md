@@ -65,3 +65,8 @@ new sack column. The labels leave out every sack and scramble of 2018-2022 (0% l
 1e-16; the ridge code divided by that spread and its 2023 forecasts came out in the billions, which spoiled the spread used for 2024 and 2025.
 The coverage inputs are now rounded to ten decimals, and every refit with real or shuffled columns was run again. A first fix, inside the scaling
 step and with a wrong explanation (an old input), had no effect and was taken out. Only forecasts and pick counts had been looked at.
+
+## Amendment 2, 2026-12-31 (after the first scoring; reported rows only)
+Rule F1 needs two other books on the same line, which gave no receiving yards or passing yards bets. A second good-price view was added in
+which the other books' lines are moved to the bet's line with the edge audit's table (`moved_line`). It decides nothing. The deciding rows did
+not change. The fresh reviewer also ran five more shuffles of way 2.
