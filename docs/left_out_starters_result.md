@@ -54,4 +54,4 @@ average, which leaves the three simulators out. Everyone else's forecasts from t
 
 **XGBoost version:** the page's week 17 files (`retrained.parquet`, `depthfix.parquet`) were made with XGBoost 3.5.0 for all models. The tests of 34 of them used 3.4.1, and
 their past misses, which set the spread, still come from 3.4.1. On the 52 other passers it moves the average by 0.07 attempts, 0.04 completions and 0.56 yards on average, at
-most 0.32, 0.17 and 2.8. Winston's and McKee's numbers use 3.4.1. The other passers' rows are left as published. The two weekly scripts now stop on the wrong version.
+most 0.32, 0.17 and 2.8. Winston's and McKee's numbers use 3.4.1. The other passers' rows were made again with 3.4.1 later that day (docs/mh_training.md). The two weekly scripts now stop on the wrong version.
