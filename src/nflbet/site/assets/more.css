@@ -83,6 +83,15 @@
 .ui .hm th button{display:block;width:100%;min-height:40px;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:var(--off);text-underline-offset:3px}
 .ui .hm th button span{display:block;font-size:13px;font-weight:450;color:var(--soft)}
 .ui .hm th[scope=row]>span:not(.lamps){display:block;font-size:13px;font-weight:450;color:var(--soft)}
+.ui .hm.rank thead th button{display:block;width:100%;min-height:40px;font-weight:450;text-align:center;text-decoration:none;color:inherit}
+.ui .hm.rank thead th:first-child button{text-align:left}
+.ui .hm.rank thead th button::after{content:"";display:inline-block;margin-left:3px;vertical-align:2px;border:4px solid transparent;border-top-color:var(--off);border-bottom:0}
+.ui .hm.rank thead th:first-child button::after{content:none}
+.ui .hm.rank thead th[aria-sort] button{color:var(--ink);font-weight:600}
+.ui .hm.rank thead th[aria-sort] button::after{border-top-color:currentColor}
+.ui .hm.rank thead th[aria-sort=ascending] button::after{border:4px solid transparent;border-bottom-color:currentColor;border-top:0}
+@media(max-width:639px){.ui .hm.rank thead th button{min-height:44px}}
+.ui .hm.rank tbody+tbody::before{content:"";display:table-row;height:12px}
 .ui :is(.hm,.tbl).cut{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent)}
 .ui .tbl.cut{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 .ui .hs{display:none}
