@@ -38,21 +38,23 @@ def load(work: Path) -> tuple[dict, dict]:
 
 def scored_keys(D: dict, runs: dict) -> tuple[list, dict]:
     """Team-games scored by every version of both simulators, and why the rest were dropped."""
-    have = set.intersection(*[set(v["qb"]) for v in runs.values()])
-    games = D["games"].iter_rows(named=True)
-    drops, keys = {"no passer row or game not simulated": 0, "threw no pass": 0}, []
     from qb_rates_test import FRAN
-    for g in games:
+
+    have = set.intersection(*[set(v["qb"]) for v in runs.values()])
+    drops = {"threw no pass": 0, "starter has too little history": 0, "opponent has no quarterback to simulate": 0}
+    keys = []
+    for g in D["games"].iter_rows(named=True):
         for t in (g["home_team"], g["away_team"]):
             key = (g["season"], g["week"], FRAN.get(t, t))
-            if key not in have:
-                drops["no passer row or game not simulated"] += 1
-                continue
             a = D["actual"].get((D["starter"][key], key[0], key[1]))
             if a is None or a["pass_att"] < 1:
                 drops["threw no pass"] += 1
-                continue
-            keys.append(key)
+            elif key in have:
+                keys.append(key)
+            elif D["ros"].get(key, {}).get("qb") != D["starter"][key]:
+                drops["starter has too little history"] += 1
+            else:
+                drops["opponent has no quarterback to simulate"] += 1
     return keys, drops
 
 

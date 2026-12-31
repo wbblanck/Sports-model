@@ -169,10 +169,8 @@ def compose(gs: pl.DataFrame, pg: pl.DataFrame, lg: dict, h: float, k: float, r:
                 out[(row["game_id"], row["team"])] = pre[row["team"]]
             for row in g.iter_rows(named=True):
                 hist.setdefault(row["team"], []).append(row)
-        prior = {}
-        for t in hist:
-            end = est(t)
-            prior[t] = {f: (r * (link(f, end[f][0]) - link(f, lg[f])), end[f][2]) for f in QB_RATES}
+        ends = {t: est(t) for t in hist}                  # every season-end number reads last season's, so finish them first
+        prior = {t: {f: (r * (link(f, end[f][0]) - link(f, lg[f])), end[f][2]) for f in QB_RATES} for t, end in ends.items()}
     return out
 
 

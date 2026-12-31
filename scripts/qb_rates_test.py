@@ -51,6 +51,9 @@ def context(cache: str, ftn_dir: str, last: int) -> dict:
     fac = TM.factors(gs, lg, kk["h"], kk["k"], kk["r"])
     pg = Q.passer_games(pbp)
     comp = Q.compose(gs, pg, lg, kk["h"], kk["k"], kk["r"])
+    for row in fac.iter_rows(named=True):                     # U must be the simulator's own team number, every team-game
+        cell = comp[(row["game_id"], row["team"])]
+        assert all(abs(Q.link(f, cell[f][0]) - Q.link(f, lg[f]) - row["o" + f]) < 1e-9 for f in Q.QB_RATES), row["game_id"]
     ps = Q.Passers(pg, Q.iw_games(pbp.filter(pl.col("season") >= 2022), ftn), lg)
     qg = P.qb_games(pbp)
     qbd = P.qb_delta(sched, qg, P.QBRater(qg, kk["personnel"]["replacement"]))

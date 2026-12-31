@@ -43,7 +43,7 @@ def test_low_history_prior():
 
 
 def test_team_number_matches_factors_and_sole_passer_is_the_composition():
-    pg = pg_rows([(s, w, "A", "x", 30 + w, w % 2) for s in (2021, 2022) for w in range(1, 6)])
+    pg = pg_rows([(s, w, "A", "x", 30 + w, w % 2) for s in (2019, 2020, 2021, 2022) for w in range(1, 6)])
     gs = gs_of(pg)
     comp = Q.compose(gs, pg, LG, 8.0, 8.0, 0.7)
     full = {**LG, "ypr": 4.0, "ypr_n": 25.0}

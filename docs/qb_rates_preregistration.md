@@ -119,3 +119,13 @@ Chance fixed against today also clears the first Holm step (0.05/6), older versi
 54% when the fixed copy is the truth; 43%, 15%, 15% for three to one.
 
 Each made-up game is drawn on its own, so shared week effects are missing and these figures are on the generous side.
+
+## Amendment 1 (2026-12-31 UTC): a code bug; the rules above are unchanged
+A fresh reviewer found that `qb_rates.compose` cleared last season's carry-over before working out each season's end values, so
+U was not the simulator's own team number (up to 0.23 in log-odds) and C, R - U and both controls were off with it. The unit
+test used only two seasons and could not see it. It now uses four, fails on the old code, and the run itself checks U against
+`teams.factors` for every team-game.
+
+The first run had been scored (data/backtests/qb_rates_results_void_first_run.json; void). So the rerun of the choice, the runs,
+the power figures and the score is a **second scoring**, by code that now does what the rules say. Nothing in the rules,
+the choice list, the grid, the pass rule or the seasons changes. Drop reasons are also now counted as the rules describe them.
