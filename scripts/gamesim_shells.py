@@ -40,6 +40,12 @@ def pbp_of(cache, seasons):
     return pl.concat([pl.read_parquet(f"{cache}/pbp_{s}.parquet") for s in seasons], how="diagonal_relaxed")
 
 
+def ftn_of(ftn_dir, seasons):
+    """FTN charting; the pull time is dropped because its type differs between seasons."""
+    return pl.concat([pl.read_parquet(f"{ftn_dir}/ftn_charting_{s}.parquet").drop("date_pulled", strict=False) for s in seasons],
+                     how="diagonal_relaxed")
+
+
 def positions(cache) -> dict:
     p = pl.read_parquet(f"{cache}/players.parquet").select("gsis_id", "position").drop_nulls()
     return {a: ("RB" if b in ("RB", "FB", "HB") else "TE" if b == "TE" else "WR") for a, b in p.iter_rows()}
@@ -270,7 +276,7 @@ def games(cache, ftn_dir, season, seed, sims):
     st = SH.states(ledger(cache, range(2022, season + 1)), weeks_of([season]))
     cov = team_shifts(pairs(g), st, setting())
     print(f"{season}: {g.height} games, {sum(any(v.values()) for v in cov.values())} of {len(cov)} offenses have a shift", flush=True)
-    ftn = pl.concat([pl.read_parquet(f"{ftn_dir}/ftn_charting_{s}.parquet") for s in range(2022, season + 1)], how="diagonal_relaxed")
+    ftn = ftn_of(ftn_dir, range(2022, season + 1))
     run_games(cache, g, pbp_of(cache, range(2015, season + 1)), ftn, cov, season - 1, seed, sims).write_parquet(
         f"{cache}/shells_games_{season}_{seed}.parquet")
 
@@ -339,8 +345,7 @@ def table(cache, ftn_dir, seed, sims):
         "spread_line", "total_line").sort("week", "game_id")
     prs = pairs(g)
     cov = team_shifts(prs, st, s, SH.table_mix(t, s.GT))
-    ftn = pl.concat([pl.read_parquet(f"{ftn_dir}/ftn_charting_{y}.parquet") for y in range(2022, 2027)], how="diagonal_relaxed") \
-        .filter((pl.col("season") < 2026) | (pl.col("week") <= LAST_2026))
+    ftn = ftn_of(ftn_dir, range(2022, 2027)).filter((pl.col("season") < 2026) | (pl.col("week") <= LAST_2026))
     run_games(cache, g, pbp, ftn, cov, 2025, seed, sims).write_parquet(f"{cache}/shells_table_games_{seed}.parquet")
 
     live = config.ROOT / "data" / "live"
