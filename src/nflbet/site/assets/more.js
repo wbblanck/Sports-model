@@ -293,25 +293,25 @@ function grid(p) {
   const v = Object.fromEntries(ctls(p).map(c => [c.k, c.get()])), acc = v.show === "acc";
   ["yrs", "ver"].forEach(k => { $(`[data-sel=${k}]`, p).parentNode.hidden = acc; });
   const src = acc ? G.accuracy : G.views[`${v.show}|${v.yrs}`][v.ver], cols = (acc ? G.acc : G.money).filter(k => Object.values(src).some(r => r[k])), by = cols.includes(f._by) ? f._by : acc ? "rec_yds" : "all";
-  const later = !acc && v.yrs === "later";
-  const other = acc ? null : G.views[`${v.show}|${v.yrs === "2026" ? "2025" : "2026"}`][v.ver], then = v.yrs === "2026" ? "2024 and 2025" : "2026, weeks 5 to 15";
+  const later = !acc && v.yrs === "later", season = !acc && v.yrs === "season", since = later || season;
+  const other = acc ? null : G.views[`${v.show}|${v.yrs === "2026" || season ? "2025" : "2026"}`][v.ver], then = v.yrs === "2026" || season ? "2024 and 2025" : "2026, weeks 5 to 15";
   const key = [v.show, v.yrs, v.ver, by, f._up, f._all].join(); if (f._k === key) return; f._k = key;
   const thin = c => !acc && c[4] === 2, mark = c => acc ? c[2] : c[4], signed = (x, d) => sgn(x, d, "%");
   /* readable squares first, then thin ones, then none: a few lucky bets never top the list */
   const at = m => { const c = src[m][by]; return !c ? [3, 0] : [thin(c) ? (c[1] < 30 ? 2 : 1) : 0, (f._up ? 1 : -1) * c[0]]; };
   const order = a => a.sort((x, y) => { const [i, j] = at(x), [k, l] = at(y); return i - k || j - l || x.localeCompare(y); });
   const names = Object.keys(src), solo = order(names.filter(m => !G.together.includes(m))), many = order(names.filter(m => G.together.includes(m)));
-  const after = m => (w => w ? `Week ${w.join(" and ")} forecasts were made after the games` : "")(later && G.later.rebuilt[m]);
+  const after = m => (w => w ? `Week ${w.join(" and ")} forecasts were made after the games` : "")(since && G.later.rebuilt[m]);
   const said = (m, c, k) => [m + ", " + G.cols[k], ...(acc ? [`Error ${Math.abs(c[0]).toFixed(1)}% ${c[0] < 0 ? "larger" : "smaller"} than the simple forecast's`, `${c[1].toLocaleString("en-US")} player games`]
     : [`${signed(c[0], 1)} on ${c[1].toLocaleString("en-US")} bets, ${c[2]} won and ${c[3]} lost`, c.length > 5 ? `95% range ${signed(c[5], 0)} to ${signed(c[6], 0)}` : later ? "No range from so few weeks" : "Too few to read",
-      (o => o ? `${then}: ${signed(o[0], 1)} on ${o[1].toLocaleString("en-US")} bets` : `${then}: no bets`)((other[m] || {})[k]), ...(later && after(m) ? [`${after(m)}, from what was known before the games`] : [])])];
+      (o => o ? `${then}: ${signed(o[0], 1)} on ${o[1].toLocaleString("en-US")} bets` : `${then}: no bets`)((other[m] || {})[k]), ...(since && after(m) ? [`${after(m)}, from what was known before the games`] : [])])];
   f.textContent = "";
   const hm = f.appendChild(el("div", {class: "hm mg", tabindex: "0", role: "region", "aria-label": "Every model by prop, scrolls sideways"})), t = hm.appendChild(el("table")), head = t.appendChild(el("thead")).appendChild(el("tr"));
   head.appendChild(el("th", {scope: "col"}, "Model"));
   cols.forEach(k => { const h = head.appendChild(el("th", {scope: "col"})), b = h.appendChild(el("button", {type: "button"}, G.cols[k])); if (k === by) h.setAttribute("aria-sort", f._up ? "ascending" : "descending"); b.onclick = () => { f._up = k === by && !f._up; f._by = k; const x = hm.scrollLeft; grid(p); const n = $(".mg", f); n.scrollLeft = x; $$("thead button", n)[cols.indexOf(k)].focus({preventScroll: true}); }; });
   const row = (body, m) => {
     const tr = body.appendChild(el("tr")), th = tr.appendChild(el("th", {scope: "row"})), now = G.now[m];
-    th.appendChild(now ? el("a", {href: "#allmodels/m-" + encodeURIComponent(now)}, m) : el("span", {class: "m"}, m)); if (G.what[m]) th.title = G.what[m]; if (acc && G.knew.includes(m)) th.appendChild(el("span", {}, "Knew who played")); if (later && G.later.rebuilt[m]) th.appendChild(el("span", {}, `Week ${G.later.rebuilt[m].join(" and ")} rebuilt`));
+    th.appendChild(now ? el("a", {href: "#allmodels/m-" + encodeURIComponent(now)}, m) : el("span", {class: "m"}, m)); if (G.what[m]) th.title = G.what[m]; if (acc && G.knew.includes(m)) th.appendChild(el("span", {}, "Knew who played")); if (since && G.later.rebuilt[m]) th.appendChild(el("span", {}, `Week ${G.later.rebuilt[m].join(" and ")} rebuilt`));
     cols.forEach(k => {
       const c = src[m][k]; if (!c) { tr.appendChild(el("td", {class: "hx"})); return; }
       const td = tr.appendChild(el("td", {class: "hc " + (thin(c) ? "thin" : mark(c) === 1 ? "pos" : mark(c) === -1 ? "neg" : "flat") + (c[0] < 0 ? " neg0" : ""), style: `--h:${(Math.min(Math.abs(c[0]) / (acc ? 15 : 30), 1) * (thin(c) ? .2 : 1)).toFixed(2)}`}));
@@ -332,6 +332,7 @@ function grid(p) {
   const none = acc ? G.untested : G.unpriced;
   if (later) f.appendChild(el("p", {class: "nt"}, `${Object.keys(G.later.rebuilt).length ? "Models marked rebuilt made that week's forecasts after the games, from what was known before them; the rest made them before the games. All miss" : "The models made these forecasts before the games, so they miss"} later injury news that prices may have had. No square is marked above or below break-even: there are too few weeks for a range. A prop with no column had no bet. Anytime TD has no mixed version.${G.later.no_td.length ? ` No anytime TD figures for week ${G.later.no_td.join(", ")}.` : ""}${G.later.missing.length ? ` No ${G.later.label.replace("2026, ", "")} figures for ${G.later.missing.join("; ")}.` : ""}${Object.entries(G.later.short).map(([m, w]) => ` ${m} has week ${w.join(" and ")} only.`).join("")} Market Hawk models are the versions from before the December 24 retraining.`));
   else f.appendChild(el("p", {class: "nt"}, `${up.length} of ${cells.length.toLocaleString("en-US")} squares ${acc ? "are clearly better than the simple forecast" : "are clearly above break-even"} and ${down.length} ${acc ? "clearly worse" : "clearly below"}. ${none.length ? (acc ? "No accuracy score: " : "No price test: ") + none.join("; ") + ". " : ""}Market Hawk models are the versions from before the December 24 retraining.`));
+  if (season) f.appendChild(el("p", {class: "nt"}, `${Object.keys(G.later.rebuilt).length ? "Models marked rebuilt made that week's forecasts after the games, from what was known before them. " : ""}Forecasts after week 15 miss later injury news that prices may have had. Anytime TD has no mixed version.${G.later.no_td.length ? ` No anytime TD figures for week ${G.later.no_td.join(", ")}.` : ""}${G.later.missing.length ? ` Weeks 5 to 15 only: ${G.later.missing.join("; ")}.` : ""}${Object.entries(G.later.short).map(([m, w]) => ` After week 15, ${m} has week ${w.join(" and ")} only.`).join("")}`));
   if (!acc && up.length) {
     const d = f.appendChild(el("details", {class: "dd"})); if (f._open) d.open = true; d.ontoggle = () => { f._open = d.open; };
     d.appendChild(el("summary")).appendChild(el("span", {}, `The ${up.length === 1 ? "one square" : up.length + " squares"} clearly above break-even`));

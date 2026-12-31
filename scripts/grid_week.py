@@ -85,7 +85,7 @@ KEY = ["game_id", "player_id", "market", "line", "side"]
 
 
 def made_rows(b: pl.DataFrame, group: str, version: str, model: str) -> pl.DataFrame:
-    return b.select(pl.lit(group).alias("group"), pl.lit(version).alias("version"), pl.lit(model).alias("model"), "season", "week", *KEY, "result")
+    return b.select(pl.lit(group).alias("group"), pl.lit(version).alias("version"), pl.lit(model).alias("model"), "season", "week", *KEY, "result", *[c for c in ("profit",) if c in b.columns])
 
 
 def packed(x: pl.DataFrame, names: dict) -> tuple[pl.DataFrame, pl.DataFrame]:
