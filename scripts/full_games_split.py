@@ -404,5 +404,13 @@ def report(out):
             print(pl.DataFrame(v) if isinstance(v, list) else json.dumps(v))
 
 
+def done(a: list[str]) -> bool:
+    """A finished piece is not run again."""
+    name = {"volumes": lambda: f"vol_{a[1]}_{a[2]}.npz", "named": lambda: f"rows_{a[1]}_named_{a[2]}.parquet"}.get(a[0])
+    return bool(name) and (Path(a[-1]) / name()).exists()
+
+
 if __name__ == "__main__":
+    if done(sys.argv[1:]):
+        sys.exit(0)
     {"selftest": selftest, "volumes": volumes, "alone": alone, "split": split, "named": named, "report": report}[sys.argv[1]](*sys.argv[2:])
