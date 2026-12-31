@@ -67,3 +67,54 @@ a positive completion shift raises the simulated completion rate.
 ## Not covered
 Engine A, Engine B, TabPFN, the ridge models, the Market Hawk game models (its own coverage matchup test on 2019-2024 found no
 gain), and the simulator's in-between versions (step C, the package alone).
+
+# Amendment 1 (2026-12-31, before any 2024-25 result)
+
+Will was shown a check of which coverage numbers repeat between the odd and even games of 2022-23
+(`docs/gamesim_shells_repeat.txt`) and a changed procedure, and said "Sure". 2024-25 has not been scored. This replaces "The layer",
+"Settings" and "Test" above. The data, the weights over time, the known-answer rule, the 2026 table look and the list of what is not
+covered stand.
+
+**Why.** Defense mix repeats (0.68 to 0.88). Which receivers are targeted against a group of coverages repeats some (0.17 to 0.18 with the
+position average removed; 0.11 for seven types). Offense EPA against each of the seven types did not show a repeat (0.01, 95% about -0.09 to 0.11).
+
+## Two pieces, judged separately
+**Coverage groups:** man or zone; deep middle closed (Cover 0, 1, 3) or open (2-man, 2, 4, 6); or three groups (man, Cover 3, two-deep zone).
+One grouping per piece, chosen on 2022-23.
+
+**Everything is compared with what was expected**, which takes out the situation, the quarterback and the opponent:
+- a defense's use of a group against the league's use in the same down-and-distance situations that season;
+- a receiver's targets against a group compared with his own share of targets in the same game, allowing for how his position is used in
+  each down-and-distance situation. Catches and yards per catch the same way, from his own rates in that game;
+- an offense's completions, sacks, interceptions and yards per completion compared with its own rates in the same game and the league's in the
+  same situations.
+
+**Piece P, who gets the ball.** Each receiver's ratio against each group over his previous 16 games is pulled toward his position's league
+ratio (earlier games only). The defense's expected mix turns the ratios into one multiplier on his target share, and, if they are kept, on his
+catch rate and yards per catch. The team's totals stay where they were.
+**Piece T, the team nudge.** The offense's ratios, pulled toward 1, become a shift on its completion, sack and interception odds and
+yards per completion.
+
+## Settings, 2022-23 only
+Grouping, strength of the pull (including "position only"), and whether the catch and yards parts are kept: best score at predicting 2022-23
+plays. If leaving a whole piece out scores best, its best setting still goes forward. Every setting tried is saved in
+`data/backtests/gamesim_shells_k.json`.
+
+## Test, once, on 2024-25
+| Piece | Step 1: predicts the plays | Step 2: improves the simulator (same games, same random numbers) |
+|---|---|---|
+| P | log loss of who was targeted and whether he caught it, starting from the player engine's own shares | **B**: log loss on DraftKings props, player engine |
+| T | log loss of completion, sack and interception, starting from the simulator's own team numbers | **A**: margin error plus total error, current simulator |
+
+**Reading.** A piece is accepted for a later version only if steps 1 and 2 are each more likely to help than hurt (chance above 50%, weeks
+resampled). The difference, the chance, the 95% range and the sample are given for each. Two-sided p with Holm over A and B is a footnote.
+Something that does nothing would pass one step about half the time; needing both lowers that, and the report says so. If changing the random
+seed flips the sign of step 2, the report says the simulator cannot tell. Nothing is switched on without Will's word.
+
+**Also reported, not judged:** props with both pieces; piece P in the layer behind the Props mix tracker (`props.simulate_row_vol`, older
+simulator's team volumes); each prop market and season; margin and total separately; piece T in the older simulator with its quarterback
+and injury layer.
+
+A freeze file, committed before 2024-25 is scored, records the settings, the number of simulations and seeds, and the smallest difference
+A can find 80% of the time (2022-23 per-game spread). There are no 2022-23 DraftKings lines in the file B uses, so B's comes from the interval
+published for the man/zone test.
