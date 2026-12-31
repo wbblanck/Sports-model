@@ -11,7 +11,7 @@ import json
 from nflbet.props import bestprice as Bp
 
 VENUE = {"DraftKings": "DK", "FanDuel": "FD", "Novig": "NV", "Kalshi": "KA", "Polymarket US": "PM", "ProphetX": "PX", "BettorEdge": "BE",
-         "BetRivers": "BR", "BetMGM": "MGM", "Caesars": "CZR", "Hard Rock": "HR", "Sleeper": "SL", "Underdog": "UD", "PrizePicks": "PP"}
+         "Bovada": "BOV", "BetRivers": "BR", "BetMGM": "MGM", "Caesars": "CZR", "Hard Rock": "HR", "Sleeper": "SL", "Underdog": "UD", "PrizePicks": "PP"}
 GLYPH = {"W": "✓", "L": "✗", "P": "–", "void": "∅"}
 WORD = {"W": "Won", "L": "Lost", "P": "Push", "void": "Void"}
 REPO = "https://github.com/wbblanck/Sports-model/blob/main/"

@@ -206,7 +206,7 @@ def book(name: str | None) -> str:
     n = str(name or "").replace(" (ParlayAPI)", "").replace("Draft Kings", "DraftKings")
     if n in ("DraftKings", "FanDuel", "Novig", "Kalshi", "Polymarket US"):
         return f'<i class="bl {n.replace(" ", "")}" role="img" aria-label="{n}" title="{n}"></i>'
-    return f'<span class="s">{esc(P.VENUE.get(n, n))}</span>' if n else ""
+    return f'<span class="s" title="{esc(n)}">{esc(P.VENUE.get(n, n))}</span>' if n else ""
 
 
 def face(c, pid: str | None, team: str | None) -> str:
