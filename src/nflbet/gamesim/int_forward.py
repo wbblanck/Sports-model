@@ -13,7 +13,7 @@ import polars as pl
 from nflbet import config
 from nflbet.engine import contracts as K, quotes as Q, registry
 from nflbet.gamesim import engine as E, mix_live as ML, mix_v2 as M, next_version as NV, package as PK, personnel as PE, players as PL
-from nflbet.gamesim import replays as RP, run as R, starters as ST
+from nflbet.gamesim import qb_own as QO, replays as RP, run as R, starters as ST
 from nflbet.quant.odds import implied
 from nflbet.sources import venues as V
 from nflbet.sources.ids import TEAM_FIX, TEAMS, game_key, norm_name
@@ -21,7 +21,8 @@ from nflbet.sources.ids import TEAM_FIX, TEAMS, game_key, norm_name
 BT = config.ROOT / "data" / "backtests"
 FIRST, LAST = (2026, 17), (2028, 18)                     # first week recorded; the last one before the judgement
 SIMS, LEVEL = 10_000, 0.60
-VERSIONS = ("old_named", "next_named")
+VERSIONS = ("old_named", "next_named")                  # the two that are judged
+OWN = {"old_own": "old_named", "next_own": "next_named"}   # each with the starter's own numbers (qb_own.py): recorded, never judged
 MARKETS = ("player_interceptions_thrown", "player_interceptions", "player_passing_interceptions", "prophetx_player_interceptions_thrown")
 BOOKS = ("draftkings", "fanduel", "betmgm", "betrivers", "caesars", "hardrock", "prophetx")      # ParlayAPI's names
 EXCHANGE = "novig"                                       # read from Novig's own saved books, with its fee
@@ -61,8 +62,9 @@ def lineups(data: dict, season: int, week: int, report: pl.DataFrame, todo: pl.D
     return RP.lineups(season, week, {**data, "inj": report}, todo, starting=starting)
 
 
-def old_named(data, season, week, sched, report, games, todo, ros) -> dict:
-    """{game_id: interceptions thrown, (games simulated, home/away)} from the older game simulator with a named player on every play."""
+def old_named(data, season, week, sched, report, games, todo, ros, shift=None) -> dict:
+    """{game_id: {"int", "cmp": (games simulated, home/away)}} from the older game simulator with a named player on every play.
+    `shift` replaces its own injury and new-starter shift."""
     k = json.loads((BT / "gamesim_constants.json").read_text())
     T = json.loads((BT / "gamesim_league.json").read_text())
     pbp = data["pbp"]
@@ -74,16 +76,17 @@ def old_named(data, season, week, sched, report, games, todo, ros) -> dict:
     inp = PE.inputs(qbd, inj, sched).filter(pl.col("game_id").is_in(games["game_id"].implode()))
     c = float(json.loads((BT / "gamesim_players_c.json").read_text())["chosen"])
     g, res, _, _, _ = PL.simulate(todo.select("season", "week", "game_id", "home_team", "away_team", "neutral"), fac, E.Tables(T), kicks, xps,
-                                  k["hfa"], ros, SIMS, c, seed=505 + week, shift=PE.shifts(inp, k["personnel"]["coefs"]))
-    return {gid: x["int"].copy() for gid, x in zip(g["game_id"].to_list(), res)}
+                                  k["hfa"], ros, SIMS, c, seed=505 + week,
+                                  shift=PE.shifts(inp, k["personnel"]["coefs"]) if shift is None else shift)
+    return {gid: {m: x[m].copy() for m in ("int", "cmp")} for gid, x in zip(g["game_id"].to_list(), res)}
 
 
-def next_named(data, season, week, sched, report, games, todo, ros) -> dict:
+def next_named(data, season, week, sched, report, games, todo, ros, shift=None) -> dict:
     """The same from the next version, run as its backtest was: the player is chosen inside each play."""
     pbp = data["pbp"]
     inp = PK.build(pbp, season - 1, data["zv"], upcoming=games)
     pa = NV.play_action_shift(pbp.filter(pl.col("season") >= NV.BASE[0]), data["ftn"], upcoming=games)
-    qb = NV.qb_injury_shift(pbp, sched, report, data["snaps"], data["players"])
+    qb = NV.qb_injury_shift(pbp, sched, report, data["snaps"], data["players"]) if shift is None else shift
     c = float(json.loads((BT / "gamesim_players_c.json").read_text())["chosen"])
     out = {}
     for i, gid in enumerate(games["game_id"].to_list()):
@@ -93,22 +96,26 @@ def next_named(data, season, week, sched, report, games, todo, ros) -> dict:
         r = g.row(0, named=True)
         roster = PL.draw([(ros[(season, week, r["home_team"])], ros[(season, week, r["away_team"])])], SIMS, c, np.random.default_rng(303 + i))
         NV.simulate(g, inp, pa, qb, sims=SIMS, seed=303 + i, roster=roster)
-        out[gid] = roster["out"]["int"].copy()
+        out[gid] = {m: roster["out"][m].copy() for m in ("int", "cmp")}
     return out
 
 
-def chances(data: dict, season: int, week: int, now: dt.datetime) -> tuple[list[dict], dict]:
-    """(one row per version and starting quarterback in each game not yet started, without run_utc and code; {qb_id: (game_id, names)})."""
+def chances(data: dict, season: int, week: int, now: dt.datetime) -> tuple:
+    """(one row per judged version and starting quarterback in each game not yet started, without run_utc and code; {qb_id: (game_id,
+    names)}; a function giving the same rows of the OWN versions). The caller saves the judged rows before it calls that function, so
+    the extra versions can never cost the judged record a run."""
     sched, report, games, todo, kick, starting = slate(data, season, week, now)
     if not todo.height:
-        return [], {}
+        return [], {}, lambda: []
     lu = lineups(data, season, week, report, todo, starting)
     ros = {(season, week, t): v["roster"] for t, v in lu.items()}
     display = dict(data["players"].select("gsis_id", "display_name").drop_nulls().iter_rows())
-    rows, qbs = [], {}
     runs = {"old_named": old_named, "next_named": next_named}
-    for version in VERSIONS:
-        res = runs[version](data, season, week, sched, report, games, todo, ros)
+    args = (data, season, week, sched, report, games, todo, ros)
+    qbs: dict = {}
+
+    def rows(version: str, res: dict) -> list[dict]:
+        out = []
         for r in todo.iter_rows(named=True):
             gid = r["game_id"]
             if gid not in res:
@@ -118,10 +125,22 @@ def chances(data: dict, season: int, week: int, now: dt.datetime) -> tuple[list[
                 name = display.get(qb) or lu[team]["names"][0][0]
                 qbs[qb] = (gid, {norm_name(name), norm_name(lu[team]["names"][0][0])}, game_key(TEAM_FIX.get(r["away_team"], r["away_team"]),
                                                                                                   TEAM_FIX.get(r["home_team"], r["home_team"])), team)
-                x = res[gid][:, side]
-                rows.append({"season": season, "week": week, "version": version, "game_id": gid, "kickoff_utc": stamp(kick[gid]), "team": team,
-                             "qb_id": qb, "qb": name, **{f"p{n}": round(float((x >= n).mean()), 4) for n in (1, 2, 3)}})
-    return rows, qbs
+                x = res[gid]["int"][:, side]
+                out.append({"season": season, "week": week, "version": version, "game_id": gid, "kickoff_utc": stamp(kick[gid]), "team": team,
+                            "qb_id": qb, "qb": name, **{f"p{n}": round(float((x >= n).mean()), 4) for n in (1, 2, 3)}})
+        return out
+
+    def own() -> list[dict]:
+        out: list = []
+        try:
+            shift = QO.shift(data, season, week, sched, report, games)
+            for version, base in OWN.items():
+                out += rows(version, runs[base](*args, shift=shift))
+        except Exception as e:  # noqa: BLE001  an extra: said, never raised
+            print(f"::warning::interception record: the versions with the starter's own numbers were not finished ({type(e).__name__}: {e})")
+        return out
+
+    return [x for v in VERSIONS for x in rows(v, runs[v](*args))], qbs, own
 
 
 # ------------------------------------------------------------------------------------------- prices
@@ -273,7 +292,7 @@ def graded(c: pl.DataFrame, stats: pl.DataFrame, snaps: pl.DataFrame) -> pl.Data
 
 
 def judge(results: pl.DataFrame) -> dict:
-    """{version: numbers and pass/fail}. Return per unit at the best price over calls that were not void; one-sided p from resampling whole weeks;
+    """{judged version: numbers and pass/fail}. Return per unit at the best price over calls that were not void; one-sided p from resampling whole weeks;
     Holm over the two versions."""
     out = {}
     for v in VERSIONS:

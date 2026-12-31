@@ -87,6 +87,22 @@ The call, the 60% level, the books, the run that counts and the judgement do not
 row saves the commit it was made from. A change to either simulator that moves its interception chances needs an amendment
 here, saying how the judgement treats it, before it reaches `main`.
 
+## Amendment 1 (2026-12-31): the same two with the starter's own numbers, recorded beside them
+Made after the record's first run (2026-12-31 16:59 UTC, week 17) and before any recorded game had started.
+
+- **Two more versions, `old_own` and `next_own`:** the older game simulator and the next version, with the same games,
+  seeds, players, prices, call and counting run. The one difference is the offense shift: for the five passing rates the
+  new-starter adjustment is taken out and the listed starter's own numbers are put in, as frozen in
+  [qb_rates_results.md](qb_rates_results.md) (`data/backtests/qb_rates_choice.json`, code `gamesim/qb_own.py`).
+- **Never judged.** The judgement below stays on `old_named` and `next_named`, with Holm over those two. The new versions
+  are reported beside them.
+- **Why:** that test passed neither simulator. Interceptions on their own leaned better with the change (more likely to
+  help than not: 74 and 56 chances in 100), which was seen after looking, so these calls are the new sample for it.
+- **Order:** the two judged versions are simulated, priced and saved first. The new ones run after that and take the same
+  run stamp and prices.
+- **Start:** the first run after this reaches `main`. If a new version fails in a run, the judged ones are already saved, and
+  the new one keeps its call from its last finished run. Compare versions on rows that share a `run_utc`.
+
 ## Files
 `data/live/int_forward/`: `chances.csv` (every starting quarterback's chances, each run), `quotes.csv` (every price used),
 `novig/` (Novig's books as read), `calls.csv` (worked out from the first two, with results). `data/live/parlay_int/`:
