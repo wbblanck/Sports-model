@@ -60,7 +60,8 @@ Hand cases; a game's own plays never enter its row; a planted coverage effect is
 columns against the saved chances; a fresh reviewer recomputes the deciding rows.
 
 ## Amendment 1, 2026-12-31 (before any 2024-2025 result was read)
-The count step showed the refitted ridge models moving receptions by 21 points on average, with real and with shuffled columns alike. Cause: one
-of the old inputs never changes in the training seasons, and the ridge code divided by its spread of 1e-16 once the table had more columns, so the
-2023 forecasts came out in the billions and spoiled the spread used for 2024 and 2025. Such a column now gets a scale of 1 in every arm, which is
-what the code does without the new columns. The Market Hawk refits were run again. Only forecasts and pick counts had been looked at.
+The count step showed the refitted ridge models moving receptions by 21 points on average, with real and with shuffled columns alike. Cause: the
+new sack column. The labels leave out every sack and scramble of 2018-2022 (0% labeled; 98.5% or more from 2023), so until then that column should be exactly zero but held rounding dust of
+1e-16; the ridge code divided by that spread and its 2023 forecasts came out in the billions, which spoiled the spread used for 2024 and 2025.
+The coverage inputs are now rounded to ten decimals, and every refit with real or shuffled columns was run again. A first fix, inside the scaling
+step and with a wrong explanation (an old input), had no effect and was taken out. Only forecasts and pick counts had been looked at.

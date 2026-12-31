@@ -37,7 +37,7 @@ def rows(frame: pl.DataFrame, st: dict) -> np.ndarray:
             off[(y, w, team)] = SH.team_shift(s, team, m2[opp], l2, G2, K_OFF)
         o = off[(y, w, team)]
         out[i] = [*np.log(SH.multipliers(m3[opp], l3, r)), o["comp"], o["sack"], o["int"], o["ypc"], m3[opp][0] - l3[0], m3[opp][2] - l3[2], 0.0]
-    return out
+    return np.round(out, 10)                                             # rounding dust (1e-16) in a column that is really all zero breaks a ridge fit
 
 
 def matchup(x: pl.DataFrame, market: str) -> np.ndarray:

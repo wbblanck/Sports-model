@@ -39,22 +39,7 @@ def save(name, parts) -> None:
             keep(model, market, g)
 
 
-def steady_scaler() -> None:
-    """A column that never changes in the training seasons gets scale 1, as scikit-learn intends. Its own check depends on how the table lies in
-    memory: with ten more columns one such column got a scale of 1e-16 and the 2023 ridge forecasts of receptions came out in the billions."""
-    import sklearn.preprocessing as SP
-
-    class Steady(SP.StandardScaler):
-        def partial_fit(self, *a, **k):
-            super().partial_fit(*a, **k)
-            self.scale_ = np.where(self.scale_ < 1e-9, 1.0, self.scale_)
-            return self
-
-    SP.StandardScaler = Steady
-
-
 def market_hawk() -> None:
-    steady_scaler()
     import edge_chances as EC
     A, L, E1, AM = EC.setup("old")
     import props_newinputs_fast as PF
