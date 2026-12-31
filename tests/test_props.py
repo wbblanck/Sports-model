@@ -67,6 +67,18 @@ def test_played_without_stats_is_graded_zero():
     assert P.graded(j)["result"].to_list() == ["under"]
 
 
+def test_join_never_takes_another_player_with_the_same_short_name():
+    """Connor Heyward's prop once got Cameron Heyward's stats: same last name and initial, one of them without a stat row."""
+    stats = _stats().with_columns(pl.when(pl.col("player_id") == "p4").then(pl.lit("Cameron Heyward"))
+                                  .otherwise(pl.col("player_display_name")).alias("player_display_name"))
+    lines = _lines([(1, "NYJ", "Connor Heyward", "rec_yds", 5.5, -110.0, -110.0, None, "DK NJ")])
+    j = P.join(lines, stats)                                                                  # no snap counts: unmatched
+    assert j["match"].to_list() == ["none"] and j["player_id"].to_list() == [None] and j["actual"].to_list() == [None]
+    snaps = pl.DataFrame({"player": ["Connor Heyward"], "team": ["NYJ"], "week": [1]})
+    j = P.join(lines, stats, snaps)                                                           # he played: graded 0
+    assert j["match"].to_list() == ["snaps_zero"] and j["player_id"].to_list() == [None] and j["actual"].to_list() == [0]
+
+
 def _synthetic_props(seed, p_under_disagree, weeks=12):
     """Per week: 40 DK-only quotes (under wins 50%) and 10 player-games where DK and BetRivers post lines one
     yard apart (under wins p_under_disagree). All at -110."""

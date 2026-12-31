@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 
 from nflbet.engine.registry import Market
-from nflbet.sources.ids import TEAMS, game_key, last_name, norm_name
+from nflbet.sources.ids import TEAMS, game_key, last_name, norm_name, same_first
 
 DESC = re.compile(r"^(.+?) (\d+(?:\.\d+)?) ([A-Z0-9_]+)$")          # 'Keenan Allen 6.5 RECEPTIONS'
 SIDE = re.compile(r"^(Over|Under) (\d+(?:\.\d+)?)$")
@@ -75,11 +75,14 @@ def match_novig(m: dict, event: dict | None, by_type: dict[str, Market]) -> tupl
 
 def resolve_player(c: Contract, roster: list[dict]) -> tuple[str | None, str]:
     """Contract -> (player_id, how). roster rows: {'player_id', 'name', 'team', 'position'} for one week.
-    Only the game's two teams are searched. Full normalized name first, else last name + first initial; a tie at
-    either step is 'ambiguous' and no player is returned."""
+    Only the game's two teams are searched. Full normalized name first, else last name + first initial with a
+    first name that can be the same person's (`ids.same_first`); a tie at either step is 'ambiguous' and no player is
+    returned."""
     pool = [r for r in roster if r.get("team") in (c.home, c.away)]
     for how, key, val in (("name", norm_name, c.player_key), ("last+initial", last_name, last_name(c.player_name))):
         hits = {r["player_id"] for r in pool if key(r["name"]) == val}
+        if how == "last+initial" and len(hits) == 1:
+            hits = {r["player_id"] for r in pool if r["player_id"] in hits and same_first(c.player_name, r["name"])}
         if len(hits) == 1:
             return hits.pop(), how
         if len(hits) > 1:

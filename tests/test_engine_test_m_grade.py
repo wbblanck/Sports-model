@@ -56,3 +56,11 @@ def test_an_error_in_the_extra_line_does_not_lose_the_run(season, monkeypatch):
     with pytest.raises(RuntimeError):
         TM.main()
     assert (season / "result.json").exists() and "Dropped" in (season / "report.md").read_text()
+
+
+def test_match_never_takes_another_player_with_the_same_short_name():
+    players = pl.DataFrame({"gsis_id": ["p1", "p2"], "display_name": ["Justin Jefferson", "Joshua Palmer"]})
+    fc = pl.DataFrame({"game_id": ["g", "g"], "player_id": ["p1", "p2"]})
+    props = pl.DataFrame({"game_id": ["g", "g"], "nkey": ["jermar jefferson", "josh palmer"], "player": ["Jermar Jefferson", "Josh Palmer"]})
+    got, _ = TM.match(props, fc, players)
+    assert got["player"].to_list() == ["Josh Palmer"] and got["player_id"].to_list() == ["p2"]
