@@ -10,10 +10,13 @@ out of the expected starter's averages. **Nothing live changed.**
 | Older simulator, team split | Pass | rushing yards and touchdowns scored failed on 2026 |
 | Next version, team split | Pass | rushing yards and touchdowns scored failed on 2026 |
 | Standalone simulator | Pass | rushing attempts, rushing yards and touchdowns scored failed on 2026 |
-| Standalone, recalibrated (at DraftKings lines) | Pass on the three passing props | |
+| Standalone, recalibrated (at DraftKings lines) | Pass on the three passing props | rushing attempts failed |
 | Older simulator, named players | Pass, not worth taking as it is | rushing attempts, rushing yards, interceptions and touchdowns scored failed |
 | Next version, named players | Pass, not worth taking as it is | the same four failed |
 | Props mix v1, Props mix v2 | Fail | completions and passing yards slightly worse; almost no change |
+
+The average of the nine changes on 2026, which the rule also reads (chance the fix helps): older, team split -0.94% (96%); next version, team split -1.46% (100%); standalone -3.12% (100%); older, named players -0.55% (63%); next version, named players -0.78% (70%). For the named-player versions
+nearly all of that is the 6 starters whose passer changed.
 
 ## Change in error by prop type, 2026 weeks 1-13 (decides)
 Below zero is better. In brackets: the chance the fix helps. 351-353 starters, 86-96 of them moved by the fix (named players:
@@ -63,9 +66,12 @@ Rushing yards and touchdowns scored, worse in 2026 for the two team-split versio
 | Passing attempts (194) | 0.754 to 0.734 | 0.769 to 0.746 | 0.831 to 0.754 | 0.695 |
 | Completions (203) | 0.750 to 0.727 | 0.762 to 0.737 | 0.835 to 0.746 | 0.690 |
 | Passing yards (262) | 0.773 to 0.753 | 0.786 to 0.764 | 0.827 to 0.764 | 0.693 |
+| Rushing attempts (75) | 0.663 to 0.681 | 0.664 to 0.680 | 0.692 to 0.722 | 0.695 |
+| Rushing yards (256) | 0.686 to 0.682 | 0.688 to 0.683 | 0.713 to 0.713 | 0.690 |
 
-The fix brings each closer, and each is still worse than a coin flip against the line.
-Standalone, recalibrated: passing attempts 0.715 to 0.702 (85%); completions 0.720 to 0.700 (95%); passing yards 0.741 to 0.717 (98%).
+On the three passing props the fix brings each closer, and each is still worse than a coin flip against the line. Rushing attempts
+get worse in all three (75 props, 14 of them moved).
+Standalone, recalibrated: passing attempts 0.715 to 0.702 (85%); completions 0.720 to 0.700 (95%); passing yards 0.741 to 0.717 (98%); rushing attempts 0.661 to 0.675 (6%); rushing yards 0.685 to 0.685 (56%).
 
 ## Props mixes, 2026 weeks 4-13: change in log loss (chance the fix helps)
 | Prop type (props) | Props mix v1 | Props mix v2 |
@@ -85,8 +91,11 @@ starters (17 in 2024-2025, 6 in 2026). It also raises the starter's carries, whi
 a game against 3.5 real for the moved starters in 2026). So passing gets better in a few games and rushing gets worse in both periods.
 
 ## Checks
-- The five known-answer checks in the plan held. The standalone result came out again: passing attempts -5.15% against -5.00% in
-  the first test. Refitting the older mix's passing weights without the fix gave -0.035 on the simulator, against the saved -0.036.
+- The five known-answer checks in the plan held. The fifth was run by hand: the standalone simulator's passing attempts on every
+  quarterback row here (1,054) came to -5.15%, against -5.00% on the first test's 1,072. Refitting the older mix's passing weights without the fix gave -0.035 on the simulator, against the saved -0.036.
+- A fresh reviewer recomputed every number from the row files, applied the rule and agreed with all 8 verdicts, rebuilt the share of
+  throws and carries of 30 starters from the raw tables without a mismatch, and found nothing read from after kickoff. The
+  simulator runs were not repeated. Its points on this file (the averages, rushing at the lines, check 5) are now in it.
 - Holm over the 8 rows (reported only): next, split 0.02; standalone 0.02; player_sim_recalibrated 0.24; older, split 0.40; next, named 1.00; older, named 1.00; Props mix v1 1.00; Props mix v2 1.00.
 - 2026 weeks 14-18 were cut on loading and are not in any file.
 
