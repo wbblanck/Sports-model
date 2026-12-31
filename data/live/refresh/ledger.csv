@@ -683,3 +683,8 @@ run_utc,feed,status,seconds,note
 2026-12-31T21:45:04Z,dk_after_novig,ok,4.8,
 2026-12-31T21:45:04Z,td_prices,ok,2.6,
 2026-12-31T21:45:04Z,engine_preview,ok,56.1,
+2026-12-31T21:54:41Z,agreement,ok,20.6,
+2026-12-31T21:54:41Z,model_pairs,ok,28.0,
+2026-12-31T21:54:41Z,edge_forward,ok,31.8,
+2026-12-31T21:54:41Z,td_forward,ok,2.5,
+2026-12-31T21:54:41Z,crowd_forward,ok,31.2,
