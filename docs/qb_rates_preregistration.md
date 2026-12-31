@@ -148,3 +148,6 @@ those have no game to simulate.
 | Three parts fixed, one part pulled control | 69% / 68% | 84% / 81% | 86% / 86% | 52% / 49% |
 | Half and half | 47% / 48% | 47% / 48% | 49% / 48% | 14% / 14% |
 | The pulled control | 13% / 12% | 1% / 2% | 2% / 1% | 0% / 0% |
+
+Chance fixed against today also clears the first Holm step (0.05/6), older / next: when the fixed copy is the truth,
+interceptions 45% / 46%, yards 44% / 39%, completions 50% / 45%; three to one, 45% / 43%, 13% / 12%, 15% / 14%.
