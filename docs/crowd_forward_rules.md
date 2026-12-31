@@ -46,3 +46,7 @@ The every-prop list had 4,277 sides, 2,903 with two thirds or more.
 ## How it runs
 `python scripts/crowd_forward.py save 2026 <week>` by hand once a week, right after `edge_week.py save` and before the week's first kickoff; it refuses unless averaging the chances gives F1's committed average back exactly.
 `python scripts/crowd_forward.py record 2026` is an after-week job of Refresh all: it rebuilds [the record](crowd_forward.md) from saved files and stops if an earlier row would change. No new download, trigger or order.
+
+## Amendment 2026-12-30 (Will approved): a short name alone no longer matches a player
+Prices are still matched to players by full name, else last name and first initial, but the second now also needs the first names to be able to be one
+person's (`nflbet.sources.ids.same_first`), so one player's price can no longer be recorded as another's.

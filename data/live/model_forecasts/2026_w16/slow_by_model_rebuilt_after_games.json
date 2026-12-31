@@ -1,0 +1,38 @@
+{
+ "season": 2026,
+ "week": 16,
+ "from": "data/live/edge_forward/2026_w16/manifest_20261223T1233Z.json",
+ "from_sha256": "38aa1f88cf7bcebaf7fb73bcd2b6500bbd8110f097b362a7112d8fc8c3b98d13",
+ "made_utc": "2026-12-30T22:18:05+00:00",
+ "saved_utc": "2026-12-30T22:18:09+00:00",
+ "rebuilt_after_games": true,
+ "unit": "chance of going over the line, in thousandths",
+ "models": [
+  "T-props-2",
+  "TabICLv2",
+  "tabpfn_v2",
+  "tft_v1",
+  "c1",
+  "c2",
+  "c3",
+  "c6",
+  "r_tft",
+  "r_lgbm_tft"
+ ],
+ "players": {
+  "pass_att": 54,
+  "pass_cmp": 54,
+  "pass_int": 54,
+  "pass_rush_yds": 11,
+  "pass_td": 54,
+  "pass_yds": 54,
+  "rec": 163,
+  "rec_yds": 163,
+  "rush_att": 81,
+  "rush_rec_yds": 25,
+  "rush_yds": 81,
+  "tds": 219
+ },
+ "rows": 90688,
+ "sha256": "ca32530d7a031d908ab069d75adac54c7869726603cf09fac800984b67c6941a"
+}

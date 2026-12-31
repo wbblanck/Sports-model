@@ -19,7 +19,7 @@ import numpy as np
 import polars as pl
 
 from nflbet.quant.odds import implied
-from nflbet.sources.ids import TEAM_FIX, TEAMS, game_key, last_name, norm_name
+from nflbet.sources.ids import TEAM_FIX, TEAMS, game_key, last_name, norm_name, same_first
 
 SOURCES = ("M", "A", "B", "T", "O")          # props mix, Engine A, Engine B, TabPFN rule, outliers
 SAMPLE_START = "2026-12-06T00:00:00Z"        # games kicking off at or after this are the pre-registered sample
@@ -97,10 +97,13 @@ def cost_from_american(odds: float) -> float:
 
 def resolve_player(name: str, teams: tuple[str, str], pool: list[dict]) -> tuple[str | None, str]:
     """(player_id, how). pool rows: {'player_id', 'name', 'team'}. Only the game's two teams are searched; full normalized
-    name first, else last name + first initial. A tie at either step, or no hit, returns (None, reason)."""
+    name first, else last name + first initial with a first name that can be the same person's (`ids.same_first`). A tie
+    at either step, or no hit, returns (None, reason)."""
     sub = [r for r in pool if r.get("team") in teams]
     for how, key, val in (("name", norm_name, norm_name(name)), ("last+initial", last_name, last_name(name))):
         hits = {r["player_id"] for r in sub if key(r["name"]) == val}
+        if how == "last+initial" and len(hits) == 1:
+            hits = {r["player_id"] for r in sub if r["player_id"] in hits and same_first(name, r["name"])}
         if len(hits) == 1:
             return hits.pop(), how
         if len(hits) > 1:
@@ -211,7 +214,7 @@ def tabpfn_sides(forecasts: pl.DataFrame, kickoffs: dict[str, str], snapshots: l
         if not hit.height:
             lf = last_name(f["player_name"])
             cand = q.filter(pl.col("player").map_elements(lambda x: last_name(x) == lf, return_dtype=pl.Boolean))
-            hit = cand if cand["nkey"].n_unique() == 1 else q.head(0)
+            hit = cand if cand["nkey"].n_unique() == 1 and same_first(f["player_name"], cand["player"][0]) else q.head(0)
         best = None
         cdf = f["cdf"]
         lines = {}
@@ -337,7 +340,7 @@ def find_close(pin: pl.DataFrame, game: str, kickoff: str, player: str, market: 
     if not hit.height:
         lf = last_name(player)
         cand = q.filter(pl.col("player").map_elements(lambda x: last_name(x) == lf, return_dtype=pl.Boolean))
-        hit = cand if cand["nkey"].n_unique() == 1 else q.head(0)
+        hit = cand if cand["nkey"].n_unique() == 1 and same_first(player, cand["player"][0]) else q.head(0)
     best = None
     for r in hit.iter_rows(named=True):
         t = utc(r["snap_utc"])

@@ -7,7 +7,7 @@ checks the code finds it, as CLAUDE.md requires before any analysis code is trus
 | Blueprint test | What is checked |
 |---|---|
 | Contract matching | exact identity only; a different line, a combined stat, partial-game text, whole-number lines, wrong outcomes, a missing or mismatched event are each refused with a reason |
-| Player identity | same name on a team not in the game is ignored; two candidates = ambiguous = unmatched; spelling variant falls back to last name + initial only when unique |
+| Player identity | same name on a team not in the game is ignored; two candidates = ambiguous = unmatched; spelling variant falls back to last name + initial only when unique and the first names can be one person's (`ids.same_first`) |
 | Fee calculation | pregame zero on WHEN_LIVE, live and ALWAYS hand cases, unknown rule raises |
 | Executable price | buying a side walks the other side's levels cheapest first; partial fill, limit price and empty book hand cases; checked against a real saved Novig book |
 | Completion, reception, target, carry accounting; QB/receiver reconciliation; distribution support | clean box passes; each planted break is found in exactly the broken run; float arrays refused |
