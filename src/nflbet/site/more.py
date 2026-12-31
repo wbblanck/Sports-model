@@ -509,7 +509,8 @@ def one_view(fc: pl.DataFrame, models: list) -> dict:
         for (pid, game, who, team), x in d.group_by(["player_id", "game_id", "player_name", "team"], maintain_order=True):
             v = {n: -1 if w == "low" else round(float(z) * k) for n, z, w in x.select("model", "value", "where").iter_rows()}
             rows.append([pid, who, F.FIX.get(team, team), " at ".join(game.split("_")[2:]), v.get(avg, -2), [v.get(n, -2) for n in names]])
-        rows.sort(key=lambda r: (-r[4], r[1]))
+        mid = lambda r: r[4] if r[4] > -2 else sum(x for x in r[5] if x > -2) / max(sum(x > -2 for x in r[5]), 1)      # no average: by the models he has
+        rows.sort(key=lambda r: (-mid(r), r[1]))
         out["stats"][m] = {"k": k, "low": float(low[0]) if low.len() else None, "pct": k == 100, "rows": rows}
     return out
 
@@ -561,9 +562,13 @@ def allmodels(c: Ctx) -> str:
         words += (f'<p>Where a starting quarterback is ruled out, the 35 quick Market Hawk models count the next one up as the starter, and so do B-1.2, CatBoost and R-props-1 '
                   f'for passing and rushing attempts and yards (this week: {esc(out)}). Their other numbers, and every other model, do not.</p>')
     if "backupfix" in man:
-        who = ", ".join(f'{x["name"]} ({F.FIX.get(x["team"], x["team"])})' for x in man["backupfix"]["starters"]) or "none"
+        name = lambda x: f'{x["name"]} ({F.FIX.get(x["team"], x["team"])})'
+        who = ", ".join(name(x) for x in man["backupfix"]["starters"]) or "none"
         words += (f'<p>For the quarterback expected to start, player_sim, player_sim_recalibrated and game_sim_props leave out past games where he played under half the snaps '
                   f'(this week: {esc(who)}). Only their passing attempts, completions, passing yards, and passing and rushing yards do, and the average is made with these.</p>')
+        if man["backupfix"].get("added"):
+            words += (f'<p>{esc(", ".join(name(x) for x in man["backupfix"]["added"]))}: expected to start, but too few recent passes for the other models. '
+                      "Only those three forecast his passing, so there is no average.</p>")
     if extra_in:
         # named, so nothing is left out of the second view without saying so
         without = [m for m in (*HAWK, *SLOW, *OWN) if m in here and m not in set(extra_in["fc"]["model"].unique().to_list())]

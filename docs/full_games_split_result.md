@@ -117,3 +117,5 @@ rebuilds "average of every quick model" with them. It writes `backupfix.parquet`
   the page lists only quarterbacks with enough passes in their last three games.
 - After weeks 17 and 18: `backupfix_by_line.parquet` holds each chance with and without the rule. The two are compared by prop type on the error of the forecast.
   That is a description of a few quarterbacks, not a second test.
+- Added 2026-12-31: an expected starter the page leaves out for too few recent passes gets a row from the three models above and no average (week 17: Winston, McKee).
+  The other models keep the rule that he needs 2 games on record and 15 passes a game over his last three. Pittsburgh's quarterbacks have one game each, and no model forecasts them.

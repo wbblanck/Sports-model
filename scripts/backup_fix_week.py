@@ -132,6 +132,23 @@ def sims(season: int, week: int) -> None:
     print("starters:", ", ".join(f"{r['team']} {r['display_name']}{' *' if (r['player_id'], week) in new else ''}" for r in who.iter_rows(named=True)))
 
 
+def missing(season: int, week: int, W, shown: set, new: pl.DataFrame, every: pl.DataFrame) -> pl.DataFrame:
+    """The three models' chances for expected starters the page leaves out because they threw too few passes in their last three games: with the rule where it
+    changes them, the saved ones where it does not. Passing and rushing yards only for one with enough carries, as for everyone else on the page."""
+    from nflbet.engine import baselines as BL
+    ids = [r["player_id"] for r in json.loads((W / "backup_fix" / "starters.json").read_text())["starters"] if r["player_id"] not in shown]
+    d = pl.read_parquet(W / "engine" / "features" / "player_game_b12.parquet").filter(pl.col("season") == season, pl.col("week") == week, pl.col("player_id").is_in(ids))
+    runs = d.filter(BL.eligible(d, "rush_att"))["player_id"].to_list()
+    mine = every.filter(pl.col("player_id").is_in(ids), pl.col("model").is_in(MODELS)).select(new.columns)
+    key = [c for c in new.columns if c != "p"]
+    mine = pl.concat([mine.join(new, on=key, how="anti"), new.filter(pl.col("player_id").is_in(ids))])
+    return mine.filter((pl.col("market") != "pass_rush_yds") | pl.col("player_id").is_in(runs))
+
+
+def people_of(W, starters: list[dict]) -> pl.DataFrame:
+    return pl.DataFrame([{"game_id": r["game_id"], "player_id": r["player_id"], "player_name": r["name"], "team": r["team"]} for r in starters])
+
+
 def save(season: int, week: int, by_model: str) -> None:
     import depth_fix_week as DF
     import edge_week as EW
@@ -154,6 +171,7 @@ def save(season: int, week: int, by_model: str) -> None:
     line = lambda d: own_line(d.select(*KEY, "p", "model")).with_columns(pl.col("value").round(3).cast(pl.Float32))
     # what the page shows today must come out of these chances exactly, before anything is put in their place
     shown = lambda n, models: pl.read_parquet(out_dir / n).filter(pl.col("model").is_in(models), pl.col("market").is_in(MARKETS)).select(*WHO, "value", "where")
+    page = pl.read_parquet(out_dir / "forecasts.parquet").filter(pl.col("market") == "pass_att")
     now = pl.concat([shown("forecasts.parquet", MODELS), shown("depthfix.parquet", [AVERAGE])])
     # model_forecasts.py keeps a player and prop for the page only where the week's committed file has them
     man = sorted((ROOT / "data" / "live" / "edge_forward" / f"{season}_w{week:02d}").glob("manifest_*.json"))[-1]
@@ -170,18 +188,22 @@ def save(season: int, week: int, by_model: str) -> None:
     out = line(fixed).join(people, on=["game_id", "player_id"], how="left")
     assert out["player_name"].null_count() == 0 and out.height == out.unique(WHO).height
     was = a.filter(who).select(*WHO, pl.col("value").alias("before"))
+    added = missing(season, week, W, set(page["player_id"]), new, every)
+    out = pl.concat([out, line(added).join(people_of(W, names), on=["game_id", "player_id"]).select(out.columns)])
+    was = pl.concat([was, line(every.join(added, on=ids, how="semi")).select(*WHO, pl.col("value").alias("before"))])
     out = out.join(was, on=WHO, how="left").sort(WHO)
     assert out["before"].null_count() == 0
     out.write_parquet(out_dir / "backupfix.parquet", compression="zstd", compression_level=19)
     # every chance with and without the fix, for grading the two against each other after the games
-    lines = fixed.join(old, on=ids, how="left", suffix="_before").sort(*WHO, "line")
+    lines = pl.concat([fixed, added]).join(pl.concat([old, every.join(added, on=ids, how="semi").select(*ids, "p")]), on=ids, how="left", suffix="_before").sort(*WHO, "line")
     assert lines["p_before"].null_count() == 0
     lines.write_parquet(out_dir / "backupfix_by_line.parquet", compression="zstd", compression_level=19)
-    on = set(out["player_id"])                                           # the page has no row for a player without enough volume in his last games
+    on = set(fixed["player_id"]) - set(added["player_id"])
     pack = lambda r: {k: r[k] for k in ("player_id", "game_id", "team", "name", "left_out")}
     (out_dir / "backupfix.json").write_text(json.dumps({"season": season, "week": week, "saved_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "beside": {p: sha(out_dir / p) for p in ("forecasts.parquet", "retrained.parquet", "depthfix.parquet")}, "models": sorted(out["model"].unique().to_list()), "markets": list(MARKETS),
-        "starters": [pack(r) for r in names if r["player_id"] in on], "not_on_the_page": [pack(r) for r in names if r["changed"] and r["player_id"] not in on], "rows": out.height,
+        "starters": [pack(r) for r in names if r["player_id"] in on], "added": [pack(r) for r in names if r["player_id"] in set(added["player_id"])],
+        "no_forecast": [pack(r) for r in names if r["player_id"] not in set(page["player_id"]) | set(added["player_id"])], "rows": out.height,
         "sha256": sha(out_dir / "backupfix.parquet"), "by_line_sha256": sha(out_dir / "backupfix_by_line.parquet")}, indent=1) + "\n")
     with pl.Config(tbl_rows=200):
         print(out.select("team", "player_name", "market", "model", "before", "value", "where"))

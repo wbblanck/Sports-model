@@ -534,7 +534,16 @@ def test_the_backup_game_fix_goes_over_the_depth_chart_fix_and_names_its_quarter
         assert r["sha256"] == hashlib.sha256((f.parent / "backupfix.parquet").read_bytes()).hexdigest() and r["by_line_sha256"] == hashlib.sha256((f.parent / "backupfix_by_line.parquet").read_bytes()).hexdigest()
         assert all(v == hashlib.sha256((f.parent / n).read_bytes()).hexdigest() for n, v in r["beside"].items())
         assert set(x["model"]) == {"player_sim", "player_sim_recalibrated", "game_sim_props", more.AVERAGE} and set(x["market"]) == {"pass_att", "pass_cmp", "pass_yds", "pass_rush_yds"}
-        assert set(x["player_id"]) == {s["player_id"] for s in r["starters"]}
+        only = {s["player_id"] for s in r["added"]}                         # starters the other models have no forecast for: no average either
+        assert set(x["player_id"]) == {s["player_id"] for s in r["starters"]} | only
+        assert not x.filter(pl.col("player_id").is_in(only), pl.col("model") == more.AVERAGE).height
+
+
+def test_a_player_without_an_average_stands_by_the_models_he_has():
+    row = lambda model, v, player: {"market": "pass_att", "game_id": "2026_17_A_B", "player_id": player, "model": model, "value": v, "where": "", "player_name": player, "team": "A"}
+    fc = pl.DataFrame([row("player_sim", 30.0, "high"), row(more.AVERAGE, 30.0, "high"), row("player_sim", 20.0, "none"), row("player_sim", 10.0, "low"), row(more.AVERAGE, 10.0, "low")])
+    rows = more.one_view(fc, ["player_sim"])["stats"]["pass_att"]["rows"]
+    assert [r[1] for r in rows] == ["high", "none", "low"] and rows[1][4] == -2
 
 
 def test_simulator_page_shows_forecasts_without_a_line_to_beat(data, panes):
