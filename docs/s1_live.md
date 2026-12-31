@@ -2,9 +2,9 @@
 
 Rule S1: bet only props where all four signals agree (docs/simulator_confirm.md). NOT validated: in 2025 it
 went 38-23 (+5.2%) on 61 bets, an interval of -16% to +27%. Official pick = the last run before kickoff.
-Updated 2026-12-31 16:51 UTC.
+Updated 2026-12-31 21:30 UTC.
 
-**Season: 25-16, 61.0% wins, +0.57 units, ROI +1.4%** (pending 3, void 1)
+**Season: 25-16, 61.0% wins, +0.57 units, ROI +1.4%** (pending 4, void 1)
 
 | Week | W-L-P | Win % | Units | ROI |
 |---|---|---|---|---|
@@ -21,15 +21,16 @@ Updated 2026-12-31 16:51 UTC.
 News flags (descriptive; S1 unchanged), from ESPN at the pick's run. **Injury against** = an under whose teammate at the same position is Out / Doubtful / IR, or an over whose player is himself listed (from 2026-10-03). **Depth chart against** = the team's listed QB / RB starter differs from its recent usage leader, and the pick is an under on the new starter or an over on the old leader (from 2026-10-03).
 - Injury against: 5-2-0, +1.44 units (pending 0)
 - Depth chart against: 0-0-0 (pending 0)
-- Neither flag against: 20-14-0, -0.87 units (pending 3)
+- Neither flag against: 20-14-0, -0.87 units (pending 4)
 
 ## Picks
 
 | Week | Game | Player | Prop | Side | Line | Odds | News at pick | Result |
 |---|---|---|---|---|---|---|---|---|
 | 17 | WAS@JAX | Jakobi Meyers | rec | over | 3.5 | -160 |  | pending |
-| 17 | NO@ATL | Juwan Johnson | rec | under | 3.5 | -172 |  | pending |
-| 17 | NYG@DAL | Malik Nabers | rec | under | 6.5 | -152 |  | pending |
+| 17 | NO@ATL | Juwan Johnson | rec | under | 3.5 | -174 |  | pending |
+| 17 | BUF@MIA | Kyle McCord | rush_yds | under | 8.5 | -121 |  | pending |
+| 17 | NYG@DAL | Malik Nabers | rec | under | 6.5 | -142 |  | pending |
 | 16 | GB@CHI | Savion Williams | rec | under | 3.5 | -155 |  | L |
 | 16 | CIN@IND | Samaje Perine | rec | under | 3.5 | -132 |  | W |
 | 16 | JAX@DAL | Brevyn Spann-Ford | rec | under | 2.5 | -158 |  | L |
