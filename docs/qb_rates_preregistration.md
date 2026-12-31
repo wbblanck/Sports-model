@@ -87,3 +87,35 @@ played is known). Weeks 14-18 of 2026 are not loaded.
 ## Use
 A pass means these forecasts were more accurate on seasons already studied. The proof is 2027, saved before kickoff. It is not
 a betting rule and adds no pick list.
+
+## Addendum 1 (2026-12-31 UTC): the choice, the drops and power, before any 2024-2026 outcome was scored
+
+**Chosen on 2022-2023** (data/backtests/qb_rates_choice.json, 1,082 team-games, every choice tried):
+
+| Rate | Choice | Pulled control's m |
+|---|---|---|
+| Interceptions | his interception-worthy rate in place of the team number | 3200 |
+| Completions | half his, half the team's (pull 800) | 200 |
+| Yards per completion | half his, half the team's (pull 100) | 100 |
+| Sacks | his own rate (pull 400) | 0 |
+| Scrambles | corrected for who threw (pull 100) | 0 |
+
+**Games:** 1,329 of 1,474 quarterback games can be scored. Dropped: 52 where the listed starter threw no pass, 51 with a starter
+who has fewer than 3 earlier games (43 of them leave the team with no quarterback to simulate), 42 opponents of those 43.
+nflverse's schedule names the wrong starter in some past games (2024: in 49 team-games the listed quarterback did not throw the
+most passes); the rule above drops those where he threw none.
+
+**Power** (data/backtests/qb_rates_power.json; 2,000 made-up sets of outcomes drawn from the forecasts). Chance each prop type
+passes (lower than today and both controls), older / next version:
+
+| If the truth is | Interceptions | Passing yards | Completions | All three |
+|---|---|---|---|---|
+| The fixed copy | 85% / 84% | 99% / 98% | 99% / 99% | 83% / 82% |
+| Three parts fixed, one part pulled control | 68% / 69% | 86% / 85% | 87% / 86% | 53% / 53% |
+| Half and half | 49% / 48% | 48% / 50% | 49% / 47% | 15% / 16% |
+| The pulled control | 13% / 13% | 1% / 1% | 1% / 1% | 0% / 0% |
+
+Chance fixed against today also clears the first Holm step (0.05/6), older version: interceptions 42%, yards 48%, completions
+54% when the fixed copy is the truth; 43%, 15%, 15% for three to one.
+
+Each made-up game is drawn on its own, so shared week effects are missing and these figures are on the generous side.

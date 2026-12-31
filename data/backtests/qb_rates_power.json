@@ -1,0 +1,134 @@
+{
+ "games": 1329,
+ "dropped": {
+  "no passer row or game not simulated": 145,
+  "threw no pass": 0
+ },
+ "reps": 2000,
+ "sims": {
+  "old": {
+   "fixed copy": {
+    "pass_int": {
+     "beats_all_three": 0.8505,
+     "holm_first_step": 0.4195
+    },
+    "pass_yds": {
+     "beats_all_three": 0.9875,
+     "holm_first_step": 0.4785
+    },
+    "pass_cmp": {
+     "beats_all_three": 0.9885,
+     "holm_first_step": 0.54
+    },
+    "all three props": 0.8315
+   },
+   "three parts fixed, one part control": {
+    "pass_int": {
+     "beats_all_three": 0.683,
+     "holm_first_step": 0.427
+    },
+    "pass_yds": {
+     "beats_all_three": 0.858,
+     "holm_first_step": 0.1455
+    },
+    "pass_cmp": {
+     "beats_all_three": 0.8655,
+     "holm_first_step": 0.1545
+    },
+    "all three props": 0.527
+   },
+   "half and half": {
+    "pass_int": {
+     "beats_all_three": 0.4885,
+     "holm_first_step": 0.3525
+    },
+    "pass_yds": {
+     "beats_all_three": 0.4755,
+     "holm_first_step": 0.02
+    },
+    "pass_cmp": {
+     "beats_all_three": 0.4935,
+     "holm_first_step": 0.0155
+    },
+    "all three props": 0.1465
+   },
+   "control": {
+    "pass_int": {
+     "beats_all_three": 0.1295,
+     "holm_first_step": 0.2775
+    },
+    "pass_yds": {
+     "beats_all_three": 0.0115,
+     "holm_first_step": 0.0
+    },
+    "pass_cmp": {
+     "beats_all_three": 0.0085,
+     "holm_first_step": 0.0
+    },
+    "all three props": 0.0005
+   }
+  },
+  "next": {
+   "fixed copy": {
+    "pass_int": {
+     "beats_all_three": 0.8445,
+     "holm_first_step": 0.4245
+    },
+    "pass_yds": {
+     "beats_all_three": 0.975,
+     "holm_first_step": 0.434
+    },
+    "pass_cmp": {
+     "beats_all_three": 0.9865,
+     "holm_first_step": 0.4945
+    },
+    "all three props": 0.8165
+   },
+   "three parts fixed, one part control": {
+    "pass_int": {
+     "beats_all_three": 0.6925,
+     "holm_first_step": 0.394
+    },
+    "pass_yds": {
+     "beats_all_three": 0.8465,
+     "holm_first_step": 0.123
+    },
+    "pass_cmp": {
+     "beats_all_three": 0.8565,
+     "holm_first_step": 0.142
+    },
+    "all three props": 0.526
+   },
+   "half and half": {
+    "pass_int": {
+     "beats_all_three": 0.475,
+     "holm_first_step": 0.3415
+    },
+    "pass_yds": {
+     "beats_all_three": 0.5025,
+     "holm_first_step": 0.0185
+    },
+    "pass_cmp": {
+     "beats_all_three": 0.469,
+     "holm_first_step": 0.0185
+    },
+    "all three props": 0.157
+   },
+   "control": {
+    "pass_int": {
+     "beats_all_three": 0.1275,
+     "holm_first_step": 0.2755
+    },
+    "pass_yds": {
+     "beats_all_three": 0.008,
+     "holm_first_step": 0.0
+    },
+    "pass_cmp": {
+     "beats_all_three": 0.0095,
+     "holm_first_step": 0.0
+    },
+    "all three props": 0.0005
+   }
+  }
+ }
+}

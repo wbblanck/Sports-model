@@ -34,7 +34,8 @@ FRAN = TM.FRANCHISE
 def load(cache: str, ftn_dir: str, last: int):
     read = lambda n: pl.read_parquet(f"{cache}/{n}.parquet")  # noqa: E731
     pbp = pl.concat([read(f"pbp_{s}") for s in range(2015, last + 1)], how="diagonal_relaxed")
-    ftn = pl.concat([pl.read_parquet(f"{ftn_dir}/ftn_charting_{s}.parquet") for s in range(2022, last + 1)], how="diagonal_relaxed")
+    ftn = pl.concat([pl.read_parquet(f"{ftn_dir}/ftn_charting_{s}.parquet").drop("date_pulled", strict=False) for s in range(2022, last + 1)],
+                    how="diagonal_relaxed")
     ftn = ftn.filter((pl.col("season") < 2026) | (pl.col("week") <= SCORED[2026]))
     assert pbp.filter(pl.col("season") == 2026, pl.col("week") > SCORED[2026]).height == 0, "held-out weeks in the cache"
     return pbp, ftn, read("schedules"), read("injuries"), read("snaps"), read("players")
@@ -131,3 +132,163 @@ def versions(C: dict) -> dict:
             "fixed": Q.shift_for(base, C["qbd"], coefs, adds["fixed"], changed),
             "pulled": Q.shift_for(base, C["qbd"], coefs, adds["pulled"], set()),
             "league": Q.shift_for(base, C["qbd"], coefs, adds["league"], set(Q.QB_RATES))}
+
+
+# ------------------------------------------------------------------------------------------- simulator runs
+
+QB_STATS = ("pass_att", "pass_cmp", "pass_yds", "pass_td", "pass_int", "rush_yds", "pass_rush_yds")
+ACTUAL = {"pass_att": "attempts", "pass_cmp": "completions", "pass_yds": "passing_yards", "pass_td": "passing_tds",
+          "pass_int": "passing_interceptions", "rush_yds": "rushing_yards", "rec": "receptions", "rec_yds": "receiving_yards"}
+
+
+def prepare(cache: str, ftn_dir: str, csv: str, work: Path) -> None:
+    """Everything the runs need, in one file. Reads box scores only to store them for `score`."""
+    import nflreadpy as nfl
+    import sim_hit_rate as H
+    from nflbet.gamesim import next_version as NV, package as PK, players as PL, run as R, wintotal as WT
+    from nflbet.props.sim import inputs
+
+    work.mkdir(parents=True, exist_ok=True)
+    C = context(cache, ftn_dir, max(SCORED))
+    pbp, sched, ftn, kk = C["pbp"], C["sched"], C["ftn"], C["kk"]
+    shifts = versions(C)
+    theirs = NV.qb_injury_shift(pbp, sched, C["inj"], C["snaps"], C["players"])   # the simulators' own shift is "today"
+    for key, v in shifts["today"].items():
+        assert all(abs(v[f] - theirs[key][f]) < 1e-9 for f in v), key
+
+    f_scr = PL.scramble_share(pbp.filter(pl.col("season").is_between(2016, 2020)))
+    starter = {(g["season"], g["week"], g["team"]): g["qb"] for g in C["games"]}
+    ros, lines = {}, {}
+    for season, last in SCORED.items():
+        lines[season] = H.graded_lines(season, sched, work)
+        sim = H.build_sim(season, lines[season], sched)
+        rows = list(inputs(sim.pg, sim.sched, season, sim.pos_mean, sim.dfac).iter_rows(named=True))
+        for r in rows:
+            if starter.get((season, r["week"], FRAN.get(r["team"], r["team"]))) == r["player_id"]:
+                r["att_share"] = 10.0                      # he is the passer
+        ros.update(PL.rosters(pl.DataFrame([r for r in rows if r["week"] <= last], infer_schema_length=None), f_scr))
+    stats = nfl.load_player_stats(seasons=list(SCORED)).filter(pl.col("season_type") == "REG")
+    stats = stats.filter((pl.col("season") < 2026) | (pl.col("week") <= SCORED[2026]))
+    actual = {(r["player_id"], r["season"], r["week"]): {k: (r[c] or 0) for k, c in ACTUAL.items()} for r in stats.iter_rows(named=True)}
+
+    games = sched.filter(pl.col("game_type") == "REG", pl.col("season").is_in(list(SCORED))).select(
+        "season", "week", "game_id", "home_team", "away_team", "result", "total", (pl.col("location") == "Neutral").alias("neutral"))
+    games = games.filter(pl.col("week") <= pl.col("season").replace_strict(SCORED)).sort("season", "week", "game_id")
+    kicks, xps = R.kick_pools(pbp)
+    zv = WT.z_values(WT.load_win_totals(csv), "zp")
+    nv = {s: PK.build(pbp.filter(pl.col("season") <= s), s - 1, zv) for s in SCORED}
+    pa = NV.play_action_shift(pbp.filter(pl.col("season") >= 2022), ftn)
+    with open(work / "prep.pkl", "wb") as fh:
+        pickle.dump({"games": games, "ros": ros, "starter": starter, "actual": actual, "shifts": shifts, "fac": C["fac"],
+                     "kicks": kicks, "xps": xps, "hfa": kk["hfa"], "nv": nv, "pa": pa,
+                     "lines": pl.concat(list(lines.values())),
+                     "c": float(json.loads((BT / "gamesim_players_c.json").read_text())["chosen"])}, fh)
+    print("prepared", games.height, "games", len(ros), "rosters", flush=True)
+
+
+def units() -> list:
+    return [(sim, v, s, w) for sim in ("old", "next") for v in VERSIONS for s, last in SCORED.items() for w in range(1, last + 1)]
+
+
+def out_file(work: Path, u: tuple) -> Path:
+    return work / "runs" / f"{u[0]}_{u[1]}_{u[2]}_w{u[3]:02d}.pkl"
+
+
+def hist(x: np.ndarray) -> tuple:
+    v, n = np.unique(x.astype(np.int16), return_counts=True)
+    return v, n.astype(np.int32)
+
+
+def collect(D: dict, season: int, week: int, team: str, res: dict, pair: tuple, side: int, gid: str, out: dict) -> None:
+    """One team-game's forecasts: the listed starter's joint samples, and each receiver's two distributions."""
+    import sim_events as SE
+    from nflbet.gamesim import players as PL
+
+    r, qb = pair[side], D["starter"][(season, week, team)]
+    if r["qb"] == qb:
+        s = PL.player_samples(res, pair, side, qb)
+        s.update(SE.play_events(res, pair, side, qb))
+        s["pass_rush_yds"] = s["pass_yds"] + s["rush_yds"]
+        out["qb"][(season, week, team)] = {"game_id": gid, "player_id": qb,
+                                            "samples": np.stack([s[k] for k in QB_STATS]).astype(np.int16)}
+    for pid in r["rec_ids"]:
+        s = PL.player_samples(res, pair, side, pid)
+        out["rec"][(season, week, pid)] = {"rec": hist(s["rec"]), "rec_yds": hist(s["rec_yds"])}
+
+
+def run_unit(D: dict, u: tuple) -> dict:
+    from nflbet.gamesim import engine as E, next_version as NV, players as PL
+
+    sim, version, season, week = u
+    shift = D["shifts"][version]
+    year = D["games"].filter(pl.col("season") == season).with_row_index("place")
+    games = year.filter(pl.col("week") == week)
+    out = {"qb": {}, "rec": {}, "games": {}}
+    if sim == "old":
+        tb = E.Tables(json.loads((BT / "gamesim_league.json").read_text()))
+        g, res, pairs, hp, ap = PL.simulate(games.drop("place", "result", "total"), D["fac"], tb, D["kicks"], D["xps"], D["hfa"], D["ros"],
+                                            SIMS, D["c"], seed=505 + week, shift=shift)
+        for i, row in enumerate(g.iter_rows(named=True)):
+            out["games"][row["game_id"]] = (float((hp[i] - ap[i]).mean()), float((hp[i] + ap[i]).mean()))
+            for side, t in ((0, row["home_team"]), (1, row["away_team"])):
+                collect(D, season, week, FRAN.get(t, t), res[i], pairs[i], side, row["game_id"], out)
+        return out
+    for j in range(games.height):
+        one = games[j]
+        r0 = one.row(0, named=True)
+        keys = [(season, week, FRAN.get(r0[k], r0[k])) for k in ("home_team", "away_team")]
+        if any(k not in D["ros"] for k in keys):
+            continue
+        pair = tuple(D["ros"][k] for k in keys)
+        roster = PL.draw([pair], SIMS, D["c"], np.random.default_rng(303 + r0["place"]))
+        frame, _ = NV.simulate(one.drop("place", "result", "total"), D["nv"][season], D["pa"], shift, sims=SIMS, seed=303 + r0["place"], roster=roster)
+        out["games"][r0["game_id"]] = (float(frame["fair"][0]), float(frame["sim_total"][0]))
+        for side in (0, 1):
+            collect(D, season, week, keys[side][2], roster["out"], pair, side, r0["game_id"], out)
+    return out
+
+
+def run(work: Path, shard: int, of: int, budget: float) -> None:
+    start = time.time()
+    (work / "runs").mkdir(parents=True, exist_ok=True)
+    todo = [u for i, u in enumerate(units()) if i % of == shard and not out_file(work, u).exists()]
+    if not todo:
+        print("shard", shard, "nothing left", flush=True)
+        return
+    with open(work / "prep.pkl", "rb") as fh:
+        D = pickle.load(fh)
+    longest = done = 0
+    for u in todo:
+        if time.time() - start + longest * 1.3 > budget:
+            break
+        t = time.time()
+        out = run_unit(D, u)
+        tmp = out_file(work, u).with_suffix(".tmp")
+        with open(tmp, "wb") as fh:
+            pickle.dump(out, fh)
+        tmp.replace(out_file(work, u))
+        longest, done = max(longest, time.time() - t), done + 1
+    print("shard", shard, "did", done, "left", len(todo) - done, "slowest unit", round(longest), "s", flush=True)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["choose", "prepare", "run", "power", "score"])
+    ap.add_argument("args", nargs="*")
+    ap.add_argument("--shard", type=int, default=0)
+    ap.add_argument("--of", type=int, default=1)
+    ap.add_argument("--budget", type=float, default=540)
+    a = ap.parse_args()
+    if a.cmd == "choose":
+        choose(*a.args)
+    elif a.cmd == "prepare":
+        prepare(a.args[0], a.args[1], a.args[2], Path(a.args[3]))
+    elif a.cmd == "run":
+        run(Path(a.args[0]), a.shard, a.of, a.budget)
+    else:
+        import qb_rates_score as S
+        getattr(S, a.cmd)(Path(a.args[0]))
+
+
+if __name__ == "__main__":
+    main()

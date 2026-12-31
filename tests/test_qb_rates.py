@@ -86,3 +86,19 @@ def test_pulled_control():
     assert Q.pulled_delta(0, "int", LG, cell) == 0.0
     assert Q.pulled_delta(300.0, "int", LG, cell) == pytest.approx(Q.lo(0.0375) - Q.lo(0.05))
     assert Q.pulled_delta(math.inf, "int", LG, cell) == pytest.approx(Q.lo(0.025) - Q.lo(0.05))
+
+
+def test_fast_crps_and_holm():
+    import sys
+    from nflbet import config
+    sys.path.insert(0, str(config.ROOT / "scripts"))
+    import qb_rates_score as S
+
+    rng = np.random.default_rng(3)
+    s = rng.integers(0, 400, 1001)
+    y = np.array([0.0, 57.0, 200.0, 399.0, 500.0])
+    assert S.Dist(s).crps(y) == pytest.approx([Q.crps(s, v) for v in y])
+    assert S.holm({"a": 0.001, "b": 0.02, "c": 0.03}) == {"a": True, "b": True, "c": True}
+    assert S.holm({"a": 0.001, "b": 0.04, "c": 0.03}) == {"a": True, "c": False, "b": False}
+    d = np.full(40, -1.0)
+    assert S.compare(d, [i % 8 for i in range(40)], np.random.default_rng(0))["chance_helps"] == 1.0
