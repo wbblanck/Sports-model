@@ -611,3 +611,5 @@ run_utc,feed,status,seconds,note
 2026-12-31T04:14:57Z,td_prices,ok,2.6,
 2026-12-31T04:14:57Z,engine_preview,ok,46.2,
 2026-12-31T05:06:17Z,agreement,ok,17.9,
+2026-12-31T06:02:30Z,agreement,ok,12.9,
+2026-12-31T06:02:30Z,model_pairs,ok,17.1,
