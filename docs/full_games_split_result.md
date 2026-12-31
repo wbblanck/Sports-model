@@ -104,3 +104,16 @@ a game against 3.5 real for the moved starters in 2026). So passing gets better 
   tables on both sides).
 - Rows are expected starters with a stat line that day, 3 or more earlier games. Rookies in their first starts are not here.
 - A live switch needs a dated amendment to each frozen record, and an expected starter known before kickoff.
+
+## On the All models page (Will, 2026-12-31)
+Will's "Go" covers weeks 17 and 18 of 2026 and only where the test passed. `scripts/backup_fix_week.py` (run after `depth_fix_week.py save`) switches the rule
+on for passing attempts, completions, passing yards, and passing and rushing yards in `player_sim`, `player_sim_recalibrated` and `game_sim_props`, and
+rebuilds "average of every quick model" with them. It writes `backupfix.parquet` beside the saved files, which do not change. No paper record reads it.
+
+- Not switched on: rushing, receiving and touchdown numbers, the named-player simulators, props mix v1 and v2.
+- Not tested on its own: passing and rushing yards of `player_sim_recalibrated` (no DraftKings lines for it). It is `player_sim`'s number, which passed, with a fixed correction.
+- Before it changes anything the script plays the week again without the rule and stops unless every saved chance and the page's average come back. Week 17: all 1,103,970 chances equal.
+- Week 17: ten expected starters have a game that is left out. Eight are on the page. Jameis Winston (NYG) and Tanner McKee (PHI) are not on the page for passing props at all, because
+  the page lists only quarterbacks with enough passes in their last three games.
+- After weeks 17 and 18: `backupfix_by_line.parquet` holds each chance with and without the rule. The two are compared by prop type on the error of the forecast.
+  That is a description of a few quarterbacks, not a second test.

@@ -560,6 +560,10 @@ def allmodels(c: Ctx) -> str:
         out = ", ".join(f'{x["name"]} ({F.FIX.get(x["team"], x["team"])})' for x in man["depthfix"]["starters"]) or "none"
         words += (f'<p>Where a starting quarterback is ruled out, the 35 quick Market Hawk models count the next one up as the starter, and so do B-1.2, CatBoost and R-props-1 '
                   f'for passing and rushing attempts and yards (this week: {esc(out)}). Their other numbers, and every other model, do not.</p>')
+    if "backupfix" in man:
+        who = ", ".join(f'{x["name"]} ({F.FIX.get(x["team"], x["team"])})' for x in man["backupfix"]["starters"]) or "none"
+        words += (f'<p>For the quarterback expected to start, player_sim, player_sim_recalibrated and game_sim_props leave out past games where he played under half the snaps '
+                  f'(this week: {esc(who)}). Only their passing attempts, completions, passing yards, and passing and rushing yards do.</p>')
     if extra_in:
         # named, so nothing is left out of the second view without saying so
         without = [m for m in (*HAWK, *SLOW, *OWN) if m in here and m not in set(extra_in["fc"]["model"].unique().to_list())]
