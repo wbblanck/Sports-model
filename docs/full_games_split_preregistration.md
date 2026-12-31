@@ -84,3 +84,12 @@ A fresh reviewer who did not write the code checks the result before it is calle
 2024-2025: the table by share of throws quoted above. 2026: overall hit rates of the five simulators without the fix
 (docs/sim_hit_rate_results.md on branch `claude/project-thread-2vd4jb`), and Spencer Rattler's weeks 15-16. A live switch, if
 Will wants one, needs a dated amendment to each frozen record, and in Props mix v2 the expected starter would come from ESPN.
+
+## Details fixed while writing the code (2026-12-31, before any run)
+- Runs: 10,000 per game for the team-split versions and the standalone simulator, 2,000 for the named-player versions. The player
+  layer is fitted on 2024 for the four game simulators, as live, and on the season before for the standalone one, as in the
+  first test.
+- A named-player version can name another quarterback the passer. This starter then throws in no run, so his passing line is
+  scored as zero throws. How many starters change passer is reported.
+- 2026 play-by-play, snaps, injuries and charting were fetched on 2026-12-31 and cut at week 13; 2015-2025 are the saved copies.
+- Line rows use every quarterback with a DraftKings line. The mix's refit covers its passing weights only.
