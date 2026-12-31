@@ -40,6 +40,7 @@ JOBS = {
     "e1_e2": [["scripts/sharp_soft.py", "interim"]],
     "b12_t2_fills": [["scripts/engine_paper_b12t2.py", "{w}"], ["scripts/engine_paper_b12t2_clv.py"]],
     "model_grid": [["scripts/grid_week.py", str(SEASON), "{w}"]],          # every model on every prop, for the dashboard's chart
+    "pair_picks": [["scripts/pairs_graded.py", "week", str(SEASON), "{w}"]],      # the picks of the Agreement page's model pairs, with results
 }
 REPORTS = {"d1_d2": "docs/dkfd_rules_report.md", "e1_e2": "docs/sharp_soft_report.md"}
 OUTPUTS = ["data/live", "docs"]        # where the jobs write
@@ -62,7 +63,7 @@ def done() -> dict:
 def pending(week: int) -> list[str]:
     have = done().get(str(week), [])
     return [j for j in JOBS if j not in have and not (j == "b12_t2_fills" and week not in T2_WEEKS)
-            and not (j == "model_grid" and week not in EDGE_WEEKS)]
+            and not (j in ("model_grid", "pair_picks") and week not in EDGE_WEEKS)]
 
 
 def due_weeks(rows: list, now: dt.datetime) -> list[int]:
@@ -127,6 +128,14 @@ def graded(week: int, live: Path = ROOT / "data" / "live") -> bool:
     return f.exists() and bool(json.loads(f.read_text()).get("td_from"))
 
 
+def picked(week: int, live: Path = ROOT / "data" / "live") -> bool:
+    """The same for the model pairs' picks: the week's list is there with its touchdowns, or it can never be."""
+    if not list((live / "crowd_forward" / f"{SEASON}_w{week:02d}").glob("manifest_*.json")):
+        return True
+    f = live / "model_pairs" / f"graded_{SEASON}_w{week:02d}.json"
+    return f.exists() and bool(json.loads(f.read_text())["td"])
+
+
 def confirmed(report: Path) -> bool:
     """The one-time confirm report is written: an interim run must not overwrite it."""
     return report.exists() and ": confirm " in report.read_text().split("\n", 1)[0]
@@ -174,7 +183,7 @@ def run(weeks: list[int]) -> int:
                 if not ok:
                     break
             if ok:
-                if (job != "engine_test_m" or built(week)) and (job != "model_grid" or graded(week)):
+                if (job != "engine_test_m" or built(week)) and (job != "model_grid" or graded(week)) and (job != "pair_picks" or picked(week)):
                     mark(week, job)
                 settle(True)
             else:

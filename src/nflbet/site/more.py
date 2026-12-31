@@ -860,7 +860,48 @@ PAIR_ORDER = ["rec", "rec_yds", "rush_att", "rush_yds", "pass_att", "pass_cmp", 
 PAIR_NAMES = {"pass_int": "Interceptions", "tds": "Anytime TD"}
 
 
-def pairs(d: dict, now: dict | None = None, c: Ctx | None = None) -> str:
+def pair_lists(c: Ctx, files: list[dict]) -> dict:
+    """What opens when a pair is tapped: `h`, each pick as a row, and `p`, for each pair by its button's key its two totals, its notes and its weeks, newest first, as
+    [name, record, units, won or lost, rows of h]. The weeks the pair was chosen on and the weeks since are never added together."""
+    if not files:
+        return {"h": [], "p": {}}
+    rows, at, out = [], [], {}
+    for f in files:
+        at.append(list(range(len(rows), len(rows) + len(f["picks"]))))
+        for r in f["picks"]:
+            a, b = r["game_id"].split("_")[2:]
+            team = c.team({"week": r["week"], "player_id": r["player_id"], "player": r["player"], "away": a, "home": b, "team": None})
+            said_ = (f'Anytime TD, scored {r["y"]:g}' if r["y"] else "Anytime TD, did not score") if r["prop"] == "tds" else f'{r["side"].capitalize()} {r["line"]:g}, had {r["y"]:g}'
+            rows.append(U.pick(U.face(c, r["player_id"], team, ask=False), r["player"], said_, [], P.american(r["be"]), U.book(r["venue"]), U.outcome({"win": "W", "loss": "L", "push": "P"}[r["result"]], True, True)))
+    chart, since = files[0], files[1:]
+
+    def sums(d: list[dict]) -> list:
+        w, l, p = (sum(r["result"] == x for r in d) for x in ("win", "loss", "push"))
+        u = round(sum(r["profit"] for r in d), 1)
+        return [P.record(w, l, p) if d else "No picks", f'{"+" if u >= 0 else "−"}{abs(u):.1f}u' if d else "", (u > 0) - (u < 0)]
+    span = lambda ws: f"week {ws[0]}" if len(ws) == 1 else f"weeks {ws[0]} and {ws[1]}" if len(ws) == 2 else f"weeks {ws[0]} to {ws[-1]}"  # noqa: E731
+    for m, ps in chart["chart"].items():
+        mine = [[(i, r) for i, r in zip(ix, f["picks"]) if r["prop"] == m] for ix, f in zip(at, files)]
+        first = sorted({r["week"] for _, r in mine[0]})
+        for k, models in enumerate(ps, 1):
+            by = [[(i, r) for i, r in d if k in r["pairs"]] for d in mine]
+            if not any(by):
+                continue
+            gone = {f["weeks"][0]: ([x for x in models if x in f["absent"].get(m, [])]) for f in since}
+            late = {f["weeks"][0]: m == "tds" and not f["td"] for f in since}
+            can = [w for w in gone if not gone[w] and not late[w]]
+            tot = [["On the chart, " + span(list(range(first[0], first[-1] + 1))), *sums([r for _, r in by[0]])]] if first else []
+            tot += [["Since, " + span(can), *sums([r for d in by[1:] for _, r in d])]] if can else []
+            note = [f'{" and ".join(x)} {"has" if len(x) == 1 else "have"} no week {w} forecasts.' for w, x in gone.items() if x] + [f"Week {w} touchdowns are not graded yet." for w, x in late.items() if x and not gone[w]]
+            note += [f'Week {f["weeks"][0]} forecasts from {" and ".join(x)} were rebuilt after the games.' for f in since if f["weeks"][0] in can and (x := [q for q in models if q in f["rebuilt"]])]
+            weeks = {}
+            for i, r in (x for d in by for x in d):
+                weeks.setdefault(r["week"], []).append((i, r))
+            out[f"{m}|{k}"] = {"m": " + ".join(models), "w": f'{PAIR_NAMES.get(m) or Pt.LABEL[m]}, 2026', "t": tot, "n": note, "k": [[f"Week {w}", *sums([r for _, r in weeks[w]]), [i for i, _ in weeks[w]]] for w in sorted(weeks, reverse=True)]}
+    return {"h": rows, "p": out}
+
+
+def pairs(d: dict, now: dict | None = None, c: Ctx | None = None, lists: dict | None = None) -> str:
     """The best pairs of models in each prop type, by name, in past games (scripts/model_pairs.py), each over the active week's props that match one (scripts/pairs_week.py).
     No square is ringed: a range does not allow for a pair being picked as the best of all of them."""
     name = lambda m: PAIR_NAMES.get(m) or Pt.LABEL[m]  # noqa: E731
@@ -868,7 +909,8 @@ def pairs(d: dict, now: dict | None = None, c: Ctx | None = None) -> str:
     ks, h = ("2026", "2024_25"), ""
     for m in (m for m in PAIR_ORDER if d["props"][m]["pairs"]):
         x = d["props"][m]
-        rows = [(f'{i}. {esc(" + ".join(p["models"]))}', "", [p[k] for k in ks]) for i, p in enumerate(x["pairs"], 1)] + [("Every good price", "all", [x["every"][k] for k in ks])]
+        named = lambda i, p: f'{i}. {esc(" + ".join(p["models"]))}'  # noqa: E731
+        rows = [(f'<button type="button" data-pair="{m}|{i}">{named(i, p)}</button>' if f"{m}|{i}" in (lists or {}) else named(i, p), "", [p[k] for k in ks]) for i, p in enumerate(x["pairs"], 1)] + [("Every good price", "all", [x["every"][k] for k in ks])]
         h += f'<div><h3>{name(m)}</h3>{U.heat(rows, ["2026", "2024 and 2025"], "Both models like it", -1, seen, label=name(m) + ", best model pairs")}{pair_props(now, m, c) if now else ""}</div>'
     none = [name(m).lower() for m in PAIR_ORDER if not d["props"][m]["pairs"]]
     return f'<div class="prs">{h}</div>' + U.heat_key(f'{d["enough"]} bets or fewer', ringed=False) + U.note((f'No pair passed on {", ".join(none[:-1])} or {none[-1]}. ' if len(none) > 1 else "") + 'Backtests, not live picks. Every model by name is on <a href="#backtests">Backtests</a>.')
@@ -932,10 +974,16 @@ def agreement(c: Ctx) -> str:
         left += U.sec(f"How many of the {cr['models']} models agree", (U.forest(live, 0.35) if live else "") + U.note("$5 on paper for each good price, grouped by how many models like the side." if live else f"Starts with {esc(cr['from'].replace(', 2026', ''))}. Results show after each week's games."),
                       f"<p>Every good price is recorded, whatever the models say. A good price beats the fair price of two or more other sportsbooks. Then it is grouped by the share of the {cr['models']} models that give the side a better chance than its price needs. Many models share methods, so they are not separate opinions. Unvalidated, no orders, judged once after week 18 of 2027. {link('docs/crowd_forward_rules.md', 'Rules')}.</p>", sid="count")
     pr = Bd.model_pairs()
-    left += U.sec("Best model pairs by prop type", pairs(pr, Bd.pairs_now(), c), f'<p>Good prices where both models gave the side a better chance than its price needs. Each prop shows its five best pairs that returned over {pr["return"]:.0%} on more than {pr["enough"]} bets in 2026, weeks 5 to 15. A pair that did so in 2024 and 2025 too comes first. Passing TDs are ranked on 2024 and 2025, since no pair passed in 2026.</p>'
+    try:
+        c.d["pair_file"] = pair_lists(c, Bd.pair_picks())
+    except Exception as e:  # noqa: BLE001 - the chart stands without its lists
+        print(f"the pairs' pick lists are left out: {type(e).__name__}: {e}")
+        c.d["pair_file"] = {"h": [], "p": {}}
+    left += U.sec("Best model pairs by prop type", pairs(pr, Bd.pairs_now(), c, c.d["pair_file"]["p"]), f'<p>Good prices where both models gave the side a better chance than its price needs. Each prop shows its five best pairs that returned over {pr["return"]:.0%} on more than {pr["enough"]} bets in 2026, weeks 5 to 15. A pair that did so in 2024 and 2025 too comes first. Passing TDs are ranked on 2024 and 2025, since no pair passed in 2026.</p>'
                   f'<p>These are the best of up to {pr["models"] * (pr["models"] - 1) // 2:,} pairs in each prop, so some are there by luck, and none has been tested on new games. Many pairs made the same bets.</p>'
                   f'<p>Anytime TD in 2026 is weeks 8 to 11 only, {pr["props"]["tds"]["every"]["2026"]["games"]} games. Prices for 2024 and 2025 carry no times, so those bets may not have been available. The props mix has forecasts from 2025 on and contains DraftKings\' own price. {link("docs/edge_audit/model_inventory.psv", "What each model is")}.</p>'
-                  "<p>Under each chart are the coming week's props that match: a good price when prices were last saved, and both models of a numbered pair like the side. Prices are after exchange fees. This is a list to look at, unvalidated: it is not recorded or graded. Refresh all makes it again.</p>", sid="pairs")
+                  "<p>Under each chart are the coming week's props that match: a good price when prices were last saved, and both models of a numbered pair like the side. Prices are after exchange fees. Refresh all makes this list again.</p>"
+                  "<p>Tap a pair for its 2026 picks by week, one unit a pick. A finished week is added by the first Refresh all after its stats are in, and is kept apart from the weeks the pair was chosen on. Picks on players who did not play are left out. Unvalidated.</p>", sid="pairs")
     rest_ = ", ".join(sorted(Pt.LABEL.get(m, m) for m in led["market"].unique().to_list() if m not in Pt.AG_COLS))
     left += U.sec("By prop", heats, (f"<p>Other props: {esc(rest_)}.</p>" if rest_ else "") + "<p>A heading orders the rows by its column, best first, then worst first. Squares with enough bets come before dashed ones. Flagged by brings back the first order. The three totals stay on top.</p><p>With this many cells a few will look good by luck. Read whole rows first.</p><p>One player can be here at several lines, so the counts overstate the evidence.</p>")
     stamp = c.now.strftime("%Y-%m-%dT%H:%M:%SZ")

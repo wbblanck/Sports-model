@@ -122,6 +122,23 @@
 .ui .prs .pks{margin-top:8px}
 .ui .prs h3{margin:0 var(--pad);font-size:16px;font-weight:650}
 .ui .prs .all th{color:var(--soft)}
+.ui.wkp{--pad:0px;margin-top:16px}
+.wkp .tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px}
+.wkp .tot span{display:block;font-size:14px;color:var(--soft)}
+.wkp .tot b{font-size:22px;line-height:1.3}
+.wkp .nt{margin:12px 0 0}
+.old .wkp .u{display:block}
+.old .wkp summary::before{content:none}
+.ui.wkp .pk{grid-template-columns:32px minmax(0,1fr) 8px 92px}
+.wkp .tot+*,.wkp .nt+details{margin-top:16px}
+.wkp details{border-top:1px solid var(--hair)}
+.wkp summary{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:600;list-style:none;cursor:pointer}
+.wkp summary::-webkit-details-marker{display:none}
+.wkp summary .rr{margin-left:auto;font-weight:400;color:var(--soft)}
+.wkp summary b{min-width:64px;text-align:right}
+.wkp summary::after{content:"";width:7px;height:7px;margin-right:4px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.wkp [open]>summary::after{transform:rotate(-135deg)}
+.wkp :is(summary,.tot) :is(b,span){white-space:nowrap}
 .ui .key{display:inline-flex;align-items:center;gap:8px;margin-right:8px;vertical-align:middle}
 .ui .key i{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--dn) 60%,var(--bg)),var(--band),color-mix(in srgb,var(--up) 60%,var(--bg)))}
 .ui .mg th button{text-decoration:none;font-weight:450;color:inherit;text-align:center}

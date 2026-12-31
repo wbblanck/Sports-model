@@ -96,6 +96,8 @@ def html(data: dict, now: dt.datetime) -> str:
     data_ = drawn(c)
     built = {t: photographed(h, data_.get("ph", {})) for t, h in built.items()}
     c.d["week_files"] = {w: photographed(h, data_.get("ph", {})) for w, h in (c.d.get("week_files") or {}).items()}
+    if lists := c.d.get("pair_file"):
+        lists["h"] = [photographed(h, data_.get("ph", {})) for h in lists["h"]]
     # "home": the pages always in the bar. The rest are listed on More, each with its record.
     link = lambda t, n: f'<a href="#{t}" data-to="{t}">{n}</a>'
     home = "".join(link(t, n) for t, n, *_ in TABS if t in HOME) + link("more", "More")
@@ -186,6 +188,8 @@ def write(out_dir: Path, data: dict, now: dt.datetime) -> Path:
         (out_dir / name).write_text(script)
     for week, rows in (data.get("week_files") or {}).items():                                    # an earlier week's picks, read when that week is chosen
         (out_dir / f"picks-{week}.js").write_text(f'(window.PICKS=window.PICKS||{{}})["{week}"]={json.dumps(rows, ensure_ascii=False).replace("</", "<" + chr(92) + "/")};')
+    if (data.get("pair_file") or {}).get("p"):                                                      # each model pair's picks by week, read when a pair is tapped
+        (out_dir / "pair-picks.js").write_text("window.PAIRPICKS=" + json.dumps(data["pair_file"], separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/") + ";")
     (out_dir / "retro.js").write_text(M.retro_file(data))        # read only when Simulator is opened
     (out_dir / ".nojekyll").write_text("")
     print(f"pages: {out} ({data['mix_now'].height if data.get('mix_now') is not None else 0} open picks priced live)")

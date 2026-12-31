@@ -367,13 +367,16 @@ function betList(view, then) {
 }
 let betsAt = null;          /* where the page was: closing through history can jump to the top instead */
 function betsStay() { if (betsAt === null) return; const y = betsAt; betsAt = null; scrollTo(0, y); requestAnimationFrame(() => scrollTo(0, y)); }
-function betSheet(q) {
-  const d = $("#drawer"), b = $(".dbody", d); hide(); b.textContent = ""; b.dataset.cell = [q.view, q.key, q.k].join();
-  const h = b.appendChild(el("h2", {tabindex: "-1"}, q.m)); b.appendChild(el("p", {class: "dm"}, `${q.cols[q.k]}, ${q.when}`));
-  q.lines.slice(1).forEach(t => b.appendChild(el("p", {class: "db"}, t)));
-  const box = b.appendChild(el("div", {role: "status"}, "Loading the bets"));
+function listSheet(id, name, what, lines, wait) {
+  const d = $("#drawer"), b = $(".dbody", d); hide(); b.textContent = ""; b.dataset.cell = id;
+  const h = b.appendChild(el("h2", {tabindex: "-1"}, name)); b.appendChild(el("p", {class: "dm"}, what));
+  lines.forEach(t => b.appendChild(el("p", {class: "db"}, t)));
+  const box = b.appendChild(el("div", {role: "status"}, wait));
   $("[data-share]", d).hidden = true; if (!d.open) { betsAt = scrollY; d.dataset.bets = "1"; history[history.state && history.state.bets ? "replaceState" : "pushState"]({bets: 1}, ""); d.showModal(); } d.scrollTop = 0; h.focus({preventScroll: true});          // Back closes it
-  const want = b.dataset.cell;
+  return box;
+}
+function betSheet(q) {
+  const b = $("#drawer .dbody"), want = [q.view, q.key, q.k].join(), box = listSheet(want, q.m, `${q.cols[q.k]}, ${q.when}`, q.lines.slice(1), "Loading the bets");
   betList(q.view, B => {
     if (b.dataset.cell !== want) return;
     box.textContent = ""; box.removeAttribute("role");
@@ -395,6 +398,26 @@ function betSheet(q) {
     if (rows.length > 50) { const more = box.appendChild(el("button", {type: "button", class: "btn"}, `Show all ${rows.length.toLocaleString("en-US")} bets`)); more.onclick = () => { w.textContent = ""; w.appendChild(list(rows.length)); more.remove(); w.tabIndex = -1; w.focus({preventScroll: true}); }; }
   });
 }
+/* a model pair's 2026 picks by week, from pair-picks.js */
+function pairSheet(key, name) {
+  const b = $("#drawer .dbody"), id = "pair " + key, box = listSheet(id, name, "", [], "Loading the picks");
+  const show = () => {
+    if (b.dataset.cell !== id) return;
+    const F = window.PAIRPICKS, x = F && F.p[key]; box.textContent = ""; box.removeAttribute("role"); box.className = "ui wkp";
+    if (!x) return void box.appendChild(el("p", {class: "nt"}, "The picks could not be loaded. Reload the page."));
+    $(".dm", b).textContent = x.w;
+    const units = (t, u, s) => el(t, {class: s > 0 ? "u" : s < 0 ? "d" : "s"}, u), sum = box.appendChild(el("div", {class: "tot"}));
+    x.t.forEach(([n, rec, u, s]) => { const c = sum.appendChild(el("div")); c.appendChild(el("span", {}, n)); if (u) c.appendChild(units("b", u, s)); c.appendChild(el("span", {}, rec)); });
+    x.n.forEach(t => box.appendChild(el("p", {class: "nt"}, t)));
+    x.k.forEach(([n, rec, u, s, rows]) => {
+      const w = box.appendChild(el("details")), h = w.appendChild(el("summary")); h.appendChild(el("span", {}, n)); h.appendChild(el("span", {class: "rr"}, rec)); h.appendChild(units("b", u, s));
+      w.addEventListener("toggle", () => { if (w.open && !w.children[1]) w.appendChild(el("div", {class: "pks", style: "--c:96px 64px"})).innerHTML = rows.map(i => F.h[i]).join(""); });
+    });
+  };
+  if (window.PAIRPICKS) return show();
+  const s = document.body.appendChild(el("script", {src: "pair-picks.js"})); s.onload = show; s.onerror = () => { s.remove(); show(); };
+}
+document.addEventListener("click", e => { const t = e.target.closest("[data-pair]"); if (t) pairSheet(t.dataset.pair, t.textContent.replace(/^\d+\. /, "")); });
 $("#drawer").addEventListener("close", () => { const d = $("#drawer"); $("[data-share]", d).hidden = false; if (!d.dataset.bets) return; delete d.dataset.bets; $(".dbody", d).dataset.cell = ""; if (history.state && history.state.bets) history.back(); else betsStay(); });
 addEventListener("popstate", () => { const d = $("#drawer"); if (d.open && d.dataset.bets && !(history.state && history.state.bets)) d.close(); else if (!d.open) betsStay(); });
 /* ---- Simulator: the retro game, loaded when the page first opens ---- */

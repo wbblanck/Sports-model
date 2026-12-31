@@ -14,6 +14,7 @@
   "edge_forward",
   "engine_test_m",
   "model_grid",
+  "pair_picks",
   "recap",
   "td_forward"
  ]

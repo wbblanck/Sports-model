@@ -125,6 +125,15 @@ def pairs_now(root: Path = ROOT) -> dict | None:
     return json.loads(f.read_text()) if f.exists() else None
 
 
+def pair_picks(root: Path = ROOT) -> list[dict]:
+    """Every pick of the charted pairs with its result (scripts/pairs_graded.py): the chart's own weeks first, then a file for each finished week since. A file made
+    for other pairs than the chart now has is left out."""
+    pairs = {m: [p["models"] for p in x["pairs"]] for m, x in model_pairs(root)["props"].items() if x["pairs"]}
+    files = [json.loads(f.read_text()) for f in [root / "data/backtests/model_pairs_picks.json", *sorted((root / "data/live/model_pairs").glob("graded_2026_w*.json"))] if f.exists()]
+    out = [{**f, "picks": [dict(zip(f["cols"], r)) for r in f["picks"]]} for f in files if f["chart"] == pairs]
+    return out if out and out[0]["weeks"][0] != out[0]["weeks"][1] else []
+
+
 def ledger(home: Path) -> pl.DataFrame | None:
     f = sorted(home.glob("bets_*.csv"))
     if not f:
