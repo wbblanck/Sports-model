@@ -894,7 +894,7 @@ def agreement(c: Ctx) -> str:
     left += U.sec("When more models agreed in past games", U.forest(crowds(Bd.backtests()["props"]), 0.35) + U.note('Backtests, not live picks. Every model by name is on <a href="#backtests">Backtests</a>.'),
                   "<p>Props where the price beat the fair price of the other sportsbooks and every model in the group liked the side. Two thirds means at least that share of the models that had a forecast for the prop. The slow models are not counted in it: T-props-1, T-props-2, TabICLv2, tabpfn_v2, tft_v1, c1, c2, c3, c6, r_tft and r_lgbm_tft. Prices for 2024-25 carry no times, so those bets may not have been available. Under 20 bets no range is shown.</p>", sid="crowd")
     rest_ = ", ".join(sorted(Pt.LABEL.get(m, m) for m in led["market"].unique().to_list() if m not in Pt.AG_COLS))
-    left += U.sec("By prop", heats, (f"<p>Other props: {esc(rest_)}.</p>" if rest_ else "") + "<p>With this many cells a few will look good by luck. Read whole rows first.</p>")
+    left += U.sec("By prop", heats, (f"<p>Other props: {esc(rest_)}.</p>" if rest_ else "") + "<p>With this many cells a few will look good by luck. Read whole rows first.</p><p>One player can be here at several lines, so the counts overstate the evidence.</p>")
     stamp = c.now.strftime("%Y-%m-%dT%H:%M:%SZ")
     multi = led.filter(pl.col("n_src").cast(pl.Int64) >= 2)
     cur, fin = multi.filter(pl.col("kickoff") > stamp), multi.filter(pl.col("kickoff") <= stamp, pl.col("phase").is_in(["sample", "new_markets", "added"]), pl.col("kickoff") >= AG.SAMPLE_START)
