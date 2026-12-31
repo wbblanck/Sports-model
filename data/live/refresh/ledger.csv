@@ -661,3 +661,8 @@ run_utc,feed,status,seconds,note
 2026-12-31T17:02:01Z,edge_forward,ok,29.2,
 2026-12-31T17:02:01Z,td_forward,ok,2.1,
 2026-12-31T17:02:01Z,crowd_forward,ok,29.0,
+2026-12-31T17:38:12Z,agreement,ok,14.4,
+2026-12-31T17:38:12Z,model_pairs,ok,19.0,
+2026-12-31T17:38:12Z,edge_forward,ok,19.9,
+2026-12-31T17:38:12Z,td_forward,ok,1.6,
+2026-12-31T17:38:12Z,crowd_forward,ok,19.2,
