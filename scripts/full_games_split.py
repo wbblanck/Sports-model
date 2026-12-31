@@ -187,6 +187,9 @@ def split(season, lines_dir, out):
     exp = {(p, w) for p, s, w in expected().iter_rows() if s == season}
     rate, mv, size = event_rates(season), moved(rows), ML.nb_size()
     for which in ("older", "next"):
+        if not (Path(out) / f"vol_{which}_{season}.npz").exists() or (Path(out) / f"rows_{which}_split_{season}.parquet").exists():
+            print(which, season, "skipped: no volumes yet, or done already", flush=True)
+            continue
         z = np.load(Path(out) / f"vol_{which}_{season}.npz")
         idx = {}
         for i, (w, h, a) in enumerate(zip(z["week"], z["home"], z["away"])):
@@ -364,10 +367,14 @@ def report(out):
     cf = {"older, split": ("Props mix v1", ML.coefs()), "next, split": ("Props mix v2", json.loads((BT / "mix_v2_coefs.json").read_text())["coefs"])}
     b = b.with_columns(pl.col("over_hit").cast(pl.Float64).alias("y"))
 
+    joint: dict = {}
+
     def price(name, per, m, x, p0, p1, to):
         y, t = x["y"].to_numpy(), x["t"].to_numpy()
         a, c = ll(p0, y), ll(p1, y)
         est, dr = boot(c - a, np.ones(len(a)), t)
+        if to == "mix" and per == "2026" and m in ("pass_att", "pass_cmp", "pass_yds"):
+            joint.setdefault(name, []).append((est, dr))
         res[to].append({"period": per, "model": name, "prop": m, "n": x.height, "moved": int(x["moved"].sum()), "ll_now": round(float(a.mean()), 4), "ll_fix": round(float(c.mean()), 4),
                         "dk": round(float(ll(x["p_dk"].to_numpy(), y).mean()), 4), **{k: (round(v / 100, 5) if k in ("change", "low", "high") else v) for k, v in line(est, dr).items()}})
     for per, f in periods.items():
@@ -397,6 +404,13 @@ def report(out):
                     price(name + ", weights refitted", str(yr), m, x, p["p0"], p["p1"], "refit")
         res.setdefault("weights", {})[name] = {"frozen": frozen["passing"], "refit now": w["p0"], "refit with fix": w["p1"]}
     res["swapped"] = d.filter("swapped", pl.col("starter"), pl.col("market") == "pass_yds").group_by("sim", "season").len().sort("sim", "season").to_dicts()
+    # Holm over the 8 rows on 2026: the average change over a simulator's nine prop types, or over a line row's three passing props
+    ps = {x["sim"]: x["p"] for x in res["mean"] if x["period"] == "2026"}
+    ps |= {n: line(float(np.mean([e for e, _ in v])), np.mean([z for _, z in v], axis=0))["p"] for n, v in joint.items()}
+    top, res["holm"] = 0.0, []
+    for i, (n, q) in enumerate(sorted(ps.items(), key=lambda z: z[1])):
+        top = max(top, min(1.0, (len(ps) - i) * q))
+        res["holm"].append({"row": n, "p": q, "adjusted": round(top, 4)})
     (out / "report.json").write_text(json.dumps(res, indent=1) + "\n")
     with pl.Config(tbl_rows=200, tbl_cols=30, tbl_width_chars=250, tbl_hide_dataframe_shape=True, tbl_hide_column_data_types=True):
         for k, v in res.items():
