@@ -1,9 +1,9 @@
 {
- "rows": 17482,
+ "rows": 17943,
  "unmatched_outliers": 0,
  "phases": {
   "sample": {
-   "rows": 12773,
+   "rows": 13234,
    "with_close": 0,
    "weeks": [
     13,
@@ -121,13 +121,13 @@
     },
     {
      "label": "M+A+B",
-     "n": 55,
+     "n": 56,
      "n_src": 3,
      "win": 33,
      "loss": 19,
      "push": 0,
      "void": 0,
-     "pending": 3,
+     "pending": 4,
      "legs": {
       "M": {
        "clv_n": 0,
@@ -220,13 +220,13 @@
     },
     {
      "label": "A+B",
-     "n": 3898,
+     "n": 4031,
      "n_src": 2,
      "win": 1679,
      "loss": 2143,
      "push": 0,
      "void": 28,
-     "pending": 48,
+     "pending": 181,
      "legs": {
       "A": {
        "clv_n": 0,
@@ -324,13 +324,13 @@
     },
     {
      "label": "M+A",
-     "n": 140,
+     "n": 147,
      "n_src": 2,
      "win": 77,
      "loss": 60,
      "push": 0,
      "void": 2,
-     "pending": 1,
+     "pending": 8,
      "legs": {
       "M": {
        "clv_n": 0,
@@ -350,13 +350,13 @@
     },
     {
      "label": "M+B",
-     "n": 23,
+     "n": 24,
      "n_src": 2,
      "win": 16,
      "loss": 7,
      "push": 0,
      "void": 0,
-     "pending": 0,
+     "pending": 1,
      "legs": {
       "M": {
        "clv_n": 0,
@@ -402,13 +402,13 @@
     },
     {
      "label": "A",
-     "n": 5714,
+     "n": 5925,
      "n_src": 1,
      "win": 2517,
      "loss": 3104,
      "push": 0,
      "void": 24,
-     "pending": 69,
+     "pending": 280,
      "legs": {
       "A": {
        "clv_n": 0,
@@ -421,13 +421,13 @@
     },
     {
      "label": "B",
-     "n": 2389,
+     "n": 2460,
      "n_src": 1,
      "win": 956,
      "loss": 1356,
      "push": 0,
      "void": 13,
-     "pending": 64,
+     "pending": 135,
      "legs": {
       "B": {
        "clv_n": 0,
@@ -440,13 +440,13 @@
     },
     {
      "label": "M",
-     "n": 388,
+     "n": 426,
      "n_src": 1,
      "win": 202,
      "loss": 111,
      "push": 0,
      "void": 6,
-     "pending": 69,
+     "pending": 107,
      "legs": {
       "M": {
        "clv_n": 0,
@@ -478,12 +478,12 @@
     },
     {
      "label": "T",
-     "n": 46,
+     "n": 45,
      "n_src": 1,
      "win": 24,
      "loss": 21,
      "push": 0,
-     "void": 1,
+     "void": 0,
      "pending": 0,
      "legs": {
       "T": {
@@ -1059,6 +1059,6 @@
   "family": [],
   "any_pass": false
  },
- "built_utc": "2026-12-29T19:48:03Z",
+ "built_utc": "2026-12-31T05:06:18Z",
  "graded": true
 }
