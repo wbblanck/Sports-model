@@ -203,7 +203,7 @@ checked: refitting TabPFN or the transformer.
 
 ## Week 17 of 2026 made again with XGBoost 3.4.1 (2026-12-31)
 The first week 17 save made every XGBoost model with 3.5.0. The tests above used 3.4.1 for all of them but `xgb_v3_huber_35`. `retrained`, `depthfix` and `backupfix` were made
-again with 3.4.1 on the same tables. Run with 3.5.0, the same steps give back every published row (57,156, 47,544 and 385). The 7 XGBoost models, the 12 blends made with them
+again with 3.4.1 on the same tables. Run with 3.5.0, the same steps give back every published row (57,156, 47,544 and 385; in `retrained` the 8 slow models were not remade in that run). The 7 XGBoost models, the 12 blends made with them
 (`c1`, `c2` and `c6` among them) and the average change. Every other model is identical. BAL at CIN keeps its first save, because it kicks off on the night the new files were made.
 The average moves little, over the other 15 games:
 
@@ -225,4 +225,4 @@ The average moves little, over the other 15 games:
 | Rushing + receiving yards | 0.28 | 1.1 |
 | Touchdowns, chance to score | 0.04 points | 0.2 points |
 
-The first save is in this file's git history (commit 185685b, and daf403a for `backupfix`).
+The first save is in the data files' git history (commit 185685b, and daf403a for `backupfix`).

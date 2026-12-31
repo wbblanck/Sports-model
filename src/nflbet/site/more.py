@@ -553,7 +553,8 @@ def allmodels(c: Ctx) -> str:
     if new:
         sky = [g["from"] for g in new["weather"].values()]
         told = sum("forecast" in x for x in sky)
-        words = (f'<p>The {len(new["models"])} Market Hawk models are the versions retrained on December 24, 2026, saved {at(new["saved_utc"])}. This project\'s models were saved {at(man["saved_utc"])}. All of them use the injury list of the earlier time.</p>'
+        again = f', with their XGBoost models made again {at(new["remade_utc"])}' if "remade_utc" in new else ""
+        words = (f'<p>The {len(new["models"])} Market Hawk models are the versions retrained on December 24, 2026, saved {at(new["saved_utc"])}{again}. This project\'s models were saved {at(man["saved_utc"])}. All of them use the injury list of the earlier time.</p>'
                  f'<p>Of {len(sky)} outdoor games, {told} {"has" if told == 1 else "have"} a weather forecast in the Market Hawk models' + (". The rest use the usual weather for that stadium and month.</p>" if told < len(sky) else ".</p>")
                  + "<p>The paper records keep the first versions of the Market Hawk models through week 18. Touchdowns and the three longest plays have Market Hawk forecasts only.</p>")
     else:
