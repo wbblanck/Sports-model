@@ -1,7 +1,7 @@
 """Coverage inside Engine A, the simulators and the props mix (docs/props_coverage_rebuild_preregistration.md). Research only.
 
   volumes <older|next> <without|with> <season> <cache> <ftn dir>   team attempts and carries, 4,000 runs
-  engine_a <arm> <season>      arm: without, with, zero or shuffle1..5
+  engine_a <arm> <season> [seed]   arm: without, with, zero or shuffle1..5
   layers <arm> <season>        the player simulator and the player layer on both simulators' volumes
   full <cache>                 the player game simulator, from the runs of scripts/gamesim_shells.py
   count | score                -> data/backtests/props_coverage_rebuild.json
@@ -21,7 +21,7 @@ from nflbet.gamesim import shells as SH
 
 OUT = ROOT / "data/cache/coverage_rebuild"
 RESULT = ROOT / "data/backtests"
-SIMS, DRAWS, SHUFFLES = 4000, 20_000, 5
+SIMS, DRAWS, SHUFFLES, SEEDS_A = 4000, 20_000, 5, 4
 MK = ["rec", "rec_yds", "pass_yds"]
 PASSING = ["pass_yds", "pass_att", "pass_cmp"]                       # the props mix fits one set of weights on all three
 COLS = {"rec": "receptions", "rec_yds": "receiving_yards", "pass_yds": "passing_yards", "pass_att": "attempts", "pass_cmp": "completions"}
@@ -112,18 +112,23 @@ def patch_a(tab: dict) -> None:
     M.simulate = moved
 
 
-def engine_a(arm: str, season: int) -> None:
+def engine_a(arm: str, season: int, seed: int = 0) -> None:
+    """seed 0 = the saved chances' own random numbers; seeds 1-3 (Amendment 1) are saved as <arm>.s<seed> and averaged when read."""
     import allmodels_test as AT
     import edge_chances as EC
+    first = np.random.default_rng
+    if seed:
+        np.random.default_rng = lambda s=None: first([s[0] + 10 * seed, s[1]] if isinstance(s, list) else s)
     EC.ERA = {**EC.ERA, "old": (season,)}
     if arm != "without":
         patch_a(table(arm))
-    AT.save = lambda _, parts: keep(arm, A, season, pl.concat([p for p in parts if p.height and p["market"][0] in MK]))
+    name = f"{arm}.s{seed}" if seed else arm
+    AT.save = lambda _, parts: keep(name, A, season, pl.concat([p for p in parts if p.height and p["market"][0] in MK]))
     setup = EC.setup
 
     def again(era):
         r = setup(era)
-        AT.save = lambda _, parts: keep(arm, A, season, pl.concat([p for p in parts if p.height and p["market"][0] in MK]))
+        AT.save = lambda _, parts: keep(name, A, season, pl.concat([p for p in parts if p.height and p["market"][0] in MK]))
         return r
     EC.setup = again
     EC.a10("old")
@@ -247,6 +252,11 @@ def full(cache: str) -> None:
 # ---------------------------------------------------------------- scores
 
 def read(arm: str, model: str) -> pl.DataFrame | None:
+    if model == A and arm in ("without", "with"):
+        d = pl.concat([pl.read_parquet(OUT / f"{arm}{x}__{A}__{s}.parquet") for x in ("", *(f".s{i}" for i in range(1, SEEDS_A))) for s in (2024, 2025)])
+        d = d.group_by("market", *PC.K, "line").agg(pl.col("p").mean(), pl.len())
+        assert (d["len"] == SEEDS_A).all()
+        return d.drop("len").sort("market", *PC.K, "line")
     f = [OUT / f"{arm}__{model}__{s}.parquet" for s in (2024, 2025)]
     return pl.concat([pl.read_parquet(x) for x in f]).sort("market", *PC.K, "line") if all(x.exists() for x in f) else None
 
@@ -346,5 +356,5 @@ def score() -> None:
 
 if __name__ == "__main__":
     step, *a = sys.argv[1:]
-    {"volumes": lambda: volumes(a[0], a[1], int(a[2]), *a[3:]), "engine_a": lambda: engine_a(a[0], int(a[1])), "layers": lambda: layers(a[0], int(a[1])),
+    {"volumes": lambda: volumes(a[0], a[1], int(a[2]), *a[3:]), "engine_a": lambda: engine_a(a[0], *map(int, a[1:])), "layers": lambda: layers(a[0], int(a[1])),
      "full": lambda: full(a[0]), "count": count, "score": score}[step]()

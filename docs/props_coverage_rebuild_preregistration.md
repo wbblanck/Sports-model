@@ -41,3 +41,8 @@ without coverage).
 ## Checks before scoring
 Zero coverage gives the same chances exactly; "without" reproduces the saved chances (Engine A exactly; the simulators within draw noise); a
 hand case for the split; a planted change moves chances the right way. A fresh reviewer recomputes the deciding rows.
+
+## Amendment 1, 2026-12-31 (before any result was read)
+Engine A's chances moved 1.2 points on a typical receiving line, and much of that is run-to-run noise: moving the shares makes the random numbers part ways, so
+"same random numbers" does not hold for it. Engine A is therefore run with four seeds instead of one in both arms and averaged (the first is the saved
+one). Its five shuffled runs keep one seed, so they are noisier. Only the sizes of moves had been looked at.
