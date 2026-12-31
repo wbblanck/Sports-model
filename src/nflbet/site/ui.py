@@ -209,13 +209,15 @@ def book(name: str | None) -> str:
     return f'<span class="s" title="{esc(n)}">{esc(P.VENUE.get(n, n))}</span>' if n else ""
 
 
-def face(c, pid: str | None, team: str | None) -> str:
-    """A player's photo on his team's color. page.html puts the photo in once it knows which ones exist; until then, and without one, the team mark stands."""
+def face(c, pid: str | None, team: str | None, ask: bool = True) -> str:
+    """A player's photo on his team's color. page.html puts the photo in once it knows which ones exist; until then, and without one, the team mark stands.
+    ask=False: use the photo only if another part of the page has it."""
     t = F.FIX.get(team or "", team or "")
     t = t if t in F.TEAMS else ""
     if not pid:
         return F.tile(t)
-    c.pids.add(pid)
+    if ask:
+        c.pids.add(pid)
     return f'<i class="tl k {t}" aria-hidden="true"><i data-ph="{esc(pid)}"></i></i>'
 
 

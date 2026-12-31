@@ -63,6 +63,20 @@ def test_the_chart_job_is_for_weeks_16_to_18_and_waits_for_touchdowns(tmp_path, 
     assert A.graded(17, live=tmp_path)
 
 
+def test_the_pairs_picks_are_for_weeks_16_to_18_and_wait_for_touchdowns(tmp_path, monkeypatch):
+    monkeypatch.setattr(A, "DONE", tmp_path / "done.json")
+    assert "pair_picks" not in A.pending(15) and "pair_picks" in A.pending(16) and "pair_picks" not in A.pending(19)
+    assert A.picked(17, live=tmp_path)                                 # no forecasts saved before the games
+    (tmp_path / "crowd_forward" / "2026_w17").mkdir(parents=True)
+    (tmp_path / "crowd_forward" / "2026_w17" / "manifest_x.json").write_text("{}")
+    assert not A.picked(17, live=tmp_path)
+    f = tmp_path / "model_pairs" / "graded_2026_w17.json"
+    f.parent.mkdir()
+    for td in (False, True):
+        f.write_text(json.dumps({"td": td}))
+        assert A.picked(17, live=tmp_path) == td
+
+
 def test_forecast_week(tmp_path):
     f = lambda now: A.forecast_week(rows(), utc(now), live=tmp_path)    # noqa: E731
     assert f("2026-12-24T18:00") is None                                # 7 h 15 min before kickoff

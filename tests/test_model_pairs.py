@@ -10,6 +10,7 @@ import polars as pl
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts")]
 import model_pairs as M  # noqa: E402
+import pairs_graded as G  # noqa: E402
 import pairs_week as W  # noqa: E402
 
 from nflbet.audit import board as Bd  # noqa: E402
@@ -124,3 +125,61 @@ def test_the_page_names_the_oldest_price_shown_and_drops_started_games(monkeypat
     assert "1 prop matches at prices from Sat Jan 2, 7:00 AM ET, over a day old" in b["Receptions"] and "Player 2" not in b["Receptions"]
     assert "no prop matches" in z["Receptions"] and "Player" not in z["Receptions"]
     assert "no prop matches at prices from Sat Jan 2, 7:00 AM ET." in a["Receiving yds"] and "no prices saved" in a["Rush attempts"] and "no forecasts saved yet" in a["Anytime TD"]
+
+
+def test_picks_are_the_settled_bets_both_models_like():
+    b = pl.DataFrame({"week": [16] * 4, "market": ["rec"] * 4, "game_id": ["2026_16_A_B"] * 4, "player_id": ["p", "q", "r", "s"], "player": ["P", "Q", "R", "S"], "line": [3.5] * 4, "side": ["over", "under", "over", "over"],
+                      "venue": ["FanDuel"] * 4, "be": [.5] * 4, "y": [5.0, 5.0, 1.0, None], "result": ["win", "loss", "loss", "void"], "profit": [1.0, -1.0, -1.0, 0.0]})
+    ch = pl.DataFrame([{"model": m, "market": "rec", "game_id": "2026_16_A_B", "player_id": p, "line": 3.5, "chance": x} for m, p, x in
+                       (("a", "p", .6), ("b", "p", .6), ("c", "p", .6), ("a", "q", .6), ("b", "q", .4), ("c", "q", .3), ("a", "r", .6), ("a", "s", .9), ("b", "s", .9))])
+    rows = G.picks(b, ch, M.ON, {"rec": PAIRS["rec"]})
+    assert [(r["player_id"], r["pairs"]) for r in rows] == [("p", [1, 2]), ("q", [2])]               # r: only one model has a forecast; s did not play
+    assert G.tally(rows, "rec", 2) == {"n": 2, "W": 1, "L": 1, "roi": 0.0} and G.tally(rows, "rec", 1)["roi"] == 1.0
+
+
+def test_the_props_mix_never_reads_a_price_later_than_the_pick():
+    b = pl.DataFrame({"market": ["rec"], "game_id": ["2026_17_A_B"], "player_id": ["p"], "line": [3.5], "moment": [T0]}, schema_overrides={"moment": pl.Datetime("us", "UTC")})
+    ch = pl.DataFrame({"model": ["game_sim_props"], "market": ["rec"], "game_id": ["2026_17_A_B"], "player_id": ["p"], "line": [3.5], "chance": [.5]})
+    mix = lambda *q: G.with_mix(b, ch, quotes([("p", "DraftKings", 3.5, *x) for x in q])).filter(pl.col("model") == "props mix")["chance"].to_list()  # noqa: E731
+    assert mix((1.5, 2.5, -10)) == mix((1.5, 2.5, -10), (2.5, 1.5, 5)) != mix((2.5, 1.5, -10)) and mix((1.5, 2.5, 5)) == []
+
+
+def test_the_chart_weeks_picks_add_up_to_the_chart():
+    past, d = Bd.pair_picks()[0], Bd.model_pairs()
+    assert past["weeks"] == [5, 15] and {r["week"] for r in past["picks"]} == set(range(5, 16))
+    for m, x in d["props"].items():
+        for k, p in enumerate(x["pairs"], 1):
+            t, c = G.tally(past["picks"], m, k), p["2026"] or {"n": 0, "W": 0, "L": 0, "roi": 0}
+            assert (t["n"], t["W"], t["L"]) == (c["n"], c["W"], c["L"]) and abs(t["roi"] - c["roi"]) < 1e-4, (m, p["models"])
+
+
+def test_every_saved_result_and_payout_is_right():
+    for f in Bd.pair_picks():
+        for r in f["picks"]:
+            up = r["y"] - r["line"] if r["side"] == "over" else r["line"] - r["y"]
+            assert r["result"] == ("win" if up > 0 else "loss" if up < 0 else "push"), r
+            assert abs(r["profit"] - (1 / r["be"] - 1 if up > 0 else -1 if up < 0 else 0)) < 1e-3, r
+
+
+def test_the_lists_keep_the_weeks_since_apart(monkeypatch):
+    from nflbet import dashboard as D
+    pick = lambda w, y, k: dict(zip(G.COLS, [w, f"2026_{w:02d}_ARI_NO", "x", "Player X", "rec", "over", 2.5, "DraftKings", .5, y, "win" if y > 2.5 else "loss", 1.0 if y > 2.5 else -1.0, k]))  # noqa: E731
+    base = {"chart": {"rec": [["a", "b"], ["b", "c"], ["a", "c"]]}, "cols": G.COLS}
+    files = [{**base, "weeks": [5, 15], "picks": [pick(5, 3.0, [1, 2]), pick(15, 1.0, [1])]},
+             {**base, "weeks": [16, 16], "td": True, "rebuilt": ["a"], "absent": {"rec": ["c"]}, "picks": [pick(16, 4.0, [1])]}, {**base, "weeks": [17, 17], "td": True, "rebuilt": [], "absent": {}, "picks": [pick(17, 1.0, [1])]}]
+    got = more.pair_lists(more.Ctx(D.load(), dt.datetime(2027, 1, 7, tzinfo=dt.timezone.utc)), files)
+    one, two = got["p"]["rec|1"], got["p"]["rec|2"]
+    assert one["t"] == [["On the chart, weeks 5 to 15", "1–1", "+0.0u", 0], ["Since, weeks 16 and 17", "1–1", "+0.0u", 0]]
+    assert one["n"] == ["Week 16 forecasts from a were rebuilt after the games."] and [w[0] for w in one["k"]] == ["Week 17", "Week 16", "Week 15", "Week 5"]
+    assert two["t"] == [["On the chart, weeks 5 to 15", "1–0", "+1.0u", 1], ["Since, week 17", "No picks", "", 0]] and two["n"] == ["c has no week 16 forecasts."]
+    assert "rec|3" not in got["p"] and "had 4" in got["h"][one["k"][1][4][0]]
+
+
+def test_a_list_made_for_other_pairs_is_not_shown(tmp_path):
+    for f in ("model_pairs.json", "model_pairs_picks.json"):
+        (tmp_path / "data/backtests").mkdir(parents=True, exist_ok=True)
+        (tmp_path / "data/backtests" / f).write_text((ROOT / "data/backtests" / f).read_text())
+    assert len(Bd.pair_picks(tmp_path)) == 1
+    f = tmp_path / "data/backtests/model_pairs_picks.json"
+    f.write_text(f.read_text().replace('"elo_v1"', '"other"'))
+    assert Bd.pair_picks(tmp_path) == []
