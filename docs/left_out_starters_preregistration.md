@@ -66,3 +66,12 @@ A fresh reviewer who did not write the code checks the result before it is calle
 The number of such starts and their average passes by season (2018 to 2026 week 13), and the error of `player_sim` and
 `game_sim_props` with and without the fix on 33 to 34 of the 2024-2026 starts. None of the 43 models' forecasts for these starters.
 2024-2025 has been used before by these models on ordinary starters; it has never been used on these.
+
+## Notes added 2026-12-31, after checks 1 and 2 and before any result was looked at
+- Checks 1 and 2 found three faults in the setup, fixed before scoring: the 34 Market Hawk models other than `xgb_v3_huber_35` need XGBoost 3.4.1 (the first try
+  used 3.5.0); `constant_v1` averaged in the tested starters' own games; the two projections set their spread on past misses that included tested starters of earlier seasons.
+- After the fixes the saved forecasts come back exactly, except: the P1 projection and the recalibrated projection within 0.008 and 0.004 of a chance (cause not found),
+  and B-1.1, B-1.2 and B-1.2 + game forecasts within 0.035, their simulation noise.
+- B-1.1 (as run live) does not forecast completions, so completions have 42 models, not 43.
+- `player_sim` forecasts 51 of the 57 starts: it needs 3 games on record. It is compared on those 51.
+- Holm over the three props uses the one-sided chance that the 43 together are not better.
