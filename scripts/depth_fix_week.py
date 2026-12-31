@@ -123,16 +123,16 @@ def engine(season: int, week: int) -> None:
     pl.concat(out).write_parquet(W / "depth_fix" / "engine.parquet")
 
 
-def pieces(season: int, week: int, by_model: str) -> pl.DataFrame:
-    """Every changed model's own line, and the average of every quick model with them in place of the saved ones. Built as mh_training_week.save builds its file."""
+def chances(season: int, week: int, by_model: str, markets=T.HEAVY) -> tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame]:
+    """The chances at every line behind the page: the quick Market Hawk models with the fix, the fixed ones of the other three, and every other quick model with those in place."""
     import edge_week as EW
     import mh_training_eval as V
-    from model_forecasts import KEY, own_line
+    from model_forecasts import KEY
     W = MW.home(season, week)
     span = lambda m: [0.5] if m == "tds" else [x + 0.5 for x in range(*(MW.GRID | EW.GRID)[m])]
-    d = pl.concat([MW.chances(season, week, m, span(m), False, W / "depth_fix") for m in T.HEAVY]).select(*KEY, "p", "model")
+    d = pl.concat([MW.chances(season, week, m, span(m), False, W / "depth_fix") for m in markets]).select(*KEY, "p", "model")
     d = d.filter(pl.col("model").is_in(V.MODELS))
-    rest = pl.read_parquet(by_model).select(d.columns).filter(~pl.col("model").is_in(V.MODELS), ~pl.col("model").str.starts_with("T-props")).cast({"p": pl.Float64})
+    rest = pl.read_parquet(by_model).select(d.columns).filter(pl.col("market").is_in(markets), ~pl.col("model").is_in(V.MODELS), ~pl.col("model").str.starts_with("T-props")).cast({"p": pl.Float64})
     new = pl.read_parquet(W / "depth_fix" / "engine.parquet").select(d.columns).cast(dict(d.schema))
     fixed = new.join(rest.select(*KEY, "model"), on=[*KEY, "model"], how="semi")
     # every player and line these models had in the saved files gets the fixed number, so no one is left on the old one unsaid
@@ -140,7 +140,14 @@ def pieces(season: int, week: int, by_model: str) -> pl.DataFrame:
     games = set(pl.read_parquet(W / "frame.parquet").filter(pl.col("season") == season, pl.col("week") == week)["game_id"])
     assert old.height and set(old["game_id"]) <= games, "by_model is not this week's"
     assert fixed.height == old.height, f"{old.height - fixed.height} saved chances have no fixed one"
-    rest = pl.concat([rest.join(fixed.select(*KEY, "model"), on=[*KEY, "model"], how="anti"), fixed.cast(dict(rest.schema))])
+    return d, fixed, pl.concat([rest.join(fixed.select(*KEY, "model"), on=[*KEY, "model"], how="anti"), fixed.cast(dict(rest.schema))])
+
+
+def pieces(season: int, week: int, by_model: str) -> pl.DataFrame:
+    """Every changed model's own line, and the average of every quick model with them in place of the saved ones. Built as mh_training_week.save builds its file."""
+    import edge_week as EW
+    from model_forecasts import KEY, own_line
+    d, fixed, rest = chances(season, week, by_model)
     avg = EW.average(pl.concat([d, rest])).select(*KEY, pl.col("p_average").alias("p"), pl.lit(MW.AVERAGE).alias("model"))
     return own_line(pl.concat([d, fixed, avg.cast(dict(d.schema))]))
 

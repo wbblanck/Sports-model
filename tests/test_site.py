@@ -522,6 +522,33 @@ def test_depth_fix_lines_replace_only_their_own_model_player_and_market(tmp_path
         assert all(v == hashlib.sha256((f.parent / n).read_bytes()).hexdigest() for n, v in r["beside"].items())
 
 
+def test_the_backup_game_fix_goes_over_the_depth_chart_fix_and_names_its_quarterbacks(tmp_path, data):
+    import hashlib
+    row = lambda model, v, player="p", m="pass_att": {"market": m, "game_id": "2026_17_A_B", "player_id": player, "model": model, "value": v, "where": "", "player_name": player, "team": "A"}
+    wk = tmp_path / "2026_w17"
+    wk.mkdir()
+    sha = lambda n: hashlib.sha256((wk / n).read_bytes()).hexdigest()
+    pl.DataFrame([row("player_sim", 1.0), row("player_sim", 2.0, "q"), row("player_sim", 3.0, m="rush_att"), row(more.AVERAGE, 4.0), row(more.AVERAGE, 5.0, "q")]).write_parquet(wk / "forecasts.parquet")
+    (wk / "manifest.json").write_text(json.dumps({"models": ["player_sim"]}))
+    pl.DataFrame([row(more.AVERAGE, 40.0), row(more.AVERAGE, 50.0, "q")]).write_parquet(wk / "depthfix.parquet")
+    (wk / "depthfix.json").write_text(json.dumps({"starters": [], "beside": {"forecasts.parquet": sha("forecasts.parquet")}}))
+    pl.DataFrame([row("player_sim", 10.0), row(more.AVERAGE, 400.0)]).write_parquet(wk / "backupfix.parquet")
+    rec = {"starters": [{"name": "p", "team": "A"}], "beside": {n: sha(n) for n in ("forecasts.parquet", "depthfix.parquet")}}
+    (wk / "backupfix.json").write_text(json.dumps(rec | {"beside": {"depthfix.parquet": "made from an earlier save"}}))
+    assert "backupfix" not in D.model_forecasts(tmp_path)[1]
+    (wk / "backupfix.json").write_text(json.dumps(rec))
+    fc, man = D.model_forecasts(tmp_path)
+    got = {(r["model"], r["player_id"], r["market"]): r["value"] for r in fc.iter_rows(named=True)}
+    assert got == {("player_sim", "p", "pass_att"): 10.0, ("player_sim", "q", "pass_att"): 2.0, ("player_sim", "p", "rush_att"): 3.0, (more.AVERAGE, "p", "pass_att"): 400.0, (more.AVERAGE, "q", "pass_att"): 50.0}
+    assert man["backupfix"]["starters"] == rec["starters"]
+    for f in (ROOT / "data" / "live" / "model_forecasts").glob("*_w*/backupfix.json"):
+        r, x = json.loads(f.read_text()), pl.read_parquet(f.parent / "backupfix.parquet")
+        assert r["sha256"] == hashlib.sha256((f.parent / "backupfix.parquet").read_bytes()).hexdigest() and r["by_line_sha256"] == hashlib.sha256((f.parent / "backupfix_by_line.parquet").read_bytes()).hexdigest()
+        assert all(v == hashlib.sha256((f.parent / n).read_bytes()).hexdigest() for n, v in r["beside"].items())
+        assert set(x["model"]) == {"player_sim", "player_sim_recalibrated", "game_sim_props", more.AVERAGE} and set(x["market"]) == {"pass_att", "pass_cmp", "pass_yds", "pass_rush_yds"}
+        assert set(x["player_id"]) == {s["player_id"] for s in r["starters"]}
+
+
 def test_simulator_page_shows_forecasts_without_a_line_to_beat(data, panes):
     h = panes["simulator"]
     v = data["sim_tests"]["versions"]["mean_miss"]

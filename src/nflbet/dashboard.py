@@ -2176,6 +2176,16 @@ def model_forecasts(folder: Path) -> tuple[pl.DataFrame, dict | None]:
         who = ["market", "game_id", "player_id", "model"]
         fc = pl.concat([fc.join(fix.select(who), on=who, how="anti"), fix])
         man = man | {"depthfix": rec}
+    rec = _json(dirs[-1] / "backupfix.json") if (dirs[-1] / "backupfix.parquet").exists() else None
+    if rec and not all(same(n, sha) for n, sha in rec["beside"].items()):
+        print(f"backup-game fix skipped: {dirs[-1].name} was saved again after it was made")
+    elif rec:
+        # scripts/backup_fix_week.py: the passing numbers of three simulators for starters who came off the bench or left early in a recent game, and
+        # the average made with them. The saved files stay as they are.
+        fix = pl.read_parquet(dirs[-1] / "backupfix.parquet").select(fc.columns)
+        who = ["market", "game_id", "player_id", "model"]
+        fc = pl.concat([fc.join(fix.select(who), on=who, how="anti"), fix])
+        man = man | {"backupfix": rec}
     if (dirs[-1] / "newinputs.parquet").exists():
         # scripts/newinputs_week.py: TabFM, shown with the rest, and a second view of the models with 22 more inputs, under their own names
         x, rec = pl.read_parquet(dirs[-1] / "newinputs.parquet"), _json(dirs[-1] / "newinputs.json")
