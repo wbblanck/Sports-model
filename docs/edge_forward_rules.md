@@ -62,3 +62,7 @@ Engines A-1.0, B-1.1, B-1.2 and T-props-1 stay frozen. Needed in code: the price
 ## How it runs
 `python scripts/edge_week.py prepare / all / stage .. tprops1 / save` once a week, when nflverse has the week before, about 20 minutes on four cores; it needs the audit's local caches, so it is run by hand in a project
 session and committed. `python scripts/edge_forward.py record 2026` is an after-week job of Refresh all: it rebuilds [the record](edge_forward.md) from saved files and stops if an earlier bet would change.
+
+## Amendment 2026-12-30 (Will approved): a short name alone no longer matches a player
+Prices are still matched to players by full name, else last name and first initial, but the second now also needs the first names to be able to be one
+person's (`nflbet.sources.ids.same_first`), so one player's price can no longer be recorded as another's.

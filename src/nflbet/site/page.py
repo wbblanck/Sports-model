@@ -95,6 +95,7 @@ def html(data: dict, now: dt.datetime) -> str:
     built["board"] = pane(c, "board", "This week")
     data_ = drawn(c)
     built = {t: photographed(h, data_.get("ph", {})) for t, h in built.items()}
+    c.d["week_files"] = {w: photographed(h, data_.get("ph", {})) for w, h in (c.d.get("week_files") or {}).items()}
     # "home": the pages always in the bar. The rest are listed on More, each with its record.
     link = lambda t, n: f'<a href="#{t}" data-to="{t}">{n}</a>'
     home = "".join(link(t, n) for t, n, *_ in TABS if t in HOME) + link("more", "More")
@@ -183,6 +184,8 @@ def write(out_dir: Path, data: dict, now: dt.datetime) -> Path:
     (out_dir / "grid.js").write_text(G.file(M.HAWK | M.SLOW | M.OWN, data))      # read only when Prop types is opened
     for name, script in G.bet_files().items():                                                     # the bets behind a square of it, read when one is tapped
         (out_dir / name).write_text(script)
+    for week, rows in (data.get("week_files") or {}).items():                                    # an earlier week's picks, read when that week is chosen
+        (out_dir / f"picks-{week}.js").write_text(f'(window.PICKS=window.PICKS||{{}})["{week}"]={json.dumps(rows, ensure_ascii=False).replace("</", "<" + chr(92) + "/")};')
     (out_dir / "retro.js").write_text(M.retro_file(data))        # read only when Simulator is opened
     (out_dir / ".nojekyll").write_text("")
     print(f"pages: {out} ({data['mix_now'].height if data.get('mix_now') is not None else 0} open picks priced live)")

@@ -76,6 +76,27 @@ def money(v: float) -> str:
 
 # ------------------------------------------------------------------------------------------------ props mix
 
+def past_week(c: Ctx, rec: pl.DataFrame) -> str:
+    """One earlier week's recorded picks: a block a game, closed, with its rows inside. The script counts each game's record and units
+    from the rows, so the prop type tabs can narrow them. Units and prices are the record's own, at DraftKings."""
+    games: dict[tuple, list[dict]] = {}
+    for x in rec.to_dicts():
+        games.setdefault((x["start_time"], x["away"], x["home"]), []).append(x)
+    out = ""
+    for (t, a, h), gr in sorted(games.items(), key=lambda kv: kv[0][:2]):
+        li = ""
+        for x in sorted(gr, key=lambda x: (x.get("team") or "", x["player"], x["market"])):
+            res, units, actual = x["result"], num(x.get("units")), num(x.get("actual"))
+            end = U.outcome(res, True, True) + (f' <span class="s">{actual:g}</span>' if actual is not None else "")
+            li += U.pick(U.face(c, x["player_id"], x.get("team")), x["player"], esc(said(x["side"], x["line"], x["market"])),
+                         [U.gap(D.break_even(float(x["odds"])), float(x["p_side"]), None), U.val(units, signed(units, 2)) if units is not None else "–"],
+                         P.odds(float(x["odds"])), U.book("DraftKings"), end, data=f'data-k="{x["market"]}" data-res="{esc(res or "")}" data-u="{units if units is not None else ""}"')
+        out += (f'<details class="wg"><summary class="pk">{U.pair(a, h)}<span class="n"><b>{esc(a)} at {esc(h)}</b><span class="sb">{short(t)}</span></span>'
+                f'<span class="p"><b data-rec></b></span><span class="e" data-units></span><span class="go">{U.RIGHT}</span></summary>'
+                + U.listing(li, ["Pick", "Model's chance", "Units", "DraftKings", "Result"], "minmax(90px,170px) 56px 80px 84px") + "</details>")
+    return out
+
+
 def mix(c: Ctx) -> str:
     d = c.d
     runs, rec = d["mix_runs"], d["mix_rec"]
@@ -126,9 +147,18 @@ def mix(c: Ctx) -> str:
                 c.board.append({"src": "Mix", "r": x, "open": rid, "key": (x["player_id"], x["market"], x["side"], float(x["line"])), "start": x["start_time"], "away": x["away"], "home": x["home"], "name": x["player"], "team": c.team(x),
                                 "bet": esc(said(x["side"], x["line"], x["market"])), "price": P.odds(x["_odds"]), "ven": x["_book"], "p": (x["_cost"], x["_fair"], x["_p"]), "news": [], "both": two})
         out += f'<section class="gm" data-g="{esc(a)}{esc(h)}" data-n="{esc(a)} at {esc(h)}"><h3 class="gp"><b>{U.pair(a, h)}{esc(a)} at {esc(h)}</b><span>{short(t)}</span></h3><div class="in">{li}</div></section>'
-    left += U.sec(f"Week {wk} picks", ctl + U.listing(out, ["Pick", "Model's chance", "Model EV", "Market EV", "Price", "Edge"], "clamp(90px,19cqi,190px) 72px 76px 84px 78px", 24, "mixl") if rows else U.note("No side is at 55% or more this week."),
-                  f'<p>Prices are from the run saved {when(max(x["run_utc"] for x in rows)) if rows else "–"} ET.</p><p>The bar runs from the chance the price needs, the yellow line, to the mix\'s chance. Green means the mix is above it. Past the line the grass is lit.</p>'
-                  "<p>The Model EV and Market EV tabs keep the picks where that figure is above 0.</p><p>Model EV is the model's view, not a measured edge: the mix has not beaten DraftKings on return. Market EV is line shopping, not a forecast, and is unvalidated: a pre-registered test on 2025 found too few bets to tell.</p>", sid="mix-week")
+    now = ctl + U.listing(out, ["Pick", "Model's chance", "Model EV", "Market EV", "Price", "Edge"], "clamp(90px,19cqi,190px) 72px 76px 84px 78px", 24, "mixl") if rows else U.note("No side is at 55% or more this week.")
+    old = r.filter(pl.col("week").cast(pl.Int64) != wk) if r.height else r
+    c.d["week_files"] = {w: past_week(c, old.filter(pl.col("week").cast(pl.Int64) == w)) for w in sorted({int(w) for w in old["week"]})} if old.height else {}
+    body, choose = f"<div data-cur>{now}</div>", ""
+    if c.d["week_files"]:                                        # an earlier week's rows are a file of their own, read when that week is chosen
+        kinds = [k for k, _ in sorted(old.group_by("market").len().iter_rows(), key=lambda kv: (-kv[1], kv[0]))]
+        tabs = U.tabs("kind", [("all", "All <span></span>")] + [(k, f"{MARKET.get(k, k)} <span></span>") for k in kinds], "Prop type")
+        body += f'<div data-past hidden><div class="vw">{tabs}</div><p class="nt" data-total aria-live="polite"></p><div data-games></div></div>'
+        choose = U.pickone("week", "Week", [(str(w), str(w)) for w in sorted({*c.d["week_files"], wk})], chosen=str(wk))
+    left += U.sec(f"Week {wk} picks", body,
+                  f'<p data-cur>Prices are from the run saved {when(max(x["run_utc"] for x in rows)) if rows else "–"} ET.</p><p>The bar runs from the chance the price needs, the yellow line, to the mix\'s chance. Green means the mix is above it. Past the line the grass is lit.</p>'
+                  "<p data-cur>The Model EV and Market EV tabs keep the picks where that figure is above 0.</p><p data-cur>Model EV is the model's view, not a measured edge: the mix has not beaten DraftKings on return. Market EV is line shopping, not a forecast, and is unvalidated: a pre-registered test on 2025 found too few bets to tell.</p>", choose, sid="mix-week")
     right = ""
     if g.height:
         s = g.with_columns(pl.col("units_best").cast(pl.Float64) if "units_best" in g.columns else pl.lit(None).alias("units_best")).group_by("week", "start_time", "away", "home").agg(pl.col("units").sum(), pl.col("units_best").sum(), pl.len().alias("n")).sort("start_time", "away").to_dicts()
@@ -766,8 +796,8 @@ def every_model_by_prop() -> str:
                  "<p>The projection, recalibrated projection and player_sim use the game's closing line, and the two projections use averages that include later games. "
                  "A-1.0 was told who was active about 90 minutes before kickoff. Some Market Hawk models used the weather recorded at the game. "
                  "The props mix and every mix with the market price contain the price, so liking a side is not a separate second check.</p>"
-                 "<p>Weeks since week 15 are not like weeks 5 to 15. The models made their forecasts before the games and before most of the prices, so they lack later injury news, the closing line, "
-                 "the active list and game-day weather. Yards and count forecasts are rounded to the nearest tenth of a percent. Anytime TD forecasts are each model's own, made before the games, and its prices come from a different set of books than weeks 5 to 15. "
+                 "<p>Weeks since week 15 are not like weeks 5 to 15. The models made their forecasts before the games and before most of the prices (a row marked rebuilt was made later from the same information), so they lack later injury news, the closing line, "
+                 "the active list and game-day weather. Yards and count forecasts are rounded to the nearest tenth of a percent. Anytime TD forecasts are each model's own, made before the games unless the row says rebuilt, and its prices come from a different set of books than weeks 5 to 15. "
                  "player_sim, player_sim_recalibrated and game_sim_props are scored there only on the lines most other models have.</p>"
                  "<p>With this many squares some clear the line by luck. A good square is a lead to test, not a result.</p>", sid="bymodel")
 
