@@ -784,7 +784,7 @@ def proptypes(c: Ctx) -> str:
 def every_model_by_prop() -> str:
     """The chart of every model against every prop (site/grid.py). The script draws it from grid.js, read only when this page opens."""
     ctl = ('<div class="flt">' + U.pickone("show", "Show", [("both", "Good price and model likes it"), ("model", "Model likes it, any price"), ("acc", "Forecast accuracy")])
-           + U.pickone("yrs", "Games", [("2026", "2026, weeks 5 to 15"), *([("later", G.later_label(w))] if (w := G.later()) else []), ("2025", "2024 and 2025")]) + U.pickone("ver", "Model used", [("own", "On its own"), ("mixed", "Mixed with the market price")]) + "</div>")
+           + U.pickone("yrs", "Games", [("2026", "2026, weeks 5 to 15"), *([("later", G.later_label(w)), ("season", G.season_label(w))] if (w := G.later()) else []), ("2025", "2024 and 2025")]) + U.pickone("ver", "Model used", [("own", "On its own"), ("mixed", "Mixed with the market price")]) + "</div>")
     return U.sec("Every model, every prop", ctl + '<div data-grid><p class="nt">Loading the models.</p></div>',
                  "<p>How each model did on each prop in tests already saved. Press a prop's name to sort by it, a square for its record and range.</p>"
                  "<p>A good price beats the other books' fair price. For anytime TD, it pays more than the other books' average. One bet per player, prop and game. "
@@ -796,6 +796,7 @@ def every_model_by_prop() -> str:
                  "<p>The projection, recalibrated projection and player_sim use the game's closing line, and the two projections use averages that include later games. "
                  "A-1.0 was told who was active about 90 minutes before kickoff. Some Market Hawk models used the weather recorded at the game. "
                  "The props mix and every mix with the market price contain the price, so liking a side is not a separate second check.</p>"
+                 "<p>2026 so far starts at week 5, the first week with timed prices from two or more books. It adds the weeks up, and its range is worked out from every week.</p>"
                  "<p>Weeks since week 15 are not like weeks 5 to 15. The models made their forecasts before the games and before most of the prices (a row marked rebuilt was made later from the same information), so they lack later injury news, the closing line, "
                  "the active list and game-day weather. Yards and count forecasts are rounded to the nearest tenth of a percent. Anytime TD forecasts are each model's own, made before the games unless the row says rebuilt, and its prices come from a different set of books than weeks 5 to 15. "
                  "player_sim, player_sim_recalibrated and game_sim_props are scored there only on the lines most other models have.</p>"

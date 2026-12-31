@@ -609,6 +609,23 @@ def test_weeks_since_the_audit_have_their_own_view_and_mark_nothing(panes):
         assert not any("tds" in by for by in f["views"]["both|mixed"].values())
 
 
+def test_2026_so_far_adds_the_weeks_and_keeps_the_audits_range(panes):
+    files, v = G.later(), G.returns()
+    assert f'<option value="season">{G.season_label(files)}</option>' in panes["proptypes"] and G.season_label(files) .startswith("2026 so far, weeks 5 to ")
+    assert G.season_label([{"week": 16}, {"week": 17}]) == "2026 so far, weeks 5 to 17" and G.season_label([{"week": 16}, {"week": 18}]) == "2026 so far, weeks 5 to 15, 16, 18"
+    alone, off = G.season([]), []                                          # the totals file by itself gives back the audit's own squares, range included
+    for show in G.GROUPS:
+        for version in ("own", "mixed"):
+            a, b = alone[f"{show}|{version}"], v[f"{show}|2026"][version]
+            assert {(m, p) for m, r in a.items() for p in r} == {(m, p) for m, r in b.items() for p in r}
+            off += [(show, version, m, p) for m, r in a.items() for p, c in r.items() if c[1:] != b[m][p][1:] or abs(c[0] - b[m][p][0]) > .11]
+            for m, r in v[f"{show}|season"][version].items():              # and with the weeks since, bets and money add up
+                for p, c in r.items():
+                    x, y = a.get(m, {}).get(p, [0] * 5), v[f"{show}|later"][version].get(m, {}).get(p, [0] * 5)
+                    assert c[1:4] == [x[i] + y[i] for i in (1, 2, 3)] and abs(c[0] * c[1] - x[0] * x[1] - y[0] * y[1]) < .11 * c[1] + .01
+    assert set(off) == {("model", "mixed", m, p) for m, p in (("kalman_gs_v1", "all"), ("kalman_gs_v1", "rec_yds"), ("oa_mkt", "all"), ("oa_mkt", "pass_att"))}
+
+
 def test_the_bets_behind_each_square_add_up_to_it():
     """Tapping a square lists its bets (grid.bet_files); they are the bets the square counted."""
     g = json.loads(G.file()[len("window.GRID="):-1])
@@ -627,7 +644,7 @@ def test_the_bets_behind_each_square_add_up_to_it():
                         if [len(on), sum(r[6] == 1 for r in on), sum(r[6] == 0 for r in on)] != c[1:4]:
                             assert abs(len(on) - c[1]) <= 1, (view, show, version, model, prop, len(on), c[:4])
                             off.add((view, show, version, model, prop))
-    assert set(files) == {"bets-2025.js", "bets-2026.js", "bets-later.js"}
+    assert set(files) == {"bets-2025.js", "bets-2026.js", "bets-later.js", "bets-season.js"}
     # the mixed version's weights are read back from a rounded file, which moves one bet in these four squares; the pop-up says so
     assert off == {("2026", "model", "mixed", m, p) for m, p in (("kalman_gs_v1", "all"), ("kalman_gs_v1", "rec_yds"), ("oa_mkt", "all"), ("oa_mkt", "pass_att"))}
 
