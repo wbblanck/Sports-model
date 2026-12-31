@@ -1,359 +1,37 @@
 {
  "season": 2026,
  "week": 17,
- "made_utc": "2026-12-31T13:09:01+00:00",
+ "made_utc": "2026-12-31T17:02:23+00:00",
  "forecasts": true,
  "no_forecasts": [],
  "priced": {
-  "pass_att": "2026-12-31T12:39:00+00:00",
-  "pass_cmp": "2026-12-31T12:39:00+00:00",
-  "pass_rush_yds": "2026-12-31T12:36:32+00:00",
-  "pass_yds": "2026-12-31T12:39:00+00:00",
-  "rec": "2026-12-31T12:39:00+00:00",
-  "rec_yds": "2026-12-31T12:39:00+00:00",
-  "rush_att": "2026-12-31T12:39:00+00:00",
-  "rush_rec_yds": "2026-12-31T12:39:00+00:00",
-  "rush_yds": "2026-12-31T12:39:00+00:00",
-  "tds": "2026-12-31T12:46:25+00:00"
+  "pass_att": "2026-12-31T16:50:00+00:00",
+  "pass_cmp": "2026-12-31T16:50:00+00:00",
+  "pass_rush_yds": "2026-12-31T16:50:00+00:00",
+  "pass_yds": "2026-12-31T16:50:00+00:00",
+  "rec": "2026-12-31T16:50:00+00:00",
+  "rec_yds": "2026-12-31T16:50:00+00:00",
+  "rush_att": "2026-12-31T16:50:00+00:00",
+  "rush_rec_yds": "2026-12-31T16:50:00+00:00",
+  "rush_yds": "2026-12-31T16:50:00+00:00",
+  "tds": "2026-12-31T17:00:26+00:00"
  },
  "sides": [
   {
-   "prop": "rec",
-   "game_id": "2026_17_BUF_MIA",
-   "player_id": "00-0041529",
-   "side": "under",
-   "line": 1.5,
-   "venue": "ProphetX",
-   "be": 0.46794,
-   "others": 2,
-   "prices_utc": "2026-12-31T12:39:00+00:00",
-   "pairs": [
-    1
-   ],
-   "player": "Kevin Coleman Jr.",
-   "status": null,
-   "kickoff": "2027-01-03T18:00:00+00:00"
-  },
-  {
-   "prop": "rec",
-   "game_id": "2026_17_IND_CLE",
-   "player_id": "00-0036223",
-   "side": "under",
-   "line": 2.5,
-   "venue": "DraftKings",
-   "be": 0.46948,
-   "others": 2,
-   "prices_utc": "2026-12-31T12:39:00+00:00",
-   "pairs": [
-    1
-   ],
-   "player": "Jonathan Taylor",
-   "status": null,
-   "kickoff": "2027-01-03T18:00:00+00:00"
-  },
-  {
-   "prop": "rec",
-   "game_id": "2026_17_IND_CLE",
-   "player_id": "00-0032951",
-   "side": "over",
-   "line": 1.5,
-   "venue": "ProphetX",
-   "be": 0.5847,
-   "others": 2,
-   "prices_utc": "2026-12-31T12:39:00+00:00",
-   "pairs": [
-    3
-   ],
-   "player": "Laquon Treadwell",
-   "status": null,
-   "kickoff": "2027-01-03T18:00:00+00:00"
-  },
-  {
-   "prop": "rec",
-   "game_id": "2026_17_LA_TB",
-   "player_id": "00-0033921",
-   "side": "over",
-   "line": 2.5,
-   "venue": "ProphetX",
-   "be": 0.45338,
-   "others": 2,
-   "prices_utc": "2026-12-31T12:39:00+00:00",
-   "pairs": [
-    1,
-    5
-   ],
-   "player": "Chris Godwin Jr.",
-   "status": null,
-   "kickoff": "2027-01-03T18:00:00+00:00"
-  },
-  {
-   "prop": "rec",
-   "game_id": "2026_17_LA_TB",
-   "player_id": "00-0041048",
-   "side": "under",
-   "line": 2.5,
-   "venue": "ProphetX",
-   "be": 0.42504,
-   "others": 2,
-   "prices_utc": "2026-12-31T12:39:00+00:00",
-   "pairs": [
-    1
-   ],
-   "player": "Ted Hurst III",
-   "status": null,
-   "kickoff": "2027-01-03T18:00:00+00:00"
-  },
-  {
-   "prop": "rec",
-   "game_id": "2026_17_DET_CHI",
-   "player_id": "00-0037240",
-   "side": "over",
-   "line": 4.5,
-   "venue": "ProphetX",
-   "be": 0.43594,
-   "others": 2,
-   "prices_utc": "2026-12-31T12:39:00+00:00",
-   "pairs": [
-    2,
-    3,
-    4,
-    5
-   ],
-   "player": "Jameson Williams",
-   "status": null,
-   "kickoff": "2027-01-03T21:25:00+00:00"
-  },
-  {
-   "prop": "rec",
-   "game_id": "2026_17_DET_CHI",
-   "player_id": "00-0032464",
-   "side": "under",
-   "line": 2.5,
-   "venue": "DraftKings",
-   "be": 0.43668,
-   "others": 2,
-   "prices_utc": "2026-12-31T12:39:00+00:00",
-   "pairs": [
-    1,
-    2,
-    4,
-    5
-   ],
-   "player": "Kalif Raymond",
-   "status": null,
-   "kickoff": "2027-01-03T21:25:00+00:00"
-  },
-  {
-   "prop": "rec",
-   "game_id": "2026_17_DET_CHI",
-   "player_id": "00-0039919",
-   "side": "over",
-   "line": 3.5,
-   "venue": "ProphetX",
-   "be": 0.48118,
-   "others": 2,
-   "prices_utc": "2026-12-31T12:39:00+00:00",
-   "pairs": [
-    1,
-    2,
-    4,
-    5
-   ],
-   "player": "Rome Odunze",
-   "status": null,
-   "kickoff": "2027-01-03T21:25:00+00:00"
-  },
-  {
-   "prop": "rec",
-   "game_id": "2026_17_DET_CHI",
-   "player_id": "00-0039065",
-   "side": "under",
-   "line": 3.5,
-   "venue": "DraftKings",
-   "be": 0.45872,
-   "others": 2,
-   "prices_utc": "2026-12-31T12:39:00+00:00",
-   "pairs": [
-    1,
-    2,
-    4
-   ],
-   "player": "Sam LaPorta",
-   "status": null,
-   "kickoff": "2027-01-03T21:25:00+00:00"
-  },
-  {
-   "prop": "rec",
-   "game_id": "2026_17_HOU_GB",
-   "player_id": "00-0034383",
-   "side": "under",
-   "line": 2.5,
-   "venue": "ProphetX",
-   "be": 0.4554,
-   "others": 2,
-   "prices_utc": "2026-12-31T12:39:00+00:00",
-   "pairs": [
-    1,
-    4,
-    5
-   ],
-   "player": "Dalton Schultz",
-   "status": null,
-   "kickoff": "2027-01-05T01:15:00+00:00"
-  },
-  {
-   "prop": "rec",
-   "game_id": "2026_17_HOU_GB",
-   "player_id": "00-0035700",
-   "side": "under",
-   "line": 2.5,
-   "venue": "ProphetX",
-   "be": 0.54201,
-   "others": 2,
-   "prices_utc": "2026-12-31T12:39:00+00:00",
-   "pairs": [
-    1,
-    4,
-    5
-   ],
-   "player": "Josh Jacobs",
-   "status": null,
-   "kickoff": "2027-01-05T01:15:00+00:00"
-  },
-  {
-   "prop": "rec_yds",
-   "game_id": "2026_17_LA_TB",
-   "player_id": "00-0041048",
-   "side": "under",
-   "line": 31.5,
-   "venue": "ProphetX",
-   "be": 0.48346,
-   "others": 2,
-   "prices_utc": "2026-12-31T12:39:00+00:00",
-   "pairs": [
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "player": "Ted Hurst III",
-   "status": null,
-   "kickoff": "2027-01-03T18:00:00+00:00"
-  },
-  {
-   "prop": "rec_yds",
-   "game_id": "2026_17_MIN_NYJ",
-   "player_id": "00-0038120",
-   "side": "under",
-   "line": 14.5,
-   "venue": "ProphetX",
-   "be": 0.47668,
-   "others": 4,
-   "prices_utc": "2026-12-31T12:39:00+00:00",
-   "pairs": [
-    1,
-    2,
-    4,
-    5
-   ],
-   "player": "Breece Hall",
-   "status": null,
-   "kickoff": "2027-01-03T18:00:00+00:00"
-  },
-  {
-   "prop": "rec_yds",
-   "game_id": "2026_17_NO_ATL",
-   "player_id": "00-0041029",
-   "side": "under",
-   "line": 40.5,
-   "venue": "ProphetX",
-   "be": 0.48576,
-   "others": 2,
-   "prices_utc": "2026-12-31T12:39:00+00:00",
-   "pairs": [
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "player": "Jordyn Tyson",
-   "status": null,
-   "kickoff": "2027-01-03T18:00:00+00:00"
-  },
-  {
    "prop": "rush_att",
-   "game_id": "2026_17_KC_LAC",
-   "player_id": "00-0040666",
-   "side": "under",
-   "line": 15.5,
-   "venue": "ProphetX",
-   "be": 0.49043,
-   "others": 3,
-   "prices_utc": "2026-12-31T12:39:00+00:00",
-   "pairs": [
-    1,
-    2,
-    4,
-    5
-   ],
-   "player": "Omarion Hampton",
-   "status": null,
-   "kickoff": "2027-01-03T01:00:00+00:00"
-  },
-  {
-   "prop": "rush_yds",
-   "game_id": "2026_17_MIN_NYJ",
-   "player_id": "00-0038120",
-   "side": "under",
-   "line": 40.5,
-   "venue": "ProphetX",
-   "be": 0.48118,
-   "others": 2,
-   "prices_utc": "2026-12-31T12:39:00+00:00",
-   "pairs": [
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "player": "Breece Hall",
-   "status": null,
-   "kickoff": "2027-01-03T18:00:00+00:00"
-  },
-  {
-   "prop": "rush_yds",
-   "game_id": "2026_17_MIN_NYJ",
-   "player_id": "00-0033293",
-   "side": "under",
-   "line": 36.5,
-   "venue": "ProphetX",
-   "be": 0.47892,
-   "others": 2,
-   "prices_utc": "2026-12-31T12:39:00+00:00",
-   "pairs": [
-    5
-   ],
-   "player": "Aaron Jones",
-   "status": null,
-   "kickoff": "2027-01-03T18:00:00+00:00"
-  },
-  {
-   "prop": "tds",
    "game_id": "2026_17_BAL_CIN",
-   "player_id": "00-0040879",
-   "side": "over",
-   "line": 0.5,
-   "venue": "BetRivers",
-   "be": 0.09091,
-   "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "player_id": "00-0038597",
+   "side": "under",
+   "line": 11.5,
+   "venue": "DraftKings",
+   "be": 0.51923,
+   "others": 2,
+   "prices_utc": "2026-12-31T16:50:00+00:00",
    "pairs": [
-    4
+    1,
+    2
    ],
-   "player": "Matthew Hibner",
+   "player": "Chase Brown",
    "status": null,
    "kickoff": "2027-01-01T01:15:00+00:00"
   },
@@ -363,10 +41,10 @@
    "player_id": "00-0036158",
    "side": "over",
    "line": 0.5,
-   "venue": "Novig",
-   "be": 0.25065,
+   "venue": "ProphetX",
+   "be": 0.25063,
    "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -387,7 +65,7 @@
    "venue": "DraftKings",
    "be": 0.13333,
    "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -408,7 +86,7 @@
    "venue": "BetMGM",
    "be": 0.15385,
    "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -429,7 +107,7 @@
    "venue": "BetMGM",
    "be": 0.17391,
    "others": 6,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -444,34 +122,13 @@
   {
    "prop": "tds",
    "game_id": "2026_17_BUF_MIA",
-   "player_id": "00-0039874",
-   "side": "over",
-   "line": 0.5,
-   "venue": "BetMGM",
-   "be": 0.08,
-   "others": 6,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
-   "pairs": [
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "player": "Jaylen Wright",
-   "status": null,
-   "kickoff": "2027-01-03T18:00:00+00:00"
-  },
-  {
-   "prop": "tds",
-   "game_id": "2026_17_BUF_MIA",
    "player_id": "00-0041529",
    "side": "over",
    "line": 0.5,
-   "venue": "FanDuel",
-   "be": 0.11111,
+   "venue": "ProphetX",
+   "be": 0.10945,
    "others": 6,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -489,10 +146,10 @@
    "player_id": "00-0040466",
    "side": "over",
    "line": 0.5,
-   "venue": "Novig",
-   "be": 0.13343,
+   "venue": "ProphetX",
+   "be": 0.13044,
    "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -513,7 +170,7 @@
    "venue": "Bovada",
    "be": 0.25,
    "others": 6,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -532,9 +189,9 @@
    "side": "over",
    "line": 0.5,
    "venue": "Novig",
-   "be": 0.12322,
+   "be": 0.12828,
    "others": 6,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -555,7 +212,7 @@
    "venue": "BetMGM",
    "be": 0.14286,
    "others": 6,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -576,7 +233,7 @@
    "venue": "BetMGM",
    "be": 0.17391,
    "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -591,34 +248,13 @@
   {
    "prop": "tds",
    "game_id": "2026_17_NYG_DAL",
-   "player_id": "00-0040715",
-   "side": "over",
-   "line": 0.5,
-   "venue": "ProphetX",
-   "be": 0.40804,
-   "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
-   "pairs": [
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "player": "Cam Skattebo",
-   "status": null,
-   "kickoff": "2027-01-03T18:00:00+00:00"
-  },
-  {
-   "prop": "tds",
-   "game_id": "2026_17_NYG_DAL",
    "player_id": "00-0041042",
    "side": "over",
    "line": 0.5,
-   "venue": "Novig",
-   "be": 0.2048,
+   "venue": "ProphetX",
+   "be": 0.2032,
    "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -639,7 +275,7 @@
    "venue": "BetMGM",
    "be": 0.27778,
    "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -660,7 +296,7 @@
    "venue": "FanDuel",
    "be": 0.16949,
    "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -679,9 +315,9 @@
    "side": "over",
    "line": 0.5,
    "venue": "BetMGM",
-   "be": 0.20833,
+   "be": 0.21053,
    "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -699,10 +335,10 @@
    "player_id": "00-0033908",
    "side": "over",
    "line": 0.5,
-   "venue": "Novig",
-   "be": 0.19964,
+   "venue": "BetRivers",
+   "be": 0.2,
    "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -720,10 +356,10 @@
    "player_id": "00-0039344",
    "side": "over",
    "line": 0.5,
-   "venue": "BetMGM",
-   "be": 0.11429,
+   "venue": "Bovada",
+   "be": 0.11111,
    "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -744,7 +380,7 @@
    "venue": "ProphetX",
    "be": 0.19923,
    "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -765,7 +401,7 @@
    "venue": "BetMGM",
    "be": 0.08,
    "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -783,10 +419,10 @@
    "player_id": "00-0039364",
    "side": "over",
    "line": 0.5,
-   "venue": "FanDuel",
-   "be": 0.08333,
+   "venue": "BetMGM",
+   "be": 0.08,
    "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -807,7 +443,7 @@
    "venue": "Novig",
    "be": 0.31601,
    "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     3,
@@ -826,7 +462,7 @@
    "venue": "BetMGM",
    "be": 0.23095,
    "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -841,34 +477,13 @@
   {
    "prop": "tds",
    "game_id": "2026_17_PHI_SF",
-   "player_id": "00-0035719",
-   "side": "over",
-   "line": 0.5,
-   "venue": "BetMGM",
-   "be": 0.32258,
-   "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
-   "pairs": [
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "player": "Deebo Samuel Sr.",
-   "status": "Questionable",
-   "kickoff": "2027-01-03T21:25:00+00:00"
-  },
-  {
-   "prop": "tds",
-   "game_id": "2026_17_PHI_SF",
    "player_id": "00-0041052",
    "side": "over",
    "line": 0.5,
    "venue": "Novig",
    "be": 0.25065,
    "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -889,7 +504,7 @@
    "venue": "ProphetX",
    "be": 0.14128,
    "others": 7,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -909,8 +524,8 @@
    "line": 0.5,
    "venue": "BetMGM",
    "be": 0.16667,
-   "others": 6,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "others": 7,
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -930,8 +545,8 @@
    "line": 0.5,
    "venue": "BetMGM",
    "be": 0.14815,
-   "others": 6,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "others": 7,
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     4
    ],
@@ -945,10 +560,10 @@
    "player_id": "00-0039868",
    "side": "over",
    "line": 0.5,
-   "venue": "FanDuel",
-   "be": 0.09091,
-   "others": 6,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "venue": "Novig",
+   "be": 0.08737,
+   "others": 7,
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     4
    ],
@@ -965,7 +580,7 @@
    "venue": "FanDuel",
    "be": 0.2,
    "others": 6,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     1,
     2,
@@ -986,7 +601,7 @@
    "venue": "DraftKings",
    "be": 0.15385,
    "others": 6,
-   "prices_utc": "2026-12-31T12:46:25+00:00",
+   "prices_utc": "2026-12-31T17:00:26+00:00",
    "pairs": [
     2,
     3,
