@@ -66,8 +66,10 @@ def weeks(x):
 
 def prop_table(frames: dict) -> tuple[pl.DataFrame, dict]:
     """Per prop, from the mean chance over seeds: log loss of each arm."""
-    first = next(iter(frames.values()))
     keys = ["season", "week", "player_id", "market", "line"]
+    frames = {s: x.sort(keys) for s, x in frames.items()}            # the loader's row order changes between runs
+    first = next(iter(frames.values()))
+    assert not first.select(keys).is_duplicated().any()
     assert all(x.select(keys).equals(first.select(keys)) for x in frames.values())
     arms = [c for c in first.columns if c.startswith("p_")]
     y = first["over"].to_numpy().astype(float)

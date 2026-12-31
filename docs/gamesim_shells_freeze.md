@@ -26,3 +26,17 @@ Scores at predicting 2022-2023 plays, the seasons the settings were chosen on (s
   (80% of the time, two-sided 0.05), or 0.033 at 0.025.
 - B, from the published man/zone interval on 17,295 props (-0.0009 to +0.0007, standard error 0.0004): 0.0013 of log loss at two-sided 0.025.
 - The practice difference on 2022-2023 (one seed) was -0.004, 95% range -0.039 to +0.032. It is not evidence: the settings were chosen there.
+
+## Added 2026-12-31 after a fresh reviewer read the code, while the runs were going and before any score was read
+- The scoring script assumed the props come out in the same row order each time. They do not, so it would have stopped with an error. It now
+  sorts them first. No simulation, setting or rule changed.
+- Things to know when reading the result:
+  - Moving target shares changes how many random numbers the player engine uses, so with and without the layer are not matched draw for draw.
+    That adds noise to B, also in the rushing markets, which piece P does not touch.
+  - Step 1 for piece T starts from the simulator's basic team numbers (`teams.factors` and last season's league rates), without the
+    preseason win-total, play-action and quarterback/injury adjustments of the current simulator.
+  - Test A covers weeks 2-18, as in the earlier simulator tests (512 games); week 1 is not in it.
+  - The 2026 look counts only players with a stat line; players who played without one are left out instead of graded as zero.
+  - The number of targets per receiver used (16 games in which he was targeted), the weight behind each position's average (50) and the defense's
+    starting mix (8 games) were fixed, not chosen.
+  - nflverse's coverage labels cover 88.6% of 2022 dropbacks, 91.9% of 2023, 96.0% of 2024 and 96.9% of 2025.
