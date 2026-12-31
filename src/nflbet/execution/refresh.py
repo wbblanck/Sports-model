@@ -337,7 +337,8 @@ def engine_feeds(hours: str) -> list[Feed]:
 
 
 def agreement_feeds() -> list[Feed]:
-    """Stage 3 (Python 3.11): the Agreement ledger. It joins the records of the props mix, the engines, the outliers tracker
+    """Stage 3 (Python 3.11): the Agreement ledger, the week's model pairs and the three paper records (F1/F2/F4, anytime touchdown, how many models agree).
+    The ledger joins the records of the props mix, the engines, the outliers tracker
     and TabPFN, so it must run after stages 1 and 2 have committed theirs (it once ran before the engine preview and showed no
     Engine A or B sides for the new week)."""
     return [

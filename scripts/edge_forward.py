@@ -183,7 +183,7 @@ def record(season: int) -> int:
         return 0
     now = dt.datetime.now(dt.timezone.utc)
     b = FW.closing(b, q, kick, FW.Moves(np.load(SHAPES)))
-    b = b.with_columns([pl.when(pl.col("game_id").replace_strict(kick) <= now).then(pl.col(c)).alias(c) for c in ("clv", *[f"close_{m}" for m in FW.C.METHODS])])
+    b = b.with_columns([pl.when(pl.col("game_id").replace_strict(kick) <= now).then(pl.col(c)).alias(c) for c in ("clv", "clv_all", "clv_pinnacle", "close_utc", *[f"close_{m}" for m in FW.C.METHODS])])
     b = grade(b, season, sched, players).join(players.select(pl.col("gsis_id").alias("player_id"), pl.col("display_name").alias("player")).unique("player_id"), on="player_id", how="left")
     b = b.with_columns(pl.col("moment", "forecast_utc", "close_utc").dt.strftime("%Y-%m-%dT%H:%M:%SZ"), pl.selectors.float().round(6)).sort("season", "week", "game_id", "player_id", "market", "rule")
     f = HOME / f"bets_{season}.csv"
