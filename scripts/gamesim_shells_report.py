@@ -93,7 +93,13 @@ def prop_diff(p, on, off) -> dict:
 def score_props(p, seeds) -> dict:
     out = {"P": prop_diff(p, "ll_P", "ll_off") | {"per_seed": seeds}, "both_pieces": prop_diff(p, "ll_PT", "ll_off"),
            "P_in_props_mix_layer": prop_diff(p, "ll_mix_P", "ll_mix_off")}
-    out["P_by_market"] = {m: prop_diff(p.filter(pl.col("market") == m), "ll_P", "ll_off") for m in sorted(p["market"].unique())}
+    out["by_market"] = {}
+    for m in sorted(p["market"].unique()):
+        q = p.filter(pl.col("market") == m)
+        out["by_market"][m] = {"P": prop_diff(q, "ll_P", "ll_off"), "both_pieces": prop_diff(q, "ll_PT", "ll_off")}
+        if m in ("rec", "rec_yds"):
+            out["by_market"][m]["P_in_props_mix_layer"] = prop_diff(q, "ll_mix_P", "ll_mix_off")
+        out["by_market"][m]["P_by_season"] = {str(y): prop_diff(x, "ll_P", "ll_off") for (y,), x in q.sort("season").group_by("season", maintain_order=True)}
     x = p.filter(pl.col("market").is_in(["rec", "rec_yds"]), pl.col("p_off").is_not_nan())
     out["receiving_chance_moved"] = float((x["p_P"] - x["p_off"]).abs().mean())
     return out

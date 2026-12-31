@@ -40,3 +40,7 @@ Scores at predicting 2022-2023 plays, the seasons the settings were chosen on (s
   - The number of targets per receiver used (16 games in which he was targeted), the weight behind each position's average (50) and the defense's
     starting mix (8 games) were fixed, not chosen.
   - nflverse's coverage labels cover 88.6% of 2022 dropbacks, 91.9% of 2023, 96.0% of 2024 and 96.9% of 2025.
+- The game run for 2025, seed 4, was cut off by an interruption and started again with the same command; the two 2026 runs ran out of memory
+  and were started again one at a time. No score had been read.
+- Will asked on 2026-12-31 for prop types to be shown one by one, not combined. Every prop type gets its own row for each comparison. The
+  judged number B stays as frozen (all props), shown last.
