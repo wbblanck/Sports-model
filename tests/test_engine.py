@@ -109,6 +109,8 @@ def test_resolve_player_never_guesses():
     ini = [{"player_id": "E", "name": "Garret Wilson", "team": "NYJ", "position": "WR"}]          # spelling differs
     assert contracts.resolve_player(c, ini) == ("E", "last+initial")
     assert contracts.resolve_player(c, ini + [{"player_id": "F", "name": "Gabe Wilson", "team": "BUF", "position": "WR"}]) == (None, "ambiguous (last+initial)")
+    other = [{"player_id": "G", "name": "Greg Wilson", "team": "NYJ", "position": "CB"}]           # another man, same short name
+    assert contracts.resolve_player(c, other) == (None, "not on either roster")
 
 
 # ------------------------------------------------------------------------------------------------ pricing

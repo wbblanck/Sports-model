@@ -95,6 +95,8 @@ def match(props: pl.DataFrame, df: pl.DataFrame, players: pl.DataFrame) -> tuple
         got = None
         for k, val in ((1, nkey), (2, ids.last_name(player))):
             hits = {p[0] for p in pool.get(g, []) if p[k] == val}
+            if k == 2 and len(hits) == 1:       # same last name and initial: the first name must be able to be the same person's
+                hits = {p[0] for p in pool.get(g, []) if p[0] in hits and ids.same_first(player, p[1])}
             if len(hits) == 1:
                 got = hits.pop()
                 break

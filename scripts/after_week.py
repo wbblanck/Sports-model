@@ -39,9 +39,6 @@ JOBS = {
     "d1_d2": [["scripts/dkfd_rules.py", "interim"]],
     "e1_e2": [["scripts/sharp_soft.py", "interim"]],
     "b12_t2_fills": [["scripts/engine_paper_b12t2.py", "{w}"], ["scripts/engine_paper_b12t2_clv.py"]],
-    "edge_forward": [["scripts/edge_forward.py", "record", str(SEASON)]],
-    "td_forward": [["scripts/td_forward.py", "record", str(SEASON)]],
-    "crowd_forward": [["scripts/crowd_forward.py", "record", str(SEASON)]],
     "model_grid": [["scripts/grid_week.py", str(SEASON), "{w}"]],          # every model on every prop, for the dashboard's chart
 }
 REPORTS = {"d1_d2": "docs/dkfd_rules_report.md", "e1_e2": "docs/sharp_soft_report.md"}
@@ -65,7 +62,7 @@ def done() -> dict:
 def pending(week: int) -> list[str]:
     have = done().get(str(week), [])
     return [j for j in JOBS if j not in have and not (j == "b12_t2_fills" and week not in T2_WEEKS)
-            and not (j in ("edge_forward", "td_forward", "crowd_forward", "model_grid") and week not in EDGE_WEEKS)]
+            and not (j == "model_grid" and week not in EDGE_WEEKS)]
 
 
 def due_weeks(rows: list, now: dt.datetime) -> list[int]:

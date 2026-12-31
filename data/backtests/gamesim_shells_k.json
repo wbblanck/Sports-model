@@ -1,0 +1,724 @@
+{
+ "P": {
+  "targets": 32047,
+  "team_games": 1040,
+  "no_layer": {
+   "who": 1.9908456506312318,
+   "caught": 0.6267253564405617,
+   "yards_sq": 94.99433527071447
+  },
+  "tried": [
+   {
+    "grouping": "man_zone",
+    "use_pos": true,
+    "k_t": 10,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.990678446280584,
+    "caught": 0.626752529979106,
+    "yards_sq": 95.00196151180472
+   },
+   {
+    "grouping": "man_zone",
+    "use_pos": true,
+    "k_t": 25,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9906752551618518,
+    "caught": 0.6267512797020595,
+    "yards_sq": 95.00138719382117
+   },
+   {
+    "grouping": "man_zone",
+    "use_pos": true,
+    "k_t": 50,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9906770626839128,
+    "caught": 0.6267504941271116,
+    "yards_sq": 95.00091272146875
+   },
+   {
+    "grouping": "man_zone",
+    "use_pos": true,
+    "k_t": 100,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9906805347369492,
+    "caught": 0.6267499003249491,
+    "yards_sq": 95.00052032675633
+   },
+   {
+    "grouping": "man_zone",
+    "use_pos": true,
+    "k_t": 200,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.990683952881939,
+    "caught": 0.6267494759349073,
+    "yards_sq": 95.00025961432806
+   },
+   {
+    "grouping": "man_zone",
+    "use_pos": true,
+    "k_t": 400,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9906864773442245,
+    "caught": 0.6267491862380997,
+    "yards_sq": 95.0001146164508
+   },
+   {
+    "grouping": "man_zone",
+    "use_pos": true,
+    "k_t": "inf",
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9906898766636338,
+    "caught": 0.6267487751932963,
+    "yards_sq": 94.9999760030576
+   },
+   {
+    "grouping": "man_zone",
+    "use_pos": false,
+    "k_t": 10,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9907282423611217,
+    "caught": 0.6267462220755571,
+    "yards_sq": 95.0003288115951
+   },
+   {
+    "grouping": "man_zone",
+    "use_pos": false,
+    "k_t": 25,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9907542275539973,
+    "caught": 0.6267410901197024,
+    "yards_sq": 94.998772338636
+   },
+   {
+    "grouping": "man_zone",
+    "use_pos": false,
+    "k_t": 50,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9907780275039095,
+    "caught": 0.6267369415037555,
+    "yards_sq": 94.99747552647632
+   },
+   {
+    "grouping": "man_zone",
+    "use_pos": false,
+    "k_t": 100,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9908003554342735,
+    "caught": 0.6267331581936243,
+    "yards_sq": 94.99633215839722
+   },
+   {
+    "grouping": "man_zone",
+    "use_pos": false,
+    "k_t": 200,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9908179354404834,
+    "caught": 0.6267301699758557,
+    "yards_sq": 94.99549217409438
+   },
+   {
+    "grouping": "man_zone",
+    "use_pos": false,
+    "k_t": 400,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9908298977098033,
+    "caught": 0.6267281116175283,
+    "yards_sq": 94.9949621955998
+   },
+   {
+    "grouping": "closed_open",
+    "use_pos": true,
+    "k_t": 10,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9906457904805035,
+    "caught": 0.626732797851752,
+    "yards_sq": 94.9992522160557
+   },
+   {
+    "grouping": "closed_open",
+    "use_pos": true,
+    "k_t": 25,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9906624787852365,
+    "caught": 0.6267329481622378,
+    "yards_sq": 94.99886476877566
+   },
+   {
+    "grouping": "closed_open",
+    "use_pos": true,
+    "k_t": 50,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.990679210308769,
+    "caught": 0.6267328537936236,
+    "yards_sq": 94.99855430571658
+   },
+   {
+    "grouping": "closed_open",
+    "use_pos": true,
+    "k_t": 100,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9906961071431946,
+    "caught": 0.6267325873452707,
+    "yards_sq": 94.99827345614048
+   },
+   {
+    "grouping": "closed_open",
+    "use_pos": true,
+    "k_t": 200,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9907104253722891,
+    "caught": 0.6267322585085011,
+    "yards_sq": 94.99805354422045
+   },
+   {
+    "grouping": "closed_open",
+    "use_pos": true,
+    "k_t": 400,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9907207663961999,
+    "caught": 0.6267319725422099,
+    "yards_sq": 94.99790368393914
+   },
+   {
+    "grouping": "closed_open",
+    "use_pos": true,
+    "k_t": "inf",
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9907351825928914,
+    "caught": 0.6267315165286377,
+    "yards_sq": 94.99770752944757
+   },
+   {
+    "grouping": "closed_open",
+    "use_pos": false,
+    "k_t": 10,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9906725348638168,
+    "caught": 0.6267306646096849,
+    "yards_sq": 94.99816936743305
+   },
+   {
+    "grouping": "closed_open",
+    "use_pos": false,
+    "k_t": 25,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.990707386092068,
+    "caught": 0.6267296427586543,
+    "yards_sq": 94.99713311721293
+   },
+   {
+    "grouping": "closed_open",
+    "use_pos": false,
+    "k_t": 50,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.990739701714007,
+    "caught": 0.6267286543131069,
+    "yards_sq": 94.99631029103016
+   },
+   {
+    "grouping": "closed_open",
+    "use_pos": false,
+    "k_t": 100,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9907717708739878,
+    "caught": 0.6267276436580611,
+    "yards_sq": 94.99559997164542
+   },
+   {
+    "grouping": "closed_open",
+    "use_pos": false,
+    "k_t": 200,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9907988430898145,
+    "caught": 0.6267267903607003,
+    "yards_sq": 94.9950798691047
+   },
+   {
+    "grouping": "closed_open",
+    "use_pos": false,
+    "k_t": 400,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9908183856606927,
+    "caught": 0.6267261826968313,
+    "yards_sq": 94.99474678511147
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 10,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9906003775502725,
+    "caught": 0.6267502049676694,
+    "yards_sq": 95.00307814760708
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 25,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.99059945721833,
+    "caught": 0.6267494792410959,
+    "yards_sq": 95.00240254019798
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 50,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9906091684950218,
+    "caught": 0.6267489702342819,
+    "yards_sq": 95.00186922589303
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 100,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9906235165494004,
+    "caught": 0.6267485482917384,
+    "yards_sq": 95.00142489962577
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 200,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9906376205978438,
+    "caught": 0.6267482298781397,
+    "yards_sq": 95.00112321724282
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 400,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9906484051750404,
+    "caught": 0.6267480047208926,
+    "yards_sq": 95.00095134065837
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": "inf",
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9906636974789345,
+    "caught": 0.6267476714473654,
+    "yards_sq": 95.00078325406871
+   },
+   {
+    "grouping": "three",
+    "use_pos": false,
+    "k_t": 10,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.990656686601365,
+    "caught": 0.6267437557336425,
+    "yards_sq": 95.00107328759427
+   },
+   {
+    "grouping": "three",
+    "use_pos": false,
+    "k_t": 25,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.990688249912527,
+    "caught": 0.6267392037717604,
+    "yards_sq": 94.99922779948612
+   },
+   {
+    "grouping": "three",
+    "use_pos": false,
+    "k_t": 50,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9907232311025076,
+    "caught": 0.6267355025419065,
+    "yards_sq": 94.99774702100792
+   },
+   {
+    "grouping": "three",
+    "use_pos": false,
+    "k_t": 100,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9907600285249243,
+    "caught": 0.6267321421917114,
+    "yards_sq": 94.99647073208762
+   },
+   {
+    "grouping": "three",
+    "use_pos": false,
+    "k_t": 200,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.9907915824644118,
+    "caught": 0.6267295161439285,
+    "yards_sq": 94.99555341385495
+   },
+   {
+    "grouping": "three",
+    "use_pos": false,
+    "k_t": 400,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.990814313127936,
+    "caught": 0.6267277260936543,
+    "yards_sq": 94.99498678158362
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 25,
+    "k_c": "off",
+    "k_y": "off",
+    "who": 1.99059945721833,
+    "caught": 0.6267494792410959,
+    "yards_sq": 95.00240254019798
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 25,
+    "k_c": 25,
+    "k_y": "off",
+    "who": 1.99059945721833,
+    "caught": 0.6267238777569445,
+    "yards_sq": 95.00126540342181
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 25,
+    "k_c": 50,
+    "k_y": "off",
+    "who": 1.99059945721833,
+    "caught": 0.6267248830999101,
+    "yards_sq": 95.00153549603496
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 25,
+    "k_c": 100,
+    "k_y": "off",
+    "who": 1.99059945721833,
+    "caught": 0.6267299627832258,
+    "yards_sq": 95.00175936078358
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 25,
+    "k_c": 200,
+    "k_y": "off",
+    "who": 1.99059945721833,
+    "caught": 0.6267360517789508,
+    "yards_sq": 95.00191344498666
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 25,
+    "k_c": 400,
+    "k_y": "off",
+    "who": 1.99059945721833,
+    "caught": 0.6267409834097115,
+    "yards_sq": 95.00200581728694
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 25,
+    "k_c": "inf",
+    "k_y": "off",
+    "who": 1.99059945721833,
+    "caught": 0.6267481465536074,
+    "yards_sq": 95.00210997116523
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 25,
+    "k_c": 25,
+    "k_y": "off",
+    "who": 1.99059945721833,
+    "caught": 0.6267238777569445,
+    "yards_sq": 95.00126540342181
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 25,
+    "k_c": 25,
+    "k_y": 25,
+    "who": 1.99059945721833,
+    "caught": 0.6267238777569445,
+    "yards_sq": 95.01825442952737
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 25,
+    "k_c": 25,
+    "k_y": 50,
+    "who": 1.99059945721833,
+    "caught": 0.6267238777569445,
+    "yards_sq": 95.01017475980439
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 25,
+    "k_c": 25,
+    "k_y": 100,
+    "who": 1.99059945721833,
+    "caught": 0.6267238777569445,
+    "yards_sq": 95.0038806734771
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 25,
+    "k_c": 25,
+    "k_y": 200,
+    "who": 1.99059945721833,
+    "caught": 0.6267238777569445,
+    "yards_sq": 94.99959638095966
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 25,
+    "k_c": 25,
+    "k_y": 400,
+    "who": 1.99059945721833,
+    "caught": 0.6267238777569445,
+    "yards_sq": 94.99697401137742
+   },
+   {
+    "grouping": "three",
+    "use_pos": true,
+    "k_t": 25,
+    "k_c": 25,
+    "k_y": "inf",
+    "who": 1.99059945721833,
+    "caught": 0.6267238777569445,
+    "yards_sq": 94.99383158644898
+   }
+  ]
+ },
+ "T": {
+  "dropbacks": 40903,
+  "no_layer": 0.8955746734420753,
+  "tried": [
+   {
+    "grouping": "man_zone",
+    "k": 10,
+    "plays": 0.8956022430473612,
+    "comp_shift_sd": 0.020176666047571873
+   },
+   {
+    "grouping": "man_zone",
+    "k": 25,
+    "plays": 0.8955961547504537,
+    "comp_shift_sd": 0.01893349078595325
+   },
+   {
+    "grouping": "man_zone",
+    "k": 50,
+    "plays": 0.8955896047269466,
+    "comp_shift_sd": 0.017272343320134657
+   },
+   {
+    "grouping": "man_zone",
+    "k": 100,
+    "plays": 0.8955817983789601,
+    "comp_shift_sd": 0.014815460639011265
+   },
+   {
+    "grouping": "man_zone",
+    "k": 200,
+    "plays": 0.8955745532716928,
+    "comp_shift_sd": 0.011651417101624149
+   },
+   {
+    "grouping": "man_zone",
+    "k": 400,
+    "plays": 0.8955702003016816,
+    "comp_shift_sd": 0.008241550018455373
+   },
+   {
+    "grouping": "man_zone",
+    "k": 800,
+    "plays": 0.8955693385722527,
+    "comp_shift_sd": 0.0052328589255007715
+   },
+   {
+    "grouping": "man_zone",
+    "k": 1600,
+    "plays": 0.8955704984156421,
+    "comp_shift_sd": 0.0030348685701431385
+   },
+   {
+    "grouping": "man_zone",
+    "k": 3200,
+    "plays": 0.8955720223899418,
+    "comp_shift_sd": 0.0016515830788224667
+   },
+   {
+    "grouping": "closed_open",
+    "k": 10,
+    "plays": 0.8956111517223244,
+    "comp_shift_sd": 0.010505769006953167
+   },
+   {
+    "grouping": "closed_open",
+    "k": 25,
+    "plays": 0.895607107983355,
+    "comp_shift_sd": 0.00976120324103475
+   },
+   {
+    "grouping": "closed_open",
+    "k": 50,
+    "plays": 0.8956017337110593,
+    "comp_shift_sd": 0.00883709143144669
+   },
+   {
+    "grouping": "closed_open",
+    "k": 100,
+    "plays": 0.8955949110251724,
+    "comp_shift_sd": 0.007534458695055915
+   },
+   {
+    "grouping": "closed_open",
+    "k": 200,
+    "plays": 0.8955881143770045,
+    "comp_shift_sd": 0.0059038016578665435
+   },
+   {
+    "grouping": "closed_open",
+    "k": 400,
+    "plays": 0.8955826639339806,
+    "comp_shift_sd": 0.004169550059780672
+   },
+   {
+    "grouping": "closed_open",
+    "k": 800,
+    "plays": 0.8955790286141447,
+    "comp_shift_sd": 0.0026463033560190667
+   },
+   {
+    "grouping": "closed_open",
+    "k": 1600,
+    "plays": 0.8955769230950439,
+    "comp_shift_sd": 0.0015347041362973404
+   },
+   {
+    "grouping": "closed_open",
+    "k": 3200,
+    "plays": 0.8955758070065085,
+    "comp_shift_sd": 0.0008352185063991559
+   },
+   {
+    "grouping": "three",
+    "k": 10,
+    "plays": 0.8956359954547821,
+    "comp_shift_sd": 0.02118652942565393
+   },
+   {
+    "grouping": "three",
+    "k": 25,
+    "plays": 0.895623600160192,
+    "comp_shift_sd": 0.01979578380512498
+   },
+   {
+    "grouping": "three",
+    "k": 50,
+    "plays": 0.8956107088843025,
+    "comp_shift_sd": 0.017995473056042512
+   },
+   {
+    "grouping": "three",
+    "k": 100,
+    "plays": 0.8955962398713038,
+    "comp_shift_sd": 0.015390134522525297
+   },
+   {
+    "grouping": "three",
+    "k": 200,
+    "plays": 0.8955833679992691,
+    "comp_shift_sd": 0.012079692868966293
+   },
+   {
+    "grouping": "three",
+    "k": 400,
+    "plays": 0.8955751450252026,
+    "comp_shift_sd": 0.008537221157409786
+   },
+   {
+    "grouping": "three",
+    "k": 800,
+    "plays": 0.8955719856637103,
+    "comp_shift_sd": 0.005420730275750718
+   },
+   {
+    "grouping": "three",
+    "k": 1600,
+    "plays": 0.8955718808336749,
+    "comp_shift_sd": 0.0031451899370208082
+   },
+   {
+    "grouping": "three",
+    "k": 3200,
+    "plays": 0.8955727326831759,
+    "comp_shift_sd": 0.001712394956110259
+   }
+  ]
+ },
+ "chosen": {
+  "P": {
+   "grouping": "three",
+   "use_pos": true,
+   "k_t": 25,
+   "k_c": 25,
+   "k_y": "inf"
+  },
+  "T": {
+   "grouping": "man_zone",
+   "k": 800
+  }
+ }
+}

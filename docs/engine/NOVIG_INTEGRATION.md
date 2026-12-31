@@ -51,7 +51,8 @@ A Novig market becomes a `Contract` only if all of these hold; otherwise it is r
 - `strike` equals the line in the description, and the line ends in .5 (push handling on whole lines is unconfirmed);
 - it has exactly two outcomes, `Over <line>` and `Under <line>`.
 The player is resolved against that week's roster for the game's two teams: full normalized name, else last name +
-first initial, and a tie at either step is "ambiguous" and stays unmatched (CLAUDE.md: never guess).
+first initial with a first name that can be the same person's (`ids.same_first`), and a tie at either step is
+"ambiguous" and stays unmatched (CLAUDE.md: never guess).
 Not yet verified, so stated as open: Novig's overtime treatment for player props, and how `voids: FMV` (settle at
 fair market value) should be graded when a player is inactive. Until verified, FMV-voided contracts are excluded
 from any result rather than graded.

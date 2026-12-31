@@ -1,0 +1,87 @@
+[
+ {
+  "sim": "next_named",
+  "prop": "anytime_td no",
+  "level": 0.5
+ },
+ {
+  "sim": "next_named",
+  "prop": "anytime_td no",
+  "level": 0.6
+ },
+ {
+  "sim": "next_named",
+  "prop": "anytime_td no",
+  "level": 0.7
+ },
+ {
+  "sim": "next_named",
+  "prop": "pass_int",
+  "level": 0.6
+ },
+ {
+  "sim": "next_split",
+  "prop": "anytime_td no",
+  "level": 0.5
+ },
+ {
+  "sim": "next_split",
+  "prop": "anytime_td no",
+  "level": 0.6
+ },
+ {
+  "sim": "next_split",
+  "prop": "anytime_td no",
+  "level": 0.7
+ },
+ {
+  "sim": "old_named",
+  "prop": "anytime_td no",
+  "level": 0.5
+ },
+ {
+  "sim": "old_named",
+  "prop": "anytime_td no",
+  "level": 0.6
+ },
+ {
+  "sim": "old_named",
+  "prop": "anytime_td no",
+  "level": 0.7
+ },
+ {
+  "sim": "old_named",
+  "prop": "pass_int",
+  "level": 0.6
+ },
+ {
+  "sim": "old_split",
+  "prop": "anytime_td no",
+  "level": 0.5
+ },
+ {
+  "sim": "old_split",
+  "prop": "anytime_td no",
+  "level": 0.6
+ },
+ {
+  "sim": "old_split",
+  "prop": "anytime_td no",
+  "level": 0.7
+ },
+ {
+  "sim": "standalone",
+  "prop": "anytime_td no",
+  "level": 0.5
+ },
+ {
+  "sim": "standalone",
+  "prop": "anytime_td no",
+  "level": 0.6
+ },
+ {
+  "sim": "standalone",
+  "prop": "anytime_td no",
+  "level": 0.7
+ }
+]

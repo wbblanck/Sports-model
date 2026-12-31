@@ -307,6 +307,9 @@ def main_feeds() -> list[Feed]:
         Feed("mix_v2_grade", "Props mix v2 grading", "Simulator", [_py("scripts/mix_v2.py", "grade")], gap=False),
         Feed("sim_replays", "Simulator forecast and games to watch, if props mix v2 did not save them (kept if under 20 hours old)", "Simulator", [_py("scripts/sim_replays.py")], gap=False,
              skip_marker="; kept"),
+        Feed("int_forward", "Interception paper record (two simulators' calls and the price each could be had at)", "none",
+             [_py("scripts/int_forward.py", "run")], quota=True, secrets=("PARLAY_API_KEY",),
+             empty_on=("interception prices not downloaded",)),
         Feed("recap", "Weekly recap (tick 'recap' on Tuesday after Monday night)", "Player props",
              [_py("scripts/recap.py")], gap=False, optional_flag="recap"),
     ]
@@ -337,12 +340,21 @@ def engine_feeds(hours: str) -> list[Feed]:
 
 
 def agreement_feeds() -> list[Feed]:
-    """Stage 3 (Python 3.11): the Agreement ledger. It joins the records of the props mix, the engines, the outliers tracker
+    """Stage 3 (Python 3.11): the Agreement ledger, the week's model pairs and the three paper records (F1/F2/F4, anytime touchdown, how many models agree).
+    The ledger joins the records of the props mix, the engines, the outliers tracker
     and TabPFN, so it must run after stages 1 and 2 have committed theirs (it once ran before the engine preview and showed no
     Engine A or B sides for the new week)."""
     return [
         Feed("agreement", "Agreement ledger rebuild and grading (reads the records from stages 1 and 2)", "Agreement",
              [_py("scripts/agreement_live.py", "build")], gap=False),
+        Feed("model_pairs", "This week's props that match a charted model pair (reads saved prices and forecasts)", "Agreement",
+             [_py("scripts/pairs_week.py", "2026")], gap=False),
+        Feed("edge_forward", "Paper record of prop rules F1, F2 and F4: new bets, closes, grades", "Backtests",
+             [_py("scripts/edge_forward.py", "record", "2026")], gap=False),
+        Feed("td_forward", "Paper record of the anytime touchdown rule: new bets, grades", "Backtests",
+             [_py("scripts/td_forward.py", "record", "2026")], gap=False),
+        Feed("crowd_forward", "Paper record of how many models agree: new sides, closes, grades", "Agreement",
+             [_py("scripts/crowd_forward.py", "record", "2026")], gap=False),
     ]
 
 

@@ -179,3 +179,25 @@ def test_the_report_works_before_any_game_is_graded(tmp_path, monkeypatch):
     monkeypatch.setattr(EF, "without_forecast", lambda now: [])
     EF.report()
     assert "| F4: outlier price and TabPFN | 1 | 0-0 | 0 | 1 | +$0.00 | none yet | none yet | 0 |" in (tmp_path / "r.md").read_text()
+
+
+def test_prices_come_in_one_order_so_a_tied_close_never_flips(monkeypatch):
+    """One venue, one minute, two lines equally near the bet's: which one is the close must not depend on the order the files' rows come in."""
+    import sys
+
+    EF = recorder()
+    import edge_quotes as EQ
+    monkeypatch.setitem(sys.modules, "engine_test_m", type(sys)("engine_test_m"))
+    rows = [{"season": 2026, "week": 16, "game_id": "g", "nkey": "al smith", "player": "Al Smith", "market": "rec", "line": line, "venue": v, "over": o, "under": u, "t": T0 + dt.timedelta(minutes=m), "src": "x"}
+            for v, line, o, u, m in (("Kalshi", 4.5, 2.05, 1.9, 0), ("DraftKings", 3.5, *EVEN, 700), ("DraftKings", 5.5, 2.0, 1.8, 700), ("FanDuel", 4.5, *EVEN, 0), ("FanDuel", 4.5, 1.95, 1.87, 0))]
+    sys.modules["engine_test_m"].match = lambda who, pool, players: (pl.DataFrame({"game_id": ["g"], "nkey": ["al smith"], "player_id": ["p1"]}), {})
+    monkeypatch.setattr(EF, "recent", lambda *a: None)
+    sched, players = pl.DataFrame({"week": [16], "gameday": ["2026-12-24"]}), pl.DataFrame({"gsis_id": ["p1"], "display_name": ["Al Smith"]})
+    out = []
+    for order in (rows, rows[::-1], rows[2:] + rows[:2]):
+        monkeypatch.setattr(EQ, "live", lambda s, r=order: (pl.DataFrame(r, schema=EQ.SCHEMA), {}))
+        q = EF.prices(2026, sched, players, [])
+        bet = pl.DataFrame({"game_id": ["g"], "player_id": ["p1"], "market": ["rec"], "line": [4.5], "side": ["over"], "venue": ["Kalshi"], "moment": [T0], "be": [0.49]})
+        out.append((q.rows(), FW.closing(bet, q, {"g": T0 + dt.timedelta(minutes=720)}, MOVE)["clv"][0]))
+    assert out[0] == out[1] == out[2]
+    assert out[0][1] == pytest.approx((np.mean(C.fair_first(np.array([1 / 2.0]), np.array([1 / 1.8]))) + 0.05) / 0.49 - 1)      # the higher line, moved to the bet's

@@ -1,0 +1,182 @@
+{
+ "mix weights (intercept, DraftKings, simulator, 2024 lines)": {
+  "props mix": {
+   "receiving without": [
+    -0.05345839832543018,
+    1.1290836555828059,
+    -0.054090209627380946,
+    5556
+   ],
+   "receiving with": [
+    -0.05260165329743588,
+    1.1267144742278181,
+    -0.05108144188024179,
+    5556
+   ],
+   "passing without": [
+    -0.0459279623275844,
+    1.405378298213668,
+    -0.039503989228622235,
+    1477
+   ],
+   "passing with": [
+    -0.04403864506146542,
+    1.4028632673202959,
+    -0.03624847456492407,
+    1477
+   ]
+  },
+  "props mix v2": {
+   "receiving without": [
+    -0.05390522372706112,
+    1.1205987195147404,
+    -0.042099054914717084,
+    5556
+   ],
+   "receiving with": [
+    -0.05397476386884081,
+    1.1206663712945895,
+    -0.04231216929954322,
+    5556
+   ],
+   "passing without": [
+    -0.035711744098598855,
+    1.3913912481418862,
+    -0.018195244123293472,
+    1477
+   ],
+   "passing with": [
+    -0.03300603289103406,
+    1.3890650154178474,
+    -0.014213991583103994,
+    1477
+   ]
+  }
+ },
+ "rec | Engine A-1.0": {
+  "lines": 4034,
+  "picks_changed": 85,
+  "visible_change_points": 0.64,
+  "typical_move_points": 0.75
+ },
+ "rec | player simulator": {
+  "lines": 5253,
+  "picks_changed": 105,
+  "visible_change_points": 0.55,
+  "typical_move_points": 0.51
+ },
+ "rec | player layer, older simulator": {
+  "lines": 5253,
+  "picks_changed": 89,
+  "visible_change_points": 0.5,
+  "typical_move_points": 0.53
+ },
+ "rec | player layer, next version": {
+  "lines": 5253,
+  "picks_changed": 67,
+  "visible_change_points": 0.44,
+  "typical_move_points": 0.52
+ },
+ "rec | player game simulator": {
+  "lines": 4899,
+  "picks_changed": 136,
+  "visible_change_points": 0.67,
+  "typical_move_points": 0.82
+ },
+ "rec | props mix": {
+  "lines": 2590,
+  "picks_changed": 5,
+  "visible_change_points": 0.24,
+  "typical_move_points": 0.04
+ },
+ "rec | props mix v2": {
+  "lines": 2590,
+  "picks_changed": 3,
+  "visible_change_points": 0.19,
+  "typical_move_points": 0.02
+ },
+ "rec_yds | Engine A-1.0": {
+  "lines": 4126,
+  "picks_changed": 116,
+  "visible_change_points": 0.73,
+  "typical_move_points": 0.71
+ },
+ "rec_yds | player simulator": {
+  "lines": 5612,
+  "picks_changed": 104,
+  "visible_change_points": 0.51,
+  "typical_move_points": 0.5
+ },
+ "rec_yds | player layer, older simulator": {
+  "lines": 5612,
+  "picks_changed": 104,
+  "visible_change_points": 0.51,
+  "typical_move_points": 0.53
+ },
+ "rec_yds | player layer, next version": {
+  "lines": 5612,
+  "picks_changed": 101,
+  "visible_change_points": 0.5,
+  "typical_move_points": 0.52
+ },
+ "rec_yds | player game simulator": {
+  "lines": 5245,
+  "picks_changed": 168,
+  "visible_change_points": 0.69,
+  "typical_move_points": 0.85
+ },
+ "rec_yds | props mix": {
+  "lines": 2714,
+  "picks_changed": 29,
+  "visible_change_points": 0.56,
+  "typical_move_points": 0.04
+ },
+ "rec_yds | props mix v2": {
+  "lines": 2714,
+  "picks_changed": 8,
+  "visible_change_points": 0.29,
+  "typical_move_points": 0.02
+ },
+ "pass_yds | Engine A-1.0": {
+  "lines": 973,
+  "picks_changed": 9,
+  "visible_change_points": 0.86,
+  "typical_move_points": 0.33
+ },
+ "pass_yds | player simulator": {
+  "lines": 1004,
+  "picks_changed": 9,
+  "visible_change_points": 0.84,
+  "typical_move_points": 0.18
+ },
+ "pass_yds | player layer, older simulator": {
+  "lines": 1004,
+  "picks_changed": 7,
+  "visible_change_points": 0.74,
+  "typical_move_points": 0.38
+ },
+ "pass_yds | player layer, next version": {
+  "lines": 1004,
+  "picks_changed": 2,
+  "visible_change_points": 0.39,
+  "typical_move_points": 0.36
+ },
+ "pass_yds | player game simulator": {
+  "lines": 947,
+  "picks_changed": 23,
+  "visible_change_points": 1.42,
+  "typical_move_points": 0.84
+ },
+ "pass_yds | props mix": {
+  "lines": 503,
+  "picks_changed": 4,
+  "visible_change_points": 1.11,
+  "typical_move_points": 0.03
+ },
+ "pass_yds | props mix v2": {
+  "lines": 503,
+  "picks_changed": 9,
+  "visible_change_points": 1.67,
+  "typical_move_points": 0.04
+ }
+}

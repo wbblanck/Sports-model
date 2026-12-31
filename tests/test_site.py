@@ -1,4 +1,5 @@
 """The public dashboard page: every tab builds, every link lands, and nothing on it claims more than its record."""
+import base64
 import datetime as dt
 import json
 import re
@@ -591,7 +592,12 @@ def test_weeks_since_the_audit_have_their_own_view_and_mark_nothing(panes):
     files = G.later()
     g = json.loads(G.file()[len("window.GRID="):-1])
     cells = [c for v in g["views"]["both|later"].values() for row in v.values() for c in row.values()]
-    assert g["later"]["label"] == G.later_label(files) and G.later_label(files) in panes["proptypes"] and "T-props-2" in g["later"]["missing"]
+    assert g["later"]["label"] == G.later_label(files) and G.later_label(files) in panes["proptypes"]
+    assert ("TabFM" in g["later"]["missing"]) != any("TabFM" in f["views"]["both|own"] for f in files)      # named as missing until a week has it
+    slow = json.loads((G.BT.parent / "live/model_forecasts/2026_w16/slow_by_model_rebuilt_after_games.json").read_text())["models"]
+    made_after = [*slow, "A-1.0, B-1.1 and T-props-2 all"]                                                  # the row built from T-props-2 too
+    assert sorted(files[0]["rebuilt"]) == sorted(made_after) and all(g["later"]["rebuilt"][m] == [16] and m in g["views"]["both|later"]["own"] for m in made_after)
+    assert set(g["later"]["rebuilt"]) == set(made_after) and not set(made_after) & set(g["later"]["missing"])
     assert cells and all(len(c) == 5 and c[4] == 2 for c in cells)                                # under 5 weeks: faded, no range, never above or below
     a = files[0]["views"]["both|own"]["mkt"]["all"]
     if len(files) == 1:
@@ -601,3 +607,72 @@ def test_weeks_since_the_audit_have_their_own_view_and_mark_nothing(panes):
             assert [sum(c[i] for k, c in by.items() if k not in ("all", "tds")) for i in range(3)] == by["all"][:3]
         assert f["td_from"] and any("tds" in by for by in f["views"]["both|own"].values())        # touchdowns have their own column, outside All props
         assert not any("tds" in by for by in f["views"]["both|mixed"].values())
+
+
+def test_2026_so_far_adds_the_weeks_and_keeps_the_audits_range(panes):
+    files, v = G.later(), G.returns()
+    assert f'<option value="season">{G.season_label(files)}</option>' in panes["proptypes"] and G.season_label(files) .startswith("2026 so far, weeks 5 to ")
+    assert G.season_label([{"week": 16}, {"week": 17}]) == "2026 so far, weeks 5 to 17" and G.season_label([{"week": 16}, {"week": 18}]) == "2026 so far, weeks 5 to 15, 16, 18"
+    alone, off = G.season([]), []                                          # the totals file by itself gives back the audit's own squares, range included
+    for show in G.GROUPS:
+        for version in ("own", "mixed"):
+            a, b = alone[f"{show}|{version}"], v[f"{show}|2026"][version]
+            assert {(m, p) for m, r in a.items() for p in r} == {(m, p) for m, r in b.items() for p in r}
+            off += [(show, version, m, p) for m, r in a.items() for p, c in r.items() if c[1:] != b[m][p][1:] or abs(c[0] - b[m][p][0]) > .11]
+            for m, r in v[f"{show}|season"][version].items():              # and with the weeks since, bets and money add up
+                for p, c in r.items():
+                    x, y = a.get(m, {}).get(p, [0] * 5), v[f"{show}|later"][version].get(m, {}).get(p, [0] * 5)
+                    assert c[1:4] == [x[i] + y[i] for i in (1, 2, 3)] and abs(c[0] * c[1] - x[0] * x[1] - y[0] * y[1]) < .11 * c[1] + .01
+    assert set(off) == {("model", "mixed", m, p) for m, p in (("kalman_gs_v1", "all"), ("kalman_gs_v1", "rec_yds"), ("oa_mkt", "all"), ("oa_mkt", "pass_att"))}
+
+
+def test_the_bets_behind_each_square_add_up_to_it():
+    """Tapping a square lists its bets (grid.bet_files); they are the bets the square counted."""
+    g = json.loads(G.file()[len("window.GRID="):-1])
+    files, off = G.bet_files(), set()
+    for name, script in files.items():
+        view, body = name[len("bets-"):-len(".js")], json.loads(script.split("]=", 1)[1][:-1].replace("<\\/", "</"))
+        rows, keys = body["b"], body["k"]
+        assert not any("price" in k or "odds" in k for k in body)
+        for show in G.GROUPS:
+            for version, models in g["views"][f"{show}|{view}"].items():
+                for model, cells in models.items():
+                    bits = base64.b64decode(body["m"].get(f"{show}|{version}|{model}", ""))
+                    mine = [r for i, r in enumerate(rows) if i >> 3 < len(bits) and bits[i >> 3] >> (i & 7) & 1]
+                    for prop, c in cells.items():
+                        on = [r for r in mine if (keys[r[3]] != "tds" if prop == "all" else keys[r[3]] == prop)]
+                        if [len(on), sum(r[6] == 1 for r in on), sum(r[6] == 0 for r in on)] != c[1:4]:
+                            assert abs(len(on) - c[1]) <= 1, (view, show, version, model, prop, len(on), c[:4])
+                            off.add((view, show, version, model, prop))
+    assert set(files) == {"bets-2025.js", "bets-2026.js", "bets-later.js", "bets-season.js"}
+    # the mixed version's weights are read back from a rounded file, which moves one bet in these four squares; the pop-up says so
+    assert off == {("2026", "model", "mixed", m, p) for m, p in (("kalman_gs_v1", "all"), ("kalman_gs_v1", "rec_yds"), ("oa_mkt", "all"), ("oa_mkt", "pass_att"))}
+
+
+def test_bet_lists_are_one_bit_a_bet():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import grid_week as W
+    x = pl.DataFrame({"group": ["both"] * 3, "version": ["own"] * 3, "model": ["a", "a", "b"], "season": [2026] * 3, "week": [16, 15, 16], "game_id": ["g2", "g1", "g2"],
+                      "player_id": ["p1", "p2", "p1"], "market": ["rec"] * 3, "line": [4.5, 2.5, 4.5], "side": ["over", "under", "over"], "result": ["win", "loss", "win"]})
+    bets, models = W.packed(x, {"p1": "One Player", "p2": "Two Player"})
+    assert bets.rows() == [(2026, 16, "One Player", "rec", 4.5, "over", "win"), (2026, 15, "Two Player", "rec", 2.5, "under", "loss")]
+    assert {m: b for _, _, m, b in models.iter_rows()} == {"a": bytes([3]), "b": bytes([1])}
+
+
+def test_earlier_weeks_of_the_props_mix_are_files_that_add_up_to_the_record(data, tmp_path):
+    """Each earlier week's rows are written beside the page, one row a recorded pick, and the page offers exactly those weeks and this one."""
+    page.write(tmp_path, {**data, "mix_now": pl.DataFrame(), "photo_fetch": False}, NOW)
+    rec = data["mix_rec"].with_columns(pl.col("week").cast(pl.Int64))
+    now = int(data["mix_runs"]["week"].cast(pl.Int64).max())
+    weeks = sorted(set(rec["week"]) - {now})
+    assert weeks and sorted(int(f.stem.split("-")[1]) for f in tmp_path.glob("picks-*.js")) == weeks
+    index = (tmp_path / "index.html").read_text()
+    menu = re.search(r'data-sel="week"[^>]*>(.*?)</select>', index, re.S).group(1)
+    assert [int(v) for v in re.findall(r'value="(\d+)"', menu)] == sorted({*weeks, now}) and f'value="{now}" selected' in menu
+    for w in weeks:
+        rows = json.loads(re.search(r'\["\d+"\]=(.*);$', (tmp_path / f"picks-{w}.js").read_text(), re.S).group(1))
+        x = rec.filter(pl.col("week") == w)
+        got = re.findall(r'class="pk" data-k="(\w+)" data-res="(\w*)" data-u="([^"]*)"', rows)
+        assert sorted((k, r) for k, r, _ in got) == sorted(x.select("market", "result").iter_rows()), w
+        assert sum(float(u) for *_, u in got if u) == pytest.approx(x["units"].cast(pl.Float64).sum()), w
+        assert rows.count('<details class="wg">') == x.select("start_time", "away", "home").n_unique() and "data-ph=" not in rows, w
