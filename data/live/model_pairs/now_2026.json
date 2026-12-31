@@ -1,0 +1,386 @@
+{
+ "season": 2026,
+ "week": 17,
+ "made_utc": "2026-12-31T05:07:07+00:00",
+ "forecasts": true,
+ "no_forecasts": [],
+ "priced": {
+  "pass_att": "2026-12-31T04:08:00+00:00",
+  "pass_cmp": "2026-12-31T04:08:00+00:00",
+  "pass_rush_yds": "2026-12-31T04:05:51+00:00",
+  "pass_yds": "2026-12-31T04:08:00+00:00",
+  "rec": "2026-12-31T04:08:00+00:00",
+  "rec_yds": "2026-12-31T04:08:00+00:00",
+  "rush_att": "2026-12-31T04:08:00+00:00",
+  "rush_rec_yds": "2026-12-31T04:07:41+00:00",
+  "rush_yds": "2026-12-31T04:08:00+00:00",
+  "tds": "2026-12-29T19:20:32+00:00"
+ },
+ "sides": [
+  {
+   "prop": "rec",
+   "game_id": "2026_17_LA_TB",
+   "player_id": "00-0038129",
+   "side": "over",
+   "line": 2.5,
+   "venue": "DraftKings",
+   "be": 0.5614,
+   "others": 2,
+   "prices_utc": "2026-12-31T04:08:00+00:00",
+   "pairs": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "player": "Cade Otton",
+   "status": null,
+   "kickoff": "2027-01-03T18:00:00+00:00"
+  },
+  {
+   "prop": "rush_att",
+   "game_id": "2026_17_KC_LAC",
+   "player_id": "00-0040666",
+   "side": "under",
+   "line": 15.5,
+   "venue": "ProphetX",
+   "be": 0.49043,
+   "others": 3,
+   "prices_utc": "2026-12-31T04:08:00+00:00",
+   "pairs": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "player": "Omarion Hampton",
+   "status": null,
+   "kickoff": "2027-01-03T01:00:00+00:00"
+  },
+  {
+   "prop": "tds",
+   "game_id": "2026_17_WAS_JAX",
+   "player_id": "00-0036158",
+   "side": "over",
+   "line": 0.5,
+   "venue": "FanDuel",
+   "be": 0.25641,
+   "others": 6,
+   "prices_utc": "2026-12-29T19:20:32+00:00",
+   "pairs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "player": "J.K. Dobbins",
+   "status": null,
+   "kickoff": "2027-01-02T21:30:00+00:00"
+  },
+  {
+   "prop": "tds",
+   "game_id": "2026_17_WAS_JAX",
+   "player_id": "00-0036971",
+   "side": "over",
+   "line": 0.5,
+   "venue": "DraftKings",
+   "be": 0.13333,
+   "others": 6,
+   "prices_utc": "2026-12-29T19:20:32+00:00",
+   "pairs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "player": "Trevor Lawrence",
+   "status": null,
+   "kickoff": "2027-01-02T21:30:00+00:00"
+  },
+  {
+   "prop": "tds",
+   "game_id": "2026_17_KC_LAC",
+   "player_id": "00-0036355",
+   "side": "over",
+   "line": 0.5,
+   "venue": "FanDuel",
+   "be": 0.14286,
+   "others": 6,
+   "prices_utc": "2026-12-29T19:20:32+00:00",
+   "pairs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "player": "Justin Herbert",
+   "status": null,
+   "kickoff": "2027-01-03T01:00:00+00:00"
+  },
+  {
+   "prop": "tds",
+   "game_id": "2026_17_MIN_NYJ",
+   "player_id": "00-0037740",
+   "side": "over",
+   "line": 0.5,
+   "venue": "FanDuel",
+   "be": 0.25,
+   "others": 5,
+   "prices_utc": "2026-12-29T19:20:32+00:00",
+   "pairs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "player": "Garrett Wilson",
+   "status": null,
+   "kickoff": "2027-01-03T18:00:00+00:00"
+  },
+  {
+   "prop": "tds",
+   "game_id": "2026_17_MIN_NYJ",
+   "player_id": "00-0041032",
+   "side": "over",
+   "line": 0.5,
+   "venue": "Novig",
+   "be": 0.12828,
+   "others": 5,
+   "prices_utc": "2026-12-29T19:20:32+00:00",
+   "pairs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "player": "Kenyon Sadiq",
+   "status": null,
+   "kickoff": "2027-01-03T18:00:00+00:00"
+  },
+  {
+   "prop": "tds",
+   "game_id": "2026_17_MIN_NYJ",
+   "player_id": "00-0040736",
+   "side": "over",
+   "line": 0.5,
+   "venue": "DraftKings",
+   "be": 0.11765,
+   "others": 5,
+   "prices_utc": "2026-12-29T19:20:32+00:00",
+   "pairs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "player": "Mason Taylor",
+   "status": null,
+   "kickoff": "2027-01-03T18:00:00+00:00"
+  },
+  {
+   "prop": "tds",
+   "game_id": "2026_17_MIN_NYJ",
+   "player_id": "00-0041511",
+   "side": "over",
+   "line": 0.5,
+   "venue": "Bovada",
+   "be": 0.14286,
+   "others": 5,
+   "prices_utc": "2026-12-29T19:20:32+00:00",
+   "pairs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "player": "Omar Cooper Jr.",
+   "status": null,
+   "kickoff": "2027-01-03T18:00:00+00:00"
+  },
+  {
+   "prop": "tds",
+   "game_id": "2026_17_SEA_CAR",
+   "player_id": "00-0033908",
+   "side": "over",
+   "line": 0.5,
+   "venue": "Novig",
+   "be": 0.19964,
+   "others": 6,
+   "prices_utc": "2026-12-29T19:20:32+00:00",
+   "pairs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "player": "Cooper Kupp",
+   "status": null,
+   "kickoff": "2027-01-03T18:00:00+00:00"
+  },
+  {
+   "prop": "tds",
+   "game_id": "2026_17_SEA_CAR",
+   "player_id": "00-0039344",
+   "side": "over",
+   "line": 0.5,
+   "venue": "Novig",
+   "be": 0.12322,
+   "others": 6,
+   "prices_utc": "2026-12-29T19:20:32+00:00",
+   "pairs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "player": "Jonathon Brooks",
+   "status": null,
+   "kickoff": "2027-01-03T18:00:00+00:00"
+  },
+  {
+   "prop": "tds",
+   "game_id": "2026_17_DET_CHI",
+   "player_id": "00-0039364",
+   "side": "over",
+   "line": 0.5,
+   "venue": "Bovada",
+   "be": 0.08333,
+   "others": 5,
+   "prices_utc": "2026-12-29T19:20:32+00:00",
+   "pairs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "player": "Sione Vaki",
+   "status": "Questionable",
+   "kickoff": "2027-01-03T21:25:00+00:00"
+  },
+  {
+   "prop": "tds",
+   "game_id": "2026_17_DET_CHI",
+   "player_id": "00-0037240",
+   "side": "over",
+   "line": 0.5,
+   "venue": "FanDuel",
+   "be": 0.32258,
+   "others": 6,
+   "prices_utc": "2026-12-29T19:20:32+00:00",
+   "pairs": [
+    3,
+    4
+   ],
+   "player": "Jameson Williams",
+   "status": null,
+   "kickoff": "2027-01-03T21:25:00+00:00"
+  },
+  {
+   "prop": "tds",
+   "game_id": "2026_17_DEN_NE",
+   "player_id": "00-0037816",
+   "side": "over",
+   "line": 0.5,
+   "venue": "DraftKings",
+   "be": 0.15385,
+   "others": 5,
+   "prices_utc": "2026-12-29T19:20:32+00:00",
+   "pairs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "player": "Romeo Doubs",
+   "status": null,
+   "kickoff": "2027-01-04T01:20:00+00:00"
+  },
+  {
+   "prop": "tds",
+   "game_id": "2026_17_DEN_NE",
+   "player_id": "00-0038621",
+   "side": "over",
+   "line": 0.5,
+   "venue": "Bovada",
+   "be": 0.125,
+   "others": 5,
+   "prices_utc": "2026-12-29T19:20:32+00:00",
+   "pairs": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "player": "DeMario Douglas",
+   "status": null,
+   "kickoff": "2027-01-04T01:20:00+00:00"
+  },
+  {
+   "prop": "tds",
+   "game_id": "2026_17_DEN_NE",
+   "player_id": "00-0034348",
+   "side": "over",
+   "line": 0.5,
+   "venue": "DraftKings",
+   "be": 0.15385,
+   "others": 5,
+   "prices_utc": "2026-12-29T19:20:32+00:00",
+   "pairs": [
+    4
+   ],
+   "player": "Courtland Sutton",
+   "status": null,
+   "kickoff": "2027-01-04T01:20:00+00:00"
+  },
+  {
+   "prop": "tds",
+   "game_id": "2026_17_DEN_NE",
+   "player_id": "00-0039868",
+   "side": "over",
+   "line": 0.5,
+   "venue": "Bovada",
+   "be": 0.09091,
+   "others": 4,
+   "prices_utc": "2026-12-29T19:20:32+00:00",
+   "pairs": [
+    4
+   ],
+   "player": "Troy Franklin",
+   "status": null,
+   "kickoff": "2027-01-04T01:20:00+00:00"
+  },
+  {
+   "prop": "tds",
+   "game_id": "2026_17_HOU_GB",
+   "player_id": "00-0040009",
+   "side": "over",
+   "line": 0.5,
+   "venue": "DraftKings",
+   "be": 0.18182,
+   "others": 5,
+   "prices_utc": "2026-12-29T19:20:32+00:00",
+   "pairs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "player": "Savion Williams",
+   "status": null,
+   "kickoff": "2027-01-05T01:15:00+00:00"
+  }
+ ],
+ "left_out": []
+}

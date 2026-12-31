@@ -1,4 +1,5 @@
 """The best model pairs by prop type (scripts/model_pairs.py): hand cases, a planted pair, and the page against its file."""
+import datetime as dt
 import re
 import sys
 from pathlib import Path
@@ -9,6 +10,7 @@ import polars as pl
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts")]
 import model_pairs as M  # noqa: E402
+import pairs_week as W  # noqa: E402
 
 from nflbet.audit import board as Bd  # noqa: E402
 from nflbet.site import more  # noqa: E402
@@ -59,3 +61,58 @@ def test_the_chart_shows_the_file_one_prop_type_at_a_time():
         assert all(" + ".join(p["models"]) in block for p in d["props"][m]["pairs"])
         by = d["props"][m]["by"]
         assert all(p[by]["n"] > d["enough"] and p[by]["roi"] > d["return"] for p in d["props"][m]["pairs"])
+
+
+T0 = dt.datetime(2026, 12, 31, 4, tzinfo=dt.timezone.utc)
+PAIRS = {"rec": [{"models": ["a", "b"]}, {"models": ["b", "c"]}], "tds": [{"models": ["a", "c"]}]}
+
+
+def quotes(rows: list[tuple]) -> pl.DataFrame:
+    """player, venue, line, over, under, minutes after T0."""
+    return pl.DataFrame([{"season": 2026, "week": 17, "game_id": "2026_17_A_B", "player_id": p, "market": "rec", "venue": v, "line": ln, "over": o, "under": u, "t": T0 + dt.timedelta(minutes=m)} for p, v, ln, o, u, m in rows],
+                        schema_overrides={"t": pl.Datetime("us", "UTC")})
+
+
+def test_only_the_newest_prices_of_a_game_count():
+    even = [("p", "DraftKings", 3.5, 1.9, 1.9, 0), ("p", "Kalshi", 3.5, 1.9, 1.9, 0)]
+    good = W.prop_prices(quotes([*even, ("p", "FanDuel", 3.5, 2.2, 1.7, 0)]))
+    assert good.select("venue", "side", "line", "n_ind").rows() == [("FanDuel", "over", 3.5, 2)]
+    late = quotes([("p", "FanDuel", 3.5, 2.2, 1.7, -300), ("q", "FanDuel", 1.5, 1.9, 1.9, 0), *even])                  # five hours older than the rest: gone
+    assert W.prop_prices(late).height == 0
+    pin = W.prop_prices(quotes([*even, ("p", "Pinnacle", 3.5, 2.2, 1.7, 0)]))                                           # Pinnacle counts toward the fair price, but nobody can bet there
+    assert pin.select("venue", "side").rows() == [("DraftKings", "under")]
+
+
+def test_a_prop_matches_only_when_both_models_of_a_pair_like_it():
+    b = pl.DataFrame({"market": ["rec", "rec", "pass_att"], "game_id": ["g"] * 3, "player_id": ["p", "q", "p"], "line": [3.5] * 3, "side": ["over", "under", "over"], "venue": ["FanDuel"] * 3, "be": [0.5] * 3,
+                      "n_ind": [2] * 3, "moment": [T0] * 3})
+    ch = pl.DataFrame([{"model": m, "market": k, "game_id": "g", "player_id": p, "line": 3.5, "chance": x} for m, k, p, x in
+                       (("a", "rec", "p", .6), ("b", "rec", "p", .6), ("c", "rec", "p", .4), ("a", "rec", "q", .6), ("b", "rec", "q", .4), ("c", "rec", "q", .3), ("a", "pass_att", "p", .9))])
+    got = {s["player_id"]: s["pairs"] for s in W.matches(b, ch, M.ON, PAIRS)}
+    assert got == {"p": [1], "q": [2]}
+
+
+def test_the_saved_list_agrees_with_the_chart():
+    now, d = Bd.pairs_now(), Bd.model_pairs()
+    assert all(1 <= k <= len(d["props"][s["prop"]]["pairs"]) for s in now["sides"] for k in s["pairs"])
+    assert len({(s["prop"], s["game_id"], s["player_id"]) for s in now["sides"]}) == len(now["sides"]) and not {s["status"] for s in now["sides"]} & set(W.GONE)
+
+
+def test_the_page_names_the_oldest_price_shown_and_drops_started_games(monkeypatch):
+    from nflbet import dashboard as D
+    from nflbet.site import page
+    def side(n, game, priced, kick):
+        return {"prop": "rec", "game_id": game, "player_id": f"x{n}", "side": "over", "line": 2.5, "venue": "DraftKings", "be": .5, "others": 3, "prices_utc": priced, "pairs": [1, n], "player": f"Player {n}",
+                "status": None, "kickoff": kick}
+    now = {"season": 2026, "week": 17, "made_utc": "", "forecasts": True, "no_forecasts": ["tds"], "priced": {"rec": "2027-01-02T12:00:00+00:00", "tds": "2027-01-02T12:00:00+00:00", "rec_yds": "2027-01-02T12:00:00+00:00"},
+           "sides": [side(2, "2026_17_LA_TB", "2026-12-31T12:00:00+00:00", "2027-01-03T18:00:00+00:00"), side(3, "2026_17_KC_LAC", "2027-01-02T12:00:00+00:00", "2027-01-04T01:00:00+00:00")]}
+    monkeypatch.setattr(Bd, "pairs_now", lambda: now)
+    def shown(day, hour):
+        h = page.html(D.load(), dt.datetime(2027, 1, day, hour, tzinfo=dt.timezone.utc))
+        h = h[h.index("Best model pairs by prop type"):h.index("Every model by name is on")]
+        return {b.split("</h3>")[0]: b for b in h.split("<h3>")[1:]}
+    a, b, z = shown(2, 13), shown(3, 19), shown(5, 0)
+    assert "2 props match at prices from Thu Dec 31, 7:00 AM ET or later, over a day old. Check them again." in a["Receptions"] and "Player 2" in a["Receptions"]
+    assert "1 prop matches at prices from Sat Jan 2, 7:00 AM ET, over a day old" in b["Receptions"] and "Player 2" not in b["Receptions"]
+    assert "no prop matches" in z["Receptions"] and "Player" not in z["Receptions"]
+    assert "no prop matches at prices from Sat Jan 2, 7:00 AM ET." in a["Receiving yds"] and "no prices saved" in a["Rush attempts"] and "no forecasts saved yet" in a["Anytime TD"]

@@ -850,17 +850,41 @@ PAIR_ORDER = ["rec", "rec_yds", "rush_att", "rush_yds", "pass_att", "pass_cmp", 
 PAIR_NAMES = {"pass_int": "Interceptions", "tds": "Anytime TD"}
 
 
-def pairs(d: dict) -> str:
-    """The best pairs of models in each prop type, by name, in past games (scripts/model_pairs.py). No square is ringed: a range does not allow for a pair being picked as the best of all of them."""
+def pairs(d: dict, now: dict | None = None, c: Ctx | None = None) -> str:
+    """The best pairs of models in each prop type, by name, in past games (scripts/model_pairs.py), each over the active week's props that match one (scripts/pairs_week.py).
+    No square is ringed: a range does not allow for a pair being picked as the best of all of them."""
     name = lambda m: PAIR_NAMES.get(m) or Pt.LABEL[m]  # noqa: E731
     seen = lambda x: "none" if x is None else "thin" if x["n"] <= d["enough"] else "flat"  # noqa: E731
     ks, h = ("2026", "2024_25"), ""
     for m in (m for m in PAIR_ORDER if d["props"][m]["pairs"]):
         x = d["props"][m]
-        rows = [(esc(" + ".join(p["models"])), "", [p[k] for k in ks]) for p in x["pairs"]] + [("Every good price", "all", [x["every"][k] for k in ks])]
-        h += f'<div><h3>{name(m)}</h3>{U.heat(rows, ["2026", "2024 and 2025"], "Both models like it", -1, seen, label=name(m) + ", best model pairs")}</div>'
+        rows = [(f'{i}. {esc(" + ".join(p["models"]))}', "", [p[k] for k in ks]) for i, p in enumerate(x["pairs"], 1)] + [("Every good price", "all", [x["every"][k] for k in ks])]
+        h += f'<div><h3>{name(m)}</h3>{U.heat(rows, ["2026", "2024 and 2025"], "Both models like it", -1, seen, label=name(m) + ", best model pairs")}{pair_props(now, m, c) if now else ""}</div>'
     none = [name(m).lower() for m in PAIR_ORDER if not d["props"][m]["pairs"]]
     return f'<div class="prs">{h}</div>' + U.heat_key(f'{d["enough"]} bets or fewer', ringed=False) + U.note((f'No pair passed on {", ".join(none[:-1])} or {none[-1]}. ' if len(none) > 1 else "") + 'Backtests, not live picks. Every model by name is on <a href="#backtests">Backtests</a>.')
+
+
+def pair_props(now: dict, m: str, c: Ctx) -> str:
+    """The active week's props of one type that match a charted pair and have not kicked off, or why there are none."""
+    if not now["week"]:
+        return ""
+    wk, at = f'Week {now["week"]}', now["priced"].get(m)
+    if not now["forecasts"] or m in now["no_forecasts"]:
+        return U.note(f"{wk}: no forecasts saved yet.")
+    if not at:
+        return U.note(f"{wk}: no prices saved.")
+    still = [s for s in now["sides"] if s["prop"] == m and dt.datetime.fromisoformat(s["kickoff"]) > c.now]
+    times = {s["prices_utc"] for s in still} or {at}                  # games can be priced at different times: the oldest shown is the one to name
+    at = min(times)
+    old = c.now - dt.datetime.fromisoformat(at) > dt.timedelta(hours=24)
+    head = f'{wk}: {"no prop matches" if not still else "1 prop matches" if len(still) == 1 else f"{len(still)} props match"} at prices from {when(at)} ET' + (" or later" if len(times) > 1 else "") + (", over a day old. Check them again." if old else ".")
+    h = ""
+    for s in still:
+        a, b = s["game_id"].split("_")[2:]
+        side = "Anytime TD" if m == "tds" else f'{s["side"].capitalize()} {s["line"]:g}'
+        h += U.pick(U.face(c, s["player_id"], c.team({"week": now["week"], "player_id": s["player_id"], "player": s["player"], "away": a, "home": b, "team": None})), s["player"], f'{side}, {a} at {b}' + (f', {esc(s["status"].lower())}' if s["status"] else ""),
+                    ['<span class="ph1">Pair' + ("s" if len(s["pairs"]) > 1 else "") + " </span>" + ", ".join(map(str, s["pairs"]))], P.american(s["be"]), U.book(s["venue"]))
+    return U.note(head) + (U.listing(h, ["Prop", "Pairs", "Price"], "88px 96px", 6, cls="mt ag") if h else "")
 
 
 def agreement(c: Ctx) -> str:
@@ -898,9 +922,10 @@ def agreement(c: Ctx) -> str:
         left += U.sec(f"How many of the {cr['models']} models agree", (U.forest(live, 0.35) if live else "") + U.note("$5 on paper for each good price, grouped by how many models like the side." if live else f"Starts with {esc(cr['from'].replace(', 2026', ''))}. Results show after each week's games."),
                       f"<p>Every good price is recorded, whatever the models say. A good price beats the fair price of two or more other sportsbooks. Then it is grouped by the share of the {cr['models']} models that give the side a better chance than its price needs. Many models share methods, so they are not separate opinions. Unvalidated, no orders, judged once after week 18 of 2027. {link('docs/crowd_forward_rules.md', 'Rules')}.</p>", sid="count")
     pr = Bd.model_pairs()
-    left += U.sec("Best model pairs by prop type", pairs(pr), f'<p>Good prices where both models gave the side a better chance than its price needs. Each prop shows its five best pairs that returned over {pr["return"]:.0%} on more than {pr["enough"]} bets in 2026, weeks 5 to 15. A pair that did so in 2024 and 2025 too comes first. Passing TDs are ranked on 2024 and 2025, since no pair passed in 2026.</p>'
+    left += U.sec("Best model pairs by prop type", pairs(pr, Bd.pairs_now(), c), f'<p>Good prices where both models gave the side a better chance than its price needs. Each prop shows its five best pairs that returned over {pr["return"]:.0%} on more than {pr["enough"]} bets in 2026, weeks 5 to 15. A pair that did so in 2024 and 2025 too comes first. Passing TDs are ranked on 2024 and 2025, since no pair passed in 2026.</p>'
                   f'<p>These are the best of up to {pr["models"] * (pr["models"] - 1) // 2:,} pairs in each prop, so some are there by luck, and none has been tested on new games. Many pairs made the same bets.</p>'
-                  f'<p>Anytime TD in 2026 is weeks 8 to 11 only, {pr["props"]["tds"]["every"]["2026"]["games"]} games. Prices for 2024 and 2025 carry no times, so those bets may not have been available. The props mix has forecasts from 2025 on and contains DraftKings\' own price. {link("docs/edge_audit/model_inventory.psv", "What each model is")}.</p>', sid="pairs")
+                  f'<p>Anytime TD in 2026 is weeks 8 to 11 only, {pr["props"]["tds"]["every"]["2026"]["games"]} games. Prices for 2024 and 2025 carry no times, so those bets may not have been available. The props mix has forecasts from 2025 on and contains DraftKings\' own price. {link("docs/edge_audit/model_inventory.psv", "What each model is")}.</p>'
+                  "<p>Under each chart are the coming week's props that match: a good price when prices were last saved, and both models of a numbered pair like the side. Prices are after exchange fees. This is a list to look at, unvalidated: it is not recorded or graded. Refresh all makes it again.</p>", sid="pairs")
     rest_ = ", ".join(sorted(Pt.LABEL.get(m, m) for m in led["market"].unique().to_list() if m not in Pt.AG_COLS))
     left += U.sec("By prop", heats, (f"<p>Other props: {esc(rest_)}.</p>" if rest_ else "") + "<p>With this many cells a few will look good by luck. Read whole rows first.</p><p>One player can be here at several lines, so the counts overstate the evidence.</p>")
     stamp = c.now.strftime("%Y-%m-%dT%H:%M:%SZ")
