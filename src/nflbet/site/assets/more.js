@@ -121,6 +121,25 @@ function sortable(t) {
   });
 }
 
+/* By prop: a heading orders the rows by its column, best first, then worst first. Readable squares, then dashed ones, then empty ones,
+   so a few lucky bets never top the list. The first heading brings back the first order. Both price views of one section move together. */
+function ranked(sec) {
+  const all = $$(".hm.rank table", sec);
+  all.forEach(t => {
+    t._rows = [...t.tBodies[t.tBodies.length - 1].rows];
+    $$("thead th", t).forEach((h, i) => {
+      const b = el("button", {type: "button"}, h.textContent); h.textContent = ""; h.appendChild(b);
+      b.onclick = () => { const up = h.getAttribute("aria-sort") === "descending"; all.forEach(q => order(q, i, up)); };
+    });
+  });
+}
+function order(t, i, up) {
+  $$("thead th", t).forEach((h, k) => { h.removeAttribute("aria-sort"); if (i && k === i) h.setAttribute("aria-sort", up ? "ascending" : "descending"); });
+  const at = r => { const c = r.cells[i]; return c.dataset.v == null ? [2, 0] : [c.classList.contains("thin") ? 1 : 0, (up ? 1 : -1) * c.dataset.v]; };
+  const rows = [...t._rows]; if (i) rows.sort((x, y) => { const [a, b] = at(x), [c, d] = at(y); return a - c || b - d; });
+  rows.forEach(r => t.tBodies[t.tBodies.length - 1].appendChild(r));
+}
+
 /* ---- charts ---- */
 function nice(a, b, n) { if (a === b) { a -= 1; b += 1; } const r = (b - a) / n, p = 10 ** Math.floor(Math.log10(r)), k = r / p, s = (k > 5 ? 10 : k > 2 ? 5 : k > 1 ? 2 : 1) * p; return {a: Math.floor(a / s + 1e-9) * s, b: Math.ceil(b / s - 1e-9) * s, s}; }
 const dp = s => s >= 1 ? 0 : s >= .1 ? 1 : s >= .01 ? 2 : 3;
@@ -403,6 +422,7 @@ document.addEventListener("change", e => {
 });
 document.addEventListener("toggle", e => { if (e.target.open && !e.target.matches(".wg")) draw(e.target.closest(".pane")); }, true);
 $$("table[data-sortable]").forEach(sortable);
+new Set($$(".hm.rank").map(h => h.closest(".sec"))).forEach(ranked);
 $$(".tbl[data-cap]").forEach(t => cut(t, $$("tbody tr", t)));
 $$(".pks[data-cap]").forEach(l => { if (!l.id || !$(`[data-list="${l.id}"],[data-only="${l.id}"]`)) cut(l, $$(".pk:not(.pkh)", l)); });
 $$(".eight .pane").forEach(apply);

@@ -284,6 +284,18 @@ def test_every_heat_map_figure_can_be_seen(panes):
         assert not [s for s in hidden if re.search(r"\.(%s)(?![\w-])" % "|".join(used), s.split()[-1])], t
 
 
+def test_by_prop_headings_can_order_its_rows(panes):
+    """more.js sorts the last tbody of a ranked chart by data-v, so the totals sit in their own tbody and every square carries its return."""
+    charts = re.findall(r'<div class="hm tiles rank".*?</table>', panes["agreement"], re.S)
+    assert len(charts) == 2                                                                        # cheapest and dearest price
+    for h in charts:
+        top, rest = re.findall(r"<tbody>(.*?)</tbody>", h, re.S)
+        assert 'class="roll"' in top and 'class="roll"' not in rest
+        squares = re.findall(r'<td class="hc[^>]*>', h)
+        assert squares and all(" data-v=" in s for s in squares)
+    assert "data-v" not in panes["proptypes"].split('<div class="hm tiles"')[1].split("</table>")[0]   # other charts stay as they were
+
+
 def test_sortable_columns_carry_numbers():
     t = U.table(["Week", "Cost"], [["1", ("$1,200", 1200.0)], ["2", ("$90", 90.0)], ["3", ("–", None)]])
     assert "data-sortable" in t and 'data-v="1200.0"' in t and t.count("data-v") == 2

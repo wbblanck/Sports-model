@@ -475,6 +475,8 @@ HAWK = {"constant_v1": "The average for the position", "ridge_v1": "Straight-lin
 OWN = {"A-1.0": "Engine A: player roles and team rates", "B-1.1 (as run live)": "Engine B: player history, usage shares and opponent", "B-1.2": "Engine B with the usage share fixed", "B-1.2 + game forecasts": "B-1.2 plus Market Hawk's ridge_v2 game forecast",
        "R-props-1": "Straight-line fit on B-1.2's inputs", "CatBoost": "CatBoost trees on B-1.2's inputs", "T-props-1": "TabPFN. Shown here, but not in the average", "P1 projection": "Player history, usage, opponent and the game's closing line", "recalibrated projection": "P1 projection with a correction fitted on past seasons",
        "player_sim": "Simulated games per player, as in rule S1", "player_sim_recalibrated": "player_sim with a correction fitted on past seasons", "game_sim_props": "The game simulator's plays shared among players",
+       "game sim, QB's own numbers": "The play-by-play game simulator with the starter's own passing rates. Completions and interceptions only, not in the average",
+       "next game sim, QB's own numbers": "The next version of that simulator, with the same change. Completions and interceptions only, not in the average",
        "TabFM": "Google's TabFM on B-1.2's inputs. Shown here, but not in the average. Its license allows research only"}
 # models with a backtest but no forecast for the week, and those never built for player props
 SLOW = {"tabpfn_v2": "TabPFN on ridge_v3's inputs", "tft_v1": "A small transformer over the last 16 games", "c1": "Mean of ridge_v3, xgb_v3 and tabpfn_v2", "c2": "Mean of xgb_v3 and tabpfn_v2", "c3": "Mean of ridge_v3 and tabpfn_v2",
@@ -570,6 +572,8 @@ def allmodels(c: Ctx) -> str:
             words += (f'<p>{esc(", ".join(name(x) for x in man["backupfix"]["added"]))}: expected to start, with too few recent passes for the page\'s usual rule. '
                       + ("His games under half the snaps are left out, except in elo_v1, kalman_gs_v1 and bayes_od_v1, which rate every game. His average is of the 43 models tested on starters like him (42 for completions), not those three.</p>"
                          if man["backupfix"].get("tested") else "Only those three forecast his passing, so there is no average.</p>"))
+    if "qbown" in man:
+        words += f'<p>The two "QB\'s own numbers" simulators were saved {at(man["qbown"]["saved_utc"])}, with the injury list and quarterbacks ESPN had then.</p>'
     if extra_in:
         # named, so nothing is left out of the second view without saying so
         without = [m for m in (*HAWK, *SLOW, *OWN) if m in here and m not in set(extra_in["fc"]["model"].unique().to_list())]
@@ -923,7 +927,7 @@ def agreement(c: Ctx) -> str:
         head += wrap(basis, U.info_row([(U.val(by[k]["v"], pct(by[k]["v"])), w) for k, w in (("2+", "when two or more agree"), ("1", "when one stands alone")) if k in by], AGREE_NOTE) + U.forest(fr["roll"], 0.3, "sides")) if fr["roll"] else ""
         big, few = [r for r in fr["combo"] if not r["thin"]], [r for r in fr["combo"] if r["thin"]]
         combo += wrap(basis, (U.forest(big, 0.6, "sides") if big else U.note("No combination has enough sides yet.")) + (U.more(f"{len(few)} more combinations with too few sides to read", U.forest(few, 0.6, "sides")) if few else ""))
-        heats += wrap(basis, U.heat(ht, ["All props"] + [Pt.LABEL[m] for m in Pt.AG_COLS] + ["Other props"], "Flagged by", 1, Pt.verdict, f"under {Pt.MIN_BETS} bets or {Pt.MIN_GAMES} games"))
+        heats += wrap(basis, U.heat(ht, ["All props"] + [Pt.LABEL[m] for m in Pt.AG_COLS] + ["Other props"], "Flagged by", 1, Pt.verdict, f"under {Pt.MIN_BETS} bets or {Pt.MIN_GAMES} games", rank=True))
     left = f'<div id="pay"><div class="vw">{U.tabs("basis", [("cheap", "Cheapest price"), ("dear", "Dearest price")], "Price each side at the cheapest or the dearest of the prices its trackers recorded")}</div>{head}</div>'
     left += U.sec("When these eight trackers agree", who + combo, f"<p>The letters are the trackers that flagged the side, and only those. Player props is rule S1. D1 is the under when DraftKings' line is above FanDuel's and our projection is at least 10% under it. D2 is the under at the higher of the two lines when it costs more than -120, with no model behind it. S1, D1 and D2 joined on December 24, after weeks 11 to 15 were played, so they are shown and never judged here. D1, D2 and S1 often react to the same line gap, and S1 and the props mix share a simulator, so two of them agreeing can be one idea counted twice. {link('docs/agreement_rules.md', 'Rules')}.</p><p> Many sides are the same player at several lines, so the counts overstate the evidence. The range counts games and does not.</p>")
     left += "" if not (co := company(led)) else U.sec("Player props, D1 and D2", U.forest(co, 0.6, "sides"), "<p>Each one's own sides at its own price, split by whether any of the other seven flagged the same side. Weeks 11 on, in-sample.</p>", sid="added")
@@ -939,7 +943,7 @@ def agreement(c: Ctx) -> str:
                   f'<p>Anytime TD in 2026 is weeks 8 to 11 only, {pr["props"]["tds"]["every"]["2026"]["games"]} games. Prices for 2024 and 2025 carry no times, so those bets may not have been available. The props mix has forecasts from 2025 on and contains DraftKings\' own price. {link("docs/edge_audit/model_inventory.psv", "What each model is")}.</p>'
                   "<p>Under each chart are the coming week's props that match: a good price when prices were last saved, and both models of a numbered pair like the side. Prices are after exchange fees. This is a list to look at, unvalidated: it is not recorded or graded. Refresh all makes it again.</p>", sid="pairs")
     rest_ = ", ".join(sorted(Pt.LABEL.get(m, m) for m in led["market"].unique().to_list() if m not in Pt.AG_COLS))
-    left += U.sec("By prop", heats, (f"<p>Other props: {esc(rest_)}.</p>" if rest_ else "") + "<p>With this many cells a few will look good by luck. Read whole rows first.</p><p>One player can be here at several lines, so the counts overstate the evidence.</p>")
+    left += U.sec("By prop", heats, (f"<p>Other props: {esc(rest_)}.</p>" if rest_ else "") + "<p>A heading orders the rows by its column, best first, then worst first. Squares with enough bets come before dashed ones. Flagged by brings back the first order. The three totals stay on top.</p><p>With this many cells a few will look good by luck. Read whole rows first.</p><p>One player can be here at several lines, so the counts overstate the evidence.</p>")
     stamp = c.now.strftime("%Y-%m-%dT%H:%M:%SZ")
     multi = led.filter(pl.col("n_src").cast(pl.Int64) >= 2)
     cur, fin = multi.filter(pl.col("kickoff") > stamp), multi.filter(pl.col("kickoff") <= stamp, pl.col("phase").is_in(["sample", "new_markets", "added"]), pl.col("kickoff") >= AG.SAMPLE_START)
