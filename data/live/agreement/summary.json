@@ -1,9 +1,9 @@
 {
- "rows": 19330,
+ "rows": 21089,
  "unmatched_outliers": 0,
  "phases": {
   "sample": {
-   "rows": 14398,
+   "rows": 16157,
    "with_close": 0,
    "weeks": [
     13,
@@ -90,65 +90,65 @@
      "label": "A+B+T",
      "n": 54,
      "n_src": 3,
-     "win": 26,
+     "win": 27,
      "loss": 27,
      "push": 0,
      "void": 0,
-     "pending": 1,
+     "pending": 0,
      "legs": {
       "A": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 53,
-       "roi": -0.027369248961182712
+       "roi_n": 54,
+       "roi": -0.011550972432361232
       },
       "B": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 53,
-       "roi": -0.027369248961182712
+       "roi_n": 54,
+       "roi": -0.011550972432361232
       },
       "T": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 53,
-       "roi": -0.04356113592102933
+       "roi_n": 54,
+       "roi": -0.02782015909095053
       }
      }
     },
     {
      "label": "M+A+B",
-     "n": 64,
+     "n": 92,
      "n_src": 3,
-     "win": 37,
-     "loss": 20,
+     "win": 38,
+     "loss": 21,
      "push": 0,
      "void": 0,
-     "pending": 7,
+     "pending": 33,
      "legs": {
       "M": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 57,
-       "roi": 0.12708510710717805
+       "roi_n": 59,
+       "roi": 0.11798458425600636
       },
       "A": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 57,
-       "roi": 0.11833962239809223
+       "roi_n": 59,
+       "roi": 0.10953705617924592
       },
       "B": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 57,
-       "roi": 0.11833962239809223
+       "roi_n": 59,
+       "roi": 0.10953705617924592
       }
      }
     },
@@ -220,27 +220,27 @@
     },
     {
      "label": "A+B",
-     "n": 4402,
+     "n": 4955,
      "n_src": 2,
-     "win": 1832,
-     "loss": 2323,
+     "win": 1880,
+     "loss": 2412,
      "push": 0,
      "void": 28,
-     "pending": 219,
+     "pending": 635,
      "legs": {
       "A": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 4155,
-       "roi": -0.02192040399168203
+       "roi_n": 4292,
+       "roi": -0.027824136294185123
       },
       "B": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 4155,
-       "roi": -0.02192040399168203
+       "roi_n": 4292,
+       "roi": -0.027824136294185123
       }
      }
     },
@@ -300,77 +300,77 @@
      "label": "B+T",
      "n": 33,
      "n_src": 2,
-     "win": 13,
-     "loss": 17,
+     "win": 14,
+     "loss": 19,
      "push": 0,
      "void": 0,
-     "pending": 3,
+     "pending": 0,
      "legs": {
       "B": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 30,
-       "roi": -0.17880630681741774
+       "roi_n": 33,
+       "roi": -0.1976021585506758
       },
       "T": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 30,
-       "roi": -0.16561241409470265
+       "roi_n": 33,
+       "roi": -0.1878527773821306
       }
      }
     },
     {
      "label": "M+A",
-     "n": 153,
+     "n": 181,
      "n_src": 2,
      "win": 82,
-     "loss": 62,
+     "loss": 63,
      "push": 0,
      "void": 2,
-     "pending": 7,
+     "pending": 34,
      "legs": {
       "M": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 144,
-       "roi": -0.02656821408056141
+       "roi_n": 145,
+       "roi": -0.033281536742074784
       },
       "A": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 144,
-       "roi": -0.04787799343422379
+       "roi_n": 145,
+       "roi": -0.054444352100194666
       }
      }
     },
     {
      "label": "M+B",
-     "n": 27,
+     "n": 34,
      "n_src": 2,
      "win": 17,
-     "loss": 8,
+     "loss": 9,
      "push": 0,
      "void": 0,
-     "pending": 2,
+     "pending": 8,
      "legs": {
       "M": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 25,
-       "roi": 0.1674439369708952
+       "roi_n": 26,
+       "roi": 0.12254224708739923
       },
       "B": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 25,
-       "roi": 0.16540043957973208
+       "roi_n": 26,
+       "roi": 0.12057734574974238
       }
      }
     },
@@ -402,58 +402,58 @@
     },
     {
      "label": "A",
-     "n": 6448,
+     "n": 7208,
      "n_src": 1,
-     "win": 2716,
-     "loss": 3395,
+     "win": 2748,
+     "loss": 3484,
      "push": 0,
-     "void": 24,
-     "pending": 313,
+     "void": 26,
+     "pending": 950,
      "legs": {
       "A": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 6111,
-       "roi": -0.11099422261635405
+       "roi_n": 6232,
+       "roi": -0.11817611338530289
       }
      }
     },
     {
      "label": "B",
-     "n": 2717,
+     "n": 3152,
      "n_src": 1,
-     "win": 1063,
-     "loss": 1513,
+     "win": 1088,
+     "loss": 1566,
      "push": 0,
      "void": 13,
-     "pending": 128,
+     "pending": 485,
      "legs": {
       "B": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 2576,
-       "roi": -0.12352344543776718
+       "roi_n": 2654,
+       "roi": -0.1264985199699347
       }
      }
     },
     {
      "label": "M",
-     "n": 417,
+     "n": 365,
      "n_src": 1,
-     "win": 192,
+     "win": 199,
      "loss": 107,
      "push": 0,
      "void": 6,
-     "pending": 112,
+     "pending": 53,
      "legs": {
       "M": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 299,
-       "roi": 0.09148997094536629
+       "roi_n": 306,
+       "roi": 0.10545672375488604
       }
      }
     },
@@ -480,18 +480,18 @@
      "label": "T",
      "n": 33,
      "n_src": 1,
-     "win": 18,
+     "win": 19,
      "loss": 14,
      "push": 0,
      "void": 0,
-     "pending": 1,
+     "pending": 0,
      "legs": {
       "T": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 32,
-       "roi": 0.08979723402174343
+       "roi_n": 33,
+       "roi": 0.11389294669418724
       }
      }
     }
@@ -893,24 +893,24 @@
      "n": 19,
      "n_src": 2,
      "win": 12,
-     "loss": 6,
+     "loss": 7,
      "push": 0,
      "void": 0,
-     "pending": 1,
+     "pending": 0,
      "legs": {
       "A": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 18,
-       "roi": 0.09626785614130072
+       "roi_n": 19,
+       "roi": 0.03856954792333753
       },
       "B": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 18,
-       "roi": 0.09626785614130072
+       "roi_n": 19,
+       "roi": 0.03856954792333753
       }
      }
     },
@@ -918,18 +918,18 @@
      "label": "A",
      "n": 713,
      "n_src": 1,
-     "win": 310,
-     "loss": 317,
+     "win": 333,
+     "loss": 351,
      "push": 0,
-     "void": 28,
-     "pending": 58,
+     "void": 29,
+     "pending": 0,
      "legs": {
       "A": {
        "clv_n": 0,
        "clv_mean": null,
        "clv_pos": null,
-       "roi_n": 627,
-       "roi": -0.08602970679861718
+       "roi_n": 684,
+       "roi": -0.102181338413899
       }
      }
     },
@@ -1060,6 +1060,6 @@
   "family": [],
   "any_pass": false
  },
- "built_utc": "2026-12-31T22:22:04Z",
+ "built_utc": "2027-01-01T19:13:25Z",
  "graded": true
 }
