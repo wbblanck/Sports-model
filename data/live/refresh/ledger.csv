@@ -764,3 +764,8 @@ run_utc,feed,status,seconds,note
 2027-01-02T04:44:50Z,dk_after_novig,empty,0.2,DraftKings not downloaded again: the Novig run saved no books
 2027-01-02T04:44:50Z,td_prices,ok,2.3,
 2027-01-02T04:44:50Z,engine_preview,ok,80.2,
+2027-01-02T04:47:20Z,agreement,ok,19.6,
+2027-01-02T04:47:20Z,model_pairs,ok,28.2,
+2027-01-02T04:47:20Z,edge_forward,ok,32.1,
+2027-01-02T04:47:20Z,td_forward,ok,2.4,
+2027-01-02T04:47:20Z,crowd_forward,ok,32.1,
