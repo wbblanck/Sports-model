@@ -1,0 +1,450 @@
+{
+ "seasons": [
+  2024,
+  2025
+ ],
+ "chart": {
+  "pass_cmp": [
+   [
+    "TabFM",
+    "blend_rxe3"
+   ],
+   [
+    "TabFM",
+    "c1"
+   ],
+   [
+    "TabFM",
+    "c2"
+   ],
+   [
+    "TabFM",
+    "oa"
+   ],
+   [
+    "player_sim",
+    "tabpfn_v2"
+   ]
+  ],
+  "pass_td": [
+   [
+    "B-1.2 + game forecasts",
+    "stack_v2"
+   ],
+   [
+    "bayes_od_v1",
+    "stack_v2"
+   ],
+   [
+    "stack_v2",
+    "xgb_v2"
+   ],
+   [
+    "stack_v2",
+    "xgb_v3_huber"
+   ],
+   [
+    "blend_rxe3",
+    "stack_v2"
+   ]
+  ],
+  "rec": [
+   [
+    "elo_v1",
+    "recalibrated projection"
+   ],
+   [
+    "P1 projection",
+    "tabpfn_v2"
+   ],
+   [
+    "props mix",
+    "tabpfn_v2"
+   ],
+   [
+    "P1 projection",
+    "c3"
+   ],
+   [
+    "P1 projection",
+    "tft_v1"
+   ]
+  ],
+  "rec_yds": [
+   [
+    "mkt",
+    "props mix"
+   ],
+   [
+    "c2",
+    "props mix"
+   ],
+   [
+    "bias2",
+    "props mix"
+   ],
+   [
+    "oa",
+    "props mix"
+   ],
+   [
+    "oa_mkt",
+    "props mix"
+   ]
+  ],
+  "rush_att": [
+   [
+    "bayes_od_v1",
+    "props mix"
+   ],
+   [
+    "props mix",
+    "recalibrated projection"
+   ],
+   [
+    "TabFM",
+    "player_sim_recalibrated"
+   ],
+   [
+    "bayes_od_v1",
+    "xgb_v3_deep"
+   ],
+   [
+    "game_sim_props",
+    "player_sim_recalibrated"
+   ]
+  ],
+  "rush_yds": [
+   [
+    "A-1.0",
+    "player_sim"
+   ],
+   [
+    "CatBoost",
+    "player_sim"
+   ],
+   [
+    "constant_v1",
+    "player_sim"
+   ],
+   [
+    "game_sim_props",
+    "player_sim"
+   ],
+   [
+    "TabFM",
+    "player_sim_recalibrated"
+   ]
+  ],
+  "tds": [
+   [
+    "B-1.2 + game forecasts",
+    "oa"
+   ],
+   [
+    "B-1.2 + game forecasts",
+    "ridge_v3"
+   ],
+   [
+    "B-1.2 + game forecasts",
+    "mkt"
+   ],
+   [
+    "B-1.2 + game forecasts",
+    "oa_mkt"
+   ],
+   [
+    "B-1.2 + game forecasts",
+    "ridge_v3_int"
+   ]
+  ]
+ },
+ "cols": [
+  "week",
+  "game_id",
+  "player_id",
+  "player",
+  "prop",
+  "side",
+  "line",
+  "venue",
+  "be",
+  "y",
+  "result",
+  "profit",
+  "pairs",
+  "team"
+ ],
+ "picks": [
+[6, "2024_06_IND_TEN", "00-0026158", "Joe Flacco", "pass_td", "over", 1.5, "BetMGM", 0.41667, 2.0, "win", 1.4, [2, 3, 4, 5], "IND"],
+[6, "2024_06_LAC_DEN", "00-0039732", "Bo Nix", "pass_td", "over", 0.5, "BetMGM", 0.41667, 2.0, "win", 1.4, [1, 2, 3, 4, 5], "DEN"],
+[8, "2024_08_NYG_PIT", "00-0035710", "Daniel Jones", "pass_td", "over", 0.5, "BetMGM", 0.37736, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "NYG"],
+[11, "2024_11_GB_CHI", "00-0036264", "Jordan Love", "pass_td", "over", 1.5, "BetMGM", 0.4, 1.0, "loss", -1.0, [1, 2, 3, 4, 5], "GB"],
+[14, "2024_14_CHI_SF", "00-0039918", "Caleb Williams", "pass_td", "under", 1.5, "BetMGM", 0.52381, 2.0, "loss", -1.0, [1, 2, 3, 4, 5], "CHI"],
+[15, "2024_15_BAL_NYG", "00-0034796", "Lamar Jackson", "pass_td", "over", 1.5, "BetRivers", 0.54128, 5.0, "win", 0.847458, [1, 3, 4, 5], "BAL"],
+[15, "2024_15_BAL_NYG", "00-0039064", "Zay Flowers", "rec", "under", 4.5, "BetRivers", 0.51691, 6.0, "loss", -1.0, [1, 2, 4, 5], "BAL"],
+[15, "2024_15_BUF_DET", "00-0039139", "Jahmyr Gibbs", "rec", "under", 2.5, "BetRivers", 0.4386, 5.0, "loss", -1.0, [1, 2, 4, 5], "DET"],
+[15, "2024_15_CHI_MIN", "00-0034869", "Sam Darnold", "pass_td", "under", 1.5, "DraftKings", 0.4, 1.0, "win", 1.5, [1, 2, 3, 4, 5], "MIN"],
+[15, "2024_15_DAL_CAR", "00-0036555", "Chuba Hubbard", "rec", "under", 2.5, "DraftKings", 0.47619, 4.0, "loss", -1.0, [1, 2, 4, 5], "CAR"],
+[15, "2024_15_GB_SEA", "00-0030565", "Geno Smith", "pass_cmp", "under", 23.5, "BetRivers", 0.5, 15.0, "win", 1.0, [1, 2, 3, 4, 5], "SEA"],
+[15, "2024_15_KC_CLE", "00-0030506", "Travis Kelce", "rec", "under", 5.5, "BetRivers", 0.4717, 4.0, "win", 1.12, [1], "KC"],
+[15, "2024_15_LA_SF", "00-0026498", "Matthew Stafford", "pass_td", "under", 1.5, "DraftKings", 0.45455, 0.0, "win", 1.2, [1, 2, 3, 4, 5], "LA"],
+[15, "2024_15_MIA_HOU", "00-0039040", "De'Von Achane", "rec", "under", 4.5, "BetRivers", 0.45455, 7.0, "loss", -1.0, [1, 2, 4, 5], "MIA"],
+[15, "2024_15_MIA_HOU", "00-0033040", "Tyreek Hill", "rec", "under", 5.5, "DraftKings", 0.47619, 2.0, "win", 1.1, [1, 2, 4, 5], "MIA"],
+[15, "2024_15_NYJ_JAX", "00-0036973", "Travis Etienne", "rec", "over", 2.5, "BetRivers", 0.40816, 4.0, "win", 1.45, [1, 2, 4], "JAX"],
+[15, "2024_15_PIT_PHI", "00-0036893", "Najee Harris", "rush_att", "under", 14.5, "BetRivers", 0.5, 6.0, "win", 1.0, [3, 5], "PIT"],
+[3, "2025_03_DAL_CHI", "00-0033077", "Dak Prescott", "pass_td", "over", 1.5, "BetMGM", 0.41667, 1.0, "loss", -1.0, [1, 2, 3, 4, 5], "DAL"],
+[3, "2025_03_LV_WAS", "00-0030565", "Geno Smith", "pass_td", "under", 1.5, "BetMGM", 0.40816, 3.0, "loss", -1.0, [1, 2, 3, 4, 5], "LV"],
+[4, "2025_04_LAC_NYG", "00-0036355", "Justin Herbert", "pass_td", "over", 1.5, "BetMGM", 0.42553, 1.0, "loss", -1.0, [1, 2, 3, 4, 5], "LAC"],
+[4, "2025_04_WAS_ATL", "00-0032268", "Marcus Mariota", "pass_td", "under", 1.5, "BetMGM", 0.56522, 2.0, "loss", -1.0, [2, 3, 4, 5], "WAS"],
+[5, "2025_05_NE_BUF", "00-0034857", "Josh Allen", "pass_td", "over", 1.5, "BetMGM", 0.4878, 2.0, "win", 1.05, [1, 2, 3, 4, 5], "BUF"],
+[6, "2025_06_ARI_IND", "00-0037744", "Trey McBride", "rec", "under", 6.5, "DraftKings", 0.52381, 8.0, "loss", -1.0, [1, 2, 4, 5], "ARI"],
+[6, "2025_06_BUF_ATL", "00-0039394", "Casey Washington", "rec", "under", 2.5, "ESPN BET", 0.5122, 0.0, "win", 0.952381, [1, 2, 4, 5], "ATL"],
+[6, "2025_06_DAL_CAR", "00-0036997", "Javonte Williams", "rec", "under", 2.5, "FanDuel", 0.4386, 5.0, "loss", -1.0, [1, 3], "DAL"],
+[6, "2025_06_DET_KC", "00-0038104", "Tyquan Thornton", "rec", "over", 1.5, "BetRivers", 0.56897, 0.0, "loss", -1.0, [2, 4, 5], "KC"],
+[6, "2025_06_LAC_MIA", "00-0040189", "Oronde Gadsden II", "rec", "under", 2.5, "ESPN BET", 0.4878, 7.0, "loss", -1.0, [1, 2, 3, 4, 5], "LAC"],
+[6, "2025_06_LAC_MIA", "00-0036212", "Tua Tagovailoa", "pass_cmp", "under", 22.5, "DraftKings", 0.5, 21.0, "win", 1.0, [1, 2, 3, 4, 5], "MIA"],
+[6, "2025_06_LA_BAL", "00-0031381", "Davante Adams", "rec", "over", 4.5, "BetRivers", 0.5283, 4.0, "loss", -1.0, [2, 4, 5], "LA"],
+[6, "2025_06_SEA_JAX", "00-0036971", "Trevor Lawrence", "pass_td", "under", 1.5, "BetMGM", 0.41667, 2.0, "loss", -1.0, [1, 2, 3, 4, 5], "JAX"],
+[7, "2025_07_ATL_SF", "00-0033280", "Christian McCaffrey", "rec", "under", 5.5, "BetRivers", 0.5, 7.0, "loss", -1.0, [3], "SF"],
+[7, "2025_07_CAR_NYJ", "00-0033943", "Josh Reynolds", "rec", "under", 2.5, "FanDuel", 0.4717, 3.0, "loss", -1.0, [1, 2, 4, 5], "NYJ"],
+[7, "2025_07_GB_ARI", "00-0040667", "Matthew Golden", "rec", "under", 3.5, "BetRivers", 0.56522, 4.0, "loss", -1.0, [1, 2, 3, 4, 5], "GB"],
+[7, "2025_07_HOU_SEA", "00-0038543", "Jaxon Smith-Njigba", "rec", "under", 6.5, "BetRivers", 0.50739, 8.0, "loss", -1.0, [1, 2, 3, 4, 5], "SEA"],
+[7, "2025_07_IND_LAC", "00-0038544", "Quentin Johnston", "rec", "over", 4.5, "ESPN BET", 0.5122, 2.0, "loss", -1.0, [4, 5], "LAC"],
+[7, "2025_07_LV_KC", "00-0040122", "Ashton Jeanty", "rec", "under", 3.5, "BetRivers", 0.51456, 1.0, "win", 0.943396, [1, 2, 3, 4, 5], "LV"],
+[7, "2025_07_LV_KC", "00-0030565", "Geno Smith", "pass_td", "over", 0.5, "BetMGM", 0.37736, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "LV"],
+[7, "2025_07_LV_KC", "00-0038563", "Tre Tucker", "rec", "under", 4.5, "DraftKings", 0.45249, 5.0, "loss", -1.0, [1, 2, 4, 5], "LV"],
+[7, "2025_07_NO_CHI", "00-0036040", "Juwan Johnson", "rec", "over", 3.5, "DraftKings", 0.45872, 5.0, "win", 1.18, [2], "NO"],
+[7, "2025_07_NO_CHI", "00-0035208", "Olamide Zaccheaus", "rec", "under", 2.5, "ESPN BET", 0.42553, 2.0, "win", 1.35, [1, 5], "CHI"],
+[7, "2025_07_PIT_CIN", "00-0035640", "DK Metcalf", "rec", "under", 4.5, "DraftKings", 0.49261, 3.0, "win", 1.03, [1, 2, 4, 5], "PIT"],
+[7, "2025_07_TB_DET", "00-0037256", "Rachaad White", "rec", "under", 3.5, "DraftKings", 0.48077, 4.0, "loss", -1.0, [1, 2, 4, 5], "TB"],
+[7, "2025_07_WAS_DAL", "00-0033077", "Dak Prescott", "pass_cmp", "under", 24.5, "DraftKings", 0.4902, 21.0, "win", 1.04, [1, 2, 3, 4, 5], "DAL"],
+[7, "2025_07_WAS_DAL", "00-0037247", "George Pickens", "rec", "over", 4.5, "FanDuel", 0.4386, 4.0, "loss", -1.0, [1, 2, 3, 4, 5], "DAL"],
+[8, "2025_08_CLE_NE", "00-0036407", "Jerry Jeudy", "rec", "under", 3.5, "FanDuel", 0.45045, 0.0, "win", 1.22, [1, 5], "CLE"],
+[8, "2025_08_DAL_DEN", "00-0040730", "RJ Harvey", "rec", "over", 2.5, "ESPN BET", 0.41667, 1.0, "loss", -1.0, [4], "DEN"],
+[8, "2025_08_GB_PIT", "00-0023459", "Aaron Rodgers", "pass_td", "over", 1.5, "BetMGM", 0.4878, 2.0, "win", 1.05, [1, 2, 5], "PIT"],
+[8, "2025_08_GB_PIT", "00-0036264", "Jordan Love", "pass_td", "under", 1.5, "DraftKings", 0.5098, 3.0, "loss", -1.0, [2, 3, 4, 5], "GB"],
+[8, "2025_08_NYG_PHI", "00-0036389", "Jalen Hurts", "pass_cmp", "over", 18.5, "DraftKings", 0.5, 15.0, "loss", -1.0, [5], "PHI"],
+[8, "2025_08_TEN_IND", "00-0037664", "Alec Pierce", "rec", "over", 2.5, "FanDuel", 0.4902, 2.0, "loss", -1.0, [2, 3, 4, 5], "IND"],
+[8, "2025_08_TEN_IND", "00-0038997", "Josh Downs", "rec", "over", 3.5, "BetMGM", 0.54545, 3.0, "loss", -1.0, [1], "IND"],
+[8, "2025_08_TEN_IND", "00-0035261", "Tony Pollard", "rec", "under", 2.5, "BetMGM", 0.58333, 1.0, "win", 0.714286, [3], "TEN"],
+[8, "2025_08_WAS_KC", "00-0039894", "Xavier Worthy", "rec", "under", 3.5, "BetRivers", 0.44843, 5.0, "loss", -1.0, [1, 2, 3, 4, 5], "KC"],
+[9, "2025_09_ATL_NE", "00-0033090", "Hunter Henry", "rec", "under", 3.5, "DraftKings", 0.58333, 4.0, "loss", -1.0, [1], "NE"],
+[9, "2025_09_ATL_NE", "00-0038608", "Kayshon Boutte", "rec", "under", 2.5, "DraftKings", 0.47619, 0.0, "win", 1.1, [1], "NE"],
+[9, "2025_09_ATL_NE", "00-0031588", "Stefon Diggs", "rec", "under", 4.5, "DraftKings", 0.47619, 3.0, "win", 1.1, [1], "NE"],
+[9, "2025_09_CAR_GB", "00-0036264", "Jordan Love", "pass_cmp", "under", 20.5, "BetRivers", 0.53052, 26.0, "loss", -1.0, [1, 2, 3, 4, 5], "GB"],
+[9, "2025_09_CHI_CIN", "00-0038597", "Chase Brown", "rec", "over", 2.5, "BetMGM", 0.5, 8.0, "win", 1.0, [1, 5], "CIN"],
+[9, "2025_09_CHI_CIN", "00-0036900", "Ja'Marr Chase", "rec", "under", 8.5, "BetMGM", 0.47619, 6.0, "win", 1.1, [1, 2, 3, 4, 5], "CIN"],
+[9, "2025_09_CHI_CIN", "00-0026158", "Joe Flacco", "pass_cmp", "under", 22.5, "DraftKings", 0.4902, 31.0, "loss", -1.0, [1, 2, 3, 4, 5], "CIN"],
+[9, "2025_09_CHI_CIN", "00-0035644", "Noah Fant", "rec", "under", 2.5, "BetRivers", 0.4717, 2.0, "win", 1.12, [3], "CIN"],
+[9, "2025_09_JAX_LV", "00-0039893", "Brian Thomas Jr.", "rec", "under", 5.5, "BetRivers", 0.54128, 3.0, "win", 0.847458, [1, 2, 3, 4, 5], "JAX"],
+[9, "2025_09_JAX_LV", "00-0038606", "Parker Washington", "rec", "under", 3.5, "BetRivers", 0.49505, 8.0, "loss", -1.0, [1, 2, 4, 5], "JAX"],
+[9, "2025_09_JAX_LV", "00-0038563", "Tre Tucker", "rec", "under", 3.5, "FanDuel", 0.5283, 3.0, "win", 0.892857, [1, 3], "LV"],
+[9, "2025_09_LAC_TEN", "00-0040170", "Elic Ayomanor", "rec", "under", 3.5, "BetRivers", 0.54128, 3.0, "win", 0.847458, [1, 2, 3, 4, 5], "TEN"],
+[9, "2025_09_LAC_TEN", "00-0040189", "Oronde Gadsden II", "rec", "under", 4.5, "DraftKings", 0.54128, 5.0, "loss", -1.0, [1], "LAC"],
+[9, "2025_09_NO_LA", "00-0037840", "Kyren Williams", "rec", "over", 2.5, "BetRivers", 0.44444, 0.0, "loss", -1.0, [2, 4, 5], "LA"],
+[10, "2025_10_BUF_MIA", "00-0034857", "Josh Allen", "pass_td", "over", 1.5, "BetMGM", 0.4878, 2.0, "win", 1.05, [1, 2, 3, 4, 5], "BUF"],
+[10, "2025_10_CLE_NYJ", "00-0039798", "Isaiah Davis", "rec", "under", 1.5, "BetMGM", 0.45455, 1.0, "win", 1.2, [1, 4], "NYJ"],
+[10, "2025_10_JAX_HOU", "00-0036973", "Travis Etienne", "rush_att", "under", 14.5, "FanDuel", 0.51923, 16.0, "loss", -1.0, [1, 2, 4, 5], "JAX"],
+[10, "2025_10_NE_TB", "00-0033090", "Hunter Henry", "rec", "under", 3.5, "FanDuel", 0.51923, 1.0, "win", 0.925926, [1, 2, 3, 4, 5], "NE"],
+[10, "2025_10_NE_TB", "00-0040237", "Tez Johnson", "rec", "under", 3.5, "ESPN BET", 0.45455, 4.0, "loss", -1.0, [1, 2, 3, 4, 5], "TB"],
+[10, "2025_10_PHI_GB", "00-0036912", "DeVonta Smith", "rec", "under", 4.5, "BetRivers", 0.48077, 4.0, "win", 1.08, [3], "PHI"],
+[10, "2025_10_PIT_LAC", "00-0037837", "Calvin Austin III", "rec", "under", 2.5, "DraftKings", 0.42918, 2.0, "win", 1.33, [1, 2, 4, 5], "PIT"],
+[10, "2025_10_PIT_LAC", "00-0035640", "DK Metcalf", "rec", "under", 3.5, "DraftKings", 0.45662, 3.0, "win", 1.19, [1, 5], "PIT"],
+[10, "2025_10_PIT_LAC", "00-0037228", "Jaylen Warren", "rec", "under", 2.5, "BetRivers", 0.48077, 2.0, "win", 1.08, [1, 2, 4, 5], "PIT"],
+[11, "2025_11_CAR_ATL", "00-0039150", "Bryce Young", "pass_td", "under", 1.5, "BetRivers", 0.4386, 3.0, "loss", -1.0, [1, 2, 3, 4, 5], "CAR"],
+[11, "2025_11_CAR_ATL", "00-0036970", "Kyle Pitts", "rec", "under", 4.5, "FanDuel", 0.52381, 2.0, "win", 0.909091, [1, 2, 3, 4, 5], "ATL"],
+[11, "2025_11_CHI_MIN", "00-0034827", "DJ Moore", "rec", "over", 3.5, "DraftKings", 0.46729, 1.0, "loss", -1.0, [2, 4, 5], "CHI"],
+[11, "2025_11_CHI_MIN", "00-0039923", "J.J. McCarthy", "pass_td", "under", 1.5, "FanDuel", 0.45455, 1.0, "win", 1.2, [1, 2, 3, 4, 5], "MIN"],
+[11, "2025_11_DAL_LV", "00-0039338", "Brock Bowers", "rec", "under", 6.5, "BetMGM", 0.5, 7.0, "loss", -1.0, [1, 2, 3, 4, 5], "LV"],
+[11, "2025_11_DAL_LV", "00-0033077", "Dak Prescott", "pass_cmp", "under", 23.5, "BetMGM", 0.46512, 25.0, "loss", -1.0, [1, 2, 3, 4, 5], "DAL"],
+[11, "2025_11_DET_PHI", "00-0039139", "Jahmyr Gibbs", "rec", "under", 3.5, "BetRivers", 0.57627, 5.0, "loss", -1.0, [1, 2, 4, 5], "DET"],
+[11, "2025_11_GB_NYG", "00-0038124", "Christian Watson", "rec", "under", 2.5, "DraftKings", 0.5122, 4.0, "loss", -1.0, [1, 5], "GB"],
+[11, "2025_11_HOU_TEN", "00-0040170", "Elic Ayomanor", "rec", "over", 2.5, "ESPN BET", 0.43478, 2.0, "loss", -1.0, [2, 4, 5], "TEN"],
+[11, "2025_11_NYJ_NE", "00-0039851", "Drake Maye", "pass_td", "over", 1.5, "BetMGM", 0.47619, 1.0, "loss", -1.0, [3, 4, 5], "NE"],
+[11, "2025_11_NYJ_NE", "00-0039798", "Isaiah Davis", "rec", "under", 2.5, "ESPN BET", 0.6, 0.0, "win", 0.666667, [1, 2, 3, 4, 5], "NYJ"],
+[11, "2025_11_SEA_LA", "00-0033110", "Tyler Higbee", "rec", "under", 2.5, "DraftKings", 0.44053, 1.0, "win", 1.27, [1, 2, 4, 5], "LA"],
+[12, "2025_12_BUF_HOU", "00-0040130", "Jayden Higgins", "rec", "under", 2.5, "BetMGM", 0.47619, 4.0, "loss", -1.0, [1, 2, 3, 4, 5], "HOU"],
+[12, "2025_12_CAR_SF", "00-0036259", "Jauan Jennings", "rec", "under", 3.5, "BetMGM", 0.40816, 5.0, "loss", -1.0, [1, 2, 4, 5], "SF"],
+[12, "2025_12_CAR_SF", "00-0040124", "Tetairoa McMillan", "rec", "under", 5.5, "ESPN BET", 0.55556, 2.0, "win", 0.8, [1, 3], "CAR"],
+[12, "2025_12_IND_KC", "00-0038997", "Josh Downs", "rec", "under", 3.5, "BetRivers", 0.5, 2.0, "win", 1.0, [3], "IND"],
+[12, "2025_12_IND_KC", "00-0039067", "Rashee Rice", "rec", "under", 6.5, "BetRivers", 0.4717, 8.0, "loss", -1.0, [1, 2, 4, 5], "KC"],
+[12, "2025_12_IND_KC", "00-0040128", "Tyler Warren", "rec", "under", 4.5, "BetRivers", 0.45872, 5.0, "loss", -1.0, [1, 3], "IND"],
+[12, "2025_12_JAX_ARI", "00-0034960", "Jakobi Meyers", "rec", "under", 4.5, "BetRivers", 0.48077, 4.0, "win", 1.08, [1, 2, 3, 4, 5], "JAX"],
+[12, "2025_12_MIN_GB", "00-0038393", "Dontayvion Wicks", "rec", "under", 2.5, "ESPN BET", 0.47619, 2.0, "win", 1.1, [1, 2, 3, 4, 5], "GB"],
+[12, "2025_12_NE_CIN", "00-0038619", "Andrei Iosivas", "rec", "under", 3.5, "DraftKings", 0.55752, 4.0, "loss", -1.0, [1, 2, 4, 5], "CIN"],
+[12, "2025_12_PIT_CHI", "00-0037837", "Calvin Austin III", "rec", "over", 1.5, "ESPN BET", 0.47619, 4.0, "win", 1.1, [1, 2, 4, 5], "PIT"],
+[13, "2025_13_ARI_TB", "00-0040237", "Tez Johnson", "rec", "over", 2.5, "FanDuel", 0.48544, 1.0, "loss", -1.0, [3], "TB"],
+[13, "2025_13_ATL_NYJ", "00-0038542", "Bijan Robinson", "rec", "under", 3.5, "ESPN BET", 0.43478, 5.0, "loss", -1.0, [1, 2, 3, 4, 5], "ATL"],
+[13, "2025_13_CHI_PHI", "00-0036389", "Jalen Hurts", "pass_td", "over", 1.5, "BetMGM", 0.44444, 2.0, "win", 1.25, [1, 3, 4], "PHI"],
+[13, "2025_13_CIN_BAL", "00-0030564", "DeAndre Hopkins", "rec", "over", 1.5, "BetRivers", 0.43478, 2.0, "win", 1.3, [1, 2, 4, 5], "BAL"],
+[13, "2025_13_DEN_WAS", "00-0032268", "Marcus Mariota", "pass_cmp", "under", 18.5, "ESPN BET", 0.4878, 28.0, "loss", -1.0, [1, 2, 3, 4], "WAS"],
+[13, "2025_13_DEN_WAS", "00-0040730", "RJ Harvey", "rush_att", "under", 13.5, "BetMGM", 0.4878, 13.0, "win", 1.05, [1, 2, 3, 4, 5], "DEN"],
+[13, "2025_13_GB_DET", "00-0038124", "Christian Watson", "rec", "under", 3.5, "ESPN BET", 0.4878, 4.0, "loss", -1.0, [1, 2, 3, 4, 5], "GB"],
+[13, "2025_13_GB_DET", "00-0035700", "Josh Jacobs", "rec", "under", 2.5, "DraftKings", 0.52381, 1.0, "win", 0.909091, [1, 5], "GB"],
+[13, "2025_13_GB_DET", "00-0037816", "Romeo Doubs", "rec", "under", 3.5, "ESPN BET", 0.42553, 4.0, "loss", -1.0, [1, 2, 3, 4, 5], "GB"],
+[13, "2025_13_HOU_IND", "00-0034775", "Christian Kirk", "rec", "over", 2.5, "BetRivers", 0.4, 0.0, "loss", -1.0, [1, 2, 4], "HOU"],
+[13, "2025_13_KC_DAL", "00-0033077", "Dak Prescott", "pass_td", "over", 1.5, "BetMGM", 0.44444, 2.0, "win", 1.25, [1, 2, 3, 4, 5], "DAL"],
+[13, "2025_13_KC_DAL", "00-0037247", "George Pickens", "rec", "under", 5.5, "ESPN BET", 0.5122, 6.0, "loss", -1.0, [3], "DAL"],
+[13, "2025_13_LV_LAC", "00-0036355", "Justin Herbert", "pass_td", "under", 1.5, "DraftKings", 0.4902, 2.0, "loss", -1.0, [1, 2, 3, 4, 5], "LAC"],
+[13, "2025_13_LV_LAC", "00-0032211", "Tyler Lockett", "rec", "under", 2.5, "BetRivers", 0.46296, 1.0, "win", 1.16, [1, 2, 4, 5], "LV"],
+[13, "2025_13_NYG_NE", "00-0033555", "Mack Hollins", "rec", "under", 2.5, "ESPN BET", 0.46512, 3.0, "loss", -1.0, [1], "NE"],
+[13, "2025_13_NYG_NE", "00-0039847", "Theo Johnson", "rec", "under", 3.5, "BetMGM", 0.5122, 3.0, "win", 0.952381, [1, 2, 3, 4, 5], "NYG"],
+[13, "2025_13_SF_CLE", "00-0037834", "Brock Purdy", "pass_td", "over", 1.5, "DraftKings", 0.37736, 1.0, "loss", -1.0, [1, 2, 3, 4, 5], "SF"],
+[14, "2025_14_HOU_KC", "00-0039163", "C.J. Stroud", "pass_td", "under", 1.5, "FanDuel", 0.63504, 1.0, "win", 0.574713, [1, 2, 3, 4, 5], "HOU"],
+[14, "2025_14_NO_TB", "00-0034855", "Baker Mayfield", "pass_td", "over", 1.5, "BetMGM", 0.43478, 1.0, "loss", -1.0, [1, 2, 3, 4, 5], "TB"],
+[15, "2025_15_BUF_NE", "00-0034857", "Josh Allen", "pass_td", "over", 1.5, "FanDuel", 0.46296, 3.0, "win", 1.16, [2, 3, 4, 5], "BUF"],
+[15, "2025_15_LV_PHI", "00-0038563", "Tre Tucker", "rec", "under", 2.5, "FanDuel", 0.45455, 0.0, "win", 1.2, [1], "LV"],
+[15, "2025_15_TEN_SF", "00-0040705", "Chimere Dike", "rec", "under", 3.5, "DraftKings", 0.46512, 4.0, "loss", -1.0, [1, 2, 4, 5], "TEN"],
+[15, "2025_15_TEN_SF", "00-0039032", "Tyjae Spears", "rec", "under", 3.5, "DraftKings", 0.54751, 2.0, "win", 0.826446, [1], "TEN"],
+[15, "2025_15_TEN_SF", "00-0036415", "Van Jefferson", "rec", "under", 2.5, "FanDuel", 0.59677, 1.0, "win", 0.675676, [1, 4, 5], "TEN"],
+[16, "2025_16_GB_CHI", "00-0038124", "Christian Watson", "rec", "under", 3.5, "BetMGM", 0.52381, 2.0, "win", 0.909091, [1, 2, 3, 4, 5], "GB"],
+[16, "2025_16_JAX_DEN", "00-0039732", "Bo Nix", "pass_td", "under", 1.5, "BetMGM", 0.45455, 1.0, "win", 1.2, [1, 2, 3, 4, 5], "DEN"],
+[16, "2025_16_PHI_WAS", "00-0036389", "Jalen Hurts", "rush_att", "under", 7.5, "FanDuel", 0.51923, 7.0, "win", 0.925926, [1, 2, 3, 4, 5], "PHI"],
+[17, "2025_17_DAL_WAS", "00-0033077", "Dak Prescott", "pass_td", "under", 2.5, "BetMGM", 0.61538, 2.0, "win", 0.625, [1, 2, 3, 4, 5], "DAL"],
+[17, "2025_17_NE_NYJ", "00-0040398", "Brady Cook", "pass_td", "over", 0.5, "BetMGM", 0.38462, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "NYJ"],
+[18, "2025_18_CLE_CIN", "00-0040668", "Shedeur Sanders", "pass_cmp", "under", 18.5, "DraftKings", 0.49505, 11.0, "win", 1.02, [1, 2, 3, 4], "CLE"],
+[18, "2025_18_DET_CHI", "00-0039918", "Caleb Williams", "pass_td", "over", 1.5, "BetMGM", 0.40816, 2.0, "win", 1.45, [2, 3, 4, 5], "CHI"],
+[18, "2025_18_SEA_SF", "00-0037834", "Brock Purdy", "pass_td", "under", 1.5, "DraftKings", 0.45662, 0.0, "win", 1.19, [1, 2, 3, 4, 5], "SF"],
+[18, "2025_18_SEA_SF", "00-0034869", "Sam Darnold", "pass_td", "under", 1.5, "DraftKings", 0.46948, 0.0, "win", 1.13, [1, 2, 3, 4, 5], "SEA"],
+[6, "2025_06_ARI_IND", "00-0037664", "Alec Pierce", "tds", "over", 0.5, "DraftKings", 0.2381, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "IND"],
+[6, "2025_06_ARI_IND", "00-0032104", "Ameer Abdullah", "tds", "over", 0.5, "BetMGM", 0.04762, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "IND"],
+[6, "2025_06_ARI_IND", "00-0035500", "Greg Dortch", "tds", "over", 0.5, "DraftKings", 0.10526, 1.0, "win", 8.5, [1, 2, 3, 4, 5], "ARI"],
+[6, "2025_06_ARI_IND", "00-0038559", "Michael Wilson", "tds", "over", 0.5, "DraftKings", 0.15385, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "ARI"],
+[6, "2025_06_ARI_IND", "00-0037744", "Trey McBride", "tds", "over", 0.5, "FanDuel", 0.28571, 1.0, "win", 2.5, [1, 2, 3, 4, 5], "ARI"],
+[6, "2025_06_DEN_NYJ", "00-0033881", "Evan Engram", "tds", "over", 0.5, "BetMGM", 0.23529, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "DEN"],
+[6, "2025_06_LA_BAL", "00-0034975", "Justice Hill", "tds", "over", 0.5, "DraftKings", 0.13333, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "BAL"],
+[6, "2025_06_LA_BAL", "00-0038454", "Keaton Mitchell", "tds", "over", 0.5, "BetMGM", 0.05882, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "BAL"],
+[6, "2025_06_LA_BAL", "00-0034753", "Mark Andrews", "tds", "over", 0.5, "BetMGM", 0.2, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "BAL"],
+[6, "2025_06_LA_BAL", "00-0036550", "Rashod Bateman", "tds", "over", 0.5, "DraftKings", 0.18182, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "BAL"],
+[6, "2025_06_SEA_JAX", "00-0039793", "AJ Barner", "tds", "over", 0.5, "BetMGM", 0.2439, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "SEA"],
+[6, "2025_06_SEA_JAX", "00-0033908", "Cooper Kupp", "tds", "over", 0.5, "DraftKings", 0.23256, 1.0, "win", 3.3, [1, 2, 3, 4, 5], "SEA"],
+[6, "2025_06_SEA_JAX", "00-0038606", "Parker Washington", "tds", "over", 0.5, "FanDuel", 0.14286, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "JAX"],
+[6, "2025_06_SEA_JAX", "00-0040648", "Tory Horton", "tds", "over", 0.5, "FanDuel", 0.15385, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "SEA"],
+[6, "2025_06_SEA_JAX", "00-0036971", "Trevor Lawrence", "tds", "over", 0.5, "BetMGM", 0.21053, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "JAX"],
+[7, "2025_07_HOU_SEA", "00-0039793", "AJ Barner", "tds", "over", 0.5, "BetMGM", 0.21739, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "SEA"],
+[7, "2025_07_HOU_SEA", "00-0033908", "Cooper Kupp", "tds", "over", 0.5, "DraftKings", 0.25, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "SEA"],
+[7, "2025_07_HOU_SEA", "00-0038134", "Kenneth Walker III", "tds", "over", 0.5, "DraftKings", 0.35714, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "SEA"],
+[8, "2025_08_CHI_BAL", "00-0034975", "Justice Hill", "tds", "over", 0.5, "BetMGM", 0.13333, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "BAL"],
+[8, "2025_08_CHI_BAL", "00-0034753", "Mark Andrews", "tds", "over", 0.5, "FanDuel", 0.25, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "BAL"],
+[8, "2025_08_CHI_BAL", "00-0035208", "Olamide Zaccheaus", "tds", "over", 0.5, "BetMGM", 0.15385, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "CHI"],
+[8, "2025_08_CLE_NE", "00-0038621", "DeMario Douglas", "tds", "over", 0.5, "FanDuel", 0.14286, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "NE"],
+[8, "2025_08_CLE_NE", "00-0039851", "Drake Maye", "tds", "over", 0.5, "DraftKings", 0.22222, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "NE"],
+[8, "2025_08_CLE_NE", "00-0037267", "Jerome Ford", "tds", "over", 0.5, "BetMGM", 0.08333, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "CLE"],
+[8, "2025_08_CLE_NE", "00-0038608", "Kayshon Boutte", "tds", "over", 0.5, "DraftKings", 0.25974, 1.0, "win", 2.85, [1, 2, 3, 4, 5], "NE"],
+[8, "2025_08_CLE_NE", "00-0039757", "Terrell Jennings", "tds", "over", 0.5, "DraftKings", 0.07143, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "NE"],
+[8, "2025_08_DAL_DEN", "00-0039410", "Ryan Flournoy", "tds", "over", 0.5, "FanDuel", 0.09091, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "DAL"],
+[8, "2025_08_GB_PIT", "00-0038797", "Emanuel Wilson", "tds", "over", 0.5, "FanDuel", 0.125, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "GB"],
+[8, "2025_08_GB_PIT", "00-0036919", "Kenny Gainwell", "tds", "over", 0.5, "FanDuel", 0.17544, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "PIT"],
+[8, "2025_08_NYG_PHI", "00-0036912", "DeVonta Smith", "tds", "over", 0.5, "DraftKings", 0.35714, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "PHI"],
+[8, "2025_08_NYG_PHI", "00-0039384", "Tyrone Tracy Jr.", "tds", "over", 0.5, "DraftKings", 0.125, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "NYG"],
+[8, "2025_08_NYG_PHI", "00-0038117", "Wan'Dale Robinson", "tds", "over", 0.5, "DraftKings", 0.2, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "NYG"],
+[8, "2025_08_TEN_IND", "00-0037664", "Alec Pierce", "tds", "over", 0.5, "FanDuel", 0.2439, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "IND"],
+[8, "2025_08_TEN_IND", "00-0038997", "Josh Downs", "tds", "over", 0.5, "FanDuel", 0.2439, 1.0, "win", 3.1, [1, 2, 3, 4, 5], "IND"],
+[8, "2025_08_WAS_KC", "00-0040164", "Jaylin Lane", "tds", "over", 0.5, "FanDuel", 0.09524, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "WAS"],
+[8, "2025_08_WAS_KC", "00-0033857", "JuJu Smith-Schuster", "tds", "over", 0.5, "DraftKings", 0.13333, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "KC"],
+[8, "2025_08_WAS_KC", "00-0033923", "Kareem Hunt", "tds", "over", 0.5, "DraftKings", 0.22727, 2.0, "win", 3.4, [1, 2, 3, 4, 5], "KC"],
+[8, "2025_08_WAS_KC", "00-0033873", "Patrick Mahomes", "tds", "over", 0.5, "DraftKings", 0.20833, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "KC"],
+[9, "2025_09_BAL_MIA", "00-0034418", "Cedrick Wilson Jr.", "tds", "over", 0.5, "DraftKings", 0.07692, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "MIA"],
+[9, "2025_09_CAR_GB", "00-0036555", "Chuba Hubbard", "tds", "over", 0.5, "BetMGM", 0.16667, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "CAR"],
+[9, "2025_09_CAR_GB", "00-0040667", "Matthew Golden", "tds", "over", 0.5, "FanDuel", 0.28571, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "GB"],
+[9, "2025_09_CAR_GB", "00-0039342", "Xavier Legette", "tds", "over", 0.5, "FanDuel", 0.17857, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "CAR"],
+[9, "2025_09_CHI_CIN", "00-0038619", "Andrei Iosivas", "tds", "over", 0.5, "DraftKings", 0.15385, 1.0, "win", 5.5, [1, 2, 3, 4, 5], "CIN"],
+[9, "2025_09_CHI_CIN", "00-0034827", "DJ Moore", "tds", "over", 0.5, "BetMGM", 0.33333, 1.0, "win", 2.0, [1, 2, 3, 4, 5], "CHI"],
+[9, "2025_09_CHI_CIN", "00-0035644", "Noah Fant", "tds", "over", 0.5, "FanDuel", 0.21739, 1.0, "win", 3.6, [1, 3, 4], "CIN"],
+[9, "2025_09_JAX_LV", "00-0039066", "Michael Mayer", "tds", "over", 0.5, "BetMGM", 0.13333, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "LV"],
+[9, "2025_09_JAX_LV", "00-0036971", "Trevor Lawrence", "tds", "over", 0.5, "DraftKings", 0.19048, 2.0, "win", 4.25, [1, 2, 3, 4, 5], "JAX"],
+[9, "2025_09_JAX_LV", "00-0032211", "Tyler Lockett", "tds", "over", 0.5, "BetMGM", 0.07143, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "LV"],
+[9, "2025_09_LAC_TEN", "00-0040170", "Elic Ayomanor", "tds", "over", 0.5, "FanDuel", 0.19608, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "TEN"],
+[9, "2025_09_LAC_TEN", "00-0038544", "Quentin Johnston", "tds", "over", 0.5, "FanDuel", 0.30303, 1.0, "win", 2.3, [1, 2, 3, 4, 5], "LAC"],
+[9, "2025_09_LAC_TEN", "00-0040727", "Tre Harris", "tds", "over", 0.5, "DraftKings", 0.11111, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "LAC"],
+[9, "2025_09_MIN_DET", "00-0037291", "Jalen Nailor", "tds", "over", 0.5, "BetMGM", 0.11765, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "MIN"],
+[10, "2025_10_ARI_SEA", "00-0033908", "Cooper Kupp", "tds", "over", 0.5, "FanDuel", 0.2381, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "SEA"],
+[10, "2025_10_ARI_SEA", "00-0038134", "Kenneth Walker III", "tds", "over", 0.5, "FanDuel", 0.37037, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "SEA"],
+[10, "2025_10_ARI_SEA", "00-0036924", "Michael Carter", "tds", "over", 0.5, "FanDuel", 0.04348, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "ARI"],
+[10, "2025_10_BAL_MIN", "00-0039923", "J.J. McCarthy", "tds", "over", 0.5, "FanDuel", 0.17241, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "MIN"],
+[10, "2025_10_BAL_MIN", "00-0037291", "Jalen Nailor", "tds", "over", 0.5, "BetMGM", 0.16, 1.0, "win", 5.25, [1, 2, 3, 4, 5], "MIN"],
+[10, "2025_10_BAL_MIN", "00-0037525", "Jordan Mason", "tds", "over", 0.5, "FanDuel", 0.28571, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "MIN"],
+[10, "2025_10_BUF_MIA", "00-0036182", "Nick Westbrook-Ikhine", "tds", "over", 0.5, "BetMGM", 0.13333, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "MIA"],
+[10, "2025_10_CLE_NYJ", "00-0033885", "David Njoku", "tds", "over", 0.5, "DraftKings", 0.22727, 1.0, "win", 3.4, [5], "CLE"],
+[10, "2025_10_CLE_NYJ", "00-0040162", "Dylan Sampson", "tds", "over", 0.5, "BetMGM", 0.07692, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "CLE"],
+[10, "2025_10_CLE_NYJ", "00-0037740", "Garrett Wilson", "tds", "over", 0.5, "FanDuel", 0.29412, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "NYJ"],
+[10, "2025_10_CLE_NYJ", "00-0037267", "Jerome Ford", "tds", "over", 0.5, "BetMGM", 0.07692, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "CLE"],
+[10, "2025_10_CLE_NYJ", "00-0036427", "Tyler Johnson", "tds", "over", 0.5, "DraftKings", 0.10526, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "NYJ"],
+[10, "2025_10_JAX_HOU", "00-0034775", "Christian Kirk", "tds", "over", 0.5, "BetMGM", 0.18182, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "HOU"],
+[10, "2025_10_JAX_HOU", "00-0040130", "Jayden Higgins", "tds", "over", 0.5, "DraftKings", 0.08333, 1.0, "win", 11.0, [1, 2, 3, 4, 5], "HOU"],
+[10, "2025_10_JAX_HOU", "00-0040138", "Jaylin Noel", "tds", "over", 0.5, "DraftKings", 0.09091, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "HOU"],
+[10, "2025_10_JAX_HOU", "00-0038618", "Xavier Hutchinson", "tds", "over", 0.5, "FanDuel", 0.14286, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "HOU"],
+[10, "2025_10_NE_TB", "00-0039851", "Drake Maye", "tds", "over", 0.5, "BetMGM", 0.18182, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "NE"],
+[10, "2025_10_NE_TB", "00-0033555", "Mack Hollins", "tds", "over", 0.5, "BetMGM", 0.15385, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "NE"],
+[10, "2025_10_PHI_GB", "00-0038797", "Emanuel Wilson", "tds", "over", 0.5, "DraftKings", 0.17391, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "GB"],
+[10, "2025_10_PIT_LAC", "00-0036755", "Jaret Patterson", "tds", "over", 0.5, "BetMGM", 0.09524, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "LAC"],
+[10, "2025_10_PIT_LAC", "00-0036355", "Justin Herbert", "tds", "over", 0.5, "BetMGM", 0.16667, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "LAC"],
+[10, "2025_10_PIT_LAC", "00-0030279", "Keenan Allen", "tds", "over", 0.5, "DraftKings", 0.32787, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "LAC"],
+[10, "2025_10_PIT_LAC", "00-0036919", "Kenny Gainwell", "tds", "over", 0.5, "BetMGM", 0.19048, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "PIT"],
+[10, "2025_10_PIT_LAC", "00-0039915", "Ladd McConkey", "tds", "over", 0.5, "FanDuel", 0.35088, 1.0, "win", 1.85, [1, 2, 3, 4, 5], "LAC"],
+[10, "2025_10_PIT_LAC", "00-0038544", "Quentin Johnston", "tds", "over", 0.5, "FanDuel", 0.32258, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "LAC"],
+[11, "2025_11_CAR_ATL", "00-0036555", "Chuba Hubbard", "tds", "over", 0.5, "FanDuel", 0.14286, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "CAR"],
+[11, "2025_11_CHI_MIN", "00-0039918", "Caleb Williams", "tds", "over", 0.5, "BetMGM", 0.19048, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "CHI"],
+[11, "2025_11_CHI_MIN", "00-0039923", "J.J. McCarthy", "tds", "over", 0.5, "DraftKings", 0.19048, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "MIN"],
+[11, "2025_11_CHI_MIN", "00-0037291", "Jalen Nailor", "tds", "over", 0.5, "BetMGM", 0.19048, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "MIN"],
+[11, "2025_11_CHI_MIN", "00-0037525", "Jordan Mason", "tds", "over", 0.5, "FanDuel", 0.27778, 1.0, "win", 2.6, [1, 2, 3, 4, 5], "MIN"],
+[11, "2025_11_DET_PHI", "00-0036963", "Amon-Ra St. Brown", "tds", "over", 0.5, "FanDuel", 0.42553, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "DET"],
+[11, "2025_11_DET_PHI", "00-0035685", "David Montgomery", "tds", "over", 0.5, "DraftKings", 0.34483, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "DET"],
+[11, "2025_11_DET_PHI", "00-0036912", "DeVonta Smith", "tds", "over", 0.5, "FanDuel", 0.35088, 0.0, "loss", -1.0, [2, 3, 4], "PHI"],
+[11, "2025_11_DET_PHI", "00-0037240", "Jameson Williams", "tds", "over", 0.5, "FanDuel", 0.29412, 1.0, "win", 2.4, [1, 2, 3, 4, 5], "DET"],
+[11, "2025_11_DET_PHI", "00-0034844", "Saquon Barkley", "tds", "over", 0.5, "FanDuel", 0.46512, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "PHI"],
+[11, "2025_11_GB_NYG", "00-0038797", "Emanuel Wilson", "tds", "over", 0.5, "BetMGM", 0.16, 1.0, "win", 5.25, [1, 2, 3, 4, 5], "GB"],
+[11, "2025_11_GB_NYG", "00-0040667", "Matthew Golden", "tds", "over", 0.5, "BetMGM", 0.19048, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "GB"],
+[12, "2025_12_JAX_ARI", "00-0036626", "Dyami Brown", "tds", "over", 0.5, "FanDuel", 0.07692, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "JAX"],
+[12, "2025_12_NYG_DET", "00-0037240", "Jameson Williams", "tds", "over", 0.5, "BetMGM", 0.39216, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "DET"],
+[12, "2025_12_PHI_DAL", "00-0034351", "Dallas Goedert", "tds", "over", 0.5, "BetMGM", 0.32258, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "PHI"],
+[13, "2025_13_ARI_TB", "00-0039361", "Bucky Irving", "tds", "over", 0.5, "BetMGM", 0.35088, 1.0, "win", 1.85, [1, 2, 3, 4, 5], "TB"],
+[13, "2025_13_ARI_TB", "00-0037256", "Rachaad White", "tds", "over", 0.5, "DraftKings", 0.2381, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "TB"],
+[13, "2025_13_ARI_TB", "00-0040237", "Tez Johnson", "tds", "over", 0.5, "BetMGM", 0.2, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "TB"],
+[13, "2025_13_CHI_PHI", "00-0040126", "Colston Loveland", "tds", "over", 0.5, "DraftKings", 0.19048, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "CHI"],
+[13, "2025_13_CHI_PHI", "00-0034827", "DJ Moore", "tds", "over", 0.5, "FanDuel", 0.19608, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "CHI"],
+[13, "2025_13_CHI_PHI", "00-0034351", "Dallas Goedert", "tds", "over", 0.5, "BetMGM", 0.32258, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "PHI"],
+[13, "2025_13_CHI_PHI", "00-0036912", "DeVonta Smith", "tds", "over", 0.5, "FanDuel", 0.32258, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "PHI"],
+[13, "2025_13_CHI_PHI", "00-0040735", "Luther Burden III", "tds", "over", 0.5, "BetMGM", 0.16, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "CHI"],
+[13, "2025_13_DEN_WAS", "00-0040134", "Pat Bryant", "tds", "over", 0.5, "BetMGM", 0.16667, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "DEN"],
+[13, "2025_13_HOU_IND", "00-0037664", "Alec Pierce", "tds", "over", 0.5, "BetMGM", 0.25, 1.0, "win", 3.0, [2, 3, 4, 5], "IND"],
+[13, "2025_13_HOU_IND", "00-0040128", "Tyler Warren", "tds", "over", 0.5, "BetMGM", 0.30769, 1.0, "win", 2.25, [1, 2, 3, 4, 5], "IND"],
+[13, "2025_13_NYG_NE", "00-0033090", "Hunter Henry", "tds", "over", 0.5, "BetMGM", 0.30769, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "NE"],
+[13, "2025_13_NYG_NE", "00-0033555", "Mack Hollins", "tds", "over", 0.5, "BetMGM", 0.2439, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "NE"],
+[13, "2025_13_NYG_NE", "00-0036875", "Rhamondre Stevenson", "tds", "over", 0.5, "BetMGM", 0.32258, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "NE"],
+[14, "2025_14_CHI_GB", "00-0036275", "D'Andre Swift", "tds", "over", 0.5, "FanDuel", 0.3125, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "CHI"],
+[14, "2025_14_CHI_GB", "00-0038797", "Emanuel Wilson", "tds", "over", 0.5, "BetMGM", 0.18182, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "GB"],
+[14, "2025_14_CHI_GB", "00-0040667", "Matthew Golden", "tds", "over", 0.5, "FanDuel", 0.14286, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "GB"],
+[14, "2025_14_DAL_DET", "00-0036963", "Amon-Ra St. Brown", "tds", "over", 0.5, "BetMGM", 0.43478, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "DET"],
+[14, "2025_14_HOU_KC", "00-0037197", "Isiah Pacheco", "tds", "over", 0.5, "DraftKings", 0.18182, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "KC"],
+[14, "2025_14_HOU_KC", "00-0040130", "Jayden Higgins", "tds", "over", 0.5, "FanDuel", 0.18868, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "HOU"],
+[14, "2025_14_HOU_KC", "00-0038618", "Xavier Hutchinson", "tds", "over", 0.5, "FanDuel", 0.08333, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "HOU"],
+[14, "2025_14_IND_JAX", "00-0037004", "Hunter Long", "tds", "over", 0.5, "DraftKings", 0.04762, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "JAX"],
+[14, "2025_14_MIA_NYJ", "00-0037252", "Greg Dulcich", "tds", "over", 0.5, "BetMGM", 0.10526, 0.0, "loss", -1.0, [2, 3, 4, 5], "MIA"],
+[14, "2025_14_MIA_NYJ", "00-0036906", "Khalil Herbert", "tds", "over", 0.5, "DraftKings", 0.03448, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "NYJ"],
+[14, "2025_14_MIA_NYJ", "00-0028118", "Tyrod Taylor", "tds", "over", 0.5, "BetMGM", 0.16667, 0.0, "loss", -1.0, [5], "NYJ"],
+[14, "2025_14_SEA_ATL", "00-0033908", "Cooper Kupp", "tds", "over", 0.5, "BetMGM", 0.2, 1.0, "win", 4.0, [1, 2, 3, 4, 5], "SEA"],
+[14, "2025_14_TEN_CLE", "00-0040705", "Chimere Dike", "tds", "over", 0.5, "DraftKings", 0.16667, 1.0, "win", 5.0, [1, 2, 3, 4, 5], "TEN"],
+[14, "2025_14_TEN_CLE", "00-0040584", "Gunnar Helm", "tds", "over", 0.5, "BetMGM", 0.14286, 0.0, "loss", -1.0, [5], "TEN"],
+[15, "2025_15_ARI_HOU", "00-0034775", "Christian Kirk", "tds", "over", 0.5, "FanDuel", 0.18519, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "HOU"],
+[15, "2025_15_ARI_HOU", "00-0040130", "Jayden Higgins", "tds", "over", 0.5, "BetMGM", 0.2439, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "HOU"],
+[15, "2025_15_ATL_TB", "00-0034855", "Baker Mayfield", "tds", "over", 0.5, "FanDuel", 0.13333, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "TB"],
+[15, "2025_15_ATL_TB", "00-0035359", "David Sills", "tds", "over", 0.5, "BetMGM", 0.14815, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "ATL"],
+[15, "2025_15_ATL_TB", "00-0039855", "Jalen McMillan", "tds", "over", 0.5, "FanDuel", 0.13333, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "TB"],
+[15, "2025_15_ATL_TB", "00-0037256", "Rachaad White", "tds", "over", 0.5, "BetMGM", 0.21053, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "TB"],
+[15, "2025_15_ATL_TB", "00-0038951", "Sean Tucker", "tds", "over", 0.5, "BetMGM", 0.13793, 1.0, "win", 6.25, [1, 2, 3, 4, 5], "TB"],
+[15, "2025_15_BUF_NE", "00-0039901", "Keon Coleman", "tds", "over", 0.5, "BetMGM", 0.16, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "BUF"],
+[15, "2025_15_BUF_NE", "00-0033555", "Mack Hollins", "tds", "over", 0.5, "FanDuel", 0.18868, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "NE"],
+[15, "2025_15_LAC_KC", "00-0037197", "Isiah Pacheco", "tds", "over", 0.5, "BetMGM", 0.19048, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "KC"],
+[15, "2025_15_LAC_KC", "00-0036355", "Justin Herbert", "tds", "over", 0.5, "DraftKings", 0.11111, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "LAC"],
+[15, "2025_15_LAC_KC", "00-0039391", "Kimani Vidal", "tds", "over", 0.5, "BetMGM", 0.18182, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "LAC"],
+[15, "2025_15_LAC_KC", "00-0036637", "Noah Gray", "tds", "over", 0.5, "BetMGM", 0.09091, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "KC"],
+[15, "2025_15_LV_PHI", "00-0035676", "A.J. Brown", "tds", "over", 0.5, "BetMGM", 0.38462, 1.0, "win", 1.6, [1, 2, 3, 4, 5], "PHI"],
+[15, "2025_15_LV_PHI", "00-0040122", "Ashton Jeanty", "tds", "over", 0.5, "FanDuel", 0.33333, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "LV"],
+[15, "2025_15_LV_PHI", "00-0034351", "Dallas Goedert", "tds", "over", 0.5, "BetMGM", 0.25, 2.0, "win", 3.0, [1, 2, 3, 4, 5], "PHI"],
+[15, "2025_15_LV_PHI", "00-0036912", "DeVonta Smith", "tds", "over", 0.5, "BetMGM", 0.3125, 0.0, "loss", -1.0, [1, 2, 3, 4, 5], "PHI"],
+[15, "2025_15_LV_PHI", "00-0038563", "Tre Tucker", "tds", "over", 0.5, "DraftKings", 0.13333, 0.0, "loss", -1.0, [3, 5], "LV"],
+[15, "2025_15_TEN_SF", "00-0035261", "Tony Pollard", "tds", "over", 0.5, "BetMGM", 0.25, 1.0, "win", 3.0, [1, 2, 3, 4, 5], "TEN"]
+ ]
+}

@@ -182,12 +182,13 @@ def heat_key(thin: str, ringed: bool = True) -> str:
             + ("Ringed with an arrow: the whole 95% range is on one side of break-even. " if ringed else "") + f"Dashed: {thin}, too few to read.</p>")
 
 
-def heat(rows: list[tuple[str, str, list[dict | None]]], cols: list[str], first: str, gcol: int, verdict, thin: str = "", label: str = "", rank: bool = False) -> str:
+def heat(rows: list[tuple[str, str, list[dict | None]]], cols: list[str], first: str, gcol: int, verdict, thin: str = "", label: str = "", rank: bool = False, tap=None) -> str:
     """Return by row and column. Green is a gain, red a loss, strength follows size up to 30%. An outline means the whole range is on one side of zero.
     gcol: the column with a line before it, or -1. thin: what makes a square too few to read; left out, the caller puts heat_key under its last chart.
-    rank: a column's heading orders the rows by it (more.js). Rows of class "roll" are totals and stay on top."""
+    rank: a column's heading orders the rows by it (more.js). Rows of class "roll" are totals and stay on top.
+    tap(row, column, square): the attributes of a button that fills the square, or "" where nothing opens."""
     body = top = ""
-    for name, cls, cells in rows:
+    for r, (name, cls, cells) in enumerate(rows):
         td = ""
         for i, x in enumerate(cells):
             g = " gc" if i == gcol else ""
@@ -197,7 +198,10 @@ def heat(rows: list[tuple[str, str, list[dict | None]]], cols: list[str], first:
             v = verdict(x)
             tip = f'{P.record(x["W"], x["L"])} over {x["games"]} games' + (f', 95% range {pct(x["lo"], 0)} to {pct(x["hi"], 0)}' if x["lo"] is not None else "")
             key = f' data-v="{x["roi"]:.6f}"' if rank else ""
-            td += (f'<td class="hc {v}{g}{"" if x["roi"] >= 0 else " neg0"}" style="--h:{min(abs(x["roi"]) / .3, 1) * (0.2 if v == "thin" else 1):.2f}" title="{esc(tip)}"{key}><b>{pct(x["roi"], 0)}</b>{MARKS.get(v, "")}<span>{x["n"]:,}</span></td>')
+            td += (f'<td class="hc {v}{g}{"" if x["roi"] >= 0 else " neg0"}" style="--h:{min(abs(x["roi"]) / .3, 1) * (0.2 if v == "thin" else 1):.2f}" title="{esc(tip)}"{key}>')
+            face_ = f'<b>{pct(x["roi"], 0)}</b>{MARKS.get(v, "")}<span>{x["n"]:,}</span>'
+            opens = tap(r, i, x) if tap else ""
+            td += (f'<button type="button" {opens}>{face_}</button>' if opens else face_) + "</td>"
         tr = f'<tr class="{cls}"><th scope="row">{name}</th>{td}</tr>'
         if rank and cls == "roll":
             top += tr

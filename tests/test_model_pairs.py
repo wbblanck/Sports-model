@@ -153,8 +153,17 @@ def test_the_chart_weeks_picks_add_up_to_the_chart():
             assert (t["n"], t["W"], t["L"]) == (c["n"], c["W"], c["L"]) and abs(t["roi"] - c["roi"]) < 1e-4, (m, p["models"])
 
 
+def test_the_2024_and_2025_picks_add_up_to_the_chart():
+    [old], d = Bd.pair_picks_before(), Bd.model_pairs()
+    assert old["seasons"] == [2024, 2025] and {int(r["game_id"][:4]) for r in old["picks"]} == {2024, 2025}
+    for m, x in d["props"].items():
+        for k, p in enumerate(x["pairs"], 1):
+            t, c = G.tally(old["picks"], m, k), p["2024_25"] or {"n": 0, "W": 0, "L": 0, "roi": 0}
+            assert (t["n"], t["W"], t["L"]) == (c["n"], c["W"], c["L"]) and abs(t["roi"] - c["roi"]) < 1e-4, (m, p["models"])
+
+
 def test_every_saved_result_and_payout_is_right():
-    for f in Bd.pair_picks():
+    for f in Bd.pair_picks() + Bd.pair_picks_before():
         for r in f["picks"]:
             up = r["y"] - r["line"] if r["side"] == "over" else r["line"] - r["y"]
             assert r["result"] == ("win" if up > 0 else "loss" if up < 0 else "push"), r
@@ -168,21 +177,51 @@ def test_the_lists_keep_the_weeks_since_apart(monkeypatch):
     files = [{**base, "weeks": [5, 15], "picks": [pick(5, 3.0, [1, 2]), pick(15, 1.0, [1])]},
              {**base, "weeks": [16, 16], "td": True, "rebuilt": ["a"], "absent": {"rec": ["c"]}, "picks": [pick(16, 4.0, [1])]}, {**base, "weeks": [17, 17], "td": True, "rebuilt": [], "absent": {}, "picks": [pick(17, 1.0, [1])]}]
     got = more.pair_lists(more.Ctx(D.load(), dt.datetime(2027, 1, 7, tzinfo=dt.timezone.utc)), files)
-    one, two = got["p"]["rec|1"], got["p"]["rec|2"]
+    [one], [two] = got["p"]["rec|1"]["y"], got["p"]["rec|2"]["y"]
     assert one["t"] == [["On the chart, weeks 5 to 15", "1–1", "+0.0u", 0], ["Since, weeks 16 and 17", "1–1", "+0.0u", 0]]
     assert one["n"] == ["Week 16 forecasts from a were rebuilt after the games."] and [w[0] for w in one["k"]] == ["Week 17", "Week 16", "Week 15", "Week 5"]
     assert two["t"] == [["On the chart, weeks 5 to 15", "1–0", "+1.0u", 1], ["Since, week 17", "No picks", "", 0]] and two["n"] == ["c has no week 16 forecasts."]
     assert "rec|3" not in got["p"] and "had 4" in got["h"][one["k"][1][4][0]]
+    assert one["yr"] == "2026" and got["p"]["rec|1"]["w"] == "Receptions"
+
+
+def test_a_past_picks_team_is_the_one_he_had_then():
+    games = [("2024_05_NE_NYJ", "NYJ"), ("2025_01_ARI_NO", "ARI"), ("2025_09_HOU_JAX", "HOU")]
+    assert G.then(games, "2025_09_HOU_JAX") == "HOU" and G.then(games, "2025_03_ARI_SF") == "ARI"        # no stat line that week: his last game before
+    assert G.then(games, "2025_09_BUF_MIA") == "" and G.then(games, "2024_01_NE_NYJ") == ""             # never a team that is not in the game, or from later
+
+
+def test_each_chart_column_opens_its_own_picks():
+    from nflbet import dashboard as D
+    pick = lambda season, w, y, k: dict(zip(G.COLS + ["team"], [w, f"{season}_{w:02d}_ARI_NO", "x", "Player X", "rec", "over", 2.5, "DraftKings", .5, y, "win" if y > 2.5 else "loss", 1.0 if y > 2.5 else -1.0, k, "NO"]))  # noqa: E731
+    base = {"chart": {"rec": [["a", "b"], ["b", "c"]]}, "cols": G.COLS}
+    now = [{**base, "weeks": [5, 15], "picks": [pick(2026, 5, 3.0, [1])]}]
+    before = [{**base, "picks": [pick(2024, 18, 3.0, [1, 2]), pick(2025, 1, 1.0, [1]), pick(2025, 3, 4.0, [1])]}]
+    c = more.Ctx(D.load(), dt.datetime(2027, 1, 7, tzinfo=dt.timezone.utc))
+    got = more.pair_lists(c, now, before)["p"]
+    assert [y["id"] for y in got["rec|1"]["y"]] == ["2026", "2024_25"] and [y["id"] for y in got["rec|2"]["y"]] == ["2024_25"]
+    old = got["rec|1"]["y"][1]
+    assert old["yr"] == "2024 and 2025" and old["t"] == [["On the chart", "2–1", "+1.0u", 1]]
+    assert [w[0] for w in old["k"]] == ["2025 week 3", "2025 week 1", "2024 week 18"]                     # a later season's week 1 is after an earlier one's week 18
+    sq = lambda n: {"n": n, "W": n, "L": 0, "games": n, "roi": .5, "lo": None, "hi": None}  # noqa: E731
+    d = {"enough": 25, "props": {m: {"pairs": []} for m in more.PAIR_ORDER}}
+    d["props"]["rec"] = {"every": {"2026": sq(9), "2024_25": sq(9)}, "pairs": [{"models": ["a", "b"], "2026": sq(1), "2024_25": sq(3)}, {"models": ["b", "c"], "2026": None, "2024_25": sq(1)}]}
+    h = more.pairs(d, lists=got)
+    assert h.count('data-pair="rec|1"') == 3 and h.count('data-pair="rec|2"') == 2                       # the name and each square with picks, never "Every good price"
+    assert 'data-pair="rec|2" data-yr="2026"' not in h and 'data-pair="rec|1" data-yr="2024_25"' in h
 
 
 def test_a_list_made_for_other_pairs_is_not_shown(tmp_path):
-    for f in ("model_pairs.json", "model_pairs_picks.json"):
+    for f in ("model_pairs.json", "model_pairs_picks.json", "model_pairs_picks_2024_25.json"):
         (tmp_path / "data/backtests").mkdir(parents=True, exist_ok=True)
         (tmp_path / "data/backtests" / f).write_text((ROOT / "data/backtests" / f).read_text())
-    assert len(Bd.pair_picks(tmp_path)) == 1
+    assert len(Bd.pair_picks(tmp_path)) == 1 == len(Bd.pair_picks_before(tmp_path))
     f = tmp_path / "data/backtests/model_pairs_picks.json"
     f.write_text(f.read_text().replace('"elo_v1"', '"other"'))
     assert Bd.pair_picks(tmp_path) == []
+    f = tmp_path / "data/backtests/model_pairs_picks_2024_25.json"
+    f.write_text(f.read_text().replace('"elo_v1"', '"other"'))
+    assert Bd.pair_picks_before(tmp_path) == []
 
 
 def test_a_forecast_saved_after_the_pick_does_not_count():
