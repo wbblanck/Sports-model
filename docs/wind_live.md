@@ -1,7 +1,7 @@
 # Live wind unders (unvalidated)
 
 Rules: docs/wind_live_rules.md. **Not validated:** the 2000-2014 test FAILED (docs/wind_totals_report.md). This page records the frozen rule on games after the rules were committed and is graded on final scores.
-Updated 2027-01-01T23:51Z.
+Updated 2027-01-02T04:36Z.
 
 ## Record (official picks, 8 <= forecast wind < 15 knots)
 

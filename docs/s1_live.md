@@ -2,7 +2,7 @@
 
 Rule S1: bet only props where all four signals agree (docs/simulator_confirm.md). NOT validated: in 2025 it
 went 38-23 (+5.2%) on 61 bets, an interval of -16% to +27%. Official pick = the last run before kickoff.
-Updated 2027-01-01 23:48 UTC.
+Updated 2027-01-02 04:33 UTC.
 
 **Season: 25-16, 61.0% wins, +0.57 units, ROI +1.4%** (pending 2, void 1)
 
@@ -28,7 +28,7 @@ News flags (descriptive; S1 unchanged), from ESPN at the pick's run. **Injury ag
 | Week | Game | Player | Prop | Side | Line | Odds | News at pick | Result |
 |---|---|---|---|---|---|---|---|---|
 | 17 | WAS@JAX | Jakobi Meyers | rec | over | 3.5 | -155 |  | pending |
-| 17 | PHI@SF | George Kittle | rec | under | 5.5 | -140 |  | pending |
+| 17 | PHI@SF | George Kittle | rec | under | 5.5 | -151 |  | pending |
 | 16 | GB@CHI | Savion Williams | rec | under | 3.5 | -155 |  | L |
 | 16 | CIN@IND | Samaje Perine | rec | under | 3.5 | -132 |  | W |
 | 16 | JAX@DAL | Brevyn Spann-Ford | rec | under | 2.5 | -158 |  | L |
