@@ -1,6 +1,6 @@
 {
- "commit": "daf403abc1cf3e1def2f66ed83e66903d9147240",
- "forecast_rows": 7,
+ "commit": "e205f1ed82c6d2e595a16a061fb0bea5ad4fcdbd",
+ "forecast_rows": 15,
  "frozen_record_matches": true,
  "games": {
   "2026_17_BAL_CIN": {
@@ -8,16 +8,19 @@
    "injury_snapshot": "20261231T2130Z_w17.json.gz",
    "kickoff_et": "2026-12-31 20:15",
    "saved_utc": "2026-12-31T21:32:45+00:00"
+  },
+  "2026_17_WAS_JAX": {
+   "absent_listed": 156,
+   "injury_snapshot": "20270102T1538Z_w17.json.gz",
+   "kickoff_et": "2027-01-02 16:30",
+   "saved_utc": "2027-01-02T15:42:10+00:00"
   }
  },
- "games_without_snapshot": [
-  "2026_17_DEN_NE",
-  "2026_17_HOU_GB"
- ],
+ "games_without_snapshot": [],
  "made_on": "github",
  "note": "each game is saved once, before its kickoff, and never rewritten; built only from nflverse rows before the target week, the projected active list and the latest injury snapshot before each kickoff",
- "player_games": 38,
- "run_utc": "2026-12-31T21:32:45+00:00",
+ "player_games": 75,
+ "run_utc": "2027-01-02T15:42:10+00:00",
  "runs": [
   {
    "commit": "daf403abc1cf3e1def2f66ed83e66903d9147240",
@@ -35,6 +38,23 @@
    "made_on": "github",
    "saved_utc": "2026-12-31T21:32:45+00:00",
    "target_rows_sha256": "86cbfac7be7eb573f126f1ddcca1b8f56715e0254cc8d0b4ecc8b1c2f6ee399c"
+  },
+  {
+   "commit": "e205f1ed82c6d2e595a16a061fb0bea5ad4fcdbd",
+   "games_added": [
+    "2026_17_WAS_JAX"
+   ],
+   "inputs_sha256": {
+    "depth": "cb86fdd121637ae72c4e4ec113396121dcb8d074b9ddf3b6a3556cfffd4381fd",
+    "pbp": "c689ea426c80493f133f4a01cbf092f07209a2d4386de6393a28da39f68af314",
+    "rosters": "8d5afea0ba25c4162d10e18d480240c5d4a56b0a784732a1226d2c1372da318c",
+    "sched": "13796655252c2e1692c86e3a3fe26031e054ea0adde5402f81a4f5c02f174b4a",
+    "snaps": "f25f5211c449f4ba165249ab50e6a36e9ed65d9a4f40c637111265329472d1d8",
+    "stats": "dd6b4a11257a42d56b40758e8a8de3b5e38fbae2288cfa21aba76d187d01f346"
+   },
+   "made_on": "github",
+   "saved_utc": "2027-01-02T15:42:10+00:00",
+   "target_rows_sha256": "e299eda9194ba499e2e5ca8925d7cffa8b4653c2f5e054967c3781455c51a363"
   }
  ],
  "season": 2026,
