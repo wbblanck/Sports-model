@@ -1,15 +1,15 @@
 {
- "run_utc": "2027-01-01T19:10:14+00:00",
+ "run_utc": "2027-01-02T00:53:55+00:00",
  "week": 17,
- "rows": 2960,
+ "rows": 3318,
  "games_with_a_book": 15,
  "games_with_sides": 14,
  "games_without_sides": [
   {
    "game_id": "2026_17_HOU_GB",
    "kickoff_et": "2027-01-04 20:15",
-   "newest_book_utc": "2027-01-01T19:10:03+00:00",
-   "why": "newest Novig book is 78 h before kickoff and no injury report within 72 h of kickoff was saved by then"
+   "newest_book_utc": "2027-01-02T00:53:47+00:00",
+   "why": "newest Novig book is 72 h before kickoff and no injury report within 72 h of kickoff was saved by then"
   }
  ]
 }

@@ -732,3 +732,8 @@ run_utc,feed,status,seconds,note
 2027-01-01T23:46:49Z,mix_v2_run,ok,180.1,
 2027-01-01T23:46:49Z,mix_v2_grade,ok,0.9,
 2027-01-01T23:46:49Z,int_forward,ok,397.7,
+2027-01-02T00:02:14Z,injuries,ok,2.2,
+2027-01-02T00:02:14Z,novig,ok,3091.0,
+2027-01-02T00:02:14Z,dk_after_novig,ok,4.3,
+2027-01-02T00:02:14Z,td_prices,ok,2.3,
+2027-01-02T00:02:14Z,engine_preview,ok,101.6,
