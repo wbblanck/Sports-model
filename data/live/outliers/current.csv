@@ -1,2 +1,2 @@
-poll_utc
-2027-01-02T04:36:10Z
+side_id,starts,kind,game,side,venue,gap_next,pin_price,pin_other,pin_hold,fair_mult,fair_power,best_cost,best_depth,edge_mult,edge_power,move_pp,poll_utc
+Indianapolis Colts @ Cleveland Browns|Spread|CLE -7.5,2027-01-03T18:00:00Z,Spread,Indianapolis Colts @ Cleveland Browns,CLE -7.5,Novig,0.06946234962076026,2.09,1.8,0.034024455077086735,0.46272493573264784,0.4608335763933914,0.44739199999999996,3883.03,0.03427181472321328,0.03004429313307222,6.645164380718205,2027-01-02T15:41:59Z
