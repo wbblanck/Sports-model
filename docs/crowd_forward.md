@@ -6,17 +6,17 @@ Rules: [crowd_forward_rules.md](crowd_forward_rules.md). Paper only, $5 a side, 
 
 | Models that agree | Sides | Won-lost | Void | Open | Net | Return (95% range) | Closing-line value (95% range) | With a close |
 |---|---|---|---|---|---|---|---|---|
-| Two thirds or more | 80 | 30-24 | 1 | 25 | +$38.43 | +14.2% (-12.5% to +40.9%) | +1.0% | 15 |
+| Two thirds or more | 89 | 30-24 | 1 | 34 | +$38.43 | +14.2% (-12.5% to +40.9%) | +1.0% | 15 |
 | Half to two thirds | 8 | 4-0 | 0 | 4 | +$22.44 | +112.2% (-33.5% to +257.8%) | -0.1% | 2 |
-| Under half | 81 | 21-22 | 1 | 37 | -$7.41 | -3.4% (-6.5% to -0.4%) | +4.5% | 7 |
+| Under half | 88 | 21-22 | 1 | 44 | -$7.41 | -3.4% (-6.5% to -0.4%) | +4.5% | 7 |
 
 ## Every priced prop, on the side most models like (never judged)
 
 | Models that agree | Sides | Won-lost | Void | Open | Net | Return (95% range) | Closing-line value (95% range) | With a close |
 |---|---|---|---|---|---|---|---|---|
-| Two thirds or more | 615 | 161-177 | 7 | 270 | -$99.82 | -5.9% (-31.1% to +19.3%) | -3.1% | 157 |
-| Half to two thirds | 94 | 31-23 | 1 | 39 | +$38.99 | +14.4% (-43.9% to +72.8%) | -6.5% | 24 |
-| Under half | 170 | 39-48 | 4 | 79 | -$50.89 | -11.7% (-122.0% to +98.6%) | -4.6% | 36 |
+| Two thirds or more | 635 | 161-177 | 7 | 290 | -$99.82 | -5.9% (-31.1% to +19.3%) | -3.1% | 157 |
+| Half to two thirds | 97 | 31-23 | 1 | 42 | +$38.99 | +14.4% (-43.9% to +72.8%) | -6.5% | 24 |
+| Under half | 173 | 39-48 | 4 | 82 | -$50.89 | -11.7% (-122.0% to +98.6%) | -4.6% | 36 |
 
 Weeks without saved chances, so without a record: none.
 
