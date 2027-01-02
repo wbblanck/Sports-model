@@ -1,11 +1,11 @@
 {
  "season": 2026,
  "week": 17,
- "saved_utc": "2026-12-31T20:05:13+00:00",
+ "saved_utc": "2026-12-31T21:31:57+00:00",
  "beside": {
   "forecasts.parquet": "3cb21403784737d3cfbc331aa3bcca21125e7f5ccb7f85963b3916ac06ac5ea4",
-  "retrained.parquet": "5886ec0525ebbbf7b0bfe816ca5865033727cb7bf9d5ba32c20f814b4deba9a0",
-  "depthfix.parquet": "37d955c2dad0490fb7b51c72728a171c81c96bada10565f297d60a49b0b188d3"
+  "retrained.parquet": "e323eb66e8b8ea8f1c0012f1d6905ea51fe1ecd6d36a9fc8bd16305a97a79ea9",
+  "depthfix.parquet": "30b84dbb8a0eb967ad03e0fb363bfbde989894ecf4985e48def060a04d377d0b"
  },
  "models": [
   "average of every quick model",
@@ -146,6 +146,10 @@
   }
  ],
  "rows": 385,
- "sha256": "664f01a789d79df1d905d19bb44a39a16648fb29ab277fa3b4b5b6ed42ed2285",
- "by_line_sha256": "21051d734e52aab271a138e2a11ca9e5d2ac6716cdfc20546da2e625fa1ca293"
+ "sha256": "fe90f78ccfc190d73d82b21a467561b685f9bfd837510272ac12aea7e7ca421d",
+ "by_line_sha256": "79298a6dbfdd1d943be4eebeaf7c0b1953ea7a655e73c63a50e59f8652c3035f",
+ "xgboost": "3.4.1, the version tested; 3.5.0 in the first save",
+ "kept_from_first_save": [
+  "2026_17_BAL_CIN"
+ ]
 }

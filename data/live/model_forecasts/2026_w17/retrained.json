@@ -137,5 +137,10 @@
   }
  },
  "rows": 57156,
- "sha256": "5886ec0525ebbbf7b0bfe816ca5865033727cb7bf9d5ba32c20f814b4deba9a0"
+ "sha256": "e323eb66e8b8ea8f1c0012f1d6905ea51fe1ecd6d36a9fc8bd16305a97a79ea9",
+ "remade_utc": "2026-12-31T21:31:42+00:00",
+ "xgboost": "3.4.1, the version tested; 3.5.0 in the first save",
+ "kept_from_first_save": [
+  "2026_17_BAL_CIN"
+ ]
 }

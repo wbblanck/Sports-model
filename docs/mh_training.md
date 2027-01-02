@@ -200,3 +200,29 @@ spread of count props is picked from a coarse grid shared by old and new; a fine
 (shared by old and new training).
 A second fresh reviewer (same day) checked the slow models: row order, no later games in training, and three pairs rescored with its own code (-3.61%, -6.95% and -0.18%, as here). It asked for the limits listed under the slow models. Not
 checked: refitting TabPFN or the transformer.
+
+## Week 17 of 2026 made again with XGBoost 3.4.1 (2026-12-31)
+The first week 17 save made every XGBoost model with 3.5.0. The tests above used 3.4.1 for all of them but `xgb_v3_huber_35`. `retrained`, `depthfix` and `backupfix` were made
+again with 3.4.1 on the same tables. Run with 3.5.0, the same steps give back every published row (57,156, 47,544 and 385; in `retrained` the 8 slow models were not remade in that run). The 7 XGBoost models, the 12 blends made with them
+(`c1`, `c2` and `c6` among them) and the average change. Every other model is identical. BAL at CIN keeps its first save, because it kicks off on the night the new files were made.
+The average moves little, over the other 15 games:
+
+| Prop | Average change | Largest |
+|---|---|---|
+| Passing yards | 0.53 | 2.8 |
+| Passing attempts | 0.07 | 0.32 |
+| Completions | 0.03 | 0.18 |
+| Passing touchdowns, chance of 2 or more | 0.1 points | 0.5 points |
+| Interceptions, chance of 1 or more | 0.02 points | 0.1 points |
+| Passing + rushing yards | 0.48 | 1.5 |
+| Longest completion | 0.13 | 0.55 |
+| Rushing yards | 0.08 | 0.39 |
+| Rushing attempts | 0.01 | 0.05 |
+| Longest rush | 0.03 | 0.14 |
+| Receiving yards | 0.07 | 0.71 |
+| Receptions | 0.005 | 0.03 |
+| Longest reception | 0.03 | 0.16 |
+| Rushing + receiving yards | 0.28 | 1.1 |
+| Touchdowns, chance to score | 0.04 points | 0.2 points |
+
+The first save is in the data files' git history (commit 185685b, and daf403a for `backupfix`).
