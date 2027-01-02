@@ -1,11 +1,12 @@
-"""Every 2026 pick behind the Agreement page's "Best model pairs by prop type" chart, with its result, for the lists that open when a pair is tapped.
+"""Every pick behind the Agreement page's "Best model pairs by prop type" chart, with its result, for the lists that open when a pair is tapped.
 
-    PYTHONPATH=src:scripts python scripts/pairs_graded.py past AUDIT_DIR TABFM_DIR TD_DIR    weeks 5 to 15, the chart's own bets, from the folders scripts/model_pairs.py reads:
-                                                                                             data/backtests/model_pairs_picks.json. Refuses unless every pair adds up to the chart.
+    PYTHONPATH=src:scripts python scripts/pairs_graded.py past AUDIT_DIR TABFM_DIR TD_DIR    2026 weeks 5 to 15 and 2024 and 2025, the chart's own bets, from the folders scripts/model_pairs.py reads:
+                                                                                             data/backtests/model_pairs_picks.json (2026) and model_pairs_picks_2024_25.json. Refuses unless every pair adds up to the chart.
     PYTHONPATH=src:scripts python scripts/pairs_graded.py week 2026 16                       a finished week after them: data/live/model_pairs/graded_2026_w16.json
                                                                                              ("Refresh all" runs it once a week, scripts/after_week.py, job pair_picks)
 
-Descriptive: the pairs were chosen on weeks 5 to 15, so those weeks and the later ones are never added together, and nothing is judged here. A later week's picks are the good
+Descriptive: the pairs were chosen on weeks 5 to 15, so those weeks and the later ones are never added together, and nothing is judged here. The 2024 and 2025 prices carry no
+times. A later week's picks are the good
 prices of the live agreement record (data/live/crowd_forward/bets_2026.csv, its own results) that both models of a pair like, by the forecasts saved before the pick; the ones made
 again after the games are named under `rebuilt`. Touchdowns are priced and settled as in scripts/grid_week.py. The props mix uses DraftKings' price of the two hours before the pick. Voids are left out, as on the chart.
 """
@@ -29,7 +30,8 @@ from nflbet.audit import core as C
 from nflbet.config import ROOT
 from nflbet.gamesim import mix_live as ML
 
-PAST, LIVE = ROOT / "data/backtests/model_pairs_picks.json", ROOT / "data/live/model_pairs"
+PAST = {"2026": ROOT / "data/backtests/model_pairs_picks.json", "2024_25": ROOT / "data/backtests/model_pairs_picks_2024_25.json"}      # one file a column of the chart
+LIVE = ROOT / "data/live/model_pairs"
 SETTLED = ["win", "loss", "push"]
 COLS = ["week", "game_id", "player_id", "player", "prop", "side", "line", "venue", "be", "y", "result", "profit", "pairs"]
 WHO = ["game_id", "player_id"]
@@ -41,7 +43,7 @@ def chart() -> dict:
 
 def picks(b: pl.DataFrame, ch: pl.DataFrame, on: list[str], pairs: dict) -> list[dict]:
     """b: settled good prices. One row a bet that a pair of its prop likes, with the pairs that do, counted from 1 as on the chart."""
-    b = b.filter(pl.col("result").is_in(SETTLED), pl.col("market").is_in(list(pairs))).sort("week", "game_id", "player", "player_id", "market")
+    b = b.filter(pl.col("result").is_in(SETTLED), pl.col("market").is_in(list(pairs))).sort("game_id", "player", "player_id", "market")
     if not b.height:
         return []
     names = sorted({m for ps in pairs.values() for p in ps for m in p["models"]})
@@ -65,10 +67,10 @@ def names_of(players: pl.DataFrame) -> pl.DataFrame:
     return players.select(pl.col("gsis_id").alias("player_id"), pl.col("display_name").alias("player")).drop_nulls("player_id").unique("player_id")
 
 
-def body(rows: list[dict], pairs: dict, **more) -> str:
+def body(rows: list[dict], pairs: dict, cols: list[str] = COLS, **more) -> str:
     """One line a pick. The pairs' names go in too: a list made for other pairs must not be shown under these."""
-    head = {**more, "chart": {m: [p["models"] for p in ps] for m, ps in pairs.items()}, "cols": COLS}
-    return json.dumps(head, indent=1, ensure_ascii=False)[:-2] + ',\n "picks": [\n' + ",\n".join(json.dumps([r[c] for c in COLS], ensure_ascii=False, allow_nan=False) for r in rows) + "\n ]\n}\n"
+    head = {**more, "chart": {m: [p["models"] for p in ps] for m, ps in pairs.items()}, "cols": cols}
+    return json.dumps(head, indent=1, ensure_ascii=False)[:-2] + ',\n "picks": [\n' + ",\n".join(json.dumps([r[c] for c in cols], ensure_ascii=False, allow_nan=False) for r in rows) + "\n ]\n}\n"
 
 
 def tally(rows: list[dict], prop: str, pair: int) -> dict:
@@ -76,21 +78,34 @@ def tally(rows: list[dict], prop: str, pair: int) -> dict:
     return {"n": len(d), "W": sum(r["result"] == "win" for r in d), "L": sum(r["result"] == "loss" for r in d), "roi": sum(r["profit"] for r in d) / len(d) if d else 0.0}
 
 
+def then(games: list[tuple[str, str]], game: str) -> str:
+    """A player's team at a game: as recorded for it, else as of his latest game before it that season, and only if that team is in it. games: (game_id, team), in order."""
+    season, _, away, home = game.split("_")
+    t = next((t for g, t in reversed(games) if g[:4] == season and g[:7] <= game[:7]), "")
+    return t if t in (away, home) else ""
+
+
 def past(audit: Path, tabfm: Path, td: Path) -> int:
     import nflreadpy as nr
-    pairs, y, who = chart(), GB.results([2026]), names_of(nr.load_players())
-    ch = MP.chances("2026", audit, tabfm)
-    rows = picks(C.settle(MP.good_prices("2026", audit, ch), y).join(who, on="player_id", how="left"), ch, MP.ON, {m: p for m, p in pairs.items() if m != "tds"})
+    pairs, who = chart(), names_of(nr.load_players())
     TD.HERE = td
     td_ch = pl.concat([d.select(pl.lit(m).alias("model"), *WHO, pl.col("p").cast(pl.Float64).alias("chance")) for m, d in TD.chances().items() if m not in GW.QUICK])
-    offers = pl.read_parquet(td / "offers.parquet").filter(pl.col("season").is_in(TD.PERIODS["2026"]))
-    rows += picks(td_bets(offers, y).join(who, on="player_id", how="left"), td_ch, WHO, {"tds": pairs["tds"]})
-    for m, ps in pairs.items():
-        for k, p in enumerate(ps, 1):
-            t, c = tally(rows, m, k), p["2026"] or {"n": 0, "W": 0, "L": 0, "roi": 0.0}
-            assert (t["n"], t["W"], t["L"]) == (c["n"], c["W"], c["L"]) and abs(t["roi"] - c["roi"]) < 1e-4, f"{m} {p['models']}: {t} is not the chart's {c}"
-    PAST.write_text(body(rows, pairs, season=2026, weeks=[5, 15]))
-    print(f"{len(rows)} picks, every pair adds up to the chart: {PAST.relative_to(ROOT)}")
+    offers = pl.read_parquet(td / "offers.parquet")
+    for key, (u, seasons) in MP.PERIODS.items():
+        y, ch = GB.results(seasons), MP.chances(u, audit, tabfm)
+        rows = picks(C.settle(MP.good_prices(u, audit, ch), y).join(who, on="player_id", how="left"), ch, MP.ON, {m: p for m, p in pairs.items() if m != "tds"})
+        rows += picks(td_bets(offers.filter(pl.col("season").is_in(TD.PERIODS["2026" if key == "2026" else "2024-2025"])), y).join(who, on="player_id", how="left"), td_ch, WHO, {"tds": pairs["tds"]})
+        for m, ps in pairs.items():
+            for k, p in enumerate(ps, 1):
+                t, c = tally(rows, m, k), p[key] or {"n": 0, "W": 0, "L": 0, "roi": 0.0}
+                assert (t["n"], t["W"], t["L"]) == (c["n"], c["W"], c["L"]) and abs(t["roi"] - c["roi"]) < 1e-4, f"{key} {m} {p['models']}: {t} is not the chart's {c}"
+        if key == "2026":
+            PAST[key].write_text(body(rows, pairs, season=2026, weeks=[5, 15]))
+        else:                                                      # a player's team then, for his mark: the page only knows this season's
+            played = nr.load_player_stats(seasons).select("player_id", "game_id", "team").drop_nulls().sort("game_id")
+            rows = [{**r, "team": then(played.filter(pl.col("player_id") == r["player_id"]).select("game_id", "team").rows(), r["game_id"])} for r in rows]
+            PAST[key].write_text(body(rows, pairs, [*COLS, "team"], seasons=[2024, 2025]))
+        print(f"{key}: {len(rows)} picks, every pair adds up to the chart: {PAST[key].relative_to(ROOT)}")
     return 0
 
 

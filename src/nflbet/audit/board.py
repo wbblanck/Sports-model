@@ -125,12 +125,26 @@ def pairs_now(root: Path = ROOT) -> dict | None:
     return json.loads(f.read_text()) if f.exists() else None
 
 
+def pair_picks_before(root: Path = ROOT) -> list[dict]:
+    """The charted pairs' 2024 and 2025 picks (scripts/pairs_graded.py), or none if the file was made for other pairs than the chart now has."""
+    f = root / "data/backtests/model_pairs_picks_2024_25.json"
+    return [x] if f.exists() and (x := _pair_file(f))["chart"] == _charted(root) else []
+
+
+def _charted(root: Path) -> dict:
+    return {m: [p["models"] for p in x["pairs"]] for m, x in model_pairs(root)["props"].items() if x["pairs"]}
+
+
+def _pair_file(f: Path) -> dict:
+    d = json.loads(f.read_text())
+    return {**d, "picks": [dict(zip(d["cols"], r)) for r in d["picks"]]}
+
+
 def pair_picks(root: Path = ROOT) -> list[dict]:
     """Every pick of the charted pairs with its result (scripts/pairs_graded.py): the chart's own weeks first, then a file for each finished week since. A file made
     for other pairs than the chart now has is left out."""
-    pairs = {m: [p["models"] for p in x["pairs"]] for m, x in model_pairs(root)["props"].items() if x["pairs"]}
-    files = [json.loads(f.read_text()) for f in [root / "data/backtests/model_pairs_picks.json", *sorted((root / "data/live/model_pairs").glob("graded_2026_w*.json"))] if f.exists()]
-    out = [{**f, "picks": [dict(zip(f["cols"], r)) for r in f["picks"]]} for f in files if f["chart"] == pairs]
+    files = [_pair_file(f) for f in [root / "data/backtests/model_pairs_picks.json", *sorted((root / "data/live/model_pairs").glob("graded_2026_w*.json"))] if f.exists()]
+    out = [f for f in files if f["chart"] == _charted(root)]
     return out if out and out[0]["weeks"][0] != out[0]["weeks"][1] else []
 
 
